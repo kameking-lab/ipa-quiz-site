@@ -35,10 +35,19 @@ const examsWithOfficialPracticeExamples = new Set([
   "denko1", "eikenp2plus", "fp2", "mokuzo-kenchikushi", "zensho-bido", "zensho-info",
 ]);
 
+/** A written answer or answer figure the learner can compare an attempt with. */
+function hasComparableAnswer(q: Question): boolean {
+  const text = q.modelAnswer ?? (typeof q.answer === "string" ? q.answer : "");
+  return text.trim().length > 0 || (q.answerImageUrls ?? []).some((url) => url.trim().length > 0);
+}
+
 /** These papers are compared with a model answer without recording a score. */
 export function isSelfReviewedDescriptiveQuestion(q: Question | null | undefined): q is Question & { type: "descriptive" } {
   return q?.type === "descriptive" && (
     (q.modelAnswerAuthority === "official" && examsWithOfficialPracticeExamples.has(q.exam)) ||
-    q.exam === "sokuryoshi" || q.exam === "khk-kagaku" || q.exam === "iji-shuzen" || q.exam === "khk-kikai-kou" || q.exam === "gyosei" || q.exam === "chosashi" || q.exam === "khk-reito-1" || examCodesWithModelAnswers.has(q.exam)
+    q.exam === "sokuryoshi" || q.exam === "khk-kagaku" || q.exam === "iji-shuzen" || q.exam === "khk-kikai-kou" || q.exam === "gyosei" || q.exam === "chosashi" || q.exam === "khk-reito-1" || examCodesWithModelAnswers.has(q.exam) ||
+    // Any other written question with an answer to compare against. Without
+    // this, e.g. 漢検5級 reached the choice player and showed no control at all.
+    (!examsWithOfficialPracticeExamples.has(q.exam) && hasComparableAnswer(q))
   );
 }

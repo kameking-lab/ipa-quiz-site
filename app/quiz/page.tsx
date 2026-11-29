@@ -4,6 +4,7 @@ import { ALL_QUIZ_EXAM_CODES, EXAM_CONFIGS } from "@/lib/exam-config";
 import type { Metadata } from "next";
 import type { ExamCode, QuizFilter, QuizMode, Season } from "@/lib/questions/types";
 import { getExplicitPoolIds, getPoolIds } from "@/lib/questions/pool-server";
+import { answerInputIssue } from "@/lib/questions/answer-input";
 import { getQuestionsForExam } from "@/lib/questions/get-questions";
 import { QuizClient } from "./QuizClient";
 import { redirect } from "next/navigation";
@@ -119,7 +120,7 @@ export default async function QuizPage({
     ? undefined
     : parsePracticeSession(sp.session) ?? (examGroup?.length || sp.category || sp.categoryGroup || sp.topic ? undefined : defaultPracticeSession(exam, sp.year ? Number(sp.year) : undefined));
   const examQuestions = isExplicitPool ? [] : await getQuestionsForExam(exam);
-  const sessions = PRACTICE_SESSIONS.filter((s) => examQuestions.some((q) => q.session === s && (!sp.year || q.year === Number(sp.year)) && (!sp.season || q.season === sp.season)));
+  const sessions = PRACTICE_SESSIONS.filter((s) => examQuestions.some((q) => q.session === s && (!sp.year || q.year === Number(sp.year)) && (!sp.season || q.season === sp.season) && !answerInputIssue(q)));
   const filter: QuizFilter = {
     mode,
     exam: examGroup?.length ? undefined : exam,

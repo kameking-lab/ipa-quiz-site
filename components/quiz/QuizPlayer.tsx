@@ -1,6 +1,8 @@
 "use client";
 import { WeakMark } from "@/components/quiz/WeakMark";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
+import { answerInputIssue } from "@/lib/questions/answer-input";
+import { Markdown } from "@/components/ui/markdown";
 import { NativeQuestionGate } from "@/mobile/shared/NativeQuestionGate";
 
 import * as React from "react";
@@ -430,6 +432,23 @@ function ScoredQuizPlayer({
           onNext={goNext}
           nextLabel={index + 1 >= total ? "結果を見る" : "次の問題へ"}
         />}
+      </main>
+    );
+  }
+
+  if (answerInputIssue(question)) {
+    // Practice pools leave these out. An old link still gets the explanation
+    // and a way forward instead of a screen without any control.
+    return (
+      <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
+        <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5" variant="outline" onClick={() => router.push(backHref)}>{backLabel}</Button>
+        <div ref={questionStartRef} tabIndex={-1} className="scroll-mt-24 outline-none">
+          <QuestionCard question={question} progress={{ current: index, total }} />
+        </div>
+        <section aria-label="解説" className="space-y-4 rounded-2xl border border-border bg-card p-5">
+          <Markdown>{question.explanation}</Markdown>
+          <Button onClick={goNext} className="min-h-11">{index + 1 >= total ? "結果を見る" : "次の問題へ"}</Button>
+        </section>
       </main>
     );
   }
