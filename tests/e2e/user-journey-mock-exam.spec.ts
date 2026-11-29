@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 const MOCK_RESULT = {
   id: "mock-result-001",
@@ -75,6 +75,7 @@ test.describe("mock exam: history from localStorage", () => {
   test("/mock-exam shows past results from localStorage", async ({ page }) => {
     await page.addInitScript(
       ({ key, data }: { key: string; data: string }) => {
+        if (window !== window.top) return;
         localStorage.setItem(key, data);
       },
       {
@@ -92,6 +93,7 @@ test.describe("mock exam: history from localStorage", () => {
   test("/mock-exam shows passed indicator for passing score", async ({ page }) => {
     await page.addInitScript(
       ({ key, data }: { key: string; data: string }) => {
+        if (window !== window.top) return;
         localStorage.setItem(key, data);
       },
       {

@@ -15,6 +15,9 @@ function show(exams: StudyPresenceTodayCount[]) {
 }
 
 it("shows one chip per qualification, in descending order, with one dog per learner", () => {
+  // The studying dogs change pose at night; pin a daytime clock so the test does not depend on when CI runs.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-21T12:00:00+09:00"));
   render(<HomeStudyRoom />);
   show([{ exam: "civil2", count: 2, activeCount: 1 }, { exam: "civil1", count: 10, activeCount: 2 }]);
   const room = screen.getByRole("region", { name: "チワワの自習室" });

@@ -1,4 +1,4 @@
-import { expect, test, type Locator, type Page } from "@playwright/test";
+import { expect, test, type Locator, type Page } from "./helpers/fixtures";
 import { createPacePlan } from "../../lib/study-plan/pace";
 import { LS_KEYS } from "../../lib/storage/keys";
 import type { StudyPresenceTodayCount } from "../../lib/study-presence";
@@ -28,6 +28,7 @@ async function setup(page: Page, state: State, exams: StudyPresenceTodayCount[])
     examDate: state === "planned" ? "2026-11-30" : "2026-11-20", startDate: "2026-11-10" }, catalog, "2026-11-10T00:00:00+09:00") : null;
   await page.clock.setFixedTime(measuredAt);
   await page.addInitScript(({ keys, plan, returning, answeredAt }) => {
+    if (window !== window.top) return;
     Object.defineProperty(navigator, "webdriver", { get: () => false });
     if (plan) localStorage.setItem(keys.pacePlans, JSON.stringify([plan]));
     if (returning) localStorage.setItem(keys.lastQuestion, JSON.stringify({ exam: "ip", year: 2026, season: "spring", session: "am", qNumber: 1, answeredAt }));

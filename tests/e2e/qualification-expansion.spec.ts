@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./helpers/fixtures";
 
 import { FP2_2026_MAY_QUESTIONS } from "../../data/questions/fp2";
 

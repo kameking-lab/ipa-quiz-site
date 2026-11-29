@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 const exams = ["sc", "nw", "st", "sa", "ap"] as const;
 

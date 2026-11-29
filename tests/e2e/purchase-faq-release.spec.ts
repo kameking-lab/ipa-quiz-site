@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.beforeEach(async ({ baseURL }) => {
   expect(process.env.E2E_BASE_URL, "Use only the candidate CI server").toBeUndefined();

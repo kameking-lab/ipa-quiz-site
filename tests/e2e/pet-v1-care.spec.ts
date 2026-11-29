@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import { roomPet, careButton, openPetGrowth, seedRoomPet } from "./helpers/pet-ui";
 import { allowLoopbackWebKit } from "./helpers/local-webkit";
 import { emptyPetProfiles, petLearningFactSchema, serializePetProfileDocument } from "../../lib/pet/v1/profile";

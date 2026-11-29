@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * Home SERP-snippet quality (致命傷⑦).

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 test("FP3 offers three complete practical years with readable choices and explanations", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

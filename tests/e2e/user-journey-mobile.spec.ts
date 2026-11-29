@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // iPhone SE viewport — smallest common smartphone
 test.use({ viewport: { width: 375, height: 667 } });

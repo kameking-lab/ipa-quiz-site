@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 // Run against the candidate's existing CI build -> Playwright webServer only.
 // No remote E2E_BASE_URL: a retired ID could still be supplied by an old deployment.

@@ -1,7 +1,8 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test("a previously visited real question remains readable offline in standalone", async ({ page, context }) => {
   await context.addInitScript(() => {
+    if (window !== window.top) return;
     Object.defineProperty(navigator, "standalone", { value: true });
   });
   await page.goto("/");

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // KUX1: continuous practice records achievements without automatically showing
 // a toast over the explanation. The toast component's placement and timer are

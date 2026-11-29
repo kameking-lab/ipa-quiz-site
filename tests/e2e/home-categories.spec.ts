@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.setTimeout(120_000);
 test.use({ serviceWorkers: "block" });

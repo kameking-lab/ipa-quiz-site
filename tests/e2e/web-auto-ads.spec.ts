@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import { WEB_ADS_SCRIPT_FAILED, WEB_ADS_SCRIPT_ID, WEB_ADS_SCRIPT_URL } from "../../lib/ads/web-ads";
 
 test.use({ serviceWorkers: "block" });
@@ -79,7 +79,7 @@ test("allows the seasonal home hero to paint before ads", async ({ page }) => {
 });
 
 test("keeps the script out of the app WebView", async ({ page }) => {
-  await page.addInitScript(() => { Object.assign(window, { Capacitor: { isNativePlatform: () => true } }); });
+  await page.addInitScript(() => { if (window !== window.top) return; Object.assign(window, { Capacitor: { isNativePlatform: () => true } }); });
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
   await page.goto("/about");
   await expect(page.locator("html")).toHaveClass(/\bnative-app\b/);

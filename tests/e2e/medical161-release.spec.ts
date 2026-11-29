@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import shino from "../../data/questions/shino-kunrenshi/saved-go34-20261011.json";
 import lab from "../../data/questions/rinsho-kensagishi/partial75-20261011.json";
 import pharmacy from "../../data/questions/yakuzaishi/2025-2026-reviewed52.json";

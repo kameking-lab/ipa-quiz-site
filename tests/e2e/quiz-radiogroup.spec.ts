@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // Empirical review F-2: the quiz choices were plain <button>s with no
 // role=radio / role=radiogroup / aria-checked and no arrow-key roving. This

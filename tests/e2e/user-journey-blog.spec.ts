@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // Slugs verified to exist in data/blog/
 const REAL_SLUG = "ipa-cyokusen-1shukan";
