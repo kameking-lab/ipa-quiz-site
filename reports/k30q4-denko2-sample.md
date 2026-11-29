@@ -1,6 +1,6 @@
 # 第二種電気工事士の文字起こし照合表
 
-確認済みの97問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+確認済みの136問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
 
 ## denko2-2016-second-gakka-q21
 
@@ -65,6 +65,24 @@
 2. 周波数計
 3. クランプ形電流計
 4. 照度計
+
+## denko2-2017-second-gakka-q5
+
+- 元画像 `public/questions/denko2/2017-second-gakka/calculation-rules.webp`
+- 元画像 `public/questions/denko2/2017-second-gakka/q05.webp`
+- 掲載図版 `public/questions/denko2/transcribed/2017-second-gakka-q5-1.webp`
+- 公式正答 [`ハ`](https://www.shiken.or.jp/construction/upload/20170930_co_second_a01.pdf#page=1)
+
+**問題文**
+
+> 図のような三相3線式回路の全消費電力［kW］は。
+
+**選択肢**
+
+1. 2.4
+2. 4.8
+3. 7.2
+4. 9.6
 
 ## denko2-2016-first-gakka-q1
 
@@ -167,33 +185,3 @@
 2. 可動コイル形で目盛板を水平に置いて，交流回路で使用する。
 3. 可動鉄片形で目盛板を鉛直に立てて，直流回路で使用する。
 4. 可動コイル形で目盛板を水平に置いて，直流回路で使用する。
-
-## denko2-2016-first-gakka-q32
-
-- 元画像 `public/questions/denko2/2016-first/q32.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring-instructions.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-1.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-2.webp`
-- 公式正答 [`ロ`](https://www.shiken.or.jp/construction/upload/20160605_co_second_a01.pdf)
-
-**問題文**
-
-> ②で示すコンセントの極配置（刃受）で，正しいものは。
->
-> 図は，木造3階建住宅の配線図である。
->
-> 【注意】<br>
-> 1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
-> 2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
-> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
-> 4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。<br>
-> 5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。<br>
-> 6．3路スイッチの記号「0」の端子には，電源側又は負荷側の電線を結線する。
-
-**選択肢**
-
-1. 左はL字形、右は縦長の刃受、下に接地極 — `public/questions/denko2/transcribed/2016-first-gakka-q32-choice-1.webp`
-2. 左は横長のL字形、右は横長の刃受、下に接地極 — `public/questions/denko2/transcribed/2016-first-gakka-q32-choice-2.webp`
-3. 左右とも縦長の刃受、下に接地極 — `public/questions/denko2/transcribed/2016-first-gakka-q32-choice-3.webp`
-4. 左右とも横長の刃受、下に接地極 — `public/questions/denko2/transcribed/2016-first-gakka-q32-choice-4.webp`
