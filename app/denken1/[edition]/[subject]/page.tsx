@@ -29,7 +29,7 @@ export default async function Page({ params }: Props) {
   return <main className="mx-auto max-w-4xl px-4 py-8 sm:py-12">
     <Link href="/denken1" className="text-primary underline">← 電験一種へ戻る</Link>
     <h1 className="mt-6 text-2xl font-bold sm:text-3xl">電験一種 {part.year}年度 一次試験 {names[part.subject]}</h1>
-    <p className="mt-3 leading-8">確認済みの{part.questions.length}原問・{fields}回答欄を収録しています。各原問の図・数式・表は公式原本画像を併記します。未収録の原問は公開範囲に含めていません。</p>
+    <p className="mt-3 leading-8">{part.questions.length}原問・{fields}回答欄を収録しています。各原問の図・数式・表は公式原本画像を併記します。未収録の原問は公開範囲に含めていません。</p>
     <ol className="mt-7 divide-y divide-border">{part.questions.map(q =>
       <li key={q.id}><Link href={denken1NativeQuestionPath(q.year, q.subject, q.number)}
         className="block min-h-14 py-4 text-primary underline">問{q.number} {q.topic}（{q.slots.length}欄）</Link></li>)}</ol>

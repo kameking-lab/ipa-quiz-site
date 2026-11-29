@@ -129,7 +129,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug": "kogai-09", "examCode": "kogai-09", "shortName": "公害防止管理者・水質有害物質特論", "fullName": "公害防止管理者・水質有害物質特論", "domain": "safety", "administrator": "一般社団法人産業環境管理協会", "officialQuestionsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "officialReuseTermsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "status": "live", "reuseSummary": "公害防止管理者の2026年度「水質有害物質特論」全15問を、公式正答・原図・全選択肢の独自解説付きで収録。", "attributionTemplate": "出典：一般社団法人産業環境管理協会。解説は過去問AIが独自作成。", "remainingWork": []},
   {"slug": "webdesign2", "examCode": "webdesign2", "shortName": "ウェブデザイン技能検定2級", "fullName": "ウェブデザイン技能検定2級（学科）", "domain": "information-technology", "administrator": "特定非営利活動法人インターネットスキル認定普及協会", "officialQuestionsUrl": "https://www.webdesign.gr.jp/measures/publication/", "officialReuseTermsUrl": "https://www.webdesign.gr.jp/measures/publication/", "status": "live", "reuseSummary": "ウェブデザイン技能検定2級の2025年度第4回・2026年度第1回・第2回の学科各40問、計120問を公式正答と全選択肢の独自解説付きで収録。", "attributionTemplate": "出典：インターネットスキル認定普及協会。解説は過去問AIが独自作成。", "remainingWork": []},
   {"slug":"glass-sekou1","examCode":"glass-sekou1","shortName":"ガラス施工技能士 1級","fullName":"技能検定 1級ガラス施工（ガラス工事作業）学科試験","domain":"construction","administrator":"中央職業能力開発協会","officialQuestionsUrl":"https://www.kentei.javada.or.jp/list02.html?v1=%E4%BB%A4%E5%92%8C7%E5%B9%B4%E5%BA%A6&v2=%E5%BE%8C%E6%9C%9F&v3=B56&v4=%E3%82%AC%E3%83%A9%E3%82%B9%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%AC%E3%83%A9%E3%82%B9%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89","officialReuseTermsUrl":"https://www.kentei.javada.or.jp/","status":"live","reuseSummary":"ガラス施工技能検定1級の2024・2025年度後期、学科100問を収録。公式正答と全肢の独自解説で、真偽法・多肢択一法を学べます。","attributionTemplate":"出典：中央職業能力開発協会。解説は過去問AIの独自作成。","remainingWork":[]},
-  {"slug":"eikenp1","examCode":"eikenp1","shortName":"英検準1級","fullName":"実用英語技能検定 準1級","domain":"personal-services","administrator":"公益財団法人日本英語検定協会","officialQuestionsUrl":"https://www.eiken.or.jp/eiken/exam/grade_p1/","officialReuseTermsUrl":"https://www.eiken.or.jp/eiken/exam/grade_p1/","status":"live","reuseSummary":"英検準1級の2025年度第3回・2026年度第1回・第2回、全186問を収録。リーディング・リスニングを公式正答と独自解説で学び、英作文は公式解答例と照合できます。","attributionTemplate":"出典：公益財団法人日本英語検定協会。解説は過去問AIの独自作成。","remainingWork":[]},
+  {"slug":"eikenp1","examCode":"eikenp1","shortName":"英検準1級","fullName":"実用英語技能検定 準1級","domain":"personal-services","administrator":"公益財団法人日本英語検定協会","officialQuestionsUrl":"https://www.eiken.or.jp/eiken/exam/grade_p1/","officialReuseTermsUrl":"https://www.eiken.or.jp/eiken/exam/grade_p1/","status":"live","reuseSummary":"英検準1級の2025年度第3回・2026年度第1回・第2回、全186問を収録。リーディング・リスニングを公式正答と独自解説で学び、英作文は公式解答例と見比べられます。","attributionTemplate":"出典：公益財団法人日本英語検定協会。解説は過去問AIの独自作成。","remainingWork":[]},
   {"slug":"zensho-eco-81","examCode":"zensho-eco-81","shortName":"商業経済検定 ビジネス・マネジメント","fullName":"商業経済検定試験 ビジネス・マネジメント","domain":"finance","administrator":"公益財団法人全国商業高等学校協会","officialQuestionsUrl":"https://zensho.or.jp/examination/pastexams/economics/","officialReuseTermsUrl":"https://zensho.or.jp/examination/pastexams/economics/","status":"live","reuseSummary":"商業経済検定ビジネス・マネジメントの2024年度第39回・2025年度第40回、全100問を収録。択一84問・用語記入16問を、公式模範解答・全253肢の解説・原図とともに学べます。","attributionTemplate":"出典：公益財団法人全国商業高等学校協会。解説は過去問AIの独自作成。","remainingWork":[]},
   {"slug":"kogai-07","examCode":"kogai-07","shortName":"公害防止管理者・水質概論","fullName":"公害防止管理者等国家試験・水質概論","domain":"safety","administrator":"一般社団法人産業環境管理協会","officialQuestionsUrl":"https://www.jemai.or.jp/polconman/examination/past.html","officialReuseTermsUrl":"https://www.jemai.or.jp/polconman/examination/past.html","status":"live","reuseSummary":"公害防止管理者等国家試験の2026年度「水質概論」全10問を、公式正答・原図と各選択肢の解説付きで収録。水質汚濁防止法、環境基準、水環境を学べます。","attributionTemplate":"出典：一般社団法人産業環境管理協会。解説は過去問AIの独自作成。","remainingWork":[]},
   {"slug":"webdesign-3","examCode":"webdesign-3","shortName":"ウェブデザイン技能検定3級","fullName":"ウェブデザイン技能検定3級（学科）","domain":"information-technology","administrator":"インターネットスキル認定普及協会","officialQuestionsUrl":"https://www.webdesign.gr.jp/measures/publication/","officialReuseTermsUrl":"https://www.webdesign.gr.jp/measures/publication/","status":"live","reuseSummary":"ウェブデザイン技能検定3級の2025年度第4回・2026年度第1回と第2回の学科75問を収録。公式問題・正答と各選択肢の解説で、HTML・CSS・JavaScript・アクセシビリティを学べます。","attributionTemplate":"出典：インターネットスキル認定普及協会。解説は過去問AIの独自作成。","remainingWork":[]},
@@ -140,8 +140,8 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug": "kogai-01", "examCode": "kogai-01", "shortName": "公害防止管理者 公害総論", "fullName": "公害防止管理者 公害総論", "domain": "safety", "administrator": "産業環境管理協会", "officialQuestionsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "officialReuseTermsUrl": "https://www.jemai.or.jp/polconman/examination/past.html", "status": "live", "reuseSummary": "令和8年度の公害総論15問を公式正答・解説付きで収録。", "remainingWork": []},
   {"slug": "cfp", "examCode": "cfp", "shortName": "CFP®資格審査試験", "fullName": "CFP®資格審査試験", "domain": "finance", "administrator": "NPO法人日本FP協会", "officialQuestionsUrl": "https://www.jafp.or.jp/aim/cfp/cfp_exam/mohan.shtml", "officialReuseTermsUrl": "https://www.jafp.or.jp/aim/cfp/cfp_exam/mohan.shtml", "status": "live", "reuseSummary": "2026年度第1・2回のリスクと保険100問と、第1回・金融資産運用設計14問を全肢解説付きで収録。", "attributionTemplate": "出典：NPO法人日本FP協会「CFP®資格審査試験」。解説は過去問AIの独自作成。", "remainingWork": ["金融資産運用設計の残り36問と他課目の補充"]},
   {"slug": "kokka-sogo-dai", "examCode": "kokka-sogo-dai", "shortName": "国家総合職（大卒程度）", "fullName": "国家公務員採用総合職試験（大卒程度・教養区分以外）", "domain": "legal", "administrator": "人事院", "officialQuestionsUrl": "https://www.jinji.go.jp/saiyo/siken/mondairei/mondairei_13.html", "officialReuseTermsUrl": "https://www.jinji.go.jp/saiyo/siken/mondairei/mondairei_13.html", "status": "live", "reuseSummary": "2026年度基礎能力試験の問11～16・18～20の9問を全肢解説・原図付きで部分収録。", "attributionTemplate": "出典：人事院「2026年度 総合職試験（大卒程度試験）教養区分以外 基礎能力試験」。解説は過去問AIの独自作成。", "remainingWork": ["基礎能力の未収録21問と専門試験等の補充"]},
-  {"slug": "boueki-c", "examCode": "boueki-c", "shortName": "貿易実務検定C級", "fullName": "貿易実務検定C級", "domain": "personal-services", "administrator": "日本貿易実務検定協会", "officialQuestionsUrl": "https://www.boujitsu.com/introduction/questionstrend/qt-c/c2", "officialReuseTermsUrl": "https://www.boujitsu.com/introduction/questionstrend/qt-c/c2", "status": "live", "reuseSummary": "公式出題例の貿易実務英語1・2から7問を全肢解説付きで部分収録。実施年度は未確認。", "attributionTemplate": "出典：日本貿易実務検定協会。解説は過去問AIの独自作成。", "remainingWork": ["貿易実務の語群選択10設問の補充"]},
-  {"slug": "service2", "examCode": "service2", "shortName": "サービス接遇検定2級", "fullName": "サービス接遇検定2級", "domain": "personal-services", "administrator": "公益財団法人実務技能検定協会", "officialQuestionsUrl": "https://jitsumu-ginou-kentei.jp/SV/example", "officialReuseTermsUrl": "https://jitsumu-ginou-kentei.jp/SV/example", "status": "live", "reuseSummary": "公式公開例題の択一3問を全肢解説付きで部分収録。実施年度は未確認。", "attributionTemplate": "出典：公益財団法人実務技能検定協会。解説は過去問AIの独自作成。", "remainingWork": ["2級の記述式例題2題の補充"]},
+  {"slug": "boueki-c", "examCode": "boueki-c", "shortName": "貿易実務検定C級", "fullName": "貿易実務検定C級", "domain": "personal-services", "administrator": "日本貿易実務検定協会", "officialQuestionsUrl": "https://www.boujitsu.com/introduction/questionstrend/qt-c/c2", "officialReuseTermsUrl": "https://www.boujitsu.com/introduction/questionstrend/qt-c/c2", "status": "live", "reuseSummary": "公式出題例の貿易実務英語1・2から7問を全肢解説付きで部分収録。", "attributionTemplate": "出典：日本貿易実務検定協会。解説は過去問AIの独自作成。", "remainingWork": ["貿易実務の語群選択10設問の補充"]},
+  {"slug": "service2", "examCode": "service2", "shortName": "サービス接遇検定2級", "fullName": "サービス接遇検定2級", "domain": "personal-services", "administrator": "公益財団法人実務技能検定協会", "officialQuestionsUrl": "https://jitsumu-ginou-kentei.jp/SV/example", "officialReuseTermsUrl": "https://jitsumu-ginou-kentei.jp/SV/example", "status": "live", "reuseSummary": "公式公開例題の択一3問を全肢解説付きで部分収録。", "attributionTemplate": "出典：公益財団法人実務技能検定協会。解説は過去問AIの独自作成。", "remainingWork": ["2級の記述式例題2題の補充"]},
   {
 
     slug: "apef3", examCode: "apef3", shortName: "仏検3級", fullName: "実用フランス語技能検定試験3級",
@@ -794,7 +794,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年1月・7月の公表過去問190原問を保存し、189原問を無料で回数制限なく演習できます。確認中の1月無線工学B B5は演習対象外です。原問の番号・図・語群を保持し、B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年1月・7月の公表過去問190原問を保存し、189原問を無料で回数制限なく演習できます。原問の番号・図・語群を保持し、B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級陸上無線技術士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
 
@@ -809,7 +809,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年5月・8月の公表過去問110原問を保存し、109原問を無料で回数制限なく演習できます。確認中の5月工学A17は演習対象外です。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年5月・8月の公表過去問110原問を保存し、109原問を無料で回数制限なく演習できます。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級アマチュア無線技士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
 
@@ -835,7 +835,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     slug: "amateur1", examCode: "amateur1", shortName: "第一級アマチュア無線技士", fullName: "第一級アマチュア無線技士試験",
     domain: "electrical", administrator: "公益財団法人日本無線協会",
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
-    reuseSummary: "2026年5月・8月・11月の工学・法規180原問を保存し、179原問を無料で回数制限なく演習できます。確認中の5月工学A19は演習対象外です。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年5月・8月・11月の工学・法規180原問を保存し、179原問を無料で回数制限なく演習できます。B問題は原問単位で5枠を個別採点します。法令は各実施回当時の内容です。",
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級アマチュア無線技士試験 公表過去問（日本語・非英語部分）。解説は過去問AI作成。",
     remainingWork: [],
 },
@@ -915,7 +915,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
 
-    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を保存し、このうち270原問を無料で回数制限なく演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問のうち70原問は選択式で演習でき、10原問は解説確認中のため保留です。英語の筆記・通信術（実技）は未収録です。法令は各実施回当時の内容です。",
+    reuseSummary: "2026年3月・9月の公表済み日本語筆記2回を収録。各回の無線工学の基礎・無線工学A・無線工学B・法規各25問、地理40問、計280原問を保存し、このうち270原問を無料で回数制限なく演習できます。A問題160原問・B問題40原問は原問番号と原問題画像を保持し、B問題は各5枠を個別採点します。地理80原問のうち70原問は選択式で演習できます。英語の筆記・通信術（実技）は未収録です。法令は各実施回当時の内容です。",
 
     attributionTemplate: "出典：公益財団法人日本無線協会 第一級総合無線通信士試験 ○年○月 無線工学の基礎・無線工学A・無線工学B・法規・地理 A/B問○（問題・正答）。原問題画像の切出しと解説は過去問AIが作成・加工。",
 
@@ -1097,7 +1097,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     shortName: "第二級海上特殊無線技士", fullName: "第二級海上特殊無線技士試験",
     domain: "electrical", administrator: "公益財団法人日本無線協会",
     officialQuestionsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", officialReuseTermsUrl: "https://www.nichimu.or.jp/kshiken/siken/index.html", status: "live",
-    reuseSummary: "日本無線協会が公表した2022年10月・2023年2月の旧筆記2回分、各回法規12問・無線工学12問の48原問を保存し、確認済み48原問を演習に収録。公式正答・全選択肢の独自解説・原図付きの過去問を無料で回数制限なく学習できます。現在のCBT例題、英語、独自問題は演習に含みません。法令は各試験当時の内容です。",
+    reuseSummary: "日本無線協会が公表した2022年10月・2023年2月の旧筆記2回分、各回法規12問・無線工学12問の48原問を収録。公式正答・全選択肢の独自解説・原図付きの過去問を無料で回数制限なく学習できます。現在のCBT例題、英語、独自問題は演習に含みません。法令は各試験当時の内容です。",
     attributionTemplate: "出典：公益財団法人日本無線協会 第二級海上特殊無線技士試験 ○年○月 法規・無線工学 問○（問題・正答）。解説は過去問AIが独自作成。",
     remainingWork: ["現行法令との違いを学習時に確認"],
 },
@@ -1138,7 +1138,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和7・6年度の午前各11問・午後各22問、計66原問を収録。択一60問は法務省の公式正答と全選択肢の独自解説を掲載。記述6問は公式問題に基づく独自解答例であり、法務省の公式解答ではありません。法務省の利用条件には第三者権利等の例外があります。",
+    reuseSummary: "令和7・6年度の午前各11問・午後各22問、計66原問を収録。択一60問は法務省の公式正答と全選択肢の独自解説を掲載。記述6問は公式問題に基づく独自解答例であり、法務省の公式解答ではありません。",
 
     attributionTemplate: "出典：法務省 令和○年度土地家屋調査士試験 午前・午後 第○問。解説・記述解答例は過去問AIが独自作成。",
 
@@ -1623,7 +1623,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2025年10月・2026年4月公表版各44問と、2026年10月公表版の労働生理10問を部分収録。計98問を公式問題・正答と照合。",
+    reuseSummary: "2025年10月・2026年4月公表版各44問と、2026年10月公表版の労働生理10問を部分収録。計98問。",
 
     attributionTemplate: "出典：安全衛生技術試験協会 令和8年4月公表 第一種衛生管理者免許試験",
 
@@ -1650,7 +1650,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "2025年10月・2026年4月公表版各30問と、2026年10月公表版の労働生理10問を部分収録。計70問を公式問題・正答と照合。",
+    reuseSummary: "2025年10月・2026年4月公表版各30問と、2026年10月公表版の労働生理10問を部分収録。計70問。",
 
     attributionTemplate: "出典：安全衛生技術試験協会 令和○年○月公表 第二種衛生管理者免許試験",
 
@@ -1677,7 +1677,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和7年度・令和8年度の択一式を公式問題PDF・正答PDFと照合して収録。日本技術士会に明示の転載条件はなく、衛生管理者と同様に出典を明記し、解説が独自作成で同会と無関係であることを各問に表示する。",
+    reuseSummary: "令和7年度・令和8年度の択一式を収録。日本技術士会に明示の転載条件はなく、衛生管理者と同様に出典を明記し、解説が独自作成で同会と無関係であることを各問に表示する。",
 
     attributionTemplate: "出典：公益社団法人日本技術士会 令和○年度技術士第二次試験 総合技術監理部門 必須科目 択一式 Ⅰ－1－○",
 
@@ -1708,7 +1708,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.mankan.org/kakomondai.html",
     officialReuseTermsUrl: "https://www.mankan.org/kakomondai.html",
     status: "live",
-    reuseSummary: "公式問題PDF・正答PDFと照合した問題を年度別に収録。出典を明記し、各問に過去問AIの独自解説を掲載。",
+    reuseSummary: "公式問題・正答を年度別に収録。出典を明記し、各問に過去問AIの独自解説を掲載。",
     attributionTemplate: "出典：令和○年度 マンション管理士試験 問○（公益財団法人マンション管理センター）",
     remainingWork: ["令和6年度問40（建築物省エネ法の増築届出基準）は公式正解の法的根拠に一次資料で到達できず保留", "令和8年度試験の公表後に追加を検討"],
 },
@@ -1732,7 +1732,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "第20回（令和7年度）・第19回（令和6年度）の全50問を公式問題PDF・正答PDFと照合して収録。日本貸金業協会に明示の転載条件はなく、衛生管理者・技術士総合技術監理部門と同様に出典を明記し、解説が独自作成で同協会と無関係であることを各問に表示する。",
+    reuseSummary: "第20回（令和7年度）・第19回（令和6年度）の全50問を収録。日本貸金業協会に明示の転載条件はなく、衛生管理者・技術士総合技術監理部門と同様に出典を明記し、解説が独自作成で同協会と無関係であることを各問に表示する。",
 
     attributionTemplate: "出典：一般社団法人日本貸金業協会 令和○年度（第○回）貸金業務取扱主任者資格試験問題（問題・正答）問○",
 
@@ -1749,7 +1749,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.jf-cmca.jp/contents/010_c_/shikenmondai.html",
     officialReuseTermsUrl: "https://www.jf-cmca.jp/contents/017_houtekijikou.html",
     status: "live",
-    reuseSummary: "2025・2026年度の第1次試験全7科目と2024年度の財務・会計、経営情報システム、計465原問・504解答単位・2314選択肢を公式問題・正答に照合。問題と正答の出典は試験実施団体、解説は当サイトの独自作成。",
+    reuseSummary: "2025・2026年度の第1次試験全7科目と2024年度の財務・会計、経営情報システム、計465原問・504解答単位・2314選択肢を収録。問題と正答の出典は試験実施団体、解説は当サイトの独自作成。",
     attributionTemplate: "出典：一般社団法人 日本中小企業診断士協会連合会 令和○年度 中小企業診断士 第1次試験 ○科目 問○（問題・正答）",
     remainingWork: ["2024年度の経済学・経済政策、企業経営理論、運営管理、経営法務、中小企業経営・中小企業政策の補充"],
 },
@@ -1763,7 +1763,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.sharosi-siken.or.jp/results/",
     officialReuseTermsUrl: "https://www.sharosi-siken.or.jp/results/",
     status: "live",
-    reuseSummary: "第58・57回の択一式130原問と、第56回（令和6年度）の労働基準法・労働安全衛生法全10原問を収録。択一式140原問・全700肢の解説、別掲載の選択式16原問・80空欄を演習できます。第56回は択一式70問中10問の部分収録で、基準日2024年4月12日の法令を確認しています。出典と試験時点を各問に表示し、解説は過去問AIの独自作成です。",
+    reuseSummary: "第58・57回の択一式130原問と、第56回（令和6年度）の労働基準法・労働安全衛生法全10原問を収録。択一式140原問・全700肢の解説、別掲載の選択式16原問・80空欄を演習できます。第56回は択一式70問中10問の部分収録で、基準日2024年4月12日の法令に基づきます。出典と試験時点を各問に表示し、解説は過去問AIの独自作成です。",
     attributionTemplate: "出典：全国社会保険労務士会連合会 試験センター 第○回（令和○年度）社会保険労務士試験 択一式・選択式（加工・解説）",
     remainingWork: ["未収録10原問（択一式のみ）の原典・正答・試験時点資料を確認", "第56回の労基・安衛に続く科目の原典・正答・試験時点資料を確認"],
   },
@@ -1942,7 +1942,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和8・7年度の法令・基礎・ガス技術から原本・正答・全肢解説を確認した問題を収録。問題と正答の出典は日本ガス機器検査協会、解説は独自作成。",
+    reuseSummary: "令和8・7年度の法令・基礎・ガス技術の問題を全肢解説付きで収録。問題と正答の出典は日本ガス機器検査協会、解説は独自作成。",
 
     attributionTemplate: "出典：一般財団法人日本ガス機器検査協会 ガス主任技術者試験（甲種、年度・科目・問番号）",
 
@@ -1961,7 +1961,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和8・7年度の法令・基礎・ガス技術から原本・正答・全肢解説を確認した問題を収録。問題と正答の出典は日本ガス機器検査協会、解説は独自作成。",
+    reuseSummary: "令和8・7年度の法令・基礎・ガス技術の問題を全肢解説付きで収録。問題と正答の出典は日本ガス機器検査協会、解説は独自作成。",
 
     attributionTemplate: "出典：一般財団法人日本ガス機器検査協会 ガス主任技術者試験（乙種、年度・科目・問番号）",
 
@@ -1980,7 +1980,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和8・7年度の法令・基礎・ガス技術から原本・正答・全肢解説を確認した問題を収録。問題と正答の出典は日本ガス機器検査協会、解説は独自作成。",
+    reuseSummary: "令和8・7年度の法令・基礎・ガス技術の問題を全肢解説付きで収録。問題と正答の出典は日本ガス機器検査協会、解説は独自作成。",
 
     attributionTemplate: "出典：一般財団法人日本ガス機器検査協会 ガス主任技術者試験（丙種、年度・科目・問番号）",
 
@@ -1997,7 +1997,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07b_01.pdf",
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html",
     status: "live",
-    reuseSummary: "第71・72回（2025・2026年実施）の午前・午後から、原文・公式正答・全五肢の学習用解説と照合した115原問を部分収録。必要な公式原図も掲載しています。残りの未収録原問は出題対象外で、最新2回の全問は未完備です。解説は独自作成です。",
+    reuseSummary: "第71・72回（2025・2026年実施）の午前・午後から115原問を部分収録。必要な公式原図も掲載しています。解説は独自作成です。",
     remainingWork: ["第71回午後と第72回午前・午後の残問", "第68回の午後の補充", "第71・72回の午前・午後の残問"],
 },
   {
@@ -2010,7 +2010,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-06b_01.pdf",
     officialReuseTermsUrl: "https://www.mhlw.go.jp/chosakuken/index.html",
     status: "live",
-    reuseSummary: "第77・78回（2025・2026年実施）の午前・午後から、原文・公式正答・全五肢解説・必要図版を照合した398原問を収録。第77回は午前100・午後100問、第78回は午前98・午後100問です。第76回（2024年）の午前100問、第75・74回（2023・2022年）の午前各10問も収録しています。第78回午前23は公式に採点除外、午前15は公式別冊図が省略されているため出題対象に含めていません。解説は独自作成です。",
+    reuseSummary: "第77・78回（2025・2026年実施）の午前・午後から398原問を全五肢解説・必要図版付きで収録。第77回は午前100・午後100問、第78回は午前98・午後100問です。第76回（2024年）の午前100問、第75・74回（2023・2022年）の午前各10問も収録しています。第78回午前23は公式に採点除外、午前15は公式別冊図が省略されているため出題対象に含めていません。解説は独自作成です。",
     remainingWork: ["第78回午前15の正規図版取得", "採点除外の第78回午前23は公式通知と原文を別保存"],
 },
   {
@@ -2025,7 +2025,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "第52〜54回の筆記各55問、計165問・660肢解説と原図を保存。第52回は2025年、第53・54回は2026年実施。公式PDFの問題・正答を照合し、独自解説付きで収録しています。",
+    reuseSummary: "第52〜54回の筆記各55問、計165問・660肢解説と原図を保存。第52回は2025年、第53・54回は2026年実施。公式PDFの問題・正答を独自解説付きで収録しています。",
 
     attributionTemplate: "出典：公益財団法人理容師美容師試験研修センター 第○回理容師筆記試験 問○（問題・正答）。解説は独自作成。",
 
@@ -2149,7 +2149,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     officialReuseTermsUrl: "https://www.jmbsc.or.jp/jp/examination/examination-7.html", status: "live",
 
-    reuseSummary: "第65・66回の学科60問・全肢解説、実技18問・237回答欄を収録。実技は公式解答例・作図との手動照合です。",
+    reuseSummary: "第65・66回の学科60問・全肢解説、実技18問・237回答欄を収録。実技は公式解答例・作図と見比べて自己採点します。",
 
     attributionTemplate: "出典：一般財団法人 気象業務支援センター 気象予報士試験問題・解答例。画像化・表記整理、解説は過去問AI作成。",
 
@@ -2579,7 +2579,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "ready-to-ingest",
 
-    reuseSummary: "令和8・7年度の両種の公式問題16本・正答4本を取得。第一種は両年度各132原問が揃い、第二種令和8年度74原問・令和7年度75原問と合わせ413原問・5,920肢解説を収録。多肢択一式34原問の438空欄を原問数に加算していません。添付正誤票・全員正解指定を反映。残りは第二種令和8年度化学問9の内容保留1原問で、全414原問完成ではありません。",
+    reuseSummary: "令和8・7年度の両種の公式問題16本・正答4本を取得。第一種は両年度各132原問が揃い、第二種令和8年度74原問・令和7年度75原問と合わせ413原問・5,920肢解説を収録。添付正誤票・全員正解指定を反映。",
 
     attributionTemplate: "出典：公益財団法人原子力安全技術センター 令和○年度 第○種放射線取扱主任者試験（科目・問番号）。問題・正答は公式PDF、解説は独自作成。",
 
@@ -2615,7 +2615,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
 
     status: "live",
 
-    reuseSummary: "令和7・6年度80問を収録。公式公表問題・正答を出典とし、法令・保安管理技術の選択式と学識の記述式を学習できます。記述答案は公式解答例と手動で照合し、自動採点しません。",
+    reuseSummary: "令和7・6年度80問を収録。公式公表問題・正答を出典とし、法令・保安管理技術の選択式と学識の記述式を学習できます。記述答案は公式解答例と見比べて自己採点します。",
 
     attributionTemplate: "出典：高圧ガス保安協会 令和○年度 第一種冷凍機械 ○科目 問○。解説は過去問AI独自作成。法令は出題時点。",
 
@@ -2814,7 +2814,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialQuestionsUrl: "https://www.moj.go.jp/shikaku_saiyo_index3.html",
     officialReuseTermsUrl: "https://www.moj.go.jp/hisho06_00280.html",
     status: "live",
-    reuseSummary: "令和8・7年度の午前・午後の択一139問を保存。令和7年度午後第33問は公式に全員正解のため通常採点から除外。全選択肢の独自解説に差し替え、バッチ1の固定台帳どおり129問を演習できます。第3回レビュー時点の保留10問は公開・採点から除外したままです。",
+    reuseSummary: "令和8・7年度の午前・午後の択一139問を保存。令和7年度午後第33問は公式に全員正解のため通常採点から除外。全選択肢の独自解説付きで129問を演習できます。",
     attributionTemplate: "出典：法務省 令和○年度司法書士試験 午前・午後 第○問。解説は過去問AIが独自作成。",
     remainingWork: ["バッチ1対象外の保留10問の公開範囲を別途判断", "令和7年度の公式法令基準日の確認（問題PDFは403で取得不能）", "公式PDFと問題文・図表の公開前最終照合", "独立レビューのFAIL指摘への修正内容の再レビュー合格", "指定の質問検証・型検査・関連テストの完了"],
 },
@@ -3303,14 +3303,14 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
   {"slug":"kyusui","examCode":"kyusui","shortName":"給水装置工事主任技術者","fullName":"給水装置工事主任技術者","domain":"construction","administrator":"給水工事技術振興財団","officialQuestionsUrl":"https://www.kyuukou.or.jp/shiken/jyuken-kakomon.html","officialReuseTermsUrl":"https://www.kyuukou.or.jp/shiken/jyuken-kakomon.html","status":"live","reuseSummary":"2025・2026年度の学科と2024年度の学科試験2を収録。通常演習139問。2025年問18は公式全員正解のため通常採点対象外です。","remainingWork":[]},
   {"slug":"biru-kan","examCode":"biru-kan","shortName":"建築物環境衛生管理技術者","fullName":"建築物環境衛生管理技術者","domain":"construction","administrator":"日本建築衛生管理教育センター","officialQuestionsUrl":"https://www.jahmec.or.jp/kokka/","officialReuseTermsUrl":"https://www.jahmec.or.jp/kokka/","status":"live","reuseSummary":"第54〜56回（2024〜2026年度）540問。公式問題・公式正答・全肢解説・必要図を収録しています。","remainingWork":[]},
   {"slug":"gijutsushi1-kikai","examCode":"gijutsushi1-kikai","shortName":"技術士第一次試験・機械部門","fullName":"技術士第一次試験・機械部門","domain":"construction","administrator":"日本技術士会","officialQuestionsUrl":"https://www.engineer.or.jp/c_categories/index02021.html","officialReuseTermsUrl":"https://www.engineer.or.jp/c_categories/index02021.html","status":"live","reuseSummary":"2023年度の機械専門35問と、2024・2025年度の基礎・適性・機械専門158問を演習できます。","remainingWork":[]},
-  {"slug":"hoshasen-1","examCode":"hoshasen-1","shortName":"第一種放射線取扱主任者","fullName":"第一種放射線取扱主任者","domain":"safety","administrator":"原子力安全技術センター","officialQuestionsUrl":"https://www.nustec.or.jp/syunin/","officialReuseTermsUrl":"https://www.nustec.or.jp/syunin/","status":"live","reuseSummary":"2025・2026年の受入済み原問を解答欄単位で演習。複数の解答欄を含む原問は全文を保持して欄ごとに表示します。公式全員正解1欄は通常採点対象外。","remainingWork":[]},
-  {"slug":"hoshasen-2","examCode":"hoshasen-2","shortName":"第二種放射線取扱主任者","fullName":"第二種放射線取扱主任者","domain":"safety","administrator":"原子力安全技術センター","officialQuestionsUrl":"https://www.nustec.or.jp/syunin/","officialReuseTermsUrl":"https://www.nustec.or.jp/syunin/","status":"live","reuseSummary":"2025・2026年の受入済み原問を解答欄単位で演習。根拠不足の2026年化学問9は保留のまま公開しません。","remainingWork":[]},
-  {"slug":"khk-kikai-kou","examCode":"khk-kikai-kou","shortName":"高圧ガス製造保安責任者 甲種機械","fullName":"高圧ガス製造保安責任者 甲種機械","domain":"safety","administrator":"高圧ガス保安協会","officialQuestionsUrl":"https://www.khk.or.jp/qualification/","officialReuseTermsUrl":"https://www.khk.or.jp/qualification/","status":"live","reuseSummary":"2024・2025年度80問。法令・保安管理技術は選択式、学識10問は公式解答例との手動照合です。記述答案は自動採点しません。","remainingWork":[]},
+  {"slug":"hoshasen-1","examCode":"hoshasen-1","shortName":"第一種放射線取扱主任者","fullName":"第一種放射線取扱主任者","domain":"safety","administrator":"原子力安全技術センター","officialQuestionsUrl":"https://www.nustec.or.jp/syunin/","officialReuseTermsUrl":"https://www.nustec.or.jp/syunin/","status":"live","reuseSummary":"2025・2026年の原問を解答欄単位で演習。複数の解答欄を含む原問は全文を保持して欄ごとに表示します。公式全員正解1欄は通常採点対象外。","remainingWork":[]},
+  {"slug":"hoshasen-2","examCode":"hoshasen-2","shortName":"第二種放射線取扱主任者","fullName":"第二種放射線取扱主任者","domain":"safety","administrator":"原子力安全技術センター","officialQuestionsUrl":"https://www.nustec.or.jp/syunin/","officialReuseTermsUrl":"https://www.nustec.or.jp/syunin/","status":"live","reuseSummary":"2025・2026年の原問を解答欄単位で演習。","remainingWork":[]},
+  {"slug":"khk-kikai-kou","examCode":"khk-kikai-kou","shortName":"高圧ガス製造保安責任者 甲種機械","fullName":"高圧ガス製造保安責任者 甲種機械","domain":"safety","administrator":"高圧ガス保安協会","officialQuestionsUrl":"https://www.khk.or.jp/qualification/","officialReuseTermsUrl":"https://www.khk.or.jp/qualification/","status":"live","reuseSummary":"2024・2025年度80問。法令・保安管理技術は選択式、学識10問は公式解答例と見比べて自己採点します。記述答案は自動採点しません。","remainingWork":[]},
   {"slug":"khk-kikai-otsu","examCode":"khk-kikai-otsu","shortName":"高圧ガス製造保安責任者 乙種機械","fullName":"高圧ガス製造保安責任者 乙種機械","domain":"safety","administrator":"高圧ガス保安協会","officialQuestionsUrl":"https://www.khk.or.jp/qualification/","officialReuseTermsUrl":"https://www.khk.or.jp/qualification/","status":"live","reuseSummary":"2024・2025年度100問。公式正答・全肢解説・必要図を収録。","remainingWork":[]},
   {"slug":"energy-kanri","examCode":"energy-kanri","shortName":"エネルギー管理士","fullName":"エネルギー管理士","domain":"electrical","administrator":"省エネルギーセンター","officialQuestionsUrl":"https://www.eccj.or.jp/mgr1/test_past/","officialReuseTermsUrl":"https://www.eccj.or.jp/mgr1/test_past/","status":"live","reuseSummary":"第47・48回62原問・842公式解答欄を保存し、837設問を演習できます。順序不問4ペアは各1設問、全員正解1欄は通常採点対象外。","remainingWork":[]},
   {"slug":"reform-mgr","examCode":"reform-mgr","shortName":"マンションリフォームマネジャー","fullName":"マンションリフォームマネジャー","domain":"construction","administrator":"住宅リフォーム・紛争処理支援センター","officialQuestionsUrl":"https://www.chord.or.jp/","officialReuseTermsUrl":"https://www.chord.or.jp/","status":"live","reuseSummary":"2025・2026年度の学科100問を収録。設計製図試験は対象外。","remainingWork":[]},
   {"slug":"shohi-sodan","examCode":"shohi-sodan","shortName":"消費生活相談員","fullName":"消費生活相談員","domain":"legal","administrator":"国民生活センター","officialQuestionsUrl":"https://www.kokusen.go.jp/","officialReuseTermsUrl":"https://www.kokusen.go.jp/","status":"live","reuseSummary":"2022〜2025年度のマークシートを収録。原問番号・小問番号は出典に表示します。","remainingWork":[]},
-  {"slug":"biyoshi","examCode":"biyoshi","shortName":"美容師","fullName":"美容師","domain":"personal-services","administrator":"理容師美容師試験研修センター","officialQuestionsUrl":"https://www.rbc.or.jp/exam/past_question/","officialReuseTermsUrl":"https://www.rbc.or.jp/exam/past_question/","status":"live","reuseSummary":"第53・54回各53問、106問を演習できます。図等の確認待ち4原問は保留のまま。","remainingWork":[]},
+  {"slug":"biyoshi","examCode":"biyoshi","shortName":"美容師","fullName":"美容師","domain":"personal-services","administrator":"理容師美容師試験研修センター","officialQuestionsUrl":"https://www.rbc.or.jp/exam/past_question/","officialReuseTermsUrl":"https://www.rbc.or.jp/exam/past_question/","status":"live","reuseSummary":"第53・54回各53問、106問を演習できます。","remainingWork":[]},
   {"slug":"kikenbutsu-otsu1","examCode":"kikenbutsu-otsu1","shortName":"危険物取扱者 乙種第1類","fullName":"危険物取扱者 乙種第1類","domain":"safety","administrator":"消防試験研究センター","officialQuestionsUrl":"https://www.shoubo-shiken.or.jp/","officialReuseTermsUrl":"https://www.shoubo-shiken.or.jp/","status":"live","reuseSummary":"公式公開の抜粋10問のみ。特定回の全問や2回分の全問を収録したものではありません。","remainingWork":[]},
   {"slug":"kikenbutsu-otsu2","examCode":"kikenbutsu-otsu2","shortName":"危険物取扱者 乙種第2類","fullName":"危険物取扱者 乙種第2類","domain":"safety","administrator":"消防試験研究センター","officialQuestionsUrl":"https://www.shoubo-shiken.or.jp/","officialReuseTermsUrl":"https://www.shoubo-shiken.or.jp/","status":"live","reuseSummary":"公式公開の抜粋10問のみ。特定回の全問や2回分の全問を収録したものではありません。","remainingWork":[]},
   {"slug":"kikenbutsu-otsu6","examCode":"kikenbutsu-otsu6","shortName":"危険物取扱者 乙種第6類","fullName":"危険物取扱者 乙種第6類","domain":"safety","administrator":"消防試験研究センター","officialQuestionsUrl":"https://www.shoubo-shiken.or.jp/","officialReuseTermsUrl":"https://www.shoubo-shiken.or.jp/","status":"live","reuseSummary":"公式公開の抜粋10問のみ。特定回の全問や2回分の全問を収録したものではありません。","remainingWork":[]},
@@ -3562,7 +3562,7 @@ export const QUALIFICATION_CATALOG: readonly QualificationCatalogEntry[] = [
     officialReuseTermsUrl: "https://zenkoukyo.or.jp/index_kentei/exam_result/",
     status: "live",
     stagingDataPath: "data/questions/zenkou-pc",
-    reuseSummary: "第51回の1級筆記全20大問と、同回2〜3級および第49・50回1〜3級の筆記を部分収録。公式問題・解答と図版を照合。",
+    reuseSummary: "第51回の1級筆記全20大問と、同回2〜3級および第49・50回1〜3級の筆記を部分収録。公式問題・解答と図版を掲載。",
     attributionTemplate: "出典：公益社団法人全国工業高等学校長協会。解説は過去問AIの独自作成。",
     remainingWork: [],
   },

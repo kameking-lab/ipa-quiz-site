@@ -46,7 +46,7 @@ test("footer links remain above the fixed mobile nav", async ({ page }) => {
   const nav = page.locator(bottomNav);
   const footer = page.locator("footer");
   await footer.locator("summary").filter({ hasText: /^サイトマップ・運営情報$/ }).click();
-  const footerLink = footer.getByRole("link", { name: "公式問題の著作権・出典", exact: true });
+  const footerLink = footer.getByRole("link", { name: "運営者情報・特商法", exact: true });
   await expect(nav).toBeVisible();
   await expect(footerLink).toBeVisible();
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));

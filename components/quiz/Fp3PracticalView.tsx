@@ -31,7 +31,7 @@ function Fp3PracticalViewBody({edition,data,q,source}:{edition:string;data:Omit<
         <div className="mt-5 space-y-3">
           {(["ア", "イ", "ウ"] as const).map((key, index) => <div key={key} className={`rounded-xl border p-4 ${index + 1 === q.answer ? "border-emerald-500/50 bg-emerald-50/70 dark:bg-emerald-950/20" : "border-border bg-muted/30"}`}><p className="font-semibold">{index + 1}. {index + 1 === q.answer ? "正解" : "誤り"}</p><p className="mt-1 leading-relaxed text-muted-foreground">{q.choiceExplanations[key]}</p></div>)}
         </div>
-        <p className="mt-3 text-xs text-muted-foreground">正答番号は日本FP協会の公式模範解答と照合しています。</p>
+        <p className="mt-3 text-xs text-muted-foreground">正答番号は日本FP協会の公式模範解答に基づきます。</p>
       </details>
       <div className="mt-6 flex flex-wrap gap-4 text-sm"><a href={sourcePdfPage} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary underline">公式問題PDF <ExternalLink className="h-3 w-3" /></a><a href={source.answer} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-primary underline">公式模範解答PDF <ExternalLink className="h-3 w-3" /></a></div>
       <nav aria-label="問題を移動" className="mt-8 flex items-center justify-between gap-3 border-t border-border pt-6 text-sm">

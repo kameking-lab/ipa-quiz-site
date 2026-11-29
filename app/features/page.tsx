@@ -9,7 +9,7 @@ import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 
 const FEATURES_TITLE = "機能特集 — 質問・論述の見直し・模試";
 const FEATURES_DESCRIPTION =
-  "過去問の解説、業種別の練習答案、論述の見直し、模試、学習計画の使い方を紹介します。AIの提供状態と利用条件は各機能の画面で確認できます。";
+  "過去問の解説、業種別の練習答案、論述の見直し、模試、学習計画の使い方を紹介します。";
 
 // Page-specific OG card. The /api/og route reserves a "feature" type style for
 // this page; without an explicit images entry the openGraph override would drop

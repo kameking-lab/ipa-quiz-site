@@ -244,7 +244,6 @@ export default function RootLayout({
                       <li><Link prefetch={false} href="/about" className="block py-2.5 hover:text-foreground">プロジェクトについて</Link></li>
                       <li><Link prefetch={false} href="/stats" className="block py-2.5 hover:text-foreground">公開ダッシュボード</Link></li>
                       <li><Link prefetch={false} href="/transparency" className="block py-2.5 hover:text-foreground">透明性レポート</Link></li>
-                      <li><Link prefetch={false} href="/transparency#static-explanations" className="block py-2.5 hover:text-foreground">静的解説の確認方針</Link></li>
                       <li><Link prefetch={false} href="/license" className="block py-2.5 hover:text-foreground">コンテンツ方針</Link></li>
                       <li><Link prefetch={false} href="/operator" className="block py-2.5 hover:text-foreground">運営者情報</Link></li>
                       <li><Link prefetch={false} href="/updates" className="block py-2.5 hover:text-foreground">更新履歴</Link></li>
@@ -270,7 +269,6 @@ export default function RootLayout({
                       <li><Link prefetch={false} href="/privacy" className="block py-2.5 hover:text-foreground">プライバシーポリシー</Link></li>
                       <li><NativeAdPrivacy /></li>
                       <li><Link prefetch={false} href="/operator" className="block py-2.5 hover:text-foreground">運営者情報・特商法</Link></li>
-                      <li><Link prefetch={false} href="/about#attribution" className="block py-2.5 hover:text-foreground">公式問題の著作権・出典</Link></li>
                     </ul>
                   </nav>
                 </div>

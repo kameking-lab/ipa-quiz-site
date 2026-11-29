@@ -325,8 +325,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             {examLabel(post.exam)} の過去問で実戦演習する
           </h2>
           <p className="mb-3 leading-relaxed">
-            記事の内容を問題と解説で確認しましょう。AI機能の利用枠と提供状態は
-            <Link href="/billing" className="underline">料金・利用条件</Link>と各機能画面で確認できます。
+            記事の内容を問題と解説で確認しましょう。
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link
@@ -359,8 +358,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
             過去問AI で各試験区分の対策を始める
           </h2>
           <p className="mb-3 leading-relaxed">
-            公開済みの問題と解説を資格別に確認し、演習できます。AI機能の利用枠と提供状態は
-            <Link href="/billing" className="underline">料金・利用条件</Link>と各機能画面で確認してください。
+            公開済みの問題と解説を資格別に演習できます。
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link
