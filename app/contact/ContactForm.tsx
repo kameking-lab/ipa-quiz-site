@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { CheckCircle2, AlertCircle, Send } from "lucide-react";
+import { CheckCircle2, AlertCircle, Loader2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { cn } from "@/lib/utils";
@@ -92,7 +92,7 @@ export function ContactForm({ initialCategory = "improvement" }: { initialCatego
         className="rounded-2xl border border-emerald-200 bg-emerald-50 p-5 text-sm dark:border-emerald-900/60 dark:bg-emerald-950/30"
       >
         <div className="mb-2 flex items-center gap-2 text-emerald-700 dark:text-emerald-300">
-          <CheckCircle2 className="h-5 w-5" />
+          <CheckCircle2 aria-hidden="true" className="k-check-draw h-5 w-5" />
           <span className="font-semibold">お問い合わせを受け付けました</span>
         </div>
         <p className="text-zinc-700 dark:text-zinc-300">
@@ -231,7 +231,11 @@ export function ContactForm({ initialCategory = "improvement" }: { initialCatego
         <div
           id="contact-error"
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
+          className={cn(
+            "flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-sm font-medium text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300",
+            // A field error already shakes the field itself.
+            !invalidField && "k-shake",
+          )}
         >
           <AlertCircle className="mt-0.5 h-4 w-4 flex-shrink-0" aria-hidden="true" />
           <span>{error}</span>
@@ -248,7 +252,7 @@ export function ContactForm({ initialCategory = "improvement" }: { initialCatego
       )}
 
       <Button type="submit" variant="primary" disabled={status === "sending"} className="w-full sm:w-auto">
-        <Send className="h-4 w-4" />
+        {status === "sending" ? <Loader2 aria-hidden="true" className="h-4 w-4 motion-safe:animate-spin" /> : <Send aria-hidden="true" className="h-4 w-4" />}
         {status === "sending" ? "送信中..." : "送信する"}
       </Button>
     </form>

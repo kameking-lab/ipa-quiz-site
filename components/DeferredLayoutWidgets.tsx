@@ -30,6 +30,10 @@ const CloudSyncAutoSync = dynamic(
   () => import("@/components/sync/CloudSyncAutoSync").then((m) => m.CloudSyncAutoSync),
   { ssr: false },
 );
+const Toaster = dynamic(
+  () => import("@/components/ui/Toaster").then((m) => m.Toaster),
+  { ssr: false },
+);
 
 export function DeferredLayoutWidgets() {
   const [ready, setReady] = useState(false);
@@ -69,6 +73,7 @@ export function DeferredLayoutWidgets() {
       <OfflineIndicator />
       <CloudSyncAutoSync />
       <PetCloudSync />
+      <Toaster />
     </>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ThumbsUp, AlertCircle, Flag, Check } from "lucide-react";
+import { ThumbsUp, AlertCircle, Flag, Check, Loader2 } from "lucide-react";
 
 import { readQuestionReportContext, questionReportContextLines, type QuestionReportContext } from "@/lib/feedback/question-report-context";
 import { LS_KEYS } from "@/lib/storage/keys";
@@ -127,7 +127,7 @@ function QuestionFeedbackForm({ questionId, context }: { questionId: string; con
         role="status"
         className={`inline-flex items-center gap-2 rounded-xl border px-3 py-2 text-sm ${meta.ring} ${meta.tone}`}
       >
-        <Check className="h-4 w-4" />
+        <Check aria-hidden="true" className="k-check-draw h-4 w-4 shrink-0" />
         <span>{meta.ack}<span className="mt-1 block break-all text-xs">運営の受付先に送信しました。受付番号: {receiptId}</span></span>
       </div>
     );
@@ -148,7 +148,7 @@ function QuestionFeedbackForm({ questionId, context }: { questionId: string; con
               type="button"
               onClick={() => onPick(r)}
               disabled={busy || (submitted !== null && submitted !== r)}
-              className={`inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${meta.ring} ${meta.tone} disabled:opacity-50`}
+              className={`k-press inline-flex min-h-11 items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition ${meta.ring} ${meta.tone} disabled:opacity-50`}
             >
               <Icon className="h-3.5 w-3.5" />
               {meta.label}
@@ -156,7 +156,7 @@ function QuestionFeedbackForm({ questionId, context }: { questionId: string; con
           );
         })}
       </div>
-      {error && <p role="alert" className="mt-2 text-sm text-rose-700 dark:text-rose-300">{error}</p>}
+      {error && <p role="alert" className="k-shake mt-2 text-sm text-rose-700 dark:text-rose-300">{error}</p>}
 
       {showCommentBox && submitted && submitted !== "helpful" && (
         <div className="mt-3 space-y-2">
@@ -189,8 +189,9 @@ function QuestionFeedbackForm({ questionId, context }: { questionId: string; con
               type="button"
               onClick={() => void onSubmitWithComment()}
               disabled={busy}
-              className="inline-flex min-h-11 items-center justify-center rounded-xl bg-foreground px-3 py-1.5 text-xs font-semibold text-background transition hover:bg-foreground/85 disabled:opacity-50"
+              className="k-press inline-flex min-h-11 items-center justify-center gap-1.5 rounded-xl bg-foreground px-3 py-1.5 text-xs font-semibold text-background transition hover:bg-foreground/85 disabled:opacity-50"
             >
+              {busy && <Loader2 aria-hidden="true" className="size-3.5 motion-safe:animate-spin" />}
               送信
             </button>
             <button
