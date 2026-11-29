@@ -19,6 +19,9 @@ async function fixtures(page: Page, plan?: PacePlan, correct = 0, returning = fa
   await page.route("**/api/exam-schedule/ip", r => r.fulfill({ json: { exam: "ip", source: "tsugino", sessions: [{ id: "cbt", label: "随時受験", scheduleStatus: "ondemand", examDate: null, examDateEnd: null, applicationStart: null, applicationDeadline: null, resultDate: null, sourceUrl: "https://www.ipa.go.jp/shiken/", qualificationId: "ip", verifiedDate: today, examPhaseWindows: [] }] } }));
   await page.route("**/api/home/resume?**", r => r.fulfill({ json: { exam: "ip", name: "ITパスポート", href: "/quiz?mode=year&exam=ip&year=2026&season=spring&session=am", caption: "2026年度 · 問1" } }));
   await page.addInitScript(({ keys, value, count, returning, catalog, recent }) => {
+    // Init scripts also run in every child frame. A same-origin iframe added later
+    // (an ad slot, for example) must not wipe the plan the test has just saved.
+    if (window !== window.top) return;
     localStorage.removeItem(keys.pacePlans); localStorage.removeItem(keys.history); localStorage.removeItem(keys.lastQuestion);
     if (value) localStorage.setItem(keys.pacePlans, JSON.stringify([value]));
     const entries = catalog.slice(0, count).map(q => ({ id: q.id, selected: "ア", correct: true, at: Date.parse("2026-11-16T12:00:00+09:00") }));
@@ -369,13 +372,6 @@ for (const width of [390, 1280]) {
       await expect(rows).toHaveCount(0);
     });
     test("④ create: choose day, save, return to pace card", async ({ page }) => {
-      // Temporary CI diagnostics (k30top): printed only when this test fails.
-      const trail: string[] = [];
-      page.on("framenavigated", frame => { if (frame === page.mainFrame()) trail.push(`nav ${frame.url()}`); });
-      page.on("console", message => { if (message.type() === "error") trail.push(`console ${message.text().slice(0, 160)}`); });
-      page.on("requestfailed", request => trail.push(`failed ${request.url().slice(0, 120)}`));
-      page.on("request", request => { if (!/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(request.url())) trail.push(`external ${request.url().slice(0, 120)}`); });
-      try {
       await fixtures(page, undefined, 0, true); await page.goto("/");
       await expect(page.getByRole("heading", { name: "最近解いた資格" })).toHaveCount(0);
       await page.getByRole("button", { name: "学習計画を作る", exact: true }).click();
@@ -387,17 +383,6 @@ for (const width of [390, 1280]) {
       await page.getByRole("button", { name: "この計画で始める" }).click();
       await expect(page.getByRole("link", { name: /^問題を解く$/ })).toBeVisible();
       expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!)[0].examDate, LS_KEYS.pacePlans)).toBe("2026-12-20");
-      } catch (error) {
-        const state = await page.evaluate(key => ({
-          url: location.href, plans: localStorage.getItem(key), home: document.querySelector("#today")?.getAttribute("data-home-state"),
-          view: document.querySelector("[data-pace-view]")?.getAttribute("data-pace-view"), dialogs: document.querySelectorAll('[role="dialog"]').length,
-          ads: !!document.getElementById("web-auto-ads-script") || !!document.querySelector('script[src*="googlesyndication"]'),
-          html: document.documentElement.className, now: new Date().toISOString(),
-          text: (document.querySelector("main")?.textContent ?? "").replace(/\s+/g, " ").slice(0, 400),
-        }), LS_KEYS.pacePlans).catch(e => ({ evaluateError: String(e) }));
-        throw new Error(`[k30-diag] ${JSON.stringify({ state, trail: trail.slice(-60) })}
-${String(error)}`);
-      }
     });
     test("⑤ new: search and three picks, three bottom tabs", async ({ page }) => {
       await fixtures(page); await page.goto("/");
@@ -491,7 +476,7 @@ ${String(error)}`);
         return r.fulfill({ json: { question: { id: library[0].id, number: 1, text: "テスト用の問い", images: [], correctChoice: 3, choiceCount: 4, answerAuthority: "official", explanation: "テスト用の解説" },
           access: { kind: "guest", remaining: 9, freeDaily: 10, resetAt: "2026-11-18T00:00:00+09:00", retryAfter: null } } });
       });
-      await page.addInitScript(({ key, p }) => localStorage.setItem(key, JSON.stringify([p])), { key: LS_KEYS.pacePlans, p });
+      await page.addInitScript(({ key, p }) => { if (window === window.top) localStorage.setItem(key, JSON.stringify([p])); }, { key: LS_KEYS.pacePlans, p });
       await page.goto("/quiz/today?plan=library-today");
       await page.getByRole("radio", { name: /^選択肢 3:/ }).click();
       await expect(page.getByRole("heading", { name: "正解", exact: true })).toBeVisible();

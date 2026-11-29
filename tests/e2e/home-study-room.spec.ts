@@ -29,6 +29,8 @@ async function setup(page: Page, state: State, exams: StudyPresenceTodayCount[])
   await page.clock.setFixedTime(measuredAt);
   await page.addInitScript(({ keys, plan, returning, answeredAt }) => {
     Object.defineProperty(navigator, "webdriver", { get: () => false });
+    // Child frames run init scripts too; only the page itself seeds storage.
+    if (window !== window.top) return;
     if (plan) localStorage.setItem(keys.pacePlans, JSON.stringify([plan]));
     if (returning) localStorage.setItem(keys.lastQuestion, JSON.stringify({ exam: "ip", year: 2026, season: "spring", session: "am", qNumber: 1, answeredAt }));
   }, { keys: LS_KEYS, plan, returning: state === "returning", answeredAt: measuredAt.getTime() - 3_600_000 });
