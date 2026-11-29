@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 test("FP2 shows ten academic sessions and preserves the publication labels", async ({ page }) => {
   await page.goto("/fp2");

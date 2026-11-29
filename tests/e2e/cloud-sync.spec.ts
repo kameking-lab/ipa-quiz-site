@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // Cloud sync is opt-in. The CI environment has no DATABASE_URL and the default
 // storageState is signed-out, so these tests verify the LocalStorage-first
@@ -12,6 +12,7 @@ test.describe("cloud sync: opt-in, non-intrusive", () => {
     const historyKey = "ipa-quiz:history:v1";
     const local = { id: "local", at: 2000, correct: false, selected: "ア" };
     await page.addInitScript(({ key, entry }) => {
+      if (window !== window.top) return;
       localStorage.setItem(key, JSON.stringify({ entries: [entry], starredIds: ["keep"] }));
     }, { key: historyKey, entry: local });
     await page.route("**/api/auth/session", route => route.fulfill({ json: { user: { id: "sync-test" } } }));

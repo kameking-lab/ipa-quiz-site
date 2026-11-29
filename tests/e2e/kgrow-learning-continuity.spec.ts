@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import { generateStudyPlan } from "../../lib/study-plan/generator";
 import { LS_KEYS } from "../../lib/storage/keys";
 
@@ -62,7 +62,7 @@ test("mobile: a saved legacy plan preserves daily progress and its result URL", 
   page.on("request", (request) => { if (/\/api\/(copilot|generate|ai)/.test(request.url())) aiRequests.push(request.url()); });
   const examDate = new Date(Date.now() + 28 * 86400_000).toISOString().slice(0, 10);
   const plan = generateStudyPlan({ exam: "ap", examDate, level: "foundation", weekdayMinutes: 60, weekendMinutes: 180, weakCategories: [] });
-  await page.addInitScript(({ key, plan }) => localStorage.setItem(key, JSON.stringify([plan])), { key: LS_KEYS.studyPlans, plan });
+  await page.addInitScript(({ key, plan }) => { if (window === window.top) localStorage.setItem(key, JSON.stringify([plan])); }, { key: LS_KEYS.studyPlans, plan });
   const resultUrl = `/study-plan/result/${plan.id}`;
   await page.goto(resultUrl);
   const saved = { id: plan.id, key: plan.daily[0]!.tasks[0]!.key };

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 for (const exam of ["ap", "sc", "fe"]) {
   test(`${exam} year cards separate coverage range from total count`, async ({ page }) => {

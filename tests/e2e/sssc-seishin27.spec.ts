@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("精神保健福祉士 第27回", () => {
   test("the 2024 year page lists the specialized and common subjects and names the held questions", async ({ page }) => {

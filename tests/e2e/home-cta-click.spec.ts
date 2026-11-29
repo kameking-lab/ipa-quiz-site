@@ -1,4 +1,4 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "./helpers/fixtures";
 
 test.setTimeout(90_000);
 test.use({ serviceWorkers: "block" });

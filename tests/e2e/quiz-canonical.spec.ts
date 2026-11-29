@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * /quiz canonical / robots regression guard (構造的激辛 SEO-1 / 致命傷④).

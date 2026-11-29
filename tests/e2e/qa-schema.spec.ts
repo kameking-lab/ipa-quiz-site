@@ -1,4 +1,4 @@
-import { test, expect, type APIRequestContext } from "@playwright/test";
+import { test, expect, type APIRequestContext } from "./helpers/fixtures";
 
 async function pickQuestionUrl(request: APIRequestContext): Promise<string> {
   const xml = await (await request.get("/sitemap/questions/0.xml")).text();

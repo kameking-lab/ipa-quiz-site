@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("user journey: /stats page", () => {
   test("/stats returns 200", async ({ request }) => {

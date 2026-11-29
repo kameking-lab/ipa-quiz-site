@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // Empirical review A-8: production leaked `Server: Vercel`. We override the
 // Server header at the app layer (next.config headers). This verifies the

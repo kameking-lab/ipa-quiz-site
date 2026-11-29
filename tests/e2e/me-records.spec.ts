@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import { emptyPetProfiles, petProfileStorageKey, serializePetProfileDocument } from "../../lib/pet/v1/profile";
 import { applyPetLearningFact } from "../../lib/pet/v1/learning";
 import { LS_KEYS } from "../../lib/storage/keys";
@@ -30,6 +30,7 @@ async function setup(page: Page, paid = false) {
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: paid } }));
   const data = fixture();
   await page.addInitScript(({ data, key, keys }) => {
+    if (window !== window.top) return;
     if (localStorage.getItem(keys.history)) return;
     localStorage.setItem(keys.history, JSON.stringify({ entries: data.entries, starredIds: [] }));
     localStorage.setItem(key, data.raw);

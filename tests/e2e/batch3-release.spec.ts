@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import { questionPagePath } from "../../lib/seo/question-url";
 import scope from "../../reports/int7-20261105/release-scope.json";
 import benrishi from "../../data/questions/batch3/benrishi.json";

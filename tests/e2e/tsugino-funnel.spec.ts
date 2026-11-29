@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./helpers/fixtures";
 import { createServer, type Server } from "node:http";
 import { gunzipSync } from "node:zlib";
 import { join } from "node:path";
@@ -38,6 +38,7 @@ async function isolateNetwork(page: Page): Promise<Captured[]> {
   const captured: Captured[] = [];
   // Exercise real human-traffic capture locally; the SDK also filters webdriver.
   await page.addInitScript(() => {
+    if (window !== window.top) return;
     Object.defineProperty(navigator, "webdriver", { get: () => false });
     Object.defineProperty(navigator, "userAgentData", { get: () => undefined });
   });

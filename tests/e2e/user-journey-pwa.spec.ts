@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("PWA: manifest & service worker", () => {
   test("GET /manifest.webmanifest returns 200", async ({ request }) => {
@@ -61,6 +61,7 @@ test.describe("PWA: offline page", () => {
   test("/offline page renders offline mode heading", async ({ page }) => {
     // Prevent WelcomeModal from opening — its aria-modal hides H1 from getByRole.
     await page.addInitScript(() => {
+      if (window !== window.top) return;
       localStorage.setItem("ipa-quiz:onboarded:v1", "1");
     });
     await page.goto("/offline");

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("/api/auth/session", () => {
   test("returns 200 with JSON body even without AUTH_SECRET", async ({ request }) => {

@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import { createPacePlan, type PacePlan } from "../../lib/study-plan/pace";
 import { LS_KEYS } from "../../lib/storage/keys";
 
@@ -20,6 +20,7 @@ async function fixture(page: Page, state: "guest" | "member" | "paid", saved?: P
     return route.fulfill({ json: {} });
   });
   await page.addInitScript(({ keys, state, saved, catalog }) => {
+    if (window !== window.top) return;
     localStorage.setItem("ipa-quiz:onboarded:v1", "1");
     if (state !== "guest") {
       localStorage.setItem(keys.pacePlans, JSON.stringify([saved]));

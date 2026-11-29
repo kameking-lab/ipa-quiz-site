@@ -1,4 +1,4 @@
-import { test, expect, type Page, type BrowserContext } from "@playwright/test";
+import { test, expect, type Page, type BrowserContext } from "./helpers/fixtures";
 import { createServer, type Server } from "node:http";
 import { readFileSync } from "node:fs";
 import { transpileModule, ScriptTarget, ModuleKind } from "typescript";
@@ -55,6 +55,7 @@ test.beforeEach(() => { deployment = "build-1"; networkDown = false; });
 
 async function standalone(context: BrowserContext) {
   await context.addInitScript(() => {
+    if (window !== window.top) return;
     // Playwright cannot install an OS home-screen icon. Exercise the identical
     // web lifecycle with both the iOS standalone flag and display-mode signal.
     Object.defineProperty(navigator, "standalone", { value: true });
@@ -175,7 +176,7 @@ test("native web view removes a legacy PWA controller while preserving its signe
   await page.goto(origin);
   await controlled(page);
   await page.evaluate(async () => { await caches.open("native-signed-study"); });
-  await context.addInitScript(() => { Object.assign(window, { Capacitor: { isNativePlatform: () => true } }); });
+  await context.addInitScript(() => { if (window !== window.top) return; Object.assign(window, { Capacitor: { isNativePlatform: () => true } }); });
   deployment = "build-2";
   await page.reload();
   await page.waitForFunction(() => navigator.serviceWorker.controller === null);
@@ -292,6 +293,7 @@ test("native transition retains all user data and offline responses while a ques
   const nativeCalls: string[] = [];
   await context.exposeBinding("recordNativeCall", (_source, method: string) => { nativeCalls.push(method); });
   await context.addInitScript(() => {
+    if (window !== window.top) return;
     const record = (method: string) => (window as unknown as { recordNativeCall: (m: string) => Promise<void> }).recordNativeCall(method);
     Object.assign(window, { Capacitor: {
       isNativePlatform: () => true,
