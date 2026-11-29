@@ -36,6 +36,8 @@ async function setup(page: Page, state: State, exams: StudyPresenceTodayCount[])
   }, { keys: LS_KEYS, plan, returning: state === "returning", answeredAt: measuredAt.getTime() - 3_600_000 });
   await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
+  // Free web users get real AdSense; keep the network and its iframes out of these tests.
+  await page.route(/^https:\/\/([a-z0-9-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google)\//, route => route.abort());
   await page.route("**/api/study-plan/catalog/ip", route => route.fulfill({ json: { questions: catalog } }));
   await page.route("**/api/home/resume?**", route => route.fulfill({ json: { exam: "ip", name: "ITパスポート", href: "/quiz?mode=random&exam=ip", caption: "2026年度 · 問1" } }));
   const presenceRequests: string[] = [];

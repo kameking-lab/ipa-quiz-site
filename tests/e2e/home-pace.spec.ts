@@ -3,6 +3,7 @@ import { createPacePlan, type PacePlan } from "../../lib/study-plan/pace";
 import { LS_KEYS } from "../../lib/storage/keys";
 
 const today = "2026-11-17";
+const AD_NETWORK = /^https:\/\/([a-z0-9-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google)\//;
 const catalog = Array.from({ length: 200 }, (_, i) => ({ id: `ip-2026h-am-q${i + 1}`, exam: "ip", year: 2026, season: "spring", session: "am", qNumber: i + 1 }));
 const fixturePlan = () => ({ ...createPacePlan({ id: "e2e-pace", exam: "ip", sessionId: "test-session", examDate: "2026-11-20", examDateSource: "official", startDate: "2026-11-01" }, catalog, "2026-11-01T00:00:00+09:00"), registration: { label: "テスト日程", start: "2026-11-01", deadline: "2026-11-18", resultDate: "2026-12-01", sourceUrl: "https://www.ipa.go.jp/shiken/", estimated: false } });
 
@@ -15,6 +16,8 @@ test.beforeEach(async ({ page }) => {
 async function fixtures(page: Page, plan?: PacePlan, correct = 0, returning = false, recent = false) {
   await page.clock.setFixedTime(new Date(`${today}T12:00:00+09:00`));
   await page.route("**/api/billing/status", r => r.fulfill({ json: { entitled: false } }));
+  // Free web users get real AdSense; keep the network and its iframes out of these tests.
+  await page.route(AD_NETWORK, r => r.abort());
   await page.route("**/api/study-plan/catalog/ip", r => r.fulfill({ json: { questions: catalog } }));
   await page.route("**/api/exam-schedule/ip", r => r.fulfill({ json: { exam: "ip", source: "tsugino", sessions: [{ id: "cbt", label: "随時受験", scheduleStatus: "ondemand", examDate: null, examDateEnd: null, applicationStart: null, applicationDeadline: null, resultDate: null, sourceUrl: "https://www.ipa.go.jp/shiken/", qualificationId: "ip", verifiedDate: today, examPhaseWindows: [] }] } }));
   await page.route("**/api/home/resume?**", r => r.fulfill({ json: { exam: "ip", name: "ITパスポート", href: "/quiz?mode=year&exam=ip&year=2026&season=spring&session=am", caption: "2026年度 · 問1" } }));
