@@ -1,6 +1,33 @@
 # 第二種電気工事士の文字起こし照合表
 
-確認済みの271問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+指定の346問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+
+## denko2-2026-second-gakka-q41
+
+- 元画像 `public/images/denko2/2026-second/conditions.png`
+- 掲載図版 `public/images/denko2/2026-second/wiring.png`
+- 公式原問 [PDF 11頁の共通条件](https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf#page=11)・[12頁の問41](https://www.shiken.or.jp/construction/upload/20261025_co_second_q01.pdf#page=12)
+- 公式正答 [`ロ`](https://www.shiken.or.jp/construction/upload/20261025_co_second_a01.pdf)
+
+**問題文**
+
+> ⑪で示す図記号の器具は。<br>
+>
+> 図は，木造3階建住宅の配線図である。<br>
+> 【注意】<br>
+> 1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
+> 2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
+> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
+> 4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。<br>
+> 5．図においては，必要なジョイントボックスがすべて示されているとは限らないが，ジョイントボックスを経由する電線は，すべて接続箇所を設けている。<br>
+> 6．3路スイッチの記号「0」の端子には，電源側又は負荷側の電線を結線する。<br>
+
+| 選択肢（原問） | 掲載する選択肢 |
+|---|---|
+| イ | 金属製の深い角形ボックスと蓋<br>写真 `public/images/denko2/2026-second/q41-a.png` |
+| ロ | 四隅を落とした浅い金属製ボックスと四角いふた<br>写真 `public/images/denko2/2026-second/q41-b.png` |
+| ハ | 透明なカバー付きのボックス<br>写真 `public/images/denko2/2026-second/q41-c.png` |
+| ニ | 金属製の長方形ボックス<br>写真 `public/images/denko2/2026-second/q41-d.png` |
 
 ## denko2-2020-second-pm-q44
 
@@ -226,20 +253,3 @@
 2. 小3個（○刻印1個、小刻印2個） — `public/questions/denko2/transcribed/2016-second-gakka-q44-choice-2.webp`
 3. 小3個（小刻印1個、○刻印2個） — `public/questions/denko2/transcribed/2016-second-gakka-q44-choice-3.webp`
 4. 中1個（中刻印）、小2個（小刻印） — `public/questions/denko2/transcribed/2016-second-gakka-q44-choice-4.webp`
-
-## denko2-2017-first-gakka-q18
-
-- 元画像 `public/questions/plan7/denko2-2017-first-gakka/q18-stem.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2017-first-gakka-q18-1.webp`
-- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20170604_co_second_a01.pdf)
-
-**問題文**
-
-> 写真に示す測定器の名称は。
-
-**選択肢**
-
-1. 検相器
-2. 周波数計
-3. クランプ形電流計
-4. 照度計
