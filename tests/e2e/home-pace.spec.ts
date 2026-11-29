@@ -369,6 +369,13 @@ for (const width of [390, 1280]) {
       await expect(rows).toHaveCount(0);
     });
     test("④ create: choose day, save, return to pace card", async ({ page }) => {
+      // Temporary CI diagnostics (k30top): printed only when this test fails.
+      const trail: string[] = [];
+      page.on("framenavigated", frame => { if (frame === page.mainFrame()) trail.push(`nav ${frame.url()}`); });
+      page.on("console", message => { if (message.type() === "error") trail.push(`console ${message.text().slice(0, 160)}`); });
+      page.on("requestfailed", request => trail.push(`failed ${request.url().slice(0, 120)}`));
+      page.on("request", request => { if (!/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(request.url())) trail.push(`external ${request.url().slice(0, 120)}`); });
+      try {
       await fixtures(page, undefined, 0, true); await page.goto("/");
       await expect(page.getByRole("heading", { name: "最近解いた資格" })).toHaveCount(0);
       await page.getByRole("button", { name: "学習計画を作る", exact: true }).click();
@@ -380,6 +387,17 @@ for (const width of [390, 1280]) {
       await page.getByRole("button", { name: "この計画で始める" }).click();
       await expect(page.getByRole("link", { name: /^問題を解く$/ })).toBeVisible();
       expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!)[0].examDate, LS_KEYS.pacePlans)).toBe("2026-12-20");
+      } catch (error) {
+        const state = await page.evaluate(key => ({
+          url: location.href, plans: localStorage.getItem(key), home: document.querySelector("#today")?.getAttribute("data-home-state"),
+          view: document.querySelector("[data-pace-view]")?.getAttribute("data-pace-view"), dialogs: document.querySelectorAll('[role="dialog"]').length,
+          ads: !!document.getElementById("web-auto-ads-script") || !!document.querySelector('script[src*="googlesyndication"]'),
+          html: document.documentElement.className, now: new Date().toISOString(),
+          text: (document.querySelector("main")?.textContent ?? "").replace(/\s+/g, " ").slice(0, 400),
+        }), LS_KEYS.pacePlans).catch(e => ({ evaluateError: String(e) }));
+        console.log(`[k30-diag] ${JSON.stringify({ state, trail: trail.slice(-60) })}`);
+        throw error;
+      }
     });
     test("⑤ new: search and three picks, three bottom tabs", async ({ page }) => {
       await fixtures(page); await page.goto("/");
