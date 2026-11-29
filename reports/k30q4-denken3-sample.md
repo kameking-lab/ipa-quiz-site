@@ -1,6 +1,47 @@
 # 電験三種の文字起こし照合表
 
-確認済みの59問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+確認済みの81問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+
+## denken3-2018-annual-riron-q04
+
+- 元画像 `public/questions/denken3/2018-annual-riron/q04-p08.webp`
+- 元画像 `public/questions/denken3/2018-annual-riron/q04-p09.webp`
+- 掲載図版 `public/questions/denken3/transcribed/2018-annual-riron-q04-1.webp`
+- 公式正答 [`4`](https://www.shiken.or.jp/chief/upload/20180902_ch_third_a01.pdf)
+
+**問題文**
+
+> 図のように，原点 O を中心とし x 軸を中心軸とする半径 a［m］の円形導体ループに直流電流 I［A］を図の向きに流したとき，x 軸上の点，つまり，(x, y, z) = (x, 0, 0) に生じる磁界の x 方向成分 H(x)［A/m］を表すグラフとして，最も適切なものを次の（1）～（5）のうちから一つ選べ。
+
+**選択肢**
+
+1. グラフ（1） — `public/questions/denken3/transcribed/2018-annual-riron-q04-choice-1.webp`
+2. グラフ（2） — `public/questions/denken3/transcribed/2018-annual-riron-q04-choice-2.webp`
+3. グラフ（3） — `public/questions/denken3/transcribed/2018-annual-riron-q04-choice-3.webp`
+4. グラフ（4） — `public/questions/denken3/transcribed/2018-annual-riron-q04-choice-4.webp`
+5. グラフ（5） — `public/questions/denken3/transcribed/2018-annual-riron-q04-choice-5.webp`
+
+## denken3-2018-annual-riron-q16b
+
+- 元画像 `public/questions/denken3/2018-annual-riron/q16-p22.webp`
+- 元画像 `public/questions/denken3/2018-annual-riron/q16-p23.webp`
+- 掲載図版 `public/questions/denken3/transcribed/2018-annual-riron-q16-1.webp`
+- 掲載図版 `public/questions/denken3/transcribed/2018-annual-riron-q16-2.webp`
+- 公式正答 [`2`](https://www.shiken.or.jp/chief/upload/20180902_ch_third_a01.pdf)
+
+**問題文**
+
+> エミッタホロワ回路について，次の（a）及び（b）の問に答えよ。<br>
+> （a）の条件　図1の回路で V_CC = 10 V，R₁ = 18 kΩ，R₂ = 82 kΩとする。動作点でのエミッタ電流を1 mAとし，ベース電流は無視できるものとする。ベース−エミッタ間電圧は0.7 Vとする。<br>
+> （b）図2は，エミッタホロワ回路の交流等価回路である。ただし，使用する周波数において図1の二つのコンデンサのインピーダンスが十分に小さい場合を考えている。ここで，h_ie = 2.5 kΩ，h_fe = 100であり，R_E は小問（a）で求めた値とする。入力インピーダンス v_i/i_i の値［kΩ］として，最も近いものを次の（1）～（5）のうちから一つ選べ。ただし，v_i と i_i はそれぞれ図2に示す入力電圧と入力電流である。
+
+**選択肢**
+
+1. 2.5
+2. 15
+3. 80
+4. 300
+5. 750
 
 ## denken3-2019-primary-kikai-q9
 
@@ -43,29 +84,6 @@
 3. （ア） T₂とT₃　（イ） 逆電圧　（ウ） オン制御デバイス　（エ） A端子　（オ） 交流電圧の逆方向電圧 −v
 4. （ア） T₁とT₄　（イ） 順電圧　（ウ） オンオフ制御デバイス　（エ） B端子　（オ） 交流電圧の逆方向電圧 −v
 5. （ア） T₂とT₃　（イ） 逆電圧　（ウ） オンオフ制御デバイス　（エ） B端子　（オ） 交流電圧 v
-
-## denken3-2019-primary-houki-q2
-
-- 元画像 `public/questions/denken3/2019-primary-law/page-06.webp`
-- 公式正答 [`3`](https://www.shiken.or.jp/chief/upload/20190901_ch_third_a01.pdf#page=1)
-
-**問題文**
-
-> 次の文章は，「電気事業法」及び「電気事業法施行規則」に基づき，事業用電気工作物を設置する者が行う検査に関しての記述である。<br>
-> a　（ア）以上の需要設備を設置する者は，主務省令で定めるところにより，その使用の開始前に，当該事業用電気工作物について自主検査を行い，その結果を記録し，これを保存しなければならない。（以下，この検査を使用前自主検査という。）<br>
-> b　使用前自主検査においては，その事業用電気工作物が次の①及び②のいずれにも適合していることを確認しなければならない。<br>
-> ①　その工事が電気事業法の規定による（イ）をした工事の計画に従って行われたものであること。<br>
-> ②　電気設備技術基準に適合するものであること。<br>
-> c　使用前自主検査を行う事業用電気工作物を設置する者は，使用前自主検査に係る体制について，（ウ）が行う審査を受けなければならない。この審査は，事業用電気工作物の（エ）を旨として，使用前自主検査の実施に係る組織，検査の方法，工程管理その他主務省令で定める事項について行う。<br>
-> 上記の記述中の空白箇所（ア），（イ），（ウ）及び（エ）に当てはまる組合せとして，正しいものを次の（1）～（5）のうちから一つ選べ。
-
-**選択肢**
-
-1. （ア） 受電電圧1万 V　（イ） 申請　（ウ） 電気主任技術者　（エ） 安全管理
-2. （ア） 容量2 000 kW　（イ） 届出　（ウ） 主務大臣　（エ） 自己確認
-3. （ア） 受電電圧1万 V　（イ） 届出　（ウ） 主務大臣　（エ） 安全管理
-4. （ア） 容量2 000 kW　（イ） 申請　（ウ） 電気主任技術者　（エ） 自己確認
-5. （ア） 容量2 000 kW　（イ） 申請　（ウ） 主務大臣　（エ） 安全管理
 
 ## denken3-2019-primary-houki-q11a
 
@@ -140,25 +158,6 @@
 3. 0.38
 4. 0.46
 5. 0.56
-
-## denken3-2019-annual-denryoku-q13
-
-- 元画像 `public/questions/denken3/2019-annual-denryoku/p18.webp`
-- 掲載図版 `public/questions/denken3/transcribed/2019-annual-denryoku-q13-1.webp`
-- 公式正答 [`5`](https://www.shiken.or.jp/chief/upload/20190901_ch_third_a01.pdf)
-
-**問題文**
-
-> 図に示すように，電線A，Bの張力を，支持物を介して支線で受けている。電線A，Bの張力の大きさは等しく，その値をTとする。支線に加わる張力T₁は電線張力Tの何倍か。最も近いものを次の（1）～（5）のうちから一つ選べ。<br>
-> なお，支持物は地面に垂直に立てられており，各電線は支線の取付け高さと同じ高さに取付けられている。また，電線A，Bは地面に水平に張られているものとし，電線A，B及び支線の自重は無視する。
-
-**選択肢**
-
-1. 1/2
-2. √2/2
-3. √2
-4. 2
-5. 2√2
 
 ## denken3-2020-annual-machinery-q13
 
