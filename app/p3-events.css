@@ -1,7 +1,8 @@
 /* The calendar sets the panels and spacing before paint. The image never
    participates in layout and can fade in once the selected WebP decodes. */
 [data-home-event-layout] .p3-home-scene {
-  --p3-event-panel: #fffdf5ed;
+  /* Frosted rather than opaque, so the seasonal picture stays the main subject. */
+  --p3-event-panel: #fffdf5c7;
   --p3-ink: #17382d;
   --p3-scene-muted: #35493e;
   --p3-scene-link: #234b37;
@@ -11,7 +12,7 @@
 [data-home-event-layout] .p3-home-scene::before { visibility: hidden; }
 
 :is(.dark, [data-home-scene="night"])[data-home-event-layout] .p3-home-scene {
-  --p3-event-panel: #111c33eb;
+  --p3-event-panel: #111c33c2;
   --p3-ink: #f4f7ff;
   --p3-scene-muted: #e2eaf8;
   --p3-scene-link: #e6f3ff;
@@ -89,6 +90,8 @@
   padding: 6px 12px;
   border-radius: 14px;
   background: var(--p3-event-panel);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  backdrop-filter: blur(6px) saturate(1.15);
 }
 
 [data-home-event-layout] .p3-home-scene:not([data-pace-view]) > .p3-event-panel:not(:empty) {
@@ -103,6 +106,8 @@
   padding: 4px 12px;
   border-radius: 10px;
   background: var(--p3-event-panel);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
 }
 
 .p3-event-tick-panel { display: none; }
@@ -142,13 +147,13 @@
 
 @media (max-width: 639px) {
   [data-home-event-layout="obon"] [data-pace-view="new"] > [data-event-panel="intro"] {
-    max-inline-size: min(100%, 16rem);
+    max-inline-size: min(100%, 21rem);
   }
   [data-pace-view="new"] [data-home-event-art="obon"] img {
     object-position: 80% 38%;
   }
   [data-home-event-layout="christmas"] [data-pace-view="new"] > [data-event-panel="intro"] {
-    max-inline-size: min(100%, 17rem);
+    max-inline-size: min(100%, 21rem);
   }
   [data-pace-view="new"] [data-home-event-art="christmas"] img {
     object-position: 78% 43%;

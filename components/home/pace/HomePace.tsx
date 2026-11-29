@@ -31,7 +31,7 @@ import { HomeWeather } from "@/components/home/HomeWeather";
 import { readStreak } from "@/lib/streak/storage";
 import { nativeClient } from "@/mobile/shared/contracts";
 import { canRemindForPlan } from "@/mobile/shared/study-reminder-plan";
-import { CountdownDate, countdownQualifier, ExamCountdownCalendar } from "./ExamCountdownCalendar";
+import { CountdownDate, countdownQualifier, ExamCountdownCalendar, TodayCalendar } from "./ExamCountdownCalendar";
 import { PlanCalendarButton } from "./PlanCalendarButton";
 import { PostExamQualifications } from "./PostExamQualifications";
 import { PlanCreateSheet, weekdayLabels } from "./PlanCreateSheet";
@@ -236,19 +236,22 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
         </div>}
         {plan ? <div className={styles.planCard}>
           <div className="p3-event-panel" data-event-panel="intro">
+            {postExam && <TodayCalendar date={today} compact className={styles.postExamToday} />}
             <div className={styles.planHeader}>
               <h1 className="min-w-0" aria-labelledby="home-qualification"><button type="button" className={`${styles.qualification} study-focus`} onClick={() => setSheet("switch")} aria-label="資格を切り替える" aria-describedby="home-qualification" aria-haspopup="dialog" aria-expanded={sheet === "switch"}><span id="home-qualification">{item?.name ?? plan.exam}</span><ChevronDown aria-hidden="true" className="size-4 shrink-0 p3-scene-muted" /></button></h1>
             </div>
             {created?.id === plan.id && passMoment?.planId !== plan.id && calendarConfirmation}
             {postExam && <h2 className="mt-2 text-xl leading-tight font-bold">試験、おつかれさまでした</h2>}
-            {(scheduleLoading || calendar) && <div className={styles.planCalendarSlot}>
-              {calendar ? <ExamCountdownCalendar {...calendar} /> : calendarPending &&
-                <p role="status" className="mt-2 text-sm p3-scene-muted">日程を読み込み中…</p>}
+            {(scheduleLoading || calendar || calendarEmpty) && <div className={styles.planCalendarSlot}>
+              {calendar ? <ExamCountdownCalendar {...calendar} /> : calendarPending ?
+                <p role="status" className="mt-2 text-sm p3-scene-muted">日程を読み込み中…</p> :
+                <div className={styles.calendar}><div className={styles.calendarCards}><TodayCalendar date={today} />
+                  {calendarEmpty && setExamDate && <div className={styles.todaySide}>{setExamDate}</div>}</div></div>}
             </div>}
-            {calendarEmpty && setExamDate}
           </div>
           <div className="p3-event-track" data-pace-track="progress">
-            {pace?.total ? <PaceTrack key={plan.id} goalVariant={goalVariant} runArt={qualificationRunArt(plan.exam, planDomain?.id)} mastered={pace.mastered} total={pace.total} stopped={postExam} /> :
+            {pace?.total ? <PaceTrack key={plan.id} goalVariant={goalVariant} runArt={qualificationRunArt(plan.exam, planDomain?.id)} mastered={pace.mastered} total={pace.total} stopped={postExam}
+              mood={{ studiedToday: completedToday > 0, finished: postExam || pace.complete, seed: `${plan.id}:${today}` }} /> :
               <div className={styles.planCount}>
                 {catalog === undefined ? <p role="status" className="text-sm p3-scene-muted">問題を読み込み中…</p> : catalog === null ? <>
                   <p role="alert" className="text-sm">問題を読み込めませんでした</p>
@@ -300,15 +303,21 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
           </div>
         </div> : returning ? <>
         <div className="p3-event-panel" data-event-panel="intro">
-          <p className="text-[13px] p3-scene-muted">おかえりなさい</p>
-          <h1 className="mt-1 text-[26px] leading-tight font-bold wrap-anywhere">{resume?.name ?? previousItem?.name}</h1>
-          <div className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[13px] p3-scene-muted tabular-nums">
-            {resume?.caption && <p>前回 {resume.caption}</p>}
-            <p>今日 {completedToday}問</p>
+          <div className={styles.introHead}>
+            <div className="min-w-0">
+              <p className="text-[13px] p3-scene-muted">おかえりなさい</p>
+              <h1 className="mt-1 text-[26px] leading-tight font-bold wrap-anywhere">{resume?.name ?? previousItem?.name}</h1>
+              <div className="mt-2 flex flex-wrap items-baseline gap-x-3 text-[13px] p3-scene-muted tabular-nums">
+                {resume?.caption && <p>前回 {resume.caption}</p>}
+                <p>今日 {completedToday}問</p>
+              </div>
+            </div>
+            <TodayCalendar date={today} compact />
           </div>
         </div>
         <div className="p3-event-track">
-          <StartTrack goalVariant={goalVariant} runArt={qualificationRunArt(previousExam ?? "", previousDomain?.id)} />
+          <StartTrack goalVariant={goalVariant} runArt={qualificationRunArt(previousExam ?? "", previousDomain?.id)}
+            mood={{ studiedToday: completedToday > 0, seed: `${previousExam ?? ""}:${today}` }} />
         </div>
         <div className="p3-event-panel" data-event-panel="actions">
           <Link className="study-primary mt-2" href={resume?.href ?? previousItem?.href ?? "/search"}>続きを解く <ArrowRight aria-hidden="true" className="size-5 shrink-0" /></Link>
@@ -316,12 +325,15 @@ export function HomePace({ domains, planExamKeys, initialDate, createOnLoad = fa
         </div>
         </> : <>
           <div className="p3-event-panel" data-event-panel="intro">
-            <h1 aria-label="今日も、ひと問ずつ。" className="text-[34px] leading-[1.18] font-bold">今日も、<br />ひと問ずつ。</h1>
+            <div className={styles.introHead}>
+              <h1 aria-label="今日も、ひと問ずつ。" className="text-[34px] leading-[1.18] font-bold">今日も、<br />ひと問ずつ。</h1>
+              <TodayCalendar date={today} compact />
+            </div>
             <div className="mt-3">{search(false)}</div>
           </div>
           <div className="p3-event-track">
             <button type="button" disabled={restoring} aria-haspopup="dialog" aria-labelledby="home-start-track-description" className="study-focus block w-full rounded-xl px-1" onClick={() => setSheet("create")}>
-              <StartTrack goalVariant={goalVariant} runArt={qualificationRunArt(initialExam)} />
+              <StartTrack goalVariant={goalVariant} runArt={qualificationRunArt(initialExam)} mood={{ seed: today }} />
               <span id="home-start-track-description" className="p3-event-inline-panel block text-[13px] font-semibold underline underline-offset-4" data-event-panel="actions">学習計画を作る</span>
             </button>
           </div>

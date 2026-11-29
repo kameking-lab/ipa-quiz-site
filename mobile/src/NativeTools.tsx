@@ -394,7 +394,7 @@ export function NativeTools({ membershipOnly = false, membership = defaultMember
   const primary = "inline-flex min-h-12 w-full items-center justify-center rounded-xl bg-primary px-4 font-semibold text-primary-foreground disabled:opacity-50";
   const secondary = "inline-flex min-h-11 items-center justify-center rounded-xl border border-border bg-background px-4 text-sm font-medium disabled:opacity-50";
   const card = "space-y-3 rounded-2xl border border-border bg-card p-4";
-  return <aside aria-label="iPhoneの学習機能" className="border-b border-border bg-background px-4 py-2 text-sm">
+  return <aside aria-label="iPhoneの学習機能" className="native-tools-bar border-b border-border bg-background px-4 py-2 text-sm">
     {!membershipOnly && <div className="mx-auto flex max-w-2xl items-center gap-2">
       {/* Home is the site's own logo link; only app-specific actions live here. */}
       <button className={`${pill} ml-auto`} aria-expanded={open} aria-controls="native-settings" onClick={()=>setOpen(!open)}>会員・設定</button>
