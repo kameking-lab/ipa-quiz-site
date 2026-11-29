@@ -1,6 +1,70 @@
 # 第二種電気工事士の文字起こし照合表
 
-確認済みの50問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+確認済みの97問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+
+## denko2-2016-second-gakka-q21
+
+- 元画像 `public/questions/denko2/2016-second-gakka/q21.webp`
+- 元画像 `public/questions/denko2/2016-second-gakka/calculation-rules.webp`
+- 公式正答 [`ハ`](https://www.shiken.or.jp/construction/upload/20161001_co_second_a01.pdf#page=1)
+
+**問題文**
+
+> 電磁的不平衡を生じないように，電線を金属管に挿入する方法として，適切なものは。
+
+**選択肢**
+
+1. 三相3線式。2相の電線を一方の管に入れ、残り1相をもう一方の管に入れる図 — `public/questions/denko2/transcribed/2016-second-gakka-q21-choice-1.webp`
+2. 単相2線式。電源側の片側の電線2本を一方の管に入れ、反対側の2本をもう一方の管に入れる図 — `public/questions/denko2/transcribed/2016-second-gakka-q21-choice-2.webp`
+3. 単相2線式。各負荷の往線と復線を同じ管に入れる図 — `public/questions/denko2/transcribed/2016-second-gakka-q21-choice-3.webp`
+4. 三相3線式。各相の電線を別々の管に入れる図 — `public/questions/denko2/transcribed/2016-second-gakka-q21-choice-4.webp`
+
+## denko2-2016-second-gakka-q44
+
+- 元画像 `public/questions/denko2/2016-second-gakka/q44.webp`
+- 元画像 `public/questions/denko2/2016-second-gakka/diagram-rules.webp`
+- 元画像 `public/questions/denko2/2016-second-gakka/wiring-diagram.webp`
+- 掲載図版 `public/questions/denko2/transcribed/2016-second-gakka-q31-1.webp`
+- 公式正答 [`ハ`](https://www.shiken.or.jp/construction/upload/20161001_co_second_a01.pdf#page=1)
+
+**問題文**
+
+> ⑭で示す部分の接続工事をリングスリーブで圧着接続した場合のリングスリーブの種類，個数及び刻印との組合せで，正しいものは。<br>
+> ただし，使用する電線はすべて IV1.6 とし，写真に示すリングスリーブ中央の○，小，中は接続後の刻印を表す。
+>
+> 図は，鉄骨軽量コンクリート造一部2階建工場の配線図である。
+>
+> 【注意】<br>
+> 1．屋内配線の工事は，特記のある場合を除き電灯回路は600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
+> 2．屋内配線等の電線の本数，電線の太さ及び1階工場内の照明等の回路，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
+> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
+> 4．選択肢（答え）の写真にあるコンセントは，「一般形（JIS C 0303：2000 構内電気設備の配線用図記号）」を使用している。<br>
+> 5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。<br>
+> 6．3路スイッチの記号「0」の端子には，電源側又は負荷側の電線を結線する。
+
+**選択肢**
+
+1. 小3個（すべて小刻印） — `public/questions/denko2/transcribed/2016-second-gakka-q44-choice-1.webp`
+2. 小3個（○刻印1個、小刻印2個） — `public/questions/denko2/transcribed/2016-second-gakka-q44-choice-2.webp`
+3. 小3個（小刻印1個、○刻印2個） — `public/questions/denko2/transcribed/2016-second-gakka-q44-choice-3.webp`
+4. 中1個（中刻印）、小2個（小刻印） — `public/questions/denko2/transcribed/2016-second-gakka-q44-choice-4.webp`
+
+## denko2-2017-first-gakka-q18
+
+- 元画像 `public/questions/plan7/denko2-2017-first-gakka/q18-stem.webp`
+- 掲載図版 `public/questions/denko2/transcribed/2017-first-gakka-q18-1.webp`
+- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20170604_co_second_a01.pdf)
+
+**問題文**
+
+> 写真に示す測定器の名称は。
+
+**選択肢**
+
+1. 検相器
+2. 周波数計
+3. クランプ形電流計
+4. 照度計
 
 ## denko2-2016-first-gakka-q1
 
@@ -133,95 +197,3 @@
 2. 左は横長のL字形、右は横長の刃受、下に接地極 — `public/questions/denko2/transcribed/2016-first-gakka-q32-choice-2.webp`
 3. 左右とも縦長の刃受、下に接地極 — `public/questions/denko2/transcribed/2016-first-gakka-q32-choice-3.webp`
 4. 左右とも横長の刃受、下に接地極 — `public/questions/denko2/transcribed/2016-first-gakka-q32-choice-4.webp`
-
-## denko2-2016-first-gakka-q41
-
-- 元画像 `public/questions/denko2/2016-first/q41.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring-instructions.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-1.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-2.webp`
-- 公式正答 [`イ`](https://www.shiken.or.jp/construction/upload/20160605_co_second_a01.pdf)
-
-**問題文**
-
-> ⑪で示す部分の接続工事をリングスリーブで圧着接続した場合のリングスリーブの種類，個数及び刻印との組合せで，正しいものは。<br>
-> ただし，使用する電線はすべて VVF1.6 とし，写真に示すリングスリーブ中央の○，小，中は接続後の刻印を表す。
->
-> 図は，木造3階建住宅の配線図である。
->
-> 【注意】<br>
-> 1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
-> 2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
-> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
-> 4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。<br>
-> 5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。<br>
-> 6．3路スイッチの記号「0」の端子には，電源側又は負荷側の電線を結線する。
-
-**選択肢**
-
-1. 小4個（○刻印2個、小刻印2個） — `public/questions/denko2/transcribed/2016-first-gakka-q41-choice-1.webp`
-2. 小2個（小刻印）、中2個（中刻印） — `public/questions/denko2/transcribed/2016-first-gakka-q41-choice-2.webp`
-3. 小2個（○刻印）、中2個（中刻印） — `public/questions/denko2/transcribed/2016-first-gakka-q41-choice-3.webp`
-4. 小4個（すべて小刻印） — `public/questions/denko2/transcribed/2016-first-gakka-q41-choice-4.webp`
-
-## denko2-2016-first-gakka-q48
-
-- 元画像 `public/questions/denko2/2016-first/q48.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring-instructions.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-1.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-2.webp`
-- 公式正答 [`ハ`](https://www.shiken.or.jp/construction/upload/20160605_co_second_a01.pdf)
-
-**問題文**
-
-> この配線図で，使用されていないスイッチは。<br>
-> ただし，写真下の図は，接点の構成を示す。
->
-> 図は，木造3階建住宅の配線図である。
->
-> 【注意】<br>
-> 1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
-> 2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
-> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
-> 4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。<br>
-> 5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。<br>
-> 6．3路スイッチの記号「0」の端子には，電源側又は負荷側の電線を結線する。
-
-**選択肢**
-
-1. 図では片側に1組の開閉接点 — `public/questions/denko2/transcribed/2016-first-gakka-q48-choice-1.webp`
-2. 図では端子1・2・3・4を平行または交差に接続 — `public/questions/denko2/transcribed/2016-first-gakka-q48-choice-2.webp`
-3. 図では開閉接点に表示灯が並列 — `public/questions/denko2/transcribed/2016-first-gakka-q48-choice-3.webp`
-4. 図では端子0を切り換え、端子1・3の間に表示灯 — `public/questions/denko2/transcribed/2016-first-gakka-q48-choice-4.webp`
-
-## denko2-2016-first-gakka-q50
-
-- 元画像 `public/questions/denko2/2016-first/q50.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring.webp`
-- 元画像 `public/questions/denko2/2016-first/wiring-instructions.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-1.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q31-2.webp`
-- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20160605_co_second_a01.pdf)
-
-**問題文**
-
-> この配線図で，使用されているコンセントとその個数の組合せで，正しいものは。
->
-> 図は，木造3階建住宅の配線図である。
->
-> 【注意】<br>
-> 1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
-> 2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
-> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
-> 4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。<br>
-> 5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。<br>
-> 6．3路スイッチの記号「0」の端子には，電源側又は負荷側の電線を結線する。
-
-**選択肢**
-
-1. 縦長とL字形の刃受、接地極付き 1個 — `public/questions/denko2/transcribed/2016-first-gakka-q50-choice-1.webp`
-2. 縦長の刃受2つと接地端子付き 2個 — `public/questions/denko2/transcribed/2016-first-gakka-q50-choice-2.webp`
-3. 縦長の刃受2つと接地極付き 2個 — `public/questions/denko2/transcribed/2016-first-gakka-q50-choice-3.webp`
-4. 縦長の刃受2つと接地極・接地端子付き 1個 — `public/questions/denko2/transcribed/2016-first-gakka-q50-choice-4.webp`
