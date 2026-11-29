@@ -395,8 +395,8 @@ for (const width of [390, 1280]) {
           html: document.documentElement.className, now: new Date().toISOString(),
           text: (document.querySelector("main")?.textContent ?? "").replace(/\s+/g, " ").slice(0, 400),
         }), LS_KEYS.pacePlans).catch(e => ({ evaluateError: String(e) }));
-        console.log(`[k30-diag] ${JSON.stringify({ state, trail: trail.slice(-60) })}`);
-        throw error;
+        throw new Error(`[k30-diag] ${JSON.stringify({ state, trail: trail.slice(-60) })}
+${String(error)}`);
       }
     });
     test("⑤ new: search and three picks, three bottom tabs", async ({ page }) => {
