@@ -1,6 +1,33 @@
 # 第二種電気工事士の文字起こし照合表
 
-確認済みの245問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+確認済みの271問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+
+## denko2-2020-second-pm-q44
+
+- 元画像 `public/questions/denko2/2020-second-pm/q44.webp`
+- 元画像 `public/questions/denko2/2020-second-pm/wiring.webp`
+- 元画像 `public/questions/denko2/2020-second-pm/wiring-conditions.webp`
+- 掲載図版 `public/questions/denko2/transcribed/2020-second-pm-q31-1.webp`
+- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf)
+
+**問題文**
+
+> ⑭で示す図記号の器具は。
+>
+> 図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。<br>
+> 【注意】<br>
+> 1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
+> 2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
+> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
+> 4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。<br>
+> 5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。
+
+**選択肢**
+
+1. 写真イ — `public/questions/denko2/transcribed/2020-second-pm-q44-choice-1.webp`
+2. 写真ロ — `public/questions/denko2/transcribed/2020-second-pm-q44-choice-2.webp`
+3. 写真ハ — `public/questions/denko2/transcribed/2020-second-pm-q44-choice-3.webp`
+4. 写真ニ — `public/questions/denko2/transcribed/2020-second-pm-q44-choice-4.webp`
 
 ## denko2-2020-second-gakka-q5
 
@@ -216,21 +243,3 @@
 2. 周波数計
 3. クランプ形電流計
 4. 照度計
-
-## denko2-2017-second-gakka-q5
-
-- 元画像 `public/questions/denko2/2017-second-gakka/calculation-rules.webp`
-- 元画像 `public/questions/denko2/2017-second-gakka/q05.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2017-second-gakka-q5-1.webp`
-- 公式正答 [`ハ`](https://www.shiken.or.jp/construction/upload/20170930_co_second_a01.pdf#page=1)
-
-**問題文**
-
-> 図のような三相3線式回路の全消費電力［kW］は。
-
-**選択肢**
-
-1. 2.4
-2. 4.8
-3. 7.2
-4. 9.6
