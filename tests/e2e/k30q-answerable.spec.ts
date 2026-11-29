@@ -14,7 +14,7 @@ test.describe("every practice question can be answered", () => {
     const answer = radios.filter({ hasText: "アルキルアルミニウム" });
     await answer.click();
     await expect(answer).toHaveAttribute("aria-checked", "true");
-    await expect(page.getByText("正解！")).toBeVisible();
+    await expect(page.locator('[aria-label="正解の解説"]')).toBeVisible();
   });
 
   test("漢検5級: a written question offers its answer instead of an empty screen", async ({ page }) => {
