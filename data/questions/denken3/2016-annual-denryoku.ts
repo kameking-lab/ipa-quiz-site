@@ -182,28 +182,22 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "各種発電方式の特徴"
     ],
     "difficulty": 3,
-    "question": "各種発電方式の特徴",
+    "question": "各種の発電に関する記述として，誤っているものを次の（1）～（5）のうちから一つ選べ。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "燃料電池発電は，水素と酸素との化学反応を利用して直流の電力を発生させる。化学反応で発生する熱は給湯などに利用できる。",
+      "イ": "貯水池式発電は水力発電の一種であり，季節的に変動する河川流量を貯水して使用することができる。",
+      "ウ": "バイオマス発電は，植物などの有機物から得られる燃料を利用した発電方式である。さとうきびから得られるエタノールや，家畜の糞から得られるメタンガスなどが燃料として用いられている。",
+      "エ": "風力発電は，風のエネルギーによって風車で発電機を駆動し発電を行う。風力発電で取り出せる電力は，損失を無視すると，風速の2乗に比例する。",
+      "オ": "太陽光発電は，太陽電池によって直流の電力を発生させる。需要地点で発電が可能，発生電力の変動が大きい，などの特徴がある。"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。各方式で利用するエネルギー源と、発電に至る変換過程を区別する。",
+    "explanation": "風の単位質量当たりの運動エネルギーは風速の2乗に比例し、単位時間に風車を通過する空気の質量は風速に比例する。両者を掛けた風の動力は風速の3乗に比例するので、（4）が誤り。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=10",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p10.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問5 各種発電方式の特徴の本文・図表・選択肢（公式PDF 10ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
@@ -223,28 +217,22 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "並列変圧器の負荷分担"
     ],
     "difficulty": 3,
-    "question": "並列変圧器の負荷分担",
+    "question": "一次側定格電圧と二次側定格電圧がそれぞれ等しい変圧器Aと変圧器Bがある。変圧器Aは，定格容量 S_A＝5 000 kV·A，パーセントインピーダンス %Z_A＝9.0 %（自己容量ベース），変圧器Bは，定格容量 S_B＝1 500 kV·A，パーセントインピーダンス %Z_B＝7.5 %（自己容量ベース）である。この変圧器2台を並行運転し，6 000 kV·Aの負荷に供給する場合，過負荷となる変圧器とその変圧器の過負荷運転状態［%］（当該変圧器が負担する負荷の大きさをその定格容量に対する百分率で表した値）の組合せとして，正しいものを次の（1）～（5）のうちから一つ選べ。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "過負荷となる変圧器 変圧器A　過負荷運転状態［%］ 101.5",
+      "イ": "過負荷となる変圧器 変圧器B　過負荷運転状態［%］ 105.9",
+      "ウ": "過負荷となる変圧器 変圧器A　過負荷運転状態［%］ 118.2",
+      "エ": "過負荷となる変圧器 変圧器B　過負荷運転状態［%］ 137.5",
+      "オ": "過負荷となる変圧器 変圧器A　過負荷運転状態［%］ 173.5"
     },
     "answer": "イ",
-    "explanation": "公式正答は (2)。各変圧器のパーセントインピーダンスを同じ基準容量に換算し、分担を求める。",
+    "explanation": "自己容量基準の値なので、AとBの負荷分担比は (5000/9.0) : (1500/7.5)＝25 : 9。Bは 6000×9/34 ≈ 1588 kV·A を受け持ち、定格1500 kV·Aの約105.9 %となる。Aの分担は約4412 kV·Aで定格内。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p11.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問6 並列変圧器の負荷分担の本文・図表・選択肢（公式PDF 11ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
@@ -346,33 +334,33 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "三相3線式送電線の電圧降下"
     ],
     "difficulty": 3,
-    "question": "三相3線式送電線の電圧降下",
+    "question": "図のように，こう長5 kmの三相3線式1回線の送電線路がある。この送電線路における送電端線間電圧が22 200 V，受電端線間電圧が22 000 V，負荷力率が85 %（遅れ）であるとき，負荷の有効電力［kW］として，最も近いものを次の（1）～（5）のうちから一つ選べ。\n\nただし，1 km当たりの電線1線の抵抗は0.182 Ω，リアクタンスは0.355 Ωとし，その他の条件はないものとする。なお，本問では，送電端線間電圧と受電端線間電圧との位相角は小さいとして得られる近似式を用いて解答すること。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "568",
+      "イ": "937",
+      "ウ": "2 189",
+      "エ": "3 277",
+      "オ": "5 675"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。送受電端の線間電圧の差を、三相の電圧降下式で力率を考慮して負荷電流に結び付ける。",
+    "explanation": "電線1本の抵抗 R＝0.91 Ω、リアクタンス X＝1.775 Ω。遅れ力率 cosφ＝0.85 なので、√3 I(R cosφ＋X sinφ) ≈ 200 V から I ≈ 67.6 A。受電端の有効電力 √3×22000×I×0.85 は約2189 kWとなる。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=14",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p14.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問9 三相3線式送電線の電圧降下の本文・図表・選択肢（公式PDF 14ページ）"
-    ],
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
     "officialAnswerNumber": "3",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denken3/transcribed/2016-annual-power-q09-1.webp"
+    ],
+    "imageAltTexts": [
+      "長さ5 kmの送電線路。送電端22 200 V、受電端22 000 V、受電側の負荷力率は遅れ85 %。"
+    ]
   },
   {
     "id": "denken3-2016-annual-power-q10",
@@ -387,28 +375,22 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "地中送電線の故障点標定"
     ],
     "difficulty": 3,
-    "question": "地中送電線の故障点標定",
+    "question": "地中送電線路の故障点位置標定に関する記述として，誤っているものを次の（1）～（5）のうちから一つ選べ。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "マーレーループ法は，並行する健全相と故障相の2本のケーブルにおける一方の導体端部間にマーレーループ装置を接続し，他方の導体端部間を短絡してブリッジ回路を構成することで，ブリッジ回路の平衡条件から故障点を標定する方法である。",
+      "イ": "パルスレーダ法は，故障相のケーブルにおける健全部と故障点でのサージインピーダンスの違いを利用して，故障相のケーブルの一端からパルス電圧を入力し，同位置で故障点からの反射パルスが返ってくる時間を測定することで故障点を標定する方法である。",
+      "ウ": "静電容量測定法は，ケーブルの静電容量と長さが比例することを利用し，健全相と故障相のケーブルの静電容量をそれぞれ測定することで故障点を標定する方法である。",
+      "エ": "測定原理から，マーレーループ法は地絡事故に，静電容量測定法は断線事故に，パルスレーダ法は地絡事故と断線事故の双方に適用可能である。",
+      "オ": "各故障点位置標定法での測定回路で得た測定値に加えて，マーレーループ法では単位長さ当たりのケーブルの導体抵抗が，静電容量測定法ではケーブルのこう長が，パルスレーダ法ではケーブル中のパルス電圧の伝搬速度がそれぞれ与えられれば，故障点の位置標定ができる。"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。反射波を使う方法と線路の抵抗などを測る方法では、故障点の距離を求める量が異なる。",
+    "explanation": "マーレーループ法ではブリッジを平衡させ、ループ全体に対する故障点までの抵抗比を求める。同じ導体を使う場合、この比に健全相と故障相を合わせたループ長を掛けると距離が出る。（5）は、この計算に使う長さを単位長さ当たりの導体抵抗に置き換えている。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=15",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p15.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問10 地中送電線の故障点標定の本文・図表・選択肢（公式PDF 15ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
@@ -428,28 +410,22 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "地中配電線路用機器"
     ],
     "difficulty": 3,
-    "question": "地中配電線路用機器",
+    "question": "地中配電線路に用いられる機器の特徴に関する記述 a～e について，誤っているものの組合せを次の（1）～（5）のうちから一つ選べ。\n\na　現在使用されている高圧ケーブルの主体は，架橋ポリエチレンケーブルである。\nb　終端接続材料のがい管は，磁器製のほか，EPゴムやエポキシなど樹脂製のものもある。\nc　直埋変圧器（地中変圧器）は，変圧器孔を地下に設置する必要があり，設置コストが大きい。\nd　地中配電線路に用いられる開閉器では，ガス絶縁方式は採用されない。\ne　高圧需要家への供給用に使用される供給用配電箱には，開閉器のほかに供給用の変圧器がセットで収納されている。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "a",
+      "イ": "b，e",
+      "ウ": "c，d",
+      "エ": "d，e",
+      "オ": "b，c，e"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。ケーブルの接続・分岐、開閉・保護という用途の違いを整理する。",
+    "explanation": "地中配電線路の開閉器にもガス絶縁方式があるので d は誤り。高圧需要家に高圧のまま供給する配電箱では、開閉器などで分岐・開閉を行う。供給用変圧器も組み込むとする e が誤りなので、組合せは（4）。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=16",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p16.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問11 地中配電線路用機器の本文・図表・選択肢（公式PDF 16ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
@@ -469,28 +445,22 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "低圧配電系統の構成方式"
     ],
     "difficulty": 3,
-    "question": "低圧配電系統の構成方式",
+    "question": "次の文章は，低圧配電系統の構成に関する記述である。\n放射状方式は，（ア）ごとに低圧幹線を引き出す方式で，構成が簡単で保守が容易なことから我が国では最も多く用いられている。\nバンキング方式は，同一の特別高圧又は高圧幹線に接続されている2台以上の配電用変圧器の二次側を低圧幹線で並列に接続する方式で，低圧幹線の（イ），電力損失を減少でき，需要の増加に対し融通性がある。しかし，低圧側に事故が生じ，1台の変圧器が使用できなくなった場合，他の変圧器が過負荷となりヒューズが次々と切れ広範囲に停電を引き起こす（ウ）という現象を起こす可能性がある。この現象を防止するためには，連系箇所に設ける区分ヒューズの動作時間が変圧器一次側に設けられる高圧カットアウトヒューズの動作時間より（エ）なるよう保護協調をとる必要がある。\n低圧ネットワーク方式は，複数の特別高圧又は高圧幹線から，ネットワーク変圧器及びネットワークプロテクタを通じて低圧幹線に供給する方式である。特別高圧又は高圧幹線側が1回線停電しても，低圧の需要家側に無停電で供給できる信頼度の高い方式であり，大都市中心部で実用化されている。\n\n上記の記述中の空白箇所（ア），（イ），（ウ）及び（エ）に当てはまる組合せとして，正しいものを次の（1）～（5）のうちから一つ選べ。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "（ア） 配電用変電所　（イ） 電圧降下　（ウ） ブラックアウト　（エ） 長く",
+      "イ": "（ア） 配電用変電所　（イ） フェランチ効果　（ウ） ブラックアウト　（エ） 長く",
+      "ウ": "（ア） 配電用変圧器　（イ） 電圧降下　（ウ） カスケーディング　（エ） 短く",
+      "エ": "（ア） 配電用変圧器　（イ） フェランチ効果　（ウ） カスケーディング　（エ） 長く",
+      "オ": "（ア） 配電用変圧器　（イ） フェランチ効果　（ウ） ブラックアウト　（エ） 短く"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。放射状方式と他の方式では、配電線の接続関係と事故時に給電できる範囲が異なる。",
+    "explanation": "放射状方式は配電用変圧器ごとに低圧幹線を引き出す。バンキング方式では並列給電で電圧降下と損失を抑えられる。事故時は連系箇所の区分ヒューズを先に動作させ、他の変圧器に過負荷が波及するカスケーディングを防ぐ。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=17",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p17.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問12 低圧配電系統の構成方式の本文・図表・選択肢（公式PDF 17ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
@@ -510,33 +480,33 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "単相2線式線路の負荷電流"
     ],
     "difficulty": 3,
-    "question": "単相2線式線路の負荷電流",
+    "question": "図のような単相2線式線路がある。母線F点の線間電圧が107 Vのとき，B点の線間電圧が96 Vになった。B点の負荷電流 I［A］として，最も近いものを次の（1）～（5）のうちから一つ選べ。\n\nただし，使用する電線は全て同じものを用い，電線1条当たりの抵抗は，1 km当たり0.6 Ωとし，抵抗以外は無視できるものとする。また，全ての負荷の力率は100 %とする。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "29.3",
+      "イ": "54.3",
+      "ウ": "84.7",
+      "エ": "102.7",
+      "オ": "121.3"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。F点とB点の11 Vの差に対し、各区間を流れる電流と往復の線路抵抗を用いる。",
+    "explanation": "A→Bの電流を x、C→Bの電流を y とする。往復抵抗を使うと F–A–B で 0.06×60＋0.30x＝11、F–C–B で 0.12×80＋0.30y＝11。Bに流入する電流は x＋y ≈ 29.3 A。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=18",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p18.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問13 単相2線式線路の負荷電流の本文・図表・選択肢（公式PDF 18ページ）"
-    ],
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
     "officialAnswerNumber": "1",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denken3/transcribed/2016-annual-power-q13-1.webp"
+    ],
+    "imageAltTexts": [
+      "母線FからAを経てBに至る経路は50 mと200 m、FからCを経てBに至る経路は100 mと150 m。Aで60 A、Cで80 A、BでI Aを消費する。"
+    ]
   },
   {
     "id": "denken3-2016-annual-power-q14",
@@ -551,28 +521,22 @@ export const DENKEN3_2016_DENRYOKU_QUESTIONS: Question[] = [
       "送電線導体の材料と構造"
     ],
     "difficulty": 3,
-    "question": "送電線導体の材料と構造",
+    "question": "送電線路に用いられる導体に関する記述として，誤っているものを次の（1）～（5）のうちから一つ選べ。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "導体の特性として，一般に導電率は高く引張強さが大きいこと，質量及び線熱膨張率が小さいこと，加工性及び耐食性に優れていることなどが求められる。",
+      "イ": "導体には，一般に銅やアルミニウム又はそれらの合金が用いられ，それらの導体の導電率は，温度や不純物成分，加工条件，熱処理条件などによって異なり，標準軟銅の導電率を100 %として比較した百分率で表される。",
+      "ウ": "地中ケーブルの銅導体には，一般に軟銅が用いられ，硬銅と比べて引張強さは小さいが，伸びや可とう性に優れ，導電率が高い。",
+      "エ": "鋼心アルミより線は，中心に亜鉛めっき鋼より線，その周囲に軟アルミ線をより合わせた電線であり，アルミの軽量かつ高い導電性と，鋼の強い引張強さとをもつ代表的な架空送電線である。",
+      "オ": "純アルミニウムは，純銅と比較して導電率が2/3程度，比重が1/3程度であるため，電気抵抗と長さが同じ電線の場合，アルミニウム線の質量は銅線のおよそ半分である。"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。導体を選ぶ際は導電性だけでなく、引張強度や質量など機械的な性質も考慮する。",
+    "explanation": "標準的な鋼心アルミより線（ACSR）は亜鉛めっき鋼線の周囲に硬アルミ線をより合わせる。（4）の「軟アルミ線」が誤り。（5）は同じ抵抗にするため断面積が約3/2倍になり、比重約1/3を掛けると質量が約1/2になる。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_q02.pdf#page=19",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20160904_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2016年度 第三種電気主任技術者試験 一次・電力。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2016-annual-denryoku/p19.webp"
-    ],
-    "imageAltTexts": [
-      "2016年度 問14 送電線導体の材料と構造の本文・図表・選択肢（公式PDF 19ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2016,
     "examDate": "2016-09-04",
     "subject": "power",
