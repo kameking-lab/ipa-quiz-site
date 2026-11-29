@@ -1,6 +1,51 @@
 # 第二種電気工事士の文字起こし照合表
 
-確認済みの216問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+確認済みの245問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+
+## denko2-2020-second-gakka-q5
+
+- 元画像 `public/questions/denko2/2020-second-am/q05.webp`
+- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20201004_co_second_a01.pdf)
+
+**問題文**
+
+> 定格電圧 V［V］，定格電流 I［A］の三相誘導電動機を定格状態で時間 t［h］の間，連続運転したところ，消費電力量が W［kW·h］であった。この電動機の力率［%］を表す式は。
+
+**選択肢**
+
+1. W/(3VIt)×10⁵
+2. (√3)VI/(Wt)×10⁵
+3. 3VI/W×10⁵
+4. W/((√3)VIt)×10⁵
+
+## denko2-2020-second-gakka-q47
+
+- 元画像 `public/questions/denko2/2020-second-am/q47.webp`
+- 元画像 `public/questions/denko2/2020-second-am/wiring.webp`
+- 元画像 `public/questions/denko2/2020-second-am/instructions.webp`
+- 掲載図版 `public/questions/denko2/transcribed/2020-second-gakka-q31-1.webp`
+- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20201004_co_second_a01.pdf)
+
+**問題文**
+
+> ⑰で示す部分の配線工事で，一般的に使用されることのない工具は。
+>
+> 図は，木造2階建住宅及び車庫の配線図である。<br>
+> 【注意】<br>
+> 1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。<br>
+> 2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。<br>
+> 3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。<br>
+> 4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。<br>
+> 5．分電盤の外箱は合成樹脂製である。<br>
+> 6．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。<br>
+> 7．3路スイッチの記号「0」の端子には，電源側又は負荷側の電線を結線する。
+
+**選択肢**
+
+1. 写真イ — `public/questions/denko2/transcribed/2020-second-gakka-q47-choice-1.webp`
+2. 写真ロ — `public/questions/denko2/transcribed/2020-second-gakka-q47-choice-2.webp`
+3. 写真ハ — `public/questions/denko2/transcribed/2020-second-gakka-q47-choice-3.webp`
+4. 写真ニ — `public/questions/denko2/transcribed/2020-second-gakka-q47-choice-4.webp`
 
 ## denko2-2018-second-gakka-q41
 
@@ -189,36 +234,3 @@
 2. 4.8
 3. 7.2
 4. 9.6
-
-## denko2-2016-first-gakka-q1
-
-- 元画像 `public/questions/denko2/2016-first/q01.webp`
-- 掲載図版 `public/questions/denko2/transcribed/2016-first-gakka-q1-1.webp`
-- 公式正答 [`ロ`](https://www.shiken.or.jp/construction/upload/20160605_co_second_a01.pdf)
-
-**問題文**
-
-> 図のような回路で，端子 a–b 間の合成抵抗［Ω］は。
-
-**選択肢**
-
-1. 1.1
-2. 2.5
-3. 6
-4. 15
-
-## denko2-2016-first-gakka-q3
-
-- 元画像 `public/questions/denko2/2016-first/q03.webp`
-- 公式正答 [`イ`](https://www.shiken.or.jp/construction/upload/20160605_co_second_a01.pdf)
-
-**問題文**
-
-> ビニル絶縁電線（単線）の抵抗と許容電流に関する記述として，誤っているものは。
-
-**選択肢**
-
-1. 許容電流は，周囲の温度が上昇すると，大きくなる。
-2. 許容電流は，導体の直径が大きくなると，大きくなる。
-3. 電線の抵抗は，導体の長さに比例する。
-4. 電線の抵抗は，導体の直径の2乗に反比例する。
