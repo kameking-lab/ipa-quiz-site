@@ -29,11 +29,15 @@ async function setup(page: Page, state: State, exams: StudyPresenceTodayCount[])
   await page.clock.setFixedTime(measuredAt);
   await page.addInitScript(({ keys, plan, returning, answeredAt }) => {
     Object.defineProperty(navigator, "webdriver", { get: () => false });
+    // Child frames run init scripts too; only the page itself seeds storage.
+    if (window !== window.top) return;
     if (plan) localStorage.setItem(keys.pacePlans, JSON.stringify([plan]));
     if (returning) localStorage.setItem(keys.lastQuestion, JSON.stringify({ exam: "ip", year: 2026, season: "spring", session: "am", qNumber: 1, answeredAt }));
   }, { keys: LS_KEYS, plan, returning: state === "returning", answeredAt: measuredAt.getTime() - 3_600_000 });
   await page.route("**/api/auth/session", route => route.fulfill({ json: null }));
   await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));
+  // Free web users get real AdSense; keep the network and its iframes out of these tests.
+  await page.route(/^https:\/\/([a-z0-9-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google)\//, route => route.abort());
   await page.route("**/api/study-plan/catalog/ip", route => route.fulfill({ json: { questions: catalog } }));
   await page.route("**/api/home/resume?**", route => route.fulfill({ json: { exam: "ip", name: "ITパスポート", href: "/quiz?mode=random&exam=ip", caption: "2026年度 · 問1" } }));
   const presenceRequests: string[] = [];
