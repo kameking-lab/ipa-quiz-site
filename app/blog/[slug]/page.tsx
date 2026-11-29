@@ -326,6 +326,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
           </h2>
           <p className="mb-3 leading-relaxed">
             記事の内容を問題と解説で確認しましょう。
+            AI機能の利用枠は<Link href="/billing" className="underline">料金・利用条件</Link>にあります。
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link
@@ -359,6 +360,7 @@ export default async function BlogArticlePage({ params }: PageProps) {
           </h2>
           <p className="mb-3 leading-relaxed">
             公開済みの問題と解説を資格別に演習できます。
+            AI機能の利用枠は<Link href="/billing" className="underline">料金・利用条件</Link>にあります。
           </p>
           <div className="flex flex-wrap items-center gap-2">
             <Link

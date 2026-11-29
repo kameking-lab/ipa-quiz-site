@@ -152,7 +152,7 @@ export const FAQS: FaqItem[] = [
     category: "data",
     question: "解説が『準備中』と表示される問題があるのはなぜですか？",
     answer:
-      "学習用解説をまだ用意していない問題です。AIコパイロットに聞くと、その場で解説を受け取れます。",
+      "学習用解説をまだ用意していない問題です。AIコパイロットに聞くと、その場で解説を受け取れます。学習用解説は独自作成で、試験実施団体の公式解説ではありません。",
     sources: [{ label: "解説と訂正", href: "/transparency#static-explanations" }],
   },
   {

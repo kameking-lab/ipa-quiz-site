@@ -269,6 +269,7 @@ export default function RootLayout({
                       <li><Link prefetch={false} href="/privacy" className="block py-2.5 hover:text-foreground">プライバシーポリシー</Link></li>
                       <li><NativeAdPrivacy /></li>
                       <li><Link prefetch={false} href="/operator" className="block py-2.5 hover:text-foreground">運営者情報・特商法</Link></li>
+                      <li><Link prefetch={false} href="/about#attribution" className="block py-2.5 hover:text-foreground">公式問題の著作権・出典</Link></li>
                     </ul>
                   </nav>
                 </div>

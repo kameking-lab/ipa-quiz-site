@@ -136,6 +136,8 @@ export default async function ExamTopPage({
     sixtiethAm: questions.filter((question) => question.year === 2025 && question.session === "am").length,
     sixtiethPm: questions.filter((question) => question.year === 2025 && question.session === "pm").length,
   } : null;
+  // 作業療法士の第61・60回と視能訓練士の第56・55回は、データ上の年度 2025・2024（2026・2025年実施）。
+  const latestTwoRoundCount = questions.filter((question) => question.year === 2025 || question.year === 2024).length;
   const publishedOriginalCount = questions.length + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0);
   const years = groupByYearSeason(questions).map((group) => {
     const items = questions.filter((q) => q.year === group.year && q.season === group.season);
@@ -376,8 +378,8 @@ export default async function ExamTopPage({
           {code === "sharoushi" && <p className="mt-3 text-sm"><Link href="/sharoushi/sentaku" className="inline-flex min-h-[44px] items-center text-primary underline">選択式の問題一覧（{PUBLISHED_SENTAKU.length}原問・{PUBLISHED_SENTAKU.length * 5}空欄）</Link></p>}
           {code === "kangoshi" && externalQualification && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{externalQualification.reuseSummary}</p>}
           {rigakuCoverage && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第61・60回の午前・午後、計400原問のうち{rigakuCoverage.sixtyFirstAm + rigakuCoverage.sixtyFirstPm + rigakuCoverage.sixtiethAm + rigakuCoverage.sixtiethPm}原問を収録しています（第61回は午前{rigakuCoverage.sixtyFirstAm}問・午後{rigakuCoverage.sixtyFirstPm}問、第60回は午前{rigakuCoverage.sixtiethAm}問・午後{rigakuCoverage.sixtiethPm}問）。それ以前の回も収録しています。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
-          {code === "sagyo-ryohoshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第61・60回の午前・午後問題から{questions.length}原問を部分収録しています。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
-          {code === "shino-kunrenshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第56・55回の午前・午後問題から{questions.length}原問を部分収録しています。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
+          {code === "sagyo-ryohoshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questions.length}原問を部分収録しています。うち第61・60回の午前・午後は400原問中{latestTwoRoundCount}原問で、未収録は{400 - latestTwoRoundCount}原問です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
+          {code === "shino-kunrenshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questions.length}原問を部分収録しています。うち第56・55回の午前・午後は{latestTwoRoundCount}原問です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
           {code === "judo-seifukushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の午前128問・午後122問、各250原問のうち{questions.length}問を収録しています。必修は各回の午前問1〜50、一般は午前問51〜128と午後全問です。二つ選ぶ問題は両肢を選択し、第34回午前問67・第33回午前問39は公式に認められたいずれか一肢を選ぶ形式です。出典：公益財団法人柔道整復研修試験財団（問題）、厚生労働省（最終正答）。解説は過去問AIの独自作成です。</p>}
 {code === "rinsho-kogishi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第39・38回の午前・午後、全360問のうち{questions.length}問を部分収録しています。出典：公益財団法人医療機器センター。解説は過去問AIの独自作成です。</p>}
           {(code === "gas-kou" || code === "gas-otsu" || code === "gas-hei") && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">令和8・7年度の法令・基礎・ガス技術を科目別に収録しています。各年度の原問は法令16問、基礎15問、ガス技術27問です。実試験では法令16問に加え、基礎から10問、ガス技術から20問を選んで解答します。演習では全問を自由に解けます。出典：一般財団法人日本ガス機器検査協会。解説は過去問AIの独自作成です。 <Link href={`/${code}/essay`} className="font-medium underline">論述原問8題と独自解答例を読む</Link></p>}
