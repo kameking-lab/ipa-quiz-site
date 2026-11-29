@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // WCAG 2.4.1 Bypass Blocks (empirical review F-5). A single Tab from page load
 // must reach the "skip to main content" link, and activating it must move focus

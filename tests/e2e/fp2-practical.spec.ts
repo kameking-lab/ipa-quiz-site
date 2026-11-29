@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 test("FP2 practical papers remain separate from academic practice and show exact model answers", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

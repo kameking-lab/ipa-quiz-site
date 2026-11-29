@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // sc is the only exam with essay data; 2025-spring/pm2/q1 has all 8 industries
 const ESSAY_EXAM = "/essays/sc";

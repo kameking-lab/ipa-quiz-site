@@ -1,10 +1,10 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 import { LS_KEYS } from "../../lib/storage/keys";
 
 test("daily learning cells are informational and recent records supply the review controls", async ({ page }) => {
-  await page.addInitScript((key) => localStorage.setItem(key, JSON.stringify({
+  await page.addInitScript((key) => { if (window === window.top) localStorage.setItem(key, JSON.stringify({
     entries: [{ id: "ap-2023h-am-q1", at: Date.now(), selected: "ア", correct: true }], starredIds: [],
-  })), LS_KEYS.history);
+  })); }, LS_KEYS.history);
   await page.goto("/me");
   const heatmap = page.getByRole("region", { name: "日別の学習量" });
   await expect(heatmap.locator('[aria-current="date"]')).toHaveAttribute("aria-label", /1問$/);

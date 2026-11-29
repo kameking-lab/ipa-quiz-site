@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import { readFile } from "node:fs/promises";
 import { createPacePlan } from "../../lib/study-plan/pace";
 import { LS_KEYS } from "../../lib/storage/keys";
@@ -48,6 +48,7 @@ test("the incoming date takes priority and the saved plan hides the row on retur
   const existing = createPacePlan({ id: "ap-plan", exam: "ap", examDate: publishedDate, sessionId: null,
     startDate: "2026-11-22" }, [], now);
   await page.addInitScript(({ key, plan }) => {
+    if (window !== window.top) return;
     if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify([plan]));
   }, { key: LS_KEYS.pacePlans, plan: existing });
   const url = "/fe?examDate=" + linkedDate + "&utm_source=tsugino";

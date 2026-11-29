@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import type { StudyPresenceSnapshot } from "../../lib/study-presence";
 
 const evidence = process.env.STUDY_ROOM_EVIDENCE_DIR ?? "test-results/study-room";

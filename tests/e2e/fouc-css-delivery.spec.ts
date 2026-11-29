@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * No-FOUC regression guard (致命傷⑪ — investigation outcome: case Y / not

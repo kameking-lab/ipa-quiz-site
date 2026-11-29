@@ -8,6 +8,7 @@ export const careButton = (page: Page) => roomPet(page).getByRole("button", { na
 export async function seedRoomPet(page: Page, key: string, raw: string) {
   const lastQuestion = { exam: "ap", year: 2023, season: "spring", session: "am", qNumber: 1, answeredAt: Date.now() };
   await page.addInitScript(({ key, raw, lastQuestionKey, lastQuestion }) => {
+    if (window !== window.top) return;
     if (!localStorage.getItem(key)) localStorage.setItem(key, raw);
     if (!localStorage.getItem(lastQuestionKey)) localStorage.setItem(lastQuestionKey, JSON.stringify(lastQuestion));
   }, { key, raw, lastQuestionKey: LS_KEYS.lastQuestion, lastQuestion });

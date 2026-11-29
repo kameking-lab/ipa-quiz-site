@@ -1,5 +1,5 @@
-import { expect, test } from "@playwright/test";
-import type { BrowserContext, Page, Route } from "@playwright/test";
+import { blockAdNetwork, expect, test } from "./helpers/fixtures";
+import type { BrowserContext, Page, Route } from "./helpers/fixtures";
 import { getPetCloudProfile, PetCloudLimiter, putPetCloudProfile } from "../../lib/pet/server/cloud-profile";
 import type { PetCloudDeps, PetCloudRow } from "../../lib/pet/server/cloud-profile";
 
@@ -83,6 +83,7 @@ test("guest study → sign-in → a different new browser signs in → the same 
   const baseURL = testInfo.project.use.baseURL!;
   const pc = await browser.newContext({ viewport: { width: 1280, height: 900 },
     storageState: { cookies: [], origins: [{ origin: new URL(baseURL).origin, localStorage: [{ name: "ipa-quiz:onboarded:v1", value: "1" }] }] } });
+  await blockAdNetwork(pc);
   try {
     await signedIn(pc, () => "alice");
     const pcPage = await pc.newPage();

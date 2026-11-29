@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 const FIRST_HUB = "/e-learning/exams/qualifications/dai-1-shu-eisei-kanrisha";
 

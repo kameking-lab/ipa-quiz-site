@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test("the shared menu opens the monthly plan before reaching the free limit", async ({ page }) => {
   await page.goto("/");

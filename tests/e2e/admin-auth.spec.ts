@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // /admin is gated by Basic Auth in middleware.ts:
 //   401 → auth IS configured; request lacks/has-wrong credentials.

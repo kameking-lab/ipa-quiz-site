@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 test("SC wrong answer shows its reason, official evidence, and preserves the return route", async ({ page }) => {
   test.setTimeout(120_000);

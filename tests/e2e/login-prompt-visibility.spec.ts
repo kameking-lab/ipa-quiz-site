@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });
 test.setTimeout(240_000);
@@ -11,7 +11,7 @@ test.beforeEach(async ({ page }) => {
   // These UI checks do not need analytics writes or the popularity service.
   await page.route("**/api/activity", route => route.fulfill({ status: 204 }));
   await page.route("**/api/home/popular**", route => route.fulfill({ json: { exams: [] } }));
-  await page.addInitScript(() => localStorage.setItem("ipa-quiz:onboarded:v1", "1"));
+  await page.addInitScript(() => { if (window === window.top) localStorage.setItem("ipa-quiz:onboarded:v1", "1"); });
 });
 
 async function noLoginPrompts(page: Page) {

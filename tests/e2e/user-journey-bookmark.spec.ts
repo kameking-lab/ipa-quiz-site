@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 const QUESTION = "/q/ap/2024-spring/am/q1";
 
@@ -31,6 +31,7 @@ test.describe("bookmark page: empty state", () => {
     // the WelcomeModal does not open — its aria-modal dialog hides all content
     // outside the dialog from getByRole queries, causing "element not found".
     await page.addInitScript(() => {
+      if (window !== window.top) return;
       localStorage.removeItem("ipa-quiz:bookmarks:v1");
       localStorage.setItem("ipa-quiz:onboarded:v1", "1");
     });
@@ -74,6 +75,7 @@ test.describe("bookmark: localStorage round-trip", () => {
     // addInitScript runs before any page script. Set onboarded flag too so the
     // WelcomeModal (aria-modal) doesn't open and hide H1 from getByRole.
     await page.addInitScript((value) => {
+      if (window !== window.top) return;
       localStorage.setItem("ipa-quiz:bookmarks:v1", value);
       localStorage.setItem("ipa-quiz:onboarded:v1", "1");
     }, MOCK_BOOKMARK_STORE_VALUE);
@@ -86,6 +88,7 @@ test.describe("bookmark: localStorage round-trip", () => {
 
   test("/bookmarks shows remove button for stored bookmarks", async ({ page }) => {
     await page.addInitScript((value) => {
+      if (window !== window.top) return;
       localStorage.setItem("ipa-quiz:bookmarks:v1", value);
     }, MOCK_BOOKMARK_STORE_VALUE);
     await page.goto("/bookmarks");
