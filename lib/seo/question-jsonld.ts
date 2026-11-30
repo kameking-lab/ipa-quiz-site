@@ -475,12 +475,32 @@ export function buildQuestionJsonLd({
 }
 
 /**
- * The daily free quota is active: a person past it sees the limit screen in
- * place of the element matching PAYWALLED_SELECTOR. Declared as paywalled
- * content (Google flexible sampling), so the crawler's full view is not cloaking.
+ * Keep only public data in the quota-enabled page's JSON-LD and mark the
+ * section where the answer will appear after a practice grant.
  */
 export function withQuotaPaywall(jsonLd: ReturnType<typeof buildQuestionJsonLd>) {
-  return { ...jsonLd, "@graph": jsonLd["@graph"].map(node => node["@type"] === "LearningResource"
-    ? { ...node, isAccessibleForFree: false, hasPart: [...("hasPart" in node ? [node.hasPart] : []), { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR }] }
-    : node) };
+  return {
+    ...jsonLd,
+    "@graph": jsonLd["@graph"].map(node => {
+      if (node["@type"] !== "LearningResource") return node;
+      const question = "hasPart" in node ? node.hasPart : undefined;
+      return {
+        ...node,
+        isAccessibleForFree: false,
+        hasPart: [
+          ...(question ? [{
+            "@type": question["@type"],
+            "@id": question["@id"],
+            name: question.name,
+            text: question.text,
+            inLanguage: question.inLanguage,
+            author: question.author,
+            upvoteCount: question.upvoteCount,
+            url: question.url,
+          }] : []),
+          { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR },
+        ],
+      };
+    }),
+  };
 }

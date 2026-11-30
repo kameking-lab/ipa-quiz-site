@@ -2,10 +2,8 @@ import { ExternalLink } from "lucide-react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import type { Question } from "@/lib/questions/types";
-import { findQuestionVideo } from "@/lib/youtube/catalog";
 import { buildVideoObject, youtubeWatchUrl } from "@/lib/youtube/presentation";
-import type { YoutubeVideo } from "@/lib/youtube/schema";
+import type { QuestionVideoMatch, YoutubeVideo } from "@/lib/youtube/schema";
 import { YoutubePlayer } from "./YoutubePlayer";
 
 function VideoCard({ video, startSec }: { video: YoutubeVideo; startSec?: number }) {
@@ -27,18 +25,15 @@ function VideoJsonLd({ videos }: { videos: readonly YoutubeVideo[] }) {
   return <JsonLd data={{ "@context": "https://schema.org", "@graph": videos.map(buildVideoObject) }} />;
 }
 
-export function QuestionVideoExplanation({ question }: { question: Pick<Question, "id" | "qNumber"> }) {
-  const match = findQuestionVideo(question);
-  if (!match) return null;
-
+export function QuestionVideoExplanation({ match, qNumber }: { match: QuestionVideoMatch; qNumber: number }) {
   const { video, startSec } = match;
   return (
     <div className="mt-4 max-w-2xl space-y-2">
       <h3 className="text-base font-semibold">
-        この問題の動画解説{startSec !== undefined && `（問${question.qNumber} から再生）`}
+        この問題の動画解説{startSec !== undefined && `（問${qNumber} から再生）`}
       </h3>
       <VideoJsonLd videos={[video]} />
-      <VideoCard key={`${video.youtubeId}:${question.id}`} video={video} startSec={startSec} />
+      <VideoCard key={`${video.youtubeId}:${qNumber}`} video={video} startSec={startSec} />
     </div>
   );
 }

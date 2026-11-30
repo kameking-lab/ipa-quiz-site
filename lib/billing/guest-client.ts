@@ -1,6 +1,7 @@
 import { trackDailyFunnel } from "@/lib/analytics/daily-funnel-client";
 import type { Question } from "@/lib/questions/types";
 import type { PracticeAccess } from "./practice-contract";
+import type { QuestionVideoMatch } from "@/lib/youtube/schema";
 import { nativeClient, NATIVE_HEADER } from "@/mobile/shared/contracts";
 import { shuffleChoices } from "@/lib/questions/filter";
 
@@ -30,14 +31,14 @@ function readAccess(value: unknown): PracticeAccess | null {
   return value as PracticeAccess;
 }
 
-async function postQuestion(id: string, shuffle: boolean, paper?: string, hash?:string) {
+async function postQuestion(id: string, shuffle: boolean, paper?: string, hash?: string, detail?: boolean) {
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
   try {
     const response = await fetch("/api/billing/question", {
       method: "POST", cache: "no-store", credentials: "same-origin",
       headers: { "Content-Type": "application/json", ...(nativeClient() ? { [NATIVE_HEADER]: "ios" } : {}), ...(paper ? { "X-Kakomon-Paper": paper } : {}),...(hash?{"X-Kakomon-Question-Hash":hash}:{}) },
-      body: JSON.stringify({ id, shuffle }), signal: controller.signal,
+      body: JSON.stringify({ id, shuffle, ...(detail ? { detail } : {}) }), signal: controller.signal,
     });
     const body: unknown = await response.json();
     const payload = body && typeof body === "object" ? body as Record<string, unknown> : {};
@@ -49,7 +50,11 @@ async function postQuestion(id: string, shuffle: boolean, paper?: string, hash?:
   }
 }
 
-async function performRequest(id: string, shuffle: boolean, signal?: AbortSignal, paper?: string) {
+async function performRequest(id: string, shuffle: boolean, signal?: AbortSignal, paper?: string, detail?: boolean): Promise<{
+  question: Question;
+  access: PracticeAccess;
+  explanationVideo?: QuestionVideoMatch;
+}> {
   if (signal?.aborted) throw aborted();
   let cached:Question|null=null,hash:string|undefined;
   if(nativeClient()&&!paper) {
@@ -58,11 +63,11 @@ async function performRequest(id: string, shuffle: boolean, signal?: AbortSignal
       if(cached)hash=hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(JSON.stringify(cached))));
     }catch{/* Free users and expired caches always use the server response. */}
   }
-  let result = await postQuestion(id, shuffle, paper,hash);
+  let result = await postQuestion(id, shuffle, paper, hash, detail);
   if (signal?.aborted) throw aborted();
   // The first 428 only establishes the HttpOnly cookie; it grants no question.
   if (result.response.status === 428 && result.payload.error === "guest_cookie_required") {
-    result = await postQuestion(id, shuffle, paper,hash);
+    result = await postQuestion(id, shuffle, paper, hash, detail);
     if (signal?.aborted) throw aborted();
   }
   const { response, payload, access } = result;
@@ -75,11 +80,12 @@ async function performRequest(id: string, shuffle: boolean, signal?: AbortSignal
       typeof (payload.question as Record<string, unknown>).id !== "string") {
     throw new PracticeRequestError("billing_unavailable", access);
   }
+  const explanation = detail && payload.explanationVideo ? { explanationVideo: payload.explanationVideo as QuestionVideoMatch } : {};
   if(payload.cached===true) {
     if(!cached||!hash)throw new PracticeRequestError("cache_unavailable",access);
-    return {question:shuffle?shuffleChoices(cached):cached,access};
+    return {question:shuffle?shuffleChoices(cached):cached,access,...explanation};
   }
-  return { question: payload.question as Question, access };
+  return { question: payload.question as Question, access, ...explanation };
 }
 
 /**
@@ -127,9 +133,9 @@ export function fetchPracticeBatch(url: string, init?: RequestInit) {
   }, init?.signal ?? undefined);
 }
 
-export function fetchPracticeQuestion(id: string, shuffle: boolean, signal?: AbortSignal, paper?: string) {
+export function fetchPracticeQuestion(id: string, shuffle: boolean, signal?: AbortSignal, paper?: string, detail?: boolean) {
   if (signal?.aborted) return Promise.reject(aborted());
-  const pending = withPracticeCookieLock(() => performRequest(id, shuffle, signal, paper), signal);
+  const pending = withPracticeCookieLock(() => performRequest(id, shuffle, signal, paper, detail), signal);
   if (!signal) return pending;
 
   // Detach an unmounted consumer promptly, but drain in-flight HTTP before

@@ -17,7 +17,7 @@ export function QuestionSourcePresentation({
   question,
   phase,
 }: {
-  question: Question;
+  question: Pick<Question, "exam" | "originalContent" | "sourcePresentation" | "questionNotice" | "explanationSections">;
   phase: "before" | "after";
 }) {
   const original = question.originalContent;

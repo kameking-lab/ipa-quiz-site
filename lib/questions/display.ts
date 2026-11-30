@@ -7,7 +7,11 @@ const DENKEN_CHOICE_KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "�
 const IROHA_CHOICE_KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "オ", "カ", "キ", "ク", "ケ", "コ", "サ", "シ", "ス", "セ", "ソ"];
 const IROHA_LABELS = ["イ", "ロ", "ハ", "ニ", "ホ", "ヘ", "ト", "チ", "リ", "ヌ", "ル", "ヲ", "ワ", "カ", "ヨ"] as const;
 
-export function questionNumberLabel(q: Pick<Question, "qNumber" | "part" | "nativeB" | "officialQuestionLabel">): string {
+type QuestionNumber = Pick<Question, "qNumber" | "part" | "officialQuestionLabel"> & {
+  nativeB?: Pick<NonNullable<Question["nativeB"]>, "officialLabel">;
+};
+
+export function questionNumberLabel(q: QuestionNumber): string {
   if (q.officialQuestionLabel) return q.officialQuestionLabel.replace(/^問題/, "");
   // A response-format label is not a printed question number (行政書士41〜43).
   if (q.nativeB?.officialLabel && !/^多肢選択式[（(]/.test(q.nativeB.officialLabel)) return q.nativeB.officialLabel;

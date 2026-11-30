@@ -10,7 +10,7 @@ describe("/q 解説アンカー — sticky header(56px) 下に隠れない", () 
   const source = readFileSync(
     join(
       process.cwd(),
-      "app/q/[exam]/[yearSeason]/[section]/[qnum]/page.tsx",
+      "components/quiz/QuestionSolution.tsx",
     ),
     "utf8",
   );

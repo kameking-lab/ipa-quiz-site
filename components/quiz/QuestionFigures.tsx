@@ -1,7 +1,9 @@
 import { questionDisplayNumber } from "@/lib/questions/display";
 import type { Question } from "@/lib/questions/types";
 
-export function QuestionFigures({ question }: { question: Question }) {
+type FigureData = Pick<Question, "imageUrls" | "imageAltTexts"> & Parameters<typeof questionDisplayNumber>[0];
+
+export function QuestionFigures({ question }: { question: FigureData }) {
   if (!question.imageUrls?.length) return null;
   return <div className="mt-4 space-y-4">
     {question.imageUrls.map((url, index) => ({ url, index })).filter(({ url }) => url.trim()).map(({ url, index }) => (

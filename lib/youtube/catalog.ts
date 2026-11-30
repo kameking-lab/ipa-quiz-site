@@ -2,7 +2,7 @@ import "server-only";
 import rows from "@/data/youtube/videos.json";
 import { youtubeCatalogSchema } from "./schema";
 import type { Question } from "@/lib/questions/types";
-import type { YoutubeVideo } from "./schema";
+import type { QuestionVideoMatch, YoutubeVideo } from "./schema";
 
 const videos = youtubeCatalogSchema.parse(rows)
   .sort((a, b) => Date.parse(b.publishedAt) - Date.parse(a.publishedAt));
@@ -13,7 +13,7 @@ for (const video of videos) {
   }
 }
 
-export function findQuestionVideo(question: Pick<Question, "id" | "qNumber">) {
+export function findQuestionVideo(question: Pick<Question, "id" | "qNumber">): QuestionVideoMatch | undefined {
   const video = latestByQuestion.get(question.id);
   if (!video) return undefined;
 
