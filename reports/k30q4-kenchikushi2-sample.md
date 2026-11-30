@@ -1,24 +1,6 @@
 # 二級建築士の文字起こし照合表
 
-2017年の学科4科目と2025年設計製図で文字起こしした問題から10問を抜き取った。
-
-## kenchikushi2-2017-annual-gakka-I-q3
-
-- 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-I/q03-p02.webp`
-- 公式正答 [5（オ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka1_2.pdf#page=2)
-
-**問題本文**
-
-> 建築環境工学に関する次の用語の組合せのうち、同じ単位で表すことのできるものはどれか。
-
-**選択肢**
-
-1. 熱貫流率｜代謝量
-2. 熱貫流率｜昼光率
-3. 照度｜日射量
-4. 照度｜音の強さ
-5. 日射量｜音の強さ
+対象226問から、2017〜2020年度の学科と2025年設計製図の計10問を抜き取った。
 
 ## kenchikushi2-2017-annual-gakka-I-q5
 
@@ -42,43 +24,6 @@
 3. コンクリートで緩やかに上昇し、密閉中空層で急に上昇し、断熱材で再び緩やかに上昇する。
 4. コンクリートで急に上昇し、密閉中空層で一定となり、断熱材で上昇する。
 5. コンクリート、密閉中空層、断熱材の順に、温度上昇の勾配が小さくなる。
-
-## kenchikushi2-2017-annual-gakka-I-q6
-
-- 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-I/q06-p04.webp`
-- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-gakka-I-q6-psychrometric-chart.webp`
-- 公式正答 [4（エ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka1_2.pdf#page=4)
-
-**問題本文**
-
-> 図に示す湿り空気線図中のＡ点の湿り空気(乾球温度12°C、相対湿度60％)及びＢ点の湿り空気(乾球温度22°C、相対湿度60％)に関する次の記述のうち、最も不適当なものはどれか。
-
-**選択肢**
-
-1. Ａ点の空気を22°Cまで加熱すると、相対湿度は約32％まで低下する。
-2. Ａ点の空気中に洗濯物を干すよりも、Ｂ点の空気中に干すほうが、早く乾燥する。
-3. 表面温度が10°Cの窓面に、Ａ点の空気が触れても窓表面で結露しないが、Ｂ点の空気が触れると窓表面で結露する。
-4. Ａ点の空気に含まれる水蒸気量は、同じ量のＢ点の空気に含まれる水蒸気量とほぼ等しい。
-5. Ａ点の空気とＢ点の空気を同じ量ずつ混合すると、混合した空気の相対湿度は約63％となる。
-
-## kenchikushi2-2017-annual-gakka-I-q8
-
-- 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-I/q08-p05.webp`
-- 公式正答 [1（ア）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka1_2.pdf#page=5)
-
-**問題本文**
-
-> 採光・照明に関する次の記述のうち、最も不適当なものはどれか。
-
-**選択肢**
-
-1. 人工光源の演色性を表す演色評価数は、その数値が小さくなるほど、色の見え方に関する光源の特性が、自然光に近くなる。
-2. 住宅の寝室における読書時の照度は、一般に、300～750 lx程度がよいとされている。
-3. 昼光率は、室内の壁及び天井、周囲の建築物、樹木等の影響を受ける。
-4. 全天空照度は、天候や時間によって変化する。
-5. タスク・アンビエント照明では、一般に、アンビエント照度をタスク照度の1/10以上確保することが望ましい。
 
 ## kenchikushi2-2017-annual-gakka-II-q25
 
@@ -106,63 +51,6 @@
 4. ロとニ
 5. ハとニ
 
-## kenchikushi2-2017-annual-kozo-q1
-
-- 元画像 `public/questions/kenchikushi2/2017-annual/kozo/q01.webp`
-- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q1-section.webp`
-- 公式正答 [4（エ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf#page=1)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka3_4.pdf#page=2)
-
-**問題本文**
-
-> 図のような断面において、図心の座標(x₀，y₀)の値として、正しいものは、次のうちどれか。ただし、x₀＝S_y/A、y₀＝S_x/Aであり、S_x、S_yはそれぞれX軸、Y軸まわりの断面一次モーメント、Aは全断面積を示すものとする。
-
-**選択肢**
-
-1. x₀ (mm)：15、y₀ (mm)：20
-2. x₀ (mm)：20、y₀ (mm)：20
-3. x₀ (mm)：20、y₀ (mm)：30
-4. x₀ (mm)：25、y₀ (mm)：30
-5. x₀ (mm)：25、y₀ (mm)：35
-
-## kenchikushi2-2017-annual-kozo-q5
-
-- 元画像 `public/questions/kenchikushi2/2017-annual/kozo/q05.webp`
-- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q5-truss.webp`
-- 公式正答 [3（ウ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf#page=1)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka3_4.pdf#page=4)
-
-**問題本文**
-
-> 図のような外力を受ける静定トラスにおいて、部材Ａ、Ｂ、Ｃに生じる軸方向力の組合せとして、正しいものは、次のうちどれか。ただし、軸方向力は、引張力を「＋」、圧縮力を「－」とする。
-
-**選択肢**
-
-1. A：－4 kN、B：＋3√2 kN、C：＋1 kN
-2. A：＋4 kN、B：＋3√2 kN、C：－1 kN
-3. A：＋4 kN、B：－3√2 kN、C：－1 kN
-4. A：＋8 kN、B：－3√2 kN、C：－1 kN
-5. A：＋8 kN、B：＋3√2 kN、C：－2 kN
-
-## kenchikushi2-2017-annual-kozo-q15
-
-- 元画像 `public/questions/kenchikushi2/2017-annual/kozo/q15.webp`
-- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q15-beam.webp`, `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q15-column.webp`
-- 公式正答 [4（エ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf#page=1)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka3_4.pdf#page=9)
-
-**問題本文**
-
-> 鉄筋コンクリート構造において、図－1のような大梁及び図－2のような柱における主筋の重ね継手の位置ア～キの組合せとして、最も適当なものは、次のうちどれか。なお、図中の○印は、継手の中心位置を示す。
-
-**選択肢**
-
-1. 大梁主筋の上端筋：ア、大梁主筋の下端筋：ウ、柱主筋：キ
-2. 大梁主筋の上端筋：ア、大梁主筋の下端筋：エ、柱主筋：カ
-3. 大梁主筋の上端筋：ア、大梁主筋の下端筋：オ、柱主筋：キ
-4. 大梁主筋の上端筋：イ、大梁主筋の下端筋：エ、柱主筋：カ
-5. 大梁主筋の上端筋：イ、大梁主筋の下端筋：オ、柱主筋：カ
-
 ## kenchikushi2-2017-annual-sekou-q1
 
 - 元画像 `public/questions/kenchikushi2/2017-annual/sekou/q01.webp`
@@ -181,6 +69,130 @@
 3. Ｄ作業の所要日数を3日短縮すると、この工事全体の作業日数は、2日の短縮となる。
 4. Ｅ作業が終了しなければ、Ｇ作業は開始できない。
 5. Ｆ作業のフリーフロート(後続作業に影響せず、その作業で自由に使える余裕時間)は、1日である。
+
+## kenchikushi2-2018-annual-gakka-I-q7
+
+- 元画像 `public/questions/kenchikushi2/2018-annual-gakka-I/q07.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2018-annual-gakka-I-q7-building.webp`, `public/questions/kenchikushi2/transcribed/2018-annual-gakka-I-q7-choice-1.webp`, `public/questions/kenchikushi2/transcribed/2018-annual-gakka-I-q7-choice-2.webp`, `public/questions/kenchikushi2/transcribed/2018-annual-gakka-I-q7-choice-3.webp`, `public/questions/kenchikushi2/transcribed/2018-annual-gakka-I-q7-choice-4.webp`, `public/questions/kenchikushi2/transcribed/2018-annual-gakka-I-q7-choice-5.webp`
+- 公式正答 [5（オ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2018-1st-gokakukijun.pdf)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2018-1st-gakka1_2.pdf#page=5)
+
+**問題本文**
+
+> 図は、北緯35 度の地点において、水平面に建つ建築物の概略図である。この建築物の平面配置に応じた冬至の日における終日日影の範囲として、最も不適当なものは、次のうちどれか。
+>
+> 建築物の高さは、上記Hとする。
+>
+> 灰色部分：冬至の日における終日日影の範囲
+
+**選択肢**
+
+1. 開口は真北向きで、コの字の内側とその北側に灰色の範囲がある。
+2. 開口は北東寄りで、コの字の内側と開口部の近くに灰色の範囲がある。
+3. 開口は南東寄りで、灰色の範囲は描かれていない。
+4. 開口は真南向きで、建築物の真北側に三角形の灰色の範囲がある。
+5. 開口は東北東寄りで、コの字の内側の南寄りに三角形の灰色の範囲がある。
+
+## kenchikushi2-2018-annual-gakka-II-q15
+
+- 元画像 `public/questions/kenchikushi2/2018-annual-gakka-II/q15.webp`
+- 公式正答 [3（ウ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2018-1st-gokakukijun.pdf)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2018-1st-gakka1_2.pdf#page=20)
+
+**問題本文**
+
+> 「建築物及び敷地の条件」とその「建蔽率の最高限度」との組合せとして、建築基準法上、正しいものは、次のうちどれか。ただし、用途地域、防火地域及び準防火地域以外の地域、地区等は考慮しないものとし、特定行政庁による角地及び壁面線の指定等はないものとする。
+
+**選択肢**
+
+1. 建築物の構造：耐火建築物、用途地域（都市計画で定められた建蔽率）：第一種中高層住居専用地域（6/10）、防火地域又は準防火地域の指定：防火地域内の敷地、建蔽率の最高限度：6/10
+2. 建築物の構造：耐火建築物、用途地域（都市計画で定められた建蔽率）：準住居地域（6/10）、防火地域又は準防火地域の指定：準防火地域内の敷地、建蔽率の最高限度：7/10
+3. 建築物の構造：耐火建築物、用途地域（都市計画で定められた建蔽率）：近隣商業地域（8/10）、防火地域又は準防火地域の指定：防火地域の内外にわたる敷地、建蔽率の最高限度：適用しない
+4. 建築物の構造：耐火建築物、用途地域（都市計画で定められた建蔽率）：商業地域、防火地域又は準防火地域の指定：防火地域内の敷地、建蔽率の最高限度：9/10
+5. 建築物の構造：準耐火建築物、用途地域（都市計画で定められた建蔽率）：工業地域（5/10）、防火地域又は準防火地域の指定：防火地域の内外にわたる敷地、建蔽率の最高限度：6/10
+
+## kenchikushi2-2018-annual-gakka-III-q15
+
+- 元画像 `public/questions/kenchikushi2/2018-annual/kozo/q15.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2018-annual-gakka-III-q15-column-reinforcement.webp`
+- 公式正答 [3（ウ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2018-1st-gokakukijun.pdf#page=1)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2018-1st-gakka3_4.pdf#page=10)
+
+**問題本文**
+
+> 図のように配筋された柱のせん断補強筋比p_wを求める式として、正しいものは、次のうちどれか。ただし、地震力は、図に示す方向とする。
+>
+> 凡例
+>
+> - a_t：主筋1本当たりの断面積
+> - a_w：せん断補強筋1本当たりの断面積
+> - D_X、D_Y：柱の幅
+> - s：せん断補強筋の間隔
+
+**選択肢**
+
+1. p_w = 2a_w/(D_X s)
+2. p_w = 2a_w/(D_Y s)
+3. p_w = 3a_w/(D_X s)
+4. p_w = 3a_w/(D_Y s)
+5. p_w = 3a_t/(D_X D_Y)
+
+## kenchikushi2-2019-annual-gakka-I-q16
+
+- 元画像 `public/questions/kenchikushi2/2019-annual/gakka-I/q16.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2019-annual-gakka-I-q16-roof-plans.webp`
+- 公式正答 [2（イ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2019-1st-gokakukijun.pdf)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2019-1st-gakka1_2.pdf#page=8)
+
+**問題本文**
+
+> 屋根伏図Ａ～Ｅとその屋根の名称との組合せとして、最も適当なものは、次のうちどれか。ただし、図中の矢印は屋根の流れ方向を示す。
+
+**選択肢**
+
+1. A：切妻屋根、B：入母屋屋根、C：寄棟屋根、D：方形屋根、E：陸屋根
+2. A：切妻屋根、B：寄棟屋根、C：方形屋根、D：入母屋屋根、E：陸屋根
+3. A：入母屋屋根、B：切妻屋根、C：陸屋根、D：寄棟屋根、E：方形屋根
+4. A：陸屋根、B：寄棟屋根、C：方形屋根、D：入母屋屋根、E：切妻屋根
+5. A：切妻屋根、B：入母屋屋根、C：陸屋根、D：寄棟屋根、E：方形屋根
+
+## kenchikushi2-2020-annual-gakka-III-q4
+
+- 元画像 `public/questions/kenchikushi2/2020-annual-gakka-III/q04.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2020-annual-gakka-III-q4-moment-diagram.webp`, `public/questions/kenchikushi2/transcribed/2020-annual-gakka-III-q4-choice-1.webp`, `public/questions/kenchikushi2/transcribed/2020-annual-gakka-III-q4-choice-2.webp`, `public/questions/kenchikushi2/transcribed/2020-annual-gakka-III-q4-choice-3.webp`, `public/questions/kenchikushi2/transcribed/2020-annual-gakka-III-q4-choice-4.webp`, `public/questions/kenchikushi2/transcribed/2020-annual-gakka-III-q4-choice-5.webp`
+- 公式正答 [5（オ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2020-1st-gokakukijun.pdf)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2020-1st-gakka3_4.pdf#page=4)
+
+**問題本文**
+
+> 図のような曲げモーメント図となる静定ラーメンにおいて、受けている外力の大きさとして、正しいものは、次のうちどれか。ただし、曲げモーメント図は、材の引張側に描くものとする。
+
+**選択肢**
+
+1. E点に鉛直下向き3P、F点に水平左向きPの外力が作用する。
+2. E点に鉛直下向き4P、F点に水平左向き0.5Pの外力が作用する。
+3. E点に鉛直下向き4P、F点に水平左向きPの外力が作用する。
+4. E点に鉛直下向き5P、F点に水平左向き0.5Pの外力が作用する。
+5. E点に鉛直下向き5P、F点に水平左向きPの外力が作用する。
+
+## kenchikushi2-2020-annual-gakka-IV-q23
+
+- 元画像 `public/questions/kenchikushi2/2020-annual-gakka-IV/q23.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2020-annual-gakka-IV-q23-closed-traverse.webp`
+- 公式正答 [4（エ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2020-1st-gokakukijun.pdf)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2020-1st-gakka3_4.pdf#page=22)
+
+**問題本文**
+
+> 閉合トラバースの内角を測定した結果、図に示す実測値を得た。測角誤差の値として、正しいものは、次のうちどれか。
+
+**選択肢**
+
+1. 6″
+2. 16″
+3. 26″
+4. 36″
+5. 46″
 
 ## kenchikushi2-2025-annual-practical-q1
 
