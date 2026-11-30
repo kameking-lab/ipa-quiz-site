@@ -29,6 +29,8 @@ import {
   groupByYearSeason,
 } from "@/lib/seo/exam-meta";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listLatestExamVideos } from "@/lib/youtube/catalog";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -441,6 +443,8 @@ export default async function ExamTopPage({
         {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={categories} /> : <section aria-label="問題を探す" className="mb-8">
           <ExamBrowseTabs exam={code} years={years} categories={categories} />
         </section>}
+
+        <VideoExplanations videos={listLatestExamVideos(code)} />
 
         {isExamEntryCode(code) && <>
           <ExamTopGuide exam={code} />

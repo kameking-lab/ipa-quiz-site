@@ -2,7 +2,7 @@
 import Link from "next/link";
 import { DailyLimitActions, MonthlyPrice, monthlyActionClass } from "@/components/billing/MonthlyOffer";
 import { SignedOutOnly, useAccountStatus } from "@/components/account/AccountNavigation";
-import { useCallback, useEffect, useState, lazy, Suspense } from "react";
+import { useCallback, useEffect, useState, lazy, Suspense, type ReactNode } from "react";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
 import { ExamQuestionPlayer } from "@/components/exam-library/exam-question-player";
 import type { Question } from "@/lib/questions/types";
@@ -10,7 +10,7 @@ import type { Material } from "./material-types";
 import type { ExamQuestion } from "@/lib/exam-library-model";
 import type { PaperQuestionIndex } from "./paper-index";
 const MaterialReader=lazy(()=>import("../src/MaterialReader"));
-interface Props {items:{id:string;title:string}[];paper?:string;paperIndex?:PaperQuestionIndex[];paperTitle?:string;material?:boolean;initialId?:string;initialView?:"question"|"summary";pdfUrl?:string;indexUrl?:string}
+interface Props {items:{id:string;title:string}[];paper?:string;paperIndex?:PaperQuestionIndex[];paperTitle?:string;material?:boolean;initialId?:string;initialView?:"question"|"summary";pdfUrl?:string;indexUrl?:string;explanationVideo?:ReactNode}
 export function AuthorizedContent(props: Props) {
   return props.paper ? <AuthorizedPaper key={props.paper} {...props} paper={props.paper}/> : <AuthorizedSingleContent {...props}/>;
 }
@@ -36,7 +36,7 @@ function AuthorizedPaper({paper,paperIndex=[],paperTitle=paper,initialId,initial
       initialQuestionId={initialId} initialView={initialView} pdfUrl={pdfUrl} indexUrl={indexUrl}/>
   </main>;
 }
-function AuthorizedSingleContent({items,paper,material=false,initialId,pdfUrl="",indexUrl=""}:Props) {
+function AuthorizedSingleContent({items,paper,material=false,initialId,explanationVideo}:Props) {
   const [id,setId]=useState(items.some(i=>i.id===initialId)?initialId!:items[0]?.id??"");
   const [value,setValue]=useState<{id:string;data:unknown}|null>(null),[error,setError]=useState(""),[attempt,setAttempt]=useState(0);
   const accountStatus = useAccountStatus(!!error);
@@ -62,7 +62,10 @@ function AuthorizedSingleContent({items,paper,material=false,initialId,pdfUrl=""
         </DailyLimitActions>
       </> : <p><Link href="/billing">有料会員・購入復元</Link></p>}
       <button onClick={()=>setAttempt(n=>n+1)}>再確認</button>
-    </section> : !current?<p role="status">利用枠を確認しています…</p>:material?<Suspense fallback={<p>教材を準備しています…</p>}><MaterialReader key={id} material={current as Material}/></Suspense>:<QuizPlayer key={id} question={current as Question} index={0} total={1} mode="year" exam={(current as Question).exam} backHref="/" onNext={next}/>}
+    </section> : !current?<p role="status">利用枠を確認しています…</p>:material?<Suspense fallback={<p>教材を準備しています…</p>}><MaterialReader key={id} material={current as Material}/></Suspense>:<>
+      <QuizPlayer key={id} question={current as Question} index={0} total={1} mode="year" exam={(current as Question).exam} backHref="/" onNext={next}/>
+      {explanationVideo}
+    </>}
     {items.length>1&&<nav className="flex gap-4"><button disabled={index<=0} onClick={()=>setId(items[index-1].id)}>前の問題</button><button disabled={index+1>=items.length} onClick={next}>次の問題</button></nav>}
   </main>;
 }

@@ -19,6 +19,8 @@ import {
 import { parseQuestionYearSeason, questionPagePath } from "@/lib/seo/question-url";
 import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listEditionVideos } from "@/lib/youtube/catalog";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -149,6 +151,8 @@ export default async function ExamYearSeasonPage({
     if (!sessionMap.has(q.session)) sessionMap.set(q.session, []);
     sessionMap.get(q.session)!.push(q);
   }
+  const videos = listEditionVideos(code, parsed.year, parsed.season)
+    .filter((video) => sessionMap.has(video.sessionCode));
   let sessionGroups: SessionGroup[] = [...sessionMap.entries()].map(
     ([session, items]) => ({
       session,
@@ -377,6 +381,7 @@ export default async function ExamYearSeasonPage({
           </aside>
         )}
 
+        <VideoExplanations videos={videos} />
         <QuestionListWithFilter groups={sessionGroups} exam={code} showSectionNavigation={!!civil2Sections || subjectSections || code === "civil1" || code === "zoen1" || code === "tsushin1"} />
         <details className="rounded-xl border border-border px-4 text-sm">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold">問題別の解説</summary>
