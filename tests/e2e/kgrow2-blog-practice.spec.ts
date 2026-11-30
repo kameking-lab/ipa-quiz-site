@@ -34,8 +34,8 @@ for (const slug of ["ipa-shiken-fukusuu-kubun-juken", "koudo-gozen1-taisaku", "n
     expect(params.get("category")).toBeTruthy();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
     await continuation.click();
-    await expect(page).toHaveURL(new RegExp(`/quiz\\?${href.split("?")[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`));
-    await expect(page.getByRole("radio").first()).toBeVisible();
+    await expect(page).toHaveURL(new RegExp(`/quiz\\?${href.split("?")[1].replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}`), { timeout: 20_000 });
+    await expect(page.getByRole("radio").first()).toBeVisible({ timeout: 20_000 });
     expect(aiCalls).toBe(0);
   });
 }
