@@ -286,7 +286,7 @@ export default async function QuestionPage({
         </div>
       )}
 
-      <QuestionVideoExplanation question={q} />
+      <QuestionVideoExplanation question={{ id: q.id, qNumber: q.qNumber }} />
       <QuestionSourcePresentation question={q} phase="after" />
     </section>
   );

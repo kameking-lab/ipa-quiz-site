@@ -16,7 +16,7 @@ export async function ContentPage({path,initialId,initialView}:{path:string;init
     const [, ,exam,yearSeason,section,qnum]=path.split("/");
     const q=findQuestionByRoute(await getQuestionsForExam(exam as ExamCode),{exam,yearSeason,section,qnum});
     if(!q)notFound();
-    return <AuthorizedContent items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]} explanationVideo={<QuestionVideoExplanation question={q} />} />;
+    return <AuthorizedContent items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]} explanationVideo={<QuestionVideoExplanation question={{id:q.id,qNumber:q.qNumber}} />} />;
   }
   if(/^\/e-learning\/exams\/[^/]+$/.test(path)) {
     const paper=path.split("/").pop()!,qs=loadExamPaper(paper);
