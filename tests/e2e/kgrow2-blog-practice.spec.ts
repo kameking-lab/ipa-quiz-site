@@ -1,9 +1,7 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 test.use({ viewport: { width: 360, height: 800 }, reducedMotion: "reduce" });
-// Blog pages are ad-eligible: on CI the real Google auto-ads script can inject slots/overlays that intercept clicks.
-test.beforeEach(async ({ page }) => {
-  await page.route("https://pagead2.googlesyndication.com/**", route => route.fulfill({ contentType: "text/javascript", body: "" }));
-});
+// Blog pages are ad-eligible. The shared fixture aborts the Google ad network: an empty stub
+// script would still count as loaded ads, and leaving an ad page then reloads the document.
 
 test("the resume reference guide opens qualification choices without an unrelated practice", async ({ page }) => {
   await page.goto("/blog/it-shikaku-rirekisho-kakikata");
@@ -70,7 +68,7 @@ test("390px: a six-choice worked example keeps all choices and its actual choice
 });
 
 test("the study room returns to the qualification last answered on this device", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("ipa-quiz:last-question:v1", JSON.stringify({ exam: "sg", year: 2025, season: "cbt", session: "kamoku-a", qNumber: 5, answeredAt: Date.now() })));
+  await page.addInitScript(() => { if (window === window.top) localStorage.setItem("ipa-quiz:last-question:v1", JSON.stringify({ exam: "sg", year: 2025, season: "cbt", session: "kamoku-a", qNumber: 5, answeredAt: Date.now() })); });
   await page.goto("/");
   const link = page.getByRole("link", { name: "続きを解く", exact: true });
   await expect(link).toHaveAttribute("href", "/quiz?mode=year&exam=sg&year=2025&season=cbt&session=kamoku-a&question=sg-2025cbt-kamoku-a-q5");

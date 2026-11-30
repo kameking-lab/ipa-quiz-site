@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // A URL that will never match any static or dynamic route
 const NONEXISTENT = "/this-page-does-not-exist-xyz-abc-123";

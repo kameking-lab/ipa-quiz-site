@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 import paper from "../../data/exam-library/papers/lckohyo-LC20260415-1.json";
 
 const paperPath = "/e-learning/exams/lckohyo-LC20260415-1";

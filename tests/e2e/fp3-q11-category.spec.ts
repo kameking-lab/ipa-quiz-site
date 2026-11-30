@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 const questionId = "fp3-2026-published-gakka-q11";
 const paperPath = "/fp3/2026-published";

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 const PAID_MODE = process.env.NEXT_PUBLIC_PAID_MODE === "true";
 

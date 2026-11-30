@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("PWA offline support", () => {
   test("manifest is served with PWA-required fields", async ({ request }) => {

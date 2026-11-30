@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("マンション管理士試験", () => {
   test("the exam top names the source, the law reference dates and the independence notice", async ({ page }) => {

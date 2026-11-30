@@ -1,4 +1,4 @@
-﻿import { expect, test } from "@playwright/test";
+﻿import { expect, test } from "./helpers/fixtures";
 import { answerPet } from "./helpers/pet-ui";
 const quiz = "/quiz?mode=year&exam=ap&year=2023&season=spring&session=am";
 const key = "ipa-quiz:pet-profiles:v1:guest";

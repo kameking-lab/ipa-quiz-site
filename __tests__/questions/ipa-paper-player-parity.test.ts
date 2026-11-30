@@ -14,6 +14,7 @@ import {
 } from "@/lib/questions/filter";
 import type { ExamCode, Season, Session } from "@/lib/questions/types";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
+import { answerInputIssue } from "@/lib/questions/answer-input";
 import { ALL_EXAM_CODES } from "@/lib/exam-config";
 
 type Paper = {
@@ -70,7 +71,9 @@ describe("IPA paper listing and quiz pool parity", () => {
           (q) =>
             q.year === paper.year &&
             q.season === paper.season &&
-            q.session === paper.session,
+            q.session === paper.session &&
+            // 論文など演習プレイヤーで答えられない問は問題ページだけに残し、演習には出さない（k30q）。
+            !answerInputIssue(q),
         )
         .sort((a, b) => a.qNumber - b.qNumber)
         .map((q) => q.id);

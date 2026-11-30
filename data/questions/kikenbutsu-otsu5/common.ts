@@ -13,7 +13,8 @@ export function commonQuestions(exam: Exam): Question[] {
       id: `${exam}-2026-published-q${question.qNumber}`,
       exam,
       topicTags: [exam, question.category],
-      imageUrls: [`/images/questions/kikenbutsu-otsu-common/2026-page-${page.padStart(2, "0")}.webp`],
+      // 問題文・選択肢は第4類版で文字起こし済み。原問画像の表示が残っている問だけ共通版の頁に差し替える。
+      ...(question.imageUrls?.length ? { imageUrls: [`/images/questions/kikenbutsu-otsu-common/2026-page-${page.padStart(2, "0")}.webp`] } : {}),
       sourcePdfUrl: `${original}#page=${page}`,
       sourceAnswerUrl: `${original}#page=44`,
       license: "SHOUBO-owner-authorized",

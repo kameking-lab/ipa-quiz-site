@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 import { AI_FREE_QUESTIONS_PER_DAY } from "../../lib/constants/ai-quota";
 import { PLAN_OFFER } from "../../lib/billing/plan-offer";
 import { AI_POLICY_VERSION } from "../../lib/ai/access-policy";

@@ -1,4 +1,4 @@
-import { test, expect, type APIResponse } from "@playwright/test";
+import { test, expect, type APIResponse } from "./helpers/fixtures";
 import { AI_POLICY_VERSION } from "../../lib/ai/access-policy";
 
 // Run this file's tests sequentially (override the global fullyParallel). Each

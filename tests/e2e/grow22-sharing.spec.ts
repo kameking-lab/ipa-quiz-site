@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import { writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { LS_KEYS } from "../../lib/storage/keys";
@@ -17,6 +17,7 @@ async function seed(page: Page, flags: { streak?: number; postExam?: boolean; la
   const plan = createPacePlan({ id: "grow22", exam: "ip", sessionId: null,
     examDate: flags.postExam ? "2026-11-21" : "2026-12-02", startDate: "2026-11-01" }, catalog, now.toISOString());
   await page.addInitScript(({ plan, catalog, flags, day, keys, at }) => {
+    if (window !== window.top) return;
     if (sessionStorage.getItem("grow22-seeded")) return;
     sessionStorage.setItem("grow22-seeded", "1");
     localStorage.setItem("ipa-quiz:onboarded:v1", "1");
@@ -155,6 +156,7 @@ test("an answered question shares its public path and spoiler-free OGP", async (
 
 test("uses the Web Share API when available", async ({ page }) => {
   await page.addInitScript(() => {
+    if (window !== window.top) return;
     Object.defineProperty(navigator, "share", { value: async (data: ShareData) => {
       const previous = JSON.parse(sessionStorage.getItem("shareCalls") ?? "[]");
       sessionStorage.setItem("shareCalls", JSON.stringify([...previous, data]));

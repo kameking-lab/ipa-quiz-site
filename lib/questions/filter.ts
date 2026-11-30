@@ -3,6 +3,7 @@ import { nativeBQuestionIssue } from "./native-b";
 import { numericQuestionIssue } from "./numeric";
 import { orderingQuestionIssue } from "./ordering";
 import { hasUnrenderableContent } from "./content-quality";
+import { answerInputIssue } from "./answer-input";
 import type { Question, QuizFilter } from "./types";
 import { canonicalExamCode } from "./exam-aliases";
 import type { HistoryStore } from "@/lib/storage/history";
@@ -81,7 +82,7 @@ export function filterQuestions(
     pool = pool.filter((q) => !recent.has(q.id));
   }
 
-  pool = pool.filter(isPracticeReadyQuestion);
+  pool = pool.filter((q) => isPracticeReadyQuestion(q) && !answerInputIssue(q));
 
   if (filter.mode === "random") {
     shuffle(pool);

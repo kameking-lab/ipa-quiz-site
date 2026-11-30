@@ -12,6 +12,7 @@ import { loadPeFirstPaper } from "@/lib/exam-library/pe-first";
 import { nativeBQuestionIssue } from "@/lib/questions/native-b";
 import { numericQuestionIssue } from "@/lib/questions/numeric";
 import { hasUnrenderableContent } from "@/lib/questions/content-quality";
+import { answerInputIssue } from "@/lib/questions/answer-input";
 
 export async function auditBatch1({ writeReports = true } = {}) {
   if (writeReports) {
@@ -32,7 +33,7 @@ export async function auditBatch1({ writeReports = true } = {}) {
     if (BATCH1_QUESTIONS[code]) retainedByExam.set(code, lazy);
     const practice = filterQuestions(lazy, { mode: "year", exam: code });
     const ids = (questions: typeof sync) => questions.map(q => q.id).sort().join("\n");
-    if (ids(sync.filter(isPracticeReadyQuestion)) !== ids(practice)) failures.push(`${code}: sync/lazy practice mismatch`);
+    if (ids(sync.filter(q => isPracticeReadyQuestion(q) && !answerInputIssue(q))) !== ids(practice)) failures.push(`${code}: sync/lazy practice mismatch`);
     if (new Set(sync.map(q => q.id)).size !== sync.length) failures.push(`${code}: duplicate IDs`);
     const paths = practice.map(q => questionPagePath(q));
     if (new Set(paths).size !== paths.length) failures.push(`${code}: duplicate question URLs`);

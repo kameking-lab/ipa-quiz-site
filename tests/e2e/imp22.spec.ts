@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 test("the qualification referral opens a prefilled plan that can be exported", async ({ page }) => {
   await page.route("**/api/exam-schedule/fe", route => route.fulfill({ json: { exam: "fe", source: "manual", sessions: [] } }));

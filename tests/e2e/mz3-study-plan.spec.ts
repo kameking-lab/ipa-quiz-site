@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import { LS_KEYS } from "../../lib/storage/keys";
 import { createPacePlan, type PacePlan } from "../../lib/study-plan/pace";
 
@@ -18,6 +18,7 @@ const answer = (index: number, correct: boolean): Attempt => ({
 async function boot(page: Page, plan?: PacePlan, entries: Attempt[] = [], stars: string[] = []) {
   await page.clock.setFixedTime(time);
   await page.addInitScript(({ plan, entries, stars, keys }) => {
+    if (window !== window.top) return;
     if (sessionStorage.getItem("mz3-seeded")) return;
     sessionStorage.setItem("mz3-seeded", "1");
     localStorage.setItem("ipa-quiz:onboarded:v1", "1");

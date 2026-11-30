@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // Suppress the WelcomeModal (aria-modal dialog) that opens after 800ms on fresh
 // browser contexts. Without ipa-quiz:onboarded:v1, Radix UI's Dialog sets
@@ -7,6 +7,7 @@ import { test, expect } from "@playwright/test";
 // never opens.
 async function suppressWelcomeModal(page: import("@playwright/test").Page) {
   await page.addInitScript(() => {
+    if (window !== window.top) return;
     localStorage.setItem("ipa-quiz:onboarded:v1", "1");
   });
 }

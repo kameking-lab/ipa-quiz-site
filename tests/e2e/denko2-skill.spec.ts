@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import { isExamPublished } from "../../lib/qualifications/catalog";
 
 test.skip(!isExamPublished("denko2"), "Second-class electrician release gate is still closed");

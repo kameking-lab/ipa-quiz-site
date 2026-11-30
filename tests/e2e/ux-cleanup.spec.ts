@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import path from "node:path";
 
 test.use({ viewport: { width: 390, height: 844 }, serviceWorkers: "block" });

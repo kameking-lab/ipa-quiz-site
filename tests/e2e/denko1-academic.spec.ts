@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * 第一種電気工事士 学科：令和8年度上期(CBT)の公表出題例 全50問。

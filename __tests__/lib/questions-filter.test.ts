@@ -29,7 +29,8 @@ function q(partial: Partial<Question> & { id?: string }): Question {
     topicTags: partial.topicTags ?? [],
     difficulty: partial.difficulty ?? 3,
     question: partial.question ?? "問題文です",
-    choices: partial.choices,
+    // 実データの四択はすべて肢を持つ。肢の無い四択は「答えが選べない」ため出題から外れる（k30q）。
+    choices: "choices" in partial ? partial.choices : { ア: "選択肢ア", イ: "選択肢イ", ウ: "選択肢ウ", エ: "選択肢エ" },
     answer: partial.answer ?? "ア",
     explanation: partial.explanation ?? "これは十分に長い実際の解説文です。",
     hasImage: partial.hasImage ?? false,

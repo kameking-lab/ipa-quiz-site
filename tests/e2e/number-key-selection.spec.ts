@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Page } from "./helpers/fixtures";
 
 // Every displayed ChoiceButton shortcut must select the matching answer.
 async function numberKeySelectsFirst(page: Page, url: string): Promise<void> {
