@@ -1,7 +1,7 @@
 import "server-only";
 import { z } from "zod";
 import { findQuestionById } from "@/lib/questions/pool-server";
-import { isPracticeReadyQuestion, shuffleChoices } from "@/lib/questions/filter";
+import { isPracticeReadyQuestion, isReferenceQuestionDetail, shuffleChoices } from "@/lib/questions/filter";
 import { billingConfig, gateReady } from "@/lib/billing/config";
 import { BILLING_SAMPLE_ID } from "@/lib/billing/sample";
 import { json, optionalBillingIdentity, optionalBillingSession, sameOrigin } from "@/lib/billing/runtime";
@@ -21,18 +21,25 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
   const now = Date.now();
   let access: PracticeAccess = { kind: "unavailable", remaining: null, freeDaily: 10, resetAt: resetAt(now), retryAfter: null };
   try {
-    const { id, shuffle } = z.object({ id: z.string().min(1).max(160), shuffle: z.boolean().default(false) }).strict().parse(await request.json());
+    const { id, shuffle, detail } = z.object({
+      id: z.string().min(1).max(160),
+      shuffle: z.boolean().default(false),
+      detail: z.boolean().optional(),
+    }).strict().parse(await request.json());
     const paper = request.headers.get("X-Kakomon-Paper");
     const libraryQuestion = paper ? loadExamPaper(paper)?.find(q=>q.id === id) : undefined;
     const ordinaryQuestion = paper || request.headers.get("X-Kakomon-Material") === "1" ? undefined : await findQuestionById(id);
     const material = !paper && !ordinaryQuestion ? (await import("@/mobile/shared/material-source")).findMaterial(id) : undefined;
     const question = libraryQuestion ?? ordinaryQuestion ?? material;
     if (!question) throw new BillingError("not_found", 404);
-    if (!libraryQuestion && !material && !isPracticeReadyQuestion(question as import("@/lib/questions/types").Question)) throw new BillingError("content_under_review", 409);
+    const strict = strictContentGateEnabled();
+    if (ordinaryQuestion && !isPracticeReadyQuestion(ordinaryQuestion) &&
+        !(detail && !strict && !shuffle && isReferenceQuestionDetail(ordinaryQuestion))) {
+      throw new BillingError("content_under_review", 409);
+    }
     const monthly = monthlySelected();
     const config = monthly ? monthlyConfig() : billingConfig();
     const native = request.headers.get("X-Kakomon-Native") === "ios";
-    const strict = strictContentGateEnabled();
     const enabled = strict || native || (monthly ? monthlyConfig().enabled : gateReady(billingConfig()));
     if ((strict || native) && config.freeDaily !== 10) throw new BillingError("mobile_quota_configuration", 503);
     access.freeDaily = config.freeDaily;
@@ -110,7 +117,8 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
     }
     const cached = native && !libraryQuestion && !material && request.headers.get("X-Kakomon-Question-Hash") === createHash("sha256").update(JSON.stringify(question)).digest("hex");
     const reviewOwner = libraryQuestion ? await optionalBillingIdentity() : null;
-    const response = json({ question: cached ? {id:question.id} : libraryQuestion ? {...libraryQuestion, reviewProof: reviewOwner ? paperReviewProof(reviewOwner, paper!, id) : undefined} : material ?? (shuffle ? shuffleChoices(question as import("@/lib/questions/types").Question) : question), access,...(cached?{cached:true}:{}) });
+    const explanationVideo = detail && ordinaryQuestion ? (await import("@/lib/youtube/catalog")).findQuestionVideo(ordinaryQuestion) : undefined;
+    const response = json({ question: cached ? {id:question.id} : libraryQuestion ? {...libraryQuestion, reviewProof: reviewOwner ? paperReviewProof(reviewOwner, paper!, id) : undefined} : material ?? (shuffle ? shuffleChoices(question as import("@/lib/questions/types").Question) : question), access, explanationVideo, ...(cached?{cached:true}:{}) });
     if (process.env.FEEDBACK_UNLOCK_ENABLED === "true") {
       try {
         const browser = readFeedbackBrowser(request);

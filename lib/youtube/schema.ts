@@ -46,6 +46,7 @@ const videoSchema = z.strictObject({
 });
 
 export type YoutubeVideo = z.infer<typeof videoSchema>;
+export type QuestionVideoMatch = { video: YoutubeVideo; startSec?: number };
 
 export const youtubeCatalogSchema = z.array(videoSchema).superRefine((videos, ctx) => {
   const ids = new Set<string>();

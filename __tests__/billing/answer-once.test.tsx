@@ -5,7 +5,6 @@ import { QuizClient } from "@/app/quiz/QuizClient";
 import { TodayQuiz } from "@/app/quiz/today/TodayQuiz";
 // Transform the real lazy paper module during test discovery, outside DOM interaction timeouts.
 import "@/app/quiz/today/TodayLibrary";
-import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
 import { StreamQuizPlayer } from "@/components/quiz/stream/StreamQuizPlayer";
 import type { PracticeAccess } from "@/lib/billing/practice-contract";
@@ -58,13 +57,7 @@ function mockPractice(...questions: { id: string }[]) {
 }
 
 function openInline(question: Question) {
-  render(<StrictMode><QuestionPracticeGate id={question.id} enabled>
-    <QuestionAnswerCard
-      question={question} questionId={question.id} choices={question.choices} answerKey={question.answer}
-      exam={question.exam} year={question.year} season={question.season} session={question.session}
-      qNumber={question.qNumber} requiredSelections={question.requiredSelections}
-    />
-  </QuestionPracticeGate></StrictMode>);
+  render(<StrictMode><QuestionPracticeGate id={question.id} preview={{ exam: question.exam }} /></StrictMode>);
 }
 
 function answerBeforeRender(first: HTMLElement, competing: HTMLElement, key: string) {
@@ -97,7 +90,7 @@ describe("one graded answer per question visit", () => {
     const grant = mockPractice(single);
     openInline(single);
     await waitFor(() => expect(grant.mock.calls).toEqual([[single.id]]));
-    const [first, second] = screen.getAllByRole("radio");
+    const [first, second] = await screen.findAllByRole("radio");
     answerBeforeRender(first, second, "2");
     expectHistory(single, "ア");
     expect(first).toBeChecked();
@@ -204,7 +197,7 @@ describe("one graded answer per question visit", () => {
     const grant = mockPractice(multiple);
     openInline(multiple);
     await waitFor(() => expect(grant.mock.calls).toEqual([[multiple.id]]));
-    const [first, second, third] = screen.getAllByRole("checkbox");
+    const [first, second, third] = await screen.findAllByRole("checkbox");
     fireEvent.click(first);
     expect(createHistoryStore().getAllEntries()).toHaveLength(0);
     answerBeforeRender(second, third, "3");

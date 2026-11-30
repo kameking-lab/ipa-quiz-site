@@ -5,9 +5,16 @@ import { PurchaseStatus } from "@/app/billing/PurchaseStatus";
 import { planStartHref, safeQuizReturn, saveQuizReturn } from "@/lib/billing/quiz-return";
 import { resetFunnelEventsForTest } from "@/lib/billing/funnel-client";
 import { buildQuestionJsonLd, withQuotaPaywall } from "@/lib/seo/question-jsonld";
-import { ALL_QUESTIONS } from "@/data/questions";
+import type { Question } from "@/lib/questions/types";
 
 const access = { kind: "guest", freeDaily: 10, remaining: 0, resetAt: "2026-11-07T15:00:00.000Z", retryAfter: null };
+const preview = { exam: "ap", choices: { ア: "選択肢テキスト" } } as const;
+const question: Question = {
+  id: "quota-jsonld-question", exam: "ap", year: 2023, season: "spring", session: "am", qNumber: 1,
+  type: "multiple-choice", question: "問題文のテスト", choices: { ア: "選択肢一", イ: "選択肢二" },
+  answer: "ア", explanation: "解説文のテスト", category: "ネットワーク", topicTags: [],
+  difficulty: 1, hasImage: false, sourcePdfUrl: "https://example.test/question.pdf", license: "IPA-public",
+};
 const beacon = vi.fn<(url: string, data: Blob) => boolean>(() => true);
 beforeEach(() => {
   window.history.replaceState({}, "", "/q/ap/2023-spring/am/1");
@@ -21,57 +28,61 @@ const funnelCalls = () => beacon.mock.calls.filter(([url]) => url === "/api/funn
 const events = () => funnelCalls().map(call => ({ text: () => read(call[1]) }));
 
 describe("individual question pages count toward the shared daily free 10", () => {
-  it("replaces the question with the limit screen past the quota and counts free_limit_reached", async () => {
+  it("keeps the public preview past the quota, shows the limit screen and counts free_limit_reached", async () => {
     const fetcher = vi.fn(async () => Response.json({ error: "daily_limit", access }, { status: 429 }));
     vi.stubGlobal("fetch", fetcher);
-    render(<QuestionPracticeGate id="ap-2023h-am-q1" enabled><p>問題文テキスト</p></QuestionPracticeGate>);
+    const { container } = render(<QuestionPracticeGate id="ap-2023h-am-q1" preview={preview} />);
     expect(await screen.findByRole("heading", { name: "今日の無料10問はここまで" })).toBeTruthy();
-    expect(screen.getByText("問題文テキスト").closest(".paywalled-question")).toHaveAttribute("hidden");
+    expect(screen.getByText("選択肢テキスト")).toBeVisible();
+    expect(container.querySelector(".paywalled-question")).toBeEmptyDOMElement();
     expect(screen.getByRole("link", { name: /月額プランに申し込む/ })).toHaveAttribute("href", "/billing/start?returnTo=" + encodeURIComponent("/q/ap/2023-spring/am/1"));
-    expect(fetcher).toHaveBeenCalledWith("/api/billing/question", expect.objectContaining({ method: "POST", body: JSON.stringify({ id: "ap-2023h-am-q1", shuffle: false }) }));
+    expect(fetcher).toHaveBeenCalledWith("/api/billing/question", expect.objectContaining({ method: "POST", body: JSON.stringify({ id: "ap-2023h-am-q1", shuffle: false, detail: true }) }));
     await waitFor(() => expect(funnelCalls()).toHaveLength(1));
     expect(await events()[0].text()).toBe(JSON.stringify({ event: "free_limit_reached" }));
     const conversions = beacon.mock.calls.filter(([url]) => url === "/api/funnel/conversion");
     expect(conversions).toHaveLength(1);
     expect(await read(conversions[0][1])).toBe(JSON.stringify({ event: "offer_viewed" }));
   });
-  it("leaves the page open while within the quota, for members, and on errors", async () => {
-    for (const response of [
-      Response.json({ question: { id: "q" }, access: { ...access, remaining: 3 } }),
-      Response.json({ question: { id: "q" }, access: { ...access, kind: "pass", remaining: null } }),
-      Response.json({ error: "billing_unavailable", access }, { status: 503 }),
-      Response.json({ error: "not_found", access }, { status: 404 }),
-    ]) {
-      const fetcher = vi.fn(async () => response);
-      vi.stubGlobal("fetch", fetcher);
-      const view = render(<QuestionPracticeGate id="q" enabled><p>本文</p></QuestionPracticeGate>);
-      await waitFor(() => expect(fetcher).toHaveBeenCalled());
-      await act(async () => {});
-      expect(screen.getByText("本文").closest(".paywalled-question")).not.toHaveAttribute("hidden");
-      expect(screen.queryByRole("heading", { name: "今日の無料10問はここまで" })).toBeNull();
-      view.unmount();
-    }
+  it.each([["billing_unavailable", 503], ["not_found", 404]])("keeps only the preview after %s and offers a retry", async (error, status) => {
+    vi.stubGlobal("fetch", vi.fn(async () => Response.json({ error, access }, { status })));
+    const { container } = render(<QuestionPracticeGate id="q" preview={preview} />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("利用枠を確認できませんでした。");
+    expect(screen.getByText("選択肢テキスト")).toBeVisible();
+    expect(screen.getByRole("button", { name: "再確認" })).toBeVisible();
+    expect(screen.queryByRole("heading", { name: "今日の無料10問はここまで" })).toBeNull();
+    expect(container.querySelector(".paywalled-question")).toBeEmptyDOMElement();
   });
-  it("gives crawlers the full page without counting, and does nothing while the gate is off", async () => {
+  it("gives crawlers the public preview without counting", async () => {
     const fetcher = vi.fn(); vi.stubGlobal("fetch", fetcher);
     vi.spyOn(navigator, "userAgent", "get").mockReturnValue("Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)");
-    render(<QuestionPracticeGate id="q" enabled><p>全文</p></QuestionPracticeGate>);
-    vi.restoreAllMocks();
-    render(<QuestionPracticeGate id="q2" enabled={false}><p>全文2</p></QuestionPracticeGate>);
+    const { container } = render(<QuestionPracticeGate id="q" preview={preview} />);
     await act(async () => {});
     expect(fetcher).not.toHaveBeenCalled();
-    expect(screen.getByText("全文")).toBeVisible();
-    expect(screen.getByText("全文2")).toBeVisible();
+    expect(screen.getByText("選択肢テキスト")).toBeVisible();
+    expect(container.querySelector(".paywalled-question")).toBeEmptyDOMElement();
   });
-  it("declares the replaceable part as paywalled content (flexible sampling, not cloaking)", () => {
-    const q = ALL_QUESTIONS.find(item => item.exam === "ap")!;
-    const plain = buildQuestionJsonLd({ question: q, pageUrlAbs: "https://www.kakomon-ai.jp/q/x", title: "t" });
+  it("declares the protected part as paywalled content", () => {
+    const plain = buildQuestionJsonLd({ question, pageUrlAbs: "https://www.kakomon-ai.jp/q/x", title: "t" });
     const marked = withQuotaPaywall(plain) as unknown as { "@graph": { "@type": string; isAccessibleForFree?: boolean; hasPart?: unknown }[] };
     const resource = marked["@graph"].find(node => node["@type"] === "LearningResource")!;
     expect(resource.isAccessibleForFree).toBe(false);
     const original = plain["@graph"][0] as unknown as { isAccessibleForFree: boolean; hasPart: unknown };
-    expect(resource.hasPart).toEqual([original.hasPart, { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".paywalled-question" }]);
+    expect(resource.hasPart).toEqual([
+      expect.objectContaining({ "@type": "Question", text: question.question }),
+      { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: ".paywalled-question" },
+    ]);
+    expect(resource.hasPart).not.toEqual(expect.arrayContaining([expect.objectContaining({ acceptedAnswer: expect.anything() })]));
+    expect(original.hasPart).toHaveProperty("acceptedAnswer");
     expect(original.isAccessibleForFree).toBe(true);
+  });
+  it("keeps the paywall marker when the original question is image-only", () => {
+    const imageQuestion: Question = { ...question, choices: { ア: "原本のア", イ: "原本のイ" } };
+    const plain = buildQuestionJsonLd({ question: imageQuestion, pageUrlAbs: "https://www.kakomon-ai.jp/q/x", title: "t" });
+    expect(plain["@graph"][0]).not.toHaveProperty("hasPart");
+    expect(withQuotaPaywall(plain)["@graph"][0]).toMatchObject({
+      isAccessibleForFree: false,
+      hasPart: [{ "@type": "WebPageElement", cssSelector: ".paywalled-question" }],
+    });
   });
 });
 

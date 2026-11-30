@@ -1,10 +1,8 @@
-import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
-import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
 import { practiceGateEnabled } from "@/lib/billing/practice-access";
 import { QuestionPracticeGate } from "@/components/quiz/QuestionPracticeGate";
+import { QuestionSolution } from "@/components/quiz/QuestionSolution";
 import { ContentPage } from "@/mobile/server/ContentPage";
-import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
 import { hasUnrenderableContent, isImageOnlyQuestion } from "@/lib/questions/content-quality";
@@ -19,7 +17,7 @@ import {
 
 import { ALL_QUESTIONS, QUESTIONS_BY_EXAM } from "@/data/questions";
 import { getRelatedBlogPosts } from "@/lib/blog/related-content";
-import { isPlaceholderExplanation, isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { isPracticeReadyQuestion, isReferenceQuestionDetail } from "@/lib/questions/filter";
 import {
   getCrossExamRelatedQuestions,
   getSameExamOtherYears,
@@ -29,8 +27,9 @@ import {
 import {
   getRecordedLastUpdatedISO,
 } from "@/lib/questions/last-updated";
-import type { ChoiceKey, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
+import type { Question } from "@/lib/questions/types";
+import { questionDisplayNumber } from "@/lib/questions/display";
+import { getSafePdfUrl, isPdfDocumentUrl } from "@/lib/exam-config";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   findQuestionByRoute,
@@ -43,16 +42,12 @@ import { buildQuestionJsonLd, questionBreadcrumbItems, sessionLabel, withQuotaPa
 import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
-import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
-import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
+import { findQuestionVideo } from "@/lib/youtube/catalog";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
-import { ExplanationLayers } from "@/components/quiz/ExplanationLayers";
-import { QuestionBody, QuestionInlineText } from "@/components/quiz/QuestionBody";
+import { QuestionBody } from "@/components/quiz/QuestionBody";
 import { QuestionSourcePresentation } from "@/components/quiz/QuestionSourcePresentation";
-import { AiTransparencyDisclaimer } from "@/components/quiz/AiTransparencyDisclaimer";
 import { AfternoonEssayHint } from "@/components/quiz/AfternoonEssayHint";
 import { KamokuBStudyHint } from "@/components/quiz/KamokuBStudyHint";
 import { CategoryStudyTip } from "@/components/quiz/CategoryStudyTip";
@@ -160,16 +155,11 @@ export default async function QuestionPage({
   }
   // Keep detail pages, paper listings and the interactive player on the same
   // quality boundary. A listed question must also be readable and playable.
-  if (!isPracticeReadyQuestion(q) && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
+  const referenceOnly = isReferenceQuestionDetail(q);
+  if (!referenceOnly && !isPracticeReadyQuestion(q)) notFound();
 
-  const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
   const questionNumber = questionDisplayNumber(q);
   const questionContext = questionHeadingContext(q);
-  const answerText = q.type === "ordering" ? undefined :
-    q.choices
-      ? answerKeys.map(key => q.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ")
-      : undefined;
-  const showRealExplanation = !isPlaceholderExplanation(q);
 
   // Same-exam lists iterate the pre-grouped exam pool (~hundreds–few-thousand)
   // instead of re-scanning all ~14k questions per render. Results are identical
@@ -240,8 +230,11 @@ export default async function QuestionPage({
   const breadcrumbItems = questionBreadcrumbItems(q, requestedPageUrlAbs);
   const nextHref = next ? questionPagePath(next) : breadcrumbItems[2].href;
   const nextLabel = next ? "次の問題へ" : "年度の問題一覧へ戻る";
-  let gateEnabled = false;
-  try { gateEnabled = practiceGateEnabled(); } catch { /* Billing misconfigured: the page stays fully open. */ }
+  // Keep the ISR page public and identical for every visitor while the quota
+  // applies. Only the uncached practice POST may return a protected answer.
+  let gateEnabled = true;
+  try { gateEnabled = practiceGateEnabled(); } catch { /* Keep answers gated if billing configuration is unreadable. */ }
+  const sourceUrl = getSafePdfUrl(q.sourceArchiveUrl ?? q.sourcePdfUrl);
   const jsonLd = buildQuestionJsonLd({
     question: q,
     pageUrlAbs: canonicalPageUrlAbs,
@@ -252,47 +245,6 @@ export default async function QuestionPage({
     lastUpdatedISO: canonicalQuestion.id === q.id ? lastUpdatedISO : undefined,
   });
 
-  const explanation = (
-    <section id="explanation" aria-label="解説" className="p3-listed mt-4 scroll-mt-20 p-3.5">
-      <h2 className="mb-3 text-xl font-bold">解説</h2>
-      {showRealExplanation ? (
-        <>
-          <ExplanationLayers explanation={displayQuestionExplanation(q.exam, q.explanation)} />
-          {q.choiceExplanations && q.choices && (
-            <div className="mt-6">
-              <h3 className="mb-2 font-bold text-foreground">各選択肢の解説</h3>
-              <dl className="divide-y divide-hairline text-sm leading-[1.75]">
-                {Object.entries(q.choices).map(([key, choice]) => (
-                  <div key={key} className={`grid grid-cols-[26px_minmax(0,1fr)] gap-2 rounded-lg py-2.5 px-2 ${answerKeys.includes(key as ChoiceKey) ? "bg-success-soft" : ""}`}>
-                    <dt className="font-bold text-primary">{choiceDisplayLabel(q.exam, key as ChoiceKey)}</dt>
-                    <dd>
-                      <div className="font-medium text-foreground"><QuestionBody text={choice} /></div>
-                      <p className="mt-1 text-muted-foreground">
-                        <QuestionInlineText text={displayQuestionExplanation(q.exam, q.choiceExplanations?.[key as ChoiceKey])} linkReferences />
-                      </p>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
-            </div>
-          )}
-        </>
-      ) : (
-        <div className="flex items-start gap-2.5 rounded-lg bg-warning-soft p-4 text-sm text-warning-soft-foreground">
-          <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
-          <span>
-            解説は準備中です。AI コパイロットに詳しい解説を依頼してください。
-          </span>
-        </div>
-      )}
-
-      <QuestionVideoExplanation question={{ id: q.id, qNumber: q.qNumber }} />
-      <QuestionSourcePresentation question={q} phase="after" />
-    </section>
-  );
-  const selfReviewed = isSelfReviewedDescriptiveQuestion(q);
-  const source = !selfReviewed && <AiTransparencyDisclaimer question={q} />;
-  const hasAnswerCard = (q.type === "native-b" || q.type === "numeric" || q.choices) && !hasUnrenderableContent(q);
 
   return (
     <>
@@ -388,10 +340,6 @@ export default async function QuestionPage({
         </aside>
       )}
 
-      {/* Question, answer and explanation: past the shared daily free 10 a person
-          sees the limit screen here instead (crawlers keep the full text; the
-          part is declared paywalled in JSON-LD — flexible sampling). */}
-      <QuestionPracticeGate id={q.id} enabled={gateEnabled}>
       <section
         aria-label="問題文"
         data-auto-ad-keep-clear="question-body"
@@ -402,50 +350,56 @@ export default async function QuestionPage({
             法令基準日: {q.lawReferenceDate}（この日の制度で解答）
           </p>
         )}
-        <QuestionSourcePresentation question={q} phase="before" />
+        <QuestionSourcePresentation
+          question={{
+            exam: q.exam,
+            originalContent: q.originalContent,
+            sourcePresentation: q.sourcePresentation,
+            // Some correction notices state the official answer explicitly.
+            questionNotice: gateEnabled ? undefined : q.questionNotice,
+          }}
+          phase="before"
+        />
         <QuestionBody text={q.question} />
         {q.questionAudioUrl ? (
           <audio key={q.id} src={q.questionAudioUrl} controls preload="none" aria-label="聞き取り音声" className="my-3 w-full" />
         ) : null}
-        <QuestionFigures question={q} />
+        <QuestionFigures question={{
+          qNumber: q.qNumber,
+          part: q.part,
+          officialQuestionLabel: q.officialQuestionLabel,
+          nativeB: q.nativeB && { officialLabel: q.nativeB.officialLabel },
+          imageUrls: q.imageUrls,
+          imageAltTexts: q.imageAltTexts,
+        }} />
+        {gateEnabled && (
+          <div className="mt-3 text-xs text-muted-foreground" aria-label="問題の出典">
+            <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center underline">
+              {isPdfDocumentUrl(sourceUrl) ? "公式問題PDF" : "公式問題の公開ページ"}
+            </a>
+            {q.sourceAttribution && <p>{q.sourceAttribution}</p>}
+          </div>
+        )}
       </section>
 
-      {/* Choices + solve-in-place. The choice text ships in the prerendered
-          HTML via ChoiceButton (crawlable / readable with JS off); hydration
-          adds the grading interaction so a search visitor can answer right here
-          instead of hopping to /quiz (致命傷⑤). */}
-      {hasAnswerCard && (
-        <section aria-label={q.type === "native-b" ? "五つの空欄と解答" : q.type === "numeric" ? "数値記入と解答" : "選択肢と解答"} className="mt-4" data-auto-ad-keep-clear="question-choices">
-          <h2 className="mb-1.5 text-sm font-bold">{q.type === "native-b" ? "五つの空欄" : q.type === "numeric" ? "数値記入" : "選択肢"}</h2>
-          <QuestionAnswerCard
-            key={q.id}
-            question={q}
-            questionId={q.id}
-            choices={q.choices}
-            choiceImageUrls={q.choiceImageUrls}
-            answerKey={q.answer}
-            answerText={answerText}
-            exam={q.exam}
-            year={q.year}
-            season={q.season}
-            session={q.session}
-            qNumber={q.qNumber}
-            part={q.part}
-            explanation={explanation}
-            source={source}
-            requiredSelections={q.requiredSelections}
-          />
-        </section>
-      )}
-
-      {selfReviewed && (
-        <div className="mt-5">
-          <DescriptiveAnswerCard question={q} showExplanation={false} />
-        </div>
-      )}
-
-      {!hasAnswerCard && <>{explanation}{source}</>}
-      </QuestionPracticeGate>
+      {gateEnabled ? (
+        <QuestionPracticeGate
+          key={q.id}
+          id={q.id}
+          preview={{
+            exam: q.exam,
+            choices: q.choices,
+            choiceImageUrls: q.choiceImageUrls,
+            nativeB: q.nativeB && {
+              candidates: q.nativeB.candidates.map(({ id, label, imageUrl }) => ({ id, label, imageUrl })),
+              slots: q.nativeB.slots.map(({ label, prompt }) => ({ label, prompt })),
+              bankImageUrls: q.nativeB.bankImageUrls,
+              bankImageAltTexts: q.nativeB.bankImageAltTexts,
+            },
+            questionImageUrls: q.imageUrls,
+          }}
+        />
+      ) : <QuestionSolution question={q} explanationVideo={findQuestionVideo(q)} />}
 
       <nav aria-label="解説のあとに学ぶ" className="mt-4 print:hidden">
         <Link href={nextHref} prefetch={false} className="study-link">{nextLabel}</Link>

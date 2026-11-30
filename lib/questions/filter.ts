@@ -26,6 +26,11 @@ export function isPracticeReadyQuestion(q: Question): boolean {
   return !q.officialScoring && q.publicAllowed !== false && !isReferenceOnlyQuestionId(q.id) && !nativeBQuestionIssue(q) && !numericQuestionIssue(q) && !orderingQuestionIssue(q) && !hasUnrenderableContent(q) && !q.needsReview && !isPlaceholderExplanation(q);
 }
 
+/** Published on the question detail page, outside the scorable practice pool. */
+export function isReferenceQuestionDetail(q: Question): boolean {
+  return isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q);
+}
+
 export function isPlanScorableQuestion(q: Question): boolean {
   if (!isPracticeReadyQuestion(q)) return false;
   if (q.type === "native-b") return !!q.nativeB;

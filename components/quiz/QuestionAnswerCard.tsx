@@ -57,21 +57,9 @@ interface Props {
 }
 
 /**
- * Inline "solve in place" answer UI for the /q/* SEO landing pages (致命傷⑤).
- *
- * The /q/* pages are the search-entry surface: their question, choices and
- * explanation are server-rendered (SEO assets). Previously a visitor could only
- * *read* them — to actually answer they had to navigate to /quiz?mode=…, a seam
- * that bled search-traffic conversion. This adds the answer interaction in
- * place as Progressive Enhancement:
- *   - The choice text is rendered by ChoiceButton, so it ships inside the
- *     server-rendered HTML (crawlable / readable with JS off).
- *   - After hydration the choices become interactive (same ChoiceButton +
- *     roving-tabindex + number-key UX as the full QuizPlayer).
- *   - Answering reveals correct/incorrect and records to the *existing* history
- *     store (no new localStorage keys), so a landing-page solve counts exactly
- *     like a /quiz solve. The server-rendered explanation sits directly below.
- *   - Revealing the answer shows the pet's reading pose without recording an attempt.
+ * Inline grading for question detail pages. The quota-enabled page mounts
+ * this card after a practice grant. Answering records to the same history
+ * store as the quiz player. Revealing an answer alone records no attempt.
  */
 export function QuestionAnswerCard(props: Props) {
   if (isReferenceOnlyQuestionId(props.questionId) || isReferenceOnlyQuestionId(props.question?.id)) {
