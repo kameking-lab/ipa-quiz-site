@@ -1,6 +1,105 @@
 # 第二種電気工事士の文字起こし照合表
 
-確認済みの46問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+確認済みの88問から10問を抜き取り、元画像のパス、公式正答、掲載する本文と選択肢を示します。
+
+## denko1-2017-annual-gakka-q4
+
+- 元画像 `public/questions/denko1/2017-annual-gakka/q04.webp`
+- 掲載図版 `public/questions/denko1/transcribed/2017-annual-gakka-q4-1.webp`
+- 公式正答 [`ロ`](https://www.shiken.or.jp/construction/upload/20171001_co_first_a01.pdf#page=1)
+
+**問題文**
+
+> 図のような交流回路において，電源電圧120 V，抵抗20 Ω，誘導性リアクタンス10 Ω，容量性リアクタンス30 Ωである。図に示す回路の電流 I［A］は。
+
+**選択肢**
+
+1. 8
+2. 10
+3. 12
+4. 14
+
+## denko1-2017-annual-gakka-q24
+
+- 元画像 `public/questions/denko1/2017-annual-gakka/q24.webp`
+- 公式正答 [`ハ`](https://www.shiken.or.jp/construction/upload/20171001_co_first_a01.pdf#page=1)
+
+**問題文**
+
+> 低圧分岐回路の施設において，分岐回路を保護する過電流遮断器の種類，軟銅線の太さ及びコンセントの組合せで，誤っているものは。
+
+**選択肢**
+
+1. 分岐回路を保護する過電流遮断器の種類 定格電流15 A　軟銅線の太さ 直径1.6 mm　コンセント 定格15 A
+2. 分岐回路を保護する過電流遮断器の種類 定格電流20 Aの配線用遮断器　軟銅線の太さ 直径2.0 mm　コンセント 定格15 A
+3. 分岐回路を保護する過電流遮断器の種類 定格電流30 A　軟銅線の太さ 直径2.0 mm　コンセント 定格20 A
+4. 分岐回路を保護する過電流遮断器の種類 定格電流30 A　軟銅線の太さ 直径2.6 mm　コンセント 定格20 A（定格電流が20 A未満の差込みプラグが接続できるものを除く。）
+
+## denko1-2017-annual-gakka-q33
+
+- 元画像 `public/questions/denko1/2017-annual-gakka/context-q30-34.webp`
+- 元画像 `public/questions/denko1/2017-annual-gakka/q33.webp`
+- 掲載図版 `public/questions/denko1/transcribed/2017-annual-gakka-q30-1.webp`
+- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20171001_co_first_a01.pdf#page=1)
+
+**問題文**
+
+> ④に示す変圧器の防振又は，耐震対策等の施工に関する記述として，適切でないものは。
+>
+> 問い30から問い34は，下の図に関する問いである。<br>
+> 図は，自家用電気工作物（500 kW未満）の引込柱から屋内キュービクル式高圧受電設備（JIS C 4620適合品）に至る施設の見取図である。この図に関する各問いには4通りの答え（イ，ロ，ハ，ニ）が書いてある。それぞれの問いに対して，答えを一つ選びなさい。<br>
+> 〔注〕図において，問いに直接関係ない部分等は省略又は簡略化してある。
+
+**選択肢**
+
+1. 低圧母線に銅帯を使用したので，変圧器の振動等を考慮し，変圧器と低圧母線との接続には可とう導体を使用した。
+2. 可とう導体は，地震時の振動でブッシングや母線に異常な力が加わらないよう十分なたるみを持たせ，かつ，振動や負荷側短絡時の電磁力で母線が短絡しないように施設した。
+3. 変圧器を基礎に直接支持する場合のアンカーボルトは，移動，転倒を考慮して引き抜き力，せん断力の両方を検討して支持した。
+4. 変圧器に防振装置を使用する場合は，地震時の移動を防止する耐震ストッパが必要である。耐震ストッパのアンカーボルトには，せん断力が加わるため，せん断力のみを検討して支持した。
+
+## denko1-2017-annual-gakka-q43
+
+- 元画像 `public/questions/denko1/2017-annual-gakka/context-q41-50.webp`
+- 元画像 `public/questions/denko1/2017-annual-gakka/q43.webp`
+- 掲載図版 `public/questions/denko1/transcribed/2017-annual-gakka-q42-1.webp`
+- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20171001_co_first_a01.pdf#page=1)
+
+**問題文**
+
+> ③で示す部分に使用するCVTケーブルとして，適切なものは。
+>
+> 問題2．配線図（問題数10，配点は1問当たり2点）<br>
+> 図は，高圧受電設備の単線結線図である。この図の矢印で示す10箇所に関する各問いには4通りの答え（イ，ロ，ハ，ニ）が書いてある。それぞれの問いに対して，答えを1つ選びなさい。<br>
+> 〔注〕図において，直接関係のない部分等は省略又は簡略化してある。
+
+**選択肢**
+
+1. 3本の単心の断面図（導体，架橋ポリエチレン，ビニルシース） — `public/questions/denko1/transcribed/2017-annual-gakka-q43-choice-1.webp`
+2. 共通のビニルシースに3心を収めた断面図（導体，内部半導電層，架橋ポリエチレン，外部半導電層，銅シールド，ビニルシース） — `public/questions/denko1/transcribed/2017-annual-gakka-q43-choice-2.webp`
+3. 共通のビニルシースに3心を収めた断面図（導体，ビニル絶縁体，ビニルシース） — `public/questions/denko1/transcribed/2017-annual-gakka-q43-choice-3.webp`
+4. 3本の単心の断面図（導体，内部半導電層，架橋ポリエチレン，外部半導電層，銅シールド，ビニルシース） — `public/questions/denko1/transcribed/2017-annual-gakka-q43-choice-4.webp`
+
+## denko1-2017-annual-gakka-q49
+
+- 元画像 `public/questions/denko1/2017-annual-gakka/context-q41-50.webp`
+- 元画像 `public/questions/denko1/2017-annual-gakka/q49.webp`
+- 掲載図版 `public/questions/denko1/transcribed/2017-annual-gakka-q42-1.webp`
+- 公式正答 [`イ`](https://www.shiken.or.jp/construction/upload/20171001_co_first_a01.pdf#page=1)
+
+**問題文**
+
+> ⑨で示す部分の図記号で，正しいものは。
+>
+> 問題2．配線図（問題数10，配点は1問当たり2点）<br>
+> 図は，高圧受電設備の単線結線図である。この図の矢印で示す10箇所に関する各問いには4通りの答え（イ，ロ，ハ，ニ）が書いてある。それぞれの問いに対して，答えを1つ選びなさい。<br>
+> 〔注〕図において，直接関係のない部分等は省略又は簡略化してある。
+
+**選択肢**
+
+1. 接地記号 E<sub>A</sub> — `public/questions/denko1/transcribed/2017-annual-gakka-q49-choice-1.webp`
+2. 接地記号 E<sub>B</sub> — `public/questions/denko1/transcribed/2017-annual-gakka-q49-choice-2.webp`
+3. 接地記号 E<sub>C</sub> — `public/questions/denko1/transcribed/2017-annual-gakka-q49-choice-3.webp`
+4. 接地記号 E<sub>D</sub> — `public/questions/denko1/transcribed/2017-annual-gakka-q49-choice-4.webp`
 
 ## denko1-2016-annual-gakka-q1
 
@@ -18,24 +117,6 @@
 2. 電極の面積 A に反比例する。
 3. 電極間の距離 d に比例する。
 4. 誘電率 ε に反比例する。
-
-## denko1-2016-annual-gakka-q2
-
-- 元画像 `public/questions/denko1/2016-annual-gakka/q02.webp`
-- 掲載図版 `public/questions/denko1/transcribed/2016-annual-gakka-q2-1.webp`
-- 公式正答 [`ロ`](https://www.shiken.or.jp/construction/upload/20161002_co_first_a01.pdf#page=1)
-
-**問題文**
-
-> 図のような直流回路において，抵抗2 Ωに流れる電流 I［A］は。<br>
-> ただし，電池の内部抵抗は無視する。
-
-**選択肢**
-
-1. 0.6
-2. 1.2
-3. 1.8
-4. 3.0
 
 ## denko1-2016-annual-gakka-q5
 
@@ -69,39 +150,6 @@
 2. 50
 3. 75
 4. 100
-
-## denko1-2016-annual-gakka-q17
-
-- 元画像 `public/questions/denko1/2016-annual-gakka/q17.webp`
-- 公式正答 [`ハ`](https://www.shiken.or.jp/construction/upload/20161002_co_first_a01.pdf#page=1)
-
-**問題文**
-
-> 変圧器の結線方法のうち Y−Y結線は。
-
-**選択肢**
-
-1. 図イ — `public/questions/denko1/transcribed/2016-annual-gakka-q17-choice-1.webp`
-2. 図ロ — `public/questions/denko1/transcribed/2016-annual-gakka-q17-choice-2.webp`
-3. 図ハ — `public/questions/denko1/transcribed/2016-annual-gakka-q17-choice-3.webp`
-4. 図ニ — `public/questions/denko1/transcribed/2016-annual-gakka-q17-choice-4.webp`
-
-## denko1-2016-annual-gakka-q22
-
-- 元画像 `public/questions/denko1/2016-annual-gakka/q22.webp`
-- 掲載図版 `public/questions/denko1/transcribed/2016-annual-gakka-q22-1.webp`
-- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20161002_co_first_a01.pdf#page=1)
-
-**問題文**
-
-> 写真に示す品物の用途は。
-
-**選択肢**
-
-1. 容量300 kV·A未満の変圧器の一次側保護装置として用いる。
-2. 保護継電器と組み合わせて，遮断器として用いる。
-3. 電力ヒューズと組み合わせて，高圧交流負荷開閉器として用いる。
-4. 停電作業などの際に，電路を開路しておく装置として用いる。
 
 ## denko1-2016-annual-gakka-q30
 
@@ -146,45 +194,3 @@
 2. 図ロ — `public/questions/denko1/transcribed/2016-annual-gakka-q42-choice-2.webp`
 3. 図ハ — `public/questions/denko1/transcribed/2016-annual-gakka-q42-choice-3.webp`
 4. 図ニ — `public/questions/denko1/transcribed/2016-annual-gakka-q42-choice-4.webp`
-
-## denko1-2016-annual-gakka-q47
-
-- 元画像 `public/questions/denko1/2016-annual-gakka/context-p14.webp`
-- 元画像 `public/questions/denko1/2016-annual-gakka/q47.webp`
-- 掲載図版 `public/questions/denko1/transcribed/2016-annual-gakka-q46-1.webp`
-- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20161002_co_first_a01.pdf#page=1)
-
-**問題文**
-
-> ②に設置する機器の図記号は。
->
-> 図は，高圧受電設備の単線結線図である。<br>
-> ［注］図において，問いに直接関係のない部分等は，省略又は簡略化してある。
-
-**選択肢**
-
-1. 図イ — `public/questions/denko1/transcribed/2016-annual-gakka-q47-choice-1.webp`
-2. 図ロ — `public/questions/denko1/transcribed/2016-annual-gakka-q47-choice-2.webp`
-3. 図ハ — `public/questions/denko1/transcribed/2016-annual-gakka-q47-choice-3.webp`
-4. 図ニ — `public/questions/denko1/transcribed/2016-annual-gakka-q47-choice-4.webp`
-
-## denko1-2016-annual-gakka-q50
-
-- 元画像 `public/questions/denko1/2016-annual-gakka/context-p14.webp`
-- 元画像 `public/questions/denko1/2016-annual-gakka/q50.webp`
-- 掲載図版 `public/questions/denko1/transcribed/2016-annual-gakka-q46-1.webp`
-- 公式正答 [`ニ`](https://www.shiken.or.jp/construction/upload/20161002_co_first_a01.pdf#page=1)
-
-**問題文**
-
-> ⑤で示す部分に設置する機器と個数は。
->
-> 図は，高圧受電設備の単線結線図である。<br>
-> ［注］図において，問いに直接関係のない部分等は，省略又は簡略化してある。
-
-**選択肢**
-
-1. 写真イの機器 1個 — `public/questions/denko1/transcribed/2016-annual-gakka-q50-choice-1.webp`
-2. 写真ロの機器 1個 — `public/questions/denko1/transcribed/2016-annual-gakka-q50-choice-2.webp`
-3. 写真ハの機器 2個 — `public/questions/denko1/transcribed/2016-annual-gakka-q50-choice-3.webp`
-4. 写真ニの機器 2個 — `public/questions/denko1/transcribed/2016-annual-gakka-q50-choice-4.webp`
