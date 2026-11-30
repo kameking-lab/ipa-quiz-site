@@ -5,6 +5,9 @@ on:
     branches: [main]
     paths:
       - "data/questions/**"
+      - "data/youtube/**"
+      - "lib/youtube/**"
+      - "scripts/validate-youtube.ts"
       - "lib/questions/get-questions.ts"
       - "package.json"
       - "scripts/validate-questions.ts"
@@ -31,6 +34,9 @@ on:
     branches: [main]
     paths:
       - "data/questions/**"
+      - "data/youtube/**"
+      - "lib/youtube/**"
+      - "scripts/validate-youtube.ts"
       - "lib/questions/get-questions.ts"
       - "package.json"
       - "scripts/validate-questions.ts"
@@ -79,6 +85,9 @@ jobs:
 
       - name: Run question schema and quality validation
         run: pnpm validate:questions
+
+      - name: Validate YouTube videos and their published question IDs
+        run: pnpm validate:youtube
 
       - name: Test question quality rules
         run: pnpm exec vitest run __tests__/scripts/question-quality.test.ts --maxWorkers=1

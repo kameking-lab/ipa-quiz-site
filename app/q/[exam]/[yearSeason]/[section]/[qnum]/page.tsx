@@ -46,6 +46,7 @@ import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearnin
 import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
 import { DescriptiveAnswerCard } from "@/components/quiz/DescriptiveAnswerCard";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import { ExplanationLayers } from "@/components/quiz/ExplanationLayers";
@@ -285,6 +286,7 @@ export default async function QuestionPage({
         </div>
       )}
 
+      <QuestionVideoExplanation question={q} />
       <QuestionSourcePresentation question={q} phase="after" />
     </section>
   );

@@ -8,13 +8,15 @@ import { loadExamPaper } from "@/lib/exam-library-papers";
 import { findExamEntry } from "@/lib/exam-library-catalog";
 import { examSourcePdfUrl, isScorableQuestion } from "@/lib/exam-library-model";
 import { AuthorizedContent } from "../shared/AuthorizedContent";
-/** Only IDs/titles cross RSC. No child containing ungranted content is created. */
+import { QuestionVideoExplanation } from "@/components/youtube/VideoExplanations";
+
+/** Only IDs, titles and public video metadata cross RSC. */
 export async function ContentPage({path,initialId,initialView}:{path:string;initialId?:string;initialView?:"question"|"summary"}) {
   if(path.startsWith("/q/")) {
     const [, ,exam,yearSeason,section,qnum]=path.split("/");
     const q=findQuestionByRoute(await getQuestionsForExam(exam as ExamCode),{exam,yearSeason,section,qnum});
     if(!q)notFound();
-    return <AuthorizedContent items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]} />;
+    return <AuthorizedContent items={[{id:q.id,title:`${exam.toUpperCase()} 問${q.qNumber}`}]} explanationVideo={<QuestionVideoExplanation question={q} />} />;
   }
   if(/^\/e-learning\/exams\/[^/]+$/.test(path)) {
     const paper=path.split("/").pop()!,qs=loadExamPaper(paper);
