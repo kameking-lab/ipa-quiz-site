@@ -29,8 +29,8 @@ it.each(generated.exams)("$code matches the published content and catalog metada
   expect(rows?.length).toBe(entry.count);
   expect(new Set(rows?.map(row => row.id)).size).toBe(entry.count);
   const serialized = JSON.stringify(rows);
-  expect(createHash("sha256").update(serialized).digest("hex")).toBe(entry.revision);
   expect(Buffer.byteLength(serialized)).toBe(entry.bytes);
+  expect(createHash("sha256").update(serialized).digest("hex")).toBe(entry.revision);
   expect(await examCatalog(entry.code)).toEqual(entry);
   expect(JSON.stringify(entry)).not.toContain('"question":');
 
