@@ -7,9 +7,9 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
-import { examLabelAt } from "@/lib/exam-naming/history";
+import { examLabelAt, publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { questionSourceEdition } from "@/lib/questions/source-label";
-import { examLabel, formatYearSeason } from "@/lib/utils";
+import { formatYearSeason } from "@/lib/utils";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   getAvailableExams,

@@ -8,7 +8,7 @@ import { notFound } from "next/navigation";
 import { ChevronRight } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
-import { examLabel } from "@/lib/utils";
+import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { questionSourceEdition } from "@/lib/questions/source-label";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
@@ -30,6 +30,10 @@ import { Button } from "@/components/ui/button";
 // exactly the pairs the old full prerender listed (see
 // __tests__/seo/adk-collection-indexing.test.ts).
 export const dynamicParams = true;
+
+function topicHeading(examName: string, categoryLabel: string): string {
+  return examName === categoryLabel ? examName : [examName, categoryLabel].join(" ");
+}
 
 interface RouteParams {
   exam: string;
@@ -56,8 +60,11 @@ export async function generateMetadata({
   const questionCount = getQuestionsByExamStrict(exam as ExamCode)
     .filter((q) => q.category === category).length;
   const categoryLabel = practiceCategoryLabel(category, exam as ExamCode);
-  const title = `${examLabel(exam as ExamCode)} ${categoryLabel} 過去問・解説`;
-  const description = `${examLabel(exam as ExamCode)}試験の「${categoryLabel}」分野の過去問をまとめて確認できます。AI解説付きで理解を深められます。`;
+  const examName = examLabel(exam as ExamCode);
+  const topic = topicHeading(examName, categoryLabel);
+  const title = `${topic} 過去問・解説`;
+  const subject = examName === categoryLabel ? examName : `${examName}試験の「${categoryLabel}」分野`;
+  const description = `${subject}の過去問をまとめて確認できます。AI解説付きで理解を深められます。`;
   const ogImageUrl = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
     type: "topic",
     title: categoryLabel,
@@ -96,6 +103,8 @@ export default async function ExamTopicPage({
     .sort((a, b) => (b.year !== a.year ? b.year - a.year : a.qNumber - b.qNumber));
   if (pool.length === 0) notFound();
   const categoryLabel = practiceCategoryLabel(category, code);
+  const examName = examLabel(code);
+  const topic = topicHeading(examName, categoryLabel);
 
   const absUrl = `${SITE_BASE_URL}/${exam}/topic/${encodeURIComponent(category)}`;
 
@@ -104,7 +113,7 @@ export default async function ExamTopicPage({
     "@graph": [
       {
         "@type": "CollectionPage",
-        name: `${examLabel(code)} ${categoryLabel} 過去問`,
+        name: `${topic} 過去問`,
         url: absUrl,
         inLanguage: "ja",
       },
@@ -167,10 +176,8 @@ export default async function ExamTopicPage({
 
         <header className="mb-6">
           <h1 className="text-balance text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            {examLabel(code)}{" "}
-            <span className="text-primary">
-              {categoryLabel}
-            </span>
+            {examName !== categoryLabel && `${examName} `}
+            <span className="text-primary">{categoryLabel}</span>
           </h1>
           <div className="mt-3 flex flex-wrap gap-2 text-xs">
             <Badge variant="outline">{pool.length} 問</Badge>

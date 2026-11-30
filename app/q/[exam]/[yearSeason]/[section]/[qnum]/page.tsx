@@ -7,7 +7,7 @@ import { ContentPage } from "@/mobile/server/ContentPage";
 import { displayQuestionExplanation } from "@/lib/questions/explanation-display";
 import { questionSourceEdition, questionSourceExam } from "@/lib/questions/source-label";
 import { QuestionFigures } from "@/components/quiz/QuestionFigures";
-import { hasUnrenderableContent } from "@/lib/questions/content-quality";
+import { hasUnrenderableContent, isImageOnlyQuestion } from "@/lib/questions/content-quality";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -30,7 +30,7 @@ import {
   getRecordedLastUpdatedISO,
 } from "@/lib/questions/last-updated";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, questionNumberLabel } from "@/lib/questions/display";
+import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import {
   findQuestionByRoute,
@@ -40,7 +40,7 @@ import {
 } from "@/lib/seo/question-url";
 import { examTopicPageExists } from "@/lib/seo/exam-meta";
 import { buildQuestionJsonLd, questionBreadcrumbItems, sessionLabel, withQuotaPaywall } from "@/lib/seo/question-jsonld";
-import { questionHeading, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
+import { questionHeadingContext, questionSnippet, questionTitle } from "@/lib/seo/question-meta";
 import { practiceCategoryLabel } from "@/lib/questions/practice-session";
 import { CurrentLearningLinks } from "@/components/term-relations/CurrentLearningLinks";
 import { QuestionAnswerCard } from "@/components/quiz/QuestionAnswerCard";
@@ -94,7 +94,7 @@ export async function generateMetadata({
     getQuestionCanonicalRepresentative(ALL_QUESTIONS, q),
   );
   const indexable = isPracticeReadyQuestion(q);
-  const socialTitle = questionShareTitle(q.question);
+  const socialTitle = isImageOnlyQuestion(q) ? title : questionShareTitle(q.question);
   const ogImageUrl = questionShareImage(socialTitle);
 
   return {
@@ -162,8 +162,8 @@ export default async function QuestionPage({
   if (!isPracticeReadyQuestion(q) && !(isReferenceOnlyQuestionId(q.id) && !q.needsReview && !hasUnrenderableContent(q))) notFound();
 
   const answerKeys = Array.isArray(q.answer) ? q.answer : [q.answer];
-  const questionNumber = `問${questionNumberLabel(q)}`;
-  const questionContext = questionHeading(q).slice(0, -questionNumber.length).trimEnd();
+  const questionNumber = questionDisplayNumber(q);
+  const questionContext = questionHeadingContext(q);
   const answerText = q.type === "ordering" ? undefined :
     q.choices
       ? answerKeys.map(key => q.choices?.[key as ChoiceKey]).filter(Boolean).join(" ／ ")
@@ -474,7 +474,7 @@ export default async function QuestionPage({
                 {questions.map((r) => (
                   <li key={r.id}>
                     <Link href={questionPagePath(r)} prefetch={false} className="underline underline-offset-4">
-                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} 問{questionNumberLabel(r)} {questionSnippet(r)}
+                      {questionSourceExam(r)} {questionSourceEdition(r)} {sessionLabel(r.session, r.exam)} {questionDisplayNumber(r)} {questionSnippet(r)}
                     </Link>
                   </li>
                 ))}

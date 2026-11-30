@@ -1,5 +1,20 @@
 import type { Question } from "./types";
 
+export function isOriginalChoicePlaceholder(text: string): boolean {
+  return /^原本の\s*(?:選択肢\s*)?(?:[ァ-ヶＡ-ＺA-Z①-⑳]|[0-9０-９]+|[（(][^）)]{1,3}[）)])$/u.test(text.trim());
+}
+
+/** The printed prompt or options are available only in the full question image. */
+export function isImageOnlyQuestion(q: Question): boolean {
+  const stem = q.question.trim();
+  if (!stem) return true;
+  const choices = Object.values(q.choices ?? {});
+  if (choices.length > 0 && choices.every(isOriginalChoicePlaceholder)) return true;
+  if (!q.imageUrls?.some(url => url.trim())) return false;
+  return /公式(?:原本問題|原問)画像|原本画像の設問を読み|原問題の本文・選択肢・図表は次の原本画像/u.test(stem)
+    || /^(?:(?:令和|平成)?\d+年度?\s*(?:春期|秋期|\d+月実施)?\s*)?(?:午前\s*|午後\s*)?(?:問題?|第)\s*\d+(?:問|[（(]\d+[）)])?\s*[。.]?$/u.test(stem);
+}
+
 /** Shared by server/client pools and direct question pages. A metadata flag
  * alone is not a rendered figure. Transcribed Markdown tables remain usable. */
 export function hasUnrenderableContent(q: Question): boolean {

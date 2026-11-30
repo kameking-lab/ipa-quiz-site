@@ -14,7 +14,7 @@ import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 
 import { questionSourceEdition } from "@/lib/questions/source-label";
 
-import { examLabel } from "@/lib/utils";
+import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 
 import { isIpaTop, ipaTopDescription } from "@/lib/seo/ipa-top";
 

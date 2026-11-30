@@ -1,4 +1,5 @@
 import type { Question } from "./types";
+import { isTokyoRegistrationSource } from "./source-link";
 import { examLabelAt } from "@/lib/exam-naming/history";
 import { formatYearSeason } from "@/lib/utils";
 
@@ -166,6 +167,9 @@ if (q.year === 2025 && q.season === "annual" &&
     if (jafpEdition && Number(jafpEdition[1]) === q.year) {
       return `${q.year}年${Number(jafpEdition[2])}月公表問題`;
     }
+  }
+  if (q.exam === "tohan" && q.season === "annual" && isTokyoRegistrationSource(q.sourcePdfUrl)) {
+    return formatYearSeason(q.year, "tokyo");
   }
   return formatYearSeason(q.year, q.season);
 }

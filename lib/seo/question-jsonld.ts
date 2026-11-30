@@ -1,3 +1,5 @@
+import { isImageOnlyQuestion, isOriginalChoicePlaceholder } from "@/lib/questions/content-quality";
+import { isTokyoRegistrationSource } from "@/lib/questions/source-link";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
 import { PAYWALLED_SELECTOR } from "@/lib/billing/paywall";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
@@ -9,7 +11,7 @@ import { formatNumericAnswer } from "@/lib/questions/numeric";
 import { formatOrderingAnswer } from "@/lib/questions/ordering";
 import { configuredPracticeSessionLabel, parsePracticeSession, practiceSessionLabel } from "@/lib/questions/practice-session";
 import type { ChoiceKey, ExamCode, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionNumberLabel } from "@/lib/questions/display";
+import { choiceDisplayLabel, formatQuestionAnswerForDisplay, questionDisplayNumber } from "@/lib/questions/display";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { ORG_ID, SITE_ID, STUDENT_AUDIENCE } from "@/lib/seo/structured-data";
 import { isIpaTop } from "@/lib/seo/ipa-top";
@@ -157,7 +159,7 @@ export function questionBreadcrumbItems(q: Question, requestedUrl = `${SITE_BASE
     { name: "ホーム", href: "/" },
     { name: questionSourceExam(q), href: `/${q.exam}` },
     { name: questionSourceEdition(q), href: `/${q.exam}/${q.year}-${q.season}` },
-    { name: `問${questionNumberLabel(q)}`, href: requestedUrl },
+    { name: questionDisplayNumber(q), href: requestedUrl },
   ];
 }
 
@@ -258,6 +260,12 @@ export function buildQuestionJsonLd({
           "@type": "Organization",
           name: "公益財団法人社会福祉振興・試験センター",
           url: "https://www.sssc.or.jp/",
+        }
+    : q.exam === "tohan" && isTokyoRegistrationSource(q.sourcePdfUrl)
+      ? {
+          "@type": "GovernmentOrganization",
+          name: "東京都保健医療局",
+          url: "https://www.hokeniryo.metro.tokyo.lg.jp/",
         }
     : q.exam === "tohan"
       ? {
@@ -389,7 +397,8 @@ export function buildQuestionJsonLd({
   }));
   const acceptedAnswer = acceptedAnswers.length === 1 ? acceptedAnswers[0] : acceptedAnswers;
 
-  const questionEntity = {
+  const hasTextAnswer = !answerKeys.some(key => isOriginalChoicePlaceholder(q.choices?.[key as ChoiceKey] ?? ""));
+  const questionEntity = !isImageOnlyQuestion(q) && hasTextAnswer ? {
     "@type": "Question",
     "@id": `${pageUrlAbs}#question`,
     name: q.question.slice(0, 120),
@@ -399,10 +408,10 @@ export function buildQuestionJsonLd({
     upvoteCount: 0,
     url: pageUrlAbs,
     ...(isSelfReviewedDescriptiveQuestion(q) ? { suggestedAnswer: { ...acceptedAnswers[0], text: q.modelAnswer ?? String(q.answer) } } : { acceptedAnswer }),
-  };
+  } : undefined;
 
   const learningResource = {
-    "@type": "LearningResource",
+    "@type": "LearningResource" as const,
     "@id": `${pageUrlAbs}#learning-resource`,
     name: title,
     url: pageUrlAbs,
@@ -422,12 +431,10 @@ export function buildQuestionJsonLd({
     ],
     keywords: [
       questionSourceExam(q),
-      questionSourceExam(q),
       q.category,
       ...q.topicTags,
     ].join(", "),
     isAccessibleForFree: true,
-    hasPart: questionEntity,
     isPartOf: {
       "@type": "WebSite",
       "@id": SITE_ID,
@@ -450,20 +457,20 @@ export function buildQuestionJsonLd({
     },
   };
 
+  const resource: typeof learningResource | (typeof learningResource & { hasPart: NonNullable<typeof questionEntity> }) =
+    questionEntity ? { ...learningResource, hasPart: questionEntity } : learningResource;
+  const breadcrumbs = {
+    "@type": "BreadcrumbList" as const,
+    itemListElement: breadcrumbItems.map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.href.startsWith("/") ? `${SITE_BASE_URL}${item.href}` : item.href,
+    })),
+  };
   return {
     "@context": "https://schema.org",
-    "@graph": [
-      learningResource,
-      {
-        "@type": "BreadcrumbList",
-        itemListElement: breadcrumbItems.map((item, index) => ({
-          "@type": "ListItem",
-          position: index + 1,
-          name: item.name,
-          item: item.href.startsWith("/") ? `${SITE_BASE_URL}${item.href}` : item.href,
-        })),
-      },
-    ],
+    "@graph": [resource, breadcrumbs] satisfies [typeof resource, typeof breadcrumbs],
   };
 }
 
@@ -473,7 +480,7 @@ export function buildQuestionJsonLd({
  * content (Google flexible sampling), so the crawler's full view is not cloaking.
  */
 export function withQuotaPaywall(jsonLd: ReturnType<typeof buildQuestionJsonLd>) {
-  return { ...jsonLd, "@graph": jsonLd["@graph"].map(node => "hasPart" in node
-    ? { ...node, isAccessibleForFree: false, hasPart: [node.hasPart, { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR }] }
+  return { ...jsonLd, "@graph": jsonLd["@graph"].map(node => node["@type"] === "LearningResource"
+    ? { ...node, isAccessibleForFree: false, hasPart: [...("hasPart" in node ? [node.hasPart] : []), { "@type": "WebPageElement", isAccessibleForFree: false, cssSelector: PAYWALLED_SELECTOR }] }
     : node) };
 }
