@@ -17,7 +17,7 @@ function promoPlacement(path: string) {
   // Each surface adds only the shared badge, with print suppression and no copy.
   expect(promo.attributes.properties).toHaveLength(1);
   const className = promo.attributes.properties[0];
-  expect(ts.isJsxAttribute(className) && className.name.text === "className"
+  expect(ts.isJsxAttribute(className) && className.name.getText(source) === "className"
     && className.initializer?.getText(source).includes("print:hidden")).toBe(true);
   return { source, promo, parent: promo.parent };
 }
