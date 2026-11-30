@@ -14,35 +14,35 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "a−b間の電圧"
     ],
     "difficulty": 3,
-    "question": "a−b間の電圧",
+    "question": "図のような直流回路で，a–b間の電圧［V］は。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "10",
+      "イ": "20",
+      "ウ": "30",
+      "エ": "40"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
-    "explanation": "電源は直列で合計200 V。抵抗の電流は200÷(20+30)=4 Aで、上側20 Ωで80 V降下する。aを基準にbは100−80=20 V。",
+    "explanation": "直列の二つの電源で合計200 V。抵抗に流れる電流は200/(20＋30)＝4 Aで、上側の20 Ωで80 V下がる。aを基準に、bは100－80＝20 V高い。",
     "choiceExplanations": {
-      "ア": "上側抵抗での電圧降下を引くと20 Vになる。",
-      "イ": "aを0 Vに取るとbは20 Vになる。",
-      "ウ": "30 Ωは下側抵抗の値で、端子間電圧ではない。",
-      "エ": "4 Aを20 Ωに掛けた80 Vを使って求める。"
+      "ア": "合計の電源電圧は200 Vで、上側の抵抗で80 V下がるので、100 Vとの差は10 Vにならない。",
+      "イ": "aは接地されて0 V。そこから見て上端は100 Vで、bでは80 V下がって20 Vになる。",
+      "ウ": "下側の抵抗30 Ωでの電圧降下は4×30＝120 Vであり、端子間の電圧は20 Vとなる。",
+      "エ": "a–b間は二つの抵抗にかかる電圧の差ではない。中点aの高さ100 Vからの差で求める。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q01.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問1 a−b間の電圧の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=5",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q1-1.webp"
+    ],
+    "imageAltTexts": [
+      "左には100 Vの直流電源が二つ直列で、中点aを接地している。右には上から20 Ωと30 Ωが直列で、その中点がb。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q2",
@@ -57,12 +57,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "同材質の銅線の抵抗比"
     ],
     "difficulty": 3,
-    "question": "同材質の銅線の抵抗比",
+    "question": "A，B 2本の同材質の銅線がある。Aは直径1.6 mm，長さ100 m，Bは直径3.2 mm，長さ50 mである。Aの抵抗はBの抵抗の何倍か。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "1",
+      "イ": "2",
+      "ウ": "4",
+      "エ": "8"
     },
     "answer": "エ",
     "officialAnswerNumber": "ニ",
@@ -73,13 +73,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "断面積の違いだけを考慮した値。",
       "エ": "長さ2倍と断面積1/4を両方考慮した値。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q02.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問2 同材質の銅線の抵抗比の原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=5",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -100,12 +94,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "接触抵抗で生じる熱量"
     ],
     "difficulty": 3,
-    "question": "接触抵抗で生じる熱量",
+    "question": "電線の接続不良により，接続点の接触抵抗が0.2 Ωとなった。この電線に10 Aの電流が流れると，接続点から1時間に発生する熱量［kJ］は。\nただし，接触抵抗の値は変化しないものとする。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "72",
+      "イ": "144",
+      "ウ": "288",
+      "エ": "576"
     },
     "answer": "ア",
     "officialAnswerNumber": "イ",
@@ -116,13 +110,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "接触点1か所の発熱量は288 kJにならない。",
       "エ": "通電時間は1時間なので576 kJにはならない。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q03.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問3 接触抵抗で生じる熱量の原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=5",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -143,12 +131,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "直列交流回路の力率"
     ],
     "difficulty": 3,
-    "question": "直列交流回路の力率",
+    "question": "図のような交流回路で，電源電圧204 V，抵抗の両端の電圧が180 V，リアクタンスの両端の電圧が96 Vであるとき，負荷の力率［%］は。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "35",
+      "イ": "47",
+      "ウ": "65",
+      "エ": "88"
     },
     "answer": "エ",
     "officialAnswerNumber": "ニ",
@@ -160,18 +148,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "180÷204≒0.882を百分率で表した値。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q04.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問4 直列交流回路の力率の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=5",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q4-1.webp"
+    ],
+    "imageAltTexts": [
+      "204 Vの交流電源に抵抗とコイルが直列につながる。抵抗両端は180 V、誘導性リアクタンス両端は96 V。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q5",
@@ -186,12 +174,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "三相Y結線の線間電圧"
     ],
     "difficulty": 3,
-    "question": "三相Y結線の線間電圧",
+    "question": "図のような三相負荷に三相交流電圧を加えたとき，各線に15 Aの電流が流れた。線間電圧 E［V］は。\n\n【注】本問題の計算で√2，√3及び円周率πを使用する場合の数値は次によること。 √2＝1.41，√3＝1.73，π＝3.14",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "150",
+      "イ": "212",
+      "ウ": "260",
+      "エ": "300"
     },
     "answer": "ウ",
     "officialAnswerNumber": "ハ",
@@ -203,18 +191,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "相電圧を単純に2倍する関係ではない。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q05.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問5 三相Y結線の線間電圧の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=5",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q5-1.webp"
+    ],
+    "imageAltTexts": [
+      "三相3線式で、負荷の各相は10 Ωの星形結線。各線に15 Aが流れ、各線間の電圧をEとする。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q6",
@@ -229,12 +217,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "単相2線式配線の電圧降下"
     ],
     "difficulty": 3,
-    "question": "単相2線式配線の電圧降下",
+    "question": "図のように，電線のこう長12 mの配線により，消費電力1 600 Wの抵抗負荷に電力を供給した結果，負荷の両端の電圧は100 Vであった。配線における電圧降下［V］は。\nただし，電線の電気抵抗は長さ1 000 m当たり5.0 Ωとする。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "1",
+      "イ": "2",
+      "ウ": "3",
+      "エ": "4"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
@@ -246,18 +234,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "往復の降下をさらに2倍する必要はない。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q06.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問6 単相2線式配線の電圧降下の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=6",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q6-1.webp"
+    ],
+    "imageAltTexts": [
+      "単相2線式電源から負荷までの往線・復線は各12 m。抵抗負荷の端子間は100 Vで、消費電力は1 600 W。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q7",
@@ -272,12 +260,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "単相3線式の電力損失"
     ],
     "difficulty": 3,
-    "question": "単相3線式の電力損失",
+    "question": "図のような単相3線式回路で，電線1線当たりの抵抗が0.1 Ω，抵抗負荷に流れる電流がともに20 Aのとき，この電線路の電力損失［W］は。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "40",
+      "イ": "69",
+      "ウ": "80",
+      "エ": "120"
     },
     "answer": "ウ",
     "officialAnswerNumber": "ハ",
@@ -289,18 +277,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "3本すべてに20 Aが流れるとした値。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q07.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問7 単相3線式の電力損失の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=6",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q7-1.webp"
+    ],
+    "imageAltTexts": [
+      "単相3線式の各線の抵抗は0.1 Ω。両外線と中性線の間に抵抗負荷が一つずつあり、いずれの負荷電流も20 A。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q8",
@@ -487,12 +475,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "絶縁物の最高許容温度"
     ],
     "difficulty": 3,
-    "question": "絶縁物の最高許容温度",
+    "question": "絶縁物の最高許容温度が最も高いものは。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "600 V架橋ポリエチレン絶縁ビニルシースケーブル（CV）",
+      "イ": "600 V二種ビニル絶縁電線（HIV）",
+      "ウ": "600 Vビニル絶縁ビニルシースケーブル丸形（VVR）",
+      "エ": "600 Vビニル絶縁電線（IV）"
     },
     "answer": "ア",
     "officialAnswerNumber": "イ",
@@ -503,13 +491,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "VVRの電線の絶縁物はビニルである。",
       "エ": "IVもビニル絶縁である。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q12.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問12 絶縁物の最高許容温度の原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=7",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -573,12 +555,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "三相誘導電動機の同期速度"
     ],
     "difficulty": 3,
-    "question": "三相誘導電動機の同期速度",
+    "question": "定格周波数60 Hz，極数4の低圧三相かご形誘導電動機の同期速度［min⁻¹］は。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "1 200",
+      "イ": "1 500",
+      "ウ": "1 800",
+      "エ": "3 000"
     },
     "answer": "ウ",
     "officialAnswerNumber": "ハ",
@@ -589,13 +571,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "120×60÷4=1,800 min⁻¹。",
       "エ": "3,000 min⁻¹は50 Hz・2極の組合せ。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q14.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問14 三相誘導電動機の同期速度の原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=7",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -659,12 +635,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "曲がった管路材料の識別"
     ],
     "difficulty": 3,
-    "question": "曲がった管路材料の識別",
+    "question": "写真に示す材料の名称は。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "ユニバーサル",
+      "イ": "ノーマルベンド",
+      "ウ": "ベンダ",
+      "エ": "カップリング"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
@@ -676,18 +652,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "カップリングは管の接続に用いる。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q16.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問16 曲がった管路材料の識別の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=8",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q16-1.webp"
+    ],
+    "imageAltTexts": [
+      "銀色の管が半径の大きな弧を描くように約90度曲がっており、両端に止めねじがある。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q17",
@@ -702,12 +678,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "写真のコンデンサの用途"
     ],
     "difficulty": 3,
-    "question": "写真のコンデンサの用途",
+    "question": "写真に示す機器の用途は。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "回路の力率を改善する。",
+      "イ": "地絡電流を検出する。",
+      "ウ": "ネオン放電灯を点灯させる。",
+      "エ": "水銀灯の放電を安定させる。"
     },
     "answer": "ア",
     "officialAnswerNumber": "イ",
@@ -719,18 +695,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "水銀灯の放電を安定させる器具は安定器。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q17.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問17 写真のコンデンサの用途の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=8",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q17-1.webp"
+    ],
+    "imageAltTexts": [
+      "上部に三つの端子がある灰色の箱形の器具。銘板に三相200 Vと40 μFの記載がある。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q18",
@@ -745,12 +721,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "写真の照度測定器"
     ],
     "difficulty": 3,
-    "question": "写真の照度測定器",
+    "question": "写真に示す測定器の名称は。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "周波数計",
+      "イ": "検相器",
+      "ウ": "照度計",
+      "エ": "クランプ形電流計"
     },
     "answer": "ウ",
     "officialAnswerNumber": "ハ",
@@ -762,18 +738,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "クランプ形電流計には電線を挟む検出部がある。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q18.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問18 写真の照度測定器の原文・選択肢"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=8",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q18-1.webp"
+    ],
+    "imageAltTexts": [
+      "上部に丸く白い受光部があり、液晶画面に630 lxと表示された手持ちの測定器。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q19",
@@ -1003,12 +979,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "回路計の測定レンジ"
     ],
     "difficulty": 3,
-    "question": "回路計の測定レンジ",
+    "question": "回路計（テスタ）に関する記述として，正しいものは。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "アナログ式で交流又は直流電圧を測定する場合は，あらかじめ想定される値の直近上位のレンジを選定して使用する。",
+      "イ": "抵抗を測定する場合の回路計の端子における出力電圧は，交流電圧である。",
+      "ウ": "ディジタル式は電池を内蔵しているが，アナログ式は電池を必要としない。",
+      "エ": "電路と大地間の抵抗測定を行った。その測定値は電路の絶縁抵抗値として使用してよい。"
     },
     "answer": "ア",
     "officialAnswerNumber": "イ",
@@ -1019,13 +995,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "アナログ式でも抵抗測定には電池が必要。",
       "エ": "絶縁抵抗測定には所定の試験電圧を与える計器を用いる。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q24.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問24 回路計の測定レンジの原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=9",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -1132,12 +1102,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "導通試験の目的"
     ],
     "difficulty": 3,
-    "question": "導通試験の目的",
+    "question": "導通試験の目的として，誤っているものは。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "電路の充電の有無を確認する。",
+      "イ": "器具への結線の未接続を発見する。",
+      "ウ": "電線の断線を発見する。",
+      "エ": "回路の接続の正誤を判別する。"
     },
     "answer": "ア",
     "officialAnswerNumber": "イ",
@@ -1148,13 +1118,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "断線は導通試験で確認できる。",
       "エ": "意図した接続になっているかを判別できる。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q27.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問27 導通試験の目的の原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=10",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -1218,12 +1182,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "特定電気用品の区分"
     ],
     "difficulty": 3,
-    "question": "特定電気用品の区分",
+    "question": "「電気用品安全法」において，特定電気用品の適用を受けるものは。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "外径25 mmの金属製電線管",
+      "イ": "定格電流60 Aの配線用遮断器",
+      "ウ": "ケーブル配線用スイッチボックス",
+      "エ": "公称断面積150 mm²の合成樹脂絶縁電線"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
@@ -1234,13 +1198,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "ケーブル配線用スイッチボックスはここでの特定電気用品ではない。",
       "エ": "導体150 mm²の絶縁電線は本問の範囲外。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q29.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問29 特定電気用品の区分の原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=10",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -1261,12 +1219,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "一般用電気工作物の区分"
     ],
     "difficulty": 3,
-    "question": "一般用電気工作物の区分",
+    "question": "一般用電気工作物の適用を受けるものは。\nただし，発電設備は電圧600 V以下で，同一構内に設置するものとする。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "低圧受電で，受電電力の容量が40 kW，出力15 kWの非常用内燃力発電設備を備えた映画館",
+      "イ": "高圧受電で，受電電力の容量が55 kWの機械工場",
+      "ウ": "低圧受電で，受電電力の容量が40 kW，出力15 kWの太陽電池発電設備を備えた幼稚園",
+      "エ": "高圧受電で，受電電力の容量が55 kWのコンビニエンスストア"
     },
     "answer": "ウ",
     "officialAnswerNumber": "ハ",
@@ -1277,13 +1235,7 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "ウ": "低圧受電で、設問の15 kWの太陽電池発電設備を備える。",
       "エ": "受電電力が55 kWでも高圧受電である。"
     },
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q30.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問30 一般用電気工作物の区分の原文・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=10",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
@@ -1304,39 +1256,41 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "コンセントの刃受の配置"
     ],
     "difficulty": 3,
-    "question": "コンセントの刃受の配置",
+    "question": "①で示すコンセントの極配置（刃受）は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "図イ",
+      "イ": "図ロ",
+      "ウ": "図ハ",
+      "エ": "図ニ"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
-    "explanation": "図の①の表示20 A・250 Vと接地極を読み、写真の極配置と照合する。",
+    "explanation": "①は20 A・250 V、接地極付きのコンセントを示す。対応する刃受は、片側がL字形、反対側が横長で、その下に接地極がある図ロ。",
     "choiceExplanations": {
-      "ア": "横一文字が2つで、①の極配置と異なる。",
-      "イ": "片方がL形、もう片方が横一文字で接地極もある。",
-      "ウ": "縦一文字が2つで、①の250 V用の配置と異なる。",
-      "エ": "縦一文字を含み、①の配置とは異なる。"
+      "ア": "横長の差込口が二つ並ぶ図では、指定の20 A用のL字形がない。",
+      "イ": "片側がL字形、もう一方が横長で、その下に接地極がある配置が20 A・250 V用と一致する。",
+      "ウ": "縦長の差込口が二つある図で、20 A・250 Vの配置とは異なる。",
+      "エ": "片側はT字形、もう一方は縦長であり、指定の250 V用の刃受とは異なる。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q31.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問31 コンセントの刃受の配置の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ],
+    "choiceImageUrls": {
+      "ア": "/questions/denko2/transcribed/2020-second-pm-q31-choice-1.webp",
+      "イ": "/questions/denko2/transcribed/2020-second-pm-q31-choice-2.webp",
+      "ウ": "/questions/denko2/transcribed/2020-second-pm-q31-choice-3.webp",
+      "エ": "/questions/denko2/transcribed/2020-second-pm-q31-choice-4.webp"
+    }
   },
   {
     "id": "denko2-2020-second-pm-q32",
@@ -1351,12 +1305,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "配線図の器具の取付け面"
     ],
     "difficulty": 3,
-    "question": "配線図の器具の取付け面",
+    "question": "②で示す図記号の器具の取り付け場所は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "天井面",
+      "イ": "壁面",
+      "ウ": "床面",
+      "エ": "二重床面"
     },
     "answer": "ア",
     "officialAnswerNumber": "イ",
@@ -1368,22 +1322,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "二重床面を指定する記号ではない。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q32.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問32 配線図の器具の取付け面の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q33",
@@ -1398,12 +1348,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "破線で示す配線方法"
     ],
     "difficulty": 3,
-    "question": "破線で示す配線方法",
+    "question": "③で示す図記号の配線方法は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "天井隠ぺい配線",
+      "イ": "壁隠ぺい配線",
+      "ウ": "床隠ぺい配線",
+      "エ": "露出配線"
     },
     "answer": "ウ",
     "officialAnswerNumber": "ハ",
@@ -1415,22 +1365,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "露出配線を示す実線とは異なる。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q33.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問33 破線で示す配線方法の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q34",
@@ -1492,12 +1438,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "分電盤のBE記号"
     ],
     "difficulty": 3,
-    "question": "分電盤のBE記号",
+    "question": "⑤で示す図記号の器具の名称は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "配線用遮断器",
+      "イ": "漏電遮断器（過負荷保護付）",
+      "ウ": "モータブレーカ",
+      "エ": "カットアウトスイッチ"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
@@ -1509,22 +1455,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "カットアウトスイッチには別の記号を使う。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q35.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問35 分電盤のBE記号の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q36",
@@ -1539,12 +1481,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "三相200 V回路の対地絶縁抵抗"
     ],
     "difficulty": 3,
-    "question": "三相200 V回路の対地絶縁抵抗",
+    "question": "⑥で示す部分の電路と大地間との絶縁抵抗として，許容される最小値［MΩ］は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "0.1",
+      "イ": "0.2",
+      "ウ": "0.4",
+      "エ": "1.0"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
@@ -1556,22 +1498,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "本問の最小値は1.0 MΩではない。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q36.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問36 三相200 V回路の対地絶縁抵抗の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q37",
@@ -1586,39 +1524,35 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "配線図のR記号"
     ],
     "difficulty": 3,
-    "question": "配線図のR記号",
+    "question": "⑦で示す図記号の器具の名称は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "電磁開閉器",
+      "イ": "押しボタンスイッチ",
+      "ウ": "リモコンリレー",
+      "エ": "リモコンセレクタスイッチ"
     },
     "answer": "ウ",
     "officialAnswerNumber": "ハ",
-    "explanation": "⑦が指すRは、リモコンスイッチの信号によって負荷回路を開閉するリモコンリレー。",
+    "explanation": "⑦の引出し線が指すのは、L-1分電盤の結線図で複数並んでいる黒い三角の記号。リモコン操作の信号を受けて照明回路などを開閉するリモコンリレーを示す。",
     "choiceExplanations": {
-      "ア": "図で指定されているのはリモコン回路のR。",
-      "イ": "押しボタンの操作器ではない。",
-      "ウ": "Rの表示を持つリモコンリレー。",
-      "エ": "リモコンセレクタスイッチの記号ではない。"
+      "ア": "黒い三角形は、L-1の負荷を遠隔で開閉するリモコンリレーを示している。",
+      "イ": "黒い三角の記号から追うと負荷回路につながる。操作用の押しボタンスイッチとは役割が異なる。",
+      "ウ": "分電盤に並ぶ黒い三角形は、操作信号を受けて負荷回路を開閉するリモコンリレー。",
+      "エ": "⑦は照明回路を操作するスイッチ側ではなく、信号に応じてその回路を開閉する側を示している。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q37.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問37 配線図のR記号の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q38",
@@ -1633,12 +1567,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "接地工事の種類と接地線"
     ],
     "difficulty": 3,
-    "question": "接地工事の種類と接地線",
+    "question": "⑧で示す部分の接地工事の種類と接地線の最小太さの組合せで，正しいものは。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "A種接地工事　2.6 mm",
+      "イ": "A種接地工事　1.6 mm",
+      "ウ": "D種接地工事　2.6 mm",
+      "エ": "D種接地工事　1.6 mm"
     },
     "answer": "エ",
     "officialAnswerNumber": "ニ",
@@ -1650,22 +1584,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "D種と直径1.6 mmの組合せが該当する。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q38.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問38 接地工事の種類と接地線の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q39",
@@ -1727,12 +1657,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "引込線取付点の高さ"
     ],
     "difficulty": 3,
-    "question": "引込線取付点の高さ",
+    "question": "⑩で示す引込線取付点の地表上の高さの最低値［m］は。\nただし，引込線は道路を横断せず，技術上やむを得ない場合で，交通に支障がないものとする。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "2.0",
+      "イ": "2.5",
+      "ウ": "3.0",
+      "エ": "3.5"
     },
     "answer": "イ",
     "officialAnswerNumber": "ロ",
@@ -1744,22 +1674,18 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "設問の例外条件を踏まえた最小値とは異なる。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q40.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問40 引込線取付点の高さの原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ]
   },
   {
     "id": "denko2-2020-second-pm-q41",
@@ -1868,12 +1794,12 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "自動点滅器の識別"
     ],
     "difficulty": 3,
-    "question": "自動点滅器の識別",
+    "question": "⑬で示す図記号の器具は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "写真イ",
+      "イ": "写真ロ",
+      "ウ": "写真ハ",
+      "エ": "写真ニ"
     },
     "answer": "ア",
     "officialAnswerNumber": "イ",
@@ -1885,22 +1811,24 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "エ": "写真の埋込形の操作器は図の自動点滅器ではない。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q43.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問43 自動点滅器の識別の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=12",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ],
+    "choiceImageUrls": {
+      "ア": "/questions/denko2/transcribed/2020-second-pm-q43-choice-1.webp",
+      "イ": "/questions/denko2/transcribed/2020-second-pm-q43-choice-2.webp",
+      "ウ": "/questions/denko2/transcribed/2020-second-pm-q43-choice-3.webp",
+      "エ": "/questions/denko2/transcribed/2020-second-pm-q43-choice-4.webp"
+    }
   },
   {
     "id": "denko2-2020-second-pm-q44",
@@ -1915,39 +1843,41 @@ export const DENKO2_2020_SECOND_PM: Question[] = [
       "リモコンリレーの識別"
     ],
     "difficulty": 3,
-    "question": "リモコンリレーの識別",
+    "question": "⑭で示す図記号の器具は。\n\n図は，鉄骨軽量コンクリート造店舗平屋建の配線図である。\n【注意】\n1．屋内配線の工事は，特記のある場合を除き600 Vビニル絶縁ビニルシースケーブル平形（VVF）を用いたケーブル工事である。\n2．屋内配線等の電線の本数，電線の太さ，その他，問いに直接関係のない部分等は省略又は簡略化してある。\n3．漏電遮断器は，定格感度電流30 mA，動作時間0.1秒以内のものを使用している。\n4．選択肢（答え）の写真にあるコンセント及び点滅器は，「JIS C 0303：2000 構内電気設備の配線用図記号」で示す「一般形」である。\n5．ジョイントボックスを経由する電線は，すべて接続箇所を設けている。",
     "choices": {
-      "ア": "原本の（イ）",
-      "イ": "原本の（ロ）",
-      "ウ": "原本の（ハ）",
-      "エ": "原本の（ニ）"
+      "ア": "写真イ",
+      "イ": "写真ロ",
+      "ウ": "写真ハ",
+      "エ": "写真ニ"
     },
     "answer": "エ",
     "officialAnswerNumber": "ニ",
-    "explanation": "⑭が指すRを読み、制御側と負荷側の表示を持つリモコンリレーの写真を選ぶ。",
+    "explanation": "⑭の丸の中にT、右下にRが付く図記号はリモコントランス。写真ニでは一次側の100 Vと二次側の24 Vの表示を確認できる。リモコンの操作回路に電源を供給する。",
     "choiceExplanations": {
-      "ア": "電路の過電流を遮断する器具。",
-      "イ": "写真に示された器具はRが示すリモコンリレーと異なる。",
-      "ウ": "目盛りのあるタイムスイッチ。",
-      "エ": "Rに対応するリモコンリレー。"
+      "ア": "写真イの器具には20 Aの表示があり、一次100 V・二次24 Vの変圧器とは表示が異なる。",
+      "イ": "写真ロの銘板にはチャイムトランスとあり、⑭のリモコン操作回路の変圧器とは用途が異なる。",
+      "ウ": "写真ハは円形の時刻目盛を備えたタイムスイッチで、リモコン操作回路の電源を供給する器具ではない。",
+      "エ": "写真ニには一次側100 Vと二次側24 Vの表示があり、図記号に対応するリモコントランスである。"
     },
     "hasImage": true,
-    "imageUrls": [
-      "/questions/denko2/2020-second-pm/q44.webp",
-      "/questions/denko2/2020-second-pm/wiring.webp",
-      "/questions/denko2/2020-second-pm/wiring-conditions.webp"
-    ],
-    "imageAltTexts": [
-      "令和2年度下期午後 問44 リモコンリレーの識別の原文・選択肢",
-      "店舗兼平屋建ての配線図・単線結線図",
-      "配線図問題の共通条件"
-    ],
     "sourcePdfUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_q02.pdf#page=12",
     "sourceAnswerUrl": "https://www.shiken.or.jp/construction/upload/20201004_co_second_a02.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 令和2年度下期 第二種電気工事士筆記試験（午後）。",
     "sourceExamSession": "下期・午後",
     "license": "ECEE-educational-reuse",
-    "lastUpdated": "2026-11-19"
+    "lastUpdated": "2026-11-19",
+    "imageUrls": [
+      "/questions/denko2/transcribed/2020-second-pm-q31-1.webp"
+    ],
+    "imageAltTexts": [
+      "鉄骨軽量コンクリート造店舗平屋建の平面図、P-1・L-1の分電盤結線図。回路の電圧区分と①〜⑱の参照箇所を示す。"
+    ],
+    "choiceImageUrls": {
+      "ア": "/questions/denko2/transcribed/2020-second-pm-q44-choice-1.webp",
+      "イ": "/questions/denko2/transcribed/2020-second-pm-q44-choice-2.webp",
+      "ウ": "/questions/denko2/transcribed/2020-second-pm-q44-choice-3.webp",
+      "エ": "/questions/denko2/transcribed/2020-second-pm-q44-choice-4.webp"
+    }
   },
   {
     "id": "denko2-2020-second-pm-q45",
