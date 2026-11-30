@@ -29,6 +29,9 @@ function compareRepresentativeCandidates(a: Question, b: Question): number {
   // A canonical URL advertised in the sitemap must resolve to a playable page.
   const readiness = Number(isPracticeReadyQuestion(b)) - Number(isPracticeReadyQuestion(a));
   if (readiness !== 0) return readiness;
+  // Restoring an alias to an existing illustrated paper preserves the current canonical.
+  const ownFigures = Number(Boolean(a.sharedFigureSourceId)) - Number(Boolean(b.sharedFigureSourceId));
+  if (ownFigures !== 0) return ownFigures;
 
   // SC contains morning-I data for both spring and autumn throughout the
   // corpus, making it the most stable shared home when it belongs to a group.

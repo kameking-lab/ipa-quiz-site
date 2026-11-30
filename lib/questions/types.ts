@@ -310,6 +310,7 @@ export interface Question {
   hasImage: boolean;
   imageUrls?: string[];
   imageAltTexts?: string[];
+  sharedFigureSourceId?: string;
   audio?: {src: string; url: string; label: string};
   questionAudioUrl?: string;
   sourcePdfUrl: string;
