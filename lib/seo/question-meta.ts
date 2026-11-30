@@ -14,6 +14,7 @@ const TITLE_MAX = 63;
 const TITLE_SEPARATOR = "｜答えと解説｜";
 const MIN_STEM = 7;
 const CTA = "答えと解説を無料で確認できます。";
+const REVIEW = "年度別・分野別の一覧から、同じ資格で収録されているほかの問題を探して、苦手な分野を復習できます。";
 
 function searchableStem(q: Question): string {
   return q.question.replace(/\s+/g, " ").trim();
@@ -62,12 +63,21 @@ function supplementaryCategory(q: Question): string {
 /** Lead with the searchable stem and retain the paper identity for repeated stems. */
 export function questionTitle(q: Question): string {
   if (isImageOnlyQuestion(q)) {
-    return [searchSourceExam(q), questionSourceEdition(q), questionSessionContext(q),
-      `${questionDisplayNumber(q)}（図表問題）`].filter(Boolean).join(" ");
+    const name = searchSourceExam(q);
+    const context = [questionSourceEdition(q), questionSessionContext(q)].filter(Boolean).join(" ");
+    const number = questionDisplayNumber(q);
+    const suffix = "（図表問題）";
+    const title = `${name} ${context} ${number}${suffix}`;
+    if (title.length <= TITLE_MAX) return title;
+    const shortName = truncate(name, 12);
+    const shortContext = truncate(context, 19);
+    const numberBudget = TITLE_MAX - shortName.length - shortContext.length - suffix.length - 2;
+    const shortNumber = number.length <= numberBudget ? number
+      : `${number.slice(0, numberBudget - 10)}…${number.slice(-9)}`;
+    return `${shortName} ${shortContext} ${shortNumber}${suffix}`;
   }
   const edition = questionSourceEdition(q).replace(/（[^）]*）$/, "").replace(/年度/g, "").replaceAll(" ", "");
   const exam = searchSourceExam(q);
-  const session = questionSessionContext(q);
   const field = q.exam === "energy-kanri" ? q.topicTags.find(tag => tag === "電気分野" || tag === "熱分野")
     : q.exam === "dekyo-chief-2" || q.exam.startsWith("dekyo-charge-") ? q.category
     : q.exam === "riku-tech1" && q.topicTags.length > 1 ? truncate(q.topicTags.at(-1)!, 17)
@@ -80,6 +90,7 @@ export function questionTitle(q: Question): string {
   const number = numberedItem ? "問" + numberedItem[1] + numberedItem[2]
     : qualifiedItem ? `${qualifiedItem[2]} ${qualifiedItem[1]}`
     : printedNumber;
+  const session = numberedItem ? sessionLabel(q.session, q.exam) : questionSessionContext(q);
   const maxSource = TITLE_MAX - TITLE_SEPARATOR.length - MIN_STEM;
   let source = [exam + edition, field, session, qualifier, number].filter(Boolean).join(" ");
   if (source.length > maxSource) {
@@ -96,7 +107,7 @@ export function questionTitle(q: Question): string {
 export function questionSnippet(q: Question): string {
   if (isImageOnlyQuestion(q)) {
     const original = q.imageUrls?.some(url => url.trim()) ? "原本画像" : "原典";
-    return truncate(`${questionHeading(q)}。問題の内容は${original}で確認できます。`, DESCRIPTION_MAX);
+    return truncate(`${questionHeading(q)}。問題の内容は${original}で確認できます。${REVIEW}`, DESCRIPTION_MAX);
   }
   const category = supplementaryCategory(q);
   const context = questionHeading(q) + (category ? "・" + category : "");
@@ -106,6 +117,5 @@ export function questionSnippet(q: Question): string {
   const source = "【" + truncate(context, 43) + "】";
   const lead = truncate(searchableStem(q), DESCRIPTION_MAX - source.length - cta.length - 1);
   const description = lead + " " + cta + source;
-  const review = "年度別・分野別の一覧から、同じ資格で収録されているほかの問題を探して、苦手な分野を復習できます。";
-  return description.length < 80 ? truncate(description + review, DESCRIPTION_MAX) : description;
+  return description.length < 80 ? truncate(description + REVIEW, DESCRIPTION_MAX) : description;
 }

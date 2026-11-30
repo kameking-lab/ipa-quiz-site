@@ -31,9 +31,13 @@ describe("question authors follow the published source, not an IPA default", () 
     const question = getQuestionsByExamStrict(exam)[0];
     const source = getQualificationByExamCode(exam)!;
     const resource = buildQuestionJsonLd({ question, pageUrlAbs: `https://www.kakomon-ai.jp${questionPagePath(question)}`, title: exam })["@graph"][0];
-    if (!("hasPart" in resource)) throw new Error("Missing resource");
-    expect(resource.hasPart.author).toMatchObject({ name: source.administrator, url: new URL(source.officialQuestionsUrl).origin });
-    expect(resource.creator).toEqual(resource.hasPart.author);
+    expect(resource.creator).toMatchObject({ name: source.administrator, url: new URL(source.officialQuestionsUrl).origin });
+    if (isImageOnlyQuestion(question)) {
+      expect(resource).not.toHaveProperty("hasPart");
+    } else {
+      if (!("hasPart" in resource)) throw new Error("Missing question");
+      expect(resource.hasPart.author).toEqual(resource.creator);
+    }
     expect(resource.publisher.name).toBe("過去問AI");
   });
 });
