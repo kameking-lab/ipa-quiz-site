@@ -1,24 +1,6 @@
 # 二級建築士の文字起こし照合表
 
-2025年設計製図と2017年学科で照合を終えた問題から10問を抜き取った。
-
-## kenchikushi2-2017-annual-gakka-I-q1
-
-- 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-I/q01-p02.webp`
-- 公式正答 [3（ウ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka1_2.pdf#page=2)
-
-**問題本文**
-
-> 日本の歴史的な建築物に関する次の記述のうち、最も不適当なものはどれか。
-
-**選択肢**
-
-1. 厳島神社社殿(広島県)は、檜皮葺きの殿堂を回廊で結び、海面に浮かんで見えるように配置した建築物である。
-2. 東大寺南大門(奈良県)は、大仏様(天竺様)の建築様式であり、鎌倉時代に再建された建築物である。
-3. 出雲大社本殿(島根県)は、神社本殿の一形式の大社造りであり、平入りの建築物である。
-4. 鹿苑寺金閣(京都府)は、方形造りの舎利殿で、最上層を禅宗様仏堂風の形式とし、二層を和様仏堂風、一層を住宅風とした建築物である。
-5. 中尊寺金色堂(岩手県)は、外観が総漆塗りの金箔押しで仕上げられた方三間の仏堂であり、平安時代に建てられた建築物である。
+2017年の学科4科目と2025年設計製図で文字起こしした問題から10問を抜き取った。
 
 ## kenchikushi2-2017-annual-gakka-I-q3
 
@@ -80,24 +62,6 @@
 4. Ａ点の空気に含まれる水蒸気量は、同じ量のＢ点の空気に含まれる水蒸気量とほぼ等しい。
 5. Ａ点の空気とＢ点の空気を同じ量ずつ混合すると、混合した空気の相対湿度は約63％となる。
 
-## kenchikushi2-2017-annual-gakka-I-q7
-
-- 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-I/q07-p04.webp`
-- 公式正答 [1（ア）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka1_2.pdf#page=4)
-
-**問題本文**
-
-> 日照・日射に関する次の記述のうち、最も不適当なものはどれか。
-
-**選択肢**
-
-1. 我が国においては、北向き鉛直面に直達日射を受けない。
-2. 窓の日射遮蔽係数は、その値が大きいほど日射の遮蔽効果は低い。
-3. 我が国において、南向き鉛直壁面の日照時間は、春分の日及び秋分の日が最も長い。
-4. 我が国において、開口部に水平な庇を設ける場合、夏期における日射の遮蔽効果は、西面より南面のほうが高い。
-5. 天空日射量は、一般に、大気透過率が高くなるほど減少する。
-
 ## kenchikushi2-2017-annual-gakka-I-q8
 
 - 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-I/q08-p05.webp`
@@ -115,42 +79,6 @@
 3. 昼光率は、室内の壁及び天井、周囲の建築物、樹木等の影響を受ける。
 4. 全天空照度は、天候や時間によって変化する。
 5. タスク・アンビエント照明では、一般に、アンビエント照度をタスク照度の1/10以上確保することが望ましい。
-
-## kenchikushi2-2017-annual-gakka-I-q9
-
-- 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-I/q09-p05.webp`
-- 公式正答 [2（イ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka1_2.pdf#page=5)
-
-**問題本文**
-
-> 音に関する次の記述のうち、最も不適当なものはどれか。
-
-**選択肢**
-
-1. 同じ厚さの一重壁であれば、一般に、壁の単位面積当たりの質量が大きいものほど、透過損失が大きい。
-2. 音が球面状に一様に広がる点音源の場合、音源からの距離が1/2になると音圧レベルは、約3 dB上昇する。
-3. 残響時間は、音源から発生した音が停止してから、室内の平均音圧レベルが60 dB低下するまでの時間をいう。
-4. 多孔質材料の吸音率は、一般に、低音域より高音域のほうが大きい。
-5. 気温が高くなるほど、空気中の音速は速くなる。
-
-## kenchikushi2-2017-annual-gakka-II-q4
-
-- 元画像 `public/questions/plan7/kenchikushi2-2017-annual-gakka-II/q04-p14.webp`
-- 公式正答 [4（エ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf)
-- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka1_2.pdf#page=14)
-
-**問題本文**
-
-> 木造2階建て、延べ面積100 m²の一戸建て住宅の計画に関する次の記述のうち、建築基準法に適合しないものはどれか。
-
-**選択肢**
-
-1. 階段(高さ3.0 mの屋内の直階段)の高さ1.5 mの位置に、踏幅1.1 mの踊場を設けた。
-2. 1階の居室の床下をコンクリートで覆ったので、床の高さを、直下の地面からその床の上面まで30 cmとした。
-3. 子ども部屋のクロゼット(収納スペース)の天井の高さを、2.0 mとした。
-4. 発熱量の合計が12 kWの火を使用する器具(「密閉式燃焼器具等又は煙突を設けた器具」ではない。)のみを設けた調理室(床面積10 m²)に、0.9 m²の有効開口面積を有する開口部を換気上有効に設けたので、その他の換気設備を設けなかった。
-5. 階段に代わる高さ1.2 mの傾斜路に幅10 cmの手すりを設けたので、当該傾斜路の幅の算定に当たっては、手すりはないものとみなした。
 
 ## kenchikushi2-2017-annual-gakka-II-q25
 
@@ -177,6 +105,82 @@
 3. ロとハ
 4. ロとニ
 5. ハとニ
+
+## kenchikushi2-2017-annual-kozo-q1
+
+- 元画像 `public/questions/kenchikushi2/2017-annual/kozo/q01.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q1-section.webp`
+- 公式正答 [4（エ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf#page=1)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka3_4.pdf#page=2)
+
+**問題本文**
+
+> 図のような断面において、図心の座標(x₀，y₀)の値として、正しいものは、次のうちどれか。ただし、x₀＝S_y/A、y₀＝S_x/Aであり、S_x、S_yはそれぞれX軸、Y軸まわりの断面一次モーメント、Aは全断面積を示すものとする。
+
+**選択肢**
+
+1. x₀ (mm)：15、y₀ (mm)：20
+2. x₀ (mm)：20、y₀ (mm)：20
+3. x₀ (mm)：20、y₀ (mm)：30
+4. x₀ (mm)：25、y₀ (mm)：30
+5. x₀ (mm)：25、y₀ (mm)：35
+
+## kenchikushi2-2017-annual-kozo-q5
+
+- 元画像 `public/questions/kenchikushi2/2017-annual/kozo/q05.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q5-truss.webp`
+- 公式正答 [3（ウ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf#page=1)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka3_4.pdf#page=4)
+
+**問題本文**
+
+> 図のような外力を受ける静定トラスにおいて、部材Ａ、Ｂ、Ｃに生じる軸方向力の組合せとして、正しいものは、次のうちどれか。ただし、軸方向力は、引張力を「＋」、圧縮力を「－」とする。
+
+**選択肢**
+
+1. A：－4 kN、B：＋3√2 kN、C：＋1 kN
+2. A：＋4 kN、B：＋3√2 kN、C：－1 kN
+3. A：＋4 kN、B：－3√2 kN、C：－1 kN
+4. A：＋8 kN、B：－3√2 kN、C：－1 kN
+5. A：＋8 kN、B：＋3√2 kN、C：－2 kN
+
+## kenchikushi2-2017-annual-kozo-q15
+
+- 元画像 `public/questions/kenchikushi2/2017-annual/kozo/q15.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q15-beam.webp`, `public/questions/kenchikushi2/transcribed/2017-annual-kozo-q15-column.webp`
+- 公式正答 [4（エ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf#page=1)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka3_4.pdf#page=9)
+
+**問題本文**
+
+> 鉄筋コンクリート構造において、図－1のような大梁及び図－2のような柱における主筋の重ね継手の位置ア～キの組合せとして、最も適当なものは、次のうちどれか。なお、図中の○印は、継手の中心位置を示す。
+
+**選択肢**
+
+1. 大梁主筋の上端筋：ア、大梁主筋の下端筋：ウ、柱主筋：キ
+2. 大梁主筋の上端筋：ア、大梁主筋の下端筋：エ、柱主筋：カ
+3. 大梁主筋の上端筋：ア、大梁主筋の下端筋：オ、柱主筋：キ
+4. 大梁主筋の上端筋：イ、大梁主筋の下端筋：エ、柱主筋：カ
+5. 大梁主筋の上端筋：イ、大梁主筋の下端筋：オ、柱主筋：カ
+
+## kenchikushi2-2017-annual-sekou-q1
+
+- 元画像 `public/questions/kenchikushi2/2017-annual/sekou/q01.webp`
+- 掲載図版 `public/questions/kenchikushi2/transcribed/2017-annual-sekou-q1-network.webp`
+- 公式正答 [3・5（ウ・オ）](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gokakukijun.pdf#page=1)
+- [公式問題冊子](https://www.jaeic.or.jp/assets/pdf/shiken/2k/2k-mondai/2k-2017-1st-gakka3_4.pdf#page=15)
+
+**問題本文**
+
+> 下に示すネットワーク工程表に関する次の記述のうち、最も不適当なものはどれか。
+
+**選択肢**
+
+1. この工事全体は、最短15日で終了する。
+2. Ａ作業の所要日数を1日短縮しても、この工事全体の作業日数は変わらない。
+3. Ｄ作業の所要日数を3日短縮すると、この工事全体の作業日数は、2日の短縮となる。
+4. Ｅ作業が終了しなければ、Ｇ作業は開始できない。
+5. Ｆ作業のフリーフロート(後続作業に影響せず、その作業で自由に使える余裕時間)は、1日である。
 
 ## kenchikushi2-2025-annual-practical-q1
 
