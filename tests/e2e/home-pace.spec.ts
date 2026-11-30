@@ -1,8 +1,9 @@
-import { test, expect, type Locator, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "./helpers/fixtures";
 import { createPacePlan, type PacePlan } from "../../lib/study-plan/pace";
 import { LS_KEYS } from "../../lib/storage/keys";
 
 const today = "2026-11-17";
+const AD_NETWORK = /^https:\/\/([a-z0-9-]+\.)*(googlesyndication\.com|doubleclick\.net|adtrafficquality\.google)\//;
 const catalog = Array.from({ length: 200 }, (_, i) => ({ id: `ip-2026h-am-q${i + 1}`, exam: "ip", year: 2026, season: "spring", session: "am", qNumber: i + 1 }));
 const fixturePlan = () => ({ ...createPacePlan({ id: "e2e-pace", exam: "ip", sessionId: "test-session", examDate: "2026-11-20", examDateSource: "official", startDate: "2026-11-01" }, catalog, "2026-11-01T00:00:00+09:00"), registration: { label: "テスト日程", start: "2026-11-01", deadline: "2026-11-18", resultDate: "2026-12-01", sourceUrl: "https://www.ipa.go.jp/shiken/", estimated: false } });
 
@@ -15,10 +16,15 @@ test.beforeEach(async ({ page }) => {
 async function fixtures(page: Page, plan?: PacePlan, correct = 0, returning = false, recent = false) {
   await page.clock.setFixedTime(new Date(`${today}T12:00:00+09:00`));
   await page.route("**/api/billing/status", r => r.fulfill({ json: { entitled: false } }));
+  // Free web users get real AdSense; keep the network and its iframes out of these tests.
+  await page.route(AD_NETWORK, r => r.abort());
   await page.route("**/api/study-plan/catalog/ip", r => r.fulfill({ json: { questions: catalog } }));
   await page.route("**/api/exam-schedule/ip", r => r.fulfill({ json: { exam: "ip", source: "tsugino", sessions: [{ id: "cbt", label: "随時受験", scheduleStatus: "ondemand", examDate: null, examDateEnd: null, applicationStart: null, applicationDeadline: null, resultDate: null, sourceUrl: "https://www.ipa.go.jp/shiken/", qualificationId: "ip", verifiedDate: today, examPhaseWindows: [] }] } }));
   await page.route("**/api/home/resume?**", r => r.fulfill({ json: { exam: "ip", name: "ITパスポート", href: "/quiz?mode=year&exam=ip&year=2026&season=spring&session=am", caption: "2026年度 · 問1" } }));
   await page.addInitScript(({ keys, value, count, returning, catalog, recent }) => {
+    // Init scripts also run in every child frame. A same-origin iframe added later
+    // (an ad slot, for example) must not wipe the plan the test has just saved.
+    if (window !== window.top) return;
     localStorage.removeItem(keys.pacePlans); localStorage.removeItem(keys.history); localStorage.removeItem(keys.lastQuestion);
     if (value) localStorage.setItem(keys.pacePlans, JSON.stringify([value]));
     const entries = catalog.slice(0, count).map(q => ({ id: q.id, selected: "ア", correct: true, at: Date.parse("2026-11-16T12:00:00+09:00") }));
@@ -217,11 +223,13 @@ for (const hasDate of [true, false]) {
       } else {
         const intro = page.locator('[data-event-panel="intro"]');
         await expect(page.locator("[data-home-calendar]")).toHaveCount(0);
+        // Without a countdown the calendar slot shows today's page instead of disappearing.
+        await expect(intro.locator("[data-home-today-calendar] time")).toHaveAttribute("datetime", today);
         await expect(track.getByRole("button", { name: "チワワの進み具合" })).toBeVisible();
         await expect(intro.getByRole("button", { name: "自分の受験日を設定" })).toBeVisible();
         await expect(cta).toHaveCount(0);
-        expect((await track.boundingBox())!.y).toBeLessThan(trackBefore!.y - 70);
-        expect((await room.boundingBox())!.y).toBeLessThan(roomBefore!.y - 70);
+        expect(await track.boundingBox()).toEqual(trackBefore);
+        expect((await room.boundingBox())!.y).toBeLessThan(roomBefore!.y);
       }
       const layout = await shifts.evaluate(async ({ entries, observer }) => {
         await new Promise(requestAnimationFrame);
@@ -400,6 +408,8 @@ for (const width of [390, 1280]) {
     test("post-exam: one-tap result and one next qualification", async ({ page }) => {
       await fixtures(page, { ...fixturePlan(), examDate: "2026-11-16" }, 62); await page.goto("/");
       await expect(page.locator('[data-home-state="post-exam"]')).toBeVisible();
+      // The countdown is over, so today's page stays on the scene instead.
+      await expect(page.locator("[data-home-today-calendar] time")).toHaveAttribute("datetime", today);
       const search = page.getByRole("searchbox");
       const track = page.getByRole("group", { name: "学習の進み具合" });
       await expect(search).toHaveCount(1);
@@ -434,6 +444,7 @@ for (const width of [390, 1280]) {
           freeDaily: 10, resetAt: "2026-11-18T00:00:00+09:00", retryAfter: null } } });
       });
       await page.addInitScript(({ keys, p, real, due, confirmation }) => {
+        if (window !== window.top) return;
         if (sessionStorage.getItem("home-pace-real-today-seeded")) return;
         sessionStorage.setItem("home-pace-real-today-seeded", "1");
         localStorage.setItem(keys.pacePlans, JSON.stringify([p]));
@@ -469,7 +480,7 @@ for (const width of [390, 1280]) {
         return r.fulfill({ json: { question: { id: library[0].id, number: 1, text: "テスト用の問い", images: [], correctChoice: 3, choiceCount: 4, answerAuthority: "official", explanation: "テスト用の解説" },
           access: { kind: "guest", remaining: 9, freeDaily: 10, resetAt: "2026-11-18T00:00:00+09:00", retryAfter: null } } });
       });
-      await page.addInitScript(({ key, p }) => localStorage.setItem(key, JSON.stringify([p])), { key: LS_KEYS.pacePlans, p });
+      await page.addInitScript(({ key, p }) => { if (window === window.top) localStorage.setItem(key, JSON.stringify([p])); }, { key: LS_KEYS.pacePlans, p });
       await page.goto("/quiz/today?plan=library-today");
       await page.getByRole("radio", { name: /^選択肢 3:/ }).click();
       await expect(page.getByRole("heading", { name: "正解", exact: true })).toBeVisible();
@@ -514,6 +525,7 @@ test.describe("home flip calendar", () => {
       await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
       await page.clock.setFixedTime(new Date("2026-11-27T12:10:00+09:00"));
       await page.addInitScript(({ key, value }) => {
+        if (window !== window.top) return;
         if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify([value]));
       }, { key: LS_KEYS.pacePlans, value: undated });
       await page.route("**/api/home/weather", route => route.fulfill({ json: { weather: "clear" } }));
@@ -763,6 +775,7 @@ test.describe("home flip calendar", () => {
       await page.emulateMedia({ reducedMotion: "reduce", colorScheme: "light" });
       await page.clock.setFixedTime(new Date(`${eve}T12:10:00+09:00`));
       await page.addInitScript(({ key, plan }) => {
+        if (window !== window.top) return;
         if (!localStorage.getItem(key)) localStorage.setItem(key, JSON.stringify([plan]));
       }, { key: LS_KEYS.pacePlans, plan });
       await page.route("**/api/billing/status", route => route.fulfill({ json: { entitled: false } }));

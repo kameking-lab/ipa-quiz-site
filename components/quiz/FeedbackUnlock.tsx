@@ -1,6 +1,8 @@
 "use client";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { Loader2 } from "lucide-react";
+import { showToastAcrossReload } from "@/lib/ui/toast";
 import { IMPROVEMENT_CHOICES, UnlockFeedbackSchema, type UnlockStatus } from "@/lib/feedback/unlock-contract";
 import { posthogCapture } from "@/lib/posthog";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
@@ -74,6 +76,8 @@ export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
       posthogCapture("practice_feedback_submitted", { choiceCount: choices.length, hasComment: !!comment.trim() });
       setStatus({ submitted: true, eligible: false, remaining: 10 });
       setOpen(false);
+      // The default onUnlocked reloads the page; the toast then reappears after the reload.
+      showToastAcrossReload("送信しました。10問追加されました");
       onUnlocked();
     } catch (err) {
       setError(err instanceof Error ? err.message : "送信できませんでした。");
@@ -104,7 +108,7 @@ export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
     {status?.requiresLogin && open && <button type="button" onClick={checkLogin} className="min-h-11 px-3 text-sm underline">{accountStatus === "unauthenticated" ? "別タブでログインした後に再確認" : "利用状態を再確認"}</button>}
     {status?.eligible && <button type="button" className="inline-flex min-h-11 items-center text-sm text-muted-foreground underline underline-offset-4 hover:text-foreground" onClick={() => setOpen(v => !v)} aria-expanded={open} aria-controls="feedback-unlock-form">意見を送ってあと10問</button>}
     {status?.submitted && status.remaining > 0 && <button type="button" onClick={onUnlocked} className="min-h-11 w-full rounded-xl border border-border px-4 py-3 text-sm font-semibold">追加の{status.remaining}問で続ける</button>}
-    {error && <p role="alert" className="text-sm text-red-600 dark:text-red-400">{error}</p>}
+    {error && <p key={error + captchaAttempt} role="alert" className="k-shake text-sm text-red-600 dark:text-red-400">{error}</p>}
     {open && <form id="feedback-unlock-form" onSubmit={submit} className="space-y-4 rounded-xl border border-border bg-background p-4">
       <fieldset disabled={busy} className="space-y-2"><legend className="mb-3 font-semibold">どんな改善を希望しますか？（複数選択可）</legend>
         {IMPROVEMENT_CHOICES.map(c => <label key={c.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm"><input type="checkbox" value={c.id} checked={choices.includes(c.id)} onChange={e => setChoices(v => e.target.checked ? [...v, c.id] : v.filter(id => id !== c.id))} />{c.label}</label>)}
@@ -113,7 +117,7 @@ export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
       <label className="block text-sm">自由記述（任意・選択が0個なら必須／1000文字まで）<textarea value={comment} onChange={e => setComment(e.target.value)} maxLength={1000} required={!choices.length} disabled={busy} rows={4} className="mt-2 w-full rounded-lg border bg-background p-2" /><span className="text-xs text-muted-foreground">{comment.length}/1000文字</span></label>
       <p className="text-xs text-muted-foreground">氏名・住所・メールアドレスなどの個人情報は入力しないでください。意見は運営の管理画面・noteダッシュボードで改善のために利用します。追加10問はログイン済みの1アカウントにつき1回限り。通常の無料枠を使い切った後に消費し、未使用分は翌日以降も残ります。AIへの質問回数は増えません。</p>
       {siteKey && <TurnstileWidget key={captchaAttempt} siteKey={siteKey} onToken={setToken} onError={() => { setToken(""); setError("確認を読み込めませんでした。時間をおいて再度お試しください。"); }} />}
-      <button type="submit" disabled={busy || !!status?.requiresLogin || !!siteKey && !token} className="min-h-11 w-full rounded-lg border border-border px-4 py-3 font-semibold disabled:opacity-50">{busy ? "送信中…" : "意見を送信して10問追加"}</button>
+      <button type="submit" disabled={busy || !!status?.requiresLogin || !!siteKey && !token} className="k-press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold disabled:opacity-50">{busy && <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" />}{busy ? "送信中…" : "意見を送信して10問追加"}</button>
       <p role="status" aria-live="polite" className="sr-only">{busy ? "意見を送信しています" : ""}</p>
     </form>}
   </div>;

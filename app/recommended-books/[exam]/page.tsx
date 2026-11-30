@@ -494,11 +494,7 @@ function BookCard({ book, exam }: { book: RecommendedBook; exam: ExamCode }) {
               )}
             </div>
           </div>
-        ) : (
-          <p className="text-xs text-zinc-400 dark:text-zinc-500">
-            ※ 購入リンク準備中
-          </p>
-        )}
+        ) : null}
       </CardContent>
     </Card>
   );

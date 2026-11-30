@@ -5,6 +5,7 @@ import { canonicalExamCode } from "./exam-aliases";
 import { getAllQuestionsLazy, getQuestionsForExam } from "@/lib/questions/get-questions";
 import { isPlanScorableQuestion, isPracticeReadyQuestion } from "./filter";
 import { selectExplicitPoolIds } from "./explicit-pool";
+import { answerInputIssue } from "./answer-input";
 
 
 
@@ -40,6 +41,9 @@ async function loadServerPool(filter: QuizFilter): Promise<Question[]> {
   if (filter.calculationOnly) pool = pool.filter((q) => q.isCalculation === true);
 
   pool = pool.filter(filter.mode === "review" ? isPlanScorableQuestion : isPracticeReadyQuestion);
+  // A question page may stay indexable, but practice only serves questions
+  // that the player can actually answer (k30q).
+  pool = pool.filter((q) => !answerInputIssue(q));
 
   if (filter.inOrder) {
     pool = [...pool].sort((a, b) => a.qNumber - b.qNumber);
@@ -63,7 +67,7 @@ export async function getExplicitPoolIds(raw: unknown, exam?: ExamCode): Promise
   const all = exam ? await getQuestionsForExam(exam) : await getAllQuestionsLazy();
   return selectExplicitPoolIds(
     raw,
-    all.filter(isPracticeReadyQuestion).map((question) => question.id),
+    all.filter((question) => isPracticeReadyQuestion(question) && !answerInputIssue(question)).map((question) => question.id),
   );
 }
 

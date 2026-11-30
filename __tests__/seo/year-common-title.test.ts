@@ -36,4 +36,14 @@ describe("common morning-I year pages", () => {
     const invalid = await generateMetadata({ params: Promise.resolve({ exam: "sc", yearSeason: "invalid" }) });
     expect(invalid.robots).toEqual({ index: false });
   });
+
+  it("distinguishes the Tokyo and Kansai registration exams in the title and description", async () => {
+    const [tokyo, kansai] = await Promise.all(["2026-annual", "2026-kansai"].map(yearSeason =>
+      generateMetadata({ params: Promise.resolve({ exam: "tohan", yearSeason }) }),
+    ));
+    expect(tokyo.title).toContain("東京");
+    expect(tokyo.description).toContain("東京");
+    expect(kansai.title).toContain("関西");
+    expect(kansai.description).toContain("関西");
+  });
 });

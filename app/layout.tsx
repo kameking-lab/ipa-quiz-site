@@ -10,6 +10,7 @@ import "./p3-landscape.css";
 import "./p3-weather.css";
 import "./p3-events.css";
 import "./p3.css";
+import "./ui-motion.css";
 import { ThemeProvider, THEME_BOOTSTRAP_SCRIPT } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AccountNavigationProvider } from "@/components/account/AccountNavigation";
@@ -244,7 +245,6 @@ export default function RootLayout({
                       <li><Link prefetch={false} href="/about" className="block py-2.5 hover:text-foreground">プロジェクトについて</Link></li>
                       <li><Link prefetch={false} href="/stats" className="block py-2.5 hover:text-foreground">公開ダッシュボード</Link></li>
                       <li><Link prefetch={false} href="/transparency" className="block py-2.5 hover:text-foreground">透明性レポート</Link></li>
-                      <li><Link prefetch={false} href="/transparency#static-explanations" className="block py-2.5 hover:text-foreground">静的解説の確認方針</Link></li>
                       <li><Link prefetch={false} href="/license" className="block py-2.5 hover:text-foreground">コンテンツ方針</Link></li>
                       <li><Link prefetch={false} href="/operator" className="block py-2.5 hover:text-foreground">運営者情報</Link></li>
                       <li><Link prefetch={false} href="/updates" className="block py-2.5 hover:text-foreground">更新履歴</Link></li>

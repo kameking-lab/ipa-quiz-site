@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * MobileBottomNav must hide on focused learning routes so it stops overlapping

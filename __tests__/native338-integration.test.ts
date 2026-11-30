@@ -66,7 +66,7 @@ describe("three qualification native338 integration", () => {
     expect(august.some(q => questionPagePath(q).endsWith("q1a"))).toBe(true);
     expect(august.some(q => questionPagePath(q).endsWith("q1b"))).toBe(true);
     expect(formatYearSeason(2026,"august")).toBe("2026年8月試験");
-    expect(formatYearSeason(2026,"july")).toBe("令和8年度 7月試験");
+    expect(formatYearSeason(2026,"july")).toBe("2026年7月試験");
     expect(questionSourceEdition(RIKU_TECH1_QUESTIONS.find(q => q.season === "july")!)).toBe("2026年7月試験");
   });
 

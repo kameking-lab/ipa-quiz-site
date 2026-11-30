@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.use({ serviceWorkers: "block" });
 test.beforeEach(async ({ page }) => { await page.route("https://**", (route) => route.abort()); });
@@ -22,6 +22,7 @@ for (const width of [390, 1280]) {
 }
 test("real saved question and wrong answers stay within the selected exam", async ({ page }) => {
   await page.addInitScript(() => {
+    if (window !== window.top) return;
     localStorage.setItem("ipa-quiz:last-question:v1", JSON.stringify({ exam: "ip", year: 2011, season: "autumn", session: "am", qNumber: 1, answeredAt: Date.now() }));
     localStorage.setItem("ipa-quiz:history:v1", JSON.stringify({ entries: [{ id: "ip-2011a-am-q1", selected: "ア", correct: false, at: Date.now() }, { id: "ap-2024a-am-q1", selected: "ア", correct: false, at: Date.now() }], starredIds: [] }));
   });
@@ -38,7 +39,7 @@ test("real saved question and wrong answers stay within the selected exam", asyn
 });
 
 test("invalid saved coordinates produce no invented progress", async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem("ipa-quiz:last-question:v1", JSON.stringify({ exam: "ip", year: 2099, season: "autumn", session: "am", qNumber: 999, answeredAt: Date.now() })));
+  await page.addInitScript(() => { if (window === window.top) localStorage.setItem("ipa-quiz:last-question:v1", JSON.stringify({ exam: "ip", year: 2099, season: "autumn", session: "am", qNumber: 999, answeredAt: Date.now() })); });
   const resume = page.waitForResponse(response => response.url().includes("/api/home/resume?"));
   await page.goto("/");
   expect((await resume).status()).toBe(404);
@@ -126,6 +127,7 @@ test("safety paper resumes its real saved question without a guessed score", asy
   expect(checked.ok()).toBe(true);
   const meta = await checked.json();
   await page.addInitScript(({ paper, question, total }) => {
+    if (window !== window.top) return;
     const summary = { examId: paper, examTitle: "二級ボイラー技士", lastQuestionId: question, updatedAt: new Date().toISOString(), total, answered: 1, correct: 0, incorrect: 0, unscored: 1, scorable: 0 };
     sessionStorage.setItem(`ipa-quiz:exam-library-session:v1:${paper}`, JSON.stringify({ progress: { version: 1, examId: paper, lastQuestionId: question, updatedAt: summary.updatedAt, answers: { [question]: { choice: null, memo: "検証用", submitted: true } } }, summary }));
   }, { paper, question, total: meta.total });

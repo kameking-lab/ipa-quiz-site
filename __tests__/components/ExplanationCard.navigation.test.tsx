@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { ExplanationCard } from "@/components/quiz/ExplanationCard";
 import type { Question } from "@/lib/questions/types";
 
@@ -21,14 +21,16 @@ const props = { question, selected: "イ", isCorrect: true, onNext: vi.fn() };
 describe("ExplanationCard learning continuity", () => {
   it("shows a shared fallback source only once", () => {
     render(<ExplanationCard {...props} />);
-    expect(screen.getAllByRole("link", { name: /公式問題の公開ページ/ })).toHaveLength(1);
+    const source = screen.getByRole("group", { name: "出典" });
+    expect(within(source).getAllByRole("link")).toHaveLength(1);
+    expect(within(source).getByRole("link", { name: "IPA公式の過去問一覧" })).toHaveAttribute("href", question.sourcePdfUrl);
   });
   it("keeps the answer source in collapsed details before the next action", () => {
     render(<ExplanationCard {...props} question={{ ...question, sourceAnswerUrl: "https://example.com/answer.pdf" }} />);
     const answer = document.querySelector('[href="https://example.com/answer.pdf"]');
     expect(answer).toHaveTextContent("公式正答PDF");
     expect(answer?.closest("details")?.open).toBe(false);
-    const source = screen.getByRole("link", { name: /公式問題の公開ページ/ });
+    const source = screen.getByRole("link", { name: "IPA公式の過去問一覧" });
     const next = screen.getByRole("button", { name: "次の問題へ" });
     expect(source.compareDocumentPosition(next)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });

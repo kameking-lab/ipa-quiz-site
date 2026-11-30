@@ -83,23 +83,50 @@ export interface CafeOccupant extends Learner {
   seat: CafeSeat;
 }
 
-export function cafeOccupants(learners: readonly Learner[], day: number, files: ReadonlySet<string>, current: boolean): CafeOccupant[] {
+const SLEEP_POSES: readonly CafePose[] = ["sleep", "sleep-belly"];
+
+/**
+ * At bedtime (`asleep`) only the dogs studying right now stay at a desk, always on the studying picture.
+ * Everyone else sleeps: dozing over the desk at a desk spot, lying down anywhere else.
+ */
+export function cafeOccupants(learners: readonly Learner[], day: number, files: ReadonlySet<string>, current: boolean,
+  asleep = false): CafeOccupant[] {
   const studying: number[] = [];
   const resting: number[] = [];
   learners.forEach((learner, index) => (current && learner.active ? studying : resting).push(index));
 
   const random = randomFor(~day);
   let deskTurn = Math.floor(random() * 2);
+  const seats = cafeSeats(day, learners.length);
+  const desks = new Set(seats.filter(seat => seat.poses.includes("study")));
+  if (asleep) {
+    // More late-night learners than desk spots: give the frontmost floor spots a desk of their own.
+    const floor = seats.filter(seat => !desks.has(seat)).sort((a, b) => b.floor - a.floor);
+    floor.slice(0, Math.max(0, studying.length - desks.size)).forEach(seat => desks.add(seat));
+  }
   const occupants: CafeOccupant[] = [];
-  for (const seat of cafeSeats(day, learners.length)) {
-    const hasDesk = seat.poses.includes("study");
+  for (const seat of seats) {
+    const hasDesk = desks.has(seat);
     const index = (hasDesk ? studying.shift() ?? resting.shift() : resting.shift() ?? studying.shift())!;
     const learner = learners[index];
     const active = current && learner.active;
-    const poses: readonly CafePose[] = hasDesk ? (active ? ["study", "book"] : ["book", "stretch"]) : seat.poses;
-    const pose = poses[hasDesk ? deskTurn++ % poses.length : Math.floor(random() * poses.length)];
-    const mascot = cafeMascot(learner.exam, pose, files, seat.direction);
+    const mascot = asleep ? bedtimeMascot(learner.exam, seat, hasDesk, active, random(), files)
+      : cafeMascot(learner.exam, dayPose(seat, hasDesk, active, () => deskTurn++, random), files, seat.direction);
     occupants[index] = { ...learner, active, key: `${learner.exam}:${learner.index}`, mascot, seat };
   }
   return occupants.filter(Boolean);
+}
+
+function dayPose(seat: CafeSeat, hasDesk: boolean, active: boolean, nextDeskTurn: () => number, random: () => number): CafePose {
+  const poses: readonly CafePose[] = hasDesk ? (active ? ["study", "book"] : ["book", "stretch"]) : seat.poses;
+  return poses[hasDesk ? nextDeskTurn() % poses.length : Math.floor(random() * poses.length)];
+}
+
+function bedtimeMascot(exam: string, seat: CafeSeat, hasDesk: boolean, active: boolean, roll: number,
+  files: ReadonlySet<string>): CafeMascot {
+  if (active) return cafeMascot(exam, "study", files, seat.direction);
+  if (hasDesk && idleArt(exam, "nap")) return cafeMascot(exam, "nap", files, seat.direction);
+  const own = seat.poses.filter(pose => SLEEP_POSES.includes(pose));
+  const poses = own.length ? own : SLEEP_POSES;
+  return cafeMascot(exam, poses[Math.floor(roll * poses.length)], files, seat.direction);
 }

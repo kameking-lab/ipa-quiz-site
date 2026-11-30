@@ -80,9 +80,6 @@ export function StatsCharts({
             </LineChart>
           </ResponsiveContainer>
         </div>
-        <p className="mt-2 text-[11px] text-zinc-500 dark:text-zinc-400">
-          ※ 集約メトリクスはモックです。本番環境のメトリクス連携は順次実装予定。
-        </p>
       </div>
     </div>
   );

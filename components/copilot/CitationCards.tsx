@@ -203,7 +203,7 @@ function CitationDetailModal({
               )}
             </div>
             <p className="text-[10px] text-zinc-400 dark:text-zinc-500">
-              ※ AI が回答の根拠として参照したコンテンツの抜粋です。完全な情報は出典先をご確認ください。
+              AI が回答の根拠として参照した抜粋です。
             </p>
           </div>
         )}

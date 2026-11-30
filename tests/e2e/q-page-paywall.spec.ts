@@ -1,6 +1,6 @@
 import { mkdirSync } from "node:fs";
 import { join } from "node:path";
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 
 // Anonymous visitor on an iPhone-sized screen: ten individual question pages
 // are free, the eleventh shows the limit screen, and the plan button leads

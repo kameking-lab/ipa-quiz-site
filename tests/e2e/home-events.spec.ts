@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 test.use({ viewport: { width: 390, height: 844 }, timezoneId: "Asia/Tokyo", serviceWorkers: "block" });
 
@@ -16,6 +16,7 @@ test("lays out the event panels from the local calendar before hydration", async
 test("loads the Halloween scene after window load and keeps the weather on top", async ({ page }) => {
   await page.clock.setFixedTime(new Date("2026-10-31T17:10:00+09:00"));
   await page.addInitScript(() => {
+    if (window !== window.top) return;
     let loaded = false;
     window.addEventListener("load", () => { loaded = true; });
     const observer = new MutationObserver(() => {

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.beforeEach(async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
@@ -64,7 +64,7 @@ test("dental and land-surveyor pages distinguish originals and independent expla
   await expect(page.locator("main")).not.toContainText("IPAシラバス");
   await page.goto("/q/shika-ishi/2026-annual/mondai-a/q5");
   expect(await page.locator('main img[src*="shika-ishi"]').count()).toBeGreaterThan(0);
-  await expect(page.locator('footer details a[href="/transparency#static-explanations"]')).toHaveCount(1);
+  await expect(page.locator('footer a[href="/license"]', { hasText: "著作権・出典" })).toBeVisible();
   const related = page.locator("main details").filter({ has: page.locator("summary", { hasText: /^関連資料$/ }) });
   await expect(related).not.toContainText("歯科医師・第119回");
 });

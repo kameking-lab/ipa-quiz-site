@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 import { createPacePlan } from "../../lib/study-plan/pace";
 import { LS_KEYS } from "../../lib/storage/keys";
 test.beforeEach(async ({ page }) => {
@@ -20,7 +20,7 @@ test("a stored pace plan remains visible when the creation sheet closes", async 
   const today = new Date(now.getTime()+9*3600000).toISOString().slice(0,10);
   const next = new Date(now.getTime()+30*86400000).toISOString().slice(0,10);
   const plan = createPacePlan({ id: "saved-pace", exam: "ip", examDate: next, sessionId: null, startDate: today }, [{ id: "ip-2011a-am-q1", exam: "ip", year: 2011 }], now.toISOString());
-  await page.addInitScript(({ key, plan }) => localStorage.setItem(key, JSON.stringify([plan])), { key: LS_KEYS.pacePlans, plan });
+  await page.addInitScript(({ key, plan }) => { if (window === window.top) localStorage.setItem(key, JSON.stringify([plan])); }, { key: LS_KEYS.pacePlans, plan });
   await page.goto("/study-plan");
   await page.goto("/");
   await expect(page.getByRole("link", { name: /^問題を解く$/ })).toBeVisible();
@@ -30,7 +30,7 @@ test("a stored pace plan remains visible when the creation sheet closes", async 
 });
 test("legacy result pages remain reachable without rewriting their saved payload", async ({ page }) => {
   const legacy = [{ id: "legacy-test", createdAt: new Date().toISOString(), input: { exam: "ap", dailyMinutes: 30 }, summary: { daysRemaining: 90 }, daily: [] }];
-  await page.addInitScript(({ key, legacy }) => localStorage.setItem(key, JSON.stringify(legacy)), { key: LS_KEYS.studyPlans, legacy });
+  await page.addInitScript(({ key, legacy }) => { if (window === window.top) localStorage.setItem(key, JSON.stringify(legacy)); }, { key: LS_KEYS.studyPlans, legacy });
   await page.goto("/study-plan");
   expect(await page.evaluate(key => JSON.parse(localStorage.getItem(key)!), LS_KEYS.studyPlans)).toEqual(legacy);
   await page.goto("/study-plan/result/legacy-test");

@@ -8,6 +8,8 @@ import type { ProgressMap, StudyPlan } from "@/lib/study-plan/types";
 import { todayLocalDate } from "@/lib/study-plan/generator";
 import { examLabel } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { ProgressRing } from "@/components/ui/ProgressRing";
+import { CheckCircle2 } from "lucide-react";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
 
 export function DashboardStudyPlan() {
@@ -41,11 +43,16 @@ export function DashboardStudyPlan() {
       label="実行する計画" emptyLabel="計画を選ぶ" className="text-sm font-medium"
       fieldClass="mt-2 block min-h-11 w-full rounded-xl border border-border bg-background px-3" />
     {plan && stats && <>
-    <p className="text-sm">計画全体: {stats.done}/{stats.total}タスク完了（{stats.percent}%）</p>
+    <div className="flex items-center gap-3">
+      <ProgressRing value={stats.percent} size={44} strokeWidth={4} className="text-primary">
+        <span className="text-[11px] font-bold tabular-nums">{stats.percent}%</span>
+      </ProgressRing>
+      <p className="text-sm">計画全体: {stats.done}/{stats.total}タスク完了</p>
+    </div>
     {day ? <>
       <p className="text-sm font-semibold">{today} ・ {day.budgetMinutes}分目安</p>
       <ul className="space-y-3">{day.tasks.map((task) => <ScheduleTaskItem key={task.key} task={task} exam={plan.input.exam} planId={plan.id} done={Boolean(progress[task.key]?.done)} onToggle={(done) => setProgress({ ...setTaskDone(plan.id, task.key, done) })} />)}</ul>
-      {day.tasks.length > 0 && day.tasks.every((task) => progress[task.key]?.done) ? <p role="status" className="text-sm font-semibold text-emerald-700 dark:text-emerald-300">今日のタスクは完了です。</p> : null}
+      {day.tasks.length > 0 && day.tasks.every((task) => progress[task.key]?.done) ? <p role="status" className="flex items-center gap-2 text-sm font-semibold text-emerald-700 dark:text-emerald-300"><CheckCircle2 aria-hidden="true" className="k-check-draw size-5 shrink-0" />今日のタスクは完了です。</p> : null}
     </> : <p className="text-sm text-muted-foreground">今日はこの計画の期間外です。全日程を確認するか、新しい計画を作成できます。</p>}
     <div className="flex flex-wrap gap-3 text-sm">
       <details><summary className="min-h-11 cursor-pointer py-3">全日程</summary><Link className="inline-flex min-h-11 items-center text-primary underline" href={`/study-plan/result/${plan.id}`}>この計画の全日程を見る</Link></details>

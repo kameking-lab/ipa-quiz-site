@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * 2級管工事施工管理 第一次検定：年度一覧・公式図・「二つとも答えなさい」形式の採点。

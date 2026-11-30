@@ -2,7 +2,7 @@
 
 import { DailyLimitActions, MonthlyConditions, MonthlyPlanLink, MonthlyPrice } from "@/components/billing/MonthlyOffer";
 import { P3Mascot } from "@/components/ui/P3Mascot";
-import { ChihuahuaMascot } from "@/components/ChihuahuaMascot";
+import { QuestionSkeleton } from "./QuestionSkeleton";
 import { saveQuizReturn } from "@/lib/billing/quiz-return";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { sendFunnelEvent } from "@/lib/billing/funnel-client";
@@ -13,16 +13,13 @@ import dynamic from "next/dynamic";
 const FeedbackUnlock = dynamic(() => import("./FeedbackUnlock").then(m => m.FeedbackUnlock), { ssr: false });
 
 export function PracticeLoading({ index = 0, total = 0 }: { index?: number; total?: number }) {
-  // Quick loads (the usual case) show nothing instead of flashing a message per question.
+  // Quick loads (the usual case) show nothing; slower ones show the outline of
+  // the question (skeleton) instead of a message, so nothing jumps on arrival.
   const [visible, setVisible] = useState(false);
-  useEffect(() => { const timer = setTimeout(() => setVisible(true), 600); return () => clearTimeout(timer); }, []);
-  if (!visible) return <div className="min-h-[100dvh]" aria-busy="true" />;
-  return <div className="mx-auto flex min-h-[100dvh] w-full max-w-2xl flex-col items-center gap-4 px-4 pt-10 text-center sm:pt-14" role="status" aria-live="polite">
-    <ChihuahuaMascot pose="guide" size={112} />
-    <h2 className="text-xl font-bold">次の問題を読み込んでいます</h2>
-    <p className="text-sm text-muted-foreground">{total > 0 ? `${Math.min(index + 1, total)}問目 / ${total}問` : "問題を準備しています"}</p>
-    <div aria-hidden="true" className="h-2 w-40 overflow-hidden rounded-full bg-sky-100 dark:bg-sky-950"><div className="h-full w-1/2 rounded-full bg-sky-500 motion-safe:animate-pulse" /></div>
-    <p className="text-sm text-muted-foreground">もう少しだけ待ってね。</p>
+  useEffect(() => { const timer = setTimeout(() => setVisible(true), 150); return () => clearTimeout(timer); }, []);
+  return <div className="min-h-[100dvh]" role="status" aria-live="polite" aria-busy="true">
+    <span className="sr-only">{total > 0 ? `${Math.min(index + 1, total)}問目 / ${total}問を読み込んでいます` : "問題を読み込んでいます"}</span>
+    {visible && <QuestionSkeleton />}
   </div>;
 }
 

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // Safe test paths using ap/2024-spring data (all 80 questions have no needsReview flag)
 // 2009-spring was replaced because dynamicParams=false + SSG_MIN_YEAR=2024 causes older URLs to 404.

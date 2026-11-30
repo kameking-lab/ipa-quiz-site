@@ -72,6 +72,22 @@ html:not(.native-app) body:has(.p3-home) .site-header {
   padding-block-start: env(safe-area-inset-top, 0px);
 }
 
+/* In the iOS app the status-bar band and the app bar above the header take the
+   scene's sky on the home screen, so the top looks the same as the website. */
+html.native-app body:has(.p3-home) { --p3-top-sky: #bfe3f2; }
+html.native-app.dark body:has(.p3-home) { --p3-top-sky: #244756; }
+html.native-app[data-home-scene="morning"] body:has(.p3-home) { --p3-top-sky: #d0e5ee; }
+html.native-app[data-home-scene="evening"] body:has(.p3-home) { --p3-top-sky: #f3b3ac; }
+html.native-app[data-home-scene="night"] body:has(.p3-home) { --p3-top-sky: #202f55; }
+html.native-app.dark[data-home-scene="morning"] body:has(.p3-home) { --p3-top-sky: #293e54; }
+html.native-app.dark[data-home-scene="evening"] body:has(.p3-home) { --p3-top-sky: #40334e; }
+html.native-app.dark[data-home-scene="night"] body:has(.p3-home) { --p3-top-sky: #18233c; }
+html.native-app body:has(.p3-home)::before,
+html.native-app body:has(.p3-home) :is(.native-tools-placeholder, .native-tools-bar:not(:has(#native-settings))) {
+  background: var(--p3-top-sky);
+  border-color: transparent;
+}
+
 @media (min-width: 960px) {
   body:has(.p3-home) .site-header > div { max-width: var(--p3-home-width); }
 }

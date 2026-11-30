@@ -1,6 +1,6 @@
 "use client";
 
-import { useSyncExternalStore } from "react";
+import { useState, useSyncExternalStore } from "react";
 import { Star } from "lucide-react";
 import { createHistoryStore } from "@/lib/storage/history";
 import { isReferenceOnlyQuestionId } from "@/lib/questions/assessment";
@@ -20,11 +20,13 @@ const noSubscription = () => () => {};
 export function WeakMark({ id, marked }: { id: string; marked?: boolean }) {
   const starred = useSyncExternalStore(marked === undefined ? subscribe : noSubscription,
     () => marked ?? history.isStarred(id), () => marked ?? false);
+  // Pops only when the learner turns the mark on, not on every render of a marked question.
+  const [popped, setPopped] = useState(false);
   if (isReferenceOnlyQuestionId(id)) return null;
   return <div className="flex flex-wrap items-center gap-x-3">
-    <button type="button" aria-pressed={starred} onClick={() => history.toggleStar(id)}
-      className="study-focus inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm font-medium text-primary">
-      <Star aria-hidden="true" className={starred ? "size-4 fill-current" : "size-4"} />
+    <button type="button" aria-pressed={starred} onClick={() => { setPopped(!starred); history.toggleStar(id); }}
+      className="study-focus k-press inline-flex min-h-11 items-center gap-2 rounded-md px-1 text-sm font-medium text-primary">
+      <Star aria-hidden="true" onAnimationEnd={() => setPopped(false)} className={starred ? `size-4 fill-current${popped ? " k-pop" : ""}` : "size-4"} />
       {starred ? "苦手の印を外す" : "苦手の印を付ける"}
     </button>
     {marked === undefined && <span className="text-xs text-muted-foreground">印はこの端末に保存されます。</span>}

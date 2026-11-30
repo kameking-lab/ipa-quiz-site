@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // 実機レビュー A-1: 旧「誤りを報告」リンクが GET /feedback を叩き 404 だった。
 // /feedback は統一問い合わせフォーム /contact?type=error へリダイレクトする。

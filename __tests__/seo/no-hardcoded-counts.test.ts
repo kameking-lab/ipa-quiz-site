@@ -73,10 +73,13 @@ describe("no hardcoded question-count literals", () => {
 // product decision tracked in logs/blog-ip-question-count-stale-2026-05-28.md,
 // so those pages are deliberately NOT asserted here.
 describe("count-advertising pages derive counts from the SSOT, not the raw dataset", () => {
+  // The HTML sitemap lists qualifications, years and topics without counts,
+  // so it only has to stay off the raw dataset.
   const PAGES = [
     join("app", "blog", "[slug]", "page.tsx"),
     join("app", "sitemap", "page.tsx"),
   ];
+  const COUNTING_PAGES = new Set([join("app", "blog", "[slug]", "page.tsx")]);
 
   for (const page of PAGES) {
     const src = readFileSync(page, "utf8");
@@ -84,8 +87,11 @@ describe("count-advertising pages derive counts from the SSOT, not the raw datas
       expect(src).not.toMatch(/QUESTIONS_BY_EXAM/);
       expect(src).not.toMatch(/ALL_QUESTIONS/);
     });
-    it(`${page} uses the SSOT count helper`, () => {
+    if (COUNTING_PAGES.has(page)) it(`${page} uses the SSOT count helper`, () => {
       expect(src).toMatch(/getExamQuestionCount|TOTAL_QUESTIONS_PUBLISHED/);
+    });
+    else it(`${page} shows no question counts`, () => {
+      expect(src).not.toMatch(/\.length\.toLocaleString|問）|問\)/);
     });
   }
 

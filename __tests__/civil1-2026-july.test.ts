@@ -68,7 +68,7 @@ describe("civil1 2026 July first-stage exam", () => {
     expect(defaultPracticeSession("civil1")).toBe("mondai-a");
     expect(practiceSessionLabel("mondai-a")).toBe("問題A");
     expect(practiceSessionLabel("mondai-b")).toBe("問題B");
-    expect(formatYearSeason(2026, "july")).toBe("令和8年度 7月試験");
+    expect(formatYearSeason(2026, "july")).toBe("2026年7月試験");
     expect(questionPagePath(CIVIL1_2026_B_QUESTIONS[0]!)).toBe("/q/civil1/2026-july/mondai-b/q1");
   });
 });

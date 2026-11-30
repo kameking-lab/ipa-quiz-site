@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 const key = "ipa-quiz:pet-profiles:v1:guest";
 const legacyKey = "ipa-quiz:pet-learning:v1";
@@ -12,6 +12,7 @@ for (const width of [320, 390]) test(`local learning preserves legacy, persists 
   await page.setViewportSize({ width, height: 844 });
   const legacy = JSON.stringify({ version: 1, ownership: "device-guest", answers: [JSON.stringify(["takken", "old-question"])], food: 1, meals: 0, outfit: "bandana" });
   await page.addInitScript(({ legacy, legacyKey }) => {
+    if (window !== window.top) return;
     if (!localStorage.getItem(legacyKey)) localStorage.setItem(legacyKey, legacy);
   }, { legacy, legacyKey });
   const ai: string[] = [], petApis: string[] = [];

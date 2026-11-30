@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("介護福祉士 第36回〜第38回", () => {
   test("exam hub shows 375 questions and each year shows 125 with the independence notice", async ({ page }) => {

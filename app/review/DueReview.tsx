@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ComponentProps } from "react";
 import Link from "next/link";
 import { QuizPlayer } from "@/components/quiz/QuizPlayer";
+import { QuestionSkeleton } from "@/components/quiz/QuestionSkeleton";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
 import { advanceAppointment, buildReviewRequest, readLegacyAppointments } from "@/lib/learning/review-queue";
 import { startSession } from "@/lib/motivation/session";
@@ -89,7 +90,7 @@ export function DueReview({ initialExam, returnTo }: { initialExam: string; retu
         setExam(next);
       }} />}
     {!knownExam ? <p role="alert">指定された資格を確認できません。復習する資格を選んでください。</p>
-      : queue === undefined ? <p role="status">復習問題を読み込み中…</p>
+      : queue === undefined ? <div role="status"><span className="sr-only">復習問題を読み込み中…</span><QuestionSkeleton /></div>
       : queue === "daily_limit" ? <p role="alert">今日の無料演習の上限に達しました。</p>
       : queue === null ? <><p role="alert">復習問題を読み込めませんでした</p><button className="study-link" onClick={() => setRevision(n => n + 1)}>再読み込み</button></>
       : queue.questions.length ? <DueQuestion key={exam} quiet mode="review" exam={exam || queue.questions[index].exam}

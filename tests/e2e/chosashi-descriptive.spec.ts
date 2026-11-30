@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test("土地家屋調査士の問題詳細で公式問題と独自解答例を確認できる", async ({ page }) => {
   await page.goto("/q/chosashi/2025-autumn/am/q11");

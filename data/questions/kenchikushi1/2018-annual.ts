@@ -14,24 +14,18 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
       "建築士の職責"
     ],
     "difficulty": 3,
-    "question": "No.1　建築士の職責",
+    "question": "建築士法に規定されている建築士の職責等に関する記述の［A］～［D］に該当する語句の組合せとして、正しいものは、次のうちどれか。\n\n建築士法第2 条の2 において、「建築士は、常に品位を保持し、業務に関する法令及び実務に精通して、［A］に寄与するように、公正かつ誠実にその業務を行わなければならない。」とされている。\nまた、同法第21 条の4 において、「建築士は、［B］を害するような［C］をしてはならない。」とされ、同法第22 条第1 項においては、「建築士は、設計及び工事監理に必要な［D］の維持向上に努めなければならない。」とされている。",
     "choices": {
-      "ア": "原本の1",
-      "イ": "原本の2",
-      "ウ": "原本の3",
-      "エ": "原本の4"
+      "ア": "A 国民の生命、健康及び財産の保護／B 公共の福祉の増進／C 建築／D 知識及び技能",
+      "イ": "A 国民の生命、健康及び財産の保護／B 建築士の信用又は品位／C 建築／D 専門的応用能力",
+      "ウ": "A 建築物の質の向上／B 建築士の信用又は品位／C 行為／D 知識及び技能",
+      "エ": "A 建築物の質の向上／B 公共の福祉の増進／C 行為／D 専門的応用能力"
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
     "explanation": "職責、信用又は品位を害する行為の禁止、必要な知識・技能の維持向上という三つの規定に分けて、空欄の語句を確認します。",
     "explanationCoverage": "official-summary",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/kenchikushi1/2018-annual-keikaku/q01.webp"
-    ],
-    "imageAltTexts": [
-      "2018年 一級建築士試験 学科Ⅰ（計画） No.1 建築士の職責の問題と選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=2",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
@@ -88,24 +82,18 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
       "住宅建築の事例"
     ],
     "difficulty": 3,
-    "question": "No.3　住宅建築の事例",
+    "question": "住宅に関する次の記述のうち、最も不適当なものはどれか。",
     "choices": {
-      "ア": "原本の1",
-      "イ": "原本の2",
-      "ウ": "原本の3",
-      "エ": "原本の4"
+      "ア": "マルセイユのユニテ・ダビタシオンは、ル・コルビュジエによって設計されたピロティのある高層の集合住宅であり、建築物内には住戸に加えて、店舗、ホテル、屋上庭園等の機能がある。",
+      "イ": "ヴァイセンホーフ・ジードルングは、ミース・ファン・デル・ローエが全体計画を行った実験住宅展で建築された住宅団地であり、「インターナショナル・スタイル」の成立に影響を与えたものである。",
+      "ウ": "ムードンの住宅は、ジャン・プルーヴェによって設計されたものであり、アルミニウム等の材料が用いられている。",
+      "エ": "フランクリン街のアパートは、ルイス・サリヴァンによって設計された集合住宅であり、構造を鉄筋コンクリート造とした初期の集合住宅とされている。"
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
     "explanation": "作品の所在地、設計者、構造方式を別々に照合します。フランクリン街の集合住宅について、選択肢4は鉄筋コンクリート造の事例と設計者の対応を誤っています。",
     "explanationCoverage": "official-summary",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/kenchikushi1/2018-annual-keikaku/q03.webp"
-    ],
-    "imageAltTexts": [
-      "2018年 一級建築士試験 学科Ⅰ（計画） No.3 住宅建築の事例の問題と選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=3",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅰ（計画）」問題・正答肢。",
@@ -754,24 +742,18 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
       "光幕反射"
     ],
     "difficulty": 3,
-    "question": "No.1　光幕反射",
+    "question": "環境工学における用語に関する次の記述のうち、最も不適当なものはどれか。",
     "choices": {
-      "ア": "原本の1",
-      "イ": "原本の2",
-      "ウ": "原本の3",
-      "エ": "原本の4"
+      "ア": "長波長放射率は、赤外放射域において、「ある部材表面から発する単位面積当たりの放射エネルギー」を「その部材表面と同一温度の完全黒体から発する単位面積当たりの放射エネルギー」で除した値である。",
+      "イ": "エネルギー代謝率は、労働代謝の基礎代謝に対する比率で表され、人間の作業強度を表す指標である。",
+      "ウ": "光幕反射は、机上面の光沢のある書類に光が当たる場合等、光の反射によって文字等と紙面との輝度対比が大きくなる現象である。",
+      "エ": "音の干渉は、二つ以上の音波が同時に伝搬する場合、音波の重なり具合によって振幅が変化する現象である。"
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
     "explanation": "紙面に映った光が背景と文字の両方を明るく見せるため、輝度の差が小さくなって読みにくくなります。対比が大きくなるとした選択肢3が不適当です。",
     "explanationCoverage": "official-summary",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/kenchikushi1/2018-annual-kankyo-setsubi/q01.webp"
-    ],
-    "imageAltTexts": [
-      "2018年 一級建築士試験 学科Ⅱ（環境・設備） No.1 光幕反射の問題と選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=11",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
@@ -791,24 +773,18 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
       "押入れの結露"
     ],
     "difficulty": 3,
-    "question": "No.2　押入れの結露",
+    "question": "結露に関する次の記述のうち、最も不適当なものはどれか。",
     "choices": {
-      "ア": "原本の1",
-      "イ": "原本の2",
-      "ウ": "原本の3",
-      "エ": "原本の4"
+      "ア": "空気を加熱しても、絶対湿度が同じ場合、その空気の露点温度は変化しない。",
+      "イ": "窓ガラスの室内側にカーテンを設けることは、冬期におけるガラス面の結露の防止対策として期待できない。",
+      "ウ": "冬期において、二重サッシの間の結露を防止するためには、室外側サッシの気密性に比べて室内側サッシの気密性を高くすることが有効である。",
+      "エ": "冬期において、外壁に接する押入れ内に生じる結露を防止するためには、押入れの襖の断熱性を高くすることが有効である。"
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
     "explanation": "外壁側の押入れでは、室内の熱が届かないと表面温度が下がります。押入れと室内を襖で強く断熱する方法では、外壁側の表面温度を保てません。",
     "explanationCoverage": "official-summary",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/kenchikushi1/2018-annual-kankyo-setsubi/q02.webp"
-    ],
-    "imageAltTexts": [
-      "2018年 一級建築士試験 学科Ⅱ（環境・設備） No.2 押入れの結露の問題と選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=11",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
@@ -1161,24 +1137,18 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
       "冷却塔の出口水温"
     ],
     "difficulty": 3,
-    "question": "No.12　冷却塔の出口水温",
+    "question": "空気調和設備に関する次の記述のうち、最も不適当なものはどれか。",
     "choices": {
-      "ア": "原本の1",
-      "イ": "原本の2",
-      "ウ": "原本の3",
-      "エ": "原本の4"
+      "ア": "吸収冷凍機は、一般に、運転中も機内が真空に近い状態であり、圧力による破裂等のおそれがない。",
+      "イ": "空調熱源用の冷却塔の設計出口水温は、冷凍機の冷却水入口水温の許容範囲内の高い温度で運転したほうが、省エネルギー上有効である。",
+      "ウ": "冷却塔内の冷却水の温度は、外気の湿球温度よりも低くすることはできない。",
+      "エ": "パッケージユニット方式の空調機のAPF（Annual Performance Factor）は、「想定した年間の空調負荷」と「年間の消費電力量」により求められる。"
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
     "explanation": "冷却水温が下がると冷凍機の凝縮側の条件がよくなり、圧縮機の負担を減らせます。出口水温を高くするほど有効だと一律に扱う記述は不適当です。",
     "explanationCoverage": "official-summary",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/kenchikushi1/2018-annual-kankyo-setsubi/q12.webp"
-    ],
-    "imageAltTexts": [
-      "2018年 一級建築士試験 学科Ⅱ（環境・設備） No.12 冷却塔の出口水温の問題と選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=16",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
@@ -1272,24 +1242,18 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
       "給湯設備の膨張管"
     ],
     "difficulty": 3,
-    "question": "No.15　給湯設備の膨張管",
+    "question": "給排水衛生設備に関する次の記述のうち、最も不適当なものはどれか。",
     "choices": {
-      "ア": "原本の1",
-      "イ": "原本の2",
-      "ウ": "原本の3",
-      "エ": "原本の4"
+      "ア": "ガス瞬間式給湯機の給湯能力は、1 Lの水の温度を1 分間に25 ℃上昇させる能力を1 号として表示される。",
+      "イ": "給湯設備における加熱装置と膨張タンクとを連結する膨張管には、止水弁を設ける。",
+      "ウ": "営業用厨房の排水設備において、グリース阻集器への流入管には、一般に、トラップを設けない。",
+      "エ": "排水槽に設ける通気管は、一般に、排水管に接続する通気管とは別に設け、外気に開放させる。"
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
     "explanation": "水の加熱膨張による体積変化を膨張タンクへ逃がす管です。止水弁で管を閉じると膨張分を逃がせなくなるため、途中で遮断できない構成にします。",
     "explanationCoverage": "official-summary",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/kenchikushi1/2018-annual-kankyo-setsubi/q15.webp"
-    ],
-    "imageAltTexts": [
-      "2018年 一級建築士試験 学科Ⅱ（環境・設備） No.15 給湯設備の膨張管の問題と選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=17",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",
@@ -1309,24 +1273,18 @@ export const KENCHIKUSHI1_2018_QUESTIONS: Question[] = [
       "スターデルタ始動"
     ],
     "difficulty": 3,
-    "question": "No.16　スターデルタ始動",
+    "question": "電気設備に関する次の記述のうち、最も不適当なものはどれか。",
     "choices": {
-      "ア": "原本の1",
-      "イ": "原本の2",
-      "ウ": "原本の3",
-      "エ": "原本の4"
+      "ア": "同一容量の負荷設備に電力を供給する場合、同じ種別の電線であれば、配電電圧が200 Vより400 Vのほうが、電線は細いものを使用することができる。",
+      "イ": "かご形三相誘導電動機の始動電流は、全電圧始動方式よりもスターデルタ始動方式のほうが大きくなる。",
+      "ウ": "受変電設備における進相コンデンサは、主に、力率を改善するために用いられる。",
+      "エ": "受電方式には、1 回線受電方式の他に、電力供給の信頼性に重点をおいたスポットネットワーク受電方式等がある。"
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
     "explanation": "始動時はスター結線として巻線に加わる電圧を抑え、回転が上がった後にデルタ結線へ切り替えます。この方法で全電圧始動時より始動電流を小さくできます。",
     "explanationCoverage": "official-summary",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/kenchikushi1/2018-annual-kankyo-setsubi/q16.webp"
-    ],
-    "imageAltTexts": [
-      "2018年 一級建築士試験 学科Ⅱ（環境・設備） No.16 スターデルタ始動の問題と選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gakka1_2.pdf#page=17",
     "sourceAnswerUrl": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2018-1st-gokakukijun.pdf",
     "sourceAttribution": "出典：公益財団法人建築技術教育普及センター「2018年 一級建築士試験 学科Ⅱ（環境・設備）」問題・正答肢。",

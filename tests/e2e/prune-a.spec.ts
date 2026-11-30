@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("prune batch A", () => {
   for (const [from, to] of [
@@ -36,6 +36,7 @@ test.describe("prune batch A", () => {
 
   test("old character preferences do not reintroduce the selector", async ({ page }) => {
     await page.addInitScript(() => {
+      if (window !== window.top) return;
       localStorage.setItem("ipa-quiz:character:v1", "zan");
       localStorage.setItem("ipa-quiz:character-enabled:v1", "true");
     });
@@ -48,6 +49,7 @@ test.describe("prune batch A", () => {
 
   test("retained scores open from the legacy ranking link without a fabricated distribution", async ({ page }) => {
     await page.addInitScript(() => {
+      if (window !== window.top) return;
       localStorage.setItem("ipa-quiz:mock-scores:v1", JSON.stringify({ scores: [
         { id: "saved-ap", exam: "ap", score: 16, total: 20, takenAt: 1700000000000 },
       ] }));

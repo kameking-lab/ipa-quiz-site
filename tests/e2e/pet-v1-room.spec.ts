@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import { emptyPetProfiles, newPetProfile, serializePetProfileDocument } from "../../lib/pet/v1/profile";
 import { allowLoopbackWebKit } from "./helpers/local-webkit";
 import { petPortraitFor } from "../../lib/pet/v1/art";

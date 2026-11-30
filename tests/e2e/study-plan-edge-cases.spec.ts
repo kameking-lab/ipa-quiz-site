@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "./helpers/fixtures";
 import { createPacePlan, type PacePlan } from "../../lib/study-plan/pace";
 import { LS_KEYS } from "../../lib/storage/keys";
 
@@ -151,6 +151,7 @@ for (const suspension of ["hidden", "offscreen"] as const) {
     await setup(page, makePlan(), 100);
     await page.emulateMedia({ reducedMotion: "no-preference" });
     await page.addInitScript(mode => {
+      if (window !== window.top) return;
       const poses = new Set<number>();
       const observer = new MutationObserver(() => {
         const image = document.querySelector('[data-pace-sprite="v2"][data-pace-running] image');
@@ -240,6 +241,7 @@ for (const source of ["failure", "manual", "fallback", "ondemand", "past-only"] 
 test("iOS WebView safe areas keep the create sheet and date field usable", async ({ page }) => {
   await setup(page);
   await page.addInitScript(() => {
+    if (window !== window.top) return;
     document.addEventListener("DOMContentLoaded", () => {
       document.documentElement.classList.add("native-app");
       document.documentElement.style.setProperty("--native-safe-top", "59px");
@@ -269,6 +271,7 @@ for (const native of [false, true]) {
   test(`today's eleventh question preserves the existing ${native ? "App Store" : "web"} monthly offer`, async ({ page }) => {
     await setup(page, { ...makePlan(), examDate: "2026-11-20" });
     await page.addInitScript(({ historyKey, native }) => {
+      if (window !== window.top) return;
       localStorage.setItem(historyKey, JSON.stringify({ entries: Array.from({ length: 10 }, (_, i) => ({
         id: `ap-other-${i}`, correct: false, at: Date.now() - i * 1000,
       })), starredIds: [] }));

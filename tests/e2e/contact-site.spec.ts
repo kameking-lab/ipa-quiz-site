@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 test("次の資格を初期選択し、任意項目を空のまま既存APIへ送信できる", async ({ page }) => {
   // Browser runs may target configured deployments. Never forward a synthetic

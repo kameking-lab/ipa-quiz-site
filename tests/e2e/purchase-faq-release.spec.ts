@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.beforeEach(async ({ baseURL }) => {
   expect(process.env.E2E_BASE_URL, "Use only the candidate CI server").toBeUndefined();
@@ -29,7 +29,7 @@ test("difficulty FAQ does not assert unverified scoring sources", async ({ page 
   const question = page.getByText("問題の難易度表示はどのように決まりますか？", { exact: true });
   await expect(question).toBeVisible();
   await question.click();
-  await expect(page.getByText("難易度表示は、学習時の参考としてご覧ください。問題ごとの判定基準や出典は確認できていないため、数値だけで難しさを断定することはできません。", { exact: true })).toBeVisible();
+  await expect(page.getByText("難易度表示は学習時の目安です。", { exact: true })).toBeVisible();
   await expect(page.getByText(/受験者正答率（IPA 統計）/)).toHaveCount(0);
 });
 

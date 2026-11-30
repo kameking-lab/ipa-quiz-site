@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { QualificationSelect } from "@/components/qualifications/QualificationSelect";
 import { WeakMark } from "@/components/quiz/WeakMark";
+import { ListSkeleton } from "@/components/quiz/QuestionSkeleton";
 import { createHistoryStore } from "@/lib/storage/history";
 import { paceAttempts, type CatalogQuestion } from "@/lib/study-plan/client";
 import { weakQuestions } from "@/lib/study-plan/pace";
@@ -44,7 +45,7 @@ export function ReviewClient({ examFromQuery, returnTo, items = [] }: {
     <QualificationSelect items={items} value={exam} onChange={setExam} label="資格" emptyLabel="資格を選ぶ"
       fieldClass="mt-1 block min-h-11 w-full rounded-xl border border-input bg-card px-3" />
     {!knownExam && <p role="alert">資格を確認できません。資格を選んでください。</p>}
-    {exam && knownExam && (questions === undefined ? <p role="status">問題を読み込み中…</p> : questions === null ? <>
+    {exam && knownExam && (questions === undefined ? <div role="status"><span className="sr-only">問題を読み込み中…</span><ListSkeleton /></div> : questions === null ? <>
       <p role="alert">問題を読み込めませんでした</p>
       <Button variant="outline" onClick={reload}>再読み込み</Button>
     </> : <>

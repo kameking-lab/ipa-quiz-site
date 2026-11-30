@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // /my-progress was consolidated into /account/dashboard. The old URL now
 // returns a 301 to keep historical bookmarks alive. These specs verify the

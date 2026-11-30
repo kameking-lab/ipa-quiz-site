@@ -4807,43 +4807,19 @@ export function isPdfDocumentUrl(url: string | undefined): boolean {
 }
 
 
-/** Honest user-facing label for an IPA source link after fallback handling. */
+/** User-facing label for the actual source URL. */
 export function ipaSourceLabel(url: string | undefined, kind: "question" | "answer"): string {
-
-  if (url?.startsWith("https://www.jmbsc.or.jp/jp/examination/z/")) return "気象業務支援センター公式問題・解答例（ZIP）";
-
-  if (!isPdfDocumentUrl(url)) {
-
-    if (url?.startsWith("https://www.kinzai.or.jp/")) return kind === "question" ? "主催団体の公式問題" : "主催団体の模範解答";
-
-    if (url) {
-
-      try {
-
-        const host = new URL(url).hostname.toLowerCase();
-
-        if (host === "ahaki.or.jp" || host === "www.ahaki.or.jp") {
-
-          return kind === "question" ? "試験実施機関の公式問題" : "試験実施機関の公式正答";
-
-        }
-
-      } catch {
-
-        return "IPA公式の過去問一覧";
-
-      }
-
-    }
-
-    return "IPA公式の過去問一覧";
-
+  if (url?.startsWith("https://www.jmbsc.or.jp/jp/examination/z/")) {
+    return "気象業務支援センター公式問題・解答例（ZIP）";
   }
-
-  return kind === "question" ? "問題PDF" : "公式解答PDF";
-
+  if (isPdfDocumentUrl(url)) return kind === "question" ? "問題PDF" : "公式解答PDF";
+  const source = url ? URL.parse(url) : null;
+  const host = source?.hostname.replace(/^www\./, "");
+  if (host === "ipa.go.jp" || host?.endsWith(".ipa.go.jp")) return "IPA公式の過去問一覧";
+  if (host === "kinzai.or.jp") return kind === "question" ? "主催団体の公式問題" : "主催団体の模範解答";
+  if (host === "ahaki.or.jp") return kind === "question" ? "試験実施機関の公式問題" : "試験実施機関の公式正答";
+  return kind === "question" ? "公式問題の公開ページ" : "公式正答の公開ページ";
 }
-
 
 /**
  * Returns a valid, live IPA source URL for the given raw value.

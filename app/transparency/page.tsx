@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { HISTORY_PRIVACY_COPY, AI_RATE_LIMIT_PRIVACY_COPY } from "@/lib/privacy/disclosure";
-import { EDITORIAL_REVIEW_SAMPLES, EDITORIAL_REVIEW_OBSERVED_AT } from "@/data/editorial-review-scope";
 import Link from "next/link";
 import { AMAZON_ASSOCIATE_DISCLOSURE } from "@/data/recommended-books";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -16,18 +15,18 @@ const TRANSPARENCY_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
   type: "default",
   title: "運営の透明性レポート",
   subtitle: "運営方針と公開指標",
-  body: "教材の確認範囲・取得できた運営指標・未確認事項を公開。",
+  body: "運営方針・利用指標・AI の使い方を公開。",
 }).toString()}`;
 
 export const metadata: Metadata = {
   title: "運営の透明性レポート",
   description:
-    "過去問 AI の運営方針・教材の確認範囲・取得できたコスト指標を公開しています。収益構造・アフィリエイト方針・開発ロードマップなど、教育貢献プロジェクトとして確認できる範囲と未確認事項を区別して公開。",
+    "過去問 AI の運営方針・利用指標・AI の使い方・アフィリエイト方針を公開しています。",
   alternates: { canonical: "/transparency" },
   openGraph: {
     title: "運営の透明性レポート | 過去問AI",
     description:
-      "教材の確認範囲・取得できた運営指標・未確認事項を公開しています。",
+      "運営方針・利用指標・AI の使い方を公開しています。",
     url: `${SITE_BASE_URL}/transparency`,
     type: "website",
     siteName: SITE_NAME,
@@ -38,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "運営の透明性レポート | 過去問AI",
     description:
-      "教材の確認範囲・取得できた運営指標・未確認事項を公開しています。",
+      "運営方針・利用指標・AI の使い方を公開しています。",
     images: [TRANSPARENCY_OG_URL],
   },
 };
@@ -103,14 +102,9 @@ const REPORTS = [
   {
     month: "2026-10",
     highlights: [
-      "収録問題の独自解説と公式資料の役割、抜き取り確認の範囲を公開",
+      "収録問題の独自解説と公式資料の役割を整理",
       "任意ログインによる履歴同期とIP制限用データの保存期限を説明",
       "重複する学習記事を資格別の具体的な過去問解法へ統合",
-    ],
-    cost: "請求・集計証跡を未確認のため、費用実績は未掲載",
-    next: [
-      "未確認の教材・資料の確認範囲と訂正状況を更新",
-      "実施団体ごとの利用条件・必要手続きの確認状況を更新",
     ],
   },
 ];
@@ -174,8 +168,7 @@ export default async function TransparencyPage() {
         <Badge variant="success">教育貢献プロジェクト</Badge>
         <h1 className="mt-2 text-2xl font-bold sm:text-3xl">運営の透明性レポート</h1>
         <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-          運営方針・確認範囲・取得できたコストや利用指標を公開しています。
-          利用者から運営が見える状態を保つことが、教育貢献プロジェクトとしての説明責任だと考えています。
+          運営方針・利用指標・AI の使い方を公開しています。
         </p>
         <Link
           href="/stats"
@@ -227,18 +220,6 @@ export default async function TransparencyPage() {
                   ))}
                 </ul>
               </div>
-              <div>
-                <p className="font-semibold text-zinc-900 dark:text-zinc-50">運営費の概算</p>
-                <p className="mt-1 text-zinc-700 dark:text-zinc-300">{r.cost}</p>
-              </div>
-              <div>
-                <p className="font-semibold text-zinc-900 dark:text-zinc-50">来月以降の予定</p>
-                <ul className="mt-1 list-disc pl-5 text-zinc-700 dark:text-zinc-300">
-                  {r.next.map((n) => (
-                    <li key={n}>{n}</li>
-                  ))}
-                </ul>
-              </div>
             </CardContent>
           </Card>
         ))}
@@ -249,18 +230,16 @@ export default async function TransparencyPage() {
         <Card>
           <CardContent className="space-y-3 pt-4 text-sm text-zinc-700 dark:text-zinc-300">
             <p>
-              過去問 AI では、コンテンツの種別ごとに AI 活用の範囲と確認体制を以下のとおり定めています。
+              過去問 AI でのコンテンツ種別ごとの AI の使い方です。
             </p>
             <ul className="list-disc space-y-2 pl-5">
               <li>
                 <strong>AI コパイロット（問題解説・質問応答）</strong>：
-                生成AIがリアルタイムで応答します。各応答を人が事前査読する方式ではなく、
-                誤りを含む可能性があります。各解説画面にその旨を明示しています。
+                生成AIがリアルタイムで応答します。誤りを含むことがあります。
               </li>
               <li>
                 <strong>業種別合格答案サンプル（essays）</strong>：
-                AI が生成した答案例を掲載しています。人による全件確認・専門家監修の証跡は提示していません。
-                IPA 公式の合格答案ではなく参考用途に限定し、各ページにその旨を表示しています。
+                AI が生成した参考答案です。IPA 公式の合格答案ではありません。
               </li>
               <li>
                 <strong>ブログ記事</strong>：
@@ -273,28 +252,17 @@ export default async function TransparencyPage() {
                 お問い合わせフォーム
               </Link>
               よりご報告ください。確認次第、訂正または削除します。
-              詳細は <Link href="/about" className="underline hover:text-foreground">/about</Link> の「AI コンテンツ取扱方針・査読体制」もご覧ください。
             </p>
           </CardContent>
         </Card>
       </section>
 
       <section id="static-explanations" className="mt-10 scroll-mt-20">
-        <h2 className="mb-3 text-lg font-semibold">収録問題の静的解説：制作・確認範囲・訂正</h2>
+        <h2 className="mb-3 text-lg font-semibold">収録問題の解説と訂正</h2>
         <Card>
           <CardContent className="space-y-4 pt-4 text-sm leading-relaxed">
-            <p>公式問題・図版と公式正答を出典として記録し、AIの支援を用いて学習用の独自解説を制作します。原文・必要図版・正答形式・原問ID・出典の機械検査と、解説の論理・誤答理由の内容確認は別の工程です。自動テストやAIによる照合を、人による全件査読・専門家監修の証拠とは扱いません。</p>
-            <p>運営者は公開・編集・訂正を管理します。確認範囲は実施回・問題ごとに異なり、出典リンク、解説更新日、収録数だけで「全内容の確認済み」を示すものではありません。人による全件確認や専門家監修の証跡は、このページでは提示していません。</p>
-            <p>以下は<time dateTime={EDITORIAL_REVIEW_OBSERVED_AT}>{EDITORIAL_REVIEW_OBSERVED_AT}</time>の独立したAIレビューによる本番の抜き取り観測です。確認していない範囲を併記し、資格全体の認定へ広げません。</p>
-            <ul className="space-y-3">
-              {EDITORIAL_REVIEW_SAMPLES.map(sample => <li key={sample.path} className="rounded-xl border border-border p-3">
-                <Link href={sample.path} className="font-semibold underline">{sample.label}</Link>
-                <p className="mt-1">確認した範囲：{sample.checked}</p>
-                <p className="mt-1 text-xs text-muted-foreground">未確認・限界：{sample.limit}</p>
-              </li>)}
-            </ul>
-            <p>訂正では、問題番号と報告内容を受け取り、対象回の公式問題・図版・最新の正答訂正を照合します。法令・診療指針等は出題時点と改訂後を区別し、影響する解説・回答形式・関連する同型問題を再点検します。確認できない点は未確認として残し、内容に欠陥がある問題は演習対象から外します。訂正した解説には実際の更新日を付けます。</p>
-            <p>誤りは<Link href="/contact?type=error" className="underline">訂正窓口</Link>へ問題URL・番号・相違点を添えて報告できます。確認状況が不明な記事や教材を広告対象へ自動的に追加しません。出典表示と掲載権利の確認も別で、<Link href="/license" className="underline">資格別の利用条件</Link>をご覧ください。</p>
+            <p>公式問題・図版・公式正答を出典として、AIの支援を用いて学習用の独自解説を作成しています。</p>
+            <p>誤りは<Link href="/contact?type=error" className="underline">訂正窓口</Link>へ問題URL・番号・相違点を添えてお知らせください。公式問題・最新の正答訂正と照らして直し、訂正した解説には更新日を付けます。</p>
           </CardContent>
         </Card>
       </section>
@@ -321,10 +289,6 @@ export default async function TransparencyPage() {
               <div className="space-y-3 text-sm text-zinc-600 dark:text-zinc-400">
                 <p>
                   リアルタイムの月次利用状況は <Link href="/stats" className="underline hover:text-foreground">公開ダッシュボード /stats</Link> で見られます。
-                </p>
-                <p className="text-xs">
-                  ※ かつてサンプル数値を表示していましたが、誤解を招かないため撤去し、
-                  実データのみを表示する方針に切り替えました。
                 </p>
               </div>
             )}

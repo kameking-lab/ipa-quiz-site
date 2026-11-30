@@ -24,7 +24,7 @@ import { isAcceptedAnswer, formatAcceptedAnswers, CHOICE_SHORTCUTS, getChoiceKey
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import type { ChoiceKey, Question } from "@/lib/questions/types";
-import { choiceDisplayLabel, questionNumberLabel } from "@/lib/questions/display";
+import { choiceDisplayLabel, questionDisplayNumber } from "@/lib/questions/display";
 import { formatOrderingAnswer, isOrderingAnswerCorrect } from "@/lib/questions/ordering";
 import { OrderingAnswerInput } from "../OrderingAnswerInput";
 import { NumericAnswerInput } from "../NumericAnswerInput";
@@ -343,7 +343,7 @@ export function StreamQuizPlayer({ questions, backHref = "/ipa" }: { questions: 
             {questionSourceExam(question)} {questionSourceEdition(question)}
           </span>
           <span className="rounded-full bg-card px-2 py-0.5 ring-1 ring-border">
-            問{questionNumberLabel(question)}
+            {questionDisplayNumber(question)}
           </span>
           <span className="rounded-full bg-primary-soft px-2 py-1 text-primary-soft-foreground">
             {question.category}
@@ -522,7 +522,7 @@ function ReviewOverlay({
             {questionSourceExam(question)} {questionSourceEdition(question)}
           </span>
           <span className="rounded-full bg-card px-2 py-0.5 ring-1 ring-border">
-            問{questionNumberLabel(question)}
+            {questionDisplayNumber(question)}
           </span>
           <span className="rounded-full bg-primary-soft px-2 py-1 text-primary-soft-foreground">
             {question.category}

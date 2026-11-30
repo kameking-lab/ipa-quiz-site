@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 import { emptyPetProfiles, newPetProfile, serializePetProfileDocument } from "../../lib/pet/v1/profile";
 import { allowLoopbackWebKit } from "./helpers/local-webkit";
 const key="ipa-quiz:pet-profiles:v1:guest";
@@ -8,7 +8,7 @@ for(const width of [320,390])test(`pet close and reopen preserve the keyboard po
   await page.setViewportSize({width,height:844});await page.route("**/api/auth/session",route=>route.fulfill({json:{}}));
   const doc=emptyPetProfiles("guest","Asia/Tokyo"),pet=newPetProfile("guest","ap");doc.profiles.push(pet);
   const raw=serializePetProfileDocument(doc);
-  await page.addInitScript(({key,raw})=>localStorage.setItem(key,raw),{key,raw});
+  await page.addInitScript(({key,raw})=>{ if (window === window.top) localStorage.setItem(key,raw); },{key,raw});
   await page.goto("/me");
   const settings = page.getByRole("button", { name: "チワワの設定" });
   await settings.focus();

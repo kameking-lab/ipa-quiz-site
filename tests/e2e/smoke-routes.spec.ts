@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 // 意図的 404 ルート一覧。lib/seo/expected-404.ts と完全一致させる。
 // Playwright テストでは @/ alias を使わない方針のため、ここでも定義をインライン化している。

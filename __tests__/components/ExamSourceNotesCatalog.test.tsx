@@ -11,7 +11,7 @@ describe("official source notices after article retirement", () => {
     const { container } = render(<ExamSourceNotes entry={entry} />);
     expect(container.querySelector(`a[href="${examSourcePdfUrl(entry)}"]`)).not.toBeNull();
     expect(screen.getByRole("heading", { name: "出典・日付・採点について" })).toBeInTheDocument();
-    expect(screen.getByText(/正答表示を確認できた問題だけ/)).toBeInTheDocument();
+    expect(screen.getByText(/公表PDFに正答がある問題に表示/)).toBeInTheDocument();
     expect(container.querySelector('a[href*="tsugino-shikaku.jp/articles"], a[href^="https://note.com/"]')).toBeNull();
   });
 });

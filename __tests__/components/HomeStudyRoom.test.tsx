@@ -15,6 +15,9 @@ function show(exams: StudyPresenceTodayCount[]) {
 }
 
 it("shows one chip per qualification, in descending order, with one dog per learner", () => {
+  // The studying dogs change pose at night; pin a daytime clock so the test does not depend on when CI runs.
+  vi.useFakeTimers({ toFake: ["Date"] });
+  vi.setSystemTime(new Date("2026-11-21T12:00:00+09:00"));
   render(<HomeStudyRoom />);
   show([{ exam: "civil2", count: 2, activeCount: 1 }, { exam: "civil1", count: 10, activeCount: 2 }]);
   const room = screen.getByRole("region", { name: "チワワの自習室" });
@@ -25,7 +28,9 @@ it("shows one chip per qualification, in descending order, with one dog per lear
   expect(chips.map(chip => chip.textContent)).toEqual(["1級土木施工管理10人", "2級土木施工管理2人"]);
   expect(screen.getAllByTestId("home-study-room-seat")).toHaveLength(12);
   expect(room.querySelectorAll('[data-studying-now="true"]')).toHaveLength(3);
-  expect(room.querySelector('[data-exam="civil1"][data-studying-now="true"] img')).toHaveAttribute("src", expect.stringContaining("civil1-study"));
+  const studyingSeat = room.querySelector('[data-exam="civil1"][data-studying-now="true"]');
+  expect(["study", "book"]).toContain(studyingSeat?.getAttribute("data-pose"));
+  expect(studyingSeat?.querySelector("img")).toHaveAttribute("src", expect.stringContaining("civil1"));
   expect(room.querySelector('[data-exam="civil1"][data-studying-now="false"] img')).toBeInTheDocument();
 });
 
@@ -68,4 +73,32 @@ it("shows one sleeping dog at measured zero and retires a daily snapshot at JST 
   expect(screen.getByTestId("home-study-room-scene")).toHaveAttribute("data-room", "p2");
   expect(screen.queryByText("まだ誰もいません。一番乗りしよう")).not.toBeInTheDocument();
   expect(screen.getByRole("region", { name: "チワワの自習室" })).not.toHaveTextContent("0人");
+});
+
+it("puts the resting dogs to sleep at 23:00 JST while the learners studying right now keep studying", () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-11-21T22:59:00+09:00"));
+  render(<HomeStudyRoom />);
+  show([{ exam: "civil2", count: 2, activeCount: 1 }, { exam: "civil1", count: 10, activeCount: 2 }]);
+  const room = screen.getByRole("region", { name: "チワワの自習室" });
+  const poses = (studying: boolean) => [...room.querySelectorAll(`[data-studying-now="${studying}"]`)].map(seat => seat.getAttribute("data-pose"));
+  expect(poses(false).some(pose => pose !== "sleep" && pose !== "sleep-belly" && pose !== "nap")).toBe(true);
+
+  act(() => vi.advanceTimersByTime(60_000));
+  expect(poses(true)).toEqual(["study", "study", "study"]);
+  expect(poses(false)).toHaveLength(9);
+  expect(poses(false).every(pose => pose === "sleep" || pose === "sleep-belly" || pose === "nap")).toBe(true);
+  expect(room.querySelectorAll('[data-studying-now="true"] img[src*="-study.webp"]')).toHaveLength(3);
+});
+
+it("wakes the room at 05:00 JST", () => {
+  vi.useFakeTimers();
+  vi.setSystemTime(new Date("2026-11-22T04:59:00+09:00"));
+  render(<HomeStudyRoom />);
+  show([{ exam: "civil1", count: 12, activeCount: 2 }]);
+  const seats = () => screen.getAllByTestId("home-study-room-seat").map(seat => seat.getAttribute("data-pose"));
+  expect(seats().filter(pose => pose === "study")).toHaveLength(2);
+  expect(seats().every(pose => ["study", "sleep", "sleep-belly", "nap"].includes(pose!))).toBe(true);
+  act(() => vi.advanceTimersByTime(60_000));
+  expect(seats().some(pose => !["study", "sleep", "sleep-belly", "nap"].includes(pose!))).toBe(true);
 });

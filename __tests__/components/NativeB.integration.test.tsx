@@ -72,7 +72,8 @@ it("does not repeat a bank crop already rendered as the original figure", () => 
   question.hasImage = true; question.imageUrls = ["/one-original.png"]; question.imageAltTexts = ["ORIGINAL"];
   question.nativeB!.bankImageUrls = ["/one-original.png"];
   render(<QuizPlayer question={question} index={0} total={2} mode="year" onNext={vi.fn()} />);
-  expect(screen.getByText("問B1")).toBeInTheDocument();
+  expect(screen.getByText("B1")).toBeInTheDocument();
+  expect(screen.queryByText("問B1")).not.toBeInTheDocument();
   expect(screen.getAllByRole("img").filter((image) => image.getAttribute("src") === "/one-original.png")).toHaveLength(1);
 });
 

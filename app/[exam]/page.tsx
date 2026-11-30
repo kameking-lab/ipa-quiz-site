@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock, Code2, PenLine, TrendingUp } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
-import { examLabel } from "@/lib/utils";
+import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { ORG_ID, buildOrgNode } from "@/lib/seo/structured-data";
 import { EXAM_STATS } from "@/lib/seo/exam-stats";
@@ -29,6 +29,8 @@ import {
   groupByYearSeason,
 } from "@/lib/seo/exam-meta";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { VideoExplanations } from "@/components/youtube/VideoExplanations";
+import { listLatestExamVideos } from "@/lib/youtube/catalog";
 import { P3Mascot } from "@/components/ui/P3Mascot";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -135,8 +137,9 @@ export default async function ExamTopPage({
     sixtyFirstPm: questions.filter((question) => question.year === 2026 && question.session === "pm").length,
     sixtiethAm: questions.filter((question) => question.year === 2025 && question.session === "am").length,
     sixtiethPm: questions.filter((question) => question.year === 2025 && question.session === "pm").length,
-    remaining: 400 - questions.length,
   } : null;
+  // 作業療法士の第61・60回と視能訓練士の第56・55回は、データ上の年度 2025・2024（2026・2025年実施）。
+  const latestTwoRoundCount = questions.filter((question) => question.year === 2025 || question.year === 2024).length;
   const publishedOriginalCount = questions.length + (code === "sharoushi" ? PUBLISHED_SENTAKU.length : 0);
   const years = groupByYearSeason(questions).map((group) => {
     const items = questions.filter((q) => q.year === group.year && q.season === group.season);
@@ -358,32 +361,32 @@ export default async function ExamTopPage({
           </p>}
           {code === "fp1" && <p className="mt-2 text-sm"><Link href="/fp1/applied/202609" className="inline-flex min-h-[44px] items-center text-primary underline">2026年9月 学科応用編を解く（問51–65・15原問57回答欄）</Link></p>}
           {code === "denko1" && <p className="mt-3 text-sm text-muted-foreground">令和7年度下期の学科試験50問と、令和8年度上期CBT方式で試験センターが公表した出題例50問を収録しています。いずれも一般問題40問・配線図問題10問です。</p>}
-          {code === "shakai" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第36回〜第38回（令和5〜7年度）の社会福祉士国家試験を収録しています。第37回は掲載保留3問を除く126問です。「2つ選びなさい」の問題は2つ選ぶと採点します。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
-          {code === "seishin" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第27回・第28回（令和6・7年度）精神保健福祉士国家試験の専門科目（各48問）と、社会福祉士と同じ共通科目（第28回84問、第27回は掲載保留3問を除く81問）を収録しています。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
+          {code === "shakai" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第36回〜第38回（令和5〜7年度）の社会福祉士国家試験を収録しています。第37回は126問です。「2つ選びなさい」の問題は2つ選ぶと採点します。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
+          {code === "seishin" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第27回・第28回（令和6・7年度）精神保健福祉士国家試験の専門科目（各48問）と、社会福祉士と同じ共通科目（第28回84問、第27回は81問）を収録しています。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
           {code === "kaigo" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第36回〜第38回（令和5〜7年度）介護福祉士国家試験の過去問を収録しています。出典は公益財団法人社会福祉振興・試験センター。解説は過去問AIが独自に作成したもので、同センターとは関係ありません。過去問題には、その後の法改正等により現時点では問題として成立していないものが含まれる場合があります。</p>}
           {code === "tohan" && <p className="mt-3 text-sm text-muted-foreground">令和6年度（2024年8月31日）・令和7年度（2025年8月23日）の試験を各120問、計240問収録しています。出典は関西広域連合の公式問題・正答です。解説は厚生労働省「試験問題の作成に関する手引き（令和7年4月）」に沿って作成しています。</p>}
           {code === "kanri" && <KanriCoverageNote questions={questions} />}
           {code === "civil2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度10月実施分の第一次検定（土木）各全66問を収録。実試験ではNo.1〜5とNo.48〜66が必須、No.6〜16から9問、No.17〜36から6問、No.37〜47から6問を選びます。演習では全問を自由に解けます。</p>}
           {code === "kankoji2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度後期の第一次検定を各全52問収録。実試験ではNo.1〜6・No.24〜28・No.49〜52が必須、No.7〜23から9問、No.29〜38から8問、No.39〜48から8問を選びます。No.49〜52は正解が二つあり、両方を選ぶと正解です。演習では全問を自由に解けます。</p>}
           {code === "zoen2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期と令和7年度後期の第一次検定を各全40問、計80問収録しています。各回とも実試験は40問全て必須です。公式問題・正答、図表、全選択肢の解説を確認できます。No.37〜40は複数の正答を全て選ぶ形式です。</p>}
-          {code === "zoen1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度の第一次検定から、公式問題・正答と照合した設問を順次収録しています。実試験は問題Aの36問と問題Bの29問が全て必須です。問題BのNo.24〜29は正解番号を全て選びます。ここでは収録済み設問のみを演習できます。</p>}
-          {code === "tsushin2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期の第一次検定から、公式問題・正答と照合した設問を順次収録しています。実試験は全65問のうち、設問群ごとの選択・必須条件に従って40問を解答します。現在の収録数は上記のバッジをご確認ください。</p>}
+          {code === "zoen1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度の第一次検定の設問を収録しています。実試験は問題Aの36問と問題Bの29問が全て必須です。問題BのNo.24〜29は正解番号を全て選びます。</p>}
+          {code === "tsushin2" && <p className="mt-3 text-sm text-muted-foreground">令和8年度前期の第一次検定の設問を収録しています。実試験は全65問のうち、設問群ごとの選択・必須条件に従って40問を解答します。</p>}
           {code === "tsushin1" && <Tsushin1CoverageNote questionCount={questions.length} />}
           {code === "soukan" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">公益社団法人日本技術士会が公表した令和7年度・令和8年度の技術士第二次試験 総合技術監理部門 必須科目Ⅰ－1（択一式、各年度40問・五肢択一）から{questions.length}問を収録。法令・制度は各年度の問題冊子が示す基準日（令和7年度は2025年4月1日、令和8年度は2026年4月1日）時点です。出典：公益社団法人日本技術士会。解説は過去問AIの独自作成で、日本技術士会とは関係ありません。</p>}
-          {code === "civil1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度（7月5日実施）の第一次検定を収録。試験問題AはNo.1〜5が必須、No.6〜20から12問、No.21〜54から10問、No.55〜66から8問を選び、試験問題BはNo.1〜35の全問が必須です。演習では全問を自由に解けます。問題BのNo.7は解説の確認中のため未収録です。</p>}
-          {code === "mankan" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">公益財団法人マンション管理センターが公表した令和6年度・令和7年度のマンション管理士試験（各50問・四肢択一）から{questions.length}問を収録。法令・制度は各年度の問題冊子が示す基準日（令和6年度は2024年4月1日、令和7年度は2025年4月1日）時点です。令和6年度問40は公式正解の法的根拠に一次資料で到達できず保留しています。出典：公益財団法人マンション管理センター。解説は過去問AIの独自作成で、同センターとは関係ありません。</p>}
+          {code === "civil1" && <p className="mt-3 text-sm text-muted-foreground">令和8年度（7月5日実施）の第一次検定を収録。試験問題AはNo.1〜5が必須、No.6〜20から12問、No.21〜54から10問、No.55〜66から8問を選び、試験問題BはNo.1〜35の全問が必須です。演習では全問を自由に解けます。問題BのNo.7は未収録です。</p>}
+          {code === "mankan" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">公益財団法人マンション管理センターが公表した令和6年度・令和7年度のマンション管理士試験（各50問・四肢択一）から{questions.length}問を収録。法令・制度は各年度の問題冊子が示す基準日（令和6年度は2024年4月1日、令和7年度は2025年4月1日）時点です。令和6年度問40は未収録です。出典：公益財団法人マンション管理センター。解説は過去問AIの独自作成で、同センターとは関係ありません。</p>}
           {code === "kashikin" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">一般社団法人日本貸金業協会が公表した第20回（令和7年度）・第19回（令和6年度）の貸金業務取扱主任者資格試験問題（各回50問・四肢択一）から{questions.length}問を収録。法令・制度は各回の試験実施日時点です。出典：一般社団法人日本貸金業協会。解説は過去問AIの独自作成で、日本貸金業協会とは関係ありません。</p>}
-          {code === "sharoushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第58・57回の全156原問のうち、択一式{questions.length}原問と選択式{PUBLISHED_SENTAKU.length}原問、計{questions.length + PUBLISHED_SENTAKU.length}原問を部分収録しています。選択式は1原問に5空欄あり、空欄を原問数に加算しません。労基安衛は両回で16問、労災保険法・雇用保険法・健康保険法・一般常識は一次根拠を確認できた問題だけを収録しています。択一式は各回7科目70問で、科目ごとに問1〜10があります。このサイトでは科目別に番号を保持し、選択式とは分けて表示します。選択肢は原本どおりA〜Eで表示します。法令・行政解釈は第58回が2026年4月10日、第57回が2025年4月11日時点です。統計問題は各問題文が指定する調査年度の原表に基づきます。出典：全国社会保険労務士会連合会 試験センター（問題・正答）。解説は過去問AIの独自作成です。</p>}
+          {code === "sharoushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第58・57回の全156原問のうち、択一式{questions.length}原問と選択式{PUBLISHED_SENTAKU.length}原問、計{questions.length + PUBLISHED_SENTAKU.length}原問を部分収録しています。選択式は1原問に5空欄です。択一式は各回7科目70問で、科目ごとに問1〜10があります。このサイトでは科目別に番号を保持し、選択式とは分けて表示します。選択肢は原本どおりA〜Eで表示します。法令・行政解釈は第58回が2026年4月10日、第57回が2025年4月11日時点です。統計問題は各問題文が指定する調査年度の原表に基づきます。出典：全国社会保険労務士会連合会 試験センター（問題・正答）。解説は過去問AIの独自作成です。</p>}
           {code === "sharoushi" && <p className="mt-3 text-sm"><Link href="/sharoushi/sentaku" className="inline-flex min-h-[44px] items-center text-primary underline">選択式の問題一覧（{PUBLISHED_SENTAKU.length}原問・{PUBLISHED_SENTAKU.length * 5}空欄）</Link></p>}
           {code === "kangoshi" && externalQualification && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{externalQualification.reuseSummary}</p>}
-          {rigakuCoverage && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第61・60回の午前・午後、計400原問のうち、原文・公式正答・五肢の解説を照合した{questions.length}原問を部分収録しています。第61回は午前{rigakuCoverage.sixtyFirstAm}問・午後{rigakuCoverage.sixtyFirstPm}問、第60回は午前{rigakuCoverage.sixtiethAm}問・午後{rigakuCoverage.sixtiethPm}問です。未収録{rigakuCoverage.remaining}原問には図表、公式正答の代替記載、説明根拠の確認待ちがあり、両回の完備ではありません。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
-          {code === "sagyo-ryohoshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第61・60回の午前・午後問題から、原文・公式正答・全五肢の解説を確認した{questions.length}原問を部分収録しています。図・専門根拠・代替正答を確認中の問は未収録で、最新2回の午前・午後全体は未完備です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
-          {code === "shino-kunrenshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第56・55回の午前・午後問題から、原文・公式正答・全五肢の解説を確認した{questions.length}原問を部分収録しています。別冊図・専門根拠を確認中の問は未収録で、最新2回の午前・午後全体は未完備です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
-          {code === "judo-seifukushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の午前128問・午後122問、各250原問のうち、原本・最終正答・全四肢の解説を確認した{questions.length}問を収録しています。必修は各回の午前問1〜50、一般は午前問51〜128と午後全問です。二つ選ぶ問題は両肢を選択し、第34回午前問67・第33回午前問39は公式に認められたいずれか一肢を選ぶ形式です。出典：公益財団法人柔道整復研修試験財団（問題）、厚生労働省（最終正答）。解説は過去問AIの独自作成です。</p>}
-{code === "rinsho-kogishi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第39・38回の午前・午後、全360問のうち原本・正答・全肢解説を確認した{questions.length}問を部分収録しています。図・専門根拠・原文の確認が残る問題は掲載していません。出典：公益財団法人医療機器センター。解説は過去問AIの独自作成です。</p>}
+          {rigakuCoverage && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第61・60回の午前・午後、計400原問のうち{rigakuCoverage.sixtyFirstAm + rigakuCoverage.sixtyFirstPm + rigakuCoverage.sixtiethAm + rigakuCoverage.sixtiethPm}原問を収録しています（第61回は午前{rigakuCoverage.sixtyFirstAm}問・午後{rigakuCoverage.sixtyFirstPm}問、第60回は午前{rigakuCoverage.sixtiethAm}問・午後{rigakuCoverage.sixtiethPm}問）。それ以前の回も収録しています。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
+          {code === "sagyo-ryohoshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questions.length}原問を部分収録しています。うち第61・60回の午前・午後は400原問中{latestTwoRoundCount}原問で、未収録は{400 - latestTwoRoundCount}原問です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
+          {code === "shino-kunrenshi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{questions.length}原問を部分収録しています。うち第56・55回の午前・午後は{latestTwoRoundCount}原問です。出典：厚生労働省。解説は過去問AIの独自作成です。</p>}
+          {code === "judo-seifukushi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の午前128問・午後122問、各250原問のうち{questions.length}問を収録しています。必修は各回の午前問1〜50、一般は午前問51〜128と午後全問です。二つ選ぶ問題は両肢を選択し、第34回午前問67・第33回午前問39は公式に認められたいずれか一肢を選ぶ形式です。出典：公益財団法人柔道整復研修試験財団（問題）、厚生労働省（最終正答）。解説は過去問AIの独自作成です。</p>}
+{code === "rinsho-kogishi" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第39・38回の午前・午後、全360問のうち{questions.length}問を部分収録しています。出典：公益財団法人医療機器センター。解説は過去問AIの独自作成です。</p>}
           {(code === "gas-kou" || code === "gas-otsu" || code === "gas-hei") && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">令和8・7年度の法令・基礎・ガス技術を科目別に収録しています。各年度の原問は法令16問、基礎15問、ガス技術27問です。実試験では法令16問に加え、基礎から10問、ガス技術から20問を選んで解答します。演習では全問を自由に解けます。出典：一般財団法人日本ガス機器検査協会。解説は過去問AIの独自作成です。 <Link href={`/${code}/essay`} className="font-medium underline">論述原問8題と独自解答例を読む</Link></p>}
-          {code === "ahaki-anma" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の全320原問から、原文と公式正答を照合した{questions.length}原問を部分収録しています（第34回159問・第33回159問）。未収録2原問は原文の字形または解説の根拠を確認中です。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
-          {code === "ahaki-hari-kyu" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の全360原問から、原文と公式正答を照合した{questions.length}原問を部分収録しています（第34回180問・第33回179問）。午後問161〜170ははり師専用、問171〜180はきゅう師専用で、共通問題とともに一冊の原問として数え、二つの試験へ重複計上していません。未収録1原問は原文の字形または解説の根拠を確認中です。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
+          {code === "ahaki-anma" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の全320原問から{questions.length}原問を部分収録しています（第34回159問・第33回159問）。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
+          {code === "ahaki-hari-kyu" && <p className="mt-3 text-sm leading-relaxed text-muted-foreground">第34・33回の全360原問から{questions.length}原問を部分収録しています（第34回180問・第33回179問）。午後問161〜170ははり師専用、問171〜180はきゅう師専用です。出典：公益財団法人東洋療法研修試験財団。解説は過去問AIの独自作成です。</p>}
           {(code === "ahaki-anma" || code === "ahaki-hari-kyu") && (
             <details className="mt-3 rounded-xl border border-border p-3 text-sm text-muted-foreground">
               <summary className="min-h-11 cursor-pointer py-2 text-foreground">未収録の原問番号</summary>
@@ -441,6 +444,8 @@ export default async function ExamTopPage({
         {isExamEntryCode(code) ? <ExamTopBrowse exam={code} years={years} categories={categories} /> : <section aria-label="問題を探す" className="mb-8">
           <ExamBrowseTabs exam={code} years={years} categories={categories} />
         </section>}
+
+        <VideoExplanations videos={listLatestExamVideos(code)} />
 
         {isExamEntryCode(code) && <>
           <ExamTopGuide exam={code} />

@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "./helpers/fixtures";
 
 for (const { name, session, number, blanks = 5 } of [
   { name: "理論", session: "riron", number: 2, blanks: 10 },

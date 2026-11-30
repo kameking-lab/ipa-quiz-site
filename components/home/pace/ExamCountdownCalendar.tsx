@@ -38,6 +38,25 @@ function CalendarCard({ target }: { target: HomeCalendar["primary"] }) {
   </div>;
 }
 
+const weekdayLong = new Intl.DateTimeFormat("ja-JP", { weekday: "long", timeZone: "UTC" });
+
+/** A tear-off page for today, shown whenever there is no countdown to show. */
+export function TodayCalendar({ date, compact = false, className = "" }: { date: string; compact?: boolean; className?: string }) {
+  const [, month, day] = date.split("-").map(Number);
+  const weekday = new Date(`${date}T00:00:00Z`).getUTCDay();
+  return <div className={`${styles.calendarPaper} ${compact ? styles.todayCompact : ""} ${className}`} data-countdown="today"
+    data-weekday={weekday === 0 ? "sunday" : weekday === 6 ? "saturday" : undefined} data-home-today-calendar>
+    <span className={styles.calendarBinding} aria-hidden="true" />
+    <p className={styles.todayDate}>
+      <time dateTime={date}>
+        <span className={styles.calendarLabel}>{month}月</span>
+        <span className={styles.todayDay}>{day}</span>
+        <span className={styles.todayWeekday}>{weekdayLong.format(new Date(`${date}T00:00:00Z`))}</span>
+      </time>
+    </p>
+  </div>;
+}
+
 export function ExamCountdownCalendar({ primary, secondary }: HomeCalendar) {
   const secondCard = secondary?.kind === "exam" ? secondary : null;
   return <div className={styles.calendar} data-home-calendar>

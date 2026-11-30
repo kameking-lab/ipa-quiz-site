@@ -223,13 +223,13 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "交流整流子モータの原理"
     ],
     "difficulty": 3,
-    "question": "交流整流子モータの原理",
+    "question": "次の文章は，交流整流子モータの特徴に関する記述である。\n交流整流子モータは，直流直巻電動機に類似した構造となっている。直流直巻電動機では，加える直流電圧の極性を逆にしても，磁束と電機子電流の向きが共に（ア）ので，トルクの向きは変わらない。交流整流子モータは，この原理に基づき回転力を得ている。\n交流整流子モータは，一般に始動トルクが（イ），回転速度が（ウ）なので，電気ドリル，電気掃除機，小型ミキサなどのモータとして用いられている。なお，小容量のものでは，交流と直流の両方に使用できるものもあり，（エ）と呼ばれる。\n上記の記述中の空白箇所（ア）～（エ）に当てはまる組合せとして，正しいものを次の（1）～（5）のうちから一つ選べ。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "（ア） 逆になる　（イ） 大きく　（ウ） 低速　（エ） ユニバーサルモータ",
+      "イ": "（ア） 変わらない　（イ） 小さく　（ウ） 低速　（エ） ユニバーサルモータ",
+      "ウ": "（ア） 変わらない　（イ） 大きく　（ウ） 高速　（エ） ブラシレスDCモータ",
+      "エ": "（ア） 逆になる　（イ） 小さく　（ウ） 低速　（エ） ブラシレスDCモータ",
+      "オ": "（ア） 逆になる　（イ） 大きく　（ウ） 高速　（エ） ユニバーサルモータ"
     },
     "answer": "オ",
     "explanation": "公式正答は (5)。直巻構造では電圧の極性が変わると磁束と電機子電流がともに反転するため、トルクの向きは変わらない。",
@@ -238,13 +238,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2020年度 第三種電気主任技術者試験 一次・機械。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2020-annual-kikai/p11.webp"
-    ],
-    "imageAltTexts": [
-      "2020年度 問6 交流整流子モータの原理の本文・図表・選択肢（公式PDF 11ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2020,
     "examDate": "2020-09-13",
     "subject": "machinery",
@@ -346,13 +340,13 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "三相三巻線変圧器の負荷"
     ],
     "difficulty": 3,
-    "question": "三相三巻線変圧器の負荷",
+    "question": "一次線間電圧が66 kV，二次線間電圧が6.6 kV，三次線間電圧が3.3 kVの三相三巻線変圧器がある。一次巻線には線間電圧66 kVの三相交流電源が接続されている。二次巻線に力率0.8，8 000 kV・Aの三相誘導性負荷を接続し，三次巻線に4 800 kV・Aの三相コンデンサを接続した。一次電流の値［A］として，最も近いものを次の（1）～（5）のうちから一つ選べ。ただし，変圧器の漏れインピーダンス，励磁電流及び損失は無視できるほど小さいものとする。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "42.0",
+      "イ": "56.0",
+      "ウ": "70.0",
+      "エ": "700.0",
+      "オ": "840.0"
     },
     "answer": "イ",
     "explanation": "公式正答は (2)。二次側と三次側で、有効電力と無効電力をそれぞれ合計してから一次側の量を求める。",
@@ -361,13 +355,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2020年度 第三種電気主任技術者試験 一次・機械。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2020-annual-kikai/p14.webp"
-    ],
-    "imageAltTexts": [
-      "2020年度 問9 三相三巻線変圧器の負荷の本文・図表・選択肢（公式PDF 14ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2020,
     "examDate": "2020-09-13",
     "subject": "machinery",
@@ -428,13 +416,13 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "はずみ車の放出平均出力"
     ],
     "difficulty": 3,
-    "question": "はずみ車の放出平均出力",
+    "question": "慣性モーメント50 kg・m²のはずみ車が，回転数1 500 min⁻¹で回転している。このはずみ車に負荷が加わり，2秒間で回転数が1 000 min⁻¹まで減速した。この間にはずみ車が放出した平均出力の値［kW］として，最も近いものを次の（1）～（5）のうちから一つ選べ。ただし，軸受の摩擦や空気の抵抗は無視できるものとする。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "34",
+      "イ": "137",
+      "ウ": "171",
+      "エ": "308",
+      "オ": "343"
     },
     "answer": "ウ",
     "explanation": "公式正答は (3)。回転数を角速度に換算し、回転エネルギー½Jω²の減少分を2秒で割る。",
@@ -443,13 +431,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2020年度 第三種電気主任技術者試験 一次・機械。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2020-annual-kikai/p16.webp"
-    ],
-    "imageAltTexts": [
-      "2020年度 問11 はずみ車の放出平均出力の本文・図表・選択肢（公式PDF 16ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2020,
     "examDate": "2020-09-13",
     "subject": "machinery",
@@ -510,13 +492,13 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "電気伝導と熱伝導の対応"
     ],
     "difficulty": 3,
-    "question": "電気伝導と熱伝導の対応",
+    "question": "熱の伝導は電気の伝導によく似ている。下記は，電気系の量と熱系の量の対応表である。\n\n電気系と熱系の対応表\n\n| 電気系の量 | 熱系の量 |\n| --- | --- |\n| 電圧 V［V］ | （ア）［K］ |\n| 電気量 Q［C］ | 熱量 Q［J］ |\n| 電流 I［A］ | （イ）［W］ |\n| 導電率 σ［S/m］ | 熱伝導率 λ［W/(m・K)］ |\n| 電気抵抗 R［Ω］ | 熱抵抗 Rₜ（ウ） |\n| 静電容量 C［F］ | 熱容量 C（エ） |\n\n上記の記述中の空白箇所（ア）～（エ）に当てはまる組合せとして，正しいものを次の（1）～（5）のうちから一つ選べ。",
     "choices": {
-      "ア": "原本の選択肢 (1)",
-      "イ": "原本の選択肢 (2)",
-      "ウ": "原本の選択肢 (3)",
-      "エ": "原本の選択肢 (4)",
-      "オ": "原本の選択肢 (5)"
+      "ア": "（ア） 熱流 Φ　（イ） 温度差 θ　（ウ） ［J/K］　（エ） ［K/W］",
+      "イ": "（ア） 温度差 θ　（イ） 熱流 Φ　（ウ） ［K/W］　（エ） ［J/K］",
+      "ウ": "（ア） 温度差 θ　（イ） 熱流 Φ　（ウ） ［K/J］　（エ） ［J/K］",
+      "エ": "（ア） 熱流 Φ　（イ） 温度差 θ　（ウ） ［J/K］　（エ） ［J/W］",
+      "オ": "（ア） 温度差 θ　（イ） 熱流 Φ　（ウ） ［K/W］　（エ） ［J/W］"
     },
     "answer": "イ",
     "explanation": "公式正答は (2)。電位差には温度差、電流には熱流、電気抵抗には熱抵抗が対応する。",
@@ -525,13 +507,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
     "sourceAttribution": "出典：電気技術者試験センター 2020年度 第三種電気主任技術者試験 一次・機械。",
     "license": "ECEE-educational-reuse",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/denken3/2020-annual-kikai/p18.webp"
-    ],
-    "imageAltTexts": [
-      "2020年度 問13 電気伝導と熱伝導の対応の本文・図表・選択肢（公式PDF 18ページ）"
-    ],
+    "hasImage": false,
     "fiscalYear": 2020,
     "examDate": "2020-09-13",
     "subject": "machinery",

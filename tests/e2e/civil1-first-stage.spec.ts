@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 /**
  * 1級土木施工管理 第一次検定（令和8年度7月実施）：年度一覧の区分、公式図、問題A・Bの採点。

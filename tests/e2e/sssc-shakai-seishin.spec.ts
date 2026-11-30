@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "./helpers/fixtures";
 
 test.describe("社会福祉士 第38回・精神保健福祉士 第28回", () => {
   test("shakai hub lists three rounds and the year page splits common and specialized subjects", async ({ page }) => {

@@ -1,6 +1,8 @@
 "use client";
 import { WeakMark } from "@/components/quiz/WeakMark";
 import { isSelfReviewedDescriptiveQuestion } from "@/lib/questions/descriptive";
+import { answerInputIssue } from "@/lib/questions/answer-input";
+import { Markdown } from "@/components/ui/markdown";
 import { NativeQuestionGate } from "@/mobile/shared/NativeQuestionGate";
 
 import * as React from "react";
@@ -36,6 +38,7 @@ import { createHistoryStore } from "@/lib/storage/history";
 import { writeLastQuestion } from "@/lib/storage/last-question";
 
 import { Button } from "@/components/ui/button";
+import { ProgressRing } from "@/components/ui/ProgressRing";
 import { ArrowLeft, Timer } from "lucide-react";
 import { examLabel } from "@/lib/utils";
 import { comboLevel } from "@/lib/motivation/combo";
@@ -434,6 +437,23 @@ function ScoredQuizPlayer({
     );
   }
 
+  if (answerInputIssue(question)) {
+    // Practice pools leave these out. An old link still gets the explanation
+    // and a way forward instead of a screen without any control.
+    return (
+      <main className="mx-auto max-w-3xl space-y-5 px-4 py-6">
+        <Button className="min-h-11 min-w-11 h-auto whitespace-normal py-2.5" variant="outline" onClick={() => router.push(backHref)}>{backLabel}</Button>
+        <div ref={questionStartRef} tabIndex={-1} className="scroll-mt-24 outline-none">
+          <QuestionCard question={question} progress={{ current: index, total }} />
+        </div>
+        <section aria-label="解説" className="space-y-4 rounded-2xl border border-border bg-card p-5">
+          <Markdown>{question.explanation}</Markdown>
+          <Button onClick={goNext} className="min-h-11">{index + 1 >= total ? "結果を見る" : "次の問題へ"}</Button>
+        </section>
+      </main>
+    );
+  }
+
   const native = question.type === "native-b";
   const numeric = question.type === "numeric";
   const ordering = question.type === "ordering";
@@ -574,7 +594,7 @@ function ScoredQuizPlayer({
                 it invisible, out of flow and inert until the explicit answer. */}
             {(revealed || preparedExplanationId === question.id) && (
               <div key={`explanation:${question.id}`} ref={answerResultRef} tabIndex={-1} aria-hidden={!revealed} inert={!revealed}
-                className={`scroll-mt-24 space-y-4 outline-none${revealed ? "" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
+                className={`scroll-mt-24 space-y-4 outline-none${revealed ? " k-reveal" : " invisible pointer-events-none absolute inset-x-0 top-0 h-0 overflow-hidden"}`} aria-label="解答結果">
                 <ExplanationCard
                   question={question}
                   nativeBResult={nativeBResult}
@@ -712,8 +732,10 @@ export function QuizCompleteScreen({
         </div>
 
         <div className="mb-6 grid grid-cols-3 gap-2 text-center sm:gap-3">
-          <div className="rounded-2xl bg-sky-50 p-3 dark:bg-sky-950/30">
-            <div className="text-2xl font-bold tabular-nums text-sky-600 dark:text-sky-400">{accuracy}%</div>
+          <div className="flex flex-col items-center rounded-2xl bg-sky-50 p-3 dark:bg-sky-950/30">
+            <ProgressRing value={accuracy} size={56} strokeWidth={5} className="text-sky-600 dark:text-sky-400">
+              <span className="text-base font-bold tabular-nums">{accuracy}%</span>
+            </ProgressRing>
             <div className="text-xs text-zinc-500 dark:text-zinc-400">正答率</div>
           </div>
           <div className="rounded-2xl bg-zinc-100 p-3 dark:bg-zinc-800">
