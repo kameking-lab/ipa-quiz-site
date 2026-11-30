@@ -82,5 +82,9 @@ it("uses the printed B label without renumbering the original or its route", asy
   expect(questionNumberLabel(question)).toBe("B1"); expect(question.qNumber).toBe(21);
   expect(questionPagePath(question)).toContain("q21");
   const { buildQuestionJsonLd } = await import("@/lib/seo/question-jsonld");
-  expect(JSON.stringify(buildQuestionJsonLd({ question, pageUrlAbs: "https://example.org/q21", title: "structural", lastUpdatedISO: "2026-10-15" }))).toContain('"name":"問B1"');
+  const pageUrlAbs = "https://example.org/q21";
+  const { "@graph": graph } = buildQuestionJsonLd({ question, pageUrlAbs, title: "structural", lastUpdatedISO: "2026-10-15" });
+  expect(graph.find(node => node["@type"] === "BreadcrumbList")).toMatchObject({
+    itemListElement: expect.arrayContaining([{ "@type": "ListItem", position: 4, name: "B1", item: pageUrlAbs }]),
+  });
 });

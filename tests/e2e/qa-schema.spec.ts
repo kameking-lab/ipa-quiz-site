@@ -21,7 +21,7 @@ interface QuestionNode {
   answerCount?: number;
 }
 
-function findLearningQuestion(html: string): QuestionNode | null {
+function findLearningResource(html: string): Record<string, unknown> | null {
   const blocks = [
     ...html.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs),
   ].map((match) => match[1]);
@@ -29,8 +29,8 @@ function findLearningQuestion(html: string): QuestionNode | null {
     try {
       const parsed = JSON.parse(raw) as { "@graph"?: Array<Record<string, unknown>> };
       for (const node of parsed["@graph"] ?? []) {
-        if (node["@type"] === "LearningResource" && node.hasPart) {
-          return node.hasPart as QuestionNode;
+        if (node["@type"] === "LearningResource") {
+          return node;
         }
       }
     } catch {
@@ -38,6 +38,11 @@ function findLearningQuestion(html: string): QuestionNode | null {
     }
   }
   return null;
+}
+
+function findLearningQuestion(html: string): QuestionNode | null {
+  const part = findLearningResource(html)?.hasPart as QuestionNode | QuestionNode[] | undefined;
+  return (Array.isArray(part) ? part : [part]).find(node => node?.["@type"] === "Question") ?? null;
 }
 
 test.describe("question structured-data semantics", () => {
@@ -58,7 +63,7 @@ test.describe("question structured-data semantics", () => {
 
   for (const { path, count } of [
     { path: "/q/ap/2023-spring/am/q1", count: 1 },
-    { path: "/q/unko-kanrisha-ryokaku/2024-cbt/gakka/q1", count: 2 },
+    { path: "/q/ahaki-anma/2024-annual/am/q52", count: 2 },
   ]) {
     test(`SSR preserves ${count === 1 ? "single-choice" : "multi-select"} accepted answers at ${path}`, async ({ request }) => {
       const response = await request.get(path);
@@ -74,6 +79,14 @@ test.describe("question structured-data semantics", () => {
       expect(html).not.toContain('"@type":"QAPage"');
     });
   }
+
+  test("SSR keeps the learning resource and omits Question markup for an image-only prompt", async ({ request }) => {
+    const response = await request.get("/q/unko-kanrisha-ryokaku/2024-cbt/gakka/q1");
+    expect(response.status()).toBe(200);
+    const html = await response.text();
+    expect(findLearningResource(html)).not.toBeNull();
+    expect(findLearningQuestion(html)).toBeNull();
+  });
 });
 
 function expectEducationalAnswers(question: QuestionNode | null, path: string): AnswerNode[] {
