@@ -381,8 +381,7 @@ export default async function QuestionPage({
           <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
           <div className="space-y-1">
             <p>
-              この問題の図表は原典との照合が必要です。図表の確認が終わるまで、
-              演習への出題とこのページでの採点を停止しています。出典から問題をご確認ください。
+              この問題の図表は原典でご覧ください。このページでは採点しません。
             </p>
             <a href="#question-source" className="inline-flex min-h-11 items-center font-semibold underline">原典で図表を見る</a>
           </div>

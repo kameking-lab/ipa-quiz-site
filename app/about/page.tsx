@@ -10,7 +10,7 @@ import { buildOrgNode, buildWebPageNode } from "@/lib/seo/structured-data";
 
 const PAGE_URL = `${SITE_BASE_URL}/about`;
 const PAGE_DESCRIPTION =
-  "過去問AIは、IPA・FP・電気・医療・福祉・不動産等の公開過去問を資格ごとに学べるサービスです。収録範囲・公式出典・独自解説の確認範囲を表示し、無料の学習機能と月額プランを提供しています。";
+  "過去問AIは、IPA・FP・電気・医療・福祉・不動産等の公開過去問を資格ごとに学べるサービスです。各問題に公式出典を表示し、無料の学習機能と月額プランを提供しています。";
 
 const ABOUT_OG_URL = `${SITE_BASE_URL}/api/og?${new URLSearchParams({
   type: "home",
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "過去問 AI プロジェクトについて",
     description:
-      "資格別の公開過去問・独自解説・学習履歴、無料枠と月額プランを提供。出典・確認範囲と運営方針を公開しています。",
+      "資格別の公開過去問・独自解説・学習履歴、無料枠と月額プランを提供。出典と運営方針を公開しています。",
     url: `${SITE_BASE_URL}/about`,
     type: "website",
     siteName: "過去問AI",
@@ -37,7 +37,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "過去問 AI プロジェクトについて",
     description:
-      "資格別の公開過去問・独自解説・学習履歴、無料枠と月額プランを提供。出典・確認範囲と運営方針を公開しています。",
+      "資格別の公開過去問・独自解説・学習履歴、無料枠と月額プランを提供。出典と運営方針を公開しています。",
     images: [ABOUT_OG_URL],
   },
 };
@@ -92,8 +92,7 @@ export default function AboutPage() {
       <section className="mb-8 space-y-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
         <p>
           本プロジェクトの公開運営ハンドルは<strong>kameking-lab</strong>です。
-          サーバー費用・AI利用料について確認できた情報と未確認事項は、
-          <Link href="/transparency" className="underline">透明性レポート</Link>で区別して表示します。
+          運営状況は<Link href="/transparency" className="underline">透明性レポート</Link>で公開しています。
         </p>
       </section>
 
@@ -124,57 +123,32 @@ export default function AboutPage() {
           FP技能検定・電気主任技術者試験・電気工事士試験・施工管理技術検定などの問題は、各試験実施団体が公表した問題を出典を明記して掲載しています。
           各問には問題PDFと公式正答へのリンクがあります。
         </p>
-        <p>
-          施工管理技術検定など、掲載条件の確認が必要な資格の問題本文は、確認が完了するまで掲載しません。
-        </p>
         <p>ホームの天気表示は、<a className="underline" href="https://www.jma.go.jp/bosai/forecast/" rel="noreferrer">気象庁ホームページの天気予報</a>を4種類に加工して作成しています。</p>
       </section>
 
       <h2 className="mb-2 text-lg font-semibold">AI コパイロットについて</h2>
       <section className="mb-8 space-y-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
         <p>
-          AI コパイロットは生成 AI を用いて応答を生成しています。生成 AI の性質上、
-          内容に誤りが含まれる可能性があります。重要な判断の根拠とする場合は、当該試験実施団体の公式資料や
-          信頼できる書籍で確認してください。
+          AI コパイロットは生成 AI で応答します。誤りを含むことがあるため、重要な点は公式資料でご確認ください。
         </p>
         <p>
           {aiAccessClaimsEnabled() ? <>{AI_ACCESS_DESCRIPTION} {AI_COUNTING_DESCRIPTION}</> : LEGACY_AI_COPY} {BROWSER_AUDIO_DESCRIPTION}
         </p>
       </section>
 
-      <h2 className="mb-2 text-lg font-semibold">AI コンテンツ取扱方針・査読体制</h2>
+      <h2 className="mb-2 text-lg font-semibold">解説・コンテンツの作り方</h2>
       <section className="mb-8 space-y-3 text-sm leading-7 text-zinc-700 dark:text-zinc-300">
-        <p>
-          本サービスでは、コンテンツの種類ごとにAIの利用と確認範囲を区別しています。
-        </p>
         <ul className="list-disc space-y-1 pl-5">
-          <li>
-            <strong>AI コパイロット（問題解説・質問応答）</strong>：
-            ユーザーの質問に応じてリアルタイムで AI が応答を生成します。
-            各応答を公開前に人が査読する方式ではありません。誤りが含まれる可能性があります。
-          </li>
-          <li>
-            <strong>収録問題の静的解説</strong>：AIの支援を用いた独自解説です。原文・図版・公式正答の照合と、解説内容の編集は別の工程です。
-            全件の人による確認・専門家監修を保証していません。保存された確認範囲と訂正手順は<Link href="/transparency#static-explanations" className="underline">透明性ページ</Link>で公開します。
-          </li>
-          <li>
-            <strong>業種別合格答案サンプル（essays）</strong>：
-            AI が生成した論述例を掲載しています。人による全件確認・専門家監修の証跡は提示していません。
-            IPA 公式の合格答案ではなく、論述構成の参考用です。各ページにその旨を明示しています。
-          </li>
-          <li>
-            <strong>ブログ記事</strong>：
-            教育貢献プロジェクトとして運営者が作成・編集した記事です。
-            一部 AI 支援を利用した記事は記事内に明示します。
-          </li>
+          <li><strong>収録問題の解説</strong>：公式問題・正答をもとに、AI の支援を用いて作成した独自解説です。</li>
+          <li><strong>業種別の論述例（essays）</strong>：AI が生成した参考答案です。IPA 公式の合格答案ではありません。</li>
+          <li><strong>ブログ記事</strong>：運営者が作成・編集した記事です。AI 支援を利用した記事は記事内に明示します。</li>
         </ul>
         <p>
-          <strong>誤情報の報告窓口：</strong>
-          解説・答案例に誤りを発見された場合は、
-          <Link href="/contact" className="underline hover:text-zinc-900 dark:hover:text-zinc-50">
+          誤りを見つけた場合は
+          <Link href="/contact?type=error" className="underline hover:text-zinc-900 dark:hover:text-zinc-50">
             お問い合わせフォーム
           </Link>
-          よりご報告ください。運営者が確認次第、訂正または削除します。
+          からお知らせください。確認して訂正します。
         </p>
       </section>
 

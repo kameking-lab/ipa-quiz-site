@@ -62,7 +62,7 @@ describe("transparency published counts", () => {
     const view = within(page.container);
     expect(view.getByText("2026-10 月次レポート")).toBeInTheDocument();
     expect(view.queryByText("解説リファクタを残り 12,094 問に展開")).not.toBeInTheDocument();
-    expect(page.container).toHaveTextContent("請求・集計証跡を未確認のため、費用実績は未掲載");
+    expect(page.container).not.toHaveTextContent("運営費の概算");
     expect(view.getByText("無料の学習機能と月額プランを提供する。")).toBeInTheDocument();
     expect(view.getByText("無料枠 / 月額980円")).toBeInTheDocument();
     expect(page.container).toHaveTextContent("個別問題・原紙・保存済み履歴の閲覧と復習は無料です。連続演習には1日10問の無料枠と税込980円の月額プランがあります。");

@@ -37,7 +37,8 @@ import {
 } from "@/lib/exam-qualification-hubs";
 import { getQualificationHubEntries } from "@/lib/exam-qualification-hub-data";
 import { getPublishedQualificationGroups } from "@/lib/qualifications/published-groups";
-import { qualificationGroupPath } from "@/lib/qualifications/groups";
+import { QUALIFICATION_GROUPS, qualificationGroupPath } from "@/lib/qualifications/groups";
+import { EXAM_CODE_ALIASES } from "@/lib/questions/exam-aliases";
 
 // Build date (YYYY-MM-DD). Auto-advances every deploy, so genuinely static
 // pages no longer carry a hand-maintained literal that goes stale (E-5).
@@ -173,10 +174,20 @@ function getBookRoutes(): UrlEntry[] {
   return out;
 }
 
+// Paths next.config.ts redirects elsewhere: an alias code or a group slug that
+// is not itself a member exam. A sitemap must list only final canonical URLs.
+const REDIRECTED_EXAM_SEGMENTS = new Set<string>([
+  ...Object.keys(EXAM_CODE_ALIASES),
+  ...QUALIFICATION_GROUPS.filter((group) => !Object.hasOwn(group.members, group.slug)).map((group) => group.slug),
+]);
+
 function getExamHubRoutes(): UrlEntry[] {
   const entries: UrlEntry[] = [];
   for (const exam of getAvailableExams()) {
+    if (REDIRECTED_EXAM_SEGMENTS.has(exam)) continue;
     const questions = getQuestionsByExamStrict(exam);
+    // The hub renders an empty list when no question is practice-ready.
+    if (questions.length === 0) continue;
     entries.push({
       url: `${SITE_BASE_URL}/${exam}`,
       lastModified: CONTENT_LAST_UPDATED,
