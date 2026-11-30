@@ -12,7 +12,7 @@ import { CAFE_POSE_FILES } from "@/lib/home/study-room-cafe-mascots";
 import { groupHomeDirectory } from "@/lib/home/grouped-directory";
 import { buildOrgNode, buildWebsiteNode } from "@/lib/seo/structured-data";
 import styles from "./HomePage.module.css";
-import { AppStorePromo } from "@/components/app-store/AppStorePromo";
+import { HomeAppPromo } from "@/components/app-store/HomeAppPromo";
 
 const title = "資格の公開過去問と学習用解説 — 過去問AI";
 const description = "IPA・FP・電気・医療・福祉・不動産・安全衛生等の資格の公開過去問を無料で学習。資格と実施回から問題を選び、公式出典・正答と学習用解説を確認して演習・復習を進められます。";
@@ -44,7 +44,7 @@ export default async function HomePage() {
       }>
         <HomeStudyRoom poseFiles={CAFE_POSE_FILES} />
       </HomePace>
-      <AppStorePromo className="print:hidden mt-4" />
+      <HomeAppPromo className="print:hidden mt-4" />
     </main>
   );
 }

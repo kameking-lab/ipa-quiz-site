@@ -2,19 +2,19 @@ import { readFileSync } from "node:fs";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
 
-function promoPlacement(path: string) {
+function promoPlacement(path: string, component = "AppStorePromo") {
   const source = ts.createSourceFile(path, readFileSync(path, "utf8"), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
   const promos: ts.JsxSelfClosingElement[] = [];
   function visit(node: ts.Node) {
-    if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(source) === "AppStorePromo") promos.push(node);
+    if (ts.isJsxSelfClosingElement(node) && node.tagName.getText(source) === component) promos.push(node);
     ts.forEachChild(node, visit);
   }
   visit(source);
   expect(source.statements.some(node => ts.isImportDeclaration(node)
-    && node.moduleSpecifier.getText(source) === '"@/components/app-store/AppStorePromo"')).toBe(true);
+    && node.moduleSpecifier.getText(source) === `"@/components/app-store/${component}"`)).toBe(true);
   expect(promos).toHaveLength(1);
   const promo = promos[0];
-  // Each surface adds only the shared badge, with print suppression and no copy.
+  // Each surface uses its shared promo, with print suppression and no extra copy.
   expect(promo.attributes.properties).toHaveLength(1);
   const className = promo.attributes.properties[0];
   expect(ts.isJsxAttribute(className) && className.name.getText(source) === "className"
@@ -31,10 +31,10 @@ describe("App Store badge placement", () => {
     expect(parent.getText(source).indexOf("</HomeFooterNavigation>")).toBeLessThan(parent.getText(source).indexOf("<AppStorePromo"));
   });
 
-  it("shows the home badge below the qualification directory for first and return visits", () => {
-    const { source, parent } = promoPlacement("app/page.tsx");
+  it("places the device-aware home promo below the directory for first and return visits", () => {
+    const { source, parent } = promoPlacement("app/page.tsx", "HomeAppPromo");
     expect(ts.isJsxElement(parent) && parent.openingElement.tagName.getText(source)).toBe("main");
-    expect(parent.getText(source).indexOf("</HomePace>")).toBeLessThan(parent.getText(source).indexOf("<AppStorePromo"));
+    expect(parent.getText(source).indexOf("</HomePace>")).toBeLessThan(parent.getText(source).indexOf("<HomeAppPromo"));
   });
 
   it("places the question badge at the end of the explanation, after the source", () => {
