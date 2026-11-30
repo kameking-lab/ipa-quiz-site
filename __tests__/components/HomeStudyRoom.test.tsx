@@ -25,7 +25,9 @@ it("shows one chip per qualification, in descending order, with one dog per lear
   expect(chips.map(chip => chip.textContent)).toEqual(["1級土木施工管理10人", "2級土木施工管理2人"]);
   expect(screen.getAllByTestId("home-study-room-seat")).toHaveLength(12);
   expect(room.querySelectorAll('[data-studying-now="true"]')).toHaveLength(3);
-  expect(room.querySelector('[data-exam="civil1"][data-studying-now="true"] img')).toHaveAttribute("src", expect.stringContaining("civil1-study"));
+  const studyingSeat = room.querySelector('[data-exam="civil1"][data-studying-now="true"]');
+  expect(["study", "book"]).toContain(studyingSeat?.getAttribute("data-pose"));
+  expect(studyingSeat?.querySelector("img")).toHaveAttribute("src", expect.stringContaining("civil1"));
   expect(room.querySelector('[data-exam="civil1"][data-studying-now="false"] img')).toBeInTheDocument();
 });
 

@@ -38,7 +38,7 @@ describe("保存版から復元した公開問題", () => {
     expect(q).toBeDefined();
     if (!q) return;
     const html = renderToStaticMarkup(createElement(AiTransparencyDisclaimer, { question: q }));
-    expect(html).toContain("公式PDF（保存版）");
+    expect(html).toContain("公式問題PDF（保存版）");
     expect(html).toContain(q.sourceArchiveUrl);
     expect(html).toContain("公式正答PDF（保存版）");
     expect(html).toContain(q.sourceAnswerArchiveUrl);

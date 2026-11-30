@@ -11,7 +11,8 @@
  */
 
 import type { ExamCode } from "@/lib/questions/types";
-import { EXAM_LABELS } from "@/lib/utils";
+import { EXAM_LABELS, examLabel } from "@/lib/utils";
+import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 
 export interface ExamNameEntry {
   /** 正式名称（末尾の「試験」は含めない） */
@@ -95,20 +96,25 @@ function isSameOrAfter(
   return seasonRank(target.season) >= seasonRank(threshold.season);
 }
 
+/** Current name used by the public exam, edition and topic routes. */
+export function publicExamLabel(exam: ExamCode): string {
+  return EXAM_LABELS[exam] ?? getQualificationByExamCode(exam)?.shortName ?? examLabel(exam);
+}
+
 /**
  * 指定の試験区分・年度・期における当時の正式名称を返す。
- * 該当する履歴エントリが無い場合は `EXAM_LABELS` の現行名称にフォールバックする。
+ * 該当する履歴エントリが無い場合は 現行名称にフォールバックする。
  */
 export function examLabelAt(exam: ExamCode, year: number, season: string): string {
   const history = EXAM_NAME_HISTORY[exam];
-  if (!history || history.length === 0) return EXAM_LABELS[exam] ?? exam.toUpperCase();
+  if (!history || history.length === 0) return publicExamLabel(exam);
 
   const target = { year, season };
   let match: ExamNameEntry | undefined;
   for (const entry of history) {
     if (isSameOrAfter(target, entry.from)) match = entry;
   }
-  return match?.label ?? EXAM_LABELS[exam] ?? exam.toUpperCase();
+  return match?.label ?? publicExamLabel(exam);
 }
 
 /**

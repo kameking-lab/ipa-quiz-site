@@ -39,6 +39,7 @@ test("IPA index fallback is not described as a PDF", async ({ request }) => {
   expect(response.ok()).toBe(true);
   const html = await response.text();
   const renderedText = html.replace(/<!--[\s\S]*?-->/g, "");
-  expect(renderedText).toContain("公式問題の公開ページ（IPA公式の過去問一覧）");
-  expect(renderedText).not.toContain("公式問題PDF（IPA公式の過去問一覧）");
+  const ipaIndex = renderedText.match(/<a\b[^>]*href="https:\/\/www\.ipa\.go\.jp\/shiken\/mondai-kaiotu\/"[^>]*>([\s\S]*?)<\/a>/g) ?? [];
+  expect(ipaIndex.join("\n")).toContain(">IPA公式の過去問一覧");
+  expect(ipaIndex.join("\n")).not.toContain("PDF");
 });

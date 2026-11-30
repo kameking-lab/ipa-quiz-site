@@ -8,11 +8,17 @@ const IROHA_CHOICE_KEYS: readonly ChoiceKey[] = ["ア", "イ", "ウ", "エ", "�
 const IROHA_LABELS = ["イ", "ロ", "ハ", "ニ", "ホ", "ヘ", "ト", "チ", "リ", "ヌ", "ル", "ヲ", "ワ", "カ", "ヨ"] as const;
 
 export function questionNumberLabel(q: Pick<Question, "qNumber" | "part" | "nativeB" | "officialQuestionLabel">): string {
-  // Callers add the 問 prefix; keep this helper limited to the printed number.
   if (q.officialQuestionLabel) return q.officialQuestionLabel.replace(/^問題/, "");
   // A response-format label is not a printed question number (行政書士41〜43).
   if (q.nativeB?.officialLabel && !/^多肢選択式[（(]/.test(q.nativeB.officialLabel)) return q.nativeB.officialLabel;
   return `${q.qNumber}${q.part ? `(${q.part})` : ""}`;
+}
+
+export function questionDisplayNumber(q: Parameters<typeof questionNumberLabel>[0]): string {
+  const printed = questionNumberLabel(q).trim()
+    .replace(/^問(?=問)/u, "")
+    .replace(/^((?:普通|ビジネス)計算) ([A-Z]) \2/u, "$1 $2");
+  return /^\d/u.test(printed) ? `問${printed}` : printed;
 }
 
 /** 公式問題が選択肢を算用数字 1〜5 で示す試験。表示も原本の番号に合わせる。 */

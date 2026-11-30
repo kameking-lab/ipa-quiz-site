@@ -518,69 +518,49 @@ export function examLabel(exam: string): string {
 
 }
 
+const SEASON_LABELS: Readonly<Record<string, string>> = {
+    annual: "",
+    spring: "春期",
+    autumn: "秋期",
+    cbt: "CBT",
+    published: "公表問題",
+    first: "上期",
+    second: "下期",
+    early: "前期",
+    late: "後期",
+    primary: "一次試験",
+    round1: "第I回",
+    round2: "第II回",
+    round3: "第III回",
+    round4: "第IV回",
+    session1: "第1回",
+    session2: "第2回",
+    session3: "第3回",
+    tokyo: "東京",
+    kansai: "関西",
+    "hokkaido-tohoku": "北海道・東北",
+    "kitakanto-koshinetsu": "北関東・甲信越",
+    "tokai-hokuriku": "東海・北陸",
+    "chugoku-shikoku": "中国・四国",
+    "kyushu-okinawa": "九州・沖縄",
+};
+
+const MONTH_SEASONS = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+];
+
 export function seasonLabel(season: string): string {
-    if (season === "round1")
-        return "第I回";
-    if (season === "round2")
-        return "第II回";
-    if (season === "spring")
-        return "春期";
-    if (season === "autumn")
-        return "秋期";
-    if (season === "cbt")
-        return "CBT";
-    if (season === "published")
-        return "公表問題";
-    if (season === "first")
-        return "上期";
-    if (season === "early")
-        return "前期";
-    if (season === "second")
-        return "下期";
-    if (season === "may")
-        return "5月試験";
-    if (season === "september")
-        return "9月試験";
-    if (season === "january")
-        return "1月試験";
-    if (season === "february")
-        return "2月試験";
-    if (season === "june")
-        return "6月試験";
-    if (season === "november")
-        return "11月試験";
-    if (season === "october")
-        return "10月試験";
-    if (season === "late")
-        return "後期";
-    if (season === "annual")
-        return "";
-    if (season === "july")
-        return "7月試験";
-    if (season === "august")
-        return "8月試験";
-    if (season === "march")
-        return "3月試験";
-    if (season === "primary")
-        return "一次試験";
-    if (season === "kansai")
-        return "年1回";
-    return season;
+    const month = MONTH_SEASONS.indexOf(season);
+    if (month !== -1) return `${month + 1}月試験`;
+    return SEASON_LABELS[season] ?? season;
 }
 
 export function formatYearSeason(year: number, season: string): string {
-    if (["may", "september", "january", "february", "june", "august", "march", "october", "november", "december"].includes(season))
-        return `${year}年${seasonLabel(season)}`;
-    if (season === "published")
-
-        return `${year}年公表問題`;
-    if (season === "round1" || season === "round2" || season === "round3")
-        return `令和${year - 2018}年試験 ${seasonLabel(season)}`;
+    const label = seasonLabel(season);
+    if (MONTH_SEASONS.includes(season) || season === "published") return `${year}年${label}`;
     const reiwa = year - 2018;
-    const era = reiwa >= 1 ? `令和${reiwa}年度` : `${year}年度`;
-    // 年1回の国家試験（介護福祉士等）は年度だけで回を特定する。
-    if (season === "annual" || season === "kansai")
-
-        return era;
-    return `${era} ${seasonLabel(season)}`;
+    const yearLabel = reiwa >= 1 ? `令和${reiwa}年` : `${year}年`;
+    if (season.startsWith("round")) return `${yearLabel}試験 ${label}`;
+    return label ? `${yearLabel}度 ${label}` : `${yearLabel}度`;
 }

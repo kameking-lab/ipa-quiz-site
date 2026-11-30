@@ -11,7 +11,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, Clock, Code2, PenLine, TrendingUp } from "lucide-react";
 
 import type { ExamCode } from "@/lib/questions/types";
-import { examLabel } from "@/lib/utils";
+import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { SITE_BASE_URL, SITE_NAME } from "@/lib/seo/config";
 import { ORG_ID, buildOrgNode } from "@/lib/seo/structured-data";
 import { EXAM_STATS } from "@/lib/seo/exam-stats";

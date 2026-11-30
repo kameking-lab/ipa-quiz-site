@@ -1,5 +1,5 @@
 import type { ExamCode } from "@/lib/questions/types";
-import { examLabel } from "@/lib/utils";
+import { publicExamLabel as examLabel } from "@/lib/exam-naming/history";
 import { getQualificationByExamCode } from "@/lib/qualifications/catalog";
 import { PLAN_OFFER } from "@/lib/billing/plan-offer";
 import { examMetaDescription, getQuestionsByExamStrict } from "@/lib/seo/exam-meta";

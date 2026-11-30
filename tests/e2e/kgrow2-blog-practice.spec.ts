@@ -27,7 +27,7 @@ for (const slug of ["ipa-shiken-fukusuu-kubun-juken", "koudo-gozen1-taisaku", "n
     await expect(practice.getByRole("status")).toContainText("正解");
     await expect(practice.getByRole("status")).toBeInViewport();
     await page.screenshot({ path: testInfo.outputPath("answer-360.png") });
-    await expect(practice.getByRole("link", { name: /原典PDF/ })).toHaveAttribute("href", /ipa\.go\.jp/);
+    await expect(practice.getByRole("link", { name: "公式問題PDF" })).toHaveAttribute("href", /^https:\/\/www\.ipa\.go\.jp\/shiken\/mondai-kaiotu\/[^?#]+\.pdf$/);
     const continuation = practice.getByRole("link", { name: "同じ分野の演習を続ける" });
     const href = (await continuation.getAttribute("href"))!;
     const params = new URL(href, "http://local").searchParams;

@@ -2,6 +2,9 @@ import { describe, expect, it } from "vitest";
 
 import { generateMetadata } from "@/app/q/[exam]/[yearSeason]/[section]/[qnum]/page";
 import { ALL_QUESTIONS } from "@/data/questions";
+import sharedFigureSources from "@/data/questions/shared-ipa-figure-sources.json";
+import { getQuestionsForExam } from "@/lib/questions/get-questions";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import type { Question } from "@/lib/questions/types";
 import {
   getQuestionCanonicalRepresentative,
@@ -37,6 +40,30 @@ function q(overrides: Partial<Question>): Question {
 }
 
 describe("morning-I canonical representative", () => {
+  it("restores figures only for matching common morning-I questions and keeps the canonical source", async () => {
+    const byId = new Map(ALL_QUESTIONS.map(question => [question.id, question]));
+    const sitemapIds = new Set(getSitemapQuestions().map(q => q.id));
+    for (const [id, sourceId] of Object.entries(sharedFigureSources)) {
+      const question = byId.get(id)!;
+      const source = byId.get(sourceId)!;
+      expect(question, id).toMatchObject({
+        year: source.year, season: source.season, session: "am1", qNumber: source.qNumber,
+        question: source.question, choices: source.choices, answer: source.answer,
+        imageUrls: source.imageUrls, sharedFigureSourceId: sourceId,
+      });
+      expect(isPracticeReadyQuestion(question), id).toBe(true);
+      const representative = getQuestionCanonicalRepresentative(ALL_QUESTIONS, question);
+      expect(representative.sharedFigureSourceId, id).toBeUndefined();
+      expect(sitemapIds.has(representative.id), id).toBe(true);
+      expect(sitemapIds.has(question.id), id).toBe(false);
+    }
+    const lazy = await getQuestionsForExam("nw");
+    expect(lazy.find(q => q.id === "nw-2009a-am1-q8")?.sharedFigureSourceId).toBe("sc-2009a-am1-q8");
+    const missing = findQuestionByRoute(ALL_QUESTIONS, { exam: "ip", yearSeason: "2014-autumn", section: "am", qnum: "q92" })!;
+    expect(isPracticeReadyQuestion(missing)).toBe(false);
+    expect(missing.imageUrls).toBeUndefined();
+  });
+
   it("treats absent and empty image lists as equivalent but preserves real image differences", () => {
     const sc = q({ imageUrls: [] });
     const pm = q({ id: "pm-no-images", exam: "pm" });

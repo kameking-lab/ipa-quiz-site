@@ -7,7 +7,7 @@ import { QuestionCard } from "@/components/quiz/QuestionCard";
 import { ChoiceButton } from "@/components/quiz/ChoiceButton";
 import { Button } from "@/components/ui/button";
 import { questionPagePath } from "@/lib/seo/question-url";
-import { getSafePdfUrl, ipaSourceLabel } from "@/lib/exam-config";
+import { questionSourceLinks } from "@/lib/questions/source-link";
 import { isAcceptedAnswer } from "@/lib/questions/answers";
 import { createHistoryStore } from "@/lib/storage/history";
 import { readSettings } from "@/lib/storage/settings";
@@ -23,7 +23,7 @@ export function BlogPractice({ question, reason, continueHref, slug, explanation
   const resultRef = useRef<HTMLDivElement>(null);
   const submitted = useRef(false);
   const correct = selected !== null && isAcceptedAnswer(question.answer, selected);
-  const sourceUrl = getSafePdfUrl(question.sourceArchiveUrl ?? question.sourcePdfUrl);
+  const source = selected !== null ? questionSourceLinks(question).question : undefined;
   function answer(key: ChoiceKey) {
     if (submitted.current) return;
     submitted.current = true;
@@ -55,9 +55,9 @@ export function BlogPractice({ question, reason, continueHref, slug, explanation
         <div ref={resultRef} tabIndex={-1} aria-label="チャレンジの解答結果" className="mt-4 scroll-mt-24 rounded-xl border border-border bg-background p-4 outline-none focus-visible:ring-2 focus-visible:ring-sky-500">
           <p role="status" className="font-bold">{correct ? "正解です" : `不正解です。正解は${question.answer}です`}</p>
           {explanation}
-          <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm underline">
-            {question.sourceArchiveUrl ? "公式PDF（保存版）" : `${ipaSourceLabel(question.sourcePdfUrl, "question")}（原典PDF）`}
-          </a>
+          {source && <a href={source.href} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center text-sm underline">
+            {source.label}
+          </a>}
           <div className="mt-3 flex flex-col gap-2 sm:flex-row">
             <Button asChild variant="primary" className="min-h-12"><Link href={continueHref} onClick={() => posthogCapture("blog_practice_continued", { slug, exam: question.exam })}>同じ分野の演習を続ける</Link></Button>
             <Button asChild variant="outline" className="min-h-12"><Link href={questionPagePath(question)}>問題の詳細・誤り報告</Link></Button>
