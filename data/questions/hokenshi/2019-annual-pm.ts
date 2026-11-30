@@ -17,15 +17,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "住民主体の組織"
     ],
     "difficulty": 3,
-    "question": "住民主体の組織（午後 問1）",
+    "question": "住民が主体となって設立する組織はどれか。",
     "explanation": "特定非営利活動法人では、住民が共通の課題を解決するために組織を立ち上げ、主体となって活動できる。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/q01.webp"
-    ],
-    "imageAltTexts": [
-      "第106回保健師国家試験 午後 問1の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=7",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問1。",
@@ -37,10 +31,10 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
     "lastUpdated": "2026-11-19",
     "type": "multiple-choice",
     "choices": {
-      "ア": "原本の選択肢 1",
-      "イ": "原本の選択肢 2",
-      "ウ": "原本の選択肢 3",
-      "エ": "原本の選択肢 4"
+      "ア": "児童委員の連絡会",
+      "イ": "母子保健推進員会",
+      "ウ": "公募委員による健康増進計画協議会",
+      "エ": "障害者支援のための特定非営利活動法人"
     },
     "answer": "エ",
     "choiceExplanations": {
@@ -67,15 +61,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "関係機関の連携"
     ],
     "difficulty": 3,
-    "question": "関係機関の連携（午後 問2）",
+    "question": "地域における関係機関の連携を促すために最も有効なアプローチはどれか。",
     "explanation": "地域ケア会議では複数の機関が情報を共有し、地域の課題や個別事例への支援を分担できる。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/q02.webp"
-    ],
-    "imageAltTexts": [
-      "第106回保健師国家試験 午後 問2の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=7",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問2。",
@@ -87,10 +75,10 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
     "lastUpdated": "2026-11-19",
     "type": "multiple-choice",
     "choices": {
-      "ア": "原本の選択肢 1",
-      "イ": "原本の選択肢 2",
-      "ウ": "原本の選択肢 3",
-      "エ": "原本の選択肢 4"
+      "ア": "患者会の設立支援",
+      "イ": "議会へのロビー活動",
+      "ウ": "地域ケア会議の設定",
+      "エ": "ボランティアの育成"
     },
     "answer": "ウ",
     "choiceExplanations": {
@@ -770,15 +758,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "陽性反応的中度"
     ],
     "difficulty": 3,
-    "question": "陽性反応的中度（午後 問16）",
+    "question": "陽性反応的中度が上昇する理由で適切なのはどれか。",
     "explanation": "陽性反応的中度は検査陽性者のうち実際に疾病のある人の割合。検査の感度・特異度が同じなら有病率が上がると高くなる。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/q16.webp"
-    ],
-    "imageAltTexts": [
-      "第106回保健師国家試験 午後 問16の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=13",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問16。",
@@ -790,10 +772,10 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
     "lastUpdated": "2026-11-19",
     "type": "multiple-choice",
     "choices": {
-      "ア": "原本の選択肢 1",
-      "イ": "原本の選択肢 2",
-      "ウ": "原本の選択肢 3",
-      "エ": "原本の選択肢 4"
+      "ア": "疾患の治療法が進歩した。",
+      "イ": "疾患の有病率が上昇した。",
+      "ウ": "検査を受けた人数が増加した。",
+      "エ": "検査の感度は変わらず特異度が低下した。"
     },
     "answer": "イ",
     "choiceExplanations": {
@@ -1286,15 +1268,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "症例対照研究"
     ],
     "difficulty": 3,
-    "question": "症例対照研究（午後 問26）",
+    "question": "症例対照研究で正しいのはどれか。",
     "explanation": "症例対照研究は病気の有無で対象を分け、過去の曝露を比較する。得られた曝露のオッズ比から関連を評価する。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/q26.webp"
-    ],
-    "imageAltTexts": [
-      "第106回保健師国家試験 午後 問26の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=16",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問26。",
@@ -1306,11 +1282,11 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
     "lastUpdated": "2026-11-19",
     "type": "multiple-choice",
     "choices": {
-      "ア": "原本の選択肢 1",
-      "イ": "原本の選択肢 2",
-      "ウ": "原本の選択肢 3",
-      "エ": "原本の選択肢 4",
-      "オ": "原本の選択肢 5"
+      "ア": "寄与危険の近似値を推定できる。",
+      "イ": "研究対象とする疾病が治癒した者を対照群とする。",
+      "ウ": "症例群と対照群の過去の要因曝露状況を比較する。",
+      "エ": "症例群と対照群を追跡調査して死亡率を比較する。",
+      "オ": "症例群に試験薬、対照群に偽薬〈プラセボ〉を投与する。"
     },
     "answer": "ウ",
     "choiceExplanations": {
@@ -1338,15 +1314,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "割合の差の検定"
     ],
     "difficulty": 3,
-    "question": "割合の差の検定（午後 問27）",
+    "question": "割合の差の検定に用いるのはどれか。",
     "explanation": "分割表の実測度数と、群間で割合が等しいとした場合の期待度数を比較するカイ二乗検定を用いる。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/q27.webp"
-    ],
-    "imageAltTexts": [
-      "第106回保健師国家試験 午後 問27の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=16",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問27。",
@@ -1358,11 +1328,11 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
     "lastUpdated": "2026-11-19",
     "type": "multiple-choice",
     "choices": {
-      "ア": "原本の選択肢 1",
-      "イ": "原本の選択肢 2",
-      "ウ": "原本の選択肢 3",
-      "エ": "原本の選択肢 4",
-      "オ": "原本の選択肢 5"
+      "ア": "t 検定",
+      "イ": "回帰分析",
+      "ウ": "一元配置分散分析",
+      "エ": "χ²〈カイ2乗〉検定",
+      "オ": "Wilcoxon〈ウィルコクソン〉の順位和検定"
     },
     "answer": "エ",
     "choiceExplanations": {
@@ -1390,15 +1360,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "標準化死亡比"
     ],
     "difficulty": 3,
-    "question": "標準化死亡比（午後 問28）",
+    "question": "標準化死亡比〈SMR〉で正しいのはどれか。",
     "explanation": "標準化死亡比は観察死亡数を期待死亡数で割る。期待死亡数は観察集団の年齢階級別人口に基準集団の年齢階級別死亡率を当てはめて求める。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/q28.webp"
-    ],
-    "imageAltTexts": [
-      "第106回保健師国家試験 午後 問28の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=17",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問28。",
@@ -1410,11 +1374,11 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
     "lastUpdated": "2026-11-19",
     "type": "multiple-choice",
     "choices": {
-      "ア": "原本の選択肢 1",
-      "イ": "原本の選択肢 2",
-      "ウ": "原本の選択肢 3",
-      "エ": "原本の選択肢 4",
-      "オ": "原本の選択肢 5"
+      "ア": "人口の大きな集団ほど高くなる。",
+      "イ": "高齢化率の高い集団ほど高くなる。",
+      "ウ": "昭和60年モデル人口を基準人口として用いる。",
+      "エ": "計算には観察集団の年齢階級別人口が必要である。",
+      "オ": "直接法による年齢調整死亡率の計算過程で得られる。"
     },
     "answer": "エ",
     "choiceExplanations": {
@@ -1782,15 +1746,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "医療計画の5疾病"
     ],
     "difficulty": 3,
-    "question": "医療計画の5疾病（午後 問35）",
+    "question": "医療法に基づき都道府県が定める医療計画における5疾病に含まれるのはどれか。2つ選べ。",
     "explanation": "医療法施行規則で定める5疾病は、がん、脳卒中、心筋梗塞等の心血管疾患、糖尿病、精神疾患。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/q35.webp"
-    ],
-    "imageAltTexts": [
-      "第106回保健師国家試験 午後 問35の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=19",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問35。",
@@ -1803,11 +1761,11 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
     "lastUpdated": "2026-11-19",
     "type": "multiple-choice",
     "choices": {
-      "ア": "原本の選択肢 1",
-      "イ": "原本の選択肢 2",
-      "ウ": "原本の選択肢 3",
-      "エ": "原本の選択肢 4",
-      "オ": "原本の選択肢 5"
+      "ア": "がん",
+      "イ": "結核",
+      "ウ": "脳卒中",
+      "エ": "慢性肝炎",
+      "オ": "気管支喘息"
     },
     "answer": [
       "ア",
@@ -2422,17 +2380,9 @@ export const HOKENSHI_2019_PM_QUESTIONS: Question[] = [
       "相対危険の計算"
     ],
     "difficulty": 3,
-    "question": "相対危険の計算（午後 問47）",
+    "question": "次の文を読み45～47の問いに答えよ。\n肥満者に対する新規の糖尿病発症予防プログラムを立案し、従来のプログラムと比較して新規のプログラムの効果を評価することとした。特定健康診査の受診者で糖尿病ではないことが確認できた肥満者200人を、従来のプログラム群と新規のプログラム群にそれぞれ100人ずつ登録してプログラムを実施し、その後3年間の新規の糖尿病発症の有無を確認することとした。\n\nそれぞれのプログラムを実施し、その後3年間の新規の糖尿病発症の有無を確認した。結果を以下に示す。\n\n結果\n\n| 3年間の新規の糖尿病発症の有無 | 新規のプログラム群（人） | 既存のプログラム群（人） |\n| --- | --- | --- |\n| あり | 20 | 25 |\n| なし | 80 | 75 |\n\n新規のプログラム群の既存のプログラム群に対する新規の糖尿病発症の相対危険を求めよ。\nただし、小数点以下第2位を四捨五入すること。\n解答：①.②",
     "explanation": "新規プログラム群の発症割合は20/100、従来群では25/100。相対危険は (20/100) ÷ (25/100) = 0.8。公式正答値表の「08」は答案欄の二桁に対応する。",
-    "hasImage": true,
-    "imageUrls": [
-      "/questions/hokenshi/2019-annual-pm/common-45.webp",
-      "/questions/hokenshi/2019-annual-pm/q47.webp"
-    ],
-    "imageAltTexts": [
-      "問45からの共通事例（公式問題）",
-      "第106回保健師国家試験 午後 問47の公式本文・図表・選択肢"
-    ],
+    "hasImage": false,
     "sourcePdfUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03b_01.pdf#page=27",
     "sourceAnswerUrl": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp200414-03seitou.pdf",
     "sourceAttribution": "出典：厚生労働省 第106回保健師国家試験 午後 問47。",
