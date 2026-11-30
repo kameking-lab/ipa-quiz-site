@@ -78,9 +78,42 @@ describe("daily study-room café", () => {
       .every(occupant => occupant.active)).toBe(true);
   });
 
+  it("puts every dog that is not studying right now to sleep at bedtime and keeps the learners studying", () => {
+    const sleeping = ["nap", "sleep", "sleep-belly"];
+    for (let day = start; day < start + 8; day++) {
+      const occupants = cafeOccupants(learners, day, files, true, true);
+      expect(occupants).toHaveLength(12);
+      expect(occupants.filter(occupant => occupant.active).map(occupant => occupant.mascot.pose)).toEqual(["study", "study", "study"]);
+      expect(occupants.filter(occupant => occupant.active).every(occupant => occupant.mascot.src.includes("-study.webp"))).toBe(true);
+      for (const { active, mascot, seat } of occupants.filter(occupant => !occupant.active)) {
+        expect(sleeping).toContain(mascot.pose);
+        // A free desk spot shows its dog dozing over the desk instead of a dog lying beside nothing.
+        if (seat.poses.includes("study")) expect(mascot).toMatchObject({ pose: "nap", src: expect.stringContaining("-nap.webp") });
+        expect(active).toBe(false);
+      }
+      expect(cafeOccupants(learners, day, files, false, true).every(occupant => sleeping.includes(occupant.mascot.pose))).toBe(true);
+      const everyone = cafeOccupants(learners.map(learner => ({ ...learner, active: true })), day, files, true, true);
+      expect(everyone.every(occupant => occupant.mascot.pose === "study")).toBe(true);
+      // Bedtime changes the poses and who sits where, never the spots in the room.
+      expect(new Set(occupants.map(occupant => occupant.seat.id)))
+        .toEqual(new Set(cafeOccupants(learners, day, files, true).map(occupant => occupant.seat.id)));
+    }
+  });
+
+  it("keeps the daytime poses unchanged outside bedtime", () => {
+    for (let day = start; day < start + 8; day++) {
+      expect(cafeOccupants(learners, day, files, true, false)).toEqual(cafeOccupants(learners, day, files, true));
+      const desks = cafeOccupants(learners, day, files, true).filter(occupant => occupant.seat.poses.includes("study"));
+      expect(desks.every(({ mascot }) => ["study", "book", "stretch"].includes(mascot.pose))).toBe(true);
+    }
+  });
+
   it("keeps the illustrated silhouettes inside the room and the upper half of each dog visible", async () => {
-    for (let day = start; day < start + 16; day++) {
-      const occupants = cafeOccupants(learners, day, files, true);
+    const studyingAll = learners.map(learner => ({ ...learner, active: true }));
+    for (let day = start; day < start + 16; day++) for (const occupants of [
+      cafeOccupants(learners, day, files, true), cafeOccupants(learners, day, files, true, true),
+      cafeOccupants(studyingAll, day, files, true, true),
+    ]) {
       const foreground = new Set<number>();
       for (const occupant of occupants.sort((a, b) => b.seat.floor - a.seat.floor)) {
         const { pixels, upper } = await silhouette(occupant);

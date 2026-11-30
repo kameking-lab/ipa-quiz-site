@@ -3,7 +3,8 @@
   --hero-gap: .5rem;
   --plan-calendar: 8rem;
   --plan-intro: calc(2.75rem + var(--plan-calendar));
-  --plan-progress: 5.5rem;
+  /* Content plus the frosted panel's vertical padding (.5rem + .75rem). */
+  --plan-progress: 6.75rem;
   --plan-actions: 5rem;
   --plan-padding: .75rem;
   --plan-space: clamp(1rem, 5vw, 2.75rem);
@@ -26,11 +27,12 @@
 }
 .stack:has([data-pace-view="post-exam"]),
 :global([data-home-study-layout="post-exam"]) .stack[data-home-state="loading"] {
-  --plan-intro: 5rem;
+  /* Today's compact page floats beside the title rows and sets the height. */
+  --plan-intro: 5.75rem;
 }
+/* An undated plan shows today's page in the calendar slot, so only the progress row collapses. */
 .stack[data-home-calendar-layout="empty"],
 :global([data-home-study-calendar="empty"]) .stack[data-home-state="loading"] {
-  --plan-intro: 2.75rem;
   --plan-progress: 0px;
 }
 
@@ -79,28 +81,79 @@
 }
 .hero :global(.p3-pace-track) { height: auto; max-block-size: 9.5rem; }
 .hero[data-pace-view="new"] :global(.p3-pace-track) { max-block-size: 8rem; }
+/* The progress chihuahua: a quick sprint to today's position, then a calm loop
+   (jog, nap, play, eat) that only runs while the track is on screen. */
+.paceRun, .paceStrip, .paceStill {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
 @media (prefers-reduced-motion: no-preference) {
-  .hero :global(.p3-track-runner[data-pace-running] image) {
-    transform-box: fill-box;
-    animation: runnerStride 320ms steps(8) infinite;
+  .hero :global(.p3-track-runner[data-pace-loop][data-pace-arrived]:not([data-pace-running])) .paceRun,
+  .hero :global(.p3-track-runner[data-pace-loop]) .paceStrip {
+    animation: runnerStride var(--pace-cycle) steps(var(--pace-frames)) infinite;
   }
+  .hero :global(.p3-track-runner[data-pace-running]) .paceRun {
+    animation: runnerStride var(--pace-sprint, 320ms) steps(var(--pace-frames, 8)) infinite;
+  }
+  .hero :global(.p3-track-runner[data-pace-loop]) .paceStill[data-pace-mood="sleep"] { animation: paceBreathe 3.6s ease-in-out infinite; }
+  .hero :global(.p3-track-runner[data-pace-loop]) .paceStill[data-pace-mood="play"] { animation: paceHop 1.5s ease-in-out infinite; }
+  .hero :global(.p3-track-runner[data-pace-loop]) .paceStill[data-pace-mood="eat"] { animation: paceNibble 1.3s ease-in-out infinite; }
 }
 @keyframes runnerStride {
   to { transform: translateX(-100%); }
 }
+@keyframes paceBreathe {
+  50% { transform: scale(1.03, .955); }
+}
+@keyframes paceHop {
+  0%, 55%, 100% { transform: translateY(0) rotate(0); }
+  25% { transform: translateY(-7%) rotate(-3deg); }
+  40% { transform: translateY(0) rotate(1deg); }
+}
+@keyframes paceNibble {
+  50% { transform: translateY(2%) rotate(-2deg); }
+}
 .hero:has(.planCard) { padding-block-end: var(--plan-space); }
+/* The plan sits directly on the seasonal scene: no card behind it. Only the lines
+   that need a quiet backdrop to stay readable get a small frosted panel. */
+.stack {
+  --p3-glass: #fffdf5c4;
+  --p3-glass-border: #ffffff8c;
+}
+:global(:is(.dark, [data-home-scene="night"])) .stack {
+  --p3-glass: #111c33bd;
+  --p3-glass-border: #ffffff26;
+}
 .planCard {
   display: grid;
   gap: var(--hero-gap);
   width: min(100%, 34rem);
   justify-self: center;
   padding: var(--plan-padding);
-  border-radius: 1.125rem;
-  background: var(--p3-event-panel, #fffdf2f2);
-  box-shadow: 0 3px 16px #172f2324;
 }
-:global(:is(.dark, [data-home-scene="night"])) .planCard { background: var(--p3-event-panel, #142a32f2); }
 .planCard > :global(.p3-event-panel) { display: flow-root; }
+.planHeader, .planCard > [data-event-panel="progress"]:not(:empty), .planCard > [data-event-panel="results"] {
+  border: 1px solid var(--p3-glass-border);
+  border-radius: 14px;
+  background: var(--p3-glass);
+  -webkit-backdrop-filter: blur(6px) saturate(1.15);
+  backdrop-filter: blur(6px) saturate(1.15);
+}
+.planHeader { display: flow-root; width: fit-content; max-width: 100%; padding: 0 .75rem 0 .5rem; }
+.planCard > [data-event-panel="progress"]:not(:empty), .planCard > [data-event-panel="results"] { padding: .5rem .75rem .75rem; }
+.planCard > [data-event-panel="actions"] .pawAction span {
+  padding: 0 .5rem;
+  border-radius: 999px;
+  background: var(--p3-glass);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+.introHead {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  column-gap: .75rem;
+}
 .planCard > [data-event-panel="intro"] { min-block-size: var(--plan-intro); }
 .planCard > [data-event-panel="progress"] { min-block-size: var(--plan-progress); }
 .planCard > [data-event-panel="actions"] { min-block-size: var(--plan-actions); }
@@ -460,6 +513,43 @@
 .calendarEstimate {
   font-size: .75rem;
 }
+.calendarCards > [data-countdown="today"]:only-child { max-inline-size: calc(50% - .375rem); }
+.todayDate { margin: 0; }
+.todayDate > time {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  min-block-size: 6.75rem;
+}
+.todayDate .calendarLabel { display: block; }
+.todayDay {
+  align-self: center;
+  padding-block-start: .125rem;
+  font-size: 2.75rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+.todayWeekday {
+  margin-inline: .5rem;
+  padding: .2rem 0 .4rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--paper-edge) 45%, var(--paper));
+  color: var(--paper-muted);
+  font-size: .8125rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.calendarPaper[data-weekday="sunday"] .todayDay { color: #b0271c; }
+.calendarPaper[data-weekday="saturday"] .todayDay { color: #1d5aa0; }
+:global(:is(.dark, [data-home-scene="night"])) .calendarPaper[data-weekday="sunday"] .todayDay { color: #ffaa9e; }
+:global(:is(.dark, [data-home-scene="night"])) .calendarPaper[data-weekday="saturday"] .todayDay { color: #a9cbff; }
+.todayCompact { inline-size: 5rem; margin-block-start: .5rem; }
+.todayCompact .todayDate > time { min-block-size: 5.5rem; }
+.todayCompact .calendarLabel { padding: .35rem .25rem .15rem; font-size: .8125rem; }
+.todayCompact .todayDay { font-size: 2.125rem; }
+.todayCompact .todayWeekday { margin-inline: .25rem; padding-block: .15rem .3rem; font-size: .75rem; }
+/* After the exam the page sits beside the qualification and the greeting. */
+.postExamToday { float: right; margin: 0 0 .25rem .75rem; }
+.todaySide { align-self: center; justify-self: start; }
 .sheet > button:last-child {
   display: flex;
   align-items: center;

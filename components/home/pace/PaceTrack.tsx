@@ -1,6 +1,7 @@
-import { useEffect, useId, useLayoutEffect, useRef, useState, type RefObject } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type RefObject } from "react";
 
 import { paceRunSprite } from "@/lib/home/pace-run";
+import { PACE_FRAME_MS, PACE_MOOD_DWELL_MS, PACE_MOODS, paceClips, paceSeed, pickPaceMood, type PaceClip, type PaceMood } from "@/lib/home/pace-anim";
 import styles from "./HomePace.module.css";
 
 export type GoalVariant = 1 | 4 | 5;
@@ -12,6 +13,8 @@ const FRAME_SIZE = 72;
 const RUNNER_SIZE = 84;
 const BOUNCE_HEIGHT = 1.25;
 const STRIDE_MS = 320;
+/** The arrival sprint shows each of the eight frames for 40ms. */
+const SPRINT_FRAME_MS = STRIDE_MS / 8;
 
 function trackX(percent: number) {
   return START_X + Math.max(0, Math.min(100, percent)) * TRACK_LENGTH / 100;
@@ -27,15 +30,114 @@ function bubbleX(center: number, width: number) {
   return left - center;
 }
 
-function RunningChihuahua({ src, frames, percent, lineY, fillRef, stopped, mastery }: {
-  src: string;
-  frames: number;
+export interface PaceMoodProps {
+  /** At least one answer today: livelier moods. */
+  studiedToday?: boolean;
+  /** Everything cleared or the exam is over: resting moods. */
+  finished?: boolean;
+  /** Keeps the choice of moods stable for the same learner and day. */
+  seed?: string;
+}
+
+/**
+ * Keeps the chihuahua gently busy once it has arrived: it jogs, naps, plays or eats,
+ * one clip at a time. CSS plays the frames; this only picks the next clip every few
+ * seconds, and stops entirely when the track is hidden, scrolled away, or the
+ * learner prefers reduced motion (the runner then shows its first frame).
+ */
+function usePaceMood(runner: RefObject<SVGGElement | null>, clips: Partial<Record<PaceMood, PaceClip>>, key: string,
+  { studiedToday = false, finished = false, seed = "" }: PaceMoodProps, firstDelay: number) {
+  const [state, setState] = useState<{ mood: PaceMood; key: string }>({ mood: "run", key });
+  const available = useMemo(() => PACE_MOODS.filter(mood => clips[mood]), [clips]);
+  useEffect(() => {
+    const dog = runner.current;
+    if (!dog || typeof window.matchMedia !== "function") return;
+    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const numericSeed = paceSeed(seed);
+    let timer = 0;
+    let step = 0;
+    let current: PaceMood = "run";
+    let inView = true;
+    let disposed = false;
+    const active = () => inView && !document.hidden && !motion.matches;
+    function show(mood: PaceMood) {
+      current = mood;
+      setState({ mood, key });
+    }
+    function schedule(delay: number) {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(advance, delay);
+    }
+    function advance() {
+      timer = 0;
+      if (!active() || !dog) return;
+      // The arrival sprint owns the runner until the dog reaches today's position.
+      if (!dog.hasAttribute("data-pace-arrived")) return schedule(800);
+      const next = pickPaceMood(available, { hour: new Date().getHours(), studiedToday, finished }, step++, numericSeed, current);
+      const clip = clips[next];
+      if (!clip || next === current) return schedule(PACE_MOOD_DWELL_MS[next]);
+      // Swap only after the next strip has decoded so the dog never blinks out.
+      const image = new Image();
+      image.src = clip.src;
+      void image.decode().catch(() => {}).then(() => {
+        if (disposed || !active()) return;
+        show(next);
+        schedule(PACE_MOOD_DWELL_MS[next]);
+      });
+    }
+    function sync() {
+      if (!dog) return;
+      if (active()) {
+        dog.setAttribute("data-pace-loop", "");
+        if (!timer) schedule(current === "run" ? firstDelay : PACE_MOOD_DWELL_MS[current]);
+        return;
+      }
+      // Nothing animates while nobody can see it, and the first frame stays put.
+      window.clearTimeout(timer);
+      timer = 0;
+      dog.removeAttribute("data-pace-loop");
+      if (current !== "run") show("run");
+    }
+    const track = dog.ownerSVGElement;
+    const observer = typeof IntersectionObserver === "undefined" || !track ? null
+      : new IntersectionObserver(([entry]) => { inView = entry.isIntersecting; sync(); });
+    if (observer && track) observer.observe(track);
+    sync();
+    document.addEventListener("visibilitychange", sync);
+    motion.addEventListener("change", sync);
+    return () => {
+      disposed = true;
+      window.clearTimeout(timer);
+      observer?.disconnect();
+      dog.removeAttribute("data-pace-loop");
+      document.removeEventListener("visibilitychange", sync);
+      motion.removeEventListener("change", sync);
+    };
+  }, [available, clips, finished, firstDelay, key, runner, seed, studiedToday]);
+  return state.key === key ? state.mood : "run";
+}
+
+function clipStyle(clip: PaceClip, frameMs: number): CSSProperties {
+  return { "--pace-frames": clip.frames, "--pace-cycle": `${clip.frames * frameMs}ms`,
+    "--pace-sprint": `${clip.frames * SPRINT_FRAME_MS}ms` } as CSSProperties;
+}
+
+/** The clips other than the run cycle, mounted only while they are the one on show. */
+function MoodImage({ clip }: { clip: PaceClip }) {
+  return <image href={clip.src} width={FRAME_SIZE * clip.frames} height={FRAME_SIZE} data-pace-mood={clip.mood}
+    className={clip.frames > 1 ? styles.paceStrip : styles.paceStill} style={clipStyle(clip, PACE_FRAME_MS[clip.mood])} />;
+}
+
+function RunningChihuahua({ clips, percent, lineY, fillRef, stopped, mastery, mood: moodProps }: {
+  clips: Partial<Record<PaceMood, PaceClip>> & { run: PaceClip };
   percent: number;
   lineY: number;
   fillRef: RefObject<SVGLineElement | null>;
   stopped?: boolean;
   mastery: string;
+  mood: PaceMoodProps;
 }) {
+  const { src, frames } = clips.run;
   const runner = useRef<SVGGElement>(null);
   const frame = useRef<SVGSVGElement>(null);
   const strip = useRef<SVGImageElement>(null);
@@ -47,6 +149,8 @@ function RunningChihuahua({ src, frames, percent, lineY, fillRef, stopped, maste
   const progress = useRef(startPercent);
   const [imageReady, setImageReady] = useState(false);
   const bubbleWidth = 12 + mastery.length * 9;
+  const mood = usePaceMood(runner, clips, String(percent), moodProps, 3_000);
+  const moodClip = mood === "run" ? undefined : clips[mood];
 
   useEffect(() => {
     if (!open) return;
@@ -94,11 +198,13 @@ function RunningChihuahua({ src, frames, percent, lineY, fillRef, stopped, maste
       request = 0;
       dog?.removeAttribute("data-pace-running");
       draw(percent, 0, 0);
+      dog?.setAttribute("data-pace-arrived", "");
     }
     if (stopped || motion.matches || document.hidden || distance === 0) {
       finish();
       return;
     }
+    dog.removeAttribute("data-pace-arrived");
     if (!imageReady) {
       draw(from, 0, 0);
       return;
@@ -142,10 +248,14 @@ function RunningChihuahua({ src, frames, percent, lineY, fillRef, stopped, maste
   }, [bubbleWidth, fillRef, frames, imageReady, percent, stopped]);
 
   const startX = trackX(startPercent);
-  return <g ref={runner} transform={`translate(${startX} 0)`} className="p3-track-runner" data-pace-sprite={frames > 4 ? "v2" : undefined}>
+  return <g ref={runner} transform={`translate(${startX} 0)`} className="p3-track-runner" data-pace-sprite={frames > 4 ? "v2" : undefined}
+    data-pace-mood-active={mood}>
     <svg ref={frame} x={runnerFrameX(startX)} y={lineY - RUNNER_SIZE + 1} width={RUNNER_SIZE} height={RUNNER_SIZE}
       viewBox={`0 0 ${FRAME_SIZE} ${FRAME_SIZE}`} className="overflow-hidden" aria-hidden="true">
-      <image ref={strip} href={src} width={FRAME_SIZE * frames} height={FRAME_SIZE} x="0" onLoad={() => setImageReady(true)} onError={() => setImageReady(true)} />
+      <image ref={strip} href={src} width={FRAME_SIZE * frames} height={FRAME_SIZE} x="0" className={styles.paceRun}
+        style={clipStyle(clips.run, PACE_FRAME_MS.run)} display={moodClip ? "none" : undefined}
+        onLoad={() => setImageReady(true)} onError={() => setImageReady(true)} />
+      {moodClip && <MoodImage key={moodClip.mood} clip={moodClip} />}
     </svg>
     <foreignObject ref={hitArea} x={runnerFrameX(startX) + 10} y={lineY - 70} width="64" height="64">
       <button type="button" className={styles.runnerButton} aria-label="チワワの進み具合"
@@ -158,11 +268,19 @@ function RunningChihuahua({ src, frames, percent, lineY, fillRef, stopped, maste
   </g>;
 }
 
-export function PaceTrack({ runArt, goalVariant, mastered, total, stopped = false }: {
-  runArt: string; goalVariant: GoalVariant; mastered: number; total: number; stopped?: boolean;
+function useClips(runArt: string) {
+  return useMemo(() => {
+    const sprite = paceRunSprite(runArt);
+    const clips = paceClips(sprite);
+    return { ...clips, run: clips.run ?? { mood: "run" as const, ...sprite } };
+  }, [runArt]);
+}
+
+export function PaceTrack({ runArt, goalVariant, mastered, total, stopped = false, mood = {} }: {
+  runArt: string; goalVariant: GoalVariant; mastered: number; total: number; stopped?: boolean; mood?: PaceMoodProps;
 }) {
   const fillRef = useRef<SVGLineElement>(null);
-  const sprite = paceRunSprite(runArt);
+  const clips = useClips(runArt);
   const percent = total ? 100 * mastered / total : 0;
   const lineY = 75;
   return <svg viewBox={`0 -26 ${TRACK_WIDTH} 127`} className="p3-pace-track block w-full" role="group" aria-label="学習の進み具合">
@@ -170,8 +288,8 @@ export function PaceTrack({ runArt, goalVariant, mastered, total, stopped = fals
     <line ref={fillRef} x1={START_X} y1={lineY} x2={trackX(percent)} y2={lineY}
       strokeWidth="8" strokeLinecap="round" className="p3-trail-progress stroke-primary" />
     <FinishArt lineY={lineY} variant={goalVariant} />
-    <RunningChihuahua key={sprite.src} {...sprite} percent={percent} lineY={lineY} fillRef={fillRef} stopped={stopped}
-      mastery={`${mastered}問 / ${total}問クリア`} />
+    <RunningChihuahua key={clips.run.src} clips={clips} percent={percent} lineY={lineY} fillRef={fillRef} stopped={stopped}
+      mastery={`${mastered}問 / ${total}問クリア`} mood={{ ...mood, finished: mood.finished || stopped || mastered >= total }} />
     <TrackLabel x={START_X} y={97}>0問</TrackLabel>
     <TrackLabel x={trackX(100)} y={97} end>{`${total}問`}</TrackLabel>
   </svg>;
@@ -203,15 +321,26 @@ function FinishArt({ lineY, variant }: { lineY: number; variant: GoalVariant }) 
   </g>;
 }
 
-/** The track before a plan exists: the chihuahua waits at the start line. */
-export function StartTrack({ runArt, goalVariant }: { runArt: string; goalVariant: GoalVariant }) {
+/** The track before a plan exists: the chihuahua waits at the start line, napping or playing now and then. */
+export function StartTrack({ runArt, goalVariant, mood = {} }: { runArt: string; goalVariant: GoalVariant; mood?: PaceMoodProps }) {
   const finish = trackX(100);
   const lineY = 73;
+  const runner = useRef<SVGGElement>(null);
+  const clips = useMemo(() => {
+    const drawn = paceClips({ src: runArt, frames: 4 });
+    return { ...drawn, run: { mood: "run" as const, src: runArt, frames: 4 } };
+  }, [runArt]);
+  const current = usePaceMood(runner, clips, runArt, mood, 8_000);
+  const moodClip = current === "run" ? undefined : clips[current];
   return <svg viewBox={`0 0 ${TRACK_WIDTH} 96`} className="p3-pace-track block w-full" role="img" aria-label="チワワがスタートで待機中">
     <Trail lineY={lineY} />
-    <svg x={START_X - FRAME_SIZE / 2} y={lineY - FRAME_SIZE + 1} width={FRAME_SIZE} height={FRAME_SIZE} className="overflow-hidden" aria-hidden="true">
-      <image href={runArt} width={FRAME_SIZE * 4} height={FRAME_SIZE} />
-    </svg>
+    <g ref={runner} className="p3-track-runner" data-pace-arrived="" data-pace-mood-active={current}>
+      <svg x={START_X - FRAME_SIZE / 2} y={lineY - FRAME_SIZE + 1} width={FRAME_SIZE} height={FRAME_SIZE} className="overflow-hidden" aria-hidden="true">
+        <image href={runArt} width={FRAME_SIZE * 4} height={FRAME_SIZE} className={styles.paceRun}
+          style={clipStyle(clips.run, PACE_FRAME_MS.run * 2)} display={moodClip ? "none" : undefined} />
+        {moodClip && <MoodImage key={moodClip.mood} clip={moodClip} />}
+      </svg>
+    </g>
     <FinishArt lineY={lineY} variant={goalVariant} />
     <TrackLabel x={START_X} y={94}>スタート</TrackLabel>
     <TrackLabel x={finish} y={94} end>ゴール</TrackLabel>

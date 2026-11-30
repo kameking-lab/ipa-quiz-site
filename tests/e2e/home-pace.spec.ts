@@ -223,11 +223,13 @@ for (const hasDate of [true, false]) {
       } else {
         const intro = page.locator('[data-event-panel="intro"]');
         await expect(page.locator("[data-home-calendar]")).toHaveCount(0);
+        // Without a countdown the calendar slot shows today's page instead of disappearing.
+        await expect(intro.locator("[data-home-today-calendar] time")).toHaveAttribute("datetime", today);
         await expect(track.getByRole("button", { name: "チワワの進み具合" })).toBeVisible();
         await expect(intro.getByRole("button", { name: "自分の受験日を設定" })).toBeVisible();
         await expect(cta).toHaveCount(0);
-        expect((await track.boundingBox())!.y).toBeLessThan(trackBefore!.y - 70);
-        expect((await room.boundingBox())!.y).toBeLessThan(roomBefore!.y - 70);
+        expect(await track.boundingBox()).toEqual(trackBefore);
+        expect((await room.boundingBox())!.y).toBeLessThan(roomBefore!.y);
       }
       const layout = await shifts.evaluate(async ({ entries, observer }) => {
         await new Promise(requestAnimationFrame);
@@ -406,6 +408,8 @@ for (const width of [390, 1280]) {
     test("post-exam: one-tap result and one next qualification", async ({ page }) => {
       await fixtures(page, { ...fixturePlan(), examDate: "2026-11-16" }, 62); await page.goto("/");
       await expect(page.locator('[data-home-state="post-exam"]')).toBeVisible();
+      // The countdown is over, so today's page stays on the scene instead.
+      await expect(page.locator("[data-home-today-calendar] time")).toHaveAttribute("datetime", today);
       const search = page.getByRole("searchbox");
       const track = page.getByRole("group", { name: "学習の進み具合" });
       await expect(search).toHaveCount(1);
