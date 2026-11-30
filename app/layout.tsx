@@ -10,6 +10,7 @@ import "./p3-landscape.css";
 import "./p3-weather.css";
 import "./p3-events.css";
 import "./p3.css";
+import "./ui-motion.css";
 import { ThemeProvider, THEME_BOOTSTRAP_SCRIPT } from "@/components/theme-provider";
 import { SiteHeader } from "@/components/SiteHeader";
 import { AccountNavigationProvider } from "@/components/account/AccountNavigation";

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import { signIn, signOut } from "next-auth/react";
+import { CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { trackEvent } from "@/lib/analytics/events";
 
@@ -51,7 +52,7 @@ export function EmailSignInForm({ callbackUrl, clearSession = false }: { callbac
         aria-live="polite"
         className="rounded-xl border border-primary/30 bg-primary-soft px-4 py-4 text-sm text-primary-soft-foreground"
       >
-        <p className="font-semibold">メールを送信しました</p>
+        <p className="flex items-center gap-2 font-semibold"><CheckCircle2 aria-hidden="true" className="k-check-draw size-5 shrink-0" />メールを送信しました</p>
         <p className="mt-1 break-all text-sm leading-relaxed">
           {email} 宛のリンクからログインしてください。迷惑メールフォルダもご確認ください。
         </p>
@@ -91,6 +92,7 @@ export function EmailSignInForm({ callbackUrl, clearSession = false }: { callbac
         disabled={loading || !email}
         className="w-full"
       >
+        {loading && <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" />}
         {loading ? "送信中..." : "ログインリンクを送信"}
       </Button>
     </form>

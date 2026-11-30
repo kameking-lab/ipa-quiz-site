@@ -33,10 +33,12 @@ interface Props {
 
 export function ScheduleTaskItem({ task, done, onToggle, exam, planId }: Props) {
   const href = studyTaskLink(task, exam, planId);
+  // Draw the tick only when the learner checks it off now, not for tasks already done on load.
+  const [justDone, setJustDone] = React.useState(false);
   const content = (
     <div
       className={cn(
-        "flex flex-1 items-start gap-2 rounded-lg px-2 py-1.5 transition",
+        "flex flex-1 items-start gap-2 rounded-lg px-2 py-1.5 transition duration-300",
         done && "opacity-60",
       )}
     >
@@ -69,13 +71,13 @@ export function ScheduleTaskItem({ task, done, onToggle, exam, planId }: Props) 
     <li className="flex items-start gap-2">
       <button
         type="button"
-        onClick={() => onToggle(!done)}
-        className="flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-primary"
+        onClick={() => { setJustDone(!done); onToggle(!done); }}
+        className="k-press flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg text-muted-foreground hover:bg-muted hover:text-primary"
         aria-label={done ? "未完了にする" : "完了にする"}
         aria-pressed={done}
       >
         {done ? (
-          <CheckCircle2 className="h-5 w-5 text-primary" aria-hidden />
+          <CheckCircle2 className={cn("h-5 w-5 text-primary", justDone && "k-check-draw")} aria-hidden />
         ) : (
           <Circle className="h-5 w-5" aria-hidden />
         )}
