@@ -30,29 +30,32 @@ const cases: QualificationCase[] = [
 ];
 
 async function followBrowseJourney(page: Page, c: QualificationCase): Promise<void> {
+  const yearPath = `/${c.exam}/${c.yearSeason}`;
   await page.goto(`/${c.exam}`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
 
-  // During hydration the year tab can briefly hold two copies of the same link; either navigates.
-  await page.locator(`a[href='/${c.exam}/${c.yearSeason}']`).first().click();
-  await expect(page).toHaveURL(new RegExp(`/${c.exam}/${c.yearSeason}$`));
+  const years = page.getByRole("region", { name: "年度別の過去問", exact: true });
+  await years.getByRole("link").and(page.locator(`a[href="${yearPath}"]`)).click();
+  // The URL commits after Next.js receives the uncached route response.
+  await expect(page).toHaveURL(yearPath, { timeout: 20_000 });
 
   await page.locator(`a[href*="question=${c.questionId}&"]`).click();
+  await expect(page).toHaveURL((url) => url.pathname === "/quiz", { timeout: 20_000 });
   const url = new URL(page.url());
-  expect(url.pathname).toBe("/quiz");
   expect(url.searchParams.get("mode")).toBe("year");
   expect(url.searchParams.get("exam")).toBe(c.exam);
   expect(url.searchParams.get("year")).toBe(c.yearSeason.slice(0, 4));
   expect(url.searchParams.get("season")).toBe("published");
   expect(url.searchParams.get("session")).toBe("gakka");
   expect(url.searchParams.get("question")).toBe(c.questionId);
-  expect(url.searchParams.get("returnTo")).toBe(`/${c.exam}/${c.yearSeason}`);
+  expect(url.searchParams.get("returnTo")).toBe(yearPath);
   await expect(page.getByText(`問${c.questionNumber}`, { exact: true })).toBeVisible();
   await expect(page.getByRole("progressbar", { name: "クイズ進捗" })).toHaveAttribute("aria-valuemax", String(c.questionCount));
 }
 
 for (const c of cases) {
   test(`${c.exam}: qualification → year/subject → answer → back/progress`, async ({ page }) => {
+    test.setTimeout(60_000);
     await followBrowseJourney(page, c);
 
     if (c.exam === "fp2") {

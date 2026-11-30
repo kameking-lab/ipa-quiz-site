@@ -15,7 +15,7 @@ test("SC wrong answer shows its reason, official evidence, and preserves the ret
   await expect(source.getByRole("link", { name: "公式正答PDF", exact: true })).toHaveAttribute("href", /2025r07h_sc_am2_ans\.pdf$/);
 
   await page.getByRole("button", { name: "モード選択に戻る" }).click();
-  await expect(page).toHaveURL(/\/sc\/2025-spring$/);
+  await expect(page).toHaveURL("/sc/2025-spring", { timeout: 20_000 });
 });
 
 test("SC recent papers expose every AM1 and AM2 question without mixing", async ({ page }) => {
