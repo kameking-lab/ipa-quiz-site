@@ -138,7 +138,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ウ、エ、オ。",
+      "say": "正解は5番。誤っているのはウ、エ、オです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "不真正不作為犯の主体は、結果を防ぐ法的な作為義務を負う者に限られます。その義務の根拠は、法令に加えて契約や先行行為などにも求められます。",
+      "say": "5番は、義務の根拠を限るウ、財産犯を除くエ、放火の意思を加えるオでした。不作為とは、必要な行動を取らないことです。結果を防ぐ義務は、法令のほか、契約やそれまでの行為からも生じます。財産を守る義務がある場面でも、不作為が犯罪になる場合があります。判例は、結果を放置した放火の事案で、既発の火力を利用する意思までは要件にしていません。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ア、イはいずれも正しい記述であり、誤っているのはウ、エ、オです。",
+      "say": "1番は、本来の不作為犯を述べたアと、義務で対象を限るイでした。条文自体が何もしないことを犯罪とする場合が、真正不作為犯です。アとイは適切です。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ウは誤りだが、イは作為義務による主体の限定機能を述べた正しい記述です。",
+      "say": "2番は、作為義務による絞り込みのイと、義務の根拠を法令だけとするウでした。イは適切ですが、ウの法令だけという限定は誤りです。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ウ、エは誤りだが、イは正しい記述であり、また誤っているオが含まれていない。",
+      "say": "3番は、イ、ウ、エでした。義務を負う人に限るイは適切で、必要な意思を増やしているオが抜けています。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ウ、エは誤りだが、オも判例の立場と異なり誤りであるから、誤っているものを全て選んだことにならない。",
+      "say": "4番は、ウとエでした。両方誤っていますが、判例が求めていない条件を加えるオも含めます。",
       "transform_codes": [
         "format"
       ],
@@ -200,7 +200,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ウ、エ、オが誤りです。不作為による財産犯も成立し得るほか、判例は不作為による放火に既発の火力を利用する意思まで要求していません。",
+      "say": "誰に何をする義務があり、その義務がどこから生じるかを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -212,15 +212,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア イ",
-      "error_span": "ア イ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ ウ",
-      "error_span": "イ ウ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -228,7 +228,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ ウ エ",
-      "error_span": "イ ウ エ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     },
@@ -236,8 +236,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ エ",
-      "error_span": "ウ エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
@@ -274,6 +274,27 @@
       "literal": "オ.",
       "meaning": "記述ラベル",
       "reading": "オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "不作為を判断するときの条件",
+      "rows": [
+        [
+          "ウ 義務の根拠",
+          "法令のほか契約や先行行為など"
+        ],
+        [
+          "エ 対象の犯罪",
+          "財産犯でも成立する場合がある"
+        ],
+        [
+          "オ 判例の意思の要件",
+          "既発の火力を利用する意思までは要しない"
+        ]
+      ]
     }
   ]
 }

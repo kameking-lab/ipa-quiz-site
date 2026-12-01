@@ -138,7 +138,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1個。",
+      "say": "正解は2番。誤っている記述はエの1個です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "窃盗罪の既遂には、財物の占有を取得することが必要です。恐喝罪も、相手が畏怖して財物を交付するまでは既遂になりません。",
+      "say": "2番は、誤りが1個という答えです。未遂とは、犯罪の実行を始めたものの、完成しなかった場合です。既遂は完成した場合です。エは保険会社をだまして保険金を得ようとする事例でした。保険会社をだます行為に着手していないので、この事例で詐欺未遂は成立しません。アは他人の物を取る行為に入り、取得まで進んでいないので窃盗未遂です。イは相手がお金を渡さなかったので恐喝未遂です。ウは現金を自分の支配に置いたので、外に出ていなくても強盗既遂です。オは居住建物が焼ける具体的な危険が生じ、焼ける結果はなかったので、現住建造物等放火未遂です。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本問で誤っている記述は1個です。",
+      "say": "罪ごとに、準備を越えて実行を始めた時点と、犯罪が完成した時点を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "０個",
-      "error_span": "０個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -188,7 +188,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "２個",
-      "error_span": "２個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -196,7 +196,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３個",
-      "error_span": "３個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -204,7 +204,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "４個",
-      "error_span": "４個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -239,6 +239,27 @@
       "literal": "A",
       "meaning": "アルファベットの読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "準備・未遂・既遂の区別",
+      "rows": [
+        [
+          "エ 詐欺",
+          "保険会社をだます行為への着手なし"
+        ],
+        [
+          "ア・イ・オ",
+          "着手したが犯罪は完成していない"
+        ],
+        [
+          "ウ 強盗",
+          "現金を自分の支配に置いて既遂"
+        ]
+      ]
     }
   ]
 }

@@ -138,7 +138,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、エ、オ。",
+      "say": "正解は3番。幇助について正しいのはイ、エ、オです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "幇助犯には、正犯が少なくとも実行に着手することが必要です。既にある犯意に基づく実行を容易にするのが幇助で、犯意を生じさせる教唆と区別します。",
+      "say": "3番は、すでにある犯罪の決意を強めるイ、実行した人が助けを知らなくてもよいエ、別の人を通じて助けるオでした。幇助は、他人の犯罪を実行しやすくすることです。初めて犯罪を決意させる行為は、教唆として区別します。助けた人の意思があり、実行がしやすくなったなら、実行した人が助けを知らない場合や、第三者を通じた場合にも幇助が認められ得ます。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アは正犯の実行着手を不要とする点で、ウは不作為による幇助を否定する点で、いずれも誤った記述です。",
+      "say": "1番は、実行する人が始めなくてもよいアと、行動しないことで幇助は成立しないとするウでした。正犯の着手は必要です。不作為が助けになる場合もあります。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イ、オは正しいが、アは幇助犯の成立に正犯の実行着手が必要であることを看過しており誤り。また、正しいエが含まれていない。",
+      "say": "2番は、ア、イ、オでした。アは着手を不要としているので誤りで、実行した人が助けを知らなくてもよいというエが抜けています。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。オは正しいが、ウは不作為による幇助を否定する点で誤り。また、正しいイ、エが含まれていない。",
+      "say": "4番は、不作為を除くウと、間接的な助けのオでした。オは適切ですが、不作為の幇助を一律に除けません。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。イ、エは正しいが、間接幇助を認めるオも正しいから、正しいものを全て選んだ組合せにならない。",
+      "say": "5番は、助言のイと、知らない場合のエでした。どちらも適切ですが、別の人を通じた間接的な助けのオも適切です。",
       "transform_codes": [
         "format"
       ],
@@ -200,7 +200,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "判例は片面的幇助と間接幇助を認めています。",
+      "say": "犯罪を新しく決意させたのか、すでにある決意と実行を助けたのかを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア ウ",
-      "error_span": "ア ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -220,8 +220,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア イ オ",
-      "error_span": "ア イ オ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -236,16 +236,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
-      "error_span": "ウ オ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ エ",
-      "error_span": "イ エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -274,6 +274,23 @@
       "literal": "オ.",
       "meaning": "記述ラベル",
       "reading": "オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "教唆と幇助",
+      "rows": [
+        [
+          "教唆",
+          "新しく犯罪を決意させる"
+        ],
+        [
+          "幇助",
+          "すでに決意した犯罪を実行しやすくする"
+        ]
+      ]
     }
   ]
 }

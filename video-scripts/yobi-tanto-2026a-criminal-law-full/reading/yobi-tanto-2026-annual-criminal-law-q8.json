@@ -138,7 +138,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。イ、オ。",
+      "say": "正解は3番。国外での幇助を述べたイと、刑が変わった場合を述べたオです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -150,7 +150,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "刑法第3条の2により、日本国外で日本国民を被害者とする一定の犯罪には、外国人にも刑法が適用されます。国内犯は構成要件に当たる事実の一部が日本国内にある場合を含みます。",
+      "say": "3番は、助けた行為が国外でも実行行為が国内なら刑法が適用されるイと、後に定められた軽い刑は使えるというオでした。国内犯は、犯罪を成り立たせる事実の一部が国内にある場合を含みます。また、後から犯罪を作ったり、重い刑を定めてさかのぼったりはできません。刑が軽くなる変更には、軽い方を使う扱いがあります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。イは正しいが、アは国民以外の者の国外犯、刑法3条の2、を看過しており誤り。",
+      "say": "1番は、国外の外国人に刑法が適用されないとするアと、幇助のイでした。日本国民が国外で一定の犯罪の被害に遭った場合は、相手が外国人でも適用される規定があります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アは刑法3条の2により殺人罪が適用され得るので誤り、エは慣習法を刑罰法規の法源に含める点で誤り。",
+      "say": "2番は、国外犯のアと、慣習法を含めたエでした。犯罪と刑罰はあらかじめ法で定める必要があり、慣習だけで処罰できません。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ウはガソリンカーを、汽車、に含めた判例に反し、エは慣習刑法を認める点で誤り。",
+      "say": "4番は、鉄道車両の解釈を述べたウと、慣習法のエでした。文言の可能な範囲で、規定の目的を踏まえて広く解釈できる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。オは正しいが、ウは許容される拡張解釈を否定する点で判例に反する。",
+      "say": "5番は、広い解釈は許されないとするウと、刑の変更のオでした。オは適切ですが、ウは常に広い解釈を否定する点が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "刑法の場所的適用と、罪刑法定主義が許す解釈の範囲を分けます。",
+      "say": "刑法がどこの出来事に適用されるかと、どの時点の刑を使うかを区別します。",
       "transform_codes": [
         "format"
       ],
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア イ",
-      "error_span": "ア イ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -221,8 +221,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア エ",
-      "error_span": "ア エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウ エ",
-      "error_span": "ウ エ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     },
@@ -245,7 +245,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウ オ",
-      "error_span": "ウ オ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-5"
     }
@@ -280,6 +280,23 @@
       "literal": "A",
       "meaning": "アルファベットの読み",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "刑法の場所と時期",
+      "rows": [
+        [
+          "場所",
+          "犯罪の成立に関わる事実の一部が国内か"
+        ],
+        [
+          "時期",
+          "後から決めた重い刑は遡って適用しない"
+        ]
+      ]
     }
   ]
 }
