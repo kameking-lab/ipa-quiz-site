@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。トラスガーダは、細長い部材を三角形に組んだ骨組構造のクレーンガーダで、トラスガーダ単独で水平力を支えることができるため補けたは不要である、という記述です。",
+      "say": "正解は1番。トラスガーダだけで水平力を支えられるため補けたが不要、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "トラスガーダは主に鉛直荷重を支える。",
+      "say": "1番のトラスガーダは、細長い部材を三角形につないだ、荷を支えるけたです。主に上下方向にかかる荷重を支えます。横向きの力に対しては、補けたなどで支える構造を考えなければなりません。2番のアイビームは断面がアイの形のけたで、補けたを設けない場合があります。3番のサドルはクレーンを走らせる車輪を持つ部分です。4番は橋形クレーンを地面から支える脚、5番は荷重を受ける骨組みの説明です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "水平力への対策として補けたを設ける。",
+      "say": "クレーンのけたは、つる荷でかかる上下の力に加え、横向きの力も支えられる構造にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,8 +147,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "トラスガーダは、細長い部材を三角形に組んだ骨組構造のクレーンガーダで、トラスガーダ単独で水平力を支えることができるため補けたは不要である",
-      "error_span": null,
+      "judgement_span": "トラスガーダ単独で水平力を支えることができるため補けたは不要",
+      "error_span": "トラスガーダ単独で水平力を支えることができるため補けたは不要",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｉビームガーダは、Ｉ形鋼を用いたクレーンガーダで、補けたを設けないことがある",
-      "error_span": "Ｉビームガーダは、Ｉ形鋼を用いたクレーンガーダで、補けたを設けないことがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "サドルは、主として天井クレーンにおいて、クレーンガーダを支え、クレーン全体を走行させる車輪を備えた構造物で、その構造は鋼板や溝形鋼を接合したボックス構造である",
-      "error_span": "サドルは、主として天井クレーンにおいて、クレーンガーダを支え、クレーン全体を走行させる車輪を備えた構造物で、その構造は鋼板や溝形鋼を接合したボックス構造である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "橋形クレーンの脚部には剛脚と揺脚があり、その構造は、一般に、ボックス構造やパイプ構造が多い",
-      "error_span": "橋形クレーンの脚部には剛脚と揺脚があり、その構造は、一般に、ボックス構造やパイプ構造が多い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "クレーンの荷をつり上げるための支持部分(機械部分を除く。)を構造部分といい、構造部分は荷重を受けて応力が発生する",
-      "error_span": "クレーンの荷をつり上げるための支持部分(機械部分を除く。)を構造部分といい、構造部分は荷重を受けて応力が発生する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -190,6 +190,16 @@
       "literal": "I",
       "meaning": "変数・略語・ラベル",
       "reading": "アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "トラスガーダは主に鉛直荷重を支える",
+      "error_span": "トラスガーダ単独で水平力を支えることができるため補けたは不要"
     }
   ]
 }

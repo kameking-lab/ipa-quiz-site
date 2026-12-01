@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。性能検査における荷重試験は、つり上げ荷重に相当する荷重の荷をつって、つり上げ、走行等の作動を行うものとする、という記述です。",
+      "say": "正解は3番。性能検査をつり上げ荷重と同じ重さの荷で行う、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "性能検査の荷重試験では定格荷重を基準とする。",
+      "say": "3番は、性能検査の荷重試験をつり上げ荷重と同じ荷で行うとしています。規則で使うのは定格荷重です。定格荷重は、つり具などの重さを考慮し、実際に荷としてつれる重さを表します。1番はけたなど主要部を変えるときの変更検査です。2番は検査証の期限を更新するための性能検査です。4番と5番は、期限を超えて休止した機械をまた使うときの検査と、その検査に必要な措置です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "つり具質量を含むつり上げ荷重との混同に注意する。",
+      "say": "性能検査の荷重試験でつる荷の基準は、つり上げ荷重ではなく定格荷重です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "クレーンガーダに変更を加えた者は、所轄労働基準監督署長が検査の必要がないと認めたものを除き、変更検査を受けなければならない",
-      "error_span": "クレーンガーダに変更を加えた者は、所轄労働基準監督署長が検査の必要がないと認めたものを除き、変更検査を受けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -158,14 +158,14 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "クレーン検査証の有効期間の更新を受けようとする者は、原則として、登録性能検査機関が行う性能検査を受けなければならない",
-      "error_span": "クレーン検査証の有効期間の更新を受けようとする者は、原則として、登録性能検査機関が行う性能検査を受けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "性能検査における荷重試験は、つり上げ荷重に相当する荷重の荷をつって、つり上げ、走行等の作動を行うものとする",
+      "judgement_span": "つり上げ荷重に相当する荷重の荷",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -174,7 +174,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "クレーン検査証の有効期間をこえて使用を休止したクレーンを再び使用しようとする者は、使用再開検査を受けなければならない",
-      "error_span": "クレーン検査証の有効期間をこえて使用を休止したクレーンを再び使用しようとする者は、使用再開検査を受けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -182,7 +182,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "所轄労働基準監督署長は、使用再開検査のために必要があると認めるときは、当該検査に係るクレーンについて、当該検査を受ける者に塗装の一部をはがすことを命ずることができる",
-      "error_span": "所轄労働基準監督署長は、使用再開検査のために必要があると認めるときは、当該検査に係るクレーンについて、当該検査を受ける者に塗装の一部をはがすことを命ずることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -196,8 +196,18 @@
   ],
   "evidence": [
     {
-      "claim": "性能検査の荷重試験では定格荷重を基準とする。",
+      "claim": "クレーン等安全規則のクレーンの性能検査。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "性能検査の荷重試験では定格荷重に相当する荷をつる",
+      "error_span": "つり上げ荷重に相当する荷重の荷"
     }
   ]
 }

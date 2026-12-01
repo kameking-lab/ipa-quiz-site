@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーは、重力。ビーは、倒そう。シーは、モーメントです。",
+      "say": "正解は2番。重力、倒そう、モーメントの組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "重心に作用する重力の作用線が底面の外に出ると、端を支点に倒す方向のモーメントが生じる。エーは重力、ビーは倒そう、シーはモーメントです。",
+      "say": "2番では、重力が物体の重心に下向きに作用し、右下の角を支点にして倒そうとします。重心は、物体全体の重さが集まっているとみなせる点です。重心から真下に引いた線は、接している角より右を通ります。そこで重力は、右に倒す向きに回そうとします。この回す働きをモーメントと言います。1番は元に戻す向きとする点が逆です。3番と4番の向心力や、5番の復元力は、ここで下向きに働く重力の代わりにはなりません。",
       "transform_codes": [
         "label",
         "format"
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "重心そのものが底面の上に見えるかではなく、重心から下ろした鉛直線と支点の位置を比較します。",
+      "say": "重心の真下が支点の外側に来ると、重力は物体を倒す向きに働きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "重力 元に戻そう モーメント",
-      "error_span": "重力 元に戻そう モーメント",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "向心力 元に戻そう モーメント",
-      "error_span": "向心力 元に戻そう モーメント",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "向心力 倒そう 引張応力",
-      "error_span": "向心力 倒そう 引張応力",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "復元力 元に戻そう 動荷重",
-      "error_span": "復元力 元に戻そう 動荷重",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -295,6 +295,28 @@
       "source_images": [
         "/exam-library/lckohyo-LC20262107/text-q35-p22-fig1.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "傾いた物体が倒れる理由",
+      "rows": [
+        [
+          "力が働く位置",
+          "重心Gから鉛直下向き"
+        ],
+        [
+          "支点との位置関係",
+          "重力の線が支点より外側を通る"
+        ],
+        [
+          "回す働き",
+          "支点のまわりで倒す向き"
+        ]
+      ],
+      "caption": "重力の線が支点のどちらを通るかを確認"
     }
   ]
 }

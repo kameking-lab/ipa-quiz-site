@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。三相誘導電動機の同期速度は、周波数を一定とすれば、極数が少ないほど速くなる、という記述です。",
+      "say": "正解は4番。周波数が一定なら、極数が少ないほど同期速度は速くなります。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "同期速度は120掛ける周波数割る極数で求める。同じ周波数なら極数が少ないほど速い。極数が式の分母にあるため、極数を減らせば同期速度が増えます。",
+      "say": "4番の同期速度は、電動機の中で回る磁界の速さです。周波数とは交流が繰り返す速さです。その周波数が変わらなければ、磁石の極の数が少ないほど磁界は速く回ります。1番は、負荷がかかったときに回転子が磁界より遅れる割合を大きく見積もっています。2番はかご形などの構造を固定子としますが、回る部分の形です。3番のスリップリングを使うのは巻線形です。5番は磁界を作る界磁と、回転する部分の用語を取り違えています。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "周波数が一定という条件を保って比較します。",
+      "say": "周波数が同じなら、同期速度を求める式では極数が分母にあるので、極数が少ないほど速くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "三相誘導電動機の回転子は、負荷がかかると同期速度より15～20％遅く回転する性質がある",
-      "error_span": "三相誘導電動機の回転子は、負荷がかかると同期速度より15～20％遅く回転する性質がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -161,7 +161,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "三相誘導電動機の固定子の構造は、かご形では太い導線(バー)がかご形に配置され、巻線形では三層の巻線になっている",
-      "error_span": "三相誘導電動機の固定子の構造は、かご形では太い導線(バー)がかご形に配置され、巻線形では三層の巻線になっている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -169,14 +169,14 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "かご形三相誘導電動機は簡単な構造であるが、スリップリングの保守が必要である",
-      "error_span": "かご形三相誘導電動機は簡単な構造であるが、スリップリングの保守が必要である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "三相誘導電動機の同期速度は、周波数を一定とすれば、極数が少ないほど速くなる",
+      "judgement_span": "三相誘導電動機の同期速度は、周波数を一定とすれば、極数が少ないほど速くなる。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -185,7 +185,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "整流子を有する直流電動機では、界磁と呼ばれる回転子に給電するため、電機子又はアーマチュアと呼ばれる給電機構が使用される",
-      "error_span": "整流子を有する直流電動機では、界磁と呼ばれる回転子に給電するため、電機子又はアーマチュアと呼ばれる給電機構が使用される",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -210,6 +210,28 @@
       "literal": "÷",
       "meaning": "単位・演算・記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誘導電動機の同期速度",
+      "rows": [
+        [
+          "同期速度",
+          "120 × 周波数 ÷ 極数"
+        ],
+        [
+          "周波数が一定",
+          "極数が少ないほど速い"
+        ],
+        [
+          "実際の回転子",
+          "負荷がかかると同期速度より少し遅い"
+        ]
+      ],
+      "caption": "磁界の速さと回転子の速さを区別"
     }
   ]
 }

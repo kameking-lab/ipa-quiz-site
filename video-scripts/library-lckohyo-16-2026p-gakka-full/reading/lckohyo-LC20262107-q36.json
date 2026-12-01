@@ -159,7 +159,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビー、シーです。",
+      "say": "正解は1番。体積の式が適切ではないのは、円柱、三角柱、円錐体のエー、ビー、シーです。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "円柱は底面積に高さを掛けるので、エーの式の2分の1は不要です。三角柱の底面は三角形なので、縦と横の積に2分の1を掛け、高さを掛けます。ビーの3分の1は誤りです。円錐体は円柱の3分の1なので、シーの2分の1は誤りです。ディーの球の式は正しいです。",
+      "say": "1番はエー、ビー、シーです。エーの円柱は、丸い底の面積に高さをかければ体積になり、2分の1は付きません。ビーの三角柱も底面積に高さをかけます。底の三角形が長方形の半分なので、かけるのは3分の1ではなく2分の1です。シーの円錐は、同じ底面と高さの円柱の3分の1です。2分の1としている点が違います。ディーの球は、円周率に半径の三乗と3分の4をかけるので、示された式で合っています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -177,7 +177,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "柱は底面積と高さの積です。同じ底面と高さを持つ錐の体積は、その3分の1です。",
+      "say": "柱は底面積かける高さで、円錐は同じ底面と高さの円柱の3分の1です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -203,7 +203,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｂ，Ｃ",
-      "error_span": "Ｂ，Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -211,7 +211,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -219,7 +219,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -274,6 +274,38 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262107/text-q36-p23-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "4つの立体の体積",
+      "rows": [
+        [
+          "円柱",
+          "πr² × 高さ"
+        ],
+        [
+          "三角柱",
+          "底面の縦 × 横 ÷ 2 × 高さ"
+        ],
+        [
+          "円錐",
+          "πr² × 高さ ÷ 3"
+        ],
+        [
+          "球",
+          "4/3 × πr³"
+        ]
+      ],
+      "caption": "1/2は三角形の底面積、1/3は円錐の体積に使う",
+      "progressive": true,
+      "pinned_numbers": [
+        "三角形の底面積 1/2",
+        "円錐 1/3",
+        "球 4/3"
       ]
     }
   ]

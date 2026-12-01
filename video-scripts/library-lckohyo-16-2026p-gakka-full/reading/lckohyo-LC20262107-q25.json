@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。旋回体への給電には、スリップリングが用いられる、という記述です。",
+      "say": "正解は5番。旋回する部分に給電するのは、スリップリングです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "スリップリングとブラシの接触により、回転する部分にも連続して給電できる。旋回する側と固定側の間で、接触を保ちながら電流を渡す装置です。",
+      "say": "5番のスリップリングは回転する側につけた金属の輪です。固定側のブラシという接触部品を輪に当てておけば、回っても電気を渡せます。1番のキャブタイヤケーブルは外側を覆う絶縁で電線を守ります。2番のイヤーはトロリ線を支持する金具で、電気を取り入れる部分と同じ役割ではありません。3番の磁器は電気を通しにくいので集電子の材料には向きません。4番では、トロリダクトというだけで防爆に使えるとは言えません。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "回転部への給電という用途と装置名を対応させます。",
+      "say": "回転する部分へ電気を渡すには、回っても接触が切れない輪とブラシを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "キャブタイヤケーブル給電は、充電部が露出している部分が多いので、感電の危険性が高い",
-      "error_span": "キャブタイヤケーブル給電は、充電部が露出している部分が多いので、感電の危険性が高い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "すくい上げ式トロリ線給電は、がいしでトロリ線をつり下げ、イヤーを用いてトロリ線をすくい上げて集電する方式である",
-      "error_span": "すくい上げ式トロリ線給電は、がいしでトロリ線をつり下げ、イヤーを用いてトロリ線をすくい上げて集電する方式である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "パンタグラフのホイール式やシュー式の集電子の材質には、磁器、砲金、特殊合金などが用いられる",
-      "error_span": "パンタグラフのホイール式やシュー式の集電子の材質には、磁器、砲金、特殊合金などが用いられる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,17 +172,39 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "爆発性のガスや粉じんが発生するおそれのある場所では、トロリダクトを用いた防爆構造の給電方式が採用される",
-      "error_span": "爆発性のガスや粉じんが発生するおそれのある場所では、トロリダクトを用いた防爆構造の給電方式が採用される",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "旋回体への給電には、スリップリングが用いられる",
+      "judgement_span": "旋回体への給電には、スリップリングが用いられる。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "旋回体への給電",
+      "rows": [
+        [
+          "回転側",
+          "スリップリングが回る"
+        ],
+        [
+          "固定側",
+          "ブラシがリングに触れる"
+        ],
+        [
+          "働き",
+          "接触を保って電流を渡す"
+        ]
+      ],
+      "caption": "回転側と固定側を結ぶ"
     }
   ]
 }

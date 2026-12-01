@@ -165,7 +165,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。26キロニュートンです。",
+      "say": "正解は3番。ワイヤロープ1本の張力は、約26キロニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "体積は2立方メートルで、質量は2.3トンを2倍して4600キログラムです。荷重はこれに9.8を掛けた45080ニュートンです。各ロープは鉛直に対して30度なので、荷重を30度のコサインと2の積で割り、約26キロニュートンです。",
+      "say": "3番の約26キロニュートンを求めます。条件は、縦と横が1メートル、高さが2メートル、1立方メートル当たり2点3トンです。重力加速度は毎秒毎秒9点8メートルで、二本のロープは同じ張力、間の角度は60度です。体積は1かける1かける2で2立方メートルです。質量は4点6トン、つまり4600キログラムです。9点8をかけると荷重は約45点1キロニュートンです。鉛直から見ると片側のロープは半分の30度です。下向きの重さを支えるのは、ロープが上向きに引く分だけです。二本の上向きの成分が荷重に等しいので、45点1を2と30度のコサインの積で割り、約26キロニュートンです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -183,7 +183,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ロープの角度があるときは、二本の張力の鉛直成分を足して荷重に合わせます。",
+      "say": "ロープ間の角度を半分にして、各ロープの上向きの成分が重さを支えると考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "13kＮ",
-      "error_span": "13kＮ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "23kＮ",
-      "error_span": "23kＮ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -217,7 +217,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "31kＮ",
-      "error_span": "31kＮ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -225,7 +225,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "45kＮ",
-      "error_span": "45kＮ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -285,6 +285,40 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262107/text-q39-p25-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "ロープ1本の張力を求める",
+      "rows": [
+        [
+          "体積と質量",
+          "1 × 1 × 2 ＝ 2 m³、2 × 2.3 ＝ 4.6 t"
+        ],
+        [
+          "荷重",
+          "4,600 × 9.8 ＝ 45.08 kN"
+        ],
+        [
+          "鉛直との角度",
+          "60° ÷ 2 ＝ 30°"
+        ],
+        [
+          "1本の張力",
+          "45.08 ÷ (2 × cos 30°) ≒ 26 kN"
+        ]
+      ],
+      "caption": "2本の鉛直成分の和が荷重に等しい",
+      "progressive": true,
+      "pinned_numbers": [
+        "寸法 1 m × 1 m × 2 m",
+        "1 m³当たり 2.3 t",
+        "重力加速度 9.8 m/s²",
+        "つり角度60°",
+        "ロープ2本"
       ]
     }
   ]

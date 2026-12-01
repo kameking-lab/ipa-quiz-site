@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。シー点を流れる電流の値は2アンペアである、という記述です。",
+      "say": "正解は2番。シー点を流れる電流を2アンペアとする記述は、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "3オームと6オームを並列につなぐと、合成抵抗は2オームです。そこに8オームが直列につながるので、全体は10オームです。60ボルトを10オームで割ると全電流は6アンペアです。並列部分の電圧は12ボルトで、シー点側は12を3で割って4アンペアです。",
+      "say": "2番のシー点の電流を計算します。条件は、全体に60ボルト、最初の抵抗が8オーム、分かれた二つの枝が3オームと6オームです。並列の二つの枝は電流の通り道を増やします。3と6をかけて、3と6を足した数で割ると、並列部分は2オームです。直列の8を足すと、全体は10オームです。60を10で割ると、分かれる前のビー点には6アンペアが流れます。8オーム区間では6かける8で48ボルトです。並列の部分は残りの12ボルトです。シー点は3オームの枝なので、12を3で割って4アンペアです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "並列の二つの枝には同じ電圧がかかり、それぞれの電流は抵抗値によって変わります。",
+      "say": "並列部分では両方の枝に同じ電圧がかかり、抵抗が小さい方に多く電流が流れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,15 +179,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｂ点を流れる電流の値は６Ａである",
-      "error_span": "Ｂ点を流れる電流の値は６Ａである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Ｃ点を流れる電流の値は２Ａである",
-      "error_span": null,
+      "judgement_span": "２Ａである",
+      "error_span": "２Ａである",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -195,7 +195,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＡＢ間の電圧の値は48Ⅴである",
-      "error_span": "ＡＢ間の電圧の値は48Ⅴである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＢＤ間の電圧の値は12Ⅴである",
-      "error_span": "ＢＤ間の電圧の値は12Ⅴである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -211,7 +211,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ＡＥ間の合成抵抗の値は10Ωである",
-      "error_span": "ＡＥ間の合成抵抗の値は10Ωである",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -306,6 +306,39 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262107/text-q22-p15-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "シー点の電流を求める",
+      "rows": [
+        [
+          "並列の合成抵抗",
+          "3 × 6 ÷ (3 ＋ 6) ＝ 2 Ω"
+        ],
+        [
+          "全体",
+          "8 ＋ 2 ＝ 10 Ω、60 ÷ 10 ＝ 6 A"
+        ],
+        [
+          "並列部分の電圧",
+          "60 − 6 × 8 ＝ 12 V"
+        ],
+        [
+          "C点の電流",
+          "12 ÷ 3 ＝ 4 A"
+        ]
+      ],
+      "caption": "C点は3 Ωの枝",
+      "progressive": true,
+      "pinned_numbers": [
+        "AE間 60 V",
+        "AB間 8 Ω",
+        "C点側 3 Ω",
+        "D点側 6 Ω"
       ]
     }
   ]

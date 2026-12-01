@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。直径の減少が公称径の7パーセントのワイヤロープです。",
+      "say": "正解は1番。公称径からの減少がちょうど7パーセントのワイヤロープです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ロープ径の減少による使用禁止は公称径の7パーセントを超える場合である。7パーセントちょうどはこの基準では禁止されない。数値だけでなく、超える、という境界条件に着目します。",
+      "say": "1番は、ロープの表示上の直径、つまり公称径から、直径が7パーセント減ったものです。この理由で使用禁止となるのは7パーセントを超えた場合なので、ちょうど7パーセントは含まれません。3番の素線切れは、割合が10パーセント以上なら禁止で、境目を含みます。2番は端に必要な金具などがないロープ、4番は安全係数が足りないフックです。5番のチェーンは、伸びが許される範囲を超えています。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -152,7 +152,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "設問は使用禁止に該当しないものを選びます。",
+      "say": "直径の減少の7パーセント超と、素線切れの10パーセント以上では、ちょうどの値の扱いが違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "エンドレスでないワイヤロープで、その両端にフック、シャックル、リング又はアイのいずれも備えていないもの",
-      "error_span": "エンドレスでないワイヤロープで、その両端にフック、シャックル、リング又はアイのいずれも備えていないもの",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -178,7 +178,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ワイヤロープ１よりの間において素線(フィラ線を除く。以下同じ。)の数の10％の素線が切断したワイヤロープ",
-      "error_span": "ワイヤロープ１よりの間において素線(フィラ線を除く。以下同じ。)の数の10％の素線が切断したワイヤロープ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -186,7 +186,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "使用する際の安全係数が４となるフック",
-      "error_span": "使用する際の安全係数が４となるフック",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -194,7 +194,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "伸びが製造されたときの長さの７％のつりチェーン",
-      "error_span": "伸びが製造されたときの長さの７％のつりチェーン",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -223,8 +223,26 @@
   ],
   "evidence": [
     {
-      "claim": "ロープ径の減少による使用禁止は公称径の７％を超える場合である。 ７％ちょうどはこの基準では禁止されない。 数値だけでなく「超える」という境界条件に着目します。",
+      "claim": "クレーン等安全規則の不適格なワイヤロープの使用禁止。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "ワイヤロープの使用禁止の境界",
+      "rows": [
+        [
+          "直径の減少",
+          "公称径の7%を超える"
+        ],
+        [
+          "素線の切断",
+          "1よりで素線数の10%以上"
+        ]
+      ],
+      "caption": "超えるは境目を含まず、以上は含む"
     }
   ]
 }

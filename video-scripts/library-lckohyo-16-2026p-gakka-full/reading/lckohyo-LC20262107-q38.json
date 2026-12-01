@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。引張応力は、材料に作用する引張荷重を材料の表面積で除して求められる、という記述です。",
+      "say": "正解は3番。引張荷重を材料の表面積で割る、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "引張応力は引張荷重を荷重方向に垂直な断面積で割る。材料の表面積で割る値ではない。",
+      "say": "3番は引っ張る力を材料の表面積で割るとしています。引張応力とは、引っ張る力が材料の断面にどれだけ集中しているかです。そこで、引く向きに直角に切った断面の面積で割ります。1番は材料の中に生じる抵抗する力、2番はもとの寸法に対する変形の割合です。4番は小さな力でも繰り返すと壊れる疲労です。5番は、力が一定の範囲内なら力を外すと元の形に戻る性質です。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "分母は外側全体の表面積ではなく、荷重を受け持つ断面の面積です。",
+      "say": "引張応力は引っ張る荷重を、その向きに直角な断面積で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "材料に荷重をかけると、材料の内部にはその荷重に抵抗し、つり合いを保とうとする内力が生じる",
-      "error_span": "材料に荷重をかけると、材料の内部にはその荷重に抵抗し、つり合いを保とうとする内力が生じる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -161,15 +161,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "材料に荷重が作用し変形するとき、荷重が作用する前(原形)の量に対する変形量の割合をひずみという",
-      "error_span": "材料に荷重が作用し変形するとき、荷重が作用する前(原形)の量に対する変形量の割合をひずみという",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "引張応力は、材料に作用する引張荷重を材料の表面積で除して求められる",
-      "error_span": null,
+      "judgement_span": "材料の表面積で除して",
+      "error_span": "材料の表面積で除して",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "繰返し荷重が作用するとき、比較的小さな荷重であっても材料が破壊することがあるが、このような現象を材料の疲れによる破壊（疲労破壊）という",
-      "error_span": "繰返し荷重が作用するとき、比較的小さな荷重であっても材料が破壊することがあるが、このような現象を材料の疲れによる破壊（疲労破壊）という",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -185,9 +185,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "引張試験において、材料の試験片を材料試験機に取り付けて静かに引張荷重をかけると、加えられた荷重に応じて試験片に変形が生じるが、荷重の大きさが「荷重－伸び線図」における比例限度以内であれば、荷重を取り除くと、試験片は荷重が作用する前の形状に戻る",
-      "error_span": "引張試験において、材料の試験片を材料試験機に取り付けて静かに引張荷重をかけると、加えられた荷重に応じて試験片に変形が生じるが、荷重の大きさが「荷重－伸び線図」における比例限度以内であれば、荷重を取り除くと、試験片は荷重が作用する前の形状に戻る",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "荷重の向きに直角な断面積で割る",
+      "error_span": "材料の表面積で除して"
     }
   ]
 }

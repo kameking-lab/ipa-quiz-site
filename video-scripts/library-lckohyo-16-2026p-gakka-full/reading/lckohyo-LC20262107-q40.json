@@ -165,7 +165,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。408ニュートンです。",
+      "say": "正解は4番。ロープを引く力は、約408ニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "荷と一緒に動く滑車は三つです。それぞれの両側でロープが荷を支えるので、荷重を分けるロープは六本です。250キログラムに重力加速度9.8を掛けて6で割ると、約408ニュートンです。",
+      "say": "4番の約408ニュートンを求めます。条件は荷が250キログラム、重力加速度が毎秒毎秒9点8メートルで、摩擦などは無視します。荷と一緒に動く滑車は三つです。各滑車の両側で二本分のロープが荷を引き上げるので、全部で六本分です。固定滑車はロープの向きを変えるだけなので、荷を支える本数には足しません。荷の重さは250かける9点8で、2450ニュートンです。これを6で割ると1本分は約408ニュートンです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -183,7 +183,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "荷を支える本数には、引く方向を変えるだけの固定滑車側の部分を含めません。",
+      "say": "滑車の問題は、荷と一緒に動く部分を支えるロープの本数で荷重を割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "272Ｎ",
-      "error_span": "272Ｎ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "306Ｎ",
-      "error_span": "306Ｎ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -209,7 +209,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "350Ｎ",
-      "error_span": "350Ｎ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -225,7 +225,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "490Ｎ",
-      "error_span": "490Ｎ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     }
@@ -280,6 +280,35 @@
       "gist_note": "",
       "source_images": [
         "/exam-library/lckohyo-LC20262107/text-q40-p26-fig1.webp"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "滑車で荷を支える力",
+      "rows": [
+        [
+          "荷の重さ",
+          "250 × 9.8 ＝ 2,450 N"
+        ],
+        [
+          "支えるロープ",
+          "動滑車3個 × 2本 ＝ 6本"
+        ],
+        [
+          "引く力",
+          "2,450 ÷ 6 ≒ 408 N"
+        ]
+      ],
+      "caption": "固定滑車はロープの向きを変える",
+      "progressive": true,
+      "pinned_numbers": [
+        "荷 250 kg",
+        "重力加速度 9.8 m/s²",
+        "荷に付く動滑車3個",
+        "ロープ・滑車の質量と摩擦を無視"
       ]
     }
   ]

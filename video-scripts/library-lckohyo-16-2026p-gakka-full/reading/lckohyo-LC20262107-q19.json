@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。定期自主検査を行ったときは、当該自主検査結果を、デリック検査証に記録しなければならない、という記述です。",
+      "say": "正解は1番。自主検査の結果をデリック検査証に記録する、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自主検査は検査年月日、方法、箇所、結果等を記録し保存する。検査証への記入を義務付ける規定ではない。",
+      "say": "1番は、毎月や毎年行う自主検査の結果を、デリック検査証そのものに書くとしています。自主検査では、年月日、調べた方法や箇所、結果などを記録して保存します。検査証への記入という指定ではありません。2番は作業前にロープの通り道を調べる点検です。3番の月ごとの検査では、フックなどの傷を調べます。4番は長く使わなかった後の検査で、5番は毎年の自主検査で原則行う荷重試験です。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "記録の保存と、検査証への記入を区別します。",
+      "say": "検査証の管理と、定期自主検査の結果を記録して保存する義務を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "定期自主検査を行ったときは、当該自主検査結果を、デリック検査証に記録しなければならない",
+      "judgement_span": "デリック検査証に記録しなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -160,7 +160,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "作業開始前の点検においては、ワイヤロープが通っている箇所の状態について点検を行わなければならない",
-      "error_span": "作業開始前の点検においては、ワイヤロープが通っている箇所の状態について点検を行わなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１か月以内ごとに１回行う定期自主検査においては、フック、グラブバケット等のつり具の損傷の有無について検査を行わなければならない",
-      "error_span": "１か月以内ごとに１回行う定期自主検査においては、フック、グラブバケット等のつり具の損傷の有無について検査を行わなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１か月をこえる期間使用せず、当該期間中に１か月以内ごとに１回行う定期自主検査を実施しなかったデリックについては、その使用を再び開始する際に、所定の事項について自主検査を行わなければならない",
-      "error_span": "１か月をこえる期間使用せず、当該期間中に１か月以内ごとに１回行う定期自主検査を実施しなかったデリックについては、その使用を再び開始する際に、所定の事項について自主検査を行わなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,15 +184,25 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "１年以内ごとに１回行う定期自主検査においては、原則として、定格荷重に相当する荷重の荷をつって行う荷重試験を実施しなければならない",
-      "error_span": "１年以内ごとに１回行う定期自主検査においては、原則として、定格荷重に相当する荷重の荷をつって行う荷重試験を実施しなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "自主検査は検査年月日、方法、箇所、結果等を記録し保存する。 検査証への記入を義務付ける規定ではない。",
+      "claim": "クレーン等安全規則のデリックの自主検査等の記録。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "自主検査の年月日・方法・箇所・結果などを記録し保存",
+      "error_span": "デリック検査証に記録しなければならない"
     }
   ]
 }

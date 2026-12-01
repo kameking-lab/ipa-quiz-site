@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。電動機は、電気エネルギーを機械力に変換する装置である、という記述です。",
+      "say": "正解は1番。電気を機械の動きに変える装置は、電動機です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電動機は電気入力を軸の回転などの機械出力に変える。発電機は逆のエネルギー変換を行う。設問では電動機の役割を確認します。",
+      "say": "1番の電動機は、電気を使って軸を回し、クレーンなどを動かす装置です。反対に動きから電気を作る装置は発電機です。2番の交流用の計器は一般に、最大値ではなく、直流と比べた働きを表す実効値を示します。3番の三相交流は、タイミングがずれた三組の交流なので、それぞれの大きさや向きは変化します。4番の変圧器で変えやすいのは交流電圧です。5番の家庭用と工場用の交流の周波数は、通常、同じ地域なら同じです。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "電気から機械力への変換という向きが正しいため、この肢を選びます。",
+      "say": "電動機は電気から動きを生み、発電機は動きから電気を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -147,7 +147,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "電動機は、電気エネルギーを機械力に変換する装置である",
+      "judgement_span": "電動機は、電気エネルギーを機械力に変換する装置である。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "交流用の電圧計や電流計の計測値は、電圧や電流の最大値を示している",
-      "error_span": "交流用の電圧計や電流計の計測値は、電圧や電流の最大値を示している",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "単相交流を三つ集め、電流及び電圧の大きさ並びに電流の方向が時間の経過に関係なく一定となるものを三相交流という",
-      "error_span": "単相交流を三つ集め、電流及び電圧の大きさ並びに電流の方向が時間の経過に関係なく一定となるものを三相交流という",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "直流は、変圧器によって容易に電圧を変えることができる",
-      "error_span": "直流は、変圧器によって容易に電圧を変えることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "電力として配電される交流は、同一地域内であっても家庭用と工場の動力用では周波数が異なる",
-      "error_span": "電力として配電される交流は、同一地域内であっても家庭用と工場の動力用では周波数が異なる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "電気と機械のエネルギーの変換",
+      "rows": [
+        [
+          "電動機",
+          "電気 → 軸の回転など"
+        ],
+        [
+          "発電機",
+          "軸の回転など → 電気"
+        ],
+        [
+          "変圧器",
+          "交流の電圧を変える"
+        ]
+      ],
+      "caption": "何を何に変える装置かを区別"
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。物体が一定の加速度で加速し、その速度が2秒間に10メートル毎秒から20メートル毎秒になったときの加速度は、5メートル毎秒毎秒である、という記述です。",
+      "say": "正解は1番。2秒で速度が毎秒10メートル増えたので、加速度は毎秒毎秒5メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "加速度は速度変化割る時間なので、20マイナス10、割る2イコール5メートル毎秒毎秒となる。",
+      "say": "1番は、はじめの速さが毎秒10メートル、終わりが毎秒20メートル、かかった時間が2秒です。加速度は、1秒ごとに速さがどれだけ変わるかです。20から10を引いて変化を出し、2で割ると毎秒毎秒5メートルになります。2番の慣性では、力がなければ動いている物はそのまま動き続けます。3番では同じように進む向きを変えるなら、質量が大きい方に大きな力が要ります。4番も質量が大きいほど遠心力は大きくなります。5番の速さは、距離を時間で割ります。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -144,7 +144,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "速度差10メートル毎秒を2秒で割ります。",
+      "say": "加速度は速さの変化を時間で割り、速さは距離を時間で割ります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -156,7 +156,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "物体が一定の加速度で加速し、その速度が２秒間に10ｍ/ｓから20ｍ/ｓになったときの加速度は、５ｍ/ｓ²である",
+      "judgement_span": "物体が一定の加速度で加速し、その速度が２秒間に10ｍ/ｓから20ｍ/ｓになったときの加速度は、５ｍ/ｓ²である。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -165,7 +165,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "運動している物体には、外から力が作用しない限り、静止している状態に戻ろうとする性質があり、この性質を慣性という",
-      "error_span": "運動している物体には、外から力が作用しない限り、静止している状態に戻ろうとする性質があり、この性質を慣性という",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "運動している物体の運動の方向を変えるのに要する力は、物体の質量が小さいほど大きくなる",
-      "error_span": "運動している物体の運動の方向を変えるのに要する力は、物体の質量が小さいほど大きくなる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "物体が円運動をしているとき、遠心力は、物体の質量が大きいほど小さくなる",
-      "error_span": "物体が円運動をしているとき、遠心力は、物体の質量が大きいほど小さくなる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "等速直線運動をしている物体の移動した距離をＬ、その移動に要した時間をＴとすれば、その速さＶは、Ｖ＝Ｌ×Ｔで求められる",
-      "error_span": "等速直線運動をしている物体の移動した距離をＬ、その移動に要した時間をＴとすれば、その速さＶは、Ｖ＝Ｌ×Ｔで求められる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -239,6 +239,30 @@
       "literal": "−",
       "meaning": "単位・演算・記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "速さの変化から加速度を求める",
+      "rows": [
+        [
+          "速さの差",
+          "20 − 10 ＝ 10 m/s"
+        ],
+        [
+          "加速度",
+          "10 ÷ 2 ＝ 5 m/s²"
+        ]
+      ],
+      "caption": "1秒当たりにどれだけ速さが変わるか",
+      "progressive": true,
+      "pinned_numbers": [
+        "初速 10 m/s",
+        "終速 20 m/s",
+        "時間 2 s"
+      ]
     }
   ]
 }

@@ -179,7 +179,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、シーです。",
+      "say": "正解は2番。免許証の写しのエーと、返還期限のシーが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "免許取得時の年齢要件と免許証の携帯・書替え等の義務を区別する。設問ではエーとシーが誤りに該当する。エーは免許証の写しでよいという例外、シーは返還期限を30日以内とする点が誤りです。",
+      "say": "2番はエーとシーです。エーは、なくすおそれがあれば免許証の写しを携帯すればよいとしています。免許の仕事をするときは、免許証を携帯する義務があり、そのような例外はありません。シーは、取消しから30日以内に返還するとしています。返還は、遅滞なく、つまり不必要に遅らせずに行います。ビーの免許証の譲渡や貸出しは処分の理由になり得ます。ディーは取消しの日から1年を経過しないときの欠格条件です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "取消し後の返還は遅滞なく行うため、エーとシーを含む組合せを選びます。",
+      "say": "免許証は本人が携帯し、取消しの処分後は、決められた日数を待たず遅滞なく返還します。",
       "transform_codes": [
         "label",
         "format"
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     },
@@ -246,7 +246,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-14"
     }
@@ -290,8 +290,30 @@
   ],
   "evidence": [
     {
-      "claim": "免許取得時の年齢要件と免許証の携帯・書替え等の義務を区別する。 設問ではＡとＣが誤りに該当する。 Ａは免許証の写しでよいという例外、Ｃは返還期限を30日以内とする点が誤りです。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+      "claim": "労働安全衛生規則の免許証の携帯、返還及び処分の規定。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-14",
+      "kind": "compare",
+      "title": "免許証の扱い",
+      "rows": [
+        [
+          "業務に従事",
+          "免許証を携帯"
+        ],
+        [
+          "取消しを受けた",
+          "免許証を遅滞なく返還"
+        ],
+        [
+          "取消しから1年未満",
+          "免許を受けられない"
+        ]
+      ],
+      "caption": "携帯・返還・再取得の条件を区別"
     }
   ]
 }

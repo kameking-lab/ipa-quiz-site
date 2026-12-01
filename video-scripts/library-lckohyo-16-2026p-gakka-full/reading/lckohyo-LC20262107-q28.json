@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。導体は、鉛。絶縁体は、黒鉛です。",
+      "say": "正解は5番。黒鉛を絶縁体とした組み合わせが、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "黒鉛は炭素材料だが導電性があり、電極やブラシに使われる。絶縁体には分類しない。設問は絶縁体の組合せとして誤っているものを選びます。",
+      "say": "5番は鉛を導体、黒鉛を絶縁体としています。導体は電気を通す材料で、鉛は金属なので通します。黒鉛も電気を通し、電極などに使われます。1番のアルミニウム、3番の鋼、4番の鋳鉄は金属で、2番の塩水は水に溶けた物質がイオンになるため電気を通します。それぞれと並ぶ大理石、空気、雲母、磁器は、通常の条件では電気を通しにくい側に分類します。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "名称に、鉛、があるかだけで判断せず、鉛と黒鉛はともに電流を通す材料として除外します。",
+      "say": "黒鉛や塩水のように、金属ではなくても電気を通すものがあります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アルミニウム 大理石",
-      "error_span": "アルミニウム 大理石",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "塩水 空気",
-      "error_span": "塩水 空気",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "鋼 雲母",
-      "error_span": "鋼 雲母",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -188,15 +188,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "鋳鉄 磁器",
-      "error_span": "鋳鉄 磁器",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "鉛 黒鉛",
-      "error_span": null,
+      "judgement_span": "黒鉛",
+      "error_span": "黒鉛",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -216,6 +216,28 @@
       "literal": "~",
       "meaning": "単位・演算・記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "電気を通す材料の例",
+      "rows": [
+        [
+          "金属の導体",
+          "鉛・鋼・アルミニウムなど"
+        ],
+        [
+          "金属以外の導体",
+          "黒鉛・塩水など"
+        ],
+        [
+          "絶縁体",
+          "磁器・雲母など"
+        ]
+      ],
+      "caption": "金属かどうかだけでは決まらない"
     }
   ]
 }

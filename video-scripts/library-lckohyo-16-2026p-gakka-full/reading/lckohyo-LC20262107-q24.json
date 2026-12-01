@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ドラム形制御器は、ハンドルで回される円弧状のフィンガーとそれに接する固定セグメントにより操作回路を開閉する間接制御器である、という記述です。",
+      "say": "正解は2番。ドラム形制御器を間接制御器とする説明が、適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ドラム形はドラム上のセグメントと固定接触子で主回路を直接開閉する制御器である。",
+      "say": "2番のドラム形制御器では、ハンドルで筒を回し、筒に付いた接点が固定の接触子に触れます。その接触で主回路を直接開いたり閉じたりします。1番は水平に回すハンドル、3番は速度を制御するための抵抗器の例です。4番のカム形やエンコーダー型は、指示を別の装置に伝える間接制御の例です。5番は無線で指示する操作器の形です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -136,7 +136,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ドラム形はドラム上のセグメントと固定接触子で主回路を直接開閉する制御器である。",
+      "say": "ドラム形ではハンドルと連動する接点が、主回路を直接切り替えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,15 +148,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "クランクハンドル式の制御器は、操作ハンドルを水平方向に回して操作する構造である",
-      "error_span": "クランクハンドル式の制御器は、操作ハンドルを水平方向に回して操作する構造である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ドラム形制御器は、ハンドルで回される円弧状のフィンガーとそれに接する固定セグメントにより操作回路を開閉する間接制御器である",
-      "error_span": null,
+      "judgement_span": "操作回路を開閉する間接制御器",
+      "error_span": "操作回路を開閉する間接制御器",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "巻線形三相誘導電動機又は直流電動機の速度制御に用いられる抵抗器には、特殊鉄板を打ち抜いたもの又は鋳鉄製の抵抗体を絶縁ロッドで締め付け、格子状に組み立てたものがある",
-      "error_span": "巻線形三相誘導電動機又は直流電動機の速度制御に用いられる抵抗器には、特殊鉄板を打ち抜いたもの又は鋳鉄製の抵抗体を絶縁ロッドで締め付け、格子状に組み立てたものがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "間接制御器には、カム形制御器やエンコーダー型制御器がある",
-      "error_span": "間接制御器には、カム形制御器やエンコーダー型制御器がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "無線操作用の制御器には、押しボタン式とハンドル操作式がある",
-      "error_span": "無線操作用の制御器には、押しボタン式とハンドル操作式がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "接点が主回路を直接開閉する",
+      "error_span": "操作回路を開閉する間接制御器"
     }
   ]
 }

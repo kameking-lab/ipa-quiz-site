@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。電流計は、測定する回路に並列に接続して測定し、電圧計は、測定する回路に直列に接続して測定する、という記述です。",
+      "say": "正解は5番。電流計を並列、電圧計を直列にする、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "電流計は回路に直列、電圧計は測定箇所に並列に接続する。接続方法が逆である。",
+      "say": "5番は、二つの計器のつなぎ方を逆にしています。電流計は、調べたい電流が中を通るよう、流れる道の途中に直列につなぎます。電圧計は、二つの点の電圧の差が分かるよう、測る部分の両端に並列につなぎます。1番のテスターは測るものを切り替えられます。3番のように値の見当がつかないときは大きい範囲から測ります。2番は高い交流電圧を下げてから測る方法、4番は大きい電流を計器に合わせる方法です。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "測定する量と接続方法を対にして確認します。",
+      "say": "電流計は流れる道の途中に直列、電圧計は比べる二つの点の間に並列です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "回路計(テスター)は、直流電圧、交流電圧、直流電流などを、スイッチを切り替えることによって計測できる計器である",
-      "error_span": "回路計(テスター)は、直流電圧、交流電圧、直流電流などを、スイッチを切り替えることによって計測できる計器である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -158,7 +158,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "電圧計で交流高電圧を測定する場合は、計器用変圧器により降圧した電圧を測定する",
-      "error_span": "電圧計で交流高電圧を測定する場合は、計器用変圧器により降圧した電圧を測定する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -166,7 +166,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "回路計(テスター)では、測定する回路の電圧や電流の大きさの見当がつかない場合は、最初に測定範囲の最大レンジで測定する",
-      "error_span": "回路計(テスター)では、測定する回路の電圧や電流の大きさの見当がつかない場合は、最初に測定範囲の最大レンジで測定する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -174,17 +174,35 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "電流計で大電流を測定する場合は、交流では変流器を、直流では分流器を使用する",
-      "error_span": "電流計で大電流を測定する場合は、交流では変流器を、直流では分流器を使用する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "電流計は、測定する回路に並列に接続して測定し、電圧計は、測定する回路に直列に接続して測定する",
-      "error_span": null,
+      "judgement_span": "電流計は、測定する回路に並列に接続",
+      "error_span": "電流計は、測定する回路に並列に接続",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "電気計器のつなぎ方",
+      "rows": [
+        [
+          "電流計",
+          "回路の途中に直列"
+        ],
+        [
+          "電圧計",
+          "測りたい部分の両端に並列"
+        ]
+      ],
+      "caption": "流れる量か、2点の差かで判断"
     }
   ]
 }

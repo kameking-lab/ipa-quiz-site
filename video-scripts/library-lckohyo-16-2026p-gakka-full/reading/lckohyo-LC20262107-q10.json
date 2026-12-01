@@ -119,7 +119,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。デリック用ウインチのスインガードラムは、通常、1個のドラムで構成されている、という記述です。",
+      "say": "正解は3番。スインガードラムは通常1個で構成される、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "スインガードラムは通常2個を組み合わせ、一方で巻き取り他方で送り出す。",
+      "say": "3番は、旋回用のスインガードラムが一つだとしています。通常は二つを組み合わせ、一方がロープを巻き取り、もう一方が送り出して、腕を回します。1番は専用の電動機で腕を回す方式です。2番のブルホイールは柱の下の円い輪で、4番ではドラムからロープを介して回します。5番のストライカは、制限位置に近づいたらスイッチに当たり、警報を働かせます。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "二つのドラムが組になって旋回用ロープを動かす点が判断の要点です。",
+      "say": "ロープで旋回させる方式では、巻く側と送り出す側のドラムを組み合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,7 +149,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "旋回専用の電動機で旋回装置を駆動して、ブームを旋回させるデリックがある",
-      "error_span": "旋回専用の電動機で旋回装置を駆動して、ブームを旋回させるデリックがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -157,15 +157,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ブームの旋回のためのブルホイールは、マスト下部に水平に固定された円形の輪である",
-      "error_span": "ブームの旋回のためのブルホイールは、マスト下部に水平に固定された円形の輪である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "デリック用ウインチのスインガードラムは、通常、１個のドラムで構成されている",
-      "error_span": null,
+      "judgement_span": "通常、１個のドラムで構成されている",
+      "error_span": "通常、１個のドラムで構成されている",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ブルホイールによる旋回は、スインガードラムにより、ワイヤロープを介してブルホイールを回転させて行う",
-      "error_span": "ブルホイールによる旋回は、スインガードラムにより、ワイヤロープを介してブルホイールを回転させて行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,9 +181,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "旋回するデリックでは、ブルホイールに取り付けられたストライカにより、リミットスイッチを作動させて、旋回の制限位置の手前で警報させているものがある",
-      "error_span": "旋回するデリックでは、ブルホイールに取り付けられたストライカにより、リミットスイッチを作動させて、旋回の制限位置の手前で警報させているものがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "通常は2個で巻取りと送り出しを分担",
+      "error_span": "通常、１個のドラムで構成されている"
     }
   ]
 }
