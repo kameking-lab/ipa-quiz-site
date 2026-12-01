@@ -1,0 +1,247 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q37",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "心電図検査が診断に必要なのはどれか。3 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "WPW 症候群"
+      },
+      {
+        "label_official": "b",
+        "text": "急性冠症候群"
+      },
+      {
+        "label_official": "c",
+        "text": "洞不全症候群"
+      },
+      {
+        "label_official": "d",
+        "text": "仰臥位低血圧症候群"
+      },
+      {
+        "label_official": "e",
+        "text": "Stevens-Johnson 症候群"
+      }
+    ],
+    "answer_official_label": [
+      "a",
+      "b",
+      "c"
+    ]
+  },
+  "ask": {
+    "text": "心電図検査が診断に必要なのはどれか。3つ選べ。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。心電図検査。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "心電図検査が診断に必要なのはどれか。3つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。ダブリューピーダブリュー症候群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。急性冠症候群。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。洞不全症候群。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。仰臥位低血圧症候群。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。エスティーイーブイイーエヌエス、ジェイオーエイチエヌエスオーエヌ症候群。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "心電図検査が診断に必要なのはどれか。3つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はエー、と、ビー、と、シー。ダブリューピーダブリュー症候群。急性冠症候群。洞不全症候群です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "ダブリューピーダブリュー症候群、急性冠症候群、洞不全症候群の診断では、伝導異常、虚血、洞機能異常を心電図で評価する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": [
+        "a",
+        "b",
+        "c"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。仰臥位低血圧症候群は体位と血圧変化から評価する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イー。エスティーイーブイイーエヌエス、ジェイオーエイチエヌエスオーエヌ症候群は皮膚粘膜症状と薬剤歴等から診断する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "ダブリューピーダブリュー症候群、急性冠症候群、洞不全症候群の診断では、伝導異常、虚血、洞機能異常を心電図で評価する。",
+      "transform_codes": [
+        "oral_syntax",
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "WPW 症候群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "急性冠症候群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "洞不全症候群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "仰臥位低血圧症候群",
+      "error_span": "仰臥位低血圧症候群",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "Stevens-Johnson 症候群",
+      "error_span": "Stevens-Johnson 症候群",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WPW",
+      "meaning": "英字の読み",
+      "reading": "ダブリューピーダブリュー"
+    },
+    {
+      "literal": "Stevens",
+      "meaning": "英字の読み",
+      "reading": "エスティーイーブイイーエヌエス"
+    },
+    {
+      "literal": "Johnson",
+      "meaning": "英字の読み",
+      "reading": "ジェイオーエイチエヌエスオーエヌ"
+    }
+  ]
+}

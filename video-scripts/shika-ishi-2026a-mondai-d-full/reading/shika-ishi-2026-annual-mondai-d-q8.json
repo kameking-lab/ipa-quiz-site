@@ -1,0 +1,280 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-d-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02d_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf"
+  },
+  "original": {
+    "prompt": "（　　　）provides volumetric data that can be reformatted to display multi-\ndimensional images with ionizing radiation.\n　（　　　）に入るのはどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "Ultrasonography"
+      },
+      {
+        "label_official": "b",
+        "text": "Panoramic radiography"
+      },
+      {
+        "label_official": "c",
+        "text": "Intra-oral radiography"
+      },
+      {
+        "label_official": "d",
+        "text": "Magnetic resonance imaging"
+      },
+      {
+        "label_official": "e",
+        "text": "Cone beam computed tomography"
+      }
+    ],
+    "answer_official_label": "e"
+  },
+  "ask": {
+    "text": "電離放射線を使って体積データを得る検査はどれか。1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。歯科の画像検査。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空欄に入る検査法は、電離放射線を用いて体積データを取得します。そのデータを再構成して、多次元の画像を表示できます。空欄に入るのはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。ウルトラソノグラフィー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。パノラミックレディオグラフィー。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。イントラオーラルレディオグラフィー。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。マグネティックレゾナンスイメージング。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。コーンビームコンピューテッドトモグラフィー。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電離放射線を使って体積データを得る検査はどれか。1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解はイー。コーンビームコンピューテッドトモグラフィーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "電離放射線を用いて体積データを収集し、多断面や三次元画像へ再構成できるのは歯科用コーンビームシーティーである。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。超音波は非電離の音波を用い、設問の電離放射線には当たらない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。パノラマ撮影は主として二次元投影画像であり、体積データを得ない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。口内法撮影は二次元投影画像であり、体積データを得ない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。エムアールアイは磁場と高周波を用い、電離放射線を用いない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "電離放射線を用いて体積データを収集し、多断面や三次元画像へ再構成できるのは歯科用コーンビームシーティーである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "Ultrasonography",
+      "error_span": "Ultrasonography",
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "Panoramic radiography",
+      "error_span": "Panoramic radiography",
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "Intra-oral radiography",
+      "error_span": "Intra-oral radiography",
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "Magnetic resonance imaging",
+      "error_span": "Magnetic resonance imaging",
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "Cone beam computed tomography",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ultrasonography",
+      "meaning": "検査名",
+      "reading": "ウルトラソノグラフィー"
+    },
+    {
+      "literal": "Panoramic radiography",
+      "meaning": "検査名",
+      "reading": "パノラミック レディオグラフィー"
+    },
+    {
+      "literal": "Intra-oral radiography",
+      "meaning": "検査名",
+      "reading": "イントラオーラル レディオグラフィー"
+    },
+    {
+      "literal": "Magnetic resonance imaging",
+      "meaning": "検査名",
+      "reading": "マグネティック レゾナンス イメージング"
+    },
+    {
+      "literal": "Cone beam computed tomography",
+      "meaning": "検査名",
+      "reading": "コーンビーム コンピューテッド トモグラフィー"
+    },
+    {
+      "literal": "CT",
+      "meaning": "略語または元素記号の読み",
+      "reading": "シーティー"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "略語または元素記号の読み",
+      "reading": "エムアールアイ"
+    }
+  ]
+}
