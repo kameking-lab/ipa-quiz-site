@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。直流です。",
+      "say": "正解は5番。複極性符号では直流成分がなくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,27 +135,57 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "バイポーラ符号では正と負のパルスが交互に現れるので、信号の平均が一方に偏りません。このため、周波数がゼロの直流成分がなくなります。",
+      "say": "5番の直流は、時間がたっても変わらない成分です。信号をプラスとマイナスのパルスに交互に割り当てると、信号が片側に偏りません。プラスの面積とマイナスの面積がつり合うので、平均に当たる直流成分がなくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "5"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の高調波は、もとの周波数の整数倍の成分です。プラスとマイナスがつり合っても、波形が変化する速さの情報は残ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番の雑音は信号に混ざる不要な成分です。符号を変えても伝送路の雑音そのものが消えるわけではありません。",
+      "say": "2番の雑音は、信号に混ざる余計な揺れです。直流の偏りをなくしても、周囲から入り込む雑音は残り得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "2"
     },
     {
+      "id": "reveal.r3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の側波帯は、搬送波の周波数の両側にできる帯域です。問題が問うのは、周波数が0の成分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reveal.r4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の交流は、時間とともに変わる成分です。パルスの上下の変化は残るので、交流成分までなくなるわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "信号の平均値に対応するのが直流成分です。",
+      "say": "正と負を交互に使うと、デジタル信号を変化させながら平均を0にできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,8 +198,8 @@
       "verdict": "incorrect",
       "judgement_span": "高調波",
       "error_span": "高調波",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "2",
@@ -184,16 +214,16 @@
       "verdict": "incorrect",
       "judgement_span": "側波帯",
       "error_span": "側波帯",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "交流",
       "error_span": "交流",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r4"
     },
     {
       "choice_label": "5",
@@ -209,6 +239,35 @@
       "literal": "［　］",
       "meaning": "解答欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reason_2",
+        "reveal.r3",
+        "reveal.r4",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "複極性符号の成分",
+      "rows": [
+        [
+          "直流",
+          "周波数 0 Hz の成分"
+        ],
+        [
+          "交流",
+          "時間による変化"
+        ],
+        [
+          "雑音",
+          "信号に混ざる余計な揺れ"
+        ]
+      ],
+      "caption": "正負の偏りがないと平均が0になる"
     }
   ]
 }

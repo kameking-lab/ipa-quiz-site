@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。イーナムです。",
+      "say": "正解は2番。番号データベースを別に引くイーナム方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "イーナムは、電話番号から接続先に関する情報を引く仕組みです。設問の方式では、呼制御とは別に番号データベースを引き、その結果を使って呼を移転先へ接続します。",
+      "say": "2番のイーナムは、電話番号をもとにして接続先の情報を調べる仕組みです。番号ポータビリティを使うと、事業者を替えても電話番号を使い続けられます。そこで発信側は、通話をつなぐ信号とは別に、番号の移転先を問い合わせます。移転先が分かってから、通話の信号をそこへ送ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,17 +152,27 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番のリダイレクションでは、呼制御の応答を使って別の接続先を知らせます。設問では呼制御と別の信号で問い合わせています。",
+      "say": "1番のリダイレクションは、通話をつなぐ信号への返事で別の接続先を知らせます。今回の問い合わせは、通話をつなぐ信号と別です。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "1"
     },
     {
+      "id": "reveal.r3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のカットスルーは、移転先へ接続する方式の用語です。この問題が指定しているのは、通話の信号とは別の番号データベースの問い合わせです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番のサイダーは、アイピーアドレスの割当てや経路の集約に使う方式です。",
+      "say": "4番のサイダーは、アイピーアドレスをまとまりとして割り当てる方法です。ここで調べるのは固定電話番号の移転先です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +182,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、受信したデータをいったん蓄え、それから次へ転送する方式です。",
+      "say": "5番のストアアンドフォーワードは、データを蓄えてから次に送る方法です。接続先を番号から調べる手順とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +192,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この方式では、呼をつなぐ前に番号から接続先を調べます。",
+      "say": "イーナム方式では、移転先を問い合わせる通信が、通話をつなぐ信号と分かれています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,8 +221,8 @@
       "verdict": "incorrect",
       "judgement_span": "カットスルー",
       "error_span": "カットスルー",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r3"
     },
     {
       "choice_label": "4",
@@ -262,6 +272,35 @@
     {
       "claim": "イーナムは電話番号を問い合わせ名に変換し、番号に対応する情報を参照する",
       "source": "https://www.rfc-editor.org/rfc/rfc6116.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reveal.r3",
+        "reason_4",
+        "reason_5",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "固定電話番号から移転先を調べる",
+      "rows": [
+        [
+          "入力",
+          "発信側が電話番号を受け取る"
+        ],
+        [
+          "問い合わせ",
+          "番号データベースから移転先を取得"
+        ],
+        [
+          "接続",
+          "呼制御信号を移転先へ送る"
+        ]
+      ],
+      "caption": "番号の問い合わせと呼制御は別の信号"
     }
   ]
 }
