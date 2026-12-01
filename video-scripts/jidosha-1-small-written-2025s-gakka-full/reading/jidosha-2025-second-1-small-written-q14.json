@@ -1,0 +1,293 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "CAN通信システムに関して述べた（イ）から（ハ）の文章の正誤の組み合わせとして、適切なものは(1)から(4)のうちどれか。（イ）デジタル信号を作るにあたって、信号線間の電圧差を用いる方式のものをシングル・エンドといい、信号線と信号アース線間の電圧差を用いる方式のものをディファレンシャル・エンドという。（ロ）CANバスにある他の送信データ（TxD）の情報の受信は、CANコントローラを介してCANトランシーバの受信データ（RxD）窓口からマイコンに入力することで行う。（ハ）低速CAN通信信号では、CAN-L線とCAN-H線の電圧差を用いてデジタル信号を作っており、ドミナント1.5Vの状態を「0」としている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（イ）誤、（ロ）誤、（ハ）誤"
+      },
+      {
+        "label_official": "2",
+        "text": "（イ）正、（ロ）誤、（ハ）誤"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ）誤、（ロ）正、（ハ）誤"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ）誤、（ロ）誤、（ハ）正"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "車載通信システムについて、正誤の組合せとして適切なものを一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問14。車載通信システム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "キャン通信システムに関して述べたイ、からハ、の文章の正誤の組み合わせとして、適切なものは、1、から、4、のうちどれか。イ、デジタル信号を作るにあたって、信号線間の電圧差を用いる方式のものをシングル、エンドといい、信号線と信号アース線間の電圧差を用いる方式のものをディファレンシャル、エンドという。ロ、キャンバスにある他の送信データ、ティーエックスディー、の情報の受信は、キャンコントローラを介してキャントランシーバの受信データ、アールエックスディー、窓口からマイコンに入力することで行う。ハ、低速キャン通信信号では、キャンマイナスエル線とキャンマイナスエイチ線の電圧差を用いてデジタル信号を作っており、ドミナント1.5ボルトの状態を、0、としている。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イは誤っている、ロは誤っている、ハは誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イは正しい、ロは誤っている、ハは誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イは誤っている、ロは正しい、ハは誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イは誤っている、ロは誤っている、ハは正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "車載通信システムについて、正誤の組合せとして適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、1番。イは誤っている、ロは誤っている、ハは誤っているです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "三つとも誤り。キャンマイナスエイチ割るキャンマイナスエルの線間電圧を使うのは差動方式、受信経路はトランシーバのアールエックスディーからキャンコントローラを経る。ハ、の、0、自体は正しいが、ドミナントの線間電圧を1.5ボルトとする説明が不適切である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、イ、を正としているが、線間差を使うのは差動方式である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ロ、を正としているが、受信信号はトランシーバのアールエックスディーからキャンコントローラを通ってマイコンへ届く。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ハ、の、0、が誤りなのではなく、ドミナント時の線間電圧を1.5ボルトとする説明が不適切。エヌエックスピーの5ボルト低速フォールトトレラントキャン例では、キャンマイナスエイチマイナスキャンマイナスエルイコール3.6の1.4イコール約2.2ボルトである。キャンマイナスエルの対地電圧約1.4ボルトと線間差を混同しない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ハ。の、0、自体は正しいが、ドミナントの線間電圧を1.5ボルトとする説明が不適切である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "（イ）誤、（ロ）誤、（ハ）誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）正、（ロ）誤、（ハ）誤",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）誤、（ロ）正、（ハ）誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）誤、（ロ）誤、（ハ）正",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "車載通信システムの解説に関係する規定・資料",
+      "source": "https://www.nxp.com/docs/en/application-note/AH0801.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "式・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "CAN",
+      "meaning": "略号",
+      "reading": "キャン"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・変数",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・変数",
+      "reading": "エル"
+    },
+    {
+      "literal": "NXP",
+      "meaning": "英字・変数",
+      "reading": "エヌエックスピー"
+    },
+    {
+      "literal": "RxD",
+      "meaning": "英字・変数",
+      "reading": "アールエックスディー"
+    },
+    {
+      "literal": "TxD",
+      "meaning": "英字・変数",
+      "reading": "ティーエックスディー"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    },
+    {
+      "literal": "（イ）",
+      "meaning": "記述のラベル",
+      "reading": "イ。"
+    },
+    {
+      "literal": "（ハ）",
+      "meaning": "記述のラベル",
+      "reading": "ハ。"
+    }
+  ]
+}

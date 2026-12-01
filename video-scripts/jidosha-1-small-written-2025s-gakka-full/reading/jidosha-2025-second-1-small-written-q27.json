@@ -1,0 +1,223 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "振動・騒音に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "振動・騒音分析器で、自動車の振動を定量的に把握する場合は、一般に、分析器を振動計モードにして速度（m/s）の測定を行うことが多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "自動車の剛体振動の例としては、エキゾースト・パイプの曲げ振動が該当し、弾性振動の例としては、自動車のばね上振動が該当する。"
+      },
+      {
+        "label_official": "3",
+        "text": "騒音計のマイクロホンから等距離にある二つの同じ警音器を同時に作動させたときの音圧レベルが102 dBの場合、警音器一つの音圧レベルは96 dBである。"
+      },
+      {
+        "label_official": "4",
+        "text": "直列4気筒エンジンの上下（ストローク方向）振動は、一般に、往復荷重の不平衡慣性力（二次成分）によるものであり、全回転域で振幅はほぼ一定となる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "振動と騒音の測定について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問27。振動と騒音の測定。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "振動、騒音に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。振動、騒音分析器で、自動車の振動を定量的に把握する場合は、一般に、分析器を振動計モードにして速度、メートル毎秒、の測定を行うことが多い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自動車の剛体振動の例としては、エキゾースト、パイプの曲げ振動が該当し、弾性振動の例としては、自動車のばね上振動が該当する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。騒音計のマイクロホンから等距離にある二つの同じ警音器を同時に作動させたときの音圧レベルが102デシベルの場合、警音器一つの音圧レベルは96デシベルである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。直列4気筒エンジンの上下、ストローク方向、振動は、一般に、往復荷重の不平衡慣性力、二次成分、によるものであり、全回転域で振幅はほぼ一定となる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "振動と騒音の測定について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、4番。直列4気筒エンジンの上下、ストローク方向、振動は、一般に、往復荷重の不平衡慣性力、二次成分、によるものであり、全回転域で振幅はほぼ一定となるという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "二次成分の往復慣性力が上下振動に働く説明である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、振動の定量把握では加速度など測定目的に応じた量を用い、一般に速度、とは言えない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、パイプの曲げは弾性振動、ばね上全体の動きは剛体振動である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、同レベルの独立した二音源を重ねると約3デシベル増えるため、単体は約99デシベルとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二次成分の往復慣性力が上下振動に働く説明である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "振動・騒音分析器で、自動車の振動を定量的に把握する場合は、一般に、分析器を振動計モードにして速度（m/s）の測定を行うことが多い。",
+      "error_span": "振動・騒音分析器で、自動車の振動を定量的に把握する場合は、一般に、分析器を振動計モードにして速度（m/s）の測定を行うことが多い。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自動車の剛体振動の例としては、エキゾースト・パイプの曲げ振動が該当し、弾性振動の例としては、自動車のばね上振動が該当する。",
+      "error_span": "自動車の剛体振動の例としては、エキゾースト・パイプの曲げ振動が該当し、弾性振動の例としては、自動車のばね上振動が該当する。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "騒音計のマイクロホンから等距離にある二つの同じ警音器を同時に作動させたときの音圧レベルが102 dBの場合、警音器一つの音圧レベルは96 dBである。",
+      "error_span": "騒音計のマイクロホンから等距離にある二つの同じ警音器を同時に作動させたときの音圧レベルが102 dBの場合、警音器一つの音圧レベルは96 dBである。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "直列4気筒エンジンの上下（ストローク方向）振動は、一般に、往復荷重の不平衡慣性力（二次成分）によるものであり、全回転域で振幅はほぼ一定となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "dB",
+      "meaning": "単位",
+      "reading": "デシベル"
+    },
+    {
+      "literal": "m/s",
+      "meaning": "単位",
+      "reading": "メートル毎秒"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "エンジン警告灯が点灯したので、外部診断器でダイアグノーシス・コードを確認したところ、「吸気温センサ系統」を表示した。図をもとに外部診断器を用いて故障診断を行った結果として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "外部診断器の吸気温度表示が「−40℃」で、端子②と端子④を短絡させたときに表示が変化せず、端子⑤と端子⑦を短絡させたときに表示が「140℃」に変化した場合、信号線の断線及びアース線の断線が考えられるが、エンジンECUの不良は考えられない。"
+      },
+      {
+        "label_official": "2",
+        "text": "外部診断器の吸気温度表示が「−40℃」で、端子②と端子④を短絡させたときに表示が変化せず、端子⑤と端子⑦を短絡させても表示が変化しない場合、エンジンECUの不良は考えられるが、吸気温センサの不良は考えられない。"
+      },
+      {
+        "label_official": "3",
+        "text": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が変化せず、コネクタⒷを外しても表示が変化しない場合、エンジンECUの不良及びアース線の不良（断線・短絡（地絡））が考えられるが、吸気温センサの不良及び信号線の不良（断線・短絡（地絡））は考えられない。"
+      },
+      {
+        "label_official": "4",
+        "text": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が「−40℃」に変化した場合、吸気温センサの内部短絡は考えられるが、コネクタⒶ内における端子②と端子④間の短絡は考えられない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "吸気温センサ系統の故障診断の結果として、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問34。吸気温センサの故障診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジン警告灯が点灯したので、外部診断器でダイアグノーシス、コードを確認したところ、吸気温センサ系統、を表示した。図をもとに外部診断器を用いて故障診断を行った結果として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "吸気温センサとエンジンイーシーユーを、信号線とアース線でつないだ回路です。センサ側のコネクタエーでは信号が端子1と2、アースが3と4です。イーシーユー側のコネクタビーでは信号が5と6、アースが7と8で、イーシーユー内の信号線は抵抗を経由して5ボルト電源につながります。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。外部診断器の吸気温度表示が、マイナス40度、で、端子2番、と端子4番、を短絡させたときに表示が変化せず、端子5番、と端子7番、を短絡させたときに表示が、140度、に変化した場合、信号線の断線及びアース線の断線が考えられるが、エンジンイーシーユーの不良は考えられない。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。外部診断器の吸気温度表示が、マイナス40度、で、端子2番、と端子4番、を短絡させたときに表示が変化せず、端子5番、と端子7番、を短絡させても表示が変化しない場合、エンジンイーシーユーの不良は考えられるが、吸気温センサの不良は考えられない。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外部診断器の吸気温度表示が、140度、で、コネクタエーを外したときに表示が変化せず、コネクタビーを外しても表示が変化しない場合、エンジンイーシーユーの不良及びアース線の不良かっこ、断線、短絡、地絡、かっこ閉じが考えられるが、吸気温センサの不良及び信号線の不良かっこ、断線、短絡、地絡、かっこ閉じは考えられない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。外部診断器の吸気温度表示が、140度、で、コネクタエーを外したときに表示が、マイナス40度、に変化した場合、吸気温センサの内部短絡は考えられるが、コネクタエー内における端子2番、と端子4番、間の短絡は考えられない。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "吸気温センサ系統の故障診断の結果として、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、3番。吸気温センサの不良及び信号線の不良かっこ、断線、短絡、地絡、かっこ閉じは考えられないという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "アース線の断線なら電圧が高くなりマイナス40度側になる。140度固定の原因にアース線断線を含めるのが誤り。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、センサ側短絡で変化せずイーシーユー側短絡で140度になるなら、その間の信号線又はアース線の断線が候補となる。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、イーシーユー側の端子5番、7番、短絡にも反応しないためセンサ単体不良では説明できず、イーシーユー側を疑う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、コネクタエーを外してマイナス40度に戻るならセンサ内短絡が候補。エー内の端子2番、4番、短絡なら外しても短絡が残るため候補ではない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "140度固定の原因にアース線断線を含めるのが誤り。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "外部診断器の吸気温度表示が「−40℃」で、端子②と端子④を短絡させたときに表示が変化せず、端子⑤と端子⑦を短絡させたときに表示が「140℃」に変化した場合、信号線の断線及びアース線の断線が考えられるが、エンジンECUの不良は考えられない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "外部診断器の吸気温度表示が「−40℃」で、端子②と端子④を短絡させたときに表示が変化せず、端子⑤と端子⑦を短絡させても表示が変化しない場合、エンジンECUの不良は考えられるが、吸気温センサの不良は考えられない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が変化せず、コネクタⒷを外しても表示が変化しない場合、エンジンECUの不良及びアース線の不良（断線・短絡（地絡））が考えられるが、吸気温センサの不良及び信号線の不良（断線・短絡（地絡））は考えられない。",
+      "error_span": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が変化せず、コネクタⒷを外しても表示が変化しない場合、エンジンECUの不良及びアース線の不良（断線・短絡（地絡））が考えられるが、吸気温センサの不良及び信号線の不良（断線・短絡（地絡））は考えられない。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "外部診断器の吸気温度表示が「140℃」で、コネクタⒶを外したときに表示が「−40℃」に変化した場合、吸気温センサの内部短絡は考えられるが、コネクタⒶ内における端子②と端子④間の短絡は考えられない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "−",
+      "meaning": "式・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "2番、"
+    },
+    {
+      "literal": "④",
+      "meaning": "記述の番号",
+      "reading": "4番、"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "記述の番号",
+      "reading": "5番、"
+    },
+    {
+      "literal": "⑦",
+      "meaning": "記述の番号",
+      "reading": "7番、"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}

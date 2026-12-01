@@ -1,0 +1,292 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "電子制御式スロットル装置などに用いられている図1の駆動電圧波形を示す図2のリニアDCブラシレス・モータ（三相交流の小規模のアクチュエータ）の駆動回路に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "リニアDCブラシレス・モータの駆動速度は、ホール素子などのF/Bセンサを用いて、ECUがU相、V相、W相の各相の電流を検出して算定する。"
+      },
+      {
+        "label_official": "2",
+        "text": "リニアDCブラシレス・モータのCW駆動時は、U相→V相、V相→W相、W相→U相の周期で電流が流れ、CCW駆動時はU相→W相、W相→V相、V相→U相の周期に電流が流れる。"
+      },
+      {
+        "label_official": "3",
+        "text": "アクチュエータのモータがロックしているときは、シャント抵抗による診断回路により、マイコンは、閾値をアップ・エッジする診断信号電圧を検出して異常検知を行う。"
+      },
+      {
+        "label_official": "4",
+        "text": "ECUは、駆動回路内のインバータで直流を三相交流に変換している。また、マイコンの信号電圧に基づき、駆動回路でブラシレス・モータの回転方向と駆動力を制御している。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ブラシレスモータの駆動について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問6。ブラシレスモータの駆動。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子制御式スロットル装置などに用いられている図1の駆動電圧波形を示す図2のリニアディーシーブラシレス、モータ、三相交流の小規模のアクチュエータ、の駆動回路に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1は時計回りの定速回転中に、モータの中性点を基準に測ったユー相、ブイ相、ダブリュー相の三つの波形です。縦は1目盛り5ボルト、横は1目盛り5ミリ秒です。図2ではイーシーユーの駆動回路とモータの間に各相のシャント抵抗があり、フィードバックセンサはイーシーユーの入力回路につながります。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。リニアディーシーブラシレス、モータの駆動速度は、ホール素子などのフィードバックセンサを用いて、イーシーユーがユー相、ブイ相、ダブリュー相の各相の電流を検出して算定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。リニアディーシーブラシレス、モータのシーダブリュー駆動時は、ユー相から次へブイ相、ブイ相から次へダブリュー相、ダブリュー相から次へユー相の周期で電流が流れ、シーシーダブリュー駆動時はユー相から次へダブリュー相、ダブリュー相から次へブイ相、ブイ相から次へユー相の周期に電流が流れる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アクチュエータのモータがロックしているときは、シャント抵抗による診断回路により、マイコンは、閾値をアップ、エッジする診断信号電圧を検出して異常検知を行う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イーシーユーは、駆動回路内のインバータで直流を三相交流に変換している。また、マイコンの信号電圧に基づき、駆動回路でブラシレス、モータの回転方向と駆動力を制御している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブラシレスモータの駆動について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、1番。リニアディーシーブラシレス、モータの駆動速度は、ホール素子などのフィードバックセンサを用いて、イーシーユーがユー相、ブイ相、ダブリュー相の各相の電流を検出して算定するという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "フィードバックセンサが検出するのは磁極位置や回転のフィードバックである。相電流の検出はシャント抵抗など別の回路で行う。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、相の励磁順を逆転すると回転方向が逆になる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ロック時の過電流はシャント抵抗の電圧として監視され、閾値を超えると異常とする。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、インバータで直流から三相交流の駆動波形を作り、方向と駆動力を制御する。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "相電流の検出はシャント抵抗など別の回路で行う。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "リニアDCブラシレス・モータの駆動速度は、ホール素子などのF/Bセンサを用いて、ECUがU相、V相、W相の各相の電流を検出して算定する。",
+      "error_span": "リニアDCブラシレス・モータの駆動速度は、ホール素子などのF/Bセンサを用いて、ECUがU相、V相、W相の各相の電流を検出して算定する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "リニアDCブラシレス・モータのCW駆動時は、U相→V相、V相→W相、W相→U相の周期で電流が流れ、CCW駆動時はU相→W相、W相→V相、V相→U相の周期に電流が流れる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "アクチュエータのモータがロックしているときは、シャント抵抗による診断回路により、マイコンは、閾値をアップ・エッジする診断信号電圧を検出して異常検知を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ECUは、駆動回路内のインバータで直流を三相交流に変換している。また、マイコンの信号電圧に基づき、駆動回路でブラシレス・モータの回転方向と駆動力を制御している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "CCW",
+      "meaning": "英字・変数",
+      "reading": "シーシーダブリュー"
+    },
+    {
+      "literal": "CW",
+      "meaning": "英字・変数",
+      "reading": "シーダブリュー"
+    },
+    {
+      "literal": "DC",
+      "meaning": "略号",
+      "reading": "ディーシー"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字・変数",
+      "reading": "エフ"
+    },
+    {
+      "literal": "U",
+      "meaning": "英字・変数",
+      "reading": "ユー"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・変数",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字・変数",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "→",
+      "meaning": "式・表記の記号",
+      "reading": "から次へ"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}

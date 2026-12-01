@@ -1,0 +1,274 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "Lジェトロニック方式エンジンの不具合点検において、暖機後無負荷アイドリング状態におけるO₂センサ信号電圧の点検結果に対して考えられる（イ）から（チ）の不具合原因の組み合わせとして、適切なものは次のうちどれか。",
+    "conditions": [
+      "不具合原因：（イ）エア・フロー・メータのアース線の接触抵抗増大、（ロ）エア・フロー・メータの信号線の接触抵抗増大、（ハ）水温センサの信号電圧のHi側への特性ずれ、（ニ）水温センサのアース線の接触抵抗増大、（ホ）プレッシャ・レギュレータのダイヤフラムの破れ、（ヘ）プレッシャ・レギュレータ不良による燃圧の低下、（ト）フューエル・ポンプのフィルタの詰まり、（チ）インジェクタの油密不良（閉じ不良）。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0V付近で一定：（ハ）（ニ）（チ）／1V付近で一定：（イ）（ロ）（ホ）（ヘ）（ト）"
+      },
+      {
+        "label_official": "2",
+        "text": "0V付近で一定：（ロ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ニ）（ホ）（チ）"
+      },
+      {
+        "label_official": "3",
+        "text": "0V付近で一定：（ロ）（ニ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ホ）（チ）"
+      },
+      {
+        "label_official": "4",
+        "text": "0V付近で一定：（ロ）（ハ）（ヘ）（ト）／1V付近で一定：（イ）（ニ）（ホ）（チ）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "酸素センサによる故障診断について、適切な組合せを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問31。酸素センサによる故障診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エルジェトロニック方式エンジンの不具合点検において、暖機後無負荷アイドリング状態におけるオー、添字2、センサ信号電圧の点検結果に対して考えられるイ、からチ、の不具合原因の組み合わせとして、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "不具合原因、イ、エア、フロー、メータのアース線の接触抵抗増大、ロ、エア、フロー、メータの信号線の接触抵抗増大、ハ、水温センサの信号電圧のハイ側への特性ずれ、ニ、水温センサのアース線の接触抵抗増大、ホ、プレッシャ、レギュレータのダイヤフラムの破れ、ヘ、プレッシャ、レギュレータ不良による燃圧の低下、ト、フューエル、ポンプのフィルタの詰まり、チ、インジェクタの油密不良、閉じ不良。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "点検結果の表です。酸素センサの電圧が0ボルト付近で一定の場合と、1ボルト付近で一定の場合の不具合原因を組み合わせます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0ボルト付近で一定、ハ、ニ、チ。1ボルト付近で一定、イ、ロ、ホ、ヘ、ト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0ボルト付近で一定、ロ、ヘ、ト。1ボルト付近で一定、イ、ハ、ニ、ホ、チ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0ボルト付近で一定、ロ、ニ、ヘ、ト。1ボルト付近で一定、イ、ハ、ホ、チ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0ボルト付近で一定、ロ、ハ、ヘ、ト。1ボルト付近で一定、イ、ニ、ホ、チ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "酸素センサによる故障診断について、適切な組合せを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、2番。0ボルト付近で一定、ロ、ヘ、ト。1ボルト付近で一定、イ、ハ、ニ、ホ、チです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "信号線接触抵抗増大、燃圧低下、ポンプフィルタ詰まりは希薄側。他の5原因は濃厚側で、両群が一致する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、水温センサのハイずれは低温判定で増量側、インジェクタの閉じ不良も濃厚側となるため0ボルト群に置けない。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、水温センサのアース抵抗増大は電圧が高く読まれ低温判定となり、増量するため1ボルト側。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、水温センサハイずれは低温判定で増量するため1ボルト側であり、0ボルト側ではない。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "他の5原因は濃厚側で、両群が一致する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0V付近で一定：（ハ）（ニ）（チ）／1V付近で一定：（イ）（ロ）（ホ）（ヘ）（ト）",
+      "error_span": "0V付近で一定：（ハ）（ニ）（チ）／1V付近で一定：（イ）（ロ）（ホ）（ヘ）（ト）",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0V付近で一定：（ロ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ニ）（ホ）（チ）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0V付近で一定：（ロ）（ニ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ホ）（チ）",
+      "error_span": "0V付近で一定：（ロ）（ニ）（ヘ）（ト）／1V付近で一定：（イ）（ハ）（ホ）（チ）",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0V付近で一定：（ロ）（ハ）（ヘ）（ト）／1V付近で一定：（イ）（ニ）（ホ）（チ）",
+      "error_span": "0V付近で一定：（ロ）（ハ）（ヘ）（ト）／1V付近で一定：（イ）（ニ）（ホ）（チ）",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "Hi",
+      "meaning": "略号",
+      "reading": "ハイ"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・変数",
+      "reading": "エル"
+    },
+    {
+      "literal": "O",
+      "meaning": "英字・変数",
+      "reading": "オー"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字",
+      "reading": "、添字2、"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図1に示す温度抵抗特性をもつ図2の油温センサの回路の点検に関する記述として、不適切なものは次のうちどれか。ただし、配線の抵抗はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "油温が80℃で、コネクタAの③～④端子間に0.5kΩの接触抵抗が発生している場合、V3は約0.48Vになる。"
+      },
+      {
+        "label_official": "2",
+        "text": "油温が80℃で、コネクタBの⑦～⑧端子間に1.2kΩの接触抵抗が発生している場合、V2は約1.66Vになる。"
+      },
+      {
+        "label_official": "3",
+        "text": "油温が20℃で、コネクタAの①～②端子間に5kΩの接触抵抗が発生している場合、V3は約2.27Vになる。"
+      },
+      {
+        "label_official": "4",
+        "text": "油温が20℃で、コネクタBの⑤～⑥端子間に1.5kΩの接触抵抗が発生している場合、V1は約1.31Vになる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "油温センサの回路について、不適切なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。油温センサの回路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1に示す温度抵抗特性をもつ図2の油温センサの回路の点検に関する記述として、不適切なものは次のうちどれか。ただし、配線の抵抗はないものとする。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1の油温と抵抗のグラフでは、20度で2.5キロオーム、80度で0.3キロオームです。図2では油温センサからコネクタエーを経て信号線とアース線がコネクタビーへつながり、イーシーユー内に1.5キロオームの抵抗が二つあります。測定点ブイ3はセンサの両端、ブイ2とブイ1はそれぞれ端子2と端子5の対地電圧です。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。油温が80度で、コネクタエーの3番、から4番、端子間に0.5キロオームの接触抵抗が発生している場合、ブイ3は約0.48ボルトになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。油温が80度で、コネクタビーの7番、から8番、端子間に1.2キロオームの接触抵抗が発生している場合、ブイ2は約1.66ボルトになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。油温が20度で、コネクタエーの1番、から2番、端子間に5キロオームの接触抵抗が発生している場合、ブイ3は約2.27ボルトになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。油温が20度で、コネクタビーの5番、から6番、端子間に1.5キロオームの接触抵抗が発生している場合、ブイ1は約1.31ボルトになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "油温センサの回路について、不適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、3番。油温が20度で、コネクタエーの1番、から2番、端子間に5キロオームの接触抵抗が発生している場合、ブイ3は約2.27ボルトになるという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "20度のセンサ2.5キロオームと信号線接触抵抗5キロオームに対し、ブイ3イコール2.5かける2.5割るかっこ、0.75プラス5プラス2.5、かっこ閉じイコール0.757576ボルト、約0.76ボルト。2.272727ボルトはイーシーユー側信号点の電圧であり、接触抵抗よりセンサ側のブイ3ではない。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、イーシーユー側の等価電源は2.5ボルト、内部抵抗0.75キロオーム。80度ではセンサ0.3キロオームとアース側接触抵抗0.5キロオームが直列で、ブイ3イコール2.5かける0.3割るかっこ、0.75プラス0.3プラス0.5、かっこ閉じイコール0.483871ボルト、約0.48ボルト。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、センサ0.3キロオームとアース側接触抵抗1.2キロオームを合わせた1.5キロオームにかかるブイ2イコール2.5かける1.5割るかっこ、0.75プラス1.5、かっこ閉じイコール1.666667ボルト、約1.66ボルトに対応する。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、公式上は適切。信号線接触抵抗1.5キロオームが入るとブイ1イコール2.5かける2.5割るかっこ、0.75プラス1.5プラス2.5、かっこ閉じイコール1.315789ボルト、約1.3ボルトになる。原問の、約1.31ボルト、はこの電圧に対応する。ただし計算の厳密値を小数第2位へ四捨五入すれば1.32ボルトであり、途中の2.105263ボルトを2.10ボルトへ先に丸めて1.31ボルトと一致させることはしない。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2.272727ボルトはイーシーユー側信号点の電圧であり、接触抵抗よりセンサ側のブイ3ではない。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "油温が80℃で、コネクタAの③～④端子間に0.5kΩの接触抵抗が発生している場合、V3は約0.48Vになる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "油温が80℃で、コネクタBの⑦～⑧端子間に1.2kΩの接触抵抗が発生している場合、V2は約1.66Vになる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "油温が20℃で、コネクタAの①～②端子間に5kΩの接触抵抗が発生している場合、V3は約2.27Vになる。",
+      "error_span": "油温が20℃で、コネクタAの①～②端子間に5kΩの接触抵抗が発生している場合、V3は約2.27Vになる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "油温が20℃で、コネクタBの⑤～⑥端子間に1.5kΩの接触抵抗が発生している場合、V1は約1.31Vになる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(0.75プラス0.3プラス0.5)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、0.75プラス0.3プラス0.5、かっこ閉じ"
+    },
+    {
+      "literal": "(0.75プラス1.5)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、0.75プラス1.5、かっこ閉じ"
+    },
+    {
+      "literal": "(0.75プラス1.5プラス2.5)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、0.75プラス1.5プラス2.5、かっこ閉じ"
+    },
+    {
+      "literal": "(0.75プラス5プラス2.5)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、0.75プラス5プラス2.5、かっこ閉じ"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・表記の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字・変数",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "V1",
+      "meaning": "略号",
+      "reading": "ブイ1"
+    },
+    {
+      "literal": "V2",
+      "meaning": "略号",
+      "reading": "ブイ2"
+    },
+    {
+      "literal": "V3",
+      "meaning": "略号",
+      "reading": "ブイ3"
+    },
+    {
+      "literal": "kΩ",
+      "meaning": "単位",
+      "reading": "キロオーム"
+    },
+    {
+      "literal": "~",
+      "meaning": "式・表記の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "①",
+      "meaning": "記述の番号",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述の番号",
+      "reading": "2番、"
+    },
+    {
+      "literal": "③",
+      "meaning": "記述の番号",
+      "reading": "3番、"
+    },
+    {
+      "literal": "④",
+      "meaning": "記述の番号",
+      "reading": "4番、"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "記述の番号",
+      "reading": "5番、"
+    },
+    {
+      "literal": "⑥",
+      "meaning": "記述の番号",
+      "reading": "6番、"
+    },
+    {
+      "literal": "⑦",
+      "meaning": "記述の番号",
+      "reading": "7番、"
+    },
+    {
+      "literal": "⑧",
+      "meaning": "記述の番号",
+      "reading": "8番、"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}

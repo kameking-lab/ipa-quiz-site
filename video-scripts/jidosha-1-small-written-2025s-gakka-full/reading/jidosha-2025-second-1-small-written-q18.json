@@ -1,0 +1,276 @@
+{
+  "question_id": "jidosha-2025-second-1-small-written-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_1k_0.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf",
+    "question_data_path": "data/questions/automotive/reviewed.json"
+  },
+  "original": {
+    "prompt": "図に示す「重りとばね」に対して、下記に示す二つの変更を行った場合の上下方向の固有振動数の変化に関する記述として、適切なものは次のうちどれか。変更内容：1.重りを質量が5/4倍のものと交換した。2.ばねを、ばね定数が1.25倍のものと交換した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "固有振動数は、変化しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "固有振動数は、変更前の固有振動数の1.25倍になる。"
+      },
+      {
+        "label_official": "3",
+        "text": "固有振動数は、変更前の固有振動数の0.8倍になる。"
+      },
+      {
+        "label_official": "4",
+        "text": "固有振動数は、変更前の固有振動数の0.5倍になる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "重りとばねの固有振動について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問18。重りとばねの固有振動。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す、重りとばね、に対して、下記に示す二つの変更を行った場合の上下方向の固有振動数の変化に関する記述として、適切なものは次のうちどれか。変更内容、1.重りを質量が4分の5倍のものと交換した。2.ばねを、ばね定数が1.25倍のものと交換した。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "車体を重りに見立て、上下に伸び縮みするばねで下から支えた図です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。固有振動数は、変化しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。固有振動数は、変更前の固有振動数の1.25倍になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。固有振動数は、変更前の固有振動数の0.8倍になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。固有振動数は、変更前の固有振動数の0.5倍になる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "重りとばねの固有振動について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、1番。固有振動数は、変化しないという選択肢です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "平方根かっこ、1.25割る1.25、かっこ閉じイコール1なので元の周波数と同じ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ばね定数だけ1.25倍なら周波数は平方根1.25倍。質量も同倍率なので1.25倍にはならない。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、0.8は質量倍率1.25の逆数であり、固有振動数の倍率そのものではない。仮に質量だけが1.25倍なら周波数は平方根かっこ、1割る1.25、かっこ閉じおよそイコール0.894倍だが、本問ではばね定数も1.25倍なので、周波数比は平方根かっこ、1.25割る1.25、かっこ閉じイコール1となる。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、両方の変更後もケー割るエム比は一定で、半分にはならない。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "平方根かっこ、1.25割る1.25、かっこ閉じイコール1なので元の周波数と同じ。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "固有振動数は、変化しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "固有振動数は、変更前の固有振動数の1.25倍になる。",
+      "error_span": "固有振動数は、変更前の固有振動数の1.25倍になる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "固有振動数は、変更前の固有振動数の0.8倍になる。",
+      "error_span": "固有振動数は、変更前の固有振動数の0.8倍になる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "固有振動数は、変更前の固有振動数の0.5倍になる。",
+      "error_span": "固有振動数は、変更前の固有振動数の0.5倍になる。",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s14"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1.25割る1.25)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、1.25割る1.25、かっこ閉じ"
+    },
+    {
+      "literal": "(1割る1.25)",
+      "meaning": "式の範囲",
+      "reading": "かっこ、1割る1.25、かっこ閉じ"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "k",
+      "meaning": "英字・変数",
+      "reading": "ケー"
+    },
+    {
+      "literal": "m",
+      "meaning": "英字・変数",
+      "reading": "エム"
+    },
+    {
+      "literal": "√",
+      "meaning": "式・表記の記号",
+      "reading": "平方根"
+    },
+    {
+      "literal": "≒",
+      "meaning": "式・表記の記号",
+      "reading": "およそイコール"
+    }
+  ]
+}
