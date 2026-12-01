@@ -1,0 +1,234 @@
+{
+  "question_id": "shuwa-2026-annual-mondai-c-01",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/uploads/2026/08/s-d3_37_03-04.pdf#page=4",
+    "answer_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/uploads/2026/08/37_answers.pdf",
+    "law_reference_date": "2026-07-26",
+    "law_reference_date_basis": "主催者が公表した学科試験日（出題時点）"
+  },
+  "original": {
+    "prompt": "政見放送の手話通訳に関する記述のうち、誤っているものを、下の中から一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "国政選挙の場合、衆議院比例区、衆議院小選挙区、参議院比例区、および参議院選挙区のすべてに手話通訳をつけることができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "政見放送の手話通訳者は、話し手の速さに遅れないようにし、全国手話研修センター手話言語研究所が定めた時事表現を使用する。"
+      },
+      {
+        "label_official": "3",
+        "text": "手話通訳を事後に収録してワイプ（はめ込み画面）で表示するのではなく、候補者と同じ場所で同時に手話通訳の収録をすべきである。"
+      },
+      {
+        "label_official": "4",
+        "text": "日本手話通訳士協会は「手話通訳士倫理綱領」に加えて「政見放送にかかる手話通訳士の倫理要綱」を定めている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "政見放送の手話通訳について、誤っているものを一つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。政見放送の手話通訳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "政見放送の手話通訳に関する記述のうち、誤っているものを、下の中から一つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。国政選挙の場合、衆議院比例区、衆議院小選挙区、参議院比例区、および参議院選挙区のすべてに手話通訳をつけることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。政見放送の手話通訳者は、話し手の速さに遅れないようにし、全国手話研修センター手話言語研究所が定めた時事表現を使用する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。手話通訳を事後に収録してワイプ、はめ込み画面、で表示するのではなく、候補者と同じ場所で同時に手話通訳の収録をすべきである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。日本手話通訳士協会は「手話通訳士倫理綱領」に加えて「政見放送にかかる手話通訳士の倫理要綱」を定めている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "政見放送の手話通訳について、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は三番。「手話通訳を事後に収録してワイプ、はめ込み画面、で表示するのではなく、候補者と同じ場所で同時に手話通訳の収録をすべきである」という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "誤っています。手話通訳を別途収録してワイプで表示する方式もあり、候補者と同じ場所で同時収録すべきと限定することはできない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番について。国政選挙の列挙された区分はいずれも政見放送に手話通訳を付けることが可能です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番について。通訳は放送上の時間条件や時事表現を確認し、準備を行うことが求められる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番について。政見放送に特有の中立性等に対応する倫理要綱が、一般の倫理綱領とは別に定められています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "政見放送では、別に収録した手話通訳を、はめ込み画面で表示する方式もあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "国政選挙の場合、衆議院比例区、衆議院小選挙区、参議院比例区、および参議院選挙区のすべてに手話通訳をつけることができる。",
+      "error_span": "国政選挙の場合、衆議院比例区、衆議院小選挙区、参議院比例区、および参議院選挙区のすべてに手話通訳をつけることができる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "政見放送の手話通訳者は、話し手の速さに遅れないようにし、全国手話研修センター手話言語研究所が定めた時事表現を使用する。",
+      "error_span": "政見放送の手話通訳者は、話し手の速さに遅れないようにし、全国手話研修センター手話言語研究所が定めた時事表現を使用する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "手話通訳を事後に収録してワイプ（はめ込み画面）で表示するのではなく、候補者と同じ場所で同時に手話通訳の収録をすべきである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "日本手話通訳士協会は「手話通訳士倫理綱領」に加えて「政見放送にかかる手話通訳士の倫理要綱」を定めている。",
+      "error_span": "日本手話通訳士協会は「手話通訳士倫理綱領」に加えて「政見放送にかかる手話通訳士の倫理要綱」を定めている。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ]
+}
