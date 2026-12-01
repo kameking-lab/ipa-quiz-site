@@ -1,0 +1,365 @@
+{
+  "question_id": "yakuzaishi-2023-annual-theory-q173",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001074630.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/content/001074906.pdf#page=2"
+  },
+  "original": {
+    "prompt": "薬物Ａ200 mg を患者に急速静脈内投与したところ、投与直後と2 時間後の血中濃度はそれぞれ20 µg/mL 及び4 µg/mL であった。同じ患者に薬物Ａを点滴静注し、定常状態における血中濃度を15 µg/mL にしたい。定常状態に達するまでの投与量（mg）と点滴時間（h）の組合せとして最も適切なのはどれか。1つ選べ。\n\nただし、薬物Ａの体内動態は線形1-コンパートメントモデルに従うものとし、定常状態に到達するまでに要する時間は消失半減期の5 倍とする。また、ln 2 = 0.693、ln 5 = 1.61 とする。\n\n投与量（mg）／点滴時間（h）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "60／1"
+      },
+      {
+        "label_official": "2",
+        "text": "120／1"
+      },
+      {
+        "label_official": "3",
+        "text": "120／2"
+      },
+      {
+        "label_official": "4",
+        "text": "360／5"
+      },
+      {
+        "label_official": "5",
+        "text": "600／5"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "薬剤について、最も適切なものの組合せを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q173.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問173。薬剤。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q173.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬物エー200 ミリグラムを患者に急速静脈内投与したところ、投与直後と2 時間後の血中濃度はそれぞれ20、ミュー、グラム毎ミリリットル 及び4、ミュー、グラム毎ミリリットルであった。同じ患者に薬物エーを点滴静注し、定常状態における血中濃度を15、ミュー、グラム毎ミリリットルにしたい。定常状態に達するまでの投与量、丸括弧開き、mg、丸括弧閉じ、と点滴時間、丸括弧開き、エイチ、丸括弧閉じ、の組合せとして最も適切なのはどれか。1つ選べ。ただし、薬物エーの体内動態は線形1-コンパートメントモデルに従うものとし、定常状態に到達するまでに要する時間は消失半減期の5 倍とする。また、自然対数 2、イコール、0.693、自然対数 5、イコール、1.61 とする。投与量、丸括弧開き、mg、丸括弧閉じ、スラッシュ、点滴時間、丸括弧開き、エイチ、丸括弧閉じ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q173.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1分の60。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q173.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1分の120。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q173.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2分の120。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q173.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5分の360。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q173.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5分の600。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q173.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬剤について、最も適切なものの組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q173.c09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番、5分の600です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q173.c10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、5分の600。選択肢の中では600 ミリグラム ・5時間が、約520 ミリグラム ・約4.3時間に最も適切に対応します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q173.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、1分の60。60 ミリグラムは定常濃度に必要な総投与量より小さく、1時間は半減期5回分に足りない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q173.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、1分の120。約120 ミリグラム毎時間は必要な点滴速度に近いが、1時間分の総量では少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q173.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、2分の120。2時間は半減期5回分の約4.3時間より短い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q173.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、5分の360。5時間という時間は近いが、360 ミリグラムは計算した総投与量より小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q173.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "血中濃度は20 マイクログラム毎ミリリットルから2時間で4 マイクログラム毎ミリリットルに低下した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "60／1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "120／1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "120／2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "360／5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "600／5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q173.c10",
+        "q173.c11",
+        "q173.c12"
+      ],
+      "kind": "compare",
+      "title": "薬剤",
+      "rows": [
+        [
+          "5番 600/5",
+          "選択肢の中では600 mg・5時間が、約520 mg・約4.3時間に最も適切に対応する"
+        ],
+        [
+          "1番 60/1",
+          "60 mgは定常濃度に必要な総投与量より小さく、1時間は半減期5回分に足りない"
+        ],
+        [
+          "2番 120/1",
+          "約120 mg/hは必要な点滴速度に近いが、1時間分の総量では少ない"
+        ]
+      ],
+      "active": {
+        "q173.c10": 0,
+        "q173.c11": 1,
+        "q173.c12": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "g/mL",
+      "meaning": "単位",
+      "reading": "グラム毎ミリリットル"
+    },
+    {
+      "literal": "μ",
+      "meaning": "演算・表記の記号",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "60/1",
+      "meaning": "分数",
+      "reading": "1分の60"
+    },
+    {
+      "literal": "120/1",
+      "meaning": "分数",
+      "reading": "1分の120"
+    },
+    {
+      "literal": "120/2",
+      "meaning": "分数",
+      "reading": "2分の120"
+    },
+    {
+      "literal": "360/5",
+      "meaning": "分数",
+      "reading": "5分の360"
+    },
+    {
+      "literal": "600/5",
+      "meaning": "分数",
+      "reading": "5分の600"
+    },
+    {
+      "literal": "mg/h",
+      "meaning": "単位",
+      "reading": "ミリグラム毎時間"
+    },
+    {
+      "literal": "μg/mL",
+      "meaning": "単位",
+      "reading": "マイクログラム毎ミリリットル"
+    }
+  ]
+}
