@@ -1,0 +1,239 @@
+{
+  "question_id": "jidosha-2022-first-2-diesel-q36",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "道路運送車両法に照らし、登録済みの自動車の所有者が変わったときに、新所有者が行う手続と申請期限はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15日以内／変更登録"
+      },
+      {
+        "label_official": "2",
+        "text": "15日以内／移転登録"
+      },
+      {
+        "label_official": "3",
+        "text": "30日以内／変更登録"
+      },
+      {
+        "label_official": "4",
+        "text": "30日以内／移転登録"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路運送車両法に照らし、登録済みの自動車の所有者が変わったときに、新所有者が行う手続と申請期限はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。移転登録。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両法に照らし、登録済みの自動車の所有者が変わったときに、新所有者が行う手続と申請期限はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15日以内と変更登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15日以内と移転登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30日以内と変更登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30日以内と移転登録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両法に照らし、登録済みの自動車の所有者が変わったときに、新所有者が行う手続と申請期限はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、15日以内と移転登録です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、15日以内と移転登録、という内容でした。所有者が変わったときは、事由があった日から15日以内に新所有者が移転登録を申請する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、15日以内と変更登録、という内容でした。期限の15日以内は合っている。所有者の変更には、名称や住所などを変更する登録ではなく移転登録を行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、30日以内と変更登録、という内容でした。所有者が変わった場合には移転登録を、事由があった日から15日以内に申請する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、30日以内と移転登録、という内容でした。移転登録は合っているが、法律上の期限は30日ではなく15日以内です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "所有者が変わったときは、事由があった日から15日以内に新所有者が移転登録を申請する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "15日以内／移転登録",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15日以内／変更登録",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30日以内／変更登録",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30日以内／移転登録",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "演算・対応を示す記号",
+      "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "移転登録",
+      "rows": [
+        [
+          "15日以内／移転登録",
+          "所有者が変わったときは、事由があった日から15日以内に新所有者が移転登録を申請す"
+        ],
+        [
+          "15日以内／変更登録",
+          "期限の15日以内は合っている"
+        ],
+        [
+          "30日以内／変更登録",
+          "所有者が変わった場合には移転登録を、事由があった日から15日以内に申請する"
+        ],
+        [
+          "30日以内／移転登録",
+          "移転登録は合っているが、法律上の期限は30日ではなく15日以内である"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

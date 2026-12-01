@@ -1,0 +1,238 @@
+{
+  "question_id": "jidosha-2022-first-2-diesel-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "電子制御式エア・サスペンション（エア・スプリング制御式）に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "プロテクション・バルブは、エア・タンクの圧力が規定値以上になったとき大気へ放出する。"
+      },
+      {
+        "label_official": "2",
+        "text": "マグネティック・バルブは、ECU信号でエア・スプリングの空気を供給又は排気し、その全長を制御する。"
+      },
+      {
+        "label_official": "3",
+        "text": "プレッシャ・センサは、エア・コンプレッサの吐出圧力を検出し、ECUに入力する。"
+      },
+      {
+        "label_official": "4",
+        "text": "セーフティ・バルブは、エア・サスペンションに漏れが生じた場合にブレーキなど他系統の圧力を保つ。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電子制御式エア・サスペンション（エア・スプリング制御式）に関する記述として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。サスペンション。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子制御式エア・サスペンション、エア・スプリング制御式、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。プロテクション・バルブは、エア・タンクの圧力が規定値以上になったとき大気へ放出する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マグネティック・バルブは、イーシーユー信号でエア・スプリングの空気を供給又は排気し、その全長を制御する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。プレッシャ・センサは、エア・コンプレッサの吐出圧力を検出し、イーシーユーに入力する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。セーフティ・バルブは、エア・サスペンションに漏れが生じた場合にブレーキなど他系統の圧力を保つ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子制御式エア・サスペンション、エア・スプリング制御式、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、マグネティック・バルブは、イーシーユー信号でエア・スプリングの空気を供給又は排気し、その全長を制御するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、マグネティック・バルブは、イーシーユー信号でエア・スプリングの空気を供給又は排気し、その全長を制御する、という内容でした。イーシーユーは、センサの情報から装置を制御するコンピュータです。イーシーユーが電磁弁を作動させ、ばねへの給気や排気を調整する。これにより車体の高さを変えられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、プロテクション・バルブは、エア・タンクの圧力が規定値以上になったとき大気へ放出する、という内容でした。圧力が設定値を超えたときに圧縮空気を放出するのは、タンクを過圧から守るセーフティ・バルブです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、プレッシャ・センサは、エア・コンプレッサの吐出圧力を検出し、イーシーユーに入力する、という内容でした。設問のサスペンション制御用センサはエア・スプリングの内圧を測る。コンプレッサの吐出口の測定ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、セーフティ・バルブは、エア・サスペンションに漏れが生じた場合にブレーキなど他系統の圧力を保つ、という内容でした。サスペンション側に漏れがあってもほかの空気系統の圧力を保つのはプロテクション・バルブです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "これにより車体の高さを変えられる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "マグネティック・バルブは、ECU信号でエア・スプリングの空気を供給又は排気し、その全長を制御する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "プロテクション・バルブは、エア・タンクの圧力が規定値以上になったとき大気へ放出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "プレッシャ・センサは、エア・コンプレッサの吐出圧力を検出し、ECUに入力する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "セーフティ・バルブは、エア・サスペンションに漏れが生じた場合にブレーキなど他系統の圧力を保つ。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ECU",
+      "meaning": "英字の読み",
+      "reading": "イーシーユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "サスペンション",
+      "rows": [
+        [
+          "マグネティック・バルブは",
+          "ECUが電磁弁を作動させ、ばねへの給気や排気を調整する"
+        ],
+        [
+          "プロテクション・バルブは",
+          "圧力が設定値を超えたときに圧縮空気を放出するのは"
+        ],
+        [
+          "プレッシャ・センサは、エア・コンプレッサの吐出",
+          "設問のサスペンション制御用センサはエア・スプリングの内圧を測る"
+        ],
+        [
+          "セーフティ・バルブは、エア・サスペンションに漏",
+          "サスペンション側に漏れがあってもほかの空気系統の圧力を保つのはプロテクション・バ"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

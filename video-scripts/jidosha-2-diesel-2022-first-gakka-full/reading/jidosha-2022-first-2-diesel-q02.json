@@ -1,0 +1,247 @@
+{
+  "question_id": "jidosha-2022-first-2-diesel-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "ジーゼル・エンジンの排出ガスに関する記述として、不適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "NOxは、燃料が完全燃焼して燃焼ガス温度が高いときに多く発生する。"
+      },
+      {
+        "label_official": "2",
+        "text": "黒煙は、燃料中の炭素が分離してすすとして排出されたもので、高負荷時など、部分的に気化不十分となった燃料粒が高温の火炎にさらされたときに発生する。"
+      },
+      {
+        "label_official": "3",
+        "text": "燃料噴射圧力の高圧化で燃料が微粒化され、良い燃焼状態となるためPMの発生が大幅に低減される。"
+      },
+      {
+        "label_official": "4",
+        "text": "空気過剰率が小さいためCO及びHCの発生が多く、酸化触媒が必要である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ジーゼル・エンジンの排出ガスに関する記述として、不適切なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ジーゼル・エンジンの排出ガス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジーゼル・エンジンの排出ガスに関する記述として、不適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。NOxは、燃料が完全燃焼して燃焼ガス温度が高いときに多く発生する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。黒煙は、燃料中の炭素が分離してすすとして排出されたもので、高負荷時など、部分的に気化不十分となった燃料粒が高温の火炎にさらされたときに発生する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。燃料噴射圧力の高圧化で燃料が微粒化され、良い燃焼状態となるためピーエムの発生が大幅に低減される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空気過剰率が小さいためシーオー及びエイチシーの発生が多く、酸化触媒が必要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジーゼル・エンジンの排出ガスに関する記述として、不適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番、空気過剰率が小さいためシーオー及びエイチシーの発生が多く、酸化触媒が必要であるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、空気過剰率が小さいためシーオー及びエイチシーの発生が多く、酸化触媒が必要である、という内容でした。一般にジーゼル・エンジンは空気過剰で運転する。酸化触媒を用いることから、空気過剰率が小さくシーオーやエイチシーが多いとはいえない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、NOxは、燃料が完全燃焼して燃焼ガス温度が高いときに多く発生する、という内容でした。燃焼温度が高い領域で空気中の窒素と酸素が反応しやすくなり、NOxが増える。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、黒煙は、燃料中の炭素が分離してすすとして排出されたもので、高負荷時など、部分的に気化不十分となった燃料粒が高温の火炎にさらされたときに発生する、という内容でした。局所的に気化が不十分で燃料濃度が高いと、炭素がすすとして残る。高負荷時の黒煙の原因になる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、燃料噴射圧力の高圧化で燃料が微粒化され、良い燃焼状態となるためピーエムの発生が大幅に低減される、という内容でした。噴射の高圧化で燃料滴が細かくなると空気との接触が増え、不完全燃焼によるピーエムの発生を抑えられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "酸化触媒を用いることから、空気過剰率が小さくシーオーやエイチシーが多いとはいえない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "空気過剰率が小さいためCO及びHCの発生が多く、酸化触媒が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "NOxは、燃料が完全燃焼して燃焼ガス温度が高いときに多く発生する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "黒煙は、燃料中の炭素が分離してすすとして排出されたもので、高負荷時など、部分的に気化不十分となった燃料粒が高温の火炎にさらされたときに発生する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "燃料噴射圧力の高圧化で燃料が微粒化され、良い燃焼状態となるためPMの発生が大幅に低減される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PM",
+      "meaning": "英字ラベル",
+      "reading": "ピーエム"
+    },
+    {
+      "literal": "CO",
+      "meaning": "英字ラベル",
+      "reading": "シーオー"
+    },
+    {
+      "literal": "HC",
+      "meaning": "英字ラベル",
+      "reading": "エイチシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "ジーゼル・エンジンの排出ガス",
+      "rows": [
+        [
+          "空気過剰率が小さいためCO及びHCの発生が多く",
+          "一般にジーゼル・エンジンは空気過剰で運転する"
+        ],
+        [
+          "NOxは、燃料が完全燃焼して燃焼ガス温度が高い",
+          "燃焼温度が高い領域で空気中の窒素と酸素が反応しやすくなり、NOxが増える"
+        ],
+        [
+          "黒煙は、燃料中の炭素が分離してすすとして排出さ",
+          "局所的に気化が不十分で燃料濃度が高いと、炭素がすすとして残る"
+        ],
+        [
+          "燃料噴射圧力の高圧化で燃料が微粒化され",
+          "噴射の高圧化で燃料滴が細かくなると空気との接触が増え"
+        ]
+      ],
+      "active": {
+        "reason-4": 0,
+        "reason-1": 1,
+        "reason-2": 2,
+        "reason-3": 3
+      }
+    }
+  ]
+}

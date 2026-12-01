@@ -1,0 +1,249 @@
+{
+  "question_id": "jidosha-2022-first-2-diesel-q40",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "貨物運送に用いる普通自動車（被牽引自動車を除く）の大型後部反射器について、保安基準と細目告示に照らし適切な記述はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "大型後部反射器は2個または4個とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "車両総重量7 t以上の場合は、後面に大型後部反射器を備える。"
+      },
+      {
+        "label_official": "3",
+        "text": "下縁の高さが地上0.35 m以上となるよう取り付ける。"
+      },
+      {
+        "label_official": "4",
+        "text": "夜間に後方300 mから赤色部を確認できるものとする。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "貨物運送に用いる普通自動車（被牽引自動車を除く）の大型後部反射器について、保安基準と細目告示に照らし適切な記述はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。保安基準・大型後部反射器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "貨物運送に用いる普通自動車、被牽引自動車を除く、の大型後部反射器について、保安基準と細目告示に照らし適切な記述はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。大型後部反射器は2個または4個とする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。車両総重量7ティー以上の場合は、後面に大型後部反射器を備える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。下縁の高さが地上0.35メートル以上となるよう取り付ける。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。夜間に後方300メートルから赤色部を確認できるものとする。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "貨物運送に用いる普通自動車、被牽引自動車を除く、の大型後部反射器について、保安基準と細目告示に照らし適切な記述はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、車両総重量7ティー以上の場合は、後面に大型後部反射器を備えるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、車両総重量7ティー以上の場合は、後面に大型後部反射器を備える、という内容でした。設問の貨物用普通自動車は、車両総重量が7ティー以上の場合に後面に大型後部反射器を備える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、大型後部反射器は2個または4個とする、という内容でした。大型後部反射器には一体型の形状もある。告示の個数を2個または4個に限定した点が不適切です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、下縁の高さが地上0.35メートル以上となるよう取り付ける、という内容でした。取付け位置に関する下縁の基準は0.35メートル以上ではない。基準では地上0.25メートル以上の位置を用いる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、夜間に後方300メートルから赤色部を確認できるものとする、という内容でした。確認性能は、色と告示で定める照射・観測条件を組み合わせて定める。赤色部を夜間後方300メートルで確認できるとした説明は適切でない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "設問の貨物用普通自動車は、車両総重量が7ティー以上の場合に後面に大型後部反射器を備える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "車両総重量7 t以上の場合は、後面に大型後部反射器を備える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "大型後部反射器は2個または4個とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "下縁の高さが地上0.35 m以上となるよう取り付ける。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "夜間に後方300 mから赤色部を確認できるものとする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "t",
+      "meaning": "英字ラベル",
+      "reading": "ティー"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "保安基準・大型後部反射器",
+      "rows": [
+        [
+          "車両総重量7 t以上の場合は",
+          "設問の貨物用普通自動車は、車両総重量が7 t以上の場合に後面に大型後部反射器を備"
+        ],
+        [
+          "大型後部反射器は2個または4個とする",
+          "大型後部反射器には一体型の形状もある"
+        ],
+        [
+          "下縁の高さが地上0.35 m以上となるよう取り",
+          "取付け位置に関する下縁の基準は0.35 m以上ではない"
+        ],
+        [
+          "夜間に後方300 mから赤色部を確認できるもの",
+          "確認性能は、色と告示で定める照射・観測条件を組み合わせて定める"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}

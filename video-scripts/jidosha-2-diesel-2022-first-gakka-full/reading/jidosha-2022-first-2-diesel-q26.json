@@ -1,0 +1,250 @@
+{
+  "question_id": "jidosha-2022-first-2-diesel-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "外部診断器（スキャン・ツール）に関する記述として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "診断コードC0051が表示されたときは、車両通信などのネットワーク異常が考えられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "アクティブ・テストでは、通常の作動条件でなくてもアクチュエータを駆動でき、機能点検を行いやすい。"
+      },
+      {
+        "label_official": "3",
+        "text": "コードを消去するときは作業サポートを選択し、消去したいコードを選んで実行する。"
+      },
+      {
+        "label_official": "4",
+        "text": "データ・モニタでECUの学習値を初期化できる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "外部診断器（スキャン・ツール）に関する記述として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。故障診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "外部診断器、スキャン・ツール、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。診断コードシー0051が表示されたときは、車両通信などのネットワーク異常が考えられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アクティブ・テストでは、通常の作動条件でなくてもアクチュエータを駆動でき、機能点検を行いやすい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コードを消去するときは作業サポートを選択し、消去したいコードを選んで実行する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。データ・モニタでイーシーユーの学習値を初期化できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外部診断器、スキャン・ツール、に関する記述として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、アクティブ・テストでは、通常の作動条件でなくてもアクチュエータを駆動でき、機能点検を行いやすいです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、アクティブ・テストでは、通常の作動条件でなくてもアクチュエータを駆動でき、機能点検を行いやすい、という内容でした。イーシーユーは、センサの情報から装置を制御するコンピュータです。アクティブ・テストはイーシーユーを介して対象の機能を作動させ、通常の作動条件を待たずに機能を点検する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、診断コードシー0051が表示されたときは、車両通信などのネットワーク異常が考えられる、という内容でした。シーから始まるコードはシャシ系統を表す。車載ネットワークに関する故障コードの分類はユーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、コードを消去するときは作業サポートを選択し、消去したいコードを選んで実行する、という内容でした。故障コードの消去は故障診断の機能から行う。作業サポートは初期化や学習などに使われる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、データ・モニタでイーシーユーの学習値を初期化できる、という内容でした。データ・モニタはセンサ値や制御状態を読み取って表示する機能です。学習値の初期化には作業サポートなどの機能を使う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "アクティブ・テストはイーシーユーを介して対象の機能を作動させ、通常の作動条件を待たずに機能を点検する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "アクティブ・テストでは、通常の作動条件でなくてもアクチュエータを駆動でき、機能点検を行いやすい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "診断コードC0051が表示されたときは、車両通信などのネットワーク異常が考えられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "コードを消去するときは作業サポートを選択し、消去したいコードを選んで実行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "データ・モニタでECUの学習値を初期化できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "ECU",
+      "meaning": "英字の読み",
+      "reading": "イーシーユー"
+    },
+    {
+      "literal": "U",
+      "meaning": "英字ラベル",
+      "reading": "ユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "故障診断",
+      "rows": [
+        [
+          "アクティブ・テストでは",
+          "アクティブ・テストはECUを介して対象の機能を作動させ"
+        ],
+        [
+          "診断コードC0051が表示されたときは",
+          "Cから始まるコードはシャシ系統を表す"
+        ],
+        [
+          "コードを消去するときは作業サポートを選択し",
+          "故障コードの消去は故障診断の機能から行う"
+        ],
+        [
+          "データ・モニタでECUの学習値を初期化できる",
+          "データ・モニタはセンサ値や制御状態を読み取って表示する機能である"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}
