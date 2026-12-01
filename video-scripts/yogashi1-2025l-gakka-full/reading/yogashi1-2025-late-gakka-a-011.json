@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "かんしょとうは砂糖きび、てんさいとうは砂糖大根が原料です。原料は違いますが、精製した主成分はどちらもショ糖です。",
+      "say": "「甘蔗糖と甜菜糖はどちらもショ糖」が正しいです。かんしょとうは砂糖きび、てんさいとうは砂糖大根から取ります。精製した砂糖の主成分は、どちらもショ糖です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "原料に由来する砂糖の呼び名と、糖そのものの種類は別です。",
+      "say": "砂糖きびと砂糖大根は原料が違っても、砂糖の主成分はどちらもショ糖です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,15 +109,15 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "砂糖きびから作った甘蔗糖や、砂糖大根から作った甜菜糖は、いずれも蔗糖である。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "砂糖きびから作った甘蔗糖や、砂糖大根から作った甜菜糖は、いずれも蔗糖である。",
-      "error_span": "誤り",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -132,6 +132,28 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "砂糖の原料と成分",
+      "rows": [
+        [
+          "甘蔗糖",
+          "砂糖きびから取る"
+        ],
+        [
+          "甜菜糖",
+          "砂糖大根から取る"
+        ],
+        [
+          "共通",
+          "主成分はショ糖"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

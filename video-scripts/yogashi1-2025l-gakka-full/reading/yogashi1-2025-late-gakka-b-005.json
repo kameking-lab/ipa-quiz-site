@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。氷水をつくり、患部をできるだけ低温で十分に冷やすです。",
+      "say": "正解は、イ。氷水をつくり、患部をできるだけ低温で十分に冷やすです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "やけどを冷やすときは、氷水でできるだけ低温にする方法は適切ではありません。冷たい流水などを使い、体全体が冷えすぎないようにします。",
+      "say": "イの「氷水で患部をできるだけ低温にする」が不適切です。冷たい流水で患部を冷やし、体全体が冷え過ぎないようにします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "衣服が患部に密着しているときは、皮膚を傷めないよう、無理に脱がさずに冷やします。",
+      "say": "ニは「衣服が密着したら無理に脱がさず冷やす」です。衣服を引きはがすと皮膚を傷めるおそれがあるためです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "冷却するのは患部で、全身の体温を下げることが目的ではありません。",
+      "say": "やけどは患部を流水で冷やし、体全体の冷えや皮膚への負担を避けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "患部を冷やすときは、体温の低下に注意する。",
-      "error_span": "患部を冷やすときは、体温の低下に注意する。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -159,7 +159,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "冷やした後は、患部を清潔な布で包んで病院へ行く。",
-      "error_span": "冷やした後は、患部を清潔な布で包んで病院へ行く。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -167,8 +167,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "着衣のままやけどし、患部に衣服が密着している場合は、衣服を無理に脱がさず、着衣のまま患部を冷やす。",
-      "error_span": "着衣のままやけどし、患部に衣服が密着している場合は、衣服を無理に脱がさず、着衣のまま患部を冷やす。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     }
   ],
@@ -180,6 +180,31 @@
     {
       "claim": "冷却時の体温低下への注意",
       "source": "https://www.fdma.go.jp/singi_kento/kento/items/kento118_07_siryou1-3.pdf#page=59"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "やけどを冷やすとき",
+      "rows": [
+        [
+          "患部",
+          "流水などで冷やす"
+        ],
+        [
+          "全身",
+          "体温が下がり過ぎないようにする"
+        ],
+        [
+          "密着した衣服",
+          "無理に脱がさない"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

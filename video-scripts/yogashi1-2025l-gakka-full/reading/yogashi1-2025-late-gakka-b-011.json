@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。三十五度から三十八度です。",
+      "say": "正解は、ハ。三十五度から三十八度です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "公表正答では、イーストが最も活動する温度は三十五度から三十八度です。",
+      "say": "ハは「35度から38度」です。発酵生地のイーストは、糖を利用して生地を膨らませる酵母です。この設問では、その活動が最も盛んな範囲を選びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "低温では発酵の進みが遅くなります。",
+      "say": "イは「5度から8度」です。低温では酵母の活動がゆっくりになります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "五十五度から五十八度は高すぎて、イーストの活動に適しません。",
+      "say": "ニは「55度から58度」です。設問のイーストの活動には高過ぎます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -145,7 +145,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "最も活動する温度と、製品を仕込むときに選ぶ温度は別に考えます。",
+      "say": "この試験でのパン酵母の活動温度は、35度から38度です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "5℃〜8℃",
       "error_span": "5℃〜8℃",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "correct",
       "judgement_span": "35℃〜38℃",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "55℃〜58℃",
       "error_span": "55℃〜58℃",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -194,6 +194,32 @@
       "literal": "〜",
       "meaning": "範囲の両端",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "設問のイーストと温度",
+      "rows": [
+        [
+          "5〜8 ℃",
+          "活動が遅い"
+        ],
+        [
+          "35〜38 ℃",
+          "活動が最も盛んな範囲"
+        ],
+        [
+          "55〜58 ℃",
+          "高過ぎる"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

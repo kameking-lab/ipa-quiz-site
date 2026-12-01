@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。甘味度が高く、焼き色が付きやすいです。",
+      "say": "正解は、ロ。甘味度が高く、焼き色が付きやすいです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "還元した糖は褐変を起こしにくいため、焼き色が付きやすいとする記述が不適切です。",
+      "say": "ロの「甘味度が高く、焼き色が付きやすい」が不適切です。還元した糖は褐変、つまり茶色くなる変化が起きにくい材料です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "保湿性は、製品の食感をやわらかく保つのに役立ちます。",
+      "say": "イは「保湿性があり、やわらかさを出す」です。保湿性とは、水分を保つ性質です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "一方で、水分を吸いやすい性質は、乾いた食感を保ちたい製品では不向きです。",
+      "say": "ハは「吸湿性があり乾燥ものに向かない」です。湿気を吸うと、乾いた食感を保ちにくくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "甘さや焼き色とは別に、水分を保つ働きも見ます。",
+      "say": "還元粉末水あめの水分を保つ力は、やわらかさには役立ち、乾いた食感には向きません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,8 +151,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "保湿性に優れ、製品にソフト感を与える。",
-      "error_span": "保湿性に優れ、製品にソフト感を与える。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -167,17 +167,43 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "吸湿性に優れるため、乾燥ものには向いていない。",
-      "error_span": "吸湿性に優れるため、乾燥ものには向いていない。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "無臭のため、他の風味を妨げることはない。",
-      "error_span": "無臭のため、他の風味を妨げることはない。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "還元粉末水あめの性質",
+      "rows": [
+        [
+          "保湿性",
+          "やわらかさを保つ"
+        ],
+        [
+          "吸湿性",
+          "乾いた製品には向きにくい"
+        ],
+        [
+          "褐変",
+          "起こしにくい"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

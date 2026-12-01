@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。膨張剤です。",
+      "say": "正解は、ハ。膨張剤です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "食品表示基準では、膨張剤は物質名に代えて一括名で表示できる添加物の区分です。",
+      "say": "ハは「膨張剤」です。一括名は、複数の物質をまとめて示す名前です。食品表示基準では、膨張剤は物質名に代えて一括名で示せます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "着色料は、原則として用途名を物質名に併記する区分です。",
+      "say": "イは「着色料」です。色を付ける添加物で、原則として用途名を物質名に添えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "保存料も、原則として物質名と用途名を表示します。",
+      "say": "ロは「保存料」です。保存性を高める添加物で、原則として用途名と物質名を示します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "漂白剤も用途名を併記する区分です。",
+      "say": "ニは「漂白剤」です。漂白に使う添加物も、用途名を添える区分です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "一括名だけでよい場合と、物質名に用途名を添える場合を区別します。",
+      "say": "食品添加物の表示では、一括名を使える区分と用途名を併記する区分を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "着色料",
       "error_span": "着色料",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "保存料",
       "error_span": "保存料",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "correct",
       "judgement_span": "膨張剤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "漂白剤",
       "error_span": "漂白剤",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -196,6 +196,29 @@
     {
       "claim": "食品表示基準別表第六および別表第七の用途名と一括名",
       "source": "https://laws.e-gov.go.jp/law/427M60000002010"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "食品添加物の表示方法",
+      "rows": [
+        [
+          "一括名を使える例",
+          "膨張剤"
+        ],
+        [
+          "用途名を併記する例",
+          "着色料・保存料・漂白剤"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

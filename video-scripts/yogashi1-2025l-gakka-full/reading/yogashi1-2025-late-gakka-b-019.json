@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。濃紺色です。",
+      "say": "正解は、ハ。濃紺色です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "濃紺色には青系の色相があります。白、黒、灰色は、明るさの違いはあっても色相を持たない無彩色です。",
+      "say": "ハは「濃紺色」です。有彩色は、赤や青のような色合いを持つ色です。イの白、ロの黒、ニの灰色は明るさに違いがあっても、色合いを持たない無彩色です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "色が暗くても、青などの色相を持てば有彩色です。",
+      "say": "濃い紺色には青の色合いがあり、白・黒・灰とは区別されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,7 +156,7 @@
       "verdict": "correct",
       "judgement_span": "濃紺色",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -166,6 +166,24 @@
       "error_span": "灰色",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "色合いの有無",
+      "rows": [
+        [
+          "有彩色",
+          "濃紺には青の色合い"
+        ],
+        [
+          "無彩色",
+          "白・黒・灰"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。パートフィユテです。",
+      "say": "正解は、ニ。パートフィユテです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "パートフィユテは、バターなどを折り込んで層を作るパイ生地です。卵白のみを用いる生地としては該当しません。",
+      "say": "ニは「パートフィユテ」です。バターなどを折り込んで層を作るパイ生地なので、卵のうち卵白だけを使う生地には当たりません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "パータシガレットは、卵白を使って薄く焼く菓子の生地です。",
+      "say": "イは「パータシガレット」です。卵白を使い、薄く焼き上げる生地です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "パータダコワーズは、卵白を泡立てたメレンゲを利用します。",
+      "say": "ロは「パータダコワーズ」です。卵白を泡立てたメレンゲを生地に使います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "パータシュクセも、卵白とアーモンドなどを用います。",
+      "say": "ハは「パータシュクセ」です。卵白とアーモンドなどを使う生地です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "卵白を使う生地と、油脂の層を使うパイ生地を分けて考えます。",
+      "say": "パートフィユテはバターを折り込むパイ生地で、卵白を主体とする生地とは作り方が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,24 +163,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "パータ シガレット",
-      "error_span": "パータ シガレット",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "パータ ダコワーズ",
-      "error_span": "パータ ダコワーズ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "パータ シュクセ",
-      "error_span": "パータ シュクセ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -190,6 +190,37 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "生地の主な特徴",
+      "rows": [
+        [
+          "パートフィユテ",
+          "油脂を折り込んで層にする"
+        ],
+        [
+          "パータシガレット",
+          "卵白を使い薄く焼く"
+        ],
+        [
+          "パータダコワーズ",
+          "卵白を泡立てる"
+        ],
+        [
+          "パータシュクセ",
+          "卵白・アーモンドなど"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

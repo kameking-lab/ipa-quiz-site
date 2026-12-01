@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ダクワーズの生地です。",
+      "say": "正解は、イ。ダクワーズの生地です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ダクワーズは卵白を泡立てたメレンゲを生地の骨格に利用します。卵白だけの起泡性で仕込む点が、この設問の判断材料です。",
+      "say": "イは「ダクワーズの生地」です。起泡性は泡を作れる性質です。ダクワーズは卵白の泡を使い、生地の形を支えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ジェノワーズは、基本的には卵白と卵黄を分けず、全卵を泡立てる共立ての生地です。",
+      "say": "ハは「ジェノワーズの生地」です。基本の共立てでは、卵白と卵黄を分けずに全卵を泡立てます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -138,7 +138,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "同じ焼き菓子でも、卵白を立てるか、全卵を立てるかで仕込みが変わります。",
+      "say": "ダクワーズは、卵白を泡立てたメレンゲで生地を支えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,7 +149,7 @@
       "verdict": "correct",
       "judgement_span": "ダクワーズの生地",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "ジェノワーズ(スポンジ)の生地",
       "error_span": "ジェノワーズ(スポンジ)の生地",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -175,6 +175,27 @@
       "error_span": "バウムクーヘンの生地",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "生地を支える泡",
+      "rows": [
+        [
+          "ダクワーズ",
+          "卵白だけを泡立てる"
+        ],
+        [
+          "ジェノワーズ",
+          "全卵を一緒に泡立てるのが基本"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

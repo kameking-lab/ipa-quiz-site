@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。食品衛生監視員です。",
+      "say": "正解は、ニ。食品衛生監視員です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "食品衛生監視員は行政が食品衛生を監視するための職で、設問の事業場が選任する職には当たりません。",
+      "say": "ニは「食品衛生監視員」です。行政の側で食品衛生を監視する職です。設問にある常時50人以上の事業場が選ぶ役職には当たりません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "安全管理者は、法令で定める業種や事業場の規模に応じ、安全に関する業務を管理します。",
+      "say": "イは「安全管理者」です。法令が定める業種と規模に応じて、労働者の安全を管理します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "衛生管理者は、労働者の衛生に関する業務を管理します。",
+      "say": "ロは「衛生管理者」です。働く人の衛生に関する業務を管理します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "産業医は、労働者の健康管理を医学の立場から担います。",
+      "say": "ハは「産業医」です。医学の知識を使い、働く人の健康管理を担います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "労働者の安全衛生を管理する事業場の職と、行政の食品衛生を監視する職を区別します。",
+      "say": "事業場で選ぶ安全衛生の担当と、行政が置く監視員を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,24 +165,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "安全管理者",
-      "error_span": "安全管理者",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "衛生管理者",
-      "error_span": "衛生管理者",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "産業医",
-      "error_span": "産業医",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "食品衛生監視員",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -202,6 +202,29 @@
     {
       "claim": "食品衛生法第三十条の食品衛生監視員",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000233"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "職場の担当と行政の監視",
+      "rows": [
+        [
+          "事業場で選任",
+          "安全管理者・衛生管理者・産業医"
+        ],
+        [
+          "行政側の職",
+          "食品衛生監視員"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

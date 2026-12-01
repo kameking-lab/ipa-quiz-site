@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。販売所を所轄する保健所に、営業届を提出する。",
+      "say": "正解は、ハ。販売所を所轄する保健所に、営業届を提出する。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この設問の条件で求められる手続きは、販売所を管轄する保健所への営業届の提出です。常温で長期間保存できる包装食品だけを売る場合とは条件が異なります。",
+      "say": "ハは「販売所を管轄する保健所に営業届を出す」です。設問では、自店で作った消費期限2日の生菓子を駅で販売します。この条件での正答は、製造所ではなく販売所を担当する保健所への届出です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "営業許可を申請することと、営業を届け出ることは別の手続きです。この設問の販売では営業届を選びます。",
+      "say": "ロは「保健所に営業許可を申請する」です。許可の申請と、営業することを伝える届出は別の手続きです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "手続きが全く要らないという説明は、この条件では誤りです。",
+      "say": "ニは「営業許可も営業届も不要」です。設問の生菓子の販売では届出が必要です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "作る施設の営業許可と、販売所について必要な手続きは分けて考えます。",
+      "say": "短い消費期限の生菓子を別の場所で売るときは、販売所の管轄と手続きの種類を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "販売所を所轄する保健所に、営業許可を申請する。",
       "error_span": "販売所を所轄する保健所に、営業許可を申請する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "販売所を所轄する保健所に、営業届を提出する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -187,6 +187,28 @@
     {
       "claim": "食品衛生法第五十七条に基づく営業の届出と対象外営業",
       "source": "https://www.mhlw.go.jp/content/11130500/000739246.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "設問の生菓子販売の届出",
+      "rows": [
+        [
+          "場所",
+          "販売所の管轄を確認"
+        ],
+        [
+          "提出先と手続き",
+          "販売所を管轄する保健所への営業届"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

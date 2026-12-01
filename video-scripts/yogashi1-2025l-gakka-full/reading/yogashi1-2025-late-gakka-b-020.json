@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。遮光性がある。",
+      "say": "正解は、イ。遮光性がある。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "一般的な透明なポリプロピレンには、光を遮る性質があるとはいえません。",
+      "say": "イの「ポリプロピレン類には遮光性がある」が不適切です。遮光性とは光を通しにくい性質です。一般的な透明のポリプロピレンは、光を通します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "防湿性があるため、湿気による品質変化を抑える包装に使われます。",
+      "say": "ニは「防湿性がある」です。防湿性は湿気を通しにくい性質で、食品の品質を守る包装に役立ちます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "透明性、耐熱性、防湿性と、光を遮る性質はそれぞれ別の性能です。",
+      "say": "透明な包装は中身を見せられますが、それだけでは光を遮る効果はありません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -144,14 +144,14 @@
       "verdict": "correct",
       "judgement_span": "遮光性がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "透明性がある。",
-      "error_span": "透明性がある。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -159,7 +159,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "耐熱性がある。",
-      "error_span": "耐熱性がある。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -167,9 +167,34 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "防湿性がある。",
-      "error_span": "防湿性がある。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "包装材料の性質",
+      "rows": [
+        [
+          "遮光性",
+          "光を通しにくい"
+        ],
+        [
+          "防湿性",
+          "湿気を通しにくい"
+        ],
+        [
+          "透明なポリプロピレン",
+          "遮光性を特徴とはしない"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

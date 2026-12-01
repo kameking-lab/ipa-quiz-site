@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。クレームフランジパーヌ。クレームダマンドとクレームオブールです。",
+      "say": "正解は、ニ。クレームフランジパーヌ。クレームダマンドとクレームオブールです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "フランジパーヌは、アーモンドクリームのクレームダマンドに、カスタードのクレームパティシエールを合わせます。バタークリームを合わせる説明が不適切です。",
+      "say": "ニの「フランジパーヌはダマンドとバタークリーム」が不適切です。ダマンドはアーモンドクリームです。これに加えるのは、バタークリームではなくカスタードです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "シブーストは、カスタード系のクリームにイタリアンメレンゲを合わせます。",
+      "say": "イの「シブーストにイタリアンメレンゲ」は適切です。カスタードに、卵白と熱い糖液で作るメレンゲを合わせます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -159,7 +159,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ムスリーヌは、カスタード系のクリームにバタークリームを合わせます。",
+      "say": "ロの「ムスリーヌにバタークリーム」は適切です。カスタードにバタークリームを合わせます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ディプロマットは、カスタード系のクリームに泡立てたクリームを合わせます。",
+      "say": "ハの「ディプロマットにシャンティイ」は適切です。シャンティイは泡立てたクリームです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "混合クリームは、土台に何を合わせるかで名称が変わります。",
+      "say": "3種のカスタード系クリームと、アーモンドクリームを使うフランジパーヌを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,24 +185,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "クレーム シブースト：クレーム パティシエール＋ムラングイタリエンヌ",
-      "error_span": "クレーム シブースト：クレーム パティシエール＋ムラングイタリエンヌ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "クレーム ムスリーヌ：クレーム パティシエール＋クレーム オ ブール",
-      "error_span": "クレーム ムスリーヌ：クレーム パティシエール＋クレーム オ ブール",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "クレーム ディプロマット：クレーム パティシエール＋クレーム シャンティイ",
-      "error_span": "クレーム ディプロマット：クレーム パティシエール＋クレーム シャンティイ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "correct",
       "judgement_span": "クレーム フランジパーヌ：クレーム ダマンド＋クレーム オ ブール",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -232,6 +232,37 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "カスタードを使う4つのクリーム",
+      "rows": [
+        [
+          "シブースト",
+          "イタリアンメレンゲを合わせる"
+        ],
+        [
+          "ムスリーヌ",
+          "バタークリームを合わせる"
+        ],
+        [
+          "ディプロマット",
+          "泡立てたクリームを合わせる"
+        ],
+        [
+          "フランジパーヌ",
+          "アーモンドクリームを合わせる"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

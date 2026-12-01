@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "官能検査は、見た目やにおい、味などを人の感覚で評価します。細菌などの付着を調べる目的には、微生物学的な検査を使います。",
+      "say": "「細菌などの付着を確かめるために官能検査を行う」が誤りです。官能検査は、人の感覚で見た目やにおいなどを調べます。微生物の付着を確認するには、目的に合った微生物検査を使います。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "検査方法は、感覚で感じ取る品質か、微生物の存在かで選び分けます。",
+      "say": "見た目やにおいを調べる検査と、微生物を確認する検査は目的が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "細菌や微生物の付着を検査するため、官能検査を行わなければならない。",
-      "error_span": "官能検査",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -115,8 +115,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "細菌や微生物の付着を検査するため、官能検査を行わなければならない。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "検査で確かめるもの",
+      "rows": [
+        [
+          "官能検査",
+          "人の感覚で見た目やにおいなどを評価"
+        ],
+        [
+          "微生物検査",
+          "微生物の有無などを確認"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

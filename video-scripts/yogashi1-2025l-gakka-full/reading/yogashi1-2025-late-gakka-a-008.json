@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "ドイツ語のシュニッテンとフランス語のトランシュは、いずれも切り分けた菓子を指す形態名として使います。",
+      "say": "「シュニッテンもトランシュも切り分けた菓子を指す」は正しいです。シュニッテンはドイツ語、トランシュはフランス語です。どちらも菓子の形を表す名前です。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "使う言葉は国によって異なっても、どちらも切り分けた形を表します。",
+      "say": "シュニッテンとトランシュは、切り分けた菓子の形を表す呼び名です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,15 +109,15 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "ドイツ菓子の形態の「シュニッテン」とフランス菓子の形態の「トランシュ」は、一般に、切り分けられた菓子のことである。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "ドイツ菓子の形態の「シュニッテン」とフランス菓子の形態の「トランシュ」は、一般に、切り分けられた菓子のことである。",
-      "error_span": "誤り",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -132,6 +132,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "切り分けた菓子の呼び名",
+      "rows": [
+        [
+          "ドイツ語",
+          "シュニッテン"
+        ],
+        [
+          "フランス語",
+          "トランシュ"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

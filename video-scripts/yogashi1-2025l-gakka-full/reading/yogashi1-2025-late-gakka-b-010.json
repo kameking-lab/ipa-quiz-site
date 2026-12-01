@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。緩慢冷凍する。",
+      "say": "正解は、イ。緩慢冷凍する。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ゆっくり凍らせる緩慢冷凍では、大きな氷の結晶ができやすく、菓子の組織が傷むことがあります。",
+      "say": "イの「緩慢冷凍する」が不適切です。緩慢冷凍はゆっくり凍らせることです。氷の粒が大きくなりやすく、菓子の組織を傷めることがあります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "熱伝導の良いアルミトレイを使うと、菓子の熱を速く逃がす助けになります。",
+      "say": "ロは「熱が伝わりやすいアルミトレイに載せる」です。菓子の熱を速く逃がす助けになります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ドアの開閉を速やかに行うと、庫内温度が上がるのを抑えられます。",
+      "say": "ハは「冷凍庫のドアを速やかに開閉する」です。ドアを長く開けず、庫内の温度が上がるのを抑えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "冷凍品質を保つには、速く凍らせる工夫と、水分を逃さない工夫が役立ちます。",
+      "say": "洋生菓子の冷凍では、速く熱を逃がして氷の粒が大きくなるのを抑えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,32 +152,54 @@
       "verdict": "correct",
       "judgement_span": "緩慢冷凍する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "熱伝導が良いアルミトレイに置く。",
-      "error_span": "熱伝導が良いアルミトレイに置く。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "冷凍庫のドアの開閉を速やかに行う。",
-      "error_span": "冷凍庫のドアの開閉を速やかに行う。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "冷凍中に乾燥しないようにする。",
-      "error_span": "冷凍中に乾燥しないようにする。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "洋生菓子を素早く冷凍する工夫",
+      "rows": [
+        [
+          "トレイ",
+          "熱を伝えやすいアルミ"
+        ],
+        [
+          "冷凍庫",
+          "扉の開閉を手早く"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

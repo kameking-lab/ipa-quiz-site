@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。発色剤です。",
+      "say": "正解は、ハ。発色剤です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "発色剤は、食品がもつ色素に働きかけて色を保ったり発色させたりするもので、色を付ける着色料とは用途が異なります。この設問では発色剤が不適切です。",
+      "say": "ハは「発色剤」です。食品がもつ色素に働きかけて色を保つものです。色そのものを付ける着色料とは役割が違い、この設問の菓子には当てはまりません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "乳化剤は、油と水が混ざった状態を安定させます。",
+      "say": "イは「乳化剤」です。油と水が混じった状態を保ちやすくします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "保存料は、食品の保存性を高めるために使う区分です。",
+      "say": "ロは「保存料」です。食品を保存しやすくする添加物です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "膨張剤は焼くなどの工程で生地を膨らませるために使います。",
+      "say": "ニは「膨張剤」です。ガスを出すなどして、焼くときに生地を膨らませます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "添加物は、食品のどの性質を変えるために使うかで見ます。",
+      "say": "発色剤と着色料を区別し、添加物はどの働きを持つかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,16 +165,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "乳化剤",
-      "error_span": "乳化剤",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "保存料",
-      "error_span": "保存料",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -182,16 +182,47 @@
       "verdict": "correct",
       "judgement_span": "発色剤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "膨張剤",
-      "error_span": "膨張剤",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "添加物の主な働き",
+      "rows": [
+        [
+          "乳化剤",
+          "油と水を混じりやすくする"
+        ],
+        [
+          "保存料",
+          "食品の保存性を高める"
+        ],
+        [
+          "膨張剤",
+          "生地を膨らませる"
+        ],
+        [
+          "発色剤",
+          "食品が持つ色素に働く"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

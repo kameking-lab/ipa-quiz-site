@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "折りパイと速成パイでは、油脂を生地に取り込んで層を作る手順が違います。同じ材料配合を使うこと自体は可能です。",
+      "say": "「折りパイと速成パイを同じ配合で作ることはできない」が誤りです。配合は、どの材料をどれだけ入れるかです。この2つは油脂を取り込む手順が違い、同じ材料の割合でも作れます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "材料の配合が同じでも、油脂の入れ方と折り方で生地は変わります。",
+      "say": "折りパイと速成パイの違いは、同じ材料でも油脂を層にする手順に出ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "折りパイ生地と速成パイ生地は、同じ材料配合で作ることはできない。",
-      "error_span": "同じ材料配合で作ることはできない",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -115,8 +115,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "折りパイ生地と速成パイ生地は、同じ材料配合で作ることはできない。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "パイ生地の違い",
+      "rows": [
+        [
+          "配合",
+          "同じ材料の比率も使える"
+        ],
+        [
+          "工程",
+          "油脂を取り込む手順が異なる"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

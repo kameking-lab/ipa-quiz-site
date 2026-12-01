@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。黄色ブドウ球菌です。",
+      "say": "正解は、ハ。黄色ブドウ球菌です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "黄色ブドウ球菌による食中毒は、食品の中で作られた毒素を摂取して起こる毒素型です。設問にあるほかの三つは感染型に分類されます。",
+      "say": "ハは「黄色ブドウ球菌」です。この菌による食中毒は、食品の中にできた毒素を食べて起こる毒素型です。イの腸炎ビブリオ、ロのカンピロバクター、ニのサルモネラ菌は、設問では感染型に分類されます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "食品中にすでにできた毒素によるか、細菌の感染によるかが区分の手掛かりです。",
+      "say": "食中毒は、細菌による感染で起こるものと、食品にできた毒素で起こるものがあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -139,7 +139,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "腸炎ビブリオ",
-      "error_span": "腸炎ビブリオ",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -147,7 +147,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "カンピロバクター",
-      "error_span": "カンピロバクター",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -156,14 +156,14 @@
       "verdict": "correct",
       "judgement_span": "黄色ブドウ球菌",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "サルモネラ菌",
-      "error_span": "サルモネラ菌",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -172,6 +172,24 @@
     {
       "claim": "黄色ブドウ球菌食中毒の原因",
       "source": "https://www.maff.go.jp/j/syouan/seisaku/foodpoisoning/b_acterium/staphylococcus_aureus.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "食中毒が起きる仕組み",
+      "rows": [
+        [
+          "感染型",
+          "細菌による感染"
+        ],
+        [
+          "毒素型",
+          "食品の中でできた毒素を摂取"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "個装は、製品を一つずつ包むことです。包装した数個をまとめて箱に詰める工程とは別です。",
+      "say": "「数個の製品を箱に詰めることが個装」が誤りです。個装では、お菓子を1個ずつ包装します。すでに包んだ製品をまとめるのは、その後の箱詰めです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "個装という名称は、包装する単位が個々の製品であることを示します。",
+      "say": "個装は製品1個ずつを包むことで、その後の箱詰めとは区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "個装とは、包装した数個の製品を箱詰めすることをいう。",
-      "error_span": "包装した数個の製品を箱詰めする",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -115,8 +115,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "個装とは、包装した数個の製品を箱詰めすることをいう。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "timeline",
+      "title": "個装と箱詰め",
+      "rows": [
+        [
+          "先",
+          "製品1個ずつを包装"
+        ],
+        [
+          "後",
+          "複数をまとめて箱へ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

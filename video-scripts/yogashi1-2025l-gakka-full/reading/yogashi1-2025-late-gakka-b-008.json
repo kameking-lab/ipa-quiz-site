@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ジェノワーズと異なり、ビスキュイアラキュイエールには、基本的に溶かしバターを入れない。",
+      "say": "正解は、ハ。ジェノワーズと異なり、ビスキュイアラキュイエールには、基本的に溶かしバターを入れない。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ビスキュイアラキュイエールには、ジェノワーズと異なり、基本的に溶かしバターを加えません。",
+      "say": "ハは「ビスキュイアラキュイエールには基本的に溶かしバターを入れない」です。ジェノワーズとの基本配合の違いです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "基本は、ビスキュイアラキュイエールが卵白と卵黄を分けて立てる別立て、ジェノワーズが全卵を立てる共立てです。",
+      "say": "イは「ビスキュイが共立て、ジェノワーズが別立て」です。基本は逆です。ビスキュイでは卵白と卵黄を分け、ジェノワーズでは全卵を一緒に泡立てます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ビスキュイアラキュイエールは口金で絞ることが多く、ジェノワーズは型に流して焼きます。",
+      "say": "ロは「ビスキュイは型に流し、ジェノワーズは絞る」です。基本は、ビスキュイを口金で絞り、ジェノワーズを型に流します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "小麦粉の強力粉と薄力粉の違いで、二つを決めるものではありません。",
+      "say": "ニは「ジェノワーズが強力粉、ビスキュイが薄力粉」です。小麦粉のこの組み合わせで区別するものではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "材料の配合に加え、卵の泡立て方と成形方法も生地の特徴になります。",
+      "say": "2つの菓子生地は、泡立て方、形作り、溶かしバターの有無で区別できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビスキュイ ア ラ キュイエールは型に流し、ジェノワーズは口金で絞って焼成する。",
       "error_span": "ビスキュイ ア ラ キュイエールは型に流し、ジェノワーズは口金で絞って焼成する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -192,6 +192,29 @@
       "error_span": "ジェノワーズは強力粉を使用し、ビスキュイ ア ラ キュイエールは薄力粉を使用する。",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "2種類の菓子生地",
+      "rows": [
+        [
+          "ビスキュイ ア ラ キュイエール",
+          "別立て・絞る・溶かしバターなしが基本"
+        ],
+        [
+          "ジェノワーズ",
+          "共立て・型に流す"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

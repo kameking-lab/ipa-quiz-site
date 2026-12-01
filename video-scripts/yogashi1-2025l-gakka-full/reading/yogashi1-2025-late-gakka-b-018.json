@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。立体的に仕上げるとより小さく見えるです。",
+      "say": "正解は、ニ。立体的に仕上げるとより小さく見えるです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "立体的な構成にすると、奥行きや量感が出ます。より小さく見えるとする説明は適切ではありません。",
+      "say": "ニの「立体的に仕上げると小さく見える」が不適切です。立体的な飾りには高さや奥行きがあり、ふくらみや存在感が出ます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -126,7 +126,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ピエスモンテのような組み立て菓子では、建築物のように全体の均衡や構造を考えます。",
+      "say": "イは「ピエスモンテの基本は建築」です。組み上げる飾り菓子なので、支えや全体のつり合いを考えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "近い色相の色を組み合わせると、落ち着いた印象になります。",
+      "say": "ハは「同系色はシックに見える」です。色合いの近い色を合わせると、落ち着いた印象になります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -142,7 +142,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "仕上げの色だけでなく、形と高さでも見た目の印象が変わります。",
+      "say": "ケーキを立体的に組むと、奥行きや量感が生まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,15 +152,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ピエスモンテのデザインの基本は、建築である。",
-      "error_span": "ピエスモンテのデザインの基本は、建築である。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "季節感が大事である。",
-      "error_span": "季節感が大事である。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -168,8 +168,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "同系色で作ったケーキは、シックに見える。",
-      "error_span": "同系色で作ったケーキは、シックに見える。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -179,6 +179,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "デザインが与える印象",
+      "rows": [
+        [
+          "立体的な構成",
+          "奥行きや量感"
+        ],
+        [
+          "同系色の組み合わせ",
+          "落ち着いた印象"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
