@@ -1,0 +1,198 @@
+{
+  "question_id": "tohan-kyushu-okinawa-2025-annual-gakka-q79",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757176_misc.pdf#page=15",
+    "answer_url": "https://www.pref.fukuoka.lg.jp/uploaded/life/800899_62757174_misc.pdf"
+  },
+  "original": {
+    "prompt": "高コレステロール改善薬に関する以下の記述のうち、誤っているものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ソイステロールは、腸管におけるコレステロールの吸収を抑える働きがあるとされる。"
+      },
+      {
+        "label_official": "2",
+        "text": "パンテチンは、コレステロールと結合して、代謝されやすいコレステロールエステルを形成するとされ、肝臓におけるコレステロールの代謝を促す効果を期待して用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "リボフラビン酪酸エステルは、コレステロールの生合成抑制と排泄・異化促進作用、中性脂肪抑制作用、過酸化脂質分解作用を有すると言われている。"
+      },
+      {
+        "label_official": "4",
+        "text": "トコフェロール酢酸エステルは、コレステロールからの過酸化脂質の生成を抑えるほか、末梢血管における血行を促進する作用があるとされ、血中コレステロール異常に伴う末梢血行障害（手足の冷え、痺れ）の緩和を目的として用いられる。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "高コレステロール改善薬について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。高コレステロール改善薬。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "高コレステロール改善薬に関する以下の記述のうち、誤っているものを一つ選びなさい。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ソイステロールは、腸管におけるコレステロールの吸収を抑える働きがあるとされる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。パンテチンは、コレステロールと結合して、代謝されやすいコレステロールエステルを形成するとされ、肝臓におけるコレステロールの代謝を促す効果を期待して用いられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。リボフラビン酪酸エステルは、コレステロールの生合成抑制と排泄・異化促進作用、中性脂肪抑制作用、過酸化脂質分解作用を有すると言われている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。トコフェロール酢酸エステルは、コレステロールからの過酸化脂質の生成を抑えるほか、末梢血管における血行を促進する作用があるとされ、血中コレステロール異常に伴う末梢血行障害、手足の冷え、痺れ、の緩和を目的として用いられる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高コレステロール改善薬について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。パンテチンは、コレステロールと結合して、代謝されやすいコレステロールエステルを形成するとされという記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "パンテチンには肝臓でのコレステロール代謝を促す作用があり、コレステロールエステルを形成する成分はリノール酸である。1番ソイステロールは腸管からのコレステロール吸収を抑えるとされる。3番リボフラビン酪酸エステルはコレステロールの合成抑制や過酸化脂質の分解などを目的に配合される。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "4番トコフェロール酢酸エステルは過酸化脂質の生成を抑え、末梢血流の改善を目的に用いられる。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ソイステロールは、腸管におけるコレステロールの吸収を抑える働きがあるとされる",
+      "error_span": "ソイステロールは、腸管におけるコレステロールの吸収を抑える働きがあるとされる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "パンテチンは、コレステロールと結合して、代謝されやすいコレステロールエステルを形成するとされ、肝臓におけるコレステロールの代謝を促す効果を期待して用いられる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "リボフラビン酪酸エステルは、コレステロールの生合成抑制と排泄・異化促進作用、中性脂肪抑制作用、過酸化脂質分解作用を有すると言われている",
+      "error_span": "リボフラビン酪酸エステルは、コレステロールの生合成抑制と排泄・異化促進作用、中性脂肪抑制作用、過酸化脂質分解作用を有すると言われている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "トコフェロール酢酸エステルは、コレステロールからの過酸化脂質の生成を抑えるほか、末梢血管における血行を促進する作用があるとされ、血中コレステロール異常に伴う末梢血行障害（手足の冷え、痺れ）の緩和を目的として用いられる",
+      "error_span": "トコフェロール酢酸エステルは、コレステロールからの過酸化脂質の生成を抑えるほか、末梢血管における血行を促進する作用があるとされ、血中コレステロール異常に伴う末梢血行障害（手足の冷え、痺れ）の緩和を目的として用いられる",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(1)",
+      "meaning": "番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "番号",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "パンテチンには肝臓でのコレステロール代謝を促す作用があり、コレステロールエステルを形成する成分はリノール酸である。 （1）ソイステロールは腸管からのコレステロール吸収を抑えるとされる。 （3）リボフラビン酪酸エステルはコレステロールの合成抑制や過酸化脂質の分解などを目的に配合される。",
+      "source": "https://www.mhlw.go.jp/content/001478036.pdf"
+    }
+  ]
+}
