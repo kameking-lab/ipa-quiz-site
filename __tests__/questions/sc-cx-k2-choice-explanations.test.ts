@@ -9,19 +9,17 @@ const original = new Map(applyIpaCorrections("sc", BY_YEAR_QUESTIONS).map(q => [
 const published = new Map(SC_QUESTIONS.map(q => [q.id, q]));
 
 describe("SC cx-k2 choice explanations", () => {
-  it("covers 196 older questions except four missing diagrams or tables", () => {
+  it("covers 196 older questions except two missing diagrams or tables", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2009 && q.year <= 2013 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(200);
+    expect(targets).toHaveLength(198);
     expect(targets.filter(q => q.id in overlay)).toHaveLength(196);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
       "sc-2010h-am2-q18", // Missing topology locating the router and terminals.
       "sc-2011a-am2-q10", // Missing access requirements for tables X and Y.
-      "sc-2013a-am2-q23", // Missing development policies for a–c, despite hasImage=false.
-      "sc-2013h-am2-q4", // Missing WAF installation positions a–d.
     ]);
   });
 
