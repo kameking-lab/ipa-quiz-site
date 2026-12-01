@@ -1,0 +1,246 @@
+{
+  "question_id": "yakuzaishi-2026-annual-required-q90",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677927.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "医薬品について、緊急に安全対策上の措置をとる必要があると判断された場合、厚生労働省からの指示に基づき、製造販売業者が作成するのはどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "医薬品リスク管理計画"
+      },
+      {
+        "label_official": "2",
+        "text": "緊急安全性情報"
+      },
+      {
+        "label_official": "3",
+        "text": "医薬品安全対策情報"
+      },
+      {
+        "label_official": "4",
+        "text": "医薬品・医療機器等安全性情報"
+      },
+      {
+        "label_official": "5",
+        "text": "医療用医薬品最新品質情報集"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "緊急の医薬品安全対策が必要なとき、厚生労働省の指示で製造販売業者が作成するものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。医薬品の緊急安全対策。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医薬品について、緊急に安全対策上の措置をとる必要があると判断された場合、厚生労働省からの指示に基づき、製造販売業者が作成するのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。医薬品リスク管理計画。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。緊急安全性情報。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。医薬品安全対策情報。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医薬品・医療機器等安全性情報。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。医療用医薬品最新品質情報集。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "緊急の医薬品安全対策が必要なとき、厚生労働省の指示で製造販売業者が作成するものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。緊急安全性情報です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "緊急に安全対策上の措置が必要と判断された場合に、厚生労働省の指示で製造販売業者が作成し、医療機関などへ配布するのは緊急安全性情報です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。医薬品リスク管理計画、アールエムピー、は、承認申請時などに製造販売業者が作成する、安全性の監視とリスク最小化の計画です。緊急時の指示に基づく情報提供ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。医薬品安全対策情報、ディーエスユー、は、添付文書の改訂情報をまとめたものです。日本製薬団体連合会が発行しており、緊急時の指示に基づく文書ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。医薬品・医療機器等安全性情報は、厚生労働省が発行する情報です。製造販売業者が作成するものではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。医療用医薬品最新品質情報集、ブルーブック、は、医薬品の品質に関する情報集です。緊急の安全対策上の措置とは関係がありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "緊急に安全対策上の措置が必要と判断された場合に、厚生労働省の指示で製造販売業者が作成し、医療機関などへ配布するのは緊急安全性情報です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "医薬品リスク管理計画",
+      "error_span": "医薬品リスク管理計画",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "緊急安全性情報",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "医薬品安全対策情報",
+      "error_span": "医薬品安全対策情報",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医薬品・医療機器等安全性情報",
+      "error_span": "医薬品・医療機器等安全性情報",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "医療用医薬品最新品質情報集",
+      "error_span": "医療用医薬品最新品質情報集",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "question_id": "dekyo-charge-1-2026-round1-kogaku-q4-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1628d6ad0ac.pdf#page=11",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a4510464.pdf"
+  },
+  "original": {
+    "prompt": "線路設備に用いられるメタリック平衡対ケーブルの特徴について述べた次の二つ記述は、空欄ア  。\n\n記述Ａ。ＰＥＣケーブルは、ポリエチレンと比較して誘電率が大きいポリ塩化ビニルを心線被覆に用いており、一般に、地下区間に適用されている。\n\n記述Ｂ。ＣＣＰケーブルは、色分けによる心線識別を容易にするため着色したポリエチレンを心線被覆に用いており、一般に、架空区間に適用されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "ＡもＢも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "ＡもＢも正しくない"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "通信線とケーブルについて、記述エーとビーの正誤の組合せを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4の1。通信線とケーブル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "線路設備に用いられるメタリック平衡対ケーブルの特徴について述べた次の二つ記述は、空欄ア。記述エー。ピーイーシーケーブルは、ポリエチレンと比較して誘電率が大きいポリ塩化ビニルを心線被覆に用いており、一般に、地下区間に適用されている。記述ビー。シーシーピーケーブルは、色分けによる心線識別を容易にするため着色したポリエチレンを心線被覆に用いており、一般に、架空区間に適用されている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーもビーも正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーもビーも正しくない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "通信線とケーブルについて、記述エーとビーの正誤の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。着色したポリエチレンを使うビーだけが正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のビーは、シーシーピーケーブルの各線を色付きポリエチレンで覆います。色でどの心線かを見分けられ、設問では架空区間で使うケーブルです。エーではピーイーシーの心線をポリ塩化ビニルで覆うとしますが、心線の被覆材料はポリエチレンです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ケーブルの用途に加え、金属の線を何で覆い、何で見分けるかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｂのみ正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字の名称",
+      "reading": "ピー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の名称",
+      "reading": "イー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の名称",
+      "reading": "ビー"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g09-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "メタリック平衡対ケーブルの心線",
+      "rows": [
+        [
+          "PEC",
+          "心線被覆はポリエチレン"
+        ],
+        [
+          "CCP",
+          "着色したポリエチレンで心線を識別。架空区間に使用"
+        ]
+      ],
+      "caption": "Aは心線被覆の材料が違う。Bは正しい"
+    }
+  ]
+}

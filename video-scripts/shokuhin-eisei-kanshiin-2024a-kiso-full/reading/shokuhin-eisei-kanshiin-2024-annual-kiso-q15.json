@@ -1,0 +1,326 @@
+{
+  "question_id": "shokuhin-eisei-kanshiin-2024-annual-kiso-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007518.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000007518.pdf"
+  },
+  "original": {
+    "prompt": "A～Eの5人が、○×式の6題（問1～問6）のテストを受けた。このテストは、1題ごとに正解が1点、不正解は0点として、6題の合計が点数であり、満点は6点となる。\n各問題の正答は、表のとおりであり、A～Eは全ての問題を解答した。\n\n\nテストの結果について、次のことが分かっているとき、確実にいえるのはどれか。\n\n・AとEは、お互いの答えが一致した問題は一つもなかったが、点数は同じであった。\n・点数が最も高かったのはBで、その点数は5点であった。\n・Bが×と答えた問題に、Eも全て×と答えた。\n・DはAよりも点数が高く、問4はDとAは共に不正解であった。\n・6題のテストの5人の点数の合計は15点であった。\n・問1は1人しか正解しなかった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは問5が正解だった。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bは問6が不正解だった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Cが×と答えた問題に、Aも全て×と答えた。"
+      },
+      {
+        "label_official": "4",
+        "text": "Dの点数は3点であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "Eが×と答えた問題は3題であった。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "真偽式テストの結果について、確実にいえるのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。真偽式テストの結果。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからイーの5人が、まるばつ式の6題、問1から問6、のテストを受けた。このテストは、1題ごとに正解が1点、不正解は0点として、6題の合計が点数であり、満点は6点となる。各問題の正答は、表のとおりであり、エーからイーは全ての問題を解答した。テストの結果について、次のことが分かっているとき、確実にいえるのはどれか。エーとイーは、お互いの答えが一致した問題は一つもなかったが、点数は同じであった。点数が最も高かったのはビーで、その点数は5点であった。ビーが掛けると答えた問題に、イーも全て掛けると答えた。ディーはエーよりも点数が高く、問4はディーとエーは共に不正解であった。6題のテストの5人の点数の合計は15点であった。問1は1人しか正解しなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "問1から問6までの正答は順に、ばつ、まる、ばつ、ばつ、まる、ばつです。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは問5が正解だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーは問6が不正解だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーがばつと答えた問題に、エーも全てばつと答えた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーの点数は3点であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イーがばつと答えた問題は3題であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真偽式テストの結果について、確実にいえるのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーは問5に正解しました。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の問5を調べるには、まずイーの点数を出します。エーとイーの答えは毎回反対なので、2人の点数を足すと6点です。同点だから3点ずつです。問1は、ビーがばつで正解するとイーもばつにして2人正解になってしまいます。そこでビーの唯一の誤答は問1です。イーは問3、4、6がばつで正解となり、これだけで3点です。だからイーは、まるが正解の問5をばつと答えました。反対を答えたエーは正解です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はビーが問6を間違えたとします。誤答は問1だけなので、問6には正解しています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番がいうようにシーがばつと答えた問をエーも全部ばつとしたわけではありません。合計15点から他の4人を引くとシーは0点です。問2でシーはばつですが、エーはまるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番はディーを3点としています。エーの3点より高く、ビーの5点より低いので4点です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番はイーがばつと答えた問が3題とします。問3、4、6で既に3点なので、まるが正解の問2と5にもばつを答えています。合計5題です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まるかばつのどちらかなら、答えが反対の2人のうち、毎回どちらか1人が正解します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aは問5が正解だった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bは問6が不正解だった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Cが×と答えた問題に、Aも全て×と答えた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Dの点数は3点であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Eが×と答えた問題は3題であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "AとEの得点から問5を求める",
+      "rows": [
+        [
+          "全6題でAとEの答えが逆",
+          "合計6点。同点なので3点ずつ"
+        ],
+        [
+          "Eが正解した問",
+          "問3・4・6だけで3点"
+        ],
+        [
+          "問5でEは不正解",
+          "正答は○、Eは×"
+        ],
+        [
+          "問5のA",
+          "Eと逆なので○。正解"
+        ]
+      ],
+      "caption": "全問で答えが違う条件から2人の点数が分かる",
+      "pinned_numbers": [
+        "6題×各1点",
+        "AとEは全題で逆の解答",
+        "Bは5点",
+        "合計15点"
+      ]
+    }
+  ]
+}

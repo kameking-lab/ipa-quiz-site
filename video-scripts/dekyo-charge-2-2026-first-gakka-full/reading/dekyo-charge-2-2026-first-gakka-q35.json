@@ -1,0 +1,197 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースにおいて使用されるTAの独自機能のうち、外線通話中に空いている(ウ)を利用し、第三者を呼び出して三者間で通話できる機能は、疑似三者通話といわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アナログ回線"
+      },
+      {
+        "label_official": "2",
+        "text": "Bチャネル"
+      },
+      {
+        "label_official": "3",
+        "text": "アナログポート"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "外線通話中の疑似三者通話には、空いている何を使いますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。疑似三者通話の機能。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ・網インタフェースにおいて使用されるティーエーの独自機能のうち、外線通話中に空いている空欄ウを利用し、第三者を呼び出して三者間で通話できる機能は、疑似三者通話といわれる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アナログ回線。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーチャネル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アナログポート。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外線通話中の疑似三者通話には、空いている何を使いますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。もう一方の空いているビーチャネルを使います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のビーチャネルは、外線との音声やデータを通します。基本インタフェースでは2つあります。片方で話している間に、空いている方で第三者を呼び出します。2本の通信路で3人が話せるようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のアナログ回線をもう1本使う話ではありません。利用するのはデジタルの通信路です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のアナログポートは電話機を差し込む所です。第三者への通信路の名前ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電話機の差込口と、外に向けて音声を運ぶ通信路を区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アナログ回線",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Bチャネル",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "アナログポート",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "疑似三者通話に使う2つのBチャネル",
+      "rows": [
+        [
+          "使用中のBチャネル",
+          "いま話している相手との通話"
+        ],
+        [
+          "空いているBチャネル",
+          "第三者の呼出しと通話"
+        ]
+      ],
+      "caption": "別のアナログ回線は用いない"
+    }
+  ]
+}

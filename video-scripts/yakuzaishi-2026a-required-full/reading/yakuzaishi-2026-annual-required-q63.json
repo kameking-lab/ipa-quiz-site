@@ -1,0 +1,213 @@
+{
+  "question_id": "yakuzaishi-2026-annual-required-q63",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677927.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "クッシング症候群の症状として認められるのはどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "野牛肩"
+      },
+      {
+        "label_official": "2",
+        "text": "低血圧"
+      },
+      {
+        "label_official": "3",
+        "text": "低血糖"
+      },
+      {
+        "label_official": "4",
+        "text": "皮膚肥厚"
+      },
+      {
+        "label_official": "5",
+        "text": "発汗低下"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "クッシング症候群で認められる症状はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。クッシング症候群の症状。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "クッシング症候群の症状として認められるのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。野牛肩。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。低血圧。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。低血糖。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。皮膚肥厚。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。発汗低下。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クッシング症候群で認められる症状はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。野牛肩です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "クッシング症候群では、コルチゾールの過剰により、首の後ろや肩の周辺に脂肪がたまる野牛肩が見られます。皮膚は薄くなりやすく、血圧や血糖は高くなりやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。クッシング症候群の症状として、発汗低下は一般的ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "皮膚は薄くなりやすく、血圧や血糖は高くなりやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "野牛肩",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "低血圧",
+      "error_span": "低血圧",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "低血糖",
+      "error_span": "低血糖",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "皮膚肥厚",
+      "error_span": "皮膚肥厚",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "発汗低下",
+      "error_span": "発汗低下",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ]
+}

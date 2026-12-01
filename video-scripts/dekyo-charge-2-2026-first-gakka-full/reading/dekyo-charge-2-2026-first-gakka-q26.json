@@ -1,0 +1,203 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "グループ3(G3)ファクシミリの規格で、ITU-T勧告V.34に準拠した最高通信速度(エ)キロビット/秒のモデムを搭載するファクシミリは、一般に、スーパーG3ファクシミリといわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "14.4"
+      },
+      {
+        "label_official": "2",
+        "text": "33.6"
+      },
+      {
+        "label_official": "3",
+        "text": "64.0"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "勧告ブイ点34に準拠するファクシミリの最高通信速度は、何キロビット毎秒ですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。ファクシミリの通信速度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "グループ3、ジー3、ファクシミリの規格で、アイティーユー、ハイフン、ティー勧告ブイ点34に準拠した最高通信速度空欄エキロビット毎秒のモデムを搭載するファクシミリは、一般に、スーパージー3ファクシミリといわれる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。14点4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。33点6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。64点0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "勧告ブイ点34に準拠するファクシミリの最高通信速度は、何キロビット毎秒ですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。最高で毎秒33点6キロビットです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はスーパージー3ファクシミリに使う、ブイ34のモデムの値です。モデムはファクシミリのデータを回線で送れる信号に変えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の毎秒14点4キロビットは、ブイ34の最高より低い速度です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の毎秒64キロビットは、デジタル回線の速度として見かけます。ここで問うモデムの上限とは違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ファクシミリの名前と、使うモデム規格に対応する最高速度を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "14.4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "33.6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "64.0",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "ファクシミリのモデム規格",
+      "rows": [
+        [
+          "スーパーG3",
+          "ITU-T勧告V.34に準拠したモデム"
+        ],
+        [
+          "最高通信速度",
+          "33.6 kbit/s"
+        ]
+      ],
+      "caption": "回線自体の速度ではなくモデムの上限"
+    }
+  ]
+}

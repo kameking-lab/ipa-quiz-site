@@ -1,0 +1,301 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2026-annual-kiso-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018495.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018495.pdf#page=37"
+  },
+  "original": {
+    "prompt": "あるイベントでは，ステージ①，ステージ②，ステージ③の三つのステージのそれぞれにおいて，13時台，14時台，15時台，16時台の四つの時間帯に，それぞれ1回ずつ公演が行われた。このイベントにA，B，Cの3人が参加し，次のことが分かっているとき，確実にいえるのはどれか。\n\n○ A，B，Cは，いずれも2回の公演に参加した。\n○ A，B，Cは，いずれも二つの時間帯の公演に参加したが，互いに，同じステージの同じ時間帯の公演に参加することはなかった。\n○ A，B，Cの全員が，いずれかのステージの公演に参加している時間帯が一つだけあった。\n○ A，B，Cが一人も公演に参加していない時間帯はなかった。\n○ Aはステージ②の14時台の公演，Bはステージ①の16時台の公演，Cはステージ③の15時台の公演に参加した。\n○ A，B，Cはそれぞれ，ステージ①の公演に1回だけ参加した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aが2回目に公演に参加した時間帯と，Bが1回目に公演に参加した時間帯は，同じだった。"
+      },
+      {
+        "label_official": "2",
+        "text": "Aが2回目に公演に参加した時間帯と，Cが2回目に公演に参加した時間帯は，同じだった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Bが1回目に公演に参加した時間帯と，Cが1回目に公演に参加した時間帯は，同じだった。"
+      },
+      {
+        "label_official": "4",
+        "text": "Bが1回目と2回目に公演に参加した時間帯は，連続していた。"
+      },
+      {
+        "label_official": "5",
+        "text": "Cが1回目と2回目に公演に参加した時間帯は，連続していた。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "このイベントにエー、ビー、シーの3人が参加し、次のことが分かっているとき、確実にいえるのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。ステージの進行順。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるイベントでは、ステージ1番、ステージ2番、ステージ3番の三つのステージのそれぞれにおいて、13時台、14時台、15時台、16時台の四つの時間帯に、それぞれ1回ずつ公演が行われた。このイベントにエー、ビー、シーの3人が参加し、次のことが分かっているとき、確実にいえるのはどれか。エー、ビー、シーは、いずれも2回の公演に参加した。エー、ビー、シーは、いずれも二つの時間帯の公演に参加したが、互いに、同じステージの同じ時間帯の公演に参加することはなかった。エー、ビー、シーの全員が、いずれかのステージの公演に参加している時間帯が一つだけあった。エー、ビー、シーが一人も公演に参加していない時間帯はなかった。エーはステージ2番の14時台の公演、ビーはステージ1番の16時台の公演、シーはステージ3番の15時台の公演に参加した。エー、ビー、シーはそれぞれ、ステージ1番の公演に1回だけ参加した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーが2回目に公演に参加した時間帯と、ビーが1回目に公演に参加した時間帯は、同じだった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーが2回目に公演に参加した時間帯と、シーが2回目に公演に参加した時間帯は、同じだった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーが1回目に公演に参加した時間帯と、シーが1回目に公演に参加した時間帯は、同じだった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーが1回目と2回目に公演に参加した時間帯は、連続していた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーが1回目と2回目に公演に参加した時間帯は、連続していた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このイベントにエー、ビー、シーの3人が参加し、次のことが分かっているとき、確実にいえるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーが2回目に公演に参加した時間帯と、ビーが1回目に公演に参加した時間帯は、同じだった。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "参加は延べ6回なので、全員が参加する1時間帯以外の3時間帯は各1人となる。全員参加は13時台ではエー、シーがステージ1番で重なり、16時台でも同様に重なるため、14時台又は15時台。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。全員参加が14時台ならエーは13、14時台、シーは14、15時台。エーの2回目は14時台、シーの2回目は15時台となるので、一致しない場合がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。全員参加が15時台ならビーは15、16時台、シーは13、15時台。ビーの1回目は15時台、シーの1回目は13時台で異なり、この配置も条件を満たす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。全員参加が14時台のときビーの参加は14時台と16時台になり、間に15時台がある。したがって、連続する時間帯とは限らない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。全員参加が15時台のときシーの参加は13時台と15時台となり、連続しない。この配置でもエーは14、15時台、ビーは15、16時台で、全条件を満たす。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "どちらでも全員参加の時間がエーの2回目、ビーの1回目となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aが2回目に公演に参加した時間帯と，Bが1回目に公演に参加した時間帯は，同じだった。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Aが2回目に公演に参加した時間帯と，Cが2回目に公演に参加した時間帯は，同じだった。",
+      "error_span": "Aが2回目に公演に参加した時間帯と，Cが2回目に公演に参加した時間帯は，同じだった。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Bが1回目に公演に参加した時間帯と，Cが1回目に公演に参加した時間帯は，同じだった。",
+      "error_span": "Bが1回目に公演に参加した時間帯と，Cが1回目に公演に参加した時間帯は，同じだった。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Bが1回目と2回目に公演に参加した時間帯は，連続していた。",
+      "error_span": "Bが1回目と2回目に公演に参加した時間帯は，連続していた。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Cが1回目と2回目に公演に参加した時間帯は，連続していた。",
+      "error_span": "Cが1回目と2回目に公演に参加した時間帯は，連続していた。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "丸で囲まれた番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸で囲まれた番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸で囲まれた番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の名称",
+      "reading": "シー"
+    }
+  ]
+}

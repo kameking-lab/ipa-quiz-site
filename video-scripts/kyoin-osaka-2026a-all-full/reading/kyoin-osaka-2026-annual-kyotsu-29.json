@@ -1,0 +1,339 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-kyotsu-29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%EF%BC%88%E3%83%9E%E3%82%B9%E3%82%AF%E7%89%88%EF%BC%89.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%E6%AD%A3%E7%AD%94.pdf"
+  },
+  "original": {
+    "prompt": "次の表１と図１～３は、2023（令和５）年に、全国の18歳以上の人々から無作為に抽出して実施された調査の結果を示したものである。表１、図１、図２は「スマートフォンやタブレットの利用の有無」、「どんなことがあればスマートフォンやタブレットの利用につながると思うか」、「スマートフォンやタブレットを使って、どのようなサービスを利用したいと思うか」について、得られた1626人分の結果を示している。図３は、表１中のスマートフォンやタブレットを「利用していない」と回答した人の「スマートフォンやタブレットを利用していない理由」についての調査結果を示している。図１～３については複数回答の形式による回答数の多い上位５つの項目を示している。表１、図１～３から確実にいえるものはどれか。１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "どんなことがあれば利用につながると思うかについて、「楽しさや便利さを知る機会がある」と回答した人の半数以上は、「18～29歳」と「30～39歳」の年代の人である。"
+      },
+      {
+        "label_official": "2",
+        "text": "どのようなサービスを利用したいと思うかについて、「インターネットショッピング」または「チケットの予約・購入」と回答した延べ人数は、1800人以上である。"
+      },
+      {
+        "label_official": "3",
+        "text": "どんなことがあれば利用につながると思うかについて、「気軽に相談できるサポート窓口がある」と回答した人数は、利用していない理由について、「必要があれば家族に任せればよいと思っているから」と回答した人数よりも少ない。"
+      },
+      {
+        "label_official": "4",
+        "text": "スマートフォンやタブレットを利用していると回答した人は、どのようなサービスを利用したいと思うかについて、「様々な情報を閲覧できる検索サイト」または「目的地までの公共交通機関や道路ルートの検索」と回答している。"
+      },
+      {
+        "label_official": "5",
+        "text": "スマートフォンやタブレットを利用していないと回答した「70歳以上」の年代の人の３割以上が、利用していない理由を「どのように使えばよいかわからないから」と回答している。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "スマートフォンやタブレットに関する調査から、確実にいえるのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。スマートフォンの利用状況。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表1と図1から3は、2023、令和5、年に、全国の18歳以上の人々から無作為に抽出して実施された調査の結果を示したものである。表1、図1、図2はスマートフォンやタブレットの利用の有無、どんなことがあればスマートフォンやタブレットの利用につながると思うか、スマートフォンやタブレットを使って、どのようなサービスを利用したいと思うかについて、得られた1626人分の結果を示している。図3は、表1中のスマートフォンやタブレットを利用していないと回答した人のスマートフォンやタブレットを利用していない理由についての調査結果を示している。図1から3については複数回答の形式による回答数の多い上位5つの項目を示している。表1、図1から3から確実にいえるものはどれか。1から5から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "表1はスマートフォンやタブレットの利用の有無です。該当者の人数、利用、非利用、無回答の順で、人数以外の単位はパーセントです。18歳から29歳は137人、99点3、0点7、無回答の値はなし。30歳から39歳は176人、98点9、1点1、無回答の値はなし。40歳から49歳は262人、97点7、2点3、無回答の値はなし。50歳から59歳は280人、95点7、4点3、無回答の値はなし。60歳から69歳は284人、84点2、15点8、無回答の値はなし。70歳以上は487人、48点5、50点9、0点6。全体は1626人、80点5、19点3、0点2です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "複数回答の棒グラフは三つです。図1では、楽しさや便利さを知る機会が54点4パーセント、相談窓口が29点1パーセント。図2では、検索サイトが63点0、交通や道路ルートの検索が58点3、買い物が52点1、チケットの予約や購入が46点4パーセントです。図3の非利用者では、使い方が分からないが51点0パーセント、家族に任せるが37点9パーセントです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。どんなことがあれば利用につながると思うかについて、楽しさや便利さを知る機会があると回答した人の半数以上は、18歳から29歳と30歳から39歳の年代の人である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。どのようなサービスを利用したいと思うかについて、インターネットショッピングまたはチケットの予約・購入と回答した延べ人数は、1800人以上である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。どんなことがあれば利用につながると思うかについて、気軽に相談できるサポート窓口があると回答した人数は、利用していない理由について、必要があれば家族に任せればよいと思っているからと回答した人数よりも少ない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。スマートフォンやタブレットを利用していると回答した人は、どのようなサービスを利用したいと思うかについて、様々な情報を閲覧できる検索サイトまたは目的地までの公共交通機関や道路ルートの検索と回答している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。スマートフォンやタブレットを利用していないと回答した70歳以上の年代の人の3割以上が、利用していない理由をどのように使えばよいかわからないからと回答している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スマートフォンやタブレットに関する調査から、確実にいえるのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。70歳以上の非利用者の3割以上は、使い方が分からないと答えています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番を確かめます。全体1626人の19点3パーセント、約314人が非利用者です。70歳以上は487人の50点9パーセント、約248人が非利用者です。70歳未満は約66人です。非利用者314人の51パーセント、約160人が使い方が分からないと答えました。仮に70歳未満が全員そう答えたとしても、160引く66で70歳以上に約94人残ります。94を248で割ると約38パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の若い2つの年代は全員で313人です。楽しさや便利さを知る機会と答えた約885人の半分には届きません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は買い物とチケットの延べ人数が1800人以上とします。割合52点1パーセントと46点4パーセントの合計を1626人に掛けると約1602人です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の相談窓口は全員の29点1パーセントで約473人です。家族に任せるという非利用者の回答は約119人で、大小が逆です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は利用者が検索か経路案内のどちらかを答えたとします。複数回答で重なりが分からず、利用者だけの内訳もありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全体と非利用者で分母が違います。確実に言うには、他の年代に最大限割り当てても残る人数を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "どんなことがあれば利用につながると思うかについて、「楽しさや便利さを知る機会がある」と回答した人の半数以上は、「18～29歳」と「30～39歳」の年代の人である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "どのようなサービスを利用したいと思うかについて、「インターネットショッピング」または「チケットの予約・購入」と回答した延べ人数は、1800人以上である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "どんなことがあれば利用につながると思うかについて、「気軽に相談できるサポート窓口がある」と回答した人数は、利用していない理由について、「必要があれば家族に任せればよいと思っているから」と回答した人数よりも少ない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "スマートフォンやタブレットを利用していると回答した人は、どのようなサービスを利用したいと思うかについて、「様々な情報を閲覧できる検索サイト」または「目的地までの公共交通機関や道路ルートの検索」と回答している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "スマートフォンやタブレットを利用していないと回答した「70歳以上」の年代の人の３割以上が、利用していない理由を「どのように使えばよいかわからないから」と回答している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q29.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "70歳以上の非利用者で該当する最少人数",
+      "rows": [
+        [
+          "全体の非利用者",
+          "1,626 × 19.3% ≈ 314人"
+        ],
+        [
+          "70歳以上の非利用者",
+          "487 × 50.9% ≈ 248人。70歳未満は約66人"
+        ],
+        [
+          "使い方が分からない",
+          "314 × 51.0% ≈ 160人"
+        ],
+        [
+          "70歳以上に残る最少人数",
+          "160 − 66 = 約94人。94/248 ≈ 38%"
+        ]
+      ],
+      "caption": "最大限を70歳未満に当てても70歳以上の3割を超える",
+      "pinned_numbers": [
+        "全体1,626人",
+        "70歳以上487人",
+        "非利用者のうち51.0%"
+      ],
+      "progressive": true
+    }
+  ]
+}

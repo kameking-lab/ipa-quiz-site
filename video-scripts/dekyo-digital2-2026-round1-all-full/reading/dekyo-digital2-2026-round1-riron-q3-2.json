@@ -1,0 +1,206 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-riron-q3-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "無線LANのセキュリティについて述べた次の記述のうち、誤っているものは、(イ)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "無線LANアクセスポイントの設定において、ANY接続を拒否する設定にすることにより、アクセスポイントのSSIDを知らない第三者の無線LAN端末から接続される危険性を低減できる。"
+      },
+      {
+        "label_official": "2",
+        "text": "無線LANアクセスポイントのMACアドレスフィルタリング機能を有効に設定することにより、登録されていないMACアドレスを持つ無線LAN端末から接続される危険性を低減できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "無線LANアクセスポイントにおいて、SSIDを通知しない設定とし、かつMACアドレスフィルタリング機能を有効に設定することにより、無線LAN区間での傍受による情報漏洩を防止できる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "無線ランのセキュリティについて、誤っている記述はどれですか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。無線エルエーエヌのセキュリティ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無線エルエーエヌのセキュリティについて述べた次の記述のうち、誤っているものは、空欄イである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。無線エルエーエヌアクセスポイントの設定において、エーエヌワイ接続を拒否する設定にすることにより、アクセスポイントのエスエスアイディーを知らない第三者の無線エルエーエヌ端末から接続される危険性を低減できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。無線エルエーエヌアクセスポイントのエムエーシーアドレスフィルタリング機能を有効に設定することにより、登録されていないエムエーシーアドレスを持つ無線エルエーエヌ端末から接続される危険性を低減できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。無線エルエーエヌアクセスポイントにおいて、エスエスアイディーを通知しない設定とし、かつエムエーシーアドレスフィルタリング機能を有効に設定することにより、無線エルエーエヌ区間での傍受による情報漏洩を防止できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "無線ランのセキュリティについて、誤っている記述はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。接続を絞る設定だけで、傍受による情報漏えいは防げません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、無線ネットワークの名前を知らせず、登録済みの機器だけを通す設定です。両方を行っても、通信内容を暗号化する働きはありません。接続を認める機器を選ぶ対策と、電波に載せる内容を守る対策は別です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は名前を知らない端末からの接続を減らすと述べます。接続される危険を低くするという範囲の説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の機器の識別番号で接続を絞る機能も、登録されていない端末の接続を減らすという説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通信の内容を保護するための暗号化とは区別して読みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "無線LANアクセスポイントの設定において、ANY接続を拒否する設定にすることにより、アクセスポイントのSSIDを知らない第三者の無線LAN端末から接続される危険性を低減できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "無線LANアクセスポイントのMACアドレスフィルタリング機能を有効に設定することにより、登録されていないMACアドレスを持つ無線LAN端末から接続される危険性を低減できる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "無線LANアクセスポイントにおいて、SSIDを通知しない設定とし、かつMACアドレスフィルタリング機能を有効に設定することにより、無線LAN区間での傍受による情報漏洩を防止できる。",
+      "error_span": "傍受による情報漏洩を防止できる",
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q3-2.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "無線LANで保護する対象",
+      "rows": [
+        [
+          "SSIDの非通知など",
+          "ネットワークへの接続を絞る対策"
+        ],
+        [
+          "MACアドレスのフィルタ",
+          "登録された機器かを照合"
+        ],
+        [
+          "暗号化",
+          "通信内容を読み取られにくくする"
+        ]
+      ],
+      "caption": "接続制限のみで傍受による情報漏えいを防げるという記述が誤り"
+    }
+  ]
+}

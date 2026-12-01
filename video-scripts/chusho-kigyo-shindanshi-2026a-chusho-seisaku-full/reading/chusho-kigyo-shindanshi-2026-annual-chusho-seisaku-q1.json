@@ -1,0 +1,255 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-chusho-seisaku-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/G1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026G.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "総務省・経済産業省「令和３年経済センサス－活動調査」に基づき、従業者数（民\n 営、非一次産業、2021 年）と、付加価値額（民営、非一次産業、2020 年）について、\n おのおの全体に占める中小企業の割合を見た場合の記述として、最も適切なものは\n どれか。",
+    "conditions": [
+      "なお、従業者数は会社及び個人事業者の従業者数であり、付加価値額は会社及び\n 個人事業者の純付加価値額である。また、企業規模区分は中小企業基本法に準ずる\n ものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "従業者数は全体の約56 ％、付加価値額は全体の約42 ％を占める。"
+      },
+      {
+        "label_official": "イ",
+        "text": "従業者数は全体の約70 ％、付加価値額は全体の約42 ％を占める。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "従業者数は全体の約70 ％、付加価値額は全体の約56 ％を占める。"
+      },
+      {
+        "label_official": "エ",
+        "text": "従業者数は全体の約85 ％、付加価値額は全体の約42 ％を占める。"
+      },
+      {
+        "label_official": "オ",
+        "text": "従業者数は全体の約85 ％、付加価値額は全体の約56 ％を占める。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "中小企業が占める従業者数と付加価値額の割合として、最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。中小企業の従業者と付加価値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "総務省・経済産業省令和3年経済センサス、活動調査に基づき、従業者数、民営、非一次産業、2021年、と、付加価値額、民営、非一次産業、2020年、について、おのおの全体に占める中小企業の割合を見た場合の記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、従業者数は会社及び個人事業者の従業者数であり、付加価値額は会社及び個人事業者の純付加価値額である。また、企業規模区分は中小企業基本法に準ずるものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。従業者数は全体の約56パーセント、付加価値額は全体の約42パーセントを占める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。従業者数は全体の約70パーセント、付加価値額は全体の約42パーセントを占める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。従業者数は全体の約70パーセント、付加価値額は全体の約56パーセントを占める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。従業者数は全体の約85パーセント、付加価値額は全体の約42パーセントを占める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。従業者数は全体の約85パーセント、付加価値額は全体の約56パーセントを占める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "中小企業が占める従業者数と付加価値額の割合として、最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。従業者数は約70パーセント、純付加価値額は約56パーセントです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、中小企業で働く人の割合と、事業が生み出した価値の割合を区別しています。民営で農林漁業などを除く産業が対象です。2021年の従業者数は約70パーセント、2020年の純付加価値額は約56パーセントです。アは働く人を56パーセントとし、価値も42パーセントと低く見ています。イは人の割合が合いますが、価値は42パーセントではありません。エは人を85パーセントとし、価値を42パーセントとしています。どちらも調査値と違います。オは価値が合いますが、人の割合が高すぎます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人と価値で集計する年も割合も違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "従業者数は全体の約56 ％、付加価値額は全体の約42 ％を占める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "従業者数は全体の約70 ％、付加価値額は全体の約42 ％を占める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "従業者数は全体の約70 ％、付加価値額は全体の約56 ％を占める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "従業者数は全体の約85 ％、付加価値額は全体の約42 ％を占める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "従業者数は全体の約85 ％、付加価値額は全体の約56 ％を占める。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "－",
+      "meaning": "列挙の順序、または式の減算",
+      "reading": "次に、または引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "中小企業が全体に占める割合",
+      "rows": [
+        [
+          "従業者数・2021年",
+          "約70%"
+        ],
+        [
+          "純付加価値額・2020年",
+          "約56%"
+        ]
+      ],
+      "caption": "対象は民営で農林漁業などを除く産業"
+    }
+  ]
+}

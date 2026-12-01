@@ -1,0 +1,280 @@
+{
+  "question_id": "dekyo-charge-1-2026-round1-kiso-q1-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1628d6ad0ac.pdf#page=2",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a4510464.pdf"
+  },
+  "original": {
+    "prompt": "図１に示す回路において、抵抗Ｒ₄に流れる電流は、               空欄ア  アンペアである。ただし、電池の内部抵抗は無視するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２"
+      },
+      {
+        "label_official": "2",
+        "text": "４"
+      },
+      {
+        "label_official": "3",
+        "text": "６"
+      },
+      {
+        "label_official": "4",
+        "text": "８"
+      },
+      {
+        "label_official": "5",
+        "text": "１０"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "抵抗の電流について、空欄アに入るものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1の1。抵抗の電流。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1で説明する回路において、抵抗アール添字4に流れる電流は、空欄ア、アンペアである。ただし、電池の内部抵抗は無視するものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "回路は上下の共通点を結ぶ三つの枝があります。左は正極が上の46ボルトの電池イー添字1と、5オームのアール添字1と20オームのアール添字2を並列にした部分です。中央は正極が上の38ボルトの電池イー添字2と4オームのアール添字3、右は5オームのアール添字4です。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。8。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。10。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗の電流について、空欄アに入るものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。右の抵抗に流れる電流は6アンペアです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の6アンペアを求めます。左は46ボルトで、5オームと20オームが並列です。中央は38ボルトと4オーム、右は5オームです。左の並列抵抗は5かける20を、5たす20で割って4オームです。下を0ボルト、上をブイとします。左と中央から上の点へ来る電流は、それぞれ46と38からブイを引いて4で割ります。2つの合計は、右へ流れるブイ割る5です。この式を解くとブイは30です。30割る5なので6アンペアです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "接続点に流れ込む電流を足し、流れ出る電流と等しいと置きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "４",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "６",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "８",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "１０",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g01-p1-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "3本の枝がつながる点の電圧",
+      "rows": [
+        [
+          "左枝の合成抵抗",
+          "(5 × 20) ÷ (5 + 20) = 4 Ω"
+        ],
+        [
+          "接続点で電流がつり合う",
+          "(46 − V)/4 + (38 − V)/4 = V/5"
+        ],
+        [
+          "右枝の電流",
+          "V = 30 V → 30/5 = 6 A"
+        ]
+      ],
+      "caption": "下の接続点を0 Vとする",
+      "pinned_numbers": [
+        "46 V",
+        "38 V",
+        "5 Ω",
+        "20 Ω",
+        "4 Ω"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "question_id": "kikai-hozen-denki3-2026-round1-gakka-003",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_mondai1.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_kaitou1.pdf"
+  },
+  "original": {
+    "prompt": "下図に示す回路における抵抗Rは、10Ωである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "直列回路の抵抗の記述は正しいですか、誤っていますか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。直列回路の抵抗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した回路における抵抗アールは、10オームです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "一周の直列回路です。電源は10ボルトで、未知の抵抗アールと5オームの抵抗が直列につながり、1アンペア流れています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "直列回路の抵抗の記述は正しいですか、誤っていますか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。抵抗アールは10オームではなく5オームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "設問は、未知の抵抗だけで10オームあるとしています。条件は、電源が10ボルト、電流が1アンペアで、5オームとアールが直列です。直列は、電流の通り道が1本のつなぎ方です。電圧を電流で割ると、回路全体の抵抗は10オームです。そこから分かっている5オームを引くと、アールは5オームです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電圧を電流で割って出た値が、回路全体の抵抗か、一部の抵抗かを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "抵抗の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "抵抗の単位",
+      "reading": "オーム"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "図記号または回路の説明",
+      "source": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_mondai1.pdf#page=2"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/kikai-hozen-denki3/2026-round1-q03.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "直列回路の抵抗R",
+      "rows": [
+        [
+          "回路全体",
+          "10 V ÷ 1 A = 10 Ω"
+        ],
+        [
+          "未知の抵抗",
+          "10 Ω − 5 Ω = 5 Ω"
+        ]
+      ],
+      "caption": "10 Ωは直列につないだ2個分",
+      "progressive": true,
+      "pinned_numbers": [
+        "電圧 10 V",
+        "電流 1 A",
+        "既知の抵抗 5 Ω"
+      ]
+    }
+  ]
+}

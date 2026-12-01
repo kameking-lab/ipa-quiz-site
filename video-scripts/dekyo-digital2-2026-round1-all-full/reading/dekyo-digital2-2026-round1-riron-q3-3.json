@@ -1,0 +1,204 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-riron-q3-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "電気通信事業者の光アクセスネットワークとそれに接続されるユーザのLANとの間において、ユーザ宅内に設置され、宅内機器のアドレス変換、ルーティング、プロトコル変換などの機能を有する装置は、一般に、(ウ)といわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "OLT"
+      },
+      {
+        "label_official": "2",
+        "text": "ホームゲートウェイ"
+      },
+      {
+        "label_official": "3",
+        "text": "セットトップボックス"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "光アクセス網と宅内ランの間で、アドレス変換などを行う装置は何ですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。宅内ネットワークの接続。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気通信事業者の光アクセスネットワークとそれに接続されるユーザのエルエーエヌとの間において、ユーザ宅内に設置され、宅内機器のアドレス変換、ルーティング、プロトコル変換などの機能を有する装置は、一般に、空欄ウといわれる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。オーエルティー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ホームゲートウェイ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。セットトップボックス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "光アクセス網と宅内ランの間で、アドレス変換などを行う装置は何ですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。家の中のランとアクセス網をつなぐホームゲートウェイです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の装置は、宅内と外の回線の境目に置きます。外部への通信をどちらに送るか決め、必要な場合は宅内と外部で使うアドレスを変換します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のオーエルティーは通信事業者側にある光回線の装置です。宅内のランをつなぐ装置ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のセットトップボックスは映像などをテレビで使えるようにします。宅内ラン全体の経路を決める装置とは役割が違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "宅内の通信を外部へ出す境目の装置を選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "OLT",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ホームゲートウェイ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "セットトップボックス",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q3-3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "光アクセス網と宅内LANの境目",
+      "rows": [
+        [
+          "事業者側",
+          "OLT。光アクセス回線の事業者側の装置"
+        ],
+        [
+          "宅内と外の境目",
+          "ホームゲートウェイ。経路選択やアドレス変換"
+        ],
+        [
+          "テレビなど",
+          "セットトップボックスで映像を扱う"
+        ]
+      ],
+      "caption": "設問の機能は宅内ネットワークの出入口"
+    }
+  ]
+}

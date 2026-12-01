@@ -1,0 +1,168 @@
+{
+  "question_id": "kikai-hozen-denki3-2026-round1-gakka-008",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_mondai1.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_kaitou1.pdf"
+  },
+  "original": {
+    "prompt": "なぜなぜ分析は、発生した現象を起点として、その現象がなぜ起きたのかを繰り返し調査していくことで、対策を立てる手法である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "なぜなぜ分析の記述は正しいですか、誤っていますか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。なぜなぜ分析。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なぜなぜ分析は、発生した現象を起点として、その現象がなぜ起きたのかを繰り返し調査していくことで、対策を立てる手法である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "なぜなぜ分析の記述は正しいですか、誤っていますか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。なぜ起きたかを繰り返し調べて対策を立てるのは、なぜなぜ分析です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "設問は、起きた現象を出発点にして理由を何度も調べる方法です。機械が止まり、部品が詰まっていたと分かったら、なぜ詰まったかを次に調べます。目の前の詰まりだけ取り除くより、詰まる理由が分かると再発を防ぎやすくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "起きたことから原因を一段ずつたどり、確認できた原因に対策を打ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "機械が停止した例",
+      "rows": [
+        [
+          "現象",
+          "機械が止まった"
+        ],
+        [
+          "理由をたどる",
+          "部品が詰まった → なぜ詰まったか調べる"
+        ],
+        [
+          "対策",
+          "詰まりを引き起こす原因を取り除く"
+        ]
+      ],
+      "caption": "原因と対策をつなげる"
+    }
+  ]
+}

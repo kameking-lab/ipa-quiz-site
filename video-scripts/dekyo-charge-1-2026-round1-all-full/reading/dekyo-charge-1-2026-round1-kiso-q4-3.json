@@ -1,0 +1,244 @@
+{
+  "question_id": "dekyo-charge-1-2026-round1-kiso-q4-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1628d6ad0ac.pdf#page=6",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a4510464.pdf"
+  },
+  "original": {
+    "prompt": "無限長の一様線路における音声周波での特性インピーダンスは周波数、線路の静電容量及び導体抵抗から近似的に求めることができ、その大きさは、周波数の平方根と線路の静電容量の空欄ウ  する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２乗に反比例し、導体抵抗の２乗に比例"
+      },
+      {
+        "label_official": "2",
+        "text": "２乗に比例し、導体抵抗の２乗に反比例"
+      },
+      {
+        "label_official": "3",
+        "text": "平方根に反比例し、導体抵抗の平方根に比例"
+      },
+      {
+        "label_official": "4",
+        "text": "平方根に比例し、導体抵抗の平方根に反比例"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "一様線路の特性インピーダンスについて、空欄ウに入るものを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4の3。一様線路の特性インピーダンス。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "無限長の一様線路における音声周波での特性インピーダンスは周波数、線路の静電容量及び導体抵抗から近似的に求めることができ、その大きさは、周波数の平方根と線路の静電容量の空欄ウする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2乗に反比例し、導体抵抗の2乗に比例。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2乗に比例し、導体抵抗の2乗に反比例。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平方根に反比例し、導体抵抗の平方根に比例。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。平方根に比例し、導体抵抗の平方根に反比例。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一様線路の特性インピーダンスについて、空欄ウに入るものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。静電容量の平方根に反比例し、導体抵抗の平方根に比例します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、音声の周波数で抵抗と静電容量が支配的な線路の近似です。インピーダンスは交流の電流の流れにくさです。ここでは抵抗を、角周波数と静電容量を掛けた値で割り、平方根を取ります。抵抗は分子なので増えると値も増え、容量は分母なので増えると値は減ります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "平方根が式全体にかかります。分子と分母にどの量があるかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２乗に反比例し、導体抵抗の２乗に比例",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "２乗に比例し、導体抵抗の２乗に反比例",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "平方根に反比例し、導体抵抗の平方根に比例",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "平方根に比例し、導体抵抗の平方根に反比例",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "英字の名称",
+      "reading": "アール"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の名称",
+      "reading": "シー"
+    },
+    {
+      "literal": "√",
+      "meaning": "記号の文脈上の読み",
+      "reading": "ルート"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の文脈上の読み",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "ω",
+      "meaning": "記号の文脈上の読み",
+      "reading": "オメガ"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g04-p3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "音声帯での特性インピーダンス",
+      "rows": [
+        [
+          "近似式",
+          "|Z₀| ≈ √(R/(2πfC))"
+        ],
+        [
+          "導体抵抗R",
+          "√Rに比例"
+        ],
+        [
+          "静電容量Cと周波数f",
+          "√C、√fに反比例"
+        ]
+      ],
+      "caption": "RとCは単位長さ当たりの値"
+    }
+  ]
+}

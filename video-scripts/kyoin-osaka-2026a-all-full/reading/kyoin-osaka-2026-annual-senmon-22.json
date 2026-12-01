@@ -1,0 +1,281 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-senmon-22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/09/00_小学校_択一式.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/09/00小学校_択一正答.pdf"
+  },
+  "original": {
+    "prompt": "次の各文のうち、植物の成長と季節による変化について述べたものとして誤っているものを次の１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "春にサクラの花芽が成長するのは、気温の上昇によって細胞分裂が活発になるためである。"
+      },
+      {
+        "label_official": "2",
+        "text": "夏に葉の面積が広くなるジャガイモは、光合成を効率よく行うことで、より多くの養分をつくることができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "秋に気温が下がると紅葉するカエデは、葉の中の葉緑体がなくなり、これまでに光合成によってつくられた養分をすべて根に運んで蓄える。"
+      },
+      {
+        "label_official": "4",
+        "text": "冬に地上部が枯れて見えるススキは、地下の茎や根では養分が蓄えられていることがある。"
+      },
+      {
+        "label_official": "5",
+        "text": "シロツメクサの花が咲く時期は、気温だけでなく、昼の長さ（日照時間）などの環境条件にも影響を受ける。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "植物の成長と季節による変化について、誤っているものはどれですか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。植物の成長と季節。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文のうち、植物の成長と季節による変化について述べたものとして誤っているものを次の1から5から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。春にサクラの花芽が成長するのは、気温の上昇によって細胞分裂が活発になるためである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。夏に葉の面積が広くなるジャガイモは、光合成を効率よく行うことで、より多くの養分をつくることができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。秋に気温が下がると紅葉するカエデは、葉の中の葉緑体がなくなり、これまでに光合成によってつくられた養分をすべて根に運んで蓄える。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。冬に地上部が枯れて見えるススキは、地下の茎や根では養分が蓄えられていることがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シロツメクサの花が咲く時期は、気温だけでなく、昼の長さ、日照時間、などの環境条件にも影響を受ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "植物の成長と季節による変化について、誤っているものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。紅葉した葉から、作った養分をすべて根へ運ぶとはいえません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のカエデは、秋に葉の緑色を作る葉緑素が分解され、色が変わります。落葉する前に葉の成分を回収することはあります。光合成で作った養分が全部根に進むという説明は誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番のサクラは、春に暖かくなり、休眠を終えた花芽の成長が進みます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のジャガイモは、葉が広がればより多くの光を受け、光合成で作る養分が増えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番のススキは、冬に見える部分が枯れても、地中の茎や根に養分を蓄えることがあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番のシロツメクサの花が咲く時期は、温度や昼の長さなどの影響を受けます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "葉の色が変わるしくみと、養分をどこにどの程度蓄えるかを分けて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "春にサクラの花芽が成長するのは、気温の上昇によって細胞分裂が活発になるためである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "夏に葉の面積が広くなるジャガイモは、光合成を効率よく行うことで、より多くの養分をつくることができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "秋に気温が下がると紅葉するカエデは、葉の中の葉緑体がなくなり、これまでに光合成によってつくられた養分をすべて根に運んで蓄える。",
+      "error_span": "養分をすべて根に運んで蓄える",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "冬に地上部が枯れて見えるススキは、地下の茎や根では養分が蓄えられていることがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "シロツメクサの花が咲く時期は、気温だけでなく、昼の長さ（日照時間）などの環境条件にも影響を受ける。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "植物が季節に応じて変わる理由",
+      "rows": [
+        [
+          "春",
+          "気温が上がると花芽の成長が進む"
+        ],
+        [
+          "夏",
+          "葉が広がると光を受けて養分を作りやすい"
+        ],
+        [
+          "秋",
+          "葉緑素が分解され、葉の色が変わる"
+        ],
+        [
+          "冬",
+          "地上に見える部分が枯れても、地下部に養分が残る場合がある"
+        ]
+      ],
+      "caption": "養分をすべて根へ運ぶという3番が誤り"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "webdesign-3-2026-round2-gakka-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-3_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-3_gakka_open.pdf#page=8"
+  },
+  "original": {
+    "prompt": "次のJavaScript コードを実行したとき、コンソールに表示される値はどれか。適切なものを以下より1 つ選択しなさい。\n\n```javascript\nlet title = \"Web\";\ntitle = title + \"Design\";\nconsole.log(title);\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "title"
+      },
+      {
+        "label_official": "2",
+        "text": "Design"
+      },
+      {
+        "label_official": "3",
+        "text": "WebDesign"
+      },
+      {
+        "label_official": "4",
+        "text": "titleDesign"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "コードを実行したときコンソールに表示される値を、一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。コードの実行結果。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のジャバスクリプトコードを実行したとき、コンソールに表示される値はどれか。適切なものを以下より一つ選択しなさい。コードの一行目。レット、タイトル、イコール、引用符で囲んだ大文字のダブリューに小文字のイーとビー、セミコロン。二行目。タイトル、イコール、タイトル、プラス、引用符で囲んだ大文字のディーに小文字のイー、エス、アイ、ジー、エヌ、セミコロン。三行目。コンソール、ドット、ログ、丸括弧の中にタイトル、セミコロン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。すべて小文字のタイトル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。先頭のディーが大文字のデザイン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダブリューとディーが大文字のウェブデザイン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。タイトルの部分が小文字で、ディーが大文字のタイトルデザイン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コードを実行したときコンソールに表示される値を、一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ウェブとデザインをつないだ、ダブリューとディーが大文字のウェブデザインです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番のウェブデザインは、2つの文字列を順につないだ結果です。タイトルは変数の名前で、変数は値をしまう場所です。最初はウェブを入れます。次に、中身のウェブにデザインをつなぎ、同じ場所に入れ直します。最後に、表示する命令がその場所からウェブデザインを取り出します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "変数の名前を見たら、名前の文字ではなく、その時点で入っている値を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "title",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Design",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "WebDesign",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "titleDesign",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "WebDesign",
+      "meaning": "綴り・構文の読み",
+      "reading": "ウェブデザイン"
+    },
+    {
+      "literal": "Design",
+      "meaning": "綴り・構文の読み",
+      "reading": "デザイン"
+    },
+    {
+      "literal": "Web",
+      "meaning": "綴り・構文の読み",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "title",
+      "meaning": "綴り・構文の読み",
+      "reading": "タイトル"
+    },
+    {
+      "literal": "+",
+      "meaning": "記号の文脈上の読み",
+      "reading": "プラス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "文字列に対する+演算は連結になります。WebにDesignをつなげてtitleへ代入するため、WebDesignが表示されます。",
+      "source": "https://tc39.es/ecma262/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "変数 title の中身",
+      "rows": [
+        [
+          "最初に入れる",
+          "Web"
+        ],
+        [
+          "文字をつなぐ",
+          "Web + Design"
+        ],
+        [
+          "入れ直して表示",
+          "WebDesign"
+        ]
+      ],
+      "caption": "変数名ではなく中身を使う",
+      "progressive": true
+    }
+  ]
+}

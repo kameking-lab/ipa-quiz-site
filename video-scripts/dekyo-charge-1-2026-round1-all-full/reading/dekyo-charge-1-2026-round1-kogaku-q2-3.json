@@ -1,0 +1,260 @@
+{
+  "question_id": "dekyo-charge-1-2026-round1-kogaku-q2-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1628d6ad0ac.pdf#page=9",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a4510464.pdf"
+  },
+  "original": {
+    "prompt": "ＩＳＤＮ基本ユーザ・網インタフェースにおいて、レイヤ２で用いられる識別子について述べた次の二つの記述は、  空欄ウ  。\n\n記述Ａ。Ｄチャネル上を転送される情報の種別が呼制御手順か否かを識別するために用いられる識別子は、ＴＳＳＩといわれる。\n\n記述Ｂ。バス配線に接続されている一つ又は複数の端末を識別するために用いられる識別子は、ＴＥＩといわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "ＡもＢも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "ＡもＢも正しくない"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "レイヤ2の識別子について、記述エーとビーの正誤の組合せを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2の3。レイヤ2の識別子。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースにおいて、レイヤ2で用いられる識別子について述べた次の二つの記述は、空欄ウ。記述エー。ディーチャネル上を転送される情報の種別が呼制御手順か否かを識別するために用いられる識別子は、ティーエスエスアイといわれる。記述ビー。バス配線に接続されている一つ又は複数の端末を識別するために用いられる識別子は、ティーイーアイといわれる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーのみ正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーもビーも正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーもビーも正しくない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レイヤ2の識別子について、記述エーとビーの正誤の組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。端末の識別子を述べたビーだけが正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番のビーのティーイーアイは、同じバスにつながる複数の端末のうち、どの端末かを示します。エーは呼制御など、どの種類の処理に届けるかを区別する識別子です。ここではティーエスエスアイではなく、エスエーピーアイを使います。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "サービスの種類を区別する番号と、端末を区別する番号を混同しないようにします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｂのみ正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "英字の名称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字の名称",
+      "reading": "エス"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の名称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字の名称",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字の名称",
+      "reading": "ティー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の名称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の名称",
+      "reading": "イー"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字の名称",
+      "reading": "ピー"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-charge-1/2026-round1/g07-p3-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "Dチャネルのレイヤ2で区別するもの",
+      "rows": [
+        [
+          "SAPI",
+          "呼制御など、どのサービスに届けるか"
+        ],
+        [
+          "TEI",
+          "バスに接続されているどの端末か"
+        ]
+      ],
+      "caption": "Aは識別子名が違う。Bは正しい"
+    }
+  ]
+}

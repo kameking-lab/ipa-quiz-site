@@ -1,0 +1,234 @@
+{
+  "question_id": "chizai3-2026-july-practical-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_j.pdf#page=6",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_j.pdf#page=14",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "家電メーカーＸ社は，新しく開発した冷却ユニットについて特許出願することを検討している。ア～ウを比較して，Ｘ社の考えとして，最も不適切と考えられるものを１つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ドイツで開催された国際家電見本市で冷却ユニットを展示しても，その後に日本へ特許出願する場合は，新規性を有する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "冷却ユニットのプレスリリースが午後に行われる場合に，同日の午前中に特許出願する場合は，新規性を有する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "顧客に冷却ユニットを提示して説明した場合であっても，その顧客との間で秘密保持契約を締結している場合は，新規性を有する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "冷却ユニットの特許出願について、最も不適切と考えられるものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。冷却ユニットの特許出願。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "家電メーカーエックス社は、新しく開発した冷却ユニットについて特許出願することを検討している。アからウを比較して、エックス社の考えとして、最も不適切と考えられるものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ドイツで開催された国際家電見本市で冷却ユニットを展示しても、その後に日本へ特許出願する場合は、新規性を有する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。冷却ユニットのプレスリリースが午後に行われる場合に、同日の午前中に特許出願する場合は、新規性を有する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。顧客に冷却ユニットを提示して説明した場合であっても、その顧客との間で秘密保持契約を締結している場合は、新規性を有する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷却ユニットの特許出願について、最も不適切と考えられるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ドイツでの展示でも、出願前なら新規性を失うことがあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの新規性は、出願前にその技術が公に知られていないかで判断します。外国の展示会でも、冷却ユニットの発明が公に知られると問題になります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは午前に出願し午後に発表です。この発表が先なら問題ですが、設問では出願が先です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは秘密を守る約束をした顧客だけに説明します。この説明だけで公になったとはいえません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "国内か海外かより、誰に知られたかと出願より前か後かを見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ドイツで開催された国際家電見本市で冷却ユニットを展示しても，その後に日本へ特許出願する場合は，新規性を有する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "冷却ユニットのプレスリリースが午後に行われる場合に，同日の午前中に特許出願する場合は，新規性を有する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "顧客に冷却ユニットを提示して説明した場合であっても，その顧客との間で秘密保持契約を締結している場合は，新規性を有する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字の名称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "~",
+      "meaning": "記号の文脈上の読み",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特許出願前の公知・公然実施は日本国内に限られません。海外展示でも発明が公衆に知られれば新規性を失い得ます。出願と公開が同日なら、その前後関係にも注意します。",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000121"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "冷却ユニットの公表と特許出願",
+      "rows": [
+        [
+          "外国の見本市",
+          "出願前の公開で新規性を失う場合がある"
+        ],
+        [
+          "出願当日の発表",
+          "出願した時刻が発表より先なら、この発表は影響しない"
+        ],
+        [
+          "秘密保持契約",
+          "守秘義務を負う相手だけへの説明は通常は公開に当たらない"
+        ]
+      ],
+      "caption": "新規性喪失の例外には要件と手続がある"
+    }
+  ]
+}

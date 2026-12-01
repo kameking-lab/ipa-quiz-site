@@ -1,0 +1,233 @@
+{
+  "question_id": "biz-career-logistics3-2026-early-gakka-23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.javada.or.jp/jigyou/gino/business/r08e061B01x.pdf",
+    "answer_url": "https://www.javada.or.jp/jigyou/gino/business/r08e_seikaihyou3kyu.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "適正在庫量の決定に関する記述として適切なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "特売、キャンペーンや天災等を加味した需要量のバラツキは、統計上の正規分布に従う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "標準偏差は、値が小さいほどバラツキは大きくなる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "安全在庫とは、出荷量の平均に対して、出荷量が減少した場合に備えて保有する在庫である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "在庫の調達リードタイムが長くなるほど、必要な安全在庫量は増加する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "適正在庫量の決定に関する記述として適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。適正在庫量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "適正在庫量の決定に関する記述として適切なものは、次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。特売、キャンペーンや天災等を加味した需要量のバラツキは、統計上の正規分布に従う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。標準偏差は、値が小さいほどバラツキは大きくなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。安全在庫とは、出荷量の平均に対して、出荷量が減少した場合に備えて保有する在庫である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。在庫の調達リードタイムが長くなるほど、必要な安全在庫量は増加する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適正在庫量の決定に関する記述として適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。調達に時間がかかるほど、安全在庫は多く必要になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの調達リードタイムは、発注してから品が届くまでの時間です。その間に予想より多く売れれば、次が届く前に品切れになります。そのずれに備えて持つ余分な在庫が、安全在庫です。待つ時間が長いほど、通常は備えを多くします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの正規分布は、平均の近くが多い左右対称の形です。特売や災害で急に売れる場合は、それに従うとは限りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの標準偏差は、値の散らばりを表します。小さいほど平均に近く集まります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのように出荷が減ったときではなく、売れる量が予想を上回るときや、補充が遅れるときに備えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "安全在庫は、次の入荷まで予想以上に出荷しても品切れしないための備えです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "特売、キャンペーンや天災等を加味した需要量のバラツキは、統計上の正規分布に従う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "標準偏差は、値が小さいほどバラツキは大きくなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "安全在庫とは、出荷量の平均に対して、出荷量が減少した場合に備えて保有する在庫である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "在庫の調達リードタイムが長くなるほど、必要な安全在庫量は増加する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "在庫の変動と備え",
+      "rows": [
+        [
+          "調達リードタイム",
+          "発注から入荷までの時間"
+        ],
+        [
+          "標準偏差",
+          "需要などの散らばりを表す"
+        ],
+        [
+          "安全在庫",
+          "予想外に売れたり補充が遅れたりしたときの備え"
+        ]
+      ],
+      "caption": "補充を待つ時間が長いほど備えが増える"
+    }
+  ]
+}

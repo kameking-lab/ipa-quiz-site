@@ -1,0 +1,216 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-kiso-q4-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "通信線路の接続点に向かって進行する信号波の接続点での電圧をVFとし、接続点で反射される信号波の電圧をVRとしたとき、接続点における電圧反射係数は(ウ)で表される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "VR／(VF＋VR)"
+      },
+      {
+        "label_official": "2",
+        "text": "(VF－VR)／VF"
+      },
+      {
+        "label_official": "3",
+        "text": "VR／VF"
+      },
+      {
+        "label_official": "4",
+        "text": "VF／VR"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "進行波と反射波の電圧で、電圧反射係数を表す式はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。電圧反射係数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "通信線路の接続点に向かって進行する信号波の接続点での電圧をブイエフとし、接続点で反射される信号波の電圧をブイアールとしたとき、接続点における電圧反射係数は空欄ウで表される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。反射波の電圧ブイアールを、ブイエフとブイアールの和で割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ブイエフからブイアールを引いた値をブイエフで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。反射波の電圧ブイアールを進行波の電圧ブイエフで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。進行波の電圧ブイエフを反射波の電圧ブイアールで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "進行波と反射波の電圧で、電圧反射係数を表す式はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。反射した波の電圧を、進んで来た波の電圧で割ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の電圧反射係数は、接続点を基準に、進んで来た波に対してどれほどの電圧が跳ね返ったかを示します。分子は跳ね返った波のブイアール、分母は接続点に入る波のブイエフです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "接続点に入る波を基準にします。反射がなければ分子が0です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "VR／(VF＋VR)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(VF－VR)／VF",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "VR／VF",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "VF／VR",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q4-3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "接続点の電圧反射係数",
+      "rows": [
+        [
+          "進行波",
+          "V_F。接続点へ向かう波"
+        ],
+        [
+          "反射波",
+          "V_R。接続点から戻る波"
+        ],
+        [
+          "係数",
+          "V_R ÷ V_F"
+        ]
+      ],
+      "caption": "入ってくる波が比較の基準"
+    }
+  ]
+}

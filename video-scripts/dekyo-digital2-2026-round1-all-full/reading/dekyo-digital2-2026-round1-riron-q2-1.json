@@ -1,0 +1,200 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-riron-q2-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "HDLC手順では、フレーム同期をとりながらデータの透過性を確保するために、受信側において、開始フラグシーケンスである(ア)を受信後に、5個連続したビットが1のとき、その直後のビットの0は無条件に除去される。",
+    "conditions": [
+      "空欄内の同じ記号は、同じ解答を示す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10101010"
+      },
+      {
+        "label_official": "2",
+        "text": "01111110"
+      },
+      {
+        "label_official": "3",
+        "text": "11111111"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エイチディーエルシー手順の開始フラグシーケンスはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。フレーム同期と開始フラグ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エイチディーエルシー手順では、フレーム同期をとりながらデータの透過性を確保するために、受信側において、開始フラグシーケンスである空欄アを受信後に、5個連続したビットが1のとき、その直後のビットの0は無条件に除去される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄内の同じ記号は、同じ解答を示す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イチ、ゼロ、イチ、ゼロ、イチ、ゼロ、イチ、ゼロ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ゼロ、イチ、イチ、イチ、イチ、イチ、イチ、ゼロ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イチ、イチ、イチ、イチ、イチ、イチ、イチ、イチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エイチディーエルシー手順の開始フラグシーケンスはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ゼロ、イチが6個、最後にゼロの並びです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の開始フラグは、ここからデータのまとまりが始まるという目印です。途中のデータがこの目印と同じに見えないよう、送る側はデータ中でイチが5個続いたらゼロを入れます。受け取る側は、この追加されたゼロを外します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "イチが5個続いた場合のゼロと、イチが6個続く開始の目印を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10101010",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "01111110",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "11111111",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-riron-q2-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "HDLCのフレームの開始フラグ",
+      "rows": [
+        [
+          "開始フラグ",
+          "01111110。0の間に1が6個"
+        ],
+        [
+          "データ内の目印との区別",
+          "データ内で1が5個続いた後に0を挿入"
+        ],
+        [
+          "受信側",
+          "追加された0を除去して元のデータに戻す"
+        ]
+      ],
+      "caption": "フラグとデータの並びを区別"
+    }
+  ]
+}

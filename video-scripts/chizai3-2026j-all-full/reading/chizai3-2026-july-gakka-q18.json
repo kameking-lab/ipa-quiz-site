@@ -1,0 +1,229 @@
+{
+  "question_id": "chizai3-2026-july-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_g.pdf",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_g.pdf",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "ア~ウを比較して,商標法に規定されている制度として,最も適切と考えられるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "地理的表示保護制度"
+      },
+      {
+        "label_official": "イ",
+        "text": "出願公開制度"
+      },
+      {
+        "label_official": "ウ",
+        "text": "出願審査請求制度"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "商標法に規定されている制度として、最も適切と考えられるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。商標法上の制度。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アからウを比較して、商標法に規定されている制度として、最も適切と考えられるものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。地理的表示保護制度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。出願公開制度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。出願審査請求制度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "商標法に規定されている制度として、最も適切と考えられるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。商標法には出願公開制度があります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの出願公開は、商標の登録を求めて提出された内容を公にする手続です。誰が何を出願したかなどを知らせます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの地理的表示保護制度は産地と品質などが結びつく産品を保護します。この制度は商標法の出願公開とは別です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの出願審査請求制度は特許にあります。商標の審査は別に請求することを要しません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "出願内容を公にする制度と、審査を始めてもらう請求は別です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "地理的表示保護制度",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "出願公開制度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "出願審査請求制度",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "記号の文脈上の読み",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "商標法12条の2に出願公開の制度がある。商標登録出願の内容を公にする制度です。特許の出願審査請求制度と混同しない。商標は出願後に別途の審査請求を要しない。",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000127"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "制度と法律の組を確認",
+      "rows": [
+        [
+          "商標の出願公開",
+          "商標法に規定"
+        ],
+        [
+          "出願審査請求",
+          "特許法に規定"
+        ],
+        [
+          "地理的表示保護",
+          "産地と品質などに結びつく産品の保護"
+        ]
+      ],
+      "caption": "商標の審査は出願審査請求を要しない"
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-kyotsu-17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%EF%BC%88%E3%83%9E%E3%82%B9%E3%82%AF%E7%89%88%EF%BC%89.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%E6%AD%A3%E7%AD%94.pdf"
+  },
+  "original": {
+    "prompt": "下図のように、１辺の長さが８の正方形、２辺の長さが８の直角二等辺三角形、半径が４の半円及び半径が８で中心角が90度の扇形を重ねてできた図形がある。色のついた部分の面積はいくらか。１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "64－8π"
+      },
+      {
+        "label_official": "2",
+        "text": "42"
+      },
+      {
+        "label_official": "3",
+        "text": "64－6π"
+      },
+      {
+        "label_official": "4",
+        "text": "48"
+      },
+      {
+        "label_official": "5",
+        "text": "64－4π"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "正方形の中で、色がついた部分の面積はいくらですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。円弧と対角線の面積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで扱うのは、1辺の長さが8の正方形、2辺の長さが8の直角二等辺三角形、半径が4の半円及び半径が8で中心角が90度の扇形を重ねてできた図形がある。色のついた部分の面積はいくらか。1から5から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "一辺8の正方形に左上から右下へ対角線を引きます。上辺を直径とする半円を内側に描き、左上を中心とする四分円の弧は左下と右上を結びます。色付きは、半円の弧より上で対角線より上の部分、二つの弧の間で対角線より下の部分、右端で四分円の外側かつ対角線より上の部分です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。64引く8パイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。42。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。64引く6パイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。48。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。64引く4パイ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正方形の中で、色がついた部分の面積はいくらですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。色のついた面積は48です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番を出すため、白い部分を引きます。正方形の辺は8、半円の半径は4、四分円の半径は8です。四分円の外で対角線より下の白は、正方形から四分円を引いた面積の半分です。32引く8パイです。半円の中で対角線より下の小さな白は、半径4の四分円から直角三角形を引き、4パイ引く8です。四分円を対角線で半分にした上側は、半円全体と同じ8パイです。そこから色付きの半円部分を引くと、上に残る白も4パイ引く8です。白は計16で、64から引いて48です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "重なりが複雑なときは、白い部分で面積を分け、正方形全体から引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "64－8π",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "42",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "64－6π",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "48",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "64－4π",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/kyotsu-17.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "白い面積から色付き部分を求める",
+      "rows": [
+        [
+          "四分円の外の白",
+          "(64 − 16π) ÷ 2 = 32 − 8π"
+        ],
+        [
+          "半円内、対角線より下の白",
+          "半径4の四分円 − 直角三角形 = 4π − 8"
+        ],
+        [
+          "残る白",
+          "8π − (8π − (4π − 8)) = 4π − 8"
+        ],
+        [
+          "色付き",
+          "64 − ((32 − 8π) + 2(4π − 8)) = 48"
+        ]
+      ],
+      "caption": "白の面積を足すと円周率の項が消える",
+      "pinned_numbers": [
+        "正方形の辺8",
+        "半円の半径4",
+        "扇形の半径8・中心角90°"
+      ],
+      "progressive": true
+    }
+  ]
+}

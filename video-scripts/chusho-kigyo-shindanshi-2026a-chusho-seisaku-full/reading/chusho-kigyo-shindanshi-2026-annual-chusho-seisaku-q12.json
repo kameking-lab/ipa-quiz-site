@@ -1,0 +1,261 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-chusho-seisaku-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/G1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026G.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "経済産業省「企業活動基本調査」に基づき、1994 年度から2022 年度の期間につい\n て、売上高に対する研究開発費の割合（売上高研究開発費比率、非一次産業）の推移\n を企業規模別に見た場合の記述として、最も適切なものはどれか。",
+    "conditions": [
+      "なお、中小企業と大企業の分類は、中小企業基本法上の定義に基づく。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "大企業の売上高研究開発費比率は、一貫して３％を上回る。"
+      },
+      {
+        "label_official": "イ",
+        "text": "大企業の売上高研究開発費比率は、横ばい傾向で推移してきたが、2020 年度 以降上昇傾向にある。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "中小企業の売上高研究開発費比率は、一貫して１％を下回る。"
+      },
+      {
+        "label_official": "エ",
+        "text": "中小企業の売上高研究開発費比率は、横ばい傾向で推移してきたが、2020 年 度以降低下傾向にある。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "売上高研究開発費比率の企業規模別の推移として、最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。売上高研究開発費比率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "経済産業省企業活動基本調査に基づき、1994年度から2022年度の期間について、売上高に対する研究開発費の割合、売上高研究開発費比率、非一次産業、の推移を企業規模別に見た場合の記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、中小企業と大企業の分類は、中小企業基本法上の定義に基づく。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。大企業の売上高研究開発費比率は、一貫して3パーセントを上回る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。大企業の売上高研究開発費比率は、横ばい傾向で推移してきたが、2020年度以降上昇傾向にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。中小企業の売上高研究開発費比率は、一貫して1パーセントを下回る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。中小企業の売上高研究開発費比率は、横ばい傾向で推移してきたが、2020年度以降低下傾向にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "売上高研究開発費比率の企業規模別の推移として、最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。中小企業の研究開発費は、売上高の1パーセント未満が続きます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは1994年度から2022年度の企業活動基本調査を使います。中小企業では、研究や開発に使う金額を売上で割った割合がすべての年度で1パーセント未満です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは大企業がいつも3パーセント超としますが、3パーセント以下の年もあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは大企業の2020年度以降を上昇傾向とします。長期横ばいから上がったという記述は系列と合いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは中小企業で2020年度以降に低下が続いたとします。対象の年度を順に比べるとその傾向とは言えません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基準より上か下かと、年々増えているかは別の読み方です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "大企業の売上高研究開発費比率は、一貫して３％を上回る。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "大企業の売上高研究開発費比率は、横ばい傾向で推移してきたが、2020 年度 以降上昇傾向にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "中小企業の売上高研究開発費比率は、一貫して１％を下回る。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "中小企業の売上高研究開発費比率は、横ばい傾向で推移してきたが、2020 年 度以降低下傾向にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "売上高に対する研究開発費",
+      "rows": [
+        [
+          "中小企業",
+          "1994〜2022年度を通じて1%未満"
+        ],
+        [
+          "大企業",
+          "3%以下の年度もある"
+        ]
+      ],
+      "caption": "研究開発費の額ではなく売上高に占める割合"
+    }
+  ]
+}

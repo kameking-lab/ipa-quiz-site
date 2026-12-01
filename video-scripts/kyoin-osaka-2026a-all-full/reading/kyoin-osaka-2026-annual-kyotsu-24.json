@@ -1,0 +1,363 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-kyotsu-24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%EF%BC%88%E3%83%9E%E3%82%B9%E3%82%AF%E7%89%88%EF%BC%89.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%E6%AD%A3%E7%AD%94.pdf"
+  },
+  "original": {
+    "prompt": "次の表は、2018（平成30）年度から2023（令和５）年度までの家庭部門におけるエネルギー消費の総量とそのうちの電力及び都市ガスの消費量を示したものである。この表から、家庭部門におけるエネルギー消費の総量の対前年度増減及びエネルギー消費の総量に占める電力、都市ガスのそれぞれの消費量の割合の対前年度増減（％pt）を示すグラフを作成した場合、そのグラフとして最も適切なものはどれか。１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "グラフ1"
+      },
+      {
+        "label_official": "2",
+        "text": "グラフ2"
+      },
+      {
+        "label_official": "3",
+        "text": "グラフ3"
+      },
+      {
+        "label_official": "4",
+        "text": "グラフ4"
+      },
+      {
+        "label_official": "5",
+        "text": "グラフ5"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "消費総量と電力・都市ガスの割合の対前年度増減を示すグラフで、最も適切なのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。家庭のエネルギー消費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、2018、平成30、年度から2023、令和5、年度までの家庭部門におけるエネルギー消費の総量とそのうちの電力及び都市ガスの消費量を示したものである。この表から、家庭部門におけるエネルギー消費の総量の対前年度増減及びエネルギー消費の総量に占める電力、都市ガスのそれぞれの消費量の割合の対前年度増減、単位はパーセントポイント、を示すグラフを作成した場合、そのグラフとして最も適切なものはどれか。1から5から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "単位はペタジュール。年ごとに、総量、電力、都市ガスの順で読みます。2018年度は1793、900、401。2019年度は1807、894、406。2020年度は1922、967、433。2021年度は1822、933、428。2022年度は1781、928、404。2023年度は1702、903、384です。資料は資源エネルギー庁の令和5年度エネルギー需給実績、確報です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "横軸は2019年度から2023年度です。各グラフの棒は消費総量の対前年度増減で単位はペタジュール、実線と破線は電力と都市ガスの割合の対前年度増減で単位はパーセントポイントです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。総量はプラス14、プラス115、マイナス100、マイナス41、マイナス79。電力の割合は約マイナス0点7、プラス0点8、プラス0点9、プラス0点9、プラス0点9。都市ガスの割合は約プラス0点1、プラス0点1、プラス1、マイナス0点8、マイナス0点1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。総量はプラス14、プラス115、マイナス100、プラス41、マイナス79。電力の割合は約マイナス0点7、プラス0点8、プラス0点9、プラス0点9、プラス0点9。都市ガスの割合は約プラス0点1、プラス0点1、マイナス0点1、マイナス0点8、マイナス0点1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。総量はプラス14、プラス115、マイナス100、プラス41、マイナス79。電力の割合は約プラス0点4、プラス0点8、マイナス0点9、プラス0点9、プラス0点9。都市ガスの割合は約プラス0点1、プラス0点1、プラス1、マイナス0点8、マイナス0点1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。総量はプラス14、プラス115、マイナス100、マイナス41、マイナス79。電力の割合は約プラス0点4、プラス0点8、マイナス0点9、プラス0点9、プラス0点9。都市ガスの割合は約プラス0点1、プラス0点1、プラス1、マイナス0点8、マイナス0点1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。総量はプラス14、プラス115、マイナス100、マイナス41、マイナス79。電力の割合は約マイナス0点7、プラス0点8、プラス0点9、プラス0点9、プラス0点9。都市ガスの割合は約プラス0点1、プラス0点1、マイナス0点1、マイナス0点8、マイナス0点1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消費総量と電力・都市ガスの割合の対前年度増減を示すグラフで、最も適切なのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。総量の増減と、電力と都市ガスの割合の動きが合います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の棒と線を別々に計算します。総量は2021年度の1822から2022年度の1781を比べると41ペタジュール減です。電力の割合は電力を総量で割ります。2018年度は900割る1793、2019年度は894割る1807で、割合が下がりました。都市ガスは2020年度の433割る1922から、2021年度の428割る1822へ上がります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は2022年度の総量を増加とし、2021年度の都市ガスの割合を減少としています。計算では反対です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番も2022年度の総量を増加とし、2019年度の電力の割合も上昇としています。どちらも減少です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は2019年度の電力の割合が上がり、2021年度に下がるとしています。2019年度は下がり、2021年度は上がりました。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は2021年度の都市ガス割合が下がったとします。2020年度の約22点5パーセントから約23点5パーセントへ上がりました。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "総量はそのまま引きます。割合は各年の総量で割ってから引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "グラフ1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s17"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q24.webp",
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q24-choice-1.webp",
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q24-choice-2.webp",
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q24-choice-3.webp",
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q24-choice-4.webp",
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2026/q24-choice-5.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "年度ごとの総量と構成比の増減",
+      "rows": [
+        [
+          "総量の増減",
+          "2019年度から順に +14、+115、−100、−41、−79 PJ"
+        ],
+        [
+          "2019年度の電力",
+          "894/1,807 − 900/1,793 ≈ −0.7ポイント"
+        ],
+        [
+          "2021年度の都市ガス",
+          "428/1,822 − 433/1,922 ≈ +1.0ポイント"
+        ],
+        [
+          "該当する選択肢",
+          "グラフ1"
+        ]
+      ],
+      "caption": "増減を調べる前に各年度の構成比を計算",
+      "pinned_numbers": [
+        "総量1,822→1,781 PJ",
+        "電力900→894 PJ",
+        "都市ガス433→428 PJ"
+      ],
+      "progressive": true
+    }
+  ]
+}

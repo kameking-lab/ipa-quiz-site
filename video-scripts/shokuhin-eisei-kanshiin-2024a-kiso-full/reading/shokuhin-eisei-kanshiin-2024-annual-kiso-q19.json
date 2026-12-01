@@ -1,0 +1,280 @@
+{
+  "question_id": "shokuhin-eisei-kanshiin-2024-annual-kiso-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007518.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000007518.pdf"
+  },
+  "original": {
+    "prompt": "流れの速さが一定の川があり、この川の上流地点Aから下流地点Bまで、船で川を下る。この船の静水時の速さは分速120 mであり、Aを出発して30分後にBに到着する予定であった。\nしかし、Aを出発して15分後、故障により船のエンジンが停止し、その間船は川に流されて進んだ。故障から20分後にエンジンの修理が完了し、再び元の速さで航行を開始したところ、船が実際にBに到着したのはAを出発して45分後であった。\nこのとき、この川の流れの速さはいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "分速20 m"
+      },
+      {
+        "label_official": "2",
+        "text": "分速25 m"
+      },
+      {
+        "label_official": "3",
+        "text": "分速30 m"
+      },
+      {
+        "label_official": "4",
+        "text": "分速35 m"
+      },
+      {
+        "label_official": "5",
+        "text": "分速40 m"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "この川の流れの速さはいくらですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。川を下る船の所要時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流れの速さが一定の川があり、この川の上流地点エーから下流地点ビーまで、船で川を下る。この船の静水時の速さは分速120メートルであり、エーを出発して30分後にビーに到着する予定であった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "しかし、エーを出発して15分後、故障により船のエンジンが停止し、その間船は川に流されて進んだ。故障から20分後にエンジンの修理が完了し、再び元の速さで航行を開始したところ、船が実際にビーに到着したのはエーを出発して45分後であった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このとき、この川の流れの速さはいくらか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分速20メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分速25メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分速30メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分速35メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。分速40メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この川の流れの速さはいくらですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。川の流れは分速40メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の40は、流れに乗っている間の速さです。条件は、流れがないときに船が分速120メートル、止まった時間が20分です。止まっている間も流れでは進みます。失ったのはエンジンが生む分速120メートルの進みで、20分なら2400メートルです。到着が30分から45分になったので、追加の15分でその距離を進みました。分速は2400を15で割って160メートルです。ここから船だけの120を引くと、流れは分速40メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エンジンが止まっても流れの分は進むので、故障で失うのはエンジンによる距離だけです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "分速20 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "分速25 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "分速30 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "分速35 m",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "分速40 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "川の流れの速さ",
+      "rows": [
+        [
+          "故障で失った距離",
+          "120 m/分 × 20分 = 2,400 m"
+        ],
+        [
+          "遅れた時間",
+          "45 − 30 = 15分"
+        ],
+        [
+          "エンジンと流れで進む速さ",
+          "2,400 ÷ 15 = 160 m/分"
+        ],
+        [
+          "流れだけの速さ",
+          "160 − 120 = 40 m/分"
+        ]
+      ],
+      "caption": "川を下る速さは船の速さと流れの和",
+      "pinned_numbers": [
+        "静水時 120 m/分",
+        "故障20分",
+        "予定30分・実際45分"
+      ],
+      "progressive": true
+    }
+  ]
+}

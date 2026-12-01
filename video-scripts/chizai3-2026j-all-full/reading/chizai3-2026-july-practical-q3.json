@@ -1,0 +1,193 @@
+{
+  "question_id": "chizai3-2026-july-practical-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_j.pdf#page=3",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_3Q_j.pdf#page=14",
+    "law_reference_date": "2026-01-01"
+  },
+  "original": {
+    "prompt": "１ 中小企業であるロボットメーカーＸ社の技術者甲は，調理用のロボットＡの開発を担当している。甲は，ロボットＡに係る発明についての特許出願に関して，同僚の乙に相談をしている。甲と乙は会話１～２をしている。会話１ 甲 「私が，新開発のロボットＡに係る発明をしたので，特許出願の発明者の欄には私の名前を記載することになりますよね。」乙 「ロボットＡに係る発明は職務発明に該当し，Ｘ社を出願人として特許出願しますので，発明者は甲さんではなくＸ社となります。」会話２ 甲 「総務部の人から特許出願をするための明細書を書くように指示されました。特許庁の審査に通るためにはどのように書けばよいですか。」乙 「ロボットＡに係る発明の属する技術分野における共通の知識を有する者が，その発明を理解することができる程度に明確かつ十分に記載する必要があります。」\n\n会話２について，適切と考えられる場合は「○」を，不適切と考えられる場合は「×」を，選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "会話2について、適切と考えられる場合はまる、不適切と考えられる場合はばつを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。特許の明細書。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "中小企業であるロボットメーカーエックス社の技術者甲は、調理用のロボットエーの開発を担当している。甲は、ロボットエーに係る発明についての特許出願に関して、同僚の乙に相談をしている。甲と乙は会話1から2をしている。会話1甲の発言。私が、新開発のロボットエーに係る発明をしたので、特許出願の発明者の欄には私の名前を記載することになりますよね。乙の発言。ロボットエーに係る発明は職務発明に該当し、エックス社を出願人として特許出願しますので、発明者は甲さんではなくエックス社となります。会話2甲の発言。総務部の人から特許出願をするための明細書を書くように指示されました。特許庁の審査に通るためにはどのように書けばよいですか。乙の発言。ロボットエーに係る発明の属する技術分野における共通の知識を有する者が、その発明を理解することができる程度に明確かつ十分に記載する必要があります。会話2について、適切と考えられる場合はまるを、不適切と考えられる場合はばつを、選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。適切と考えられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。不適切と考えられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "会話2について、適切と考えられる場合はまる、不適切と考えられる場合はばつを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。詳しい説明は、単に理解できるだけでは足りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "会話2の乙は、発明を理解できる程度に書くとしています。必要なのはその分野の通常の知識を持つ人が、記載を読んで実際に発明を実施できるよう、明確かつ十分に書くことです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "説明を聞いて分かることと、それを使って実際に作ったり使ったりできることを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字の名称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の名称",
+      "reading": "エー"
+    },
+    {
+      "literal": "~",
+      "meaning": "記号の文脈上の読み",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽・盤面の印",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特許法36条4項1号の基準は、通常の知識を有する者が発明を実施できる程度の明確かつ十分な記載です。会話は「共通の知識」「理解」としており、その基準を満たしていません。",
+      "source": "https://laws.e-gov.go.jp/law/334AC0000000121"
+    },
+    {
+      "claim": "特許法36条4項1号の基準は、通常の知識を有する者が発明を実施できる程度の明確かつ十分な記載です。会話は「共通の知識」「理解」としており、その基準を満たしていません。",
+      "source": "https://www.jpo.go.jp/system/laws/rule/guideline/patent/tukujitu_kijun/ht/02_0100.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "特許の明細書で求められる説明",
+      "rows": [
+        [
+          "読む人",
+          "発明の分野で通常の知識を持つ人"
+        ],
+        [
+          "必要な記載",
+          "発明を実施できるよう明確かつ十分に書く"
+        ]
+      ],
+      "caption": "「理解できる程度」では実施可能性が足りない"
+    }
+  ]
+}

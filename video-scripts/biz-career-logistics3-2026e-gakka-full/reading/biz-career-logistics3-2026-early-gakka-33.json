@@ -1,0 +1,235 @@
+{
+  "question_id": "biz-career-logistics3-2026-early-gakka-33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.javada.or.jp/jigyou/gino/business/r08e061B01x.pdf",
+    "answer_url": "https://www.javada.or.jp/jigyou/gino/business/r08e_seikaihyou3kyu.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "受注処理システムに関する記述として不適切なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "受注処理システムは、オーダーエントリー処理、出荷情報処理、オーダー管理から構成される。"
+      },
+      {
+        "label_official": "イ",
+        "text": "オーダー管理の対象は、「在庫引当済みで出荷済みのオーダー」、「在庫引当済みだが未出荷のオーダー」の２種類である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "出荷情報処理における代表的なピッキングリストには、シングルピッキングリスト、トータルピッキングリストがある。"
+      },
+      {
+        "label_official": "エ",
+        "text": "出荷情報処理で作成される出荷検品リストは、ピッキングリストや納品書で代替される場合もある。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "受注処理システムに関する記述として不適切なものはどれですか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。受注処理システム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "受注処理システムに関する記述として不適切なものは、次のうちどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。受注処理システムは、オーダーエントリー処理、出荷情報処理、オーダー管理から構成される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。オーダー管理の対象は、在庫引当済みで出荷済みのオーダー、在庫引当済みだが未出荷のオーダーの2種類である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。出荷情報処理における代表的なピッキングリストには、シングルピッキングリスト、トータルピッキングリストがある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。出荷情報処理で作成される出荷検品リストは、ピッキングリストや納品書で代替される場合もある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "受注処理システムに関する記述として不適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。注文の管理を、在庫を割り当て済みの2種類だけに限るという記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、品物を確保できた注文だけを追う説明です。在庫引当は、倉庫にある品を注文のために取り置くことです。品が足りなくてまだ取り置けない注文も、仕入れや連絡が必要なので管理します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、注文を登録し、発送の指示を出し、注文の進み具合を追うという仕組みです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのシングルピッキングは注文ごとに品を集め、トータルピッキングは複数の注文分をまとめて集めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの出荷検品は、送り出す品と書類を照合します。確認に必要な項目があれば、納品書などで兼ねられます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "注文は、品を割り当てたかどうかと、まだ発送していないかを分けて追います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "受注処理システムは、オーダーエントリー処理、出荷情報処理、オーダー管理から構成される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "２種類である",
+      "error_span": "２種類である",
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "出荷情報処理における代表的なピッキングリストには、シングルピッキングリスト、トータルピッキングリストがある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "出荷情報処理で作成される出荷検品リストは、ピッキングリストや納品書で代替される場合もある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "注文ごとの進み具合",
+      "rows": [
+        [
+          "在庫の引当がまだ",
+          "品切れや補充の対応を管理"
+        ],
+        [
+          "在庫を引当済み・未出荷",
+          "品を取り置き、発送を待つ"
+        ],
+        [
+          "在庫を引当済み・出荷済み",
+          "送り出し済みの記録を管理"
+        ]
+      ],
+      "caption": "取り置きができていない注文も追う"
+    }
+  ]
+}

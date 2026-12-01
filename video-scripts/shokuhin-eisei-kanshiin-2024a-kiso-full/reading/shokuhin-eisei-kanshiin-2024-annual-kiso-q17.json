@@ -1,0 +1,307 @@
+{
+  "question_id": "shokuhin-eisei-kanshiin-2024-annual-kiso-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007518.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000007518.pdf"
+  },
+  "original": {
+    "prompt": "図Ⅰの直方体の一部を切り取ってできた立体を、二つの矢印で示すように正面及び背面からそれぞれ見ると、図Ⅱのように見える。このとき、この立体の見取図として最も妥当なのは次のうちではどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "見取図1"
+      },
+      {
+        "label_official": "2",
+        "text": "見取図2"
+      },
+      {
+        "label_official": "3",
+        "text": "見取図3"
+      },
+      {
+        "label_official": "4",
+        "text": "見取図4"
+      },
+      {
+        "label_official": "5",
+        "text": "見取図5"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "正面と背面の外形に当てはまる立体として、最も妥当なのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。立体の正面図と背面図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1の直方体の一部を切り取ってできた立体を、二つの矢印で示すように正面及び背面からそれぞれ見ると、図2のように見える。このとき、この立体の見取図として最も妥当なのは次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "直方体に対して、正面と背面は向かい合う方向です。切り取った後の外形は、正面と背面の両方で、両端が高く中央で下がります。正面は左から中央まで水平線があり、背面はその水平線に加え、中央から下へ縦の線があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。直方体の上面の右奥に最高点があり、手前側へ斜めの面が続きます。手前中央の上端から底面まで縦の稜線があります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。奥側の中央に最高点があり、左右の辺に向かう二つの斜線がつながります。手前中央には縦の稜線があります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。手前側の左に背の高い三角の面があり、そこから奥へ斜めの面が続きます。右手前には底まで下がる斜面があります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。奥側の中央に最高点があり、左側面から中央にかけて斜めの面がつながります。手前中央には別の折れた稜線があります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。奥寄りに立つ細い面の上端が高く、そこから右へ長い斜面が続きます。手前側には高さの違う面が残ります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正面と背面の外形に当てはまる立体として、最も妥当なのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。左右の端から中央へ下がり、背面からは中央の縦の稜線も見える形です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、正面と背面の両方から、同じ高さの両端と低い中央が見える立体です。稜線とは、面と面が交わる線です。正面からは中央に水平の線が届き、背面からはその位置に縦の稜線も見えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番では、背面にだけ中央の縦の線が見えるという違いを作れません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は高い部分が片側に偏ります。両端が同じ高さで中央が低い形になりません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番も、高い部分が片側に寄り、正面の上の輪郭が左右から中央へ下がる形とは違います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番には奥行き方向の段差があります。正面や背面の上辺を、中央でつながる2本の線としては読めません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "立体を比べるときは、外の輪郭を先に照らし、次にどちら側から稜線が見えるかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "見取図1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "見取図2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "見取図3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "見取図4",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "見取図5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shokuhin-eisei-kanshiin/2024/q17.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "正面と背面で見える線",
+      "rows": [
+        [
+          "共通の外形",
+          "左右端が高く、中央で下がる"
+        ],
+        [
+          "正面",
+          "中央まで水平な稜線が見える"
+        ],
+        [
+          "背面",
+          "中央から下へ縦の稜線も見える"
+        ]
+      ],
+      "caption": "輪郭が同じでも見える稜線は違う"
+    }
+  ]
+}

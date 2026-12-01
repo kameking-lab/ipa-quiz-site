@@ -1,0 +1,378 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2026-annual-special-b-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018508.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000018508.pdf#page=33"
+  },
+  "original": {
+    "prompt": "複素数 zₙ を、z₁＝1、zₙ₊₁＝izₙ＋2（n＝1，2，…）により定める。ここで、iは虚数単位である。このとき、z₅の値と、S＝z₁＋z₂＋z₃＋…＋z₂₀₂₆の値の組合せとして正しいのはどれか。",
+    "conditions": [
+      "単位の明示されていない量については、全て国際単位系を用いる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1＋2i／3＋i"
+      },
+      {
+        "label_official": "2",
+        "text": "1＋2i／2027＋2025i"
+      },
+      {
+        "label_official": "3",
+        "text": "1／3＋i"
+      },
+      {
+        "label_official": "4",
+        "text": "1／2026＋2026i"
+      },
+      {
+        "label_official": "5",
+        "text": "1／2027＋2025i"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "複素数の漸化式について、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。複素数の漸化式。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "複素数ゼット添字エヌを、ゼット添字1イコール1、ゼット添字エヌプラス1イコールアイゼット添字エヌプラス2、エヌイコール1、2。により定める。ここで、アイは虚数単位である。このとき、ゼット添字5の値と、エスイコールゼット添字1プラスゼット添字2プラスゼット添字3プラス。プラスゼット添字2026の値の組合せとして正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "単位の明示されていない量については、全て国際単位系を用いる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ゼット添字5は1足す2アイ。和エスは3足すアイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ゼット添字5は1足す2アイ。和エスは2027足す2025アイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ゼット添字5は1。和エスは3足すアイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ゼット添字5は1。和エスは2026足す2026アイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ゼット添字5は1。和エスは2027足す2025アイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "複素数の漸化式について、正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ゼット添字5は1。和エスは2027足す2025アイ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "1、2プラスアイ、1プラス2アイ、アイの4項で繰り返すので、ゼット添字5イコール1になる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ゼット添字2イコール2プラスアイ、ゼット添字3イコール1プラス2アイ、ゼット添字4イコールアイの次はゼット添字5イコール1になる。3プラスアイは端数の2項の和に当たるだけである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。総和は合っているが、ゼット添字4イコールアイからゼット添字5イコールアイの2乗プラス2イコール1となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ゼット添字5イコール1は合う。最初の4項の和4プラス4アイが506周期分あるため、端数の2項の和3プラスアイだけではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。2026項には4項の周期506回と追加の2項がある。余った2項の合計は2プラス2アイではなく3プラスアイである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "2026項の和は506掛ける、4プラス4アイ、プラス、3プラスアイ、イコール2027プラス2025アイである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1＋2i／3＋i",
+      "error_span": "1＋2i／3＋i",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1＋2i／2027＋2025i",
+      "error_span": "1＋2i／2027＋2025i",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1／3＋i",
+      "error_span": "1／3＋i",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1／2026＋2026i",
+      "error_span": "1／2026＋2026i",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "1／2027＋2025i",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ₙ",
+      "meaning": "下付き",
+      "reading": "添字n"
+    },
+    {
+      "literal": "₁",
+      "meaning": "下付き",
+      "reading": "添字1"
+    },
+    {
+      "literal": "ₙ₊₁",
+      "meaning": "下付き",
+      "reading": "添字n+1"
+    },
+    {
+      "literal": "₅",
+      "meaning": "下付き",
+      "reading": "添字5"
+    },
+    {
+      "literal": "₂",
+      "meaning": "下付き",
+      "reading": "添字2"
+    },
+    {
+      "literal": "₃",
+      "meaning": "下付き",
+      "reading": "添字3"
+    },
+    {
+      "literal": "₂₀₂₆",
+      "meaning": "下付き",
+      "reading": "添字2026"
+    },
+    {
+      "literal": "z",
+      "meaning": "英字の名称",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "n",
+      "meaning": "英字の名称",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "i",
+      "meaning": "英字の名称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字の名称",
+      "reading": "エス"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の文脈上の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "記号の文脈上の読み",
+      "reading": "プラス"
+    },
+    {
+      "literal": "(エヌイコール1,2,...)",
+      "meaning": "式または注記の範囲",
+      "reading": "、エヌイコール1,2,...、"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の文脈上の読み",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "(4プラス4アイ)",
+      "meaning": "式または注記の範囲",
+      "reading": "、4プラス4アイ、"
+    },
+    {
+      "literal": "(3プラスアイ)",
+      "meaning": "式または注記の範囲",
+      "reading": "、3プラスアイ、"
+    },
+    {
+      "literal": "₄",
+      "meaning": "下付き",
+      "reading": "添字4"
+    },
+    {
+      "literal": "²",
+      "meaning": "累乗",
+      "reading": "の2乗"
+    }
+  ]
+}

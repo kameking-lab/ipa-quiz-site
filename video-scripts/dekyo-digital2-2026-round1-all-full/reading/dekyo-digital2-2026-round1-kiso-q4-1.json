@@ -1,0 +1,237 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-kiso-q4-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "図において、電気通信回線への入力電力が78ミリワット、その伝送損失が1キロメートル当たり1.5デシベル、増幅器の利得が50デシベルのとき、電力計の読みは、(ア)ミリワットである。ただし、入出力各部のインピーダンスは整合しているものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "7.8"
+      },
+      {
+        "label_official": "2",
+        "text": "78"
+      },
+      {
+        "label_official": "3",
+        "text": "780"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "伝送損失と増幅器の利得を経たとき、電力計は何ミリワットを示しますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。デシベルの電力計算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図において、電気通信回線への入力電力が78ミリワット、その伝送損失が1キロメートル当たり1点5デシベル、増幅器の利得が50デシベルのとき、電力計の読みは、空欄アミリワットである。ただし、入出力各部のインピーダンスは整合しているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "発振器、40キロメートルの電気通信回線、増幅器、電力計がこの順につながっています。電力計は増幅器の出力側にあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。7点8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。78。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。780。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "伝送損失と増幅器の利得を経たとき、電力計は何ミリワットを示しますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。電力計は7点8ミリワットです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番を求めます。入力78ミリワットで、回線は40キロ、損失は1キロ当たり1点5デシベルです。回線で60デシベル減り、増幅器で50デシベル増えます。差し引き10デシベルの減少です。電力では10分の1なので、78を10で割って7点8ミリワットです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "回線の損失と増幅の利得を、デシベルで足し引きしてから電力に戻します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "7.8",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "78",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "780",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題の図表または数式の記載",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf#page=6"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/dekyo-digital2/2026-round1-kiso-q4-1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "回線と増幅器を通った後の電力",
+      "rows": [
+        [
+          "回線の損失",
+          "1.5 dB/km × 40 km = 60 dB"
+        ],
+        [
+          "全体の変化",
+          "−60 dB + 50 dB = −10 dB"
+        ],
+        [
+          "出力電力",
+          "78 mW × 0.1 = 7.8 mW"
+        ]
+      ],
+      "caption": "電力計は増幅器の出力側",
+      "pinned_numbers": [
+        "78 mW",
+        "40 km",
+        "1.5 dB/km",
+        "50 dB"
+      ],
+      "progressive": true
+    }
+  ]
+}

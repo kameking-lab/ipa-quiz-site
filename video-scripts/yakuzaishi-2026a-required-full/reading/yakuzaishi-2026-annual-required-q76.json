@@ -1,0 +1,208 @@
+{
+  "question_id": "yakuzaishi-2026-annual-required-q76",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677927.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "医療機関において特定生物由来製品を患者に投与した際に、特定生物由来製品取扱医療関係者による記録が必要な項目に該当しないのはどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "患者の氏名"
+      },
+      {
+        "label_official": "2",
+        "text": "製品の名称"
+      },
+      {
+        "label_official": "3",
+        "text": "製品の製造番号又は製造記号"
+      },
+      {
+        "label_official": "4",
+        "text": "投与した年月日"
+      },
+      {
+        "label_official": "5",
+        "text": "製品を購入した卸売販売業者の名称"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "特定生物由来製品の投与時、特定生物由来製品取扱医療関係者が記録すべき項目に該当しないのはどれですか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問76。特定生物由来製品の使用記録。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療機関において特定生物由来製品を患者に投与した際に、特定生物由来製品取扱医療関係者による記録が必要な項目に該当しないのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。患者の氏名。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。製品の名称。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。製品の製造番号又は製造記号。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。投与した年月日。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。製品を購入した卸売販売業者の名称。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定生物由来製品の投与時、特定生物由来製品取扱医療関係者が記録すべき項目に該当しないのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。製品を購入した卸売販売業者の名称です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "特定生物由来製品の使用後に追跡できるよう、患者の氏名、製品の名称、製造番号又は製造記号、投与した年月日などを記録します。購入先の卸売販売業者の名称は、この記録項目に含まれません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "購入先の卸売販売業者の名称は、この記録項目に含まれません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "患者の氏名",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "製品の名称",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "製品の製造番号又は製造記号",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "投与した年月日",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "製品を購入した卸売販売業者の名称",
+      "error_span": "製品を購入した卸売販売業者の名称",
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "特定生物由来製品の使用に係る記録。",
+      "source": "https://laws.e-gov.go.jp/law/335AC0000000145?occasion_date=20260221"
+    }
+  ]
+}

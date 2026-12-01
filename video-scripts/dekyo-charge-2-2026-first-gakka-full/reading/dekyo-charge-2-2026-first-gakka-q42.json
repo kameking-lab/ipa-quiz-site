@@ -1,0 +1,181 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースにおいて、ポイント・ツー・ポイント構成の場合、配線ケーブルに接続されているジャックとISDN標準端末との間に使用できる延長接続コードは、最長(オ)メートルである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5"
+      },
+      {
+        "label_official": "2",
+        "text": "15"
+      },
+      {
+        "label_official": "3",
+        "text": "25"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ポイント・ツー・ポイント構成で使える延長接続コードは最長何メートルですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。標準端末の延長接続コード。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ・網インタフェースにおいて、ポイント・ツー・ポイント構成の場合、配線ケーブルに接続されているジャックとアイエスディーエヌ標準端末との間に使用できる延長接続コードは、最長空欄オメートルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ポイント・ツー・ポイント構成で使える延長接続コードは最長何メートルですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。延長接続コードは最長25メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、1つの網側機器と1つの端末を結ぶポイント・ツー・ポイント構成です。固定配線のジャックから標準端末までに使う延長接続コードの上限が25メートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "回線全体の長さを求めるのではなく、どの2点の間のコードかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "25",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s08",
+      "kind": "table",
+      "title": "ポイント・ツー・ポイントの延長コード",
+      "rows": [
+        [
+          "構成",
+          "網側機器と端末を1対1で接続"
+        ],
+        [
+          "測る区間",
+          "配線ケーブルのジャックからISDN標準端末まで"
+        ],
+        [
+          "最長",
+          "25 m"
+        ]
+      ],
+      "caption": "固定配線そのものの長さは別"
+    }
+  ]
+}
