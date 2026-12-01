@@ -146,7 +146,7 @@
       "id": "11-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。0点三三三。",
+      "say": "正解はイ。湿った材料1キログラムあたり、水が約0点333キログラムです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "無水材料1キログラムと水0点五キログラムを合わせると、湿材料は1点五キログラムです。水0点五を湿材料1点五で割ると、約0点三三三になります。",
+      "say": "イの0点333は、水を含む材料全体を基準にした割合です。条件は、水を除いた材料1キログラムに水が0点5キログラムです。水を加え、湿った材料の重さは1点5キログラムです。水0点5キログラムを全体の1点5キログラムで割ります。湿った材料1キログラムあたり約0点333キログラムです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -164,7 +164,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "乾量基準は無水材料を、湿量基準は水を含む材料全体を分母にします。",
+      "say": "乾量基準から湿量基準に直すときは、割る数に水の重さも加えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -280,5 +280,51 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "12-reason",
+      "kind": "calc",
+      "title": "湿った材料に占める水",
+      "rows": [
+        [
+          "湿った材料",
+          "1 kg + 0.5 kg = 1.5 kg"
+        ],
+        [
+          "水の割合",
+          "0.5 kg ÷ 1.5 kg ≈ 0.333 kg水/kg湿材料"
+        ]
+      ],
+      "caption": "割る数は水を含む材料全体の重さ",
+      "progressive": true,
+      "pinned_numbers": [
+        "1 kg（無水材料）",
+        "0.5 kg（水）"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/energy-kanri/2026/heat-q18-dryer.png"
+  ],
+  "figure_regions": [
+    [
+      0.01,
+      0.13,
+      0.64,
+      0.7
+    ],
+    [
+      0.37,
+      0.01,
+      0.98,
+      0.67
+    ],
+    [
+      0.12,
+      0.63,
+      0.92,
+      0.89
+    ]
   ]
 }

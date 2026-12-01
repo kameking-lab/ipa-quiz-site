@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。赤熱コークスの持ち出す顕熱。",
+      "say": "正解はウ。赤熱コークスの持ち出す顕熱です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "炉から出る赤熱コークスは高温で、そのまま取り出すと大きな顕熱を持ち出します。これが炉の出熱の中で最大の割合を占めます。",
+      "say": "ウは、炉から出る真っ赤に熱いコークスが持つ顕熱です。顕熱とは、物の状態を変えずに温度が上下するときに出入りする熱です。コークスを炉から出すと、製品とともにその熱も炉の外へ出ます。この熱が、問題で扱うコークス炉の出熱で最大です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ガスの顕熱も回収対象だが、この原問の炉からの出熱で最大なのは赤熱コークスの顕熱。",
+      "say": "アのコークス炉ガスの顕熱は、熱いガスが冷えると放つ熱ですが、この炉で最大となるのは固体のコークスが持つ熱です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。潜熱ではなく、高温で取り出される固体コークスが持つ顕熱が主要な回収対象。",
+      "say": "イはガスの潜熱です。潜熱は、物が液体から気体になるなど、状態を変えるときに出入りする熱です。赤熱コークスを固体のまま冷やして取り出せる熱は顕熱です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。炉体の放熱も損失となるが、この熱バランスで最大割合を問う正答は赤熱コークスの顕熱。",
+      "say": "エの炉体の放熱は、炉の壁などから周りに漏れる熱で、熱い製品が炉外へ運ぶ熱とは別に数えます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "熱収支では、製品のコークスが持ち出す熱も出熱に数えます。",
+      "say": "炉の外へ出る熱には、真っ赤なコークスを冷やすとき回収できる熱も含まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "コークス炉ガスの顕熱",
       "error_span": "コークス炉ガスの顕熱",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "炉体の放熱量",
       "error_span": "炉体の放熱量",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -216,6 +216,24 @@
       "literal": "エ",
       "meaning": "公式選択肢のラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "温度と状態で熱を区別",
+      "rows": [
+        [
+          "顕熱",
+          "固体のままコークスが冷えるときの熱"
+        ],
+        [
+          "潜熱",
+          "液体が気体になるなど状態が変わるときの熱"
+        ]
+      ],
+      "caption": "この炉で最大の出熱は赤熱コークスの顕熱"
     }
   ]
 }

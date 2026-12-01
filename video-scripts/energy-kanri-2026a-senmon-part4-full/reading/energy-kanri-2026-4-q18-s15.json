@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。不活性ガス。",
+      "say": "正解はイ。不活性ガスです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "乾式消火では不活性ガスを循環させ、赤熱コークスと反応させずに冷やします。ガスに移った顕熱を回収します。",
+      "say": "イの不活性ガスは、ほかの物質と反応しにくい気体です。真っ赤に熱いコークスに気体を触れさせ、熱を気体へ移します。コークスを燃やさずに、気体が受け取った熱を回収できます。これが水をかけて冷やす方法と異なる乾式消火です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。反応性が高いガスでは高温のコークスを反応させるため、乾式消火で用いる冷却媒体として不適切。",
+      "say": "アの活性ガスは反応を起こしやすく、熱いコークスを反応させずに冷やす目的に合いません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。空気には酸素があり、高温のコークスと反応するおそれがあります。",
+      "say": "ウの空気には酸素が含まれます。高温のコークスと酸素は反応して、コークスが燃えるおそれがあります。このため、空気をそのまま冷却に使いません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。出題で問うのは、高温のコークスに触れても反応しにくい冷却媒体です。燃焼ガスという名前だけでは、その条件を満たすとは限りません。",
+      "say": "エの燃焼ガスは燃えた後に出る気体を指す名前で、コークスと反応しにくいという性質を表す語ではありません。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "乾式消火では、冷却と熱の回収に不活性ガスを使います。",
+      "say": "乾式消火では、反応しにくい気体にコークスの熱を移して回収します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "活性ガス",
       "error_span": "活性ガス",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃焼ガス",
       "error_span": "燃焼ガス",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     }
   ],
@@ -216,6 +216,28 @@
       "literal": "エ",
       "meaning": "公式選択肢のラベル",
       "reading": "エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "乾式消火での熱回収",
+      "rows": [
+        [
+          "高温のコークス",
+          "熱を持つ固体"
+        ],
+        [
+          "不活性ガス",
+          "固体から熱を受け取る"
+        ],
+        [
+          "熱回収",
+          "温まったガスの熱を使う"
+        ]
+      ],
+      "caption": "反応を抑えながら熱を移す"
     }
   ]
 }

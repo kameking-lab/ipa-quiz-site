@@ -131,7 +131,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。ワイ一。",
+      "say": "正解はウ。ワイいちです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "温度ティー二で、露点曲線と交わる点からモル分率を読み取るとワイ一です。もう一方の交点は液中のモル分率を示します。",
+      "say": "ウのワイいちは、温度ティーにで発生する蒸気の組成です。組成とは混合物に含まれる成分の割合です。温度をティーににそろえると、液側の曲線との交点がエックスにです。蒸気側の露点曲線との交点はワイいちです。求めるのは蒸気の組成なので、ワイいちを選びます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -149,7 +149,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エックス一はティー二より高温での液相組成の一つ。この空欄ではワイ一が適切。",
+      "say": "アのエックスいちは、ティーにより温度の高いティーさんでの液の割合です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -157,7 +157,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ワイ二は、初めに沸騰する温度ティー一に対応する蒸気のモル分率です。",
+      "say": "エのワイには、蒸気の組成を表します。ただし温度はティーにより低いティーいちです。最初に沸騰したときにはワイにを読み取ります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -165,7 +165,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エックス二は温度ティー二での液相組成。この空欄ではワイ一が適切。",
+      "say": "イのエックスには、同じティーにでの値ですが、蒸気が出た後の液に残ったエーの割合です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -173,7 +173,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "蒸気中のモル分率を求めるときは、同じ温度で蒸気側の曲線を読みます。",
+      "say": "同じ温度における蒸気の組成を求めるときは、蒸気側の露点曲線との交点を読んでください。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "x₁",
       "error_span": "x₁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -266,5 +266,44 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "figure_marks",
+      "title": "温度 T₂ における蒸気の組成",
+      "rows": [
+        [
+          "液側の交点",
+          "x₂"
+        ],
+        [
+          "蒸気側の交点",
+          "y₁"
+        ]
+      ],
+      "caption": "求めるのは蒸気に含まれる成分 A の割合",
+      "marks": [
+        {
+          "box": [
+            0.379,
+            0.314,
+            0.414,
+            0.347
+          ]
+        },
+        {
+          "box": [
+            0.687,
+            0.314,
+            0.723,
+            0.346
+          ]
+        }
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/energy-kanri/2026/heat-q18-equilibrium.png"
   ]
 }

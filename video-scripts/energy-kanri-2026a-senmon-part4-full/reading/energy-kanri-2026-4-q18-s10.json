@@ -158,7 +158,7 @@
       "id": "12-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。480。",
+      "say": "正解はイ。必要な熱は、毎時480メガジュールです。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "毎時200キログラムの水に、1キログラム当たり2400キロジュールを掛けると、毎時48万キロジュールです。1000で割ると、毎時480メガジュールになります。",
+      "say": "イの毎時480メガジュールは、水を蒸気に変えるのに必要な熱です。水を1キログラム蒸発させるのに2400キロジュールかかります。ここでは毎時200キログラムの水が蒸発します。2400に200を掛けると毎時48万キロジュールです。1000キロジュールで1メガジュールなので、1000で割ると毎時480メガジュールです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -176,7 +176,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "蒸発水分の量に単位質量当たりの蒸発潜熱を掛け、指定された熱量の単位に換算します。",
+      "say": "水の蒸発に使う熱は、水1キログラムあたりの熱に、蒸発した水の重さを掛けて求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -262,5 +262,51 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-reason",
+      "kind": "calc",
+      "title": "蒸発に使う熱の計算",
+      "rows": [
+        [
+          "必要な熱",
+          "2,400 kJ/kg × 200 kg/h = 480,000 kJ/h"
+        ],
+        [
+          "単位換算",
+          "480,000 kJ/h ÷ 1,000 = 480 MJ/h"
+        ]
+      ],
+      "caption": "1 MJ は 1,000 kJ",
+      "progressive": true,
+      "pinned_numbers": [
+        "2,400 kJ/kg（蒸発潜熱）",
+        "200 kg/h（蒸発する水）"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/energy-kanri/2026/heat-q18-dryer.png"
+  ],
+  "figure_regions": [
+    [
+      0.01,
+      0.13,
+      0.64,
+      0.7
+    ],
+    [
+      0.37,
+      0.01,
+      0.98,
+      0.67
+    ],
+    [
+      0.12,
+      0.63,
+      0.92,
+      0.89
+    ]
   ]
 }
