@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。ベンチュリスクラバーでは、一般に基本流速が大きいほど集じん率が低くなる、という選択肢です。",
+      "say": "正解は4番。ベンチュリスクラバーの流速が上がると集じん率が下がる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ベンチュリスクラバーでは、狭い部分でガスを加速し、液滴とダストを接触させます。一般に流速が大きいほど捕集が進むため、集じん率が低くなるとする記述が誤りです。",
+      "say": "4番は、高速になるほどダストが取れなくなると述べています。この装置は、狭い所を通してガスを速め、水を細かな滴にします。速い流れでダストが水滴にぶつかりやすくなります。そのため、一般に集じん率は高くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。流速が小さければ粒子が沈降する時間を確保しやすく、より細かい粒子の捕集につながります。",
+      "say": "1番は、重力を使う装置では遅い流れが有利という記述です。流れが遅いと、落下の遅い小さな粒でも底まで沈む時間を得られます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。慣性によって粒子を気流から分離するため、一般に流速の増加で衝突、捕集が促進されます。",
+      "say": "2番は、慣性を利用する装置では速い流れが有利という記述です。慣性とは、進む向きを保とうとする性質です。流れが曲がっても、勢いのある粒は直進して板などにぶつかります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。流速の増加によって粒子に作用する遠心力が増し、一般に捕集性能が高まります。",
+      "say": "3番の遠心式は、流れが速いほどよく捕まるという記述です。空気を速く回すほど、粒は外壁側へ分かれやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ろ過速度を抑えることは、微粒子がろ布や付着層を通り抜けるのを抑える方向に働きます。",
+      "say": "5番は、布でこす装置では遅い流れの方が細かな粒を取れるという説明です。流速を抑えると、小さな粒が布やダストの層を通り抜けにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "流速の増減が捕集にどう効くかは、粒子を分離する仕組みで決まります。",
+      "say": "流速の効果は、粒を沈めるのか、ぶつけるのか、こし取るのかで変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "重力集じん装置は，基本流速が小さいほど細かい粒子を捕集できる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "慣性力集じん装置では，一般に基本流速が大きいほど集じん率が高くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "遠心力集じん装置では，一般に基本流速が大きいほど集じん率が高くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "バグフィルターは，基本流速が小さいほど細かい粒子を捕集できる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -250,6 +250,32 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "流速が集じんに効く理由",
+      "rows": [
+        [
+          "水滴との衝突",
+          "速い流れで衝突しやすい"
+        ],
+        [
+          "重力による沈降",
+          "遅い流れで沈む時間が増える"
+        ],
+        [
+          "慣性や遠心力",
+          "速い流れで粒を分けやすい"
+        ]
+      ]
     }
   ]
 }

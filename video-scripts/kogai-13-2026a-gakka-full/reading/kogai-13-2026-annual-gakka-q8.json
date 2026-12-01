@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。断面積0点50 平方メートル以下の小規模ダクトでは、断面内の中心点を測定点としてもよい、という選択肢です。",
+      "say": "正解は3番。小さなダクトなら中心の1点で測ってよい、とする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "測定点は、断面内の濃度や流速を代表できるように選びます。断面積が0点50平方メートル以下という条件だけでは、中心点一つを測定点にできません。",
+      "say": "3番は、断面積が0点50平方メートル以下なら中央で測れると述べています。ダクトは、空気やガスを通す管です。同じ断面でも、中央と端で流れの速さやダストの量が違う場合があります。面積だけで、中央が断面全体を代表するとは判断できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。曲がりや分岐の影響が少ない、できるだけ長い直管部を選びます。",
+      "say": "1番は、長くまっすぐな管の部分で測るという説明です。曲がりや分岐で生じた流れの偏りを避けるためです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。設問では流速5 メートル毎秒以上の場所を望ましいとする記述は適切です。",
+      "say": "2番は、毎秒5メートル以上の流速がある場所が望ましいという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。流速分布がほぼ対称とみなせる条件下で、対称軸の片側を用いる測定の説明です。",
+      "say": "4番は、水平な管で、流れの速さの分布がほぼ左右対称なら片側で測れるという説明です。左右対称という条件があれば、片側の測定から反対側を見積もれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。代表点による測定の可否は、ダクトの大きさだけでなく、規定された条件により判断します。",
+      "say": "5番は、管の大きさによらず代表点を使える条件がジスにあるという記述です。ジスとは日本産業規格で、測定方法などを定めています。面積の大小と代表点で足りる条件を分けて考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "直管部を選ぶ条件と、測定点を省略できる条件を分けて整理します。",
+      "say": "ダクトの測定では、測る断面の位置を選び、その断面を代表できる点を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "できるだけ長い直管部を選定する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "測定断面において流速の分布がほぼ対称とみなせる場合，水平ダクトでは垂直の対称軸に対して片側のみを測定点としてもよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "ダクトの大きさによらず，代表点で測定してもよい条件がJIS に規定されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -272,6 +272,33 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "ダクトの断面と測定点",
+      "rows": [
+        [
+          "断面を選ぶ",
+          "曲がりや分岐の影響を避ける"
+        ],
+        [
+          "点を選ぶ",
+          "流速やダストの偏りを考える"
+        ],
+        [
+          "点を減らす",
+          "規格の条件が成立するか確認"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

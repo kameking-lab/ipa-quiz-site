@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。二次発じん源をつくらないようにするため、ベルトコンベヤー上への注水、散水量をできるだけ多くする、という選択肢です。",
+      "say": "正解は4番。ベルトコンベヤーにかける水をできるだけ多くする、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "注水や散水は、粉じんを湿らせて粒子を凝集させる対策です。必要な箇所に必要な量を使うので、二次発じんを防ぐために水量をできるだけ多くするという記述が誤りです。",
+      "say": "4番は、水を多く使うほど二次発じんを防げると述べています。二次発じんとは、落ちたり漏れたりした粉が、再び舞い上がることです。散水は粒を湿らせてまとめる方法です。どこにどれだけかけるかを調整し、必要な量だけを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。発じん源を囲い、吸引した粉じんを集じん装置で処理する対策は適切です。",
+      "say": "1番は、粉が舞う場所をフードで囲い、集じん装置で処理するという提案です。囲うと、粉を吸い出す流れを作りやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。積込み部や落とし口の隙間を小さくすると、粉じんが外へ漏れるのを抑えやすくなります。",
+      "say": "2番の積み込み口と落とし口では、フードとの隙間を小さくすると粉が横から逃げにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。液滴との接触によって粒子を凝集、粗大化させることが、散水による抑制の原理です。",
+      "say": "3番は、水滴に粒を付けて大きくするという説明です。小さな粒がまとまって重くなると、空気中に舞い上がりにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。小さな液滴と粉じんとの接触を利用して、防じん効果を高める考え方です。",
+      "say": "5番は、散水の粒を細かくするという対策です。小さな水滴を広げ、浮いている粉と触れる機会を増やします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "散水の効果は、水滴が粉じんに接触する条件と水量の管理で変わります。",
+      "say": "コンベヤーでは、粉を漏らさず集める対策と、粉が舞いにくくなる散水を組み合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "発じん箇所には囲い形フード等を設け，粉じんを集じん装置で処理する必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "散水は，粉じんと液滴との接触を利用して粒子を凝集，粗大化して発じんを抑制する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "散水による防じん効果を上げるためには，散水する水滴径を小さくする必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -250,6 +250,27 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "コンベヤーの粉じんを抑える仕組み",
+      "rows": [
+        [
+          "囲いと吸引",
+          "外に漏れる前に集める"
+        ],
+        [
+          "散水",
+          "細かな水滴で粉をまとめる"
+        ]
+      ]
     }
   ]
 }
