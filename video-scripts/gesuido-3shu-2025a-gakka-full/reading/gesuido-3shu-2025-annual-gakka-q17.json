@@ -1,0 +1,366 @@
+{
+  "question_id": "gesuido-3shu-2025-annual-gakka-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20251127081332id_/https://www.jswa.go.jp/kentei/pdf/r7mondai_seito/mondai_3syu.pdf#page=10",
+    "answer_url": "https://www.jswa.go.jp/kentei/pdf/r7mondai_seito/seito_3syu.pdf#page=1",
+    "question_data_path": "data/questions/gesuido-3shu/2025.json",
+    "answer_verification": "日本下水道事業団の2025年度第3種公式正答PDFの検索索引の保存版"
+  },
+  "original": {
+    "prompt": "次のうち、下記の条件から反応タンクの管理指標である好気的固形物滞留時間(ASRT)を求めたものとして最も適切なものはどれですか。ただし、処理水のSS濃度は無視できるものとする。",
+    "conditions": [
+      "好気タンクの容量、2,000m3",
+      "好気タンクのMLSS濃度、1,800mg/L",
+      "余剰汚泥量、60m3/日",
+      "余剰汚泥のSS濃度、5,000mg/L"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6日"
+      },
+      {
+        "label_official": "2",
+        "text": "8日"
+      },
+      {
+        "label_official": "3",
+        "text": "10日"
+      },
+      {
+        "label_official": "4",
+        "text": "12日"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "好気的固形物滞留時間で、最も適切なものはどれですか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "gakka17.s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問17。好気的固形物滞留時間。",
+      "choice_label": null,
+      "transform_codes": []
+    },
+    {
+      "id": "gakka17.s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、下記の条件から反応タンクの管理指標である好気的固形物滞留時間、エーエスアールティー、を求めたものとして最も適切なものはどれですか。ただし、処理水のエスエス濃度は無視できるものとする。",
+      "choice_label": null,
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q17.condition1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "好気タンクの容量、2,000立方メートル。",
+      "choice_label": null,
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q17.condition2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "好気タンクのエムエルエスエス濃度、1,800ミリグラム毎リットル。",
+      "choice_label": null,
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q17.condition3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "余剰汚泥量、60立方メートル毎日。",
+      "choice_label": null,
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q17.condition4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "余剰汚泥のエスエス濃度、5,000ミリグラム毎リットル。",
+      "choice_label": null,
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6日。",
+      "choice_label": "1",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。8日。",
+      "choice_label": "2",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。10日。",
+      "choice_label": "3",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。12日。",
+      "choice_label": "4",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "好気的固形物滞留時間で、最も適切なものはどれですか。一つ選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "gakka17.s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番。「12日」です。",
+      "choice_label": "4",
+      "transform_codes": [
+        "label",
+        "format"
+      ]
+    },
+    {
+      "id": "gakka17.s09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "滞留時間は、その場所に平均してどれだけ長く残るかを表します。槽の中の固形物量を、1日に減る固形物量で割ります。",
+      "choice_label": null,
+      "transform_codes": []
+    },
+    {
+      "id": "gakka17.s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の選択肢は「12日」でした。好気部の容積は2000立方メートル、固形物の濃度は1.8です。引き抜く量は1日60立方メートル、その固形物の濃度は5.0です。処理水のエスエスは無視します。好気部にある量は、容積2000に濃度1.8を掛けて3600です。1日に引き抜く固形物量は60に5.0を掛けて300です。3600を300で割って、12日です。",
+      "choice_label": "4",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の選択肢は「6日」でした。好気槽の汚泥量は3,600キログラムです。余剰汚泥として失う量300キログラム割る日で割ると6日ではない。",
+      "choice_label": "1",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の選択肢は「8日」でした。8日とするには、条件で示された余剰汚泥量より多くの固形物を排出する必要があります。",
+      "choice_label": "2",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の選択肢は「10日」でした。好気槽の容量2,000立方メートルとエムエルエスエス1.8キログラム毎立方メートルから得る固形物量を、300キログラム割る日で割ると10日にはならない。",
+      "choice_label": "3",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "gakka17.s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2,000ばつ1.8割る、60ばつ5.0、は、12日です。",
+      "choice_label": null,
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "6日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "gakka17.s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "8日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "gakka17.s12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "10日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "gakka17.s13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "12日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "gakka17.s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "kg/m³",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "m³",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "MLSS",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "エムエルエスエス"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "割る"
+    },
+    {
+      "literal": "m3/日",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "立方メートル毎日"
+    },
+    {
+      "literal": "m3",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": "ASRT",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "エーエスアールティー"
+    },
+    {
+      "literal": "SS",
+      "meaning": "原文の略号・数字・単位",
+      "reading": "エスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "好気的固形物滞留時間",
+      "after_segment": [
+        "gakka17.s10",
+        "gakka17.s14"
+      ],
+      "pinned_numbers": [
+        [
+          "好気部",
+          "2,000 m³、1.8 g/L"
+        ],
+        [
+          "引抜き汚泥",
+          "60 m³/日、5.0 g/L"
+        ]
+      ],
+      "rows": [
+        [
+          "槽内の固形物",
+          "2,000 × 1.8 = 3,600 kg"
+        ],
+        [
+          "1日の引抜き固形物",
+          "60 × 5.0 = 300 kg/日"
+        ],
+        [
+          "滞留時間",
+          "3,600 ÷ 300 = 12日"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
