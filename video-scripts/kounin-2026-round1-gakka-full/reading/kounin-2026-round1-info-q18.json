@@ -1,0 +1,343 @@
+{
+  "question_id": "kounin-2026-round1-info-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf#page=6",
+    "answer_url": "https://www.mext.go.jp/content/20260807-mxt_syogai02-mext_000051512_12jyouhou.pdf",
+    "answer_correction_url": "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf"
+  },
+  "original": {
+    "prompt": "Zさんは、日本ではどのような発電方法が多く利用されているのか、また、発電電力量に占める各発電方法の割合がどのように変化してきたのかを調べることにした。そこで、1973年度、2010年度、2022年度の3つの年度について、エネルギー源ごとの発電電力量の割合を示す図1を作成した。\n\n図1から読み取れることとして適切でないものを、次のうちから一つ選べ。",
+    "conditions": [
+      "その結果、発電のエネルギー源で分けると、石炭、石油、天然ガス（ＬＮＧ）のような化石燃料を利用して発電するものや、原子力発電のほか、水力、太陽光、風力、地熱、バイオマスなどの自然界で繰り返し得られるエネルギーを利用した再生可能エネルギーによる発電があることが分かった。"
+    ],
+    "choices": [
+      {
+        "label_official": "0",
+        "text": "1973年度から2022年度にかけて、石油の割合は39.3％減少している"
+      },
+      {
+        "label_official": "1",
+        "text": "2010年度と比べて、2022年度は原子力の割合が約4分の1になっている"
+      },
+      {
+        "label_official": "2",
+        "text": "再生可能エネルギーの割合は、1973年度から2022年度にかけて、2倍以上に増加している"
+      },
+      {
+        "label_official": "3",
+        "text": "化石燃料（石炭、石油、天然ガスの合計）の2022年度の割合は、2010年度より低いが1973年度よりは高い"
+      }
+    ],
+    "answer_official_label": [
+      "0",
+      "3"
+    ]
+  },
+  "ask": {
+    "text": "発電電力量の割合から読み取れることとして適切でないものを、一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。発電電力量の構成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ゼットさんは、日本ではどのような発電方法が多く利用されているのか、また、発電電力量に占める各発電方法の割合がどのように変化してきたのかを調べることにした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "その結果、発電のエネルギー源で分けると、石炭、石油、天然ガス、エルエヌジー、のような化石燃料を利用して発電するものや、原子力発電のほか、水力、太陽光、風力、地熱、バイオマスなどの自然界で繰り返し得られるエネルギーを利用した再生可能エネルギーによる発電があることが分かった。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "そこで、1973年度、2010年度、2022年度の3つの年度について、エネルギー源ごとの発電電力量の割合を示す図の1番を作成した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図の1番は、1973年度、2010年度、2022年度の発電電力量の割合を比べた積み上げ棒グラフです。1本の棒が100パーセントで、石炭、石油、天然ガス、原子力、水力を含む再生可能エネルギーの順に積み上げています。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-2",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "1973年度は、石炭が16.9パーセント、石油が75.5パーセント、天然ガスが1.6パーセント、原子力が0.6パーセント、再生可能エネルギーが5.4パーセントです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "2010年度は、石炭が22.7パーセント、石油が40.3パーセント、天然ガスが18.2パーセント、原子力が11.2パーセント、再生可能エネルギーが7.7パーセントです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "2022年度は、石炭が25.8パーセント、石油が36.2パーセント、天然ガスが21.5パーセント、原子力が2.6パーセント、再生可能エネルギーが13.9パーセントです。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "発電電力量の割合を比較した図から読み取れることとして適切でないものを、0番から3番のうちから一つ選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[0]",
+      "say": "0番。1973年度から2022年度にかけて、石油の割合は39.3パーセント減少している。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2010年度と比べて、2022年度は原子力の割合が約4分の1になっている。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。再生可能エネルギーの割合は、1973年度から2022年度にかけて、2倍以上に増加している。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。化石燃料、つまり石炭、石油、天然ガスの合計の2022年度の割合は、2010年度より低いが1973年度よりは高い。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "発電電力量の割合から読み取れることとして適切でないものを、一つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は0番、石油の割合が39.3パーセント減少したという記述、または3番、化石燃料の割合の比較です。文部科学省は採点で、いずれか一つを選んだ場合に正答としました。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[0]",
+      "say": "石油は75.5パーセントから36.2パーセントに下がりました。引き算で求める割合の差は39.3パーセントポイントです。減少率はこの差を元の75.5で割って求めるので、約52.1パーセントです。0番には割合の差を減少率のように表した誤記がありました。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "0"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "石炭、石油、天然ガスを足すと、1973年度は94.0パーセント、2010年度は81.2パーセント、2022年度は83.5パーセントです。2022年度は2010年度より高く、1973年度より低いため、3番は適切でない記述です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の原子力は、11.2パーセントから2.6パーセントになり、およそ4分の1です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の再生可能エネルギーは、5.4パーセントから13.9パーセントになり、2倍以上です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[0]",
+      "say": "割合の引き算で求める差と、元の値を基準に求める増減率を区別しましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "0",
+      "verdict": "correct",
+      "judgement_span": "39.3％減少",
+      "error_span": "39.3％減少",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "約4分の1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2倍以上",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2010年度より低いが1973年度よりは高い",
+      "error_span": "2010年度より低いが1973年度よりは高い",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⓪、①、②、③",
+      "meaning": "原本の選択肢の番号",
+      "reading": "ゼロ番、いち番、に番、さん番"
+    },
+    {
+      "literal": "％",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "ＬＮＧ",
+      "meaning": "天然ガスの表記に添えた略語",
+      "reading": "エルエヌジー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "目盛りと網掛けは省き、全肢の判断に使う年度・内訳の値は音声でも読めるようにしました。"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解答番号18は選択肢0と3のいずれか一つを選んだ場合に正答となる。",
+      "source": "https://www.mext.go.jp/content/20260807-mxt_syogai02-mext_000051512_12jyouhou.pdf"
+    },
+    {
+      "claim": "選択肢0の「39.3％」は「39.3パーセントポイント」への訂正対象。割合の数値と化石燃料の合計は図1から読み取れる。",
+      "source": "https://www.mext.go.jp/content/20260828-mxt_syogai02-000051899.pdf"
+    }
+  ]
+}
