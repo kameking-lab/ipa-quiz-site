@@ -1,0 +1,268 @@
+{
+  "question_id": "jidosha-2023-first-2-motorcycle-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20231002_2n.pdf#page=4",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20231002_kai.pdf"
+  },
+  "original": {
+    "prompt": "鉛バッテリの放電特性について、次の文章の（イ）から（ハ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。［バッテリの放電終止電圧は、二輪自動車では（イ）時間率放電で表され、1セル当たり（ロ）Vであり、放電電流が大きくなるほど放電終止電圧は（ハ）定められている。］",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（イ）5 ／（ロ）1.65 ／（ハ）高く"
+      },
+      {
+        "label_official": "2",
+        "text": "（イ）10 ／（ロ）1.65 ／（ハ）高く"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ）5 ／（ロ）1.75 ／（ハ）低く"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ）10 ／（ロ）1.75 ／（ハ）低く"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "鉛バッテリについて、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。鉛バッテリ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "鉛バッテリの放電特性について、次の文章の空欄イから空欄ハに当てはまるものとして、選択肢の組み合わせのうち、適切なものはどれか。バッテリの放電終止電圧は、二輪自動車では空欄イ時間率放電で表され、1セル当たり空欄ロボルトであり、放電電流が大きくなるほど放電終止電圧は空欄ハ定められている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄イ5、空欄ロ1.65、空欄ハ高く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄イ10、空欄ロ1.65、空欄ハ高く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄イ5、空欄ロ1.75、空欄ハ低く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄イ10、空欄ロ1.75、空欄ハ低く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "鉛バッテリについて、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空欄イ10、空欄ロ1.75、空欄ハ低くです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、空欄イ10、空欄ロ1.75、空欄ハ低く、という内容でした。二輪用は10時間率放電で1セル当たり1.75ボルトを基準とする。放電電流が大きいほど負荷時の電圧降下が大きくなるため、終止電圧は低く定める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空欄イ5、空欄ロ1.65、空欄ハ高く、という内容でした。二輪自動車では10時間率の1.75ボルトを使います。電流が大きい放電では終止電圧はより低く設定される。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空欄イ10、空欄ロ1.65、空欄ハ高く、という内容でした。10時間率は合っているが、終止電圧は1セル当たり1.75ボルトです。大電流ほど終止電圧が高いとする向きも逆です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、空欄イ5、空欄ロ1.75、空欄ハ低く、という内容でした。終止電圧と電流に対する変化は合っている。設問の二輪用の放電率は5時間率ではなく10時間率です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "放電電流が大きいほど負荷時の電圧降下が大きくなるため、終止電圧は低く定める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）5 ／（ロ）1.65 ／（ハ）高く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）10 ／（ロ）1.65 ／（ハ）高く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）5 ／（ロ）1.75 ／（ハ）低く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "（イ）10 ／（ロ）1.75 ／（ハ）低く",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "空欄に続く単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "(イ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "(ハ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ハ"
+    },
+    {
+      "literal": "(ロ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ロ"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "V",
+      "meaning": "数値の単位",
+      "reading": "ボルト"
+    }
+  ]
+}

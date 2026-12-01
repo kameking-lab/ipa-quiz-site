@@ -1,0 +1,276 @@
+{
+  "question_id": "jidosha-2023-first-2-motorcycle-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20231002_2n.pdf#page=11",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20231002_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示すA－B間の合成抵抗値として、適切なものは次のうちどれか。ただし、配線の抵抗はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "8 Ω"
+      },
+      {
+        "label_official": "2",
+        "text": "10 Ω"
+      },
+      {
+        "label_official": "3",
+        "text": "12 Ω"
+      },
+      {
+        "label_official": "4",
+        "text": "14 Ω"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "合成抵抗について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。合成抵抗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すエーとビー間の合成抵抗値として、適切なものは次のうちどれか。ただし、配線の抵抗はないものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "端子エーから6オームを通った先で2本に分かれます。一方は8オーム。もう一方は2オームと6オームが直列です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。8オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。14オーム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "合成抵抗について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。10オームです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、10オーム、という内容でした。条件は、2オーム、6オーム、8オームです。直列は電気の通り道が1本なので抵抗を足します。枝の片方は2オームと6オームで8オーム。もう片方も8オームです。同じ抵抗を2本並列につなぐと合成抵抗は半分の4オームです。端子エー側の6オームを足すと10オームです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "枝の中を先に計算してから、枝の外にある直列抵抗を足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "8 Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "10 Ω",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "12 Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "14 Ω",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "端点の区間",
+      "reading": "と"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "数値の単位",
+      "reading": "オーム"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "端子エーから6オームを通った先で2本に分かれます。一方は8オーム。もう一方は2オームと6オームが直列です。"
+    }
+  ],
+  "imageUrls": [
+    "/automotive/11737152a510ad8214c8b09dece9baf7dd9ee12ffe9dfc08e02d603b2c5368a6.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "合成抵抗の計算",
+      "pinned_numbers": [
+        "2 Ω",
+        "6 Ω",
+        "8 Ω"
+      ],
+      "rows": [
+        [
+          "条件",
+          "2 Ω、6 Ω、8 Ω"
+        ],
+        [
+          "式 1",
+          "2 + 6 = 8 Ω"
+        ],
+        [
+          "式 2",
+          "8 ÷ 2 = 4 Ω"
+        ],
+        [
+          "式 3",
+          "6 + 4 = 10 Ω"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
