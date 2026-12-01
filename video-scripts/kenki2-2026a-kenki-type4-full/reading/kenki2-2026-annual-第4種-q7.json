@@ -142,7 +142,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。エーは油圧ポンプ、ビーはコントロールバルブ、シーは油圧モータです。",
+      "say": "正解は三番。エーが油圧ポンプ、ビーがコントロールバルブ、シーが油圧モータです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エンジンで油圧ポンプを回し、コントロールバルブで油の流れを制御します。油圧モータは油圧を回転力に変換し、起振装置を動かします。",
+      "say": "起振装置とは、ロールを揺らす装置です。三番では、エンジンがまず油圧ポンプを回し、油を押し送ります。次のバルブが、油をどこへ送るかを切り替えます。油を受けたモータは、油の圧力のエネルギーを回転に戻します。その回転で起振装置が動きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポンプは作動油を送り、モータは油圧を回転力に変えます。",
+      "say": "ポンプは回転で油を送り、バルブは流れを調整し、モータは油の力を回転に戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,16 +177,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（Ａ）油圧モータ、（Ｂ）コントロールバルブ、（Ｃ）油圧ポンプ",
-      "error_span": "（Ａ）油圧モータ、（Ｂ）コントロールバルブ、（Ｃ）油圧ポンプ",
+      "judgement_span": "（Ａ）油圧モータ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（Ａ）油圧ポンプ、（Ｂ）油圧モータ、（Ｃ）コントロールバルブ",
-      "error_span": "（Ａ）油圧ポンプ、（Ｂ）油圧モータ、（Ｃ）コントロールバルブ",
+      "judgement_span": "（Ｃ）コントロールバルブ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -230,6 +230,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/images/questions/kenki2/2026-type4-q7.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "起振装置を回すまでの油の流れ",
+      "rows": [
+        [
+          "A ポンプ",
+          "動力を受けて油を送り出す"
+        ],
+        [
+          "B バルブ",
+          "油の流れを制御"
+        ],
+        [
+          "C モータ",
+          "油の力を起振装置の回転に変える"
+        ]
+      ],
+      "caption": "油圧ポンプと油圧モータの役割を区別"
     }
   ]
 }

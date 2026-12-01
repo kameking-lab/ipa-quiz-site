@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。ラジエータの水量は、エンジン停止直後にキャップを外して点検する、という記述です。",
+      "say": "正解は三番。エンジンを止めた直後にラジエータのキャップを開けて点検する、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "停止直後は高温、加圧状態で、キャップ開放は熱湯噴出の危険がある。冷えてから行う。",
+      "say": "ラジエータは、エンジンを冷やす液の熱を逃がす装置です。三番は、停止直後にふたを開けるとしています。液はまだ高温で圧力も残り、開けると熱い液が噴き出すおそれがあります。十分に冷めてから点検します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、誤始動を防ぐ措置をしてから整備に入る。",
+      "say": "一番は、鍵を抜いて注意札を出すという対策です。整備中に他の人が誤ってエンジンをかけるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、粉じん条件等で汚れ方が変わるため、点検結果で交換を判断する。",
+      "say": "二番のエアクリーナは、吸い込む空気からほこりを除く部品です。ほこりの多さで汚れ方が変わるので、点検で交換を判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、排気ガスによる中毒を防ぐため十分に換気する。",
+      "say": "四番は、格納庫の換気を確かめてから始動する対策で、排気が室内にたまるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "停止直後も機器には熱や圧力が残ることを考慮します。",
+      "say": "エンジン停止後も、冷却系に残る熱と圧力が下がるまで待ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -185,15 +185,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "整備や修理は、エンジンキーを抜き、運転席には「整備中」等の注意札を掲示してから行う。",
+      "judgement_span": "エンジンキーを抜き",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "エアクリーナの交換時期は、使用条件により異なるため、点検結果で判断する。",
+      "judgement_span": "点検結果で判断",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -201,15 +201,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ラジエータの水量は、エンジン停止直後にキャップを外して点検する。",
-      "error_span": "ラジエータの水量は、エンジン停止直後にキャップを外して点検する。",
+      "judgement_span": "停止直後にキャップを外して",
+      "error_span": "停止直後にキャップを外して",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "格納庫等でエンジンを始動するときは、換気が十分であることを確認してから行う。",
+      "judgement_span": "換気が十分であることを確認",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
@@ -220,6 +220,28 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "冷却水の点検前に待つ理由",
+      "rows": [
+        [
+          "停止直後",
+          "冷却水は高温で圧力も残る"
+        ],
+        [
+          "キャップを開けると",
+          "高温の液が噴き出す危険"
+        ],
+        [
+          "点検",
+          "十分に冷めてから"
+        ]
+      ],
+      "caption": "停止と冷却には時間差がある"
     }
   ]
 }

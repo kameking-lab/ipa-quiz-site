@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。敷ならし後の最初の転圧は、接地圧の大きい機械を用いて転圧効果を高める、という記述です。",
+      "say": "正解は三番。最初の転圧から、地面にかかる圧力が大きい機械を使うという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "最初は小さい接地圧等で安定させる。いきなり大きい圧力を与えると材料が乱れる。",
+      "say": "敷きならしたばかりの路盤材料は、粒がまだ動きやすい状態です。三番のように最初から強い圧力をかけると、材料が横に動いて面を乱します。初めは接地圧が小さい機械などで材料を落ち着かせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、転圧面内の急旋回を避け、面の乱れを防ぐ。",
+      "say": "一番の幅寄せは、次に通る帯へ機械を横に移すことです。区域の外で行い、転圧面の中で急に曲がらないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、低い側から高い側へ順に転圧し、横ずれを防ぐ。",
+      "say": "二番は低い路肩から始めて高い中央へ移る手順です。先に締めた低い側が、次に締める材料の横ずれを抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、剥がれた面だけ埋めず、周囲と混ぜて一体に締め固める。",
+      "say": "四番は剥がれを直す方法です。追加した材料を周りと混ぜ、一体にしてから締め直します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "初めの転圧では、敷きならした材料を乱さず安定させます。",
+      "say": "路盤は、初めに弱い圧力で安定させ、低い側から高い側へ順に締めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,34 +184,65 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "幅寄せは、転圧する区域の外で行い、規定の速度で転圧箇所へ進入する。",
+      "judgement_span": "転圧する区域の外",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "転圧は、路肩側（低い側）から開始し、センターライン側（高い側）へ幅寄せしていく。",
+      "judgement_span": "路肩側（低い側）から開始",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "敷ならし後の最初の転圧は、接地圧の大きい機械を用いて転圧効果を高める。",
-      "error_span": "敷ならし後の最初の転圧は、接地圧の大きい機械を用いて転圧効果を高める。",
+      "judgement_span": "接地圧の大きい機械",
+      "error_span": "接地圧の大きい機械",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "転圧中に材料の一部が剥がれたときは、周囲の材料と追加材料をよく混合して再転圧する。",
+      "judgement_span": "よく混合して再転圧",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "steps",
+      "title": "路盤の転圧で面を乱さないために",
+      "rows": [
+        [
+          "最初の転圧",
+          "接地圧が小さい機械などで安定させる"
+        ],
+        [
+          "幅寄せ",
+          "転圧区域の外で行う"
+        ],
+        [
+          "転圧の順",
+          "低い路肩から高い中央へ"
+        ]
+      ],
+      "caption": "初めは材料が動きやすい",
+      "active": {
+        "reason-9": 0,
+        "reason-10": 1,
+        "reason-11": 2
+      }
     }
   ]
 }

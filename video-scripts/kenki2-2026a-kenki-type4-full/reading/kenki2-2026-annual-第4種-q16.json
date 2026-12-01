@@ -120,7 +120,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。石灰安定処理路盤は、最適含水比より乾燥した状態で締め固めるとよい、という記述です。",
+      "say": "正解は三番。石灰で処理した路盤を、最適含水比より乾いた状態で締めるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "石灰安定処理は最適含水比よりやや湿潤側で締める。乾燥側との記述が逆。",
+      "say": "含水比は、乾いた土の重さに対する水の重さの割合です。最適含水比は、同じ力で土を最も密に締められる水分の目安です。三番は石灰で処理した材料を乾燥側で締めるとしています。出題での条件は、最適含水比よりやや湿った側です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、セメント安定処理は規定層厚内で締め固める。",
+      "say": "一番は、セメントで安定させた路盤の一層の仕上がりを、十から二十センチメートルとする説明です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、タイヤローラでは所定の転圧回数を確保する。",
+      "say": "二番は、粒の大きさを調整した路盤にタイヤローラを使う場合の目安で、八から十回程度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、厚層混合物は軽い仮転圧で初期安定を得る。",
+      "say": "四番のシックリフトは厚い層を施工する方法です。材料を平らに敷いた後、軽いローラで初めの転圧を行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "安定処理の方法によって、締固めのときの水分条件を調整します。",
+      "say": "石灰で安定処理した路盤では、最適含水比を境に、乾燥側か湿潤側かを取り違えないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "セメント安定処理路盤では、1層の仕上がり厚さは10〜20cmを標準とする。",
+      "judgement_span": "10〜20cm",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-10"
@@ -195,7 +195,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "粒度調整路盤の転圧回数は、タイヤローラの場合、一般に8〜10回程度である。",
+      "judgement_span": "8〜10回程度",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
@@ -203,17 +203,17 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "石灰安定処理路盤は、最適含水比より乾燥した状態で締め固めるとよい。",
-      "error_span": "石灰安定処理路盤は、最適含水比より乾燥した状態で締め固めるとよい。",
+      "judgement_span": "最適含水比より乾燥した状態",
+      "error_span": "最適含水比より乾燥した状態",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "シックリフト工法の瀝青安定処理路盤は、モータグレーダにより敷きならした場合、軽いローラで仮転圧する。",
+      "judgement_span": "軽いローラで仮転圧",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -222,6 +222,43 @@
       "literal": "10〜20cm",
       "meaning": "原文の記号・式・書面参照",
       "reading": "十から二十センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "上層路盤の施工条件",
+      "rows": [
+        [
+          "石灰安定処理",
+          "最適含水比よりやや湿った側"
+        ],
+        [
+          "セメント安定処理",
+          "仕上がり厚 10～20 cm"
+        ],
+        [
+          "粒度調整路盤",
+          "タイヤローラで一般に8～10回"
+        ],
+        [
+          "瀝青安定処理の厚層",
+          "軽いローラで仮転圧"
+        ]
+      ],
+      "caption": "路盤の種類で条件を使い分ける",
+      "active": {
+        "reason-9": 0,
+        "reason-10": 1,
+        "reason-11": 2,
+        "reason-12": 3
+      }
     }
   ]
 }

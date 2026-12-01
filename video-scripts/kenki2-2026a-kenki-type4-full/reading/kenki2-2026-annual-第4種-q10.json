@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。故障内容は、クラッチの切れが悪い、主な故障原因は、ライニングへの油脂の付着です。",
+      "say": "正解は二番。クラッチの切れが悪い原因を、ライニングに油脂が付いたためとする組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ライニングへの油脂付着は主に滑りの原因。切れ不良との組合せが不適切。",
+      "say": "クラッチは、エンジンの回転を機械につないだり切ったりします。二番のライニングは、すべりを防ぐ摩擦面です。油が付くと、つないだつもりでも力が伝わらず、滑ります。切れが悪いのは、離したときに力が残る別の症状です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、歯車の摩耗は保持、かみ合い状態を悪化させる。",
+      "say": "一番は歯車が摩耗するとかみ合いが外れやすくなるという組み合わせです。歯の形が減り、力を受ける箇所が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、低温で長く接地させるとタイヤの変形が残ることがある。",
+      "say": "三番のフラットスポットは、タイヤの接地部が平たく変形して残ることです。寒い時期に長時間駐車すると起こる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、弁不良で残圧が抜けないと、ブレーキが解除されない。",
+      "say": "四番は油圧ブレーキの弁の不良です。油の圧力が抜けなければ、ブレーキを解除できません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クラッチの滑りと切れの悪さは別の症状です。",
+      "say": "クラッチの滑りはつないだときに伝わらず、切れの悪さは離したときにも力が残る症状です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -185,33 +185,33 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "変速機歯車のかみ合いが外れやすい。／歯車の摩耗",
+      "judgement_span": "歯車の摩耗",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "クラッチの切れが悪い。／ライニングへの油脂の付着",
-      "error_span": "クラッチの切れが悪い。／ライニングへの油脂の付着",
+      "judgement_span": "ライニングへの油脂の付着",
+      "error_span": "ライニングへの油脂の付着",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "タイヤにフラットスポットが生じる。／気温が低い時期の長時間の駐車",
+      "judgement_span": "気温が低い時期の長時間の駐車",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ブレーキがロックしたまま固着する。／マスタシリンダバルブの不良",
+      "judgement_span": "マスタシリンダバルブの不良",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -220,6 +220,24 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "クラッチの2つの故障症状",
+      "rows": [
+        [
+          "滑り",
+          "つないだのに力を十分に伝えない"
+        ],
+        [
+          "切れ不良",
+          "離したのに力が残る"
+        ]
+      ],
+      "caption": "油脂が摩擦面に付くと滑りやすい"
     }
   ]
 }

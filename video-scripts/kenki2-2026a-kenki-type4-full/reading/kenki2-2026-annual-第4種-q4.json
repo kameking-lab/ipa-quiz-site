@@ -142,7 +142,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。エーはトルクコンバータ、ビーはパワーシフトトランスミッション、シーは差動装置、ディーは終減速装置です。",
+      "say": "正解は三番。エーがトルクコンバータ、ビーがパワーシフトトランスミッション、シーが差動装置、ディーが終減速装置です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エンジンの力をトルクコンバータで伝え、パワーシフトトランスミッションで変速します。差動装置で左右の車輪の回転差を許し、最後に終減速装置で回転を落として車輪に伝えます。",
+      "say": "三番は、エンジンの回転を車輪へ届ける順です。最初にトルクコンバータが油を介して回す力を伝えます。次の変速機が、走る速さなどに合わせて回転を変えます。差動装置は、曲がるときに外の車輪を内の車輪より多く回せます。最後の終減速装置が車輪の手前で回転を落とし、車輪を回す力を大きくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動力がエンジンから車輪までに通る装置を、順にたどります。",
+      "say": "油で動力を受け、変速し、左右の回転差を調整して、最後に車輪の手前で減速します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,23 +177,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（Ａ）トルクコンバータ、（Ｂ）パワーシフトトランスミッション、（Ｃ）終減速装置、（Ｄ）差動装置",
-      "error_span": "（Ａ）トルクコンバータ、（Ｂ）パワーシフトトランスミッション、（Ｃ）終減速装置、（Ｄ）差動装置",
+      "judgement_span": "（Ｃ）終減速装置",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "（Ａ）パワーシフトトランスミッション、（Ｂ）トルクコンバータ、（Ｃ）終減速装置、（Ｄ）差動装置",
-      "error_span": "（Ａ）パワーシフトトランスミッション、（Ｂ）トルクコンバータ、（Ｃ）終減速装置、（Ｄ）差動装置",
+      "judgement_span": "（Ａ）パワーシフトトランスミッション",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "（Ａ）トルクコンバータ、（Ｂ）パワーシフトトランスミッション、（Ｃ）差動装置、（Ｄ）終減速装置",
+      "judgement_span": "（Ｃ）差動装置、（Ｄ）終減速装置",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -235,6 +235,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/images/questions/kenki2/2026-type4-q4.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "エンジンから車輪へ力を伝える順番",
+      "rows": [
+        [
+          "A トルクコンバータ",
+          "油を介して力を伝える"
+        ],
+        [
+          "B 変速機",
+          "走行条件に合わせて変速"
+        ],
+        [
+          "C 差動装置",
+          "左右の回転差を許す"
+        ],
+        [
+          "D 終減速装置",
+          "車輪手前で減速"
+        ]
+      ],
+      "caption": "各機器の働きをつなげる"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。一般に、構造物との継目、横継目、縦継目、ホットジョイントを除く、自由端の順で締め固める、という記述です。",
+      "say": "正解は一番。構造物との継目を、横継目や縦継目より先に締める順序です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一般には横継目を先に転圧し、その後に縦継目、構造物との接合部等を施工する。提示順序が不適切。",
+      "say": "継目は、別の時に敷いた舗装や構造物と接する境目です。一番は、構造物との継目を最初に締める順です。一般に、まず進む方向を横切る横継目を締め、次に進む方向に沿う縦継目を処理します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、中断時は未転圧部を残さず、施工端を横継目とする。",
+      "say": "二番は、作業を長く止める前に、敷き終えた端まで転圧する方法です。その端が横継目になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、継目密度が低いと接着、耐久性が不足する。",
+      "say": "三番は、縦継目の締固めが足りない場合です。継目が密に詰まらず、開きや縦のひびが出やすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、大型ローラが届かない場所は小型機で補う。",
+      "say": "四番は大きなローラが届かない場所を、小さな締固め機械で補う方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "継目の順序に加え、ローラが届かない部分の転圧も大切です。",
+      "say": "横継目を先に処理し、ローラが近づけない継目は、小型の機械で締め残しを補います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,31 +186,31 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "一般に、構造物との継目、横継目、縦継目（ホットジョイントを除く）、自由端の順で締め固める。",
-      "error_span": "一般に、構造物との継目、横継目、縦継目（ホットジョイントを除く）、自由端の順で締め固める。",
+      "judgement_span": "構造物との継目、横継目",
+      "error_span": "構造物との継目、横継目",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "舗設作業を長時間中断するときは、敷ならしが終わった端まで転圧して横継目とする。",
+      "judgement_span": "端まで転圧して横継目",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "縦継目の締固めが不十分な場合は、継目部の開きや縦ひび割れが発生しやすくなる。",
+      "judgement_span": "継目部の開きや縦ひび割れ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "構造物との継目にローラが近づけない場合は、ランマや振動コンパクタ等を併用して転圧する。",
+      "judgement_span": "ランマや振動コンパクタ等を併用",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
@@ -221,6 +221,37 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "舗装の継目を締めるときの要点",
+      "rows": [
+        [
+          "横継目",
+          "縦継目より先に転圧"
+        ],
+        [
+          "縦継目",
+          "締固めが足りないと縦ひび割れ"
+        ],
+        [
+          "構造物との継目",
+          "ローラが届かなければ小型機を併用"
+        ]
+      ],
+      "caption": "継目の方向と機械が届く範囲を確認",
+      "active": {
+        "reason-9": 0,
+        "reason-11": 1,
+        "reason-12": 2
+      }
     }
   ]
 }

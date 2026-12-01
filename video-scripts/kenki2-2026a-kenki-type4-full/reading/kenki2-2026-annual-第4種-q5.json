@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。タイヤローラは、前輪が固定式で後輪が一体揺動式の懸架機構を備えたものが多い、という記述です。",
+      "say": "正解は二番。前輪を固定し、後輪を一体で揺れるようにしたタイヤローラが多いという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一般に前輪側が一体揺動式で、後輪側が固定式。前後を逆にしている。",
+      "say": "車輪を揺動させると、路面に凹凸があっても高さの変化に合わせられます。二番は前を固定して後ろが揺れるとしています。一般的な配置は前輪側が一体揺動式、後輪側が固定式で、前後が逆です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番は、屈折部の揺動機構で前後ロールを路面へ追従させる。",
+      "say": "一番のアーティキュレートフレームは、車体の中央で前後がつながり、路面に合わせて姿勢が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、広い使用圧力に耐えるよう、多層のコードで強度を確保する。",
+      "say": "三番のプライ数は、タイヤを補強する繊維の層の数です。層を多くして、広い圧力範囲に対応します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、ロール端の角を緩和し、転圧跡による傷を抑える。",
+      "say": "四番のテーパは、ロールの端を緩やかに細くする形です。角が路面に跡を付けにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支持機構を考えるときは、前輪と後輪のどちらが揺動するかを確認します。",
+      "say": "タイヤローラの揺動機構は、前と後ろのどちらが動くかを押さえましょう。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,34 +184,52 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "アーティキュレートフレームのロードローラは、走行時に前輪と後輪がそれぞれ揺動する機構をセンターピン部に備えている。",
+      "judgement_span": "センターピン部",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "タイヤローラは、前輪が固定式で後輪が一体揺動式の懸架機構を備えたものが多い。",
-      "error_span": "タイヤローラは、前輪が固定式で後輪が一体揺動式の懸架機構を備えたものが多い。",
+      "judgement_span": "前輪が固定式で後輪が一体揺動式",
+      "error_span": "前輪が固定式で後輪が一体揺動式",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "タイヤローラのタイヤは、使用する圧力範囲が広いため、プライ数の多いものが使用されている。",
+      "judgement_span": "プライ数の多い",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ロードローラの車輪（ロール）は、端部に緩やかなテーパをつけて路面を傷つけないようにしている。",
+      "judgement_span": "緩やかなテーパ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "タイヤローラの支持機構",
+      "rows": [
+        [
+          "前輪側",
+          "一体揺動式が一般的"
+        ],
+        [
+          "後輪側",
+          "固定式が一般的"
+        ]
+      ],
+      "caption": "前後の配置を区別"
     }
   ]
 }

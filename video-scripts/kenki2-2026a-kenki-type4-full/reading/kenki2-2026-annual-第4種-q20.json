@@ -181,7 +181,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。千四百平方メートル毎時です。",
+      "say": "正解は三番。一時間当たり千四百平方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -194,7 +194,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "作業速度は一時間に四千メートルです。一回の有効締固め幅の二メートルと、作業効率のゼロ点七を掛けると、五千六百平方メートルになります。同じ場所を四回締め固めるので、四で割って一時間当たり千四百平方メートルです。",
+      "say": "三番の面積は、同じ場所を指定回数だけ締めた後に完成する面積です。条件は速度が時速四キロ、有効な幅が二メートル、作業効率がゼロ点七、転圧が四回です。一時間で四千メートル進むので、幅を掛けると八千平方メートル分を通れます。作業効率を掛けると五千六百平方メートル分です。同じ場所を四回通るので、四で割って千四百平方メートル毎時です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な転圧回数で割ると、同じ場所を繰り返し通る分を差し引けます。",
+      "say": "速度と有効幅と作業効率を掛け、最後に同じ場所を通る回数で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,8 +225,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "700m²/h",
-      "error_span": "700m²/h",
+      "judgement_span": "700",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-13"
     },
@@ -267,6 +267,35 @@
       "literal": "m²/h",
       "meaning": "原文の記号・式・書面参照",
       "reading": "平方メートル毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "calc",
+      "title": "1時間で締め固める面積",
+      "rows": [
+        [
+          "速度をそろえる",
+          "4.0 km/h ＝ 4,000 m/h"
+        ],
+        [
+          "効率を反映する",
+          "4,000 × 2.0 × 0.7 ＝ 5,600 m²/h"
+        ],
+        [
+          "4回分で割る",
+          "5,600 ÷ 4 ＝ 1,400 m²/h"
+        ]
+      ],
+      "caption": "通った面積を必要な転圧回数で割る",
+      "pinned_numbers": [
+        "速度 4.0 km/h",
+        "有効幅 2.0 m",
+        "作業効率 0.7",
+        "締固め 4回"
+      ],
+      "progressive": true
     }
   ]
 }

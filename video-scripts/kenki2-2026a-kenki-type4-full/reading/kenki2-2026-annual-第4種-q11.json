@@ -123,7 +123,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。締固め後の盛土表面には、自然排水勾配として道路の縦断方向に四パーセント程度の勾配をつける、という記述です。",
+      "say": "正解は一番。締め固めた盛土に、道路に沿って四パーセント程度の排水勾配を付けるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -135,7 +135,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "排水勾配は一般に横断方向へ設ける。縦断方向四パーセントという記述が誤り。",
+      "say": "排水勾配は、たまらないように水を流す傾きです。一番は道路の長さに沿って傾けるとしています。盛土の表面に降った水を路肩へ逃がすには、道路を横切る方向に傾けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番は、ロール幅を重ねて転圧し、締固め不足の帯を残さない。",
+      "say": "二番はマカダムローラの通り道を半幅ほど重ねます。重ねると、ロールとロールの間に締め残しの帯ができにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番は、薄く均一に敷き、路床の締固めを確実にする。",
+      "say": "三番は舗装を受ける路床で、一層に敷く土を二十五から三十センチメートル以下に抑える説明です。薄く分けることで下まで締められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番は、路体は所定の仕上がり厚さごとに締め固める。",
+      "say": "四番の路体は路床を支える盛土部分です。一層を締めた後の厚さを三十センチメートル以下にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "盛土の表面に排水勾配を設け、水を側方へ逃がします。",
+      "say": "盛土の表面は横断方向に水を逃がし、締固めの厚さは敷く前後のどちらかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,33 +192,33 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "締固め後の盛土表面には、自然排水勾配として道路の縦断方向に4％程度の勾配をつける。",
-      "error_span": "締固め後の盛土表面には、自然排水勾配として道路の縦断方向に4％程度の勾配をつける。",
+      "judgement_span": "縦断方向",
+      "error_span": "縦断方向",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "マカダムローラによる路盤の締固めでは、ロール幅の1/2程度をラップさせるように幅寄せする。",
+      "judgement_span": "ロール幅の1/2程度をラップ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "路床盛土では、一般に1層の敷ならし厚さを25〜30cm以下にして締め固める。",
+      "judgement_span": "敷ならし厚さを25〜30cm以下",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "路体盛土では、一般に締固め後の1層の仕上がり厚さを30cm以下とする。",
+      "judgement_span": "仕上がり厚さを30cm以下",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
   ],
@@ -242,6 +242,37 @@
       "literal": "cm",
       "meaning": "単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "盛土と路盤の施工条件",
+      "rows": [
+        [
+          "表面排水",
+          "道路の横断方向へ傾ける"
+        ],
+        [
+          "路床盛土",
+          "敷ならし厚 25～30 cm以下"
+        ],
+        [
+          "路体盛土",
+          "仕上がり厚 30 cm以下"
+        ]
+      ],
+      "caption": "敷ならし厚と仕上がり厚を区別",
+      "active": {
+        "reason-9": 0,
+        "reason-11": 1,
+        "reason-12": 2
+      }
     }
   ]
 }
