@@ -174,7 +174,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄エーは、高い。空欄ビーは、宿泊業・飲食サービス業。空欄シーは、製造業という選択肢です。",
+      "say": "正解はイ。中小企業の方が高く、差が最大なのは宿泊業や飲食サービス業、最小は製造業です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "借入金依存度は、借入金と社債の合計を負債・純資産合計で割った値です。2023年度は中小企業の方が大企業より高く、規模による差は宿泊業・飲食サービス業で最も大きく、製造業で最も小さくなります。",
+      "say": "イでいう借入金依存度は、準備した資金全体のうち、借入金と社債で調達した割合です。2023年度は中小企業が大企業より高く、規模による差は宿泊業や飲食サービス業が最も大きく、製造業が最も小さいです。アは差の最大を建設業とします。ウは最大と最小を反対にしています。エは中小企業が低いとし、差の順位も違います。オは最大の業種が合いますが、中小企業の方が高く、最小は建設業ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "借入金依存度を比較するときは、業種ごとに大企業と中小企業の値の差を見ます。",
+      "say": "全体の大小と、同じ業種内での差の大小を別々に読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,8 +207,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "Ａ：高い　　Ｂ：建設業　　　　　　　　　　Ｃ：製造業",
-      "error_span": "Ａ：高い　　Ｂ：建設業　　　　　　　　　　Ｃ：製造業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -223,24 +223,24 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：高い　　Ｂ：製造業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
-      "error_span": "Ａ：高い　　Ｂ：製造業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：低い　　Ｂ：建設業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
-      "error_span": "Ａ：低い　　Ｂ：建設業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：低い　　Ｂ：宿泊業・飲食サービス業　　Ｃ：建設業",
-      "error_span": "Ａ：低い　　Ｂ：宿泊業・飲食サービス業　　Ｃ：建設業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -270,6 +270,28 @@
     {
       "claim": "借入金依存度は借入金と社債の合計を負債・純資産合計で割る。2023年度は中小企業の方が大企業より高く、業種別の規模間格差は宿泊業・飲食サービス業が最大、製造業が最小。",
       "source": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/b1_1_2.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "借入金依存度の規模間比較",
+      "rows": [
+        [
+          "全業種",
+          "中小企業の方が大企業より高い"
+        ],
+        [
+          "差が最大",
+          "宿泊業・飲食サービス業"
+        ],
+        [
+          "差が最小",
+          "製造業"
+        ]
+      ],
+      "caption": "借入金依存度 = (借入金 + 社債) ÷ 負債・純資産合計"
     }
   ]
 }

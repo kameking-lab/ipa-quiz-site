@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。新株予約権付社債の引受けは投資事業の対象となるという選択肢です。",
+      "say": "正解はウ。新株予約権付社債の引受けも対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "中小企業投資育成株式会社の投資事業には、新株予約権付社債の引受けも含まれる。自己資本の充実を支援する制度。",
+      "say": "ウの中小企業投資育成株式会社は中小企業の資本を支えます。新たに出す株式などのほか、将来株式を取得できる権利が付いた社債も引き受けられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。資本金2億円超を一律に支援対象外とすることはできません。",
+      "say": "アは資本金が2億円を超える会社をすべて外します。2億円で区切る説明は誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。宿泊業を一律に支援対象外とすることはできません。",
+      "say": "イは宿泊業を対象外としていますが、宿泊業というだけでは外れません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。記載の経済産業局での投資適格認定を必須とする記述は誤り。",
+      "say": "エは経済産業局の投資適格認定を必須としています。このような一律の必要条件はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中小企業投資育成株式会社は、投資の引受けを通じて中小企業の自己資本の充実を支援します。",
+      "say": "株式だけでなく、新株予約権が付く社債も対象に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "資本金の額が２億円を超えた株式会社は支援対象とならない。",
-      "error_span": "資本金の額が２億円を超えた株式会社は支援対象とならない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "宿泊業は支援対象とならない。",
-      "error_span": "宿泊業は支援対象とならない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -215,9 +215,27 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "投資に際しては経済産業局（沖縄総合事務局を含む）での投資適格認定が必要と なる。",
-      "error_span": "投資に際しては経済産業局（沖縄総合事務局を含む）での投資適格認定が必要と なる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "投資育成会社が扱う資金調達",
+      "rows": [
+        [
+          "株式",
+          "新たに出す株式の引受けなど"
+        ],
+        [
+          "新株予約権付社債",
+          "将来株式を得る権利が付いた社債の引受け"
+        ]
+      ],
+      "caption": "中小企業の資本を支える投資事業"
     }
   ]
 }

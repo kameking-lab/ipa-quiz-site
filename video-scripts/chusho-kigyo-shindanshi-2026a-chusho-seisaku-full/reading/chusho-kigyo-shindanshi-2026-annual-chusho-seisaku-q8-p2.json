@@ -224,7 +224,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エー、紙書類の電子化・ペーパーレス化、次に、ビー、顧客データの一元管理、次に、シー、テレワークの推進です。",
+      "say": "正解はア。紙書類の電子化、顧客データの一元管理、テレワークの順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "段階3の事業者に限った複数回答で、分母には特にないの回答者も含む。回答割合は紙書類の電子化・ペーパーレス化、次に、顧客データの一元管理、次に、テレワークの推進。",
+      "say": "アの調査では、デジタル化の段階3に当たる事業者に取組を聞いています。いくつでも答えられます。最も多いのは紙をデータにする取組で、次に顧客情報をまとめる取組、最後が遠隔勤務です。イは遠隔勤務を顧客情報の管理より上に置いています。ウとエは顧客情報の管理を最多にしています。オは遠隔勤務を最多にしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -245,7 +245,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "段階3に対象を絞り、複数回答で取組ごとの割合を集計しています。",
+      "say": "何もしていないと答えた事業者も分母に含めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -265,32 +265,32 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ａ：「紙書類の電子化・ペーパーレス化」　－　ｃ：「テレワークの推進」 －　ｂ：「顧客データの一元管理」",
-      "error_span": "ａ：「紙書類の電子化・ペーパーレス化」　－　ｃ：「テレワークの推進」 －　ｂ：「顧客データの一元管理」",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "ｂ：「顧客データの一元管理」　－　ａ：「紙書類の電子化・ペーパーレス化」 －　ｃ：「テレワークの推進」",
-      "error_span": "ｂ：「顧客データの一元管理」　－　ａ：「紙書類の電子化・ペーパーレス化」 －　ｃ：「テレワークの推進」",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ｂ：「顧客データの一元管理」　－　ｃ：「テレワークの推進」 －　ａ：「紙書類の電子化・ペーパーレス化」",
-      "error_span": "ｂ：「顧客データの一元管理」　－　ｃ：「テレワークの推進」 －　ａ：「紙書類の電子化・ペーパーレス化」",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "ｃ：「テレワークの推進」　－　ａ：「紙書類の電子化・ペーパーレス化」 －　ｂ：「顧客データの一元管理」",
-      "error_span": "ｃ：「テレワークの推進」　－　ａ：「紙書類の電子化・ペーパーレス化」 －　ｂ：「顧客データの一元管理」",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -335,6 +335,28 @@
     {
       "claim": "段階3の事業者に限った複数回答で、分母には「特にない」の回答者も含む。回答割合は紙書類の電子化・ペーパーレス化＞顧客データの一元管理＞テレワークの推進。",
       "source": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/b1_1_5.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "table",
+      "title": "段階3の事業者の取組",
+      "rows": [
+        [
+          "最多",
+          "紙書類の電子化・ペーパーレス化"
+        ],
+        [
+          "次点",
+          "顧客データの一元管理"
+        ],
+        [
+          "その次",
+          "テレワークの推進"
+        ]
+      ],
+      "caption": "段階3の回答者が対象。複数回答"
     }
   ]
 }

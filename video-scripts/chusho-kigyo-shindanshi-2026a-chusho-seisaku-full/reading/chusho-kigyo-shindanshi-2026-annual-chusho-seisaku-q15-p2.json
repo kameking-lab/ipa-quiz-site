@@ -175,7 +175,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。製造業、非製造業ともに手元流動性が上昇しているという選択肢です。",
+      "say": "正解はア。製造業と非製造業の両方で手元流動性が上がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "手元流動性は現金・預金と有価証券の合計を売上高で割った比率。2003年度から2020年度への比較では中小企業の製造業と非製造業の双方が上昇した。",
+      "say": "アの手元流動性は、すぐ支払いに回しやすい現預金と有価証券の合計を、売上高で割った比率です。中小企業の2003年度と2020年度を比べると、作る業種も、それ以外も上がりました。イは両方が低下とします。ウは非製造業、エは製造業を低下としています。どちらの業種も増加です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "手元流動性では、現預金と有価証券を合わせて売上高と比べます。",
+      "say": "この設問の分母は売上高です。総資産に占める現預金の割合と区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,24 +216,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "製造業、非製造業ともに手元流動性が低下している。",
-      "error_span": "製造業、非製造業ともに手元流動性が低下している。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "製造業では手元流動性が上昇し、非製造業では手元流動性が低下している。",
-      "error_span": "製造業では手元流動性が上昇し、非製造業では手元流動性が低下している。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "製造業では手元流動性が低下し、非製造業では手元流動性が上昇している。",
-      "error_span": "製造業では手元流動性が低下し、非製造業では手元流動性が上昇している。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -247,6 +247,24 @@
       "literal": "②",
       "meaning": "下線の識別番号",
       "reading": "対象の語句を読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s14",
+      "kind": "table",
+      "title": "中小企業の手元流動性",
+      "rows": [
+        [
+          "製造業",
+          "2003年度より2020年度が高い"
+        ],
+        [
+          "非製造業",
+          "同じ2年度の比較で上昇"
+        ]
+      ],
+      "caption": "手元流動性 = (現預金 + 有価証券) ÷ 売上高"
     }
   ]
 }

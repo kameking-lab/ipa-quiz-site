@@ -155,7 +155,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。海外展開ハンズオン支援の支援内容には、商談への同席は含まれているという選択肢です。",
+      "say": "正解はオ。海外展開ハンズオン支援には商談への同席があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "中小機構の海外展開相談は専門家による相談、海外展開ハンズオン支援は事業化を伴走する支援で、商談への同席も対象に含む。",
+      "say": "オは、助言だけでなく海外で事業を始める実際の活動を専門家が一緒に進める例です。商談に同席し、企業の取組を支えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。海外展開相談は中小企業を支援する支援機関も対象に含む。",
+      "say": "アは海外展開を支える機関を相談の対象外とします。支援策を考える支援機関も相談できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。海外展開相談を有料とする記述が誤り。",
+      "say": "イは相談を有料としますが、無料です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。ハンズオン支援は専門家による伴走支援であり、記載の費用を5年間補助する制度ではない。",
+      "say": "ウは実証事業の費用を5年間補助するとします。この支援は活動に専門家が伴走する制度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。海外渡航調査への同行もハンズオン支援の対象であり、含まれないが誤り。",
+      "say": "エは海外調査への同行を含めませんが、同行も支援の内容にあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相談による助言と、実際の事業化に専門家が伴走する支援を分けて整理します。",
+      "say": "相談の利用条件と、専門家がともに動く支援の中身を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -232,32 +232,32 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "海外展開相談は、海外展開を検討・実施している中小企業は対象になるが、海 外展開支援策の企画・運営を検討・実施している支援機関は対象とならない。",
-      "error_span": "海外展開相談は、海外展開を検討・実施している中小企業は対象になるが、海 外展開支援策の企画・運営を検討・実施している支援機関は対象とならない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "海外展開相談は、有料で何度でも利用することができる。",
-      "error_span": "海外展開相談は、有料で何度でも利用することができる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "海外展開ハンズオン支援の支援内容には、海外展開に向けた実証事業の実施に 必要な費用の３分の１を最大５年間にわたり補助する制度が含まれる。",
-      "error_span": "海外展開ハンズオン支援の支援内容には、海外展開に向けた実証事業の実施に 必要な費用の３分の１を最大５年間にわたり補助する制度が含まれる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "海外展開ハンズオン支援の支援内容には、海外渡航調査への同行は含まれてい ない。",
-      "error_span": "海外展開ハンズオン支援の支援内容には、海外渡航調査への同行は含まれてい ない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -279,6 +279,24 @@
       "literal": "②",
       "meaning": "下線の識別番号",
       "reading": "対象の語句を読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "海外展開を支える2つの制度",
+      "rows": [
+        [
+          "海外展開相談",
+          "中小企業や支援機関が無料で専門家に相談"
+        ],
+        [
+          "ハンズオン支援",
+          "商談への同席や海外渡航調査への同行など"
+        ]
+      ],
+      "caption": "中小機構の海外展開支援"
     }
   ]
 }

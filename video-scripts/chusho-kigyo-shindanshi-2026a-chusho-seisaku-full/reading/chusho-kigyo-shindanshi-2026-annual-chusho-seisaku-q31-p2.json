@@ -169,7 +169,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エーとビーです。",
+      "say": "正解はア。漬物製造のエーと、金属製食器製造のビーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "小規模企業者の常時使用する従業員数の基準は製造業等20人以下、商業・サービス業は原則5人以下。製造業のエー・ビーは該当し、飲食店のシーは10人なので該当しません。",
+      "say": "アの2社は製造業です。常時使用する従業員が20人以下なら、設問の小規模事業者の人数基準を満たします。エーは6人、ビーは7人です。シーは飲食店で、上限は5人です。従業員10人なので外れます。イはシーまで含め、ウはビーを外してシーを含めます。エもシーを含め、条件を満たすエーを外します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小規模事業者かどうかは、業種と常時使用する従業員数で判断します。",
+      "say": "従業員数を比べる前に、業種に合う人数の上限を選びましょう。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,25 +210,47 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ａとｂとｃ",
-      "error_span": "ａとｂとｃ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "ａとｃ",
-      "error_span": "ａとｃ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ｂとｃ",
-      "error_span": "ｂとｃ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "創業型の小規模事業者に当たるか",
+      "rows": [
+        [
+          "a 漬物製造",
+          "6人 ≤ 製造業の上限20人"
+        ],
+        [
+          "b 金属製洋食器製造",
+          "7人 ≤ 製造業の上限20人"
+        ],
+        [
+          "c イタリアンレストラン",
+          "10人 > 飲食店の上限5人"
+        ]
+      ],
+      "caption": "aとbが該当。業種、従業員数、資本金以外は満たす前提"
     }
   ]
 }

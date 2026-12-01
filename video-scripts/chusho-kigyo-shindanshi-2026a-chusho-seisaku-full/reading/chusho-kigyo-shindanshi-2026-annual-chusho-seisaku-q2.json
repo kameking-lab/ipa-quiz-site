@@ -147,7 +147,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。建設業、次に、製造業、次に、卸売業です。",
+      "say": "正解はオ。建設業、製造業、卸売業の順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "小規模企業数を各産業の企業数で割った構成比を比較する。産業全体の企業数や小規模企業の絶対数の比較ではない。高い順は建設業、製造業、卸売業。",
+      "say": "オは、業種ごとの会社や個人事業者のうち、小規模企業が占める割合を比べています。建設業が最も高く、製造業が続き、卸売業が最も低いです。アは最も低い卸売業を先に置いています。イは建設業を最後に置き、ウは製造業と建設業の順が逆です。エは建設業が先ですが、残りの卸売業と製造業が逆です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "割合の分母には、業種ごとの全企業数を使います。",
+      "say": "企業の件数そのものではなく、業種ごとに全体に占める割合を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,32 +180,32 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "卸売業　－　建設業　－　製造業",
-      "error_span": "卸売業　－　建設業　－　製造業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "製造業　－　卸売業　－　建設業",
-      "error_span": "製造業　－　卸売業　－　建設業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "製造業　－　建設業　－　卸売業",
-      "error_span": "製造業　－　建設業　－　卸売業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "建設業　－　卸売業　－　製造業",
-      "error_span": "建設業　－　卸売業　－　製造業",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -222,6 +222,28 @@
       "literal": "－",
       "meaning": "列挙の順序、または式の減算",
       "reading": "次に、または引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "小規模企業が占める割合",
+      "rows": [
+        [
+          "1番目",
+          "建設業"
+        ],
+        [
+          "2番目",
+          "製造業"
+        ],
+        [
+          "3番目",
+          "卸売業"
+        ]
+      ],
+      "caption": "分母は各業種の企業数"
     }
   ]
 }

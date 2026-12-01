@@ -218,7 +218,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄エーは、掛金の全額。空欄ビーは、はい。対象になります。",
+      "say": "正解はイ。掛金は全額を経費にでき、設問の会社は対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "中小企業退職金共済では事業主が負担する掛金の全額が税法上の損金又は必要経費となります。製造業の従業員80人は、資本金が1億2000万円でも従業員数の基準で対象となります。",
+      "say": "イは中小企業退職金共済についてです。従業員の退職金に備えて事業主が出す掛金は、税法上の損金か必要経費に全額を入れられます。設問の製造業は従業員80人で、資本金1億2000万円でも人数の条件を満たします。アは全額が合いますが、資本金だけを見て対象外としています。ウは掛金を半額とし、対象からも外しています。エは対象としますが、半額の部分が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -239,7 +239,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "共済では、事業主が負担する掛金の税務上の扱いと、企業の加入要件を分けて考えます。",
+      "say": "税の扱いと加入できる会社の規模を別々に確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -251,8 +251,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "Ａ：掛金の全額 Ｂ：資本金が１億円を超えているので、残念ながら対象になりません。",
-      "error_span": "Ａ：掛金の全額 Ｂ：資本金が１億円を超えているので、残念ながら対象になりません。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -267,16 +267,16 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：掛金の半額 Ｂ：資本金が１億円を超えているので、残念ながら対象になりません。",
-      "error_span": "Ａ：掛金の半額 Ｂ：資本金が１億円を超えているので、残念ながら対象になりません。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：掛金の半額 Ｂ：はい。対象になります。",
-      "error_span": "Ａ：掛金の半額 Ｂ：はい。対象になります。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -285,6 +285,24 @@
       "literal": "：",
       "meaning": "ラベルと内容の対応",
       "reading": "は、または区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "table",
+      "title": "中小企業退職金共済の条件",
+      "rows": [
+        [
+          "掛金",
+          "事業主が負担。全額を損金または必要経費に算入"
+        ],
+        [
+          "設問の会社",
+          "製造業の従業員80人。人数条件を満たす"
+        ]
+      ],
+      "caption": "資本金と従業員数のどちらかの基準を満たす"
     }
   ]
 }

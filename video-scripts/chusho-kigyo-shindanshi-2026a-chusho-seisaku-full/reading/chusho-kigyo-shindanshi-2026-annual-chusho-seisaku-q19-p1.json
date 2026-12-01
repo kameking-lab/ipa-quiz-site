@@ -172,7 +172,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。エーとシーです。",
+      "say": "正解はウ。卸売業のエーと貨物自動車運送業のシーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "中小企業基本法第2条では卸売業は資本金1億円以下又は従業員100人以下、小売業は5000万円以下又は50人以下。貨物自動車運送業はその他の業種で3億円以下又は300人以下。したがってエーとシーが該当し、ビーは該当しません。",
+      "say": "ウは中小企業基本法の規模の基準に合います。業種ごとに資本金と常用従業員数の上限があり、どちらか一方を満たせば該当します。この設問では卸売業のエーと貨物自動車運送業のシーが該当し、小売業のビーは両方の上限を超えます。アはビーを含め、シーを外します。イは条件を満たさないビーまで含めます。エもビーを含め、条件を満たすエーを外しています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "資本金と従業員数の基準は業種ごとに定められ、いずれか一方を満たせば該当します。",
+      "say": "業種の欄を選び、資本金か従業員数のどちらかが上限以下かを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,16 +205,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "ａとｂ",
-      "error_span": "ａとｂ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ａとｂとｃ",
-      "error_span": "ａとｂとｃ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -229,8 +229,8 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ｂとｃ",
-      "error_span": "ｂとｃ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -250,6 +250,28 @@
     {
       "claim": "正解はウ。中小企業基本法第2条では卸売業は資本金1億円以下又は従業員100人以下、小売業は5,000万円以下又は50人以下。貨物自動車運送業は「その他の業種」で3億円以下又は300人以下。したがってaとcが該当し、bは該当しない。",
       "source": "https://laws.e-gov.go.jp/law/338AC0000000154"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "中小企業基本法の規模基準",
+      "rows": [
+        [
+          "a 卸売業",
+          "資本金1億円以下 または 100人以下"
+        ],
+        [
+          "b 小売業",
+          "資本金5,000万円以下 または 50人以下"
+        ],
+        [
+          "c 貨物自動車運送業",
+          "資本金3億円以下 または 300人以下"
+        ]
+      ],
+      "caption": "設問で該当するのはaとc"
     }
   ]
 }

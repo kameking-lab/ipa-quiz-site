@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。中小企業の経常利益と大企業の経常利益の差は拡大傾向にあるという選択肢です。",
+      "say": "正解はイ。大企業と中小企業の差は拡大傾向です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "後方4四半期移動平均で2010から2024年の経常利益を比較すると、両規模とも長期的には伸びるが大企業の伸びが大きく、差が広がる。",
+      "say": "イでは2010年から2024年の経常利益を、直近4四半期の平均で比べます。短い時期の上下がならされます。両方とも長い目では増えますが、大企業の増加幅が大きく、差が広がります。アは大企業が横ばいとしますが、長期では伸びています。ウは利益の差が縮むとしますが、開いています。エは中小企業の経常利益が下がるとしますが、長期では増えています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "両規模で経常利益が伸びる場合にも、それぞれの伸び方で差の動きが決まります。",
+      "say": "片方だけでなく、2本の線の離れ方を見ましょう。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,8 +162,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "大企業の経常利益は、横ばい傾向で推移している。",
-      "error_span": "大企業の経常利益は、横ばい傾向で推移している。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -178,16 +178,16 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "中小企業の経常利益と大企業の経常利益の差は縮小傾向にある。",
-      "error_span": "中小企業の経常利益と大企業の経常利益の差は縮小傾向にある。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "中小企業の経常利益は、減少傾向で推移している。",
-      "error_span": "中小企業の経常利益は、減少傾向で推移している。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     }
   ],
@@ -196,6 +196,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "経常利益の推移",
+      "rows": [
+        [
+          "大企業",
+          "経常利益が長期的に増加"
+        ],
+        [
+          "中小企業",
+          "経常利益は増加するが、大企業の増加幅が大きい"
+        ],
+        [
+          "規模間の差",
+          "2010〜2024年に拡大傾向"
+        ]
+      ],
+      "caption": "直近4四半期の平均で比較"
     }
   ]
 }

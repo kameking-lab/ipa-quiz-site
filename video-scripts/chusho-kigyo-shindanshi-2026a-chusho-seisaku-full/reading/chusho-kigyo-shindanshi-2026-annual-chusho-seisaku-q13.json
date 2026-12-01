@@ -162,7 +162,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。空欄エーは、増加。空欄ビーは、増加。空欄シーは、下回るという選択肢です。",
+      "say": "正解はオ。件数も割合も増えましたが、割合は30パーセント未満です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "特許庁の内国人出願の集計では、2010年から2023年に中小企業の特許出願件数と全出願に占める割合がともに増えた。ただし2023年の構成比は30パーセント未満です。",
+      "say": "オは2010年と2023年の国内からの特許出願を比較しています。中小企業の出願件数は増え、国内からの総出願に占める割合も上がりました。2023年の割合は30パーセントに届きません。アとイは件数が減るとし、ウは割合が下がるとしています。エは両方の増加が合いますが、割合が30パーセントを超えるとしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出願件数の増減と、全出願に占める割合の変化はそれぞれ確認します。",
+      "say": "割合が上がったことと、どの水準まで上がったかを両方確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,32 +195,32 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "Ａ：減少　　Ｂ：減少　　Ｃ：下回る",
-      "error_span": "Ａ：減少　　Ｂ：減少　　Ｃ：下回る",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：減少　　Ｂ：増加　　Ｃ：上回る",
-      "error_span": "Ａ：減少　　Ｂ：増加　　Ｃ：上回る",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：増加　　Ｂ：減少　　Ｃ：上回る",
-      "error_span": "Ａ：増加　　Ｂ：減少　　Ｃ：上回る",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：増加　　Ｂ：増加　　Ｃ：上回る",
-      "error_span": "Ａ：増加　　Ｂ：増加　　Ｃ：上回る",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -247,6 +247,24 @@
       "literal": "：",
       "meaning": "ラベルと内容の対応",
       "reading": "は、または区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "国内の特許出願における中小企業",
+      "rows": [
+        [
+          "2010年と2023年を比較",
+          "出願件数も、国内出願に占める割合も増加"
+        ],
+        [
+          "2023年の割合",
+          "30%未満"
+        ]
+      ],
+      "caption": "件数と全体に対する割合をそれぞれ比較"
     }
   ]
 }

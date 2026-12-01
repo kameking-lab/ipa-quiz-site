@@ -176,7 +176,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。空欄エーは、約4500者。空欄ビーは、約91000者という選択肢です。",
+      "say": "正解はウ。約4500者と約9万1000者です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "経済センサスの売上高階級別の中小企業数は、100億円以上が約4500者、10億円以上100億円未満が約91000者。売上高の階級と企業数の桁を区別する。",
+      "say": "ウは企業を年間の売上高でグループ分けして数えています。売上高100億円以上は約4500者、10億円以上100億円未満は約9万1000者です。アとイは上の階級を約1300者としています。エは約4500者が合いますが、次の階級を約61万者と多く見ています。オの約9100者と約140万者は、両方とも対応する階級の値より多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "100億円を境に、売上高階級ごとの企業数を集計しています。",
+      "say": "億円で示す売上高の区分と、その区分に入る企業の件数を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,16 +209,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "Ａ：約1,300 者　　Ｂ：約91,000 者",
-      "error_span": "Ａ：約1,300 者　　Ｂ：約91,000 者",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：約1,300 者　　Ｂ：約610,000 者",
-      "error_span": "Ａ：約1,300 者　　Ｂ：約610,000 者",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -233,16 +233,16 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：約4,500 者　　Ｂ：約610,000 者",
-      "error_span": "Ａ：約4,500 者　　Ｂ：約610,000 者",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：約9,100 者　　Ｂ：約1,400,000 者",
-      "error_span": "Ａ：約9,100 者　　Ｂ：約1,400,000 者",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -256,6 +256,24 @@
       "literal": "：",
       "meaning": "ラベルと内容の対応",
       "reading": "は、または区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "table",
+      "title": "売上高別の中小企業数",
+      "rows": [
+        [
+          "売上高100億円以上",
+          "約4,500者"
+        ],
+        [
+          "売上高10億円以上100億円未満",
+          "約91,000者"
+        ]
+      ],
+      "caption": "境界の100億円は上の階級に含む"
     }
   ]
 }

@@ -190,7 +190,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。中小企業では、有形固定資産比率が低下し、現預金比率が上昇しているという選択肢です。",
+      "say": "正解はオ。中小企業では有形固定資産の比率が下がり、現預金の比率が上がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "資本金1億円を境にした2003年度と2020年度の比較。中小企業では総資産に占める有形固定資産、土地を除く、の比率が低下し、現金・預金比率が上昇した。",
+      "say": "オは中小企業の2003年度と2020年度を比べています。土地を除いた建物や機械などの資産が占める割合は下がります。現金や預金が占める割合は上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。大・中堅企業の有形固定資産比率を上昇とする点が異なる。中小企業の二指標の逆方向の動きが該当します。",
+      "say": "アは大企業と中堅企業で両方上がるとします。有形固定資産の割合は上がっていません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。大・中堅企業の有形固定資産比率を上昇とする点が異なる。",
+      "say": "イは同じ規模で有形固定資産の割合が上がるとする点が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。中小企業の現預金比率上昇は合うが、有形固定資産比率は上昇でなく低下です。",
+      "say": "ウは中小企業で両方上がるとします。有形固定資産の割合は下がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -244,7 +244,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。中小企業の有形固定資産比率上昇、現預金比率低下はいずれも逆。",
+      "say": "エは中小企業で有形固定資産が上がり現預金が下がるとします。増減が両方逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "総資産に占める有形固定資産の比率と、現預金の比率は別々に見ます。",
+      "say": "金額そのものの増減ではなく、総資産に占める割合を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -267,32 +267,32 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "大・中堅企業では、有形固定資産比率、現預金比率とも上昇している。",
-      "error_span": "大・中堅企業では、有形固定資産比率、現預金比率とも上昇している。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "大・中堅企業では、有形固定資産比率が上昇し、現預金比率が低下してい る。",
-      "error_span": "大・中堅企業では、有形固定資産比率が上昇し、現預金比率が低下してい る。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "中小企業では、有形固定資産比率、現預金比率とも上昇している。",
-      "error_span": "中小企業では、有形固定資産比率、現預金比率とも上昇している。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "中小企業では、有形固定資産比率が上昇し、現預金比率が低下している。",
-      "error_span": "中小企業では、有形固定資産比率が上昇し、現預金比率が低下している。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -314,6 +314,24 @@
       "literal": "②",
       "meaning": "下線の識別番号",
       "reading": "対象の語句を読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "table",
+      "title": "中小企業の資産構成の変化",
+      "rows": [
+        [
+          "有形固定資産比率",
+          "土地を除く建物や機械など。低下"
+        ],
+        [
+          "現預金比率",
+          "現金と預金。上昇"
+        ]
+      ],
+      "caption": "2003年度と2020年度を比較。分母は総資産"
     }
   ]
 }

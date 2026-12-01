@@ -213,7 +213,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。初めて加入した事業主に対して掛金月額の一部を一定期間、国が助成する制度があるという選択肢です。",
+      "say": "正解はエ。初めて加入した事業主に国の掛金助成があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "中小企業退職金共済には新規加入の事業主に対し、掛金月額の一部を一定期間国が助成する制度がある。",
+      "say": "エの助成は新しく加入する事業主の負担を下げます。掛金月額の一部分について、一定期間の助成を受けられます。アの加入5年超の従業員を対象にするという説明は、新規加入の助成と違います。イは国の助成がないとしますが、国による制度です。ウの加入中ずっとという期間も当てはまりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -234,7 +234,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "新規加入時の助成では、助成の対象となる掛金の範囲と期間を確認します。",
+      "say": "誰が対象で、いつまで助成を受けられるかを組にして整理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -246,24 +246,24 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "加入期間が５年を超えた従業員の掛金月額の一部を一定期間、国が助成する 制度がある。",
-      "error_span": "加入期間が５年を超えた従業員の掛金月額の一部を一定期間、国が助成する 制度がある。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "国の助成制度はないが、都道府県による助成制度がある。",
-      "error_span": "国の助成制度はないが、都道府県による助成制度がある。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "全加入期間にわたって、掛金月額の一部を、国が助成する制度がある。",
-      "error_span": "全加入期間にわたって、掛金月額の一部を、国が助成する制度がある。",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -280,6 +280,28 @@
       "literal": "：",
       "meaning": "ラベルと内容の対応",
       "reading": "は、または区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "table",
+      "title": "退職金共済の新規加入時の助成",
+      "rows": [
+        [
+          "対象",
+          "初めて加入した事業主"
+        ],
+        [
+          "助成する主体",
+          "国"
+        ],
+        [
+          "内容",
+          "掛金の全額を対象とせず期間を限って助成"
+        ]
+      ],
+      "caption": "加入期間全体にわたる助成ではない"
     }
   ]
 }

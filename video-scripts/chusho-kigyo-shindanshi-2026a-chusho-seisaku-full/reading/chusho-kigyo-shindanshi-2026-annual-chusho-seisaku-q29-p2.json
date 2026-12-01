@@ -168,7 +168,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。空欄エーは、最大3年間。空欄ビーは、4500万円以下という選択肢です。",
+      "say": "正解はア。最大3年間で、単年度4500万円以下です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ゴーテック事業の設問時点の通常枠は事業期間最大3年、単年度補助額4500万円以下、期間内総額9750万円以下です。",
+      "say": "アはゴーテック事業の設問時点の通常枠です。事業は最大3年で、1年度に受ける補助の上限は4500万円です。期間全体の上限9750万円とは別です。イは期間が合いますが、単年度を6000万円としています。ウは単年度が合いますが、期間を5年にしています。エとオは5年間とし、単年度の額も上限より大きくしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常枠では事業全体の総額上限と、単年度の上限がそれぞれ定められています。",
+      "say": "何年まで事業を続けられるかと、各年度と全期間の金額を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,32 +209,32 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：最大３年間　　Ｂ：6,000 万円以下",
-      "error_span": "Ａ：最大３年間　　Ｂ：6,000 万円以下",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：最大５年間　　Ｂ：4,500 万円以下",
-      "error_span": "Ａ：最大５年間　　Ｂ：4,500 万円以下",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：最大５年間　　Ｂ：6,000 万円以下",
-      "error_span": "Ａ：最大５年間　　Ｂ：6,000 万円以下",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：最大５年間　　Ｂ：8,000 万円以下",
-      "error_span": "Ａ：最大５年間　　Ｂ：8,000 万円以下",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -243,6 +243,28 @@
       "literal": "：",
       "meaning": "ラベルと内容の対応",
       "reading": "は、または区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "Go-Tech事業の通常枠",
+      "rows": [
+        [
+          "事業期間",
+          "最大3年間"
+        ],
+        [
+          "単年度",
+          "4,500万円以下"
+        ],
+        [
+          "全期間",
+          "9,750万円以下"
+        ]
+      ],
+      "caption": "設問時点の通常枠"
     }
   ]
 }

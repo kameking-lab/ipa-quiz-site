@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。補助上限額は200万円で一定の条件を満たせば増額されることがあるという選択肢です。",
+      "say": "正解はエ。上限は200万円で、条件を満たすと増額があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "小規模事業者持続化補助金の創業型は、経営計画に基づく販路開拓等を支援し、補助上限額は200万円。条件を満たす場合の増額もある。",
+      "say": "エの創業型は、創業後まもない小規模事業者が経営計画を立てて販路を開く活動などを支援します。補助上限は200万円です。加算の対象となる条件を満たせば上限が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。特定創業支援等事業を実施する主体を都道府県に限定した点が誤り。",
+      "say": "アは都道府県が中小企業等経営力強化法に基づいて行う支援とします。特定創業支援等事業は産業競争力強化法に基づき、市区町村の認定計画で実施されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。創業後5年以内という対象期間ではない。",
+      "say": "イは創業後5年以内を対象とします。設問時点の要件より長いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。事業効果の報告時期を終了から3年以内とする点が誤り。",
+      "say": "ウは事業効果を終了から3年以内に報告するとしますが、設問が問う期限とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "創業型の補助上限額は基本額があり、一定の条件を満たすと増額されます。",
+      "say": "対象となる創業時期、支援を受けた条件、補助上限を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,24 +210,24 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "申請者は中小企業等経営力強化法に基づき都道府県が実施した特定創業支援 等事業による支援を受けなければならない。",
-      "error_span": "申請者は中小企業等経営力強化法に基づき都道府県が実施した特定創業支援 等事業による支援を受けなければならない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "創業後５年以内の小規模事業者を対象としている。",
-      "error_span": "創業後５年以内の小規模事業者を対象としている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "補助事業終了から３年以内に事業効果を報告しなければならない。",
-      "error_span": "補助事業終了から３年以内に事業効果を報告しなければならない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -237,6 +237,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "持続化補助金の創業型",
+      "rows": [
+        [
+          "支援する活動",
+          "経営計画に基づく販路開拓など"
+        ],
+        [
+          "補助上限",
+          "200万円。条件を満たすと増額あり"
+        ],
+        [
+          "創業支援",
+          "市区町村の認定計画に基づく特定創業支援等事業"
+        ]
+      ],
+      "caption": "募集回の要件で創業時期と報告時期を確認"
     }
   ]
 }

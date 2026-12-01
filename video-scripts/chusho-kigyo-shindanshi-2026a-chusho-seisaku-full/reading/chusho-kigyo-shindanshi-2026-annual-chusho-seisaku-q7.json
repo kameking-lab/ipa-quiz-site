@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。廃業率は、一貫して2パーセントを上回っているという選択肢です。",
+      "say": "正解はウ。廃業率はすべての対象年度で2パーセントを上回ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "年度末の適用事業所数を分母とし、翌年度に保険関係が成立した事業所と消滅した事業所をそれぞれ数えます。2000年度から2023年度までの各年度で、廃業率は2パーセントを上回ります。",
+      "say": "ウは2000年度から2023年度までの廃業率を示します。前年末に雇用保険が適用されていた事業所の数に対し、保険関係がなくなった事業所がどれだけあるかを割合で見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。開業率は対象期間のすべての年度で5パーセント超ではない。一貫してという条件を満たさない。",
+      "say": "アの開業率が毎年5パーセント超という条件は当てはまりません。5パーセント以下の年があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。開業率が廃業率を下回る年度もあり、全年度で上回るわけではない。",
+      "say": "イは毎年開業率の方が高いとしますが、廃業率が上回る年もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。廃業率が開業率を下回る年度もあり、全年度で上回るわけではない。",
+      "say": "エは反対に毎年廃業率が高いとしますが、開業率が上回る年もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ここでの開業率と廃業率は、事業所の雇用保険関係の成立と消滅を数えた割合です。",
+      "say": "各年で基準を超えることと、2本の線が前後することは別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,16 +199,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "開業率は、一貫して５％を上回っている。",
-      "error_span": "開業率は、一貫して５％を上回っている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "開業率は、一貫して廃業率を上回っている。",
-      "error_span": "開業率は、一貫して廃業率を上回っている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -223,8 +223,8 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "廃業率は、一貫して開業率を上回っている。",
-      "error_span": "廃業率は、一貫して開業率を上回っている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -244,6 +244,28 @@
     {
       "claim": "この開廃業率は雇用保険の保険関係の成立・消滅を事業所単位で数え、前年度末の適用事業所数で除す。2000～2023年度の廃業率は各年度2％超である。",
       "source": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/b1_1_8.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "開業率と廃業率の読み方",
+      "rows": [
+        [
+          "共通の分母",
+          "前年末の雇用保険適用事業所数"
+        ],
+        [
+          "廃業率",
+          "2000〜2023年度は毎年度2%超"
+        ],
+        [
+          "開業率と廃業率",
+          "どちらが高いかは年度で変わる"
+        ]
+      ],
+      "caption": "最も低い年も基準を超えるか確かめる"
     }
   ]
 }

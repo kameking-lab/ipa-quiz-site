@@ -240,7 +240,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。空欄エーは、65歳超継続雇用促進コースの対象となります。空欄ビーは、50歳以上という選択肢です。",
+      "say": "正解はウ。定年の廃止は継続雇用のコース、無期転換で見る年齢は50歳以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "定年の定めを廃止する取組は、65歳超継続雇用促進コースの対象です。一方、高年齢者無期雇用転換コースでは、転換する有期契約労働者が50歳以上で、定年年齢未満であることが要件です。",
+      "say": "ウの前半は、定年を廃止して長く働けるようにする取組です。65歳超継続雇用促進コースに該当します。後半は期限付きで雇う人を期限のない契約に変える取組です。対象者は50歳以上で定年年齢未満です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -261,7 +261,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。ビーは40歳以上ではなく50歳以上。正しい組合せはエー、65歳超継続雇用促進コースの対象となります。ビー、50歳以上です。",
+      "say": "アは定年廃止のコースが合いますが、転換者の条件を40歳以上としています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -272,7 +272,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。ビーは45歳以上ではなく50歳以上。正しい組合せはエー、65歳超継続雇用促進コースの対象となります。ビー、50歳以上です。",
+      "say": "イもコースが合いますが、45歳以上という年齢が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -283,7 +283,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。エーはいずれのコースの対象にもなりません。ではなく65歳超継続雇用促進コースの対象となります、ビーは45歳以上ではなく50歳以上。正しい組合せはエー、65歳超継続雇用促進コースの対象となります。ビー、50歳以上です。",
+      "say": "エは定年廃止を対象外とし、無期転換の年齢を45歳以上としています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -294,7 +294,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オについて。エーはいずれのコースの対象にもなりません。ではなく65歳超継続雇用促進コースの対象となります。正しい組合せはエー、65歳超継続雇用促進コースの対象となります。ビー、50歳以上です。",
+      "say": "オは50歳以上が合いますが、定年廃止にも対応するコースがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -305,7 +305,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "65歳超雇用推進助成金は、事業主の取組に応じてコースが分かれます。",
+      "say": "定年制度の変更と、雇用契約の変更で、対応するコースを使い分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -317,16 +317,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "Ａ：65 歳超継続雇用促進コースの対象となります。   Ｂ：40 歳以上",
-      "error_span": "Ａ：65 歳超継続雇用促進コースの対象となります。   Ｂ：40 歳以上",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：65 歳超継続雇用促進コースの対象となります。   Ｂ：45 歳以上",
-      "error_span": "Ａ：65 歳超継続雇用促進コースの対象となります。   Ｂ：45 歳以上",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -341,16 +341,16 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：いずれのコースの対象にもなりません。       Ｂ：45 歳以上",
-      "error_span": "Ａ：いずれのコースの対象にもなりません。       Ｂ：45 歳以上",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "Ａ：いずれのコースの対象にもなりません。       Ｂ：50 歳以上",
-      "error_span": "Ａ：いずれのコースの対象にもなりません。       Ｂ：50 歳以上",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s22"
     }
   ],
@@ -359,6 +359,24 @@
       "literal": "：",
       "meaning": "ラベルと内容の対応",
       "reading": "は、または区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s18",
+      "kind": "table",
+      "title": "65歳超雇用推進助成金の2コース",
+      "rows": [
+        [
+          "定年の廃止",
+          "65歳超継続雇用促進コースの対象となる取組"
+        ],
+        [
+          "無期雇用転換",
+          "転換する有期契約労働者は50歳以上で定年年齢未満"
+        ]
+      ],
+      "caption": "雇用制度と転換対象者の年齢を確認"
     }
   ]
 }
