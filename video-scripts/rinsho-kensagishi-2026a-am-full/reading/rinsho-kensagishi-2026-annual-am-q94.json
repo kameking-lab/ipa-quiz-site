@@ -1,0 +1,223 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-am-q94",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf",
+    "attribution": "出典：厚生労働省『第72回臨床検査技師国家試験』午前 問94（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "国勢調査で分かるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "粗死亡率"
+      },
+      {
+        "label_official": "2",
+        "text": "平均寿命"
+      },
+      {
+        "label_official": "3",
+        "text": "総再生産率"
+      },
+      {
+        "label_official": "4",
+        "text": "老年化指数"
+      },
+      {
+        "label_official": "5",
+        "text": "合計特殊出生率"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "国勢調査で分かるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問94。国勢調査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "国勢調査で分かるのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、粗死亡率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、平均寿命。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、総再生産率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、老年化指数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、合計特殊出生率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "国勢調査で分かるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。老年化指数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "正解は老年化指数です。国勢調査による年齢別人口から、65歳以上人口を15歳未満人口で割り100を掛けて求められます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、粗死亡率には死亡数の情報が必要です。人口を調べる国勢調査の年齢別人口だけから、直接求める指標とは異なります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、平均寿命は生命表などの死亡に関する情報から求めます。国勢調査の人口の年齢構造だけで直接求めるものではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、総再生産率は女性の年齢別の女児出生に関する情報を必要とします。国勢調査による年齢別人口だけで直接求める指標ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、合計特殊出生率は女性の年齢別出生率を合計する指標です。出生数に関する情報が必要で、国勢調査の人口だけから直接求めません。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出生数、死亡数や年齢別の出生・死亡に関する情報を必要とする指標と、人口の年齢構造から求める指標を区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "粗死亡率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "平均寿命",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "総再生産率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "老年化指数",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "合計特殊出生率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ]
+}

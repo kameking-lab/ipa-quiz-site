@@ -1,0 +1,246 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-am-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf",
+    "attribution": "出典：厚生労働省『第72回臨床検査技師国家試験』午前 問1（問題・正答）。解説は独自作成です。"
+  },
+  "original": {
+    "prompt": "糖尿病の1 型と2 型の分類に有用な検査項目はどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "血　糖"
+      },
+      {
+        "label_official": "2",
+        "text": "HbA1c"
+      },
+      {
+        "label_official": "3",
+        "text": "インスリン"
+      },
+      {
+        "label_official": "4",
+        "text": "抗GAD 抗体"
+      },
+      {
+        "label_official": "5",
+        "text": "グリコアルブミン"
+      }
+    ],
+    "answer_official_label": [
+      "3",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "糖尿病の1型と2型の分類に有用な検査項目はどれか。2つ選べ。",
+    "direction": "other",
+    "selection": "all",
+    "required_selections": 2
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。糖尿病の病型と検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "糖尿病の1型と2型の分類に有用な検査項目はどれか。2つ選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、血、糖。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、HbA1c。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、インスリン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、抗ジーエーディー 抗体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、グリコアルブミン。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "糖尿病の1型と2型の分類に有用な検査項目はどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。インスリン。4番。抗ジーエーディー 抗体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "1型糖尿病は膵ベータ細胞の破壊、多くは自己免疫性、によるインスリン分泌の絶対的欠乏、2型はインスリン分泌低下とインスリン抵抗性による。このため病型の分類には、インスリン分泌能、血中インスリン、シーペプチド、と自己免疫の指標、抗ジーエーディー抗体など膵島関連自己抗体、が有用である。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、血糖は高血糖の診断や血糖コントロールの指標であり、1型でも2型でも上昇するため病型の分類には有用でない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、HbA1cは過去1、から、2か月の平均血糖を反映するコントロール指標で、病型による特異的な差はなく分類には使えない。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、グリコアルブミンは過去約2週間の血糖コントロールを反映する指標であり、病型の分類には用いられない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "血糖・HbA1c・グリコアルブミンは血糖コントロールの指標で、病型の鑑別には使えない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "血　糖",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "HbA1c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "インスリン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "抗GAD 抗体",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "グリコアルブミン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "GAD",
+      "meaning": "ラベルまたは略号",
+      "reading": "ジーエーディー"
+    },
+    {
+      "literal": "β",
+      "meaning": "式または演算",
+      "reading": "ベータ"
+    },
+    {
+      "literal": "C",
+      "meaning": "ラベルまたは略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "式または演算",
+      "reading": "、から、"
+    }
+  ]
+}
