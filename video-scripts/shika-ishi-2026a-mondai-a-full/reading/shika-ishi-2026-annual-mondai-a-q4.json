@@ -1,0 +1,352 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q4",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問4（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "4 HbA1c について正しいのはどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "心筋梗塞で低値を示す。"
+      },
+      {
+        "label_official": "B",
+        "text": "尿を検体として用いる。"
+      },
+      {
+        "label_official": "C",
+        "text": "空腹時に測定する必要がある。"
+      },
+      {
+        "label_official": "D",
+        "text": "過去1 ～2 か月の血糖状態を反映する。"
+      },
+      {
+        "label_official": "E",
+        "text": "Child-Pugh 分類の評価項目に含まれる。"
+      }
+    ],
+    "answer_official_label": "D"
+  },
+  "ask": {
+    "text": "HbA1c について正しいのはどれか。1 つ選べ。",
+    "direction": "correct",
+    "selection": "one",
+    "required_count": 1
+  },
+  "segments": [
+    {
+      "id": "q4-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。歯科麻酔。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q4-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヘモグロビン エーワンシー について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "4 HbA1c について正しいのはどれか。"
+    },
+    {
+      "id": "q4-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "1 つ選べ。"
+    },
+    {
+      "id": "q4-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。心筋梗塞で低値を示す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "心筋梗塞で低値を示す。"
+    },
+    {
+      "id": "q4-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。尿を検体として用いる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "尿を検体として用いる。"
+    },
+    {
+      "id": "q4-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。空腹時に測定する必要がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "空腹時に測定する必要がある。"
+    },
+    {
+      "id": "q4-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。過去1から2 か月の血糖状態を反映する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "過去1 ～2 か月の血糖状態を反映する。"
+    },
+    {
+      "id": "q4-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。チャイルド ピュー 分類の評価項目に含まれる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "Child-Pugh 分類の評価項目に含まれる。"
+    },
+    {
+      "id": "q4-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヘモグロビン エーワンシー について正しいのはどれか。1 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q4-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はディー。過去1から2カ月の血糖の状態を反映します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q4-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "ヘモグロビンは、赤血球で酸素を運ぶたんぱく質です。ディーは、ヘモグロビンに糖が付いた割合から、過去1から2カ月の血糖の状態が分かるという記述でした。赤血球はしばらく血液中を巡るので、採血した瞬間だけの値にはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q4-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ア]",
+      "say": "エーは、心筋梗塞のために低い値になるという記述でした。この値は、血糖のほか赤血球の寿命などに影響され、心筋梗塞だけで低いと判断できません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q4-13-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[イ]",
+      "say": "ビーは尿を使うという記述でしたが、測るヘモグロビンは赤血球にあるので、血液を使います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q4-14-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ウ]",
+      "say": "シーは空腹時に測るという記述でしたが、日々の血糖の影響を積み重ねた値なので、測定時の空腹は必須ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q4-15-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[オ]",
+      "say": "イーは、チャイルド ピュー分類の項目という記述でした。この分類は肝臓の機能を、血液の成分や腹水、意識への影響などから評価します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q4-16-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "ヘモグロビン エーワンシーは、血液を使って最近の血糖の傾向を調べる指標です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "心筋梗塞で低値を示す。",
+      "error_span": "心筋梗塞で低値を示す。",
+      "reason_mode": "detailed",
+      "covered_by": "q4-12-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "尿を検体として用いる。",
+      "error_span": "尿を検体として用いる。",
+      "reason_mode": "brief",
+      "covered_by": "q4-13-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "空腹時に測定する必要がある。",
+      "error_span": "空腹時に測定する必要がある。",
+      "reason_mode": "brief",
+      "covered_by": "q4-14-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "correct",
+      "judgement_span": "過去1 ～2 か月の血糖状態を反映する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4-11-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "Child-Pugh 分類の評価項目に含まれる。",
+      "error_span": "Child-Pugh 分類の評価項目に含まれる。",
+      "reason_mode": "detailed",
+      "covered_by": "q4-15-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Child-Pugh",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "チャイルド ピュー"
+    },
+    {
+      "literal": "HbA1c",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ヘモグロビン エーワンシー"
+    },
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q4（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q4-11-reason",
+      "kind": "table",
+      "title": "HbA1cで分かること",
+      "rows": [
+        [
+          "測るもの",
+          "赤血球のヘモグロビンに糖が付いた割合"
+        ],
+        [
+          "反映する期間",
+          "主に過去1〜2カ月"
+        ],
+        [
+          "検体",
+          "血液。空腹時でなくても測定可能"
+        ]
+      ]
+    }
+  ]
+}

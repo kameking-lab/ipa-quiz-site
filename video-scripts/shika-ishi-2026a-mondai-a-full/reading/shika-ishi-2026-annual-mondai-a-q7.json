@@ -1,0 +1,326 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q7",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問7（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "7 患者の人権尊重に寄与するのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "後発医薬品の普及"
+      },
+      {
+        "label_official": "B",
+        "text": "医療費適正化計画の推進"
+      },
+      {
+        "label_official": "C",
+        "text": "セカンドオピニオンの推奨"
+      },
+      {
+        "label_official": "D",
+        "text": "インフォームド・アセントの普及"
+      },
+      {
+        "label_official": "E",
+        "text": "ライフステージに応じた保健目標の設定"
+      }
+    ],
+    "answer_official_label": "CD"
+  },
+  "ask": {
+    "text": "患者の人権尊重に寄与するのはどれか。2 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "q7-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。歯科医療管理。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q7-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "患者の人権尊重に寄与するのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "7 患者の人権尊重に寄与するのはどれか。"
+    },
+    {
+      "id": "q7-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "2 つ選べ。"
+    },
+    {
+      "id": "q7-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。後発医薬品の普及",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "後発医薬品の普及"
+    },
+    {
+      "id": "q7-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。医療費適正化計画の推進",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "医療費適正化計画の推進"
+    },
+    {
+      "id": "q7-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。セカンドオピニオンの推奨",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "セカンドオピニオンの推奨"
+    },
+    {
+      "id": "q7-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。インフォームド・アセントの普及",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "インフォームド・アセントの普及"
+    },
+    {
+      "id": "q7-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。ライフステージに応じた保健目標の設定",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "ライフステージに応じた保健目標の設定"
+    },
+    {
+      "id": "q7-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "患者の人権尊重に寄与するのはどれか。2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q7-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はシーとディー。セカンドオピニオンと、インフォームド・アセントです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "CD"
+    },
+    {
+      "id": "q7-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "人権を尊重する医療では、患者自身が説明を受け、意向を伝えられるようにします。シーは、別の医師の意見も聞けるよう勧めることでした。治療を選ぶ材料が増えます。ディーは、年齢に合う説明を聞いた子どもが、治療について納得や意向を示す機会を作ることでした。これがインフォームド・アセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q7-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ア]",
+      "say": "エーは後発医薬品の普及でした。同じ有効成分を使う薬を広め、薬剤費などに関わる取組です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q7-13-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[イ]",
+      "say": "ビーの医療費適正化計画は、医療費や医療提供の見直しを行う取組です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q7-14-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[オ]",
+      "say": "イーは、幼児期や高齢期などに分けて保健目標を作るという記述でした。年代ごとの健康づくりを計画する方法です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q7-15-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "本人が考えるための情報を得て、自分の考えを伝えられるようにすることが、患者の人権を守ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "後発医薬品の普及",
+      "error_span": "後発医薬品の普及",
+      "reason_mode": "brief",
+      "covered_by": "q7-12-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "医療費適正化計画の推進",
+      "error_span": "医療費適正化計画の推進",
+      "reason_mode": "brief",
+      "covered_by": "q7-13-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "correct",
+      "judgement_span": "セカンドオピニオンの推奨",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7-11-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "correct",
+      "judgement_span": "インフォームド・アセントの普及",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7-11-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "ライフステージに応じた保健目標の設定",
+      "error_span": "ライフステージに応じた保健目標の設定",
+      "reason_mode": "brief",
+      "covered_by": "q7-14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q7（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q7-11-reason",
+      "kind": "compare",
+      "title": "患者の意思を支える方法",
+      "rows": [
+        [
+          "セカンドオピニオン",
+          "ほかの医師の意見を聞く"
+        ],
+        [
+          "インフォームド・アセント",
+          "子どもが説明を聞いて意向を示す"
+        ]
+      ]
+    }
+  ]
+}

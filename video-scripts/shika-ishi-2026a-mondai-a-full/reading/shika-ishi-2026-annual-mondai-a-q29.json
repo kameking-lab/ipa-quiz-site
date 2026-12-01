@@ -1,0 +1,345 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q29",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問29（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "29 弾性エネルギーを求めるのに必要なのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "耐　力"
+      },
+      {
+        "label_official": "B",
+        "text": "弾性限"
+      },
+      {
+        "label_official": "C",
+        "text": "最大強さ"
+      },
+      {
+        "label_official": "D",
+        "text": "破断強さ"
+      },
+      {
+        "label_official": "E",
+        "text": "Young〈ヤング〉率"
+      }
+    ],
+    "answer_official_label": "BE"
+  },
+  "ask": {
+    "text": "弾性エネルギーを求めるのに必要なのはどれか。2 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "q29-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。基礎歯学。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q29-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "弾性エネルギーを求めるのに必要なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "29 弾性エネルギーを求めるのに必要なのはどれか。"
+    },
+    {
+      "id": "q29-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "2 つ選べ。"
+    },
+    {
+      "id": "q29-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。耐力",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "耐　力"
+    },
+    {
+      "id": "q29-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。弾性限",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "弾性限"
+    },
+    {
+      "id": "q29-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。最大強さ",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "最大強さ"
+    },
+    {
+      "id": "q29-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。破断強さ",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "破断強さ"
+    },
+    {
+      "id": "q29-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。ヤング率",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "Young〈ヤング〉率"
+    },
+    {
+      "id": "q29-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "弾性エネルギーを求めるのに必要なのはどれか。2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q29-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はビーとイー。弾性限と、ヤング率です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "BE"
+    },
+    {
+      "id": "q29-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "弾性エネルギーは、曲げた物が元に戻るときに取り出せるエネルギーです。ビーは、変形しても元に戻れる限界の力の大きさ、弾性限でした。イーは、材料の変形しにくさを示すヤング率でした。この2つから曲線の弾性域の面積を求めます。直線で近似するときは、限界での応力の二乗をヤング率の2倍で割ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q29-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ア]",
+      "say": "エーの耐力は、少し変形が残る条件で定める実用上の強さです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q29-13-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ウ]",
+      "say": "シーの最大強さは、壊れるまでに耐えた最も大きな応力です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q29-14-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[エ]",
+      "say": "ディーの破断強さは、実際に材料が切れたり割れたりする瞬間の応力です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q29-15-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "元に戻れる範囲に蓄えたエネルギーは、弾性限とヤング率で求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "耐　力",
+      "error_span": "耐　力",
+      "reason_mode": "brief",
+      "covered_by": "q29-12-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "correct",
+      "judgement_span": "弾性限",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-11-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "最大強さ",
+      "error_span": "最大強さ",
+      "reason_mode": "brief",
+      "covered_by": "q29-13-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "破断強さ",
+      "error_span": "破断強さ",
+      "reason_mode": "brief",
+      "covered_by": "q29-14-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "Young〈ヤング〉率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q29-11-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Young〈ヤング〉",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ヤング"
+    },
+    {
+      "literal": "Young",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ヤング"
+    },
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q29（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q29-11-reason",
+      "kind": "calc",
+      "title": "弾性エネルギー密度に使う値",
+      "rows": [
+        [
+          "弾性限",
+          "元に戻れる最大の応力"
+        ],
+        [
+          "ヤング率",
+          "弾性域での変形しにくさ"
+        ],
+        [
+          "線形弾性",
+          "弾性限での応力² ÷（2 × ヤング率）"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "弾性限での応力",
+        "ヤング率"
+      ]
+    }
+  ]
+}

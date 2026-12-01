@@ -1,0 +1,320 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "MRI 装置の生データと画像信号で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "k-空間には生データの虚数成分だけが収められる。"
+      },
+      {
+        "label_official": "2",
+        "text": "空気の信号は0 、水の信号は1000 近傍に分布する。"
+      },
+      {
+        "label_official": "3",
+        "text": "生データをフーリエ変換した後の画像信号はk-空間に保管される。"
+      },
+      {
+        "label_official": "4",
+        "text": "画像信号はフーリエ変換後の虚数成分と実数成分の両方を用いて表される。"
+      },
+      {
+        "label_official": "5",
+        "text": "水は生体内で最も存在比が大きいため、画像の中で最も高い信号値となる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "MRI 装置の生データと画像信号で正しいのはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "opening_note",
+      "role": "opening_note",
+      "source_ref": "prompt",
+      "say": "過去問エーアイです。第七十八回、二千二十六年の診療放射線技師国家試験、午前の全九十八問を解説します。長く考えたいときは一時停止してください。法令問題は、問題データの基準日、二千二十六年二月十九日に基づきます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。エムアールアイの画像信号。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムアールアイ装置の生データと画像信号で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ケー空間には生データの虚数成分だけが収められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空気の信号は0 、水の信号は1000 近傍に分布する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。生データをフーリエ変換した後の画像信号はケー空間に保管される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。画像信号はフーリエ変換後の虚数成分と実数成分の両方を用いて表される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。水は生体内で最も存在比が大きいため、画像の中で最も高い信号値となる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エムアールアイ装置の生データと画像信号で正しいのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は4番。変換後の実数成分と虚数成分の両方を使います。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "エムアールアイの生データには、数の向きを表す情報もあります。実数と虚数を組み合わせると、その向きと大きさを一緒に扱えます。4番は、フーリエ変換で画像のデータにした後、両方の成分を使うという記述でした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番は、水の信号が1000近くと決まるという記述でした。エムアールアイの明るさは撮影条件や表示の調整で変わり、物質ごとに固定した値はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番は、水が体に多いので必ず最も明るいという記述でした。ティー1やティー2は、信号が時間とともにどう変わるかを表します。水や脂肪の明るさは、これらの性質と撮像の設定で変わります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "エムアールアイでは、実数と虚数を含む生データを変換し、その両成分から画像を作ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "k-空間には生データの虚数成分だけが収められる。",
+      "error_span": "k-空間には生データの虚数成分だけが収められる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "空気の信号は0 、水の信号は1000 近傍に分布する。",
+      "error_span": "空気の信号は0 、水の信号は1000 近傍に分布する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "生データをフーリエ変換した後の画像信号はk-空間に保管される。",
+      "error_span": "生データをフーリエ変換した後の画像信号はk-空間に保管される。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "画像信号はフーリエ変換後の虚数成分と実数成分の両方を用いて表される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "水は生体内で最も存在比が大きいため、画像の中で最も高い信号値となる。",
+      "error_span": "水は生体内で最も存在比が大きいため、画像の中で最も高い信号値となる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "k-空間",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "ケー空間"
+    },
+    {
+      "literal": "MRI",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "MR",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "エムアール"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢番号",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢番号",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q1/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "MRIの生データから画像まで",
+      "rows": [
+        [
+          "k空間",
+          "実数・虚数を含む生データ"
+        ],
+        [
+          "フーリエ変換",
+          "位置ごとの画像データに変換"
+        ],
+        [
+          "画像",
+          "両成分から信号の大きさなどを求める"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,294 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q55",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問55（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "55 口腔カンジダ症のリスク因子はどれか。3 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "含　嗽"
+      },
+      {
+        "label_official": "B",
+        "text": "舌ブラシの使用"
+      },
+      {
+        "label_official": "C",
+        "text": "抗菌薬の長期服用"
+      },
+      {
+        "label_official": "D",
+        "text": "義歯床用材料の劣化"
+      },
+      {
+        "label_official": "E",
+        "text": "副腎皮質ステロイド薬の長期服用"
+      }
+    ],
+    "answer_official_label": "CDE"
+  },
+  "ask": {
+    "text": "口腔カンジダ症のリスク因子はどれか。3 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 3
+  },
+  "segments": [
+    {
+      "id": "q55-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。基礎歯学。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q55-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "口腔カンジダ症のリスク因子はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "55 口腔カンジダ症のリスク因子はどれか。"
+    },
+    {
+      "id": "q55-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "3 つ選べ。"
+    },
+    {
+      "id": "q55-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。含嗽",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "含　嗽"
+    },
+    {
+      "id": "q55-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。舌ブラシの使用",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "舌ブラシの使用"
+    },
+    {
+      "id": "q55-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。抗菌薬の長期服用",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "抗菌薬の長期服用"
+    },
+    {
+      "id": "q55-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。義歯床用材料の劣化",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "義歯床用材料の劣化"
+    },
+    {
+      "id": "q55-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。副腎皮質ステロイド薬の長期服用",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "副腎皮質ステロイド薬の長期服用"
+    },
+    {
+      "id": "q55-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "口腔カンジダ症のリスク因子はどれか。3 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q55-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はシーとディーとイー。抗菌薬の長期服用、入れ歯の材料の劣化、ステロイド薬の長期服用です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "CDE"
+    },
+    {
+      "id": "q55-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "カンジダは、口にいることがある真菌、つまりかびの仲間です。シーは抗菌薬を長く使うことでした。口の細菌のバランスが変わるため、カンジダが増えやすくなります。ディーは入れ歯の材料が劣化することでした。表面に汚れや菌が付きやすくなります。イーはステロイド薬を長く使うことでした。免疫の働きが下がり、カンジダを抑えにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q55-12-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "カンジダ症では、口の細菌のバランス、入れ歯の表面、体の防御力の変化を考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "含　嗽",
+      "error_span": "含　嗽",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q55-11-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "舌ブラシの使用",
+      "error_span": "舌ブラシの使用",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q55-11-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "correct",
+      "judgement_span": "抗菌薬の長期服用",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55-11-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "correct",
+      "judgement_span": "義歯床用材料の劣化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55-11-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "副腎皮質ステロイド薬の長期服用",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q55-11-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q55（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q55-11-reason",
+      "kind": "table",
+      "title": "口腔カンジダ症が起こりやすくなる理由",
+      "rows": [
+        [
+          "抗菌薬を長く使う",
+          "口の細菌のバランスが変わる"
+        ],
+        [
+          "入れ歯の劣化",
+          "菌が付きやすくなる"
+        ],
+        [
+          "ステロイド薬を長く使う",
+          "免疫の働きが弱まる"
+        ]
+      ]
+    }
+  ]
+}

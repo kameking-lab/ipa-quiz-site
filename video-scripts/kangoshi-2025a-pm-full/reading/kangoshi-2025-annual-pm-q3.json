@@ -1,0 +1,218 @@
+{
+  "question_id": "kangoshi-2025-annual-pm-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05c_01.pdf#page=7",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05seitou.pdf#page=1",
+    "attribution": "出典：厚生労働省「第115回看護師国家試験」午後 問3（問題・正答）。問題文・選択肢は原典どおりで、表示のため改行・字間・選択肢番号の書式のみ調整しています（加工）。解説は過去問AIが独自に作成したもので、厚生労働省とは関係ありません。"
+  },
+  "original": {
+    "prompt": "介護保険制度における、最も高い自己負担割合はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 割"
+      },
+      {
+        "label_official": "2",
+        "text": "3 割"
+      },
+      {
+        "label_official": "3",
+        "text": "5 割"
+      },
+      {
+        "label_official": "4",
+        "text": "7 割"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "介護保険制度における、最も高い自己負担割合はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "第3問。介護保険の利用者負担。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q3-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "介護保険制度における、最も高い自己負担割合はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q3-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1割",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3割",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5割",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。7割",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "介護保険制度における、最も高い自己負担割合はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q3-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。3割。所得によって変わる利用者負担のうち、最も高い割合です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3-09",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "介護保険の自己負担は、サービス費用のうち利用者が直接払う分です。所得に応じて1割、2割、3割のいずれかなので、2番の3割が上限です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q3-10",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "介護保険サービスの負担割合は1割から3割の間です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1 割",
+      "error_span": "1 割",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3 割",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5 割",
+      "error_span": "5 割",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "7 割",
+      "error_span": "7 割",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3-09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "介護保険の利用者負担は所得に応じて1割、2割、3割です。出題時点で最も高いのは3割になります。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kangoshi/2025-annual.json#kangoshi-2025-annual-pm-q3/explanation",
+      "reference_urls": [
+        "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-03_04_05.html",
+        "https://www.mhlw.go.jp/content/001512842.pdf"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q3-09",
+      "kind": "table",
+      "title": "介護保険サービスの自己負担",
+      "rows": [
+        [
+          "割合",
+          "所得に応じて1割、2割、3割"
+        ],
+        [
+          "最も高い割合",
+          "3割"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,289 @@
+{
+  "question_id": "yakuzaishi-2026-annual-practical-q327",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source_path": "data/questions/yakuzaishi/2026-annual.json",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677932.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "注射剤調剤として適切なのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "抗がん剤を調製する場合は、陰圧操作で行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "使用期限が長い方の注射剤を優先的に払い出す。"
+      },
+      {
+        "label_official": "3",
+        "text": "箱を開封したばかりの輸液製剤であっても、液漏れがないことを確認する。"
+      },
+      {
+        "label_official": "4",
+        "text": "輸液製剤のゴム栓のシールがはがれている場合、目視でゴム栓に異常がなければ、そのまま調剤する。"
+      },
+      {
+        "label_official": "5",
+        "text": "閉鎖式薬物移送システム（CSTD）は、無菌性を向上させる目的で使用する。"
+      }
+    ],
+    "answer_official_label": "1,3"
+  },
+  "ask": {
+    "text": "注射剤調剤として適切なのはどれか。２つ選べ。",
+    "direction": "correct",
+    "selection": "all",
+    "required_selections": 2
+  },
+  "segments": [
+    {
+      "id": "title_1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問327。注射剤の調剤と安全。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "注射剤調剤として適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt_2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。抗がん剤を調製する場合は、陰圧操作で行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。使用期限が長い方の注射剤を優先的に払い出す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。箱を開封したばかりの輸液製剤であっても、液漏れがないことを確認する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。輸液製剤のゴム栓のシールがはがれている場合、目視でゴム栓に異常がなければ、そのまま調剤する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。閉鎖式薬物移送システム、シーエスティーディー。は、無菌性を向上させる目的で使用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask_1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "注射剤調剤として適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reveal_1",
+      "role": "reveal",
+      "source_ref": "choices[1,3]",
+      "say": "正解は1番と3番。抗がん剤の調製は陰圧で行い、開けた直後の輸液も液漏れを確認します。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1,3"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[1,3]",
+      "say": "注射剤を準備するときは、薬剤が外へ出ることと、容器の中が汚れることの両方に注意します。1番は、抗がん剤を陰圧で調製するという記述でした。陰圧は外より中の圧力が低い状態で、薬剤が外に漏れにくくなります。3番は、輸液の箱を開けた直後でも液漏れを見るという記述でした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は期限が長い薬から出すという記述でしたが、期限が近い物から使うと、在庫が期限切れになるのを防げます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ゴム栓のシールが外れても、目で異常が見えなければ使うという記述でした。菌が入っていないかは、見た目だけでは確かめられません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_4",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、閉鎖式薬物移送システムは菌をさらに減らすために使うという記述でした。この器具は薬の移し替えの途中で外へ薬が出るのを抑え、調製する人などが薬に触れるのを防ぐ目的で使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary_1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "注射剤の調製では、薬剤の漏れと製品の汚染を、それぞれの手段で防ぎます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "抗がん剤を調製する場合は、陰圧操作で行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "使用期限が長い方の注射剤を優先的に払い出す。",
+      "error_span": "使用期限が長い方の注射剤を優先的に払い出す。",
+      "reason_mode": "brief",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "箱を開封したばかりの輸液製剤であっても、液漏れがないことを確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "輸液製剤のゴム栓のシールがはがれている場合、目視でゴム栓に異常がなければ、そのまま調剤する。",
+      "error_span": "輸液製剤のゴム栓のシールがはがれている場合、目視でゴム栓に異常がなければ、そのまま調剤する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "無菌性を向上させる目的",
+      "error_span": "閉鎖式薬物移送システム（CSTD）は、無菌性を向上させる目的で使用する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CSTD",
+      "meaning": "原文の単位・略語・化学名",
+      "reading": "シーエスティーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "compare",
+      "title": "注射剤の調製で防ぐ問題",
+      "rows": [
+        [
+          "調製中に薬が外へ出る",
+          "抗がん剤は陰圧で操作"
+        ],
+        [
+          "容器に傷みがある",
+          "開封直後でも液漏れを点検"
+        ]
+      ]
+    }
+  ]
+}

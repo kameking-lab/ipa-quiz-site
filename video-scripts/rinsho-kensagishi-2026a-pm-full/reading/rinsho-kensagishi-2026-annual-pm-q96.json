@@ -1,0 +1,301 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q96",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf#page=39",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "医療情報システムに用いられる標準規約はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "DICOM"
+      },
+      {
+        "label_official": "2",
+        "text": "HL7"
+      },
+      {
+        "label_official": "3",
+        "text": "JPEG"
+      },
+      {
+        "label_official": "4",
+        "text": "MP3"
+      },
+      {
+        "label_official": "5",
+        "text": "PDF"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "医療情報システムに用いられる標準規約はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "DICOM",
+      "error_span": "DICOM",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "HL7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "JPEG",
+      "error_span": "JPEG",
+      "reason_mode": "brief",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "MP3",
+      "error_span": "MP3",
+      "reason_mode": "brief",
+      "covered_by": "reason_4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "PDF",
+      "error_span": "PDF",
+      "reason_mode": "brief",
+      "covered_by": "reason_5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問96。医療情報の標準規約。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療情報システムに用いられる標準規約はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダイコム",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エイチエルセブン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ジェイペグ",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エムピースリー",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ピーディーエフ",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療情報システムに用いられる標準規約はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。医療情報のやり取りを定めるエイチエルセブンです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "異なる医療システム同士が情報を交換するには、項目の意味や並びに共通の決まりが要ります。2番のエイチエルセブンは、検査結果などの医療情報をやり取りする標準です。ダイコムも、医療の中で特に画像を扱う別の標準です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番のジェイペグは、静止した画像を数字にして圧縮する形式です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_4",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番のエムピースリーは、音声を数字にして圧縮する形式です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番のピーディーエフは、文書を同じように表示し配るための形式です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "情報を交換する規約のエイチエルセブンと、医用画像を中心に扱うダイコムを区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DICOM",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "ダイコム"
+    },
+    {
+      "literal": "JPEG",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "ジェイペグ"
+    },
+    {
+      "literal": "HL7",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "エイチエルセブン"
+    },
+    {
+      "literal": "MP3",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "エムピースリー"
+    },
+    {
+      "literal": "PDF",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ピーディーエフ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-completion45.json#rinsho-kensagishi-2026-annual-pm-q96/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "医療情報交換の標準",
+      "rows": [
+        [
+          "HL7",
+          "医療情報システム同士で情報を交換"
+        ],
+        [
+          "DICOM",
+          "医用画像とその関連情報"
+        ]
+      ]
+    }
+  ]
+}

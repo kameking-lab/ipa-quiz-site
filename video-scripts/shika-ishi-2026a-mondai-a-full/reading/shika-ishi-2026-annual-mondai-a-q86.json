@@ -1,0 +1,351 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q86",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問86（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "86 顎骨病変がみられるのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "Gardner 症候群"
+      },
+      {
+        "label_official": "B",
+        "text": "基底細胞母斑症候群"
+      },
+      {
+        "label_official": "C",
+        "text": "Peutz-Jeghers 症候群"
+      },
+      {
+        "label_official": "D",
+        "text": "Sturge-Weber 症候群"
+      },
+      {
+        "label_official": "E",
+        "text": "Plummer-Vinson 症候群"
+      }
+    ],
+    "answer_official_label": "AB"
+  },
+  "ask": {
+    "text": "顎骨病変がみられるのはどれか。2 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "q86-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問86。基礎歯学。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q86-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "顎骨病変がみられるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "86 顎骨病変がみられるのはどれか。"
+    },
+    {
+      "id": "q86-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "2 つ選べ。"
+    },
+    {
+      "id": "q86-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。ガードナー 症候群",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "Gardner 症候群"
+    },
+    {
+      "id": "q86-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。基底細胞母斑症候群",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "基底細胞母斑症候群"
+    },
+    {
+      "id": "q86-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。ポイツ ジェガース 症候群",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "Peutz-Jeghers 症候群"
+    },
+    {
+      "id": "q86-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。スタージ ウェーバー 症候群",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "Sturge-Weber 症候群"
+    },
+    {
+      "id": "q86-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。プランマー ビンソン 症候群",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "Plummer-Vinson 症候群"
+    },
+    {
+      "id": "q86-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "顎骨病変がみられるのはどれか。2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q86-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエーとビー。ガードナー症候群と、基底細胞母斑症候群です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "AB"
+    },
+    {
+      "id": "q86-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "どちらも、全身の特徴と一緒にあごの骨の変化を調べます。エーのガードナー症候群では、あごの骨に骨が増えてできる骨腫がみられます。ビーの基底細胞母斑症候群では、歯が作られる組織に由来する袋状の病変、歯原性角化囊胞がみられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q86-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ウ]",
+      "say": "シーのポイツ ジェガース症候群では、唇や皮膚などの色素の斑点と、消化管にできるポリープが手掛かりです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q86-13-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[エ]",
+      "say": "ディーのスタージ ウェーバー症候群では、顔や脳を包む膜などの血管の異常が手掛かりです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q86-14-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[オ]",
+      "say": "イーのプランマー ビンソン症候群では、鉄の不足による貧血や飲み込みにくさが手掛かりです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q86-15-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "あごの骨では、骨腫ならガードナー症候群、歯原性角化囊胞なら基底細胞母斑症候群が手掛かりです。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "Gardner 症候群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86-11-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "correct",
+      "judgement_span": "基底細胞母斑症候群",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q86-11-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "Peutz-Jeghers 症候群",
+      "error_span": "Peutz-Jeghers 症候群",
+      "reason_mode": "brief",
+      "covered_by": "q86-12-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "Sturge-Weber 症候群",
+      "error_span": "Sturge-Weber 症候群",
+      "reason_mode": "brief",
+      "covered_by": "q86-13-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "Plummer-Vinson 症候群",
+      "error_span": "Plummer-Vinson 症候群",
+      "reason_mode": "brief",
+      "covered_by": "q86-14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Peutz-Jeghers",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ポイツ ジェガース"
+    },
+    {
+      "literal": "Sturge-Weber",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "スタージ ウェーバー"
+    },
+    {
+      "literal": "Plummer-Vinson",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "プランマー ビンソン"
+    },
+    {
+      "literal": "Gardner",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ガードナー"
+    },
+    {
+      "literal": "mm",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q86（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q86-11-reason",
+      "kind": "compare",
+      "title": "顎骨に病変が出る2つの症候群",
+      "rows": [
+        [
+          "ガードナー症候群",
+          "骨腫"
+        ],
+        [
+          "基底細胞母斑症候群",
+          "歯原性角化囊胞"
+        ]
+      ]
+    }
+  ]
+}

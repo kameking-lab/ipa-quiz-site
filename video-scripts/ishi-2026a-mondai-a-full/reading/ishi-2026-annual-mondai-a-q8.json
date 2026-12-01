@@ -1,0 +1,347 @@
+{
+  "question_id": "ishi-2026-annual-mondai-a-q8",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-01seitou.pdf",
+    "attribution": "出典：厚生労働省「第120回医師国家試験」問題A 問8（問題・正答）。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "Chronic kidney disease〈CKD〉, which affects around 20 million people in Japan, is a major cause of end-stage kidney disease. CKD severity is classified based on（①）and（②）.Choose the correct combination for ① and ② from below.eGFR：estimated glomerular filtration rate",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "①　body weight②　eGFR",
+        "label_in_data": "ア"
+      },
+      {
+        "label_official": "b",
+        "text": "①　body weight②　proteinuria（albuminuria）",
+        "label_in_data": "イ"
+      },
+      {
+        "label_official": "c",
+        "text": "①　creatinine②　daily salt intake",
+        "label_in_data": "ウ"
+      },
+      {
+        "label_official": "d",
+        "text": "①　creatinine②　eGFR",
+        "label_in_data": "エ"
+      },
+      {
+        "label_official": "e",
+        "text": "①　eGFR②　proteinuria（albuminuria）",
+        "label_in_data": "オ"
+      }
+    ],
+    "answer_official_label": "e",
+    "answer_in_data": "オ",
+    "answer_publication": "E"
+  },
+  "ask": {
+    "text": "Choose the correct combination for ① and ② from below.",
+    "direction": "correct",
+    "selection": "one",
+    "required_selections": 1,
+    "selection_instruction_source": "requiredSelections=1。公式PDF表紙の単一選択の解答方法に従う。"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "metadata",
+      "say": "問8。慢性腎臓病の重症度分類。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "慢性腎臓病、シーケーディーは、日本で約二千万人が罹患しており、末期腎不全の主な原因です。シーケーディーの重症度は、空欄の一番と空欄の二番に基づいて分類されます。空欄の一番と空欄の二番の正しい組合せを、次の選択肢から選びなさい。イージーエフアールは、推算糸球体濾過量です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "source_text": "Chronic kidney disease〈CKD〉, which affects around 20 million people in Japan, is a major cause of end-stage kidney disease. CKD severity is classified based on（①）and（②）.Choose the correct combination for ① and ② from below.eGFR：estimated glomerular filtration rate",
+      "source_span": [
+        0,
+        264
+      ]
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。空欄の一番はボディーウェイト。空欄の二番はイージーエフアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a",
+      "source_text": "①　body weight②　eGFR"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。空欄の一番はボディーウェイト。空欄の二番はプロテイニュリア、括弧内はアルブミニュリア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b",
+      "source_text": "①　body weight②　proteinuria（albuminuria）"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。空欄の一番はクレアチニン。空欄の二番はデイリーソルトインテイク。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c",
+      "source_text": "①　creatinine②　daily salt intake"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。空欄の一番はクレアチニン。空欄の二番はイージーエフアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d",
+      "source_text": "①　creatinine②　eGFR"
+    },
+    {
+      "id": "choice-e",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。空欄の一番はイージーエフアール。空欄の二番はプロテイニュリア、括弧内はアルブミニュリア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "e",
+      "source_text": "①　eGFR②　proteinuria（albuminuria）"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄の一番と空欄の二番の正しい組合せを、次の選択肢から選びなさい。一つ選べ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer",
+      "say": "正解はイー。空欄の1番はイージーエフアール、2番は尿たんぱく、または尿アルブミンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "慢性腎臓病では、長期にわたる腎臓の異常を評価します。イーは、イージーエフアールと尿たんぱくの組み合わせでした。イージーエフアールは、腎臓が血液をどれだけろ過できるかの推定値です。尿たんぱくは、たんぱく質がどれだけ尿に漏れているかです。代表的なたんぱく質をアルブミンといいます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは、クレアチニンと1日の食塩摂取量を組み合わせていました。食塩をどれだけ取るかは生活を見直す情報です。ここで分類に使うのは、腎臓のろ過と尿へのたんぱく質の漏れです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは、クレアチニンとイージーエフアールの組み合わせでした。血液中のクレアチニンは、ろ過能力を推定する材料です。ろ過側の指標が重なり、もう一方の尿たんぱくが欠けています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "腎臓の重症度を見極めるには、ろ過の力と、たんぱく質の漏れを組み合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "body weight",
+      "error_span": "body weight",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main",
+      "judgement_note": "体重とeGFRだけでは、腎障害の指標である尿蛋白・尿アルブミンの区分が含まれない。"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "body weight",
+      "error_span": "body weight",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main",
+      "judgement_note": "尿蛋白は必要な指標だが、体重ではGFR区分を評価できない。"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "①　creatinine②　daily salt intake",
+      "error_span": "①　creatinine②　daily salt intake",
+      "reason_mode": "detailed",
+      "covered_by": "reason-c",
+      "judgement_note": "クレアチニンと食塩摂取量の組合せは、CKDの重症度分類に用いる2区分ではない。"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "①　creatinine",
+      "error_span": "①　creatinine",
+      "reason_mode": "detailed",
+      "covered_by": "reason-d",
+      "judgement_note": "クレアチニンとeGFRはともに腎機能に関係する情報で、尿蛋白の区分が欠けている。"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "correct",
+      "judgement_span": "①　eGFR②　proteinuria（albuminuria）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main",
+      "judgement_note": "GFR区分と蛋白尿・アルブミン尿区分の組合せであり、正しい。"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "選択肢ラベル。問題データのアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "選択肢ラベル。問題データのイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "選択肢ラベル。問題データのウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "選択肢ラベル。問題データのエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "選択肢ラベル。問題データのオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "〈〉",
+      "meaning": "略称を囲む括弧。中身も読む",
+      "reading": "語句の区切り"
+    },
+    {
+      "literal": "①",
+      "meaning": "第一の空欄",
+      "reading": "空欄の一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "第二の空欄",
+      "reading": "空欄の二番"
+    },
+    {
+      "literal": "CKD",
+      "meaning": "慢性腎臓病の略称",
+      "reading": "シーケーディー"
+    },
+    {
+      "literal": "eGFR",
+      "meaning": "原文で定義された推算糸球体濾過量",
+      "reading": "イージーエフアール"
+    },
+    {
+      "literal": "20 million",
+      "meaning": "人数",
+      "reading": "約二千万人"
+    },
+    {
+      "literal": "end-stage",
+      "meaning": "病期を表す複合語",
+      "reading": "末期"
+    },
+    {
+      "literal": "（albuminuria）",
+      "meaning": "蛋白尿に添えられた括弧内の語",
+      "reading": "括弧内はアルブミニュリア"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "CKD重症度を原疾患、GFR区分、蛋白尿区分で評価する。クレアチニンを用いたGFR推算と区別する。",
+      "source": "https://jsn.or.jp/data/gl2023_ckd_ch01.pdf"
+    }
+  ],
+  "verdict_basis": "公式の問いに対する選択の正誤。correctは選ぶ肢。incorrectは選ばない肢。",
+  "reading_notes": [
+    "英語本文は人数・因果関係・空欄・指示・eGFRの定義をすべて保って日本語へ読み下す。選択肢の英単語は発音で読み、答えは先に補わない。"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "慢性腎臓病の重症度を見る指標",
+      "rows": [
+        [
+          "eGFR",
+          "血液をろ過する力の推定値"
+        ],
+        [
+          "蛋白尿・アルブミン尿",
+          "たんぱく質の尿への漏れ"
+        ]
+      ]
+    }
+  ]
+}

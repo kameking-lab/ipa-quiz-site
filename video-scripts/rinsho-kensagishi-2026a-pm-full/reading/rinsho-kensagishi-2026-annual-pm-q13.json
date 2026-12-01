@@ -1,0 +1,289 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q13",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "一過性に脳全体が虚血状態になって起こる意識障害はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "傾　眠"
+      },
+      {
+        "label_official": "2",
+        "text": "昏　睡"
+      },
+      {
+        "label_official": "3",
+        "text": "昏　迷"
+      },
+      {
+        "label_official": "4",
+        "text": "失　神"
+      },
+      {
+        "label_official": "5",
+        "text": "せん妄"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "一過性に脳全体が虚血状態になって起こる意識障害はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "傾　眠",
+      "error_span": "傾　眠",
+      "reason_mode": "brief",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "昏　睡",
+      "error_span": "昏　睡",
+      "reason_mode": "brief",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "昏　迷",
+      "error_span": "昏　迷",
+      "reason_mode": "brief",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "失　神",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "せん妄",
+      "error_span": "せん妄",
+      "reason_mode": "detailed",
+      "covered_by": "reason_5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。意識障害の病態。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一過性に脳全体が虚血状態になって起こる意識障害はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。傾眠",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。昏睡",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。昏迷",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。失神",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。せん妄",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一過性に脳全体が虚血状態になって起こる意識障害はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。短い時間だけ意識を失う失神です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "虚血は、必要な血液が届かない状態です。4番の失神は、脳全体への血液が一時的に減り、短い時間だけ意識を失う状態です。血の流れが戻ると自然に回復します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番の傾眠は、刺激がないと眠りますが、呼びかけなどで目を覚ます状態です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番の昏睡は、強い刺激にもほとんど反応しない重い意識障害です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番の昏迷は、強い刺激にだけかろうじて反応する深い意識障害を指す場合があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番のせん妄では、注意が続くかや周囲の理解が揺らぎ、見えないものを見たように感じることもあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "脳全体への血流が短い間だけ落ち、意識を失ってから戻るのが失神です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-annual-pm-batch1.json#rinsho-kensagishi-2026-annual-pm-q13/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "意識の変化を見分ける",
+      "rows": [
+        [
+          "失神",
+          "短い意識消失と自然回復"
+        ],
+        [
+          "傾眠",
+          "呼びかけなどで目を覚ます"
+        ],
+        [
+          "昏睡",
+          "強い刺激にも反応しにくい"
+        ]
+      ]
+    }
+  ]
+}

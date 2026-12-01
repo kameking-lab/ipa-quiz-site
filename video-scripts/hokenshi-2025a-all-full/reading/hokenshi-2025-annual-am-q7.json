@@ -1,0 +1,228 @@
+{
+  "question_id": "hokenshi-2025-annual-am-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03seitou.pdf",
+    "attribution": "出典：厚生労働省「第112回保健師国家試験」午前 問7（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/hokenshi/latest-two-completion-20261011.json"
+  },
+  "original": {
+    "prompt": "高血圧予防の取り組みで、食生活の改善を希望している人に対して、減塩料理教\n室を開催することにした。\n　この教室のプロセス評価はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "参加者の満足度"
+      },
+      {
+        "label_official": "2",
+        "text": "減塩達成者の割合"
+      },
+      {
+        "label_official": "3",
+        "text": "家族のサポートの変化"
+      },
+      {
+        "label_official": "4",
+        "text": "参加者の食生活の変化"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "この教室のプロセス評価はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am7-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "午前、第7問。教室の評価。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am7-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "高血圧予防の取り組みで、食生活の改善を希望している人に対して、減塩料理教室を開催することにした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am7-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この教室のプロセス評価はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am7-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。参加者の満足度",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am7-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。減塩達成者の割合",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am7-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。家族のサポートの変化",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am7-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。参加者の食生活の変化",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am7-08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この教室のプロセス評価はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am7-09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。教室に参加した人の満足度です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am7-10",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "プロセス評価は、事業をどんな方法で実施し、参加者はどう受け止めたかを見る評価です。1番の満足度は教室そのものの運営に関わります。減塩できた人の割合や、食生活が変わったかは、その後に起きた変化です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am7-11",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "教室の進め方を見る評価と、教室の後に何が変わったかを見る評価を分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "参加者の満足度",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am7-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "減塩達成者の割合",
+      "error_span": "減塩達成者の割合",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am7-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "家族のサポートの変化",
+      "error_span": "家族のサポートの変化",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am7-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "参加者の食生活の変化",
+      "error_span": "参加者の食生活の変化",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am7-10"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-am-q7/explanation",
+      "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am7-10",
+      "kind": "compare",
+      "title": "料理教室の評価",
+      "rows": [
+        [
+          "実施の過程",
+          "参加者の満足度"
+        ],
+        [
+          "開催後の変化",
+          "減塩の達成、食生活の変化"
+        ]
+      ]
+    }
+  ]
+}

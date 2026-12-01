@@ -1,0 +1,345 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q6",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "健常成人の髄液所見はどれか。\nただし、同時測定の血漿中グルコース濃度は100 mg/dL であった。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "色　調　　　黄色透明"
+      },
+      {
+        "label_official": "2",
+        "text": "細胞数　　　20 個/μL"
+      },
+      {
+        "label_official": "3",
+        "text": "蛋白質　　　100 mg/dL"
+      },
+      {
+        "label_official": "4",
+        "text": "クロール　　160 mmol/L"
+      },
+      {
+        "label_official": "5",
+        "text": "グルコース　70 mg/dL"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "健常成人の髄液所見はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "色　調　　　黄色透明",
+      "error_span": "色　調　　　黄色透明",
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "細胞数　　　20 個/μL",
+      "error_span": "細胞数　　　20 個/μL",
+      "reason_mode": "brief",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "蛋白質　　　100 mg/dL",
+      "error_span": "蛋白質　　　100 mg/dL",
+      "reason_mode": "brief",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "クロール　　160 mmol/L",
+      "error_span": "クロール　　160 mmol/L",
+      "reason_mode": "brief",
+      "covered_by": "reason_4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "グルコース　70 mg/dL",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。成人の髄液所見。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "健常成人の髄液所見はどれか。ただし、同時測定の血漿中グルコース濃度は100ミリグラム毎デシリットルであった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。色調は黄色透明",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。細胞数は20個毎マイクロリットル",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。蛋白質は100ミリグラム毎デシリットル",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。クロールは160ミリモル毎リットル",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。グルコースは70ミリグラム毎デシリットル",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "健常成人の髄液所見はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。グルコースは70ミリグラム毎デシリットル。血漿が100の場合に妥当です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "髄液は、脳と脊髄の周りを満たす液です。血液と成分の割合が違い、グルコースの濃さは血液より低くなります。5番は、血漿が100ミリグラム毎デシリットルのとき髄液が70という記述で、この関係に合います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番は透明な黄色でした。ふつうは色がなく、出血後などに黄色くなることがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番の細胞数は1マイクロリットル当たり20個でした。正常の目安は5個以下なので多い値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番のたんぱく質は100ミリグラム毎デシリットルでした。目安の15から45より高い値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_4",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番のクロール160ミリモル毎リットルは、通常の120から130程度より高くなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "髄液のグルコースは、同じときに測った血液の濃さと合わせて見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mmol/L",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "ミリモル毎リットル"
+    },
+    {
+      "literal": "mg/dL",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "ミリグラム毎デシリットル"
+    },
+    {
+      "literal": "mol/L",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "モル毎リットル"
+    },
+    {
+      "literal": "g/dL",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "グラム毎デシリットル"
+    },
+    {
+      "literal": "/μL",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "毎マイクロリットル"
+    },
+    {
+      "literal": "/",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "L",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エル"
+    },
+    {
+      "literal": "dL",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ディーエル"
+    },
+    {
+      "literal": "mg",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エムジー"
+    },
+    {
+      "literal": "mmol",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エムエムオーエル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q6/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "健常成人の髄液の目安",
+      "rows": [
+        [
+          "色",
+          "無色透明"
+        ],
+        [
+          "細胞数",
+          "5個/μL以下"
+        ],
+        [
+          "蛋白質",
+          "15〜45 mg/dL程度"
+        ],
+        [
+          "糖",
+          "血漿100 mg/dLで髄液70 mg/dLは妥当"
+        ]
+      ]
+    }
+  ]
+}

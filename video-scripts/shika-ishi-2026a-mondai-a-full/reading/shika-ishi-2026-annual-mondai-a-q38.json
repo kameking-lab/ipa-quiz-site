@@ -1,0 +1,331 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q38",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問38（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "38 血液凝固過程で直接経口抗凝固薬〈DOAC〉が阻害するのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "Ⅸa 因子"
+      },
+      {
+        "label_official": "B",
+        "text": "Ⅹa 因子"
+      },
+      {
+        "label_official": "C",
+        "text": "トロンビン"
+      },
+      {
+        "label_official": "D",
+        "text": "フィブリノゲン"
+      },
+      {
+        "label_official": "E",
+        "text": "プロトロンビン"
+      }
+    ],
+    "answer_official_label": "BC"
+  },
+  "ask": {
+    "text": "血液凝固過程で直接経口抗凝固薬〈DOAC〉が阻害するのはどれか。2 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "q38-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。基礎歯学。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q38-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "血液凝固過程で直接経口抗凝固薬、ドアック、が阻害するのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "38 血液凝固過程で直接経口抗凝固薬〈DOAC〉が阻害するのはどれか。"
+    },
+    {
+      "id": "q38-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "2 つ選べ。"
+    },
+    {
+      "id": "q38-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。活性化第9 因子",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "Ⅸa 因子"
+    },
+    {
+      "id": "q38-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。活性化第10 因子",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "Ⅹa 因子"
+    },
+    {
+      "id": "q38-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。トロンビン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "トロンビン"
+    },
+    {
+      "id": "q38-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。フィブリノゲン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "フィブリノゲン"
+    },
+    {
+      "id": "q38-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。プロトロンビン",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "プロトロンビン"
+    },
+    {
+      "id": "q38-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "血液凝固過程で直接経口抗凝固薬、ドアック、が阻害するのはどれか。2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q38-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はビーとシー。活性化第10因子と、トロンビンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "BC"
+    },
+    {
+      "id": "q38-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "血が固まるときは、血液中のたんぱく質が順に働きます。ドアックは、決まったたんぱく質の働きを直接抑える飲み薬です。ビーは活性化第10因子で、トロンビンができる手前の反応に働きます。シーはトロンビンで、血の塊を作る反応に働きます。ドアックには、それぞれを直接抑える種類があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q38-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ア]",
+      "say": "エーは活性化第9因子でしたが、ここで出てくる種類は第10因子かトロンビンを直接抑えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q38-13-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[エ]",
+      "say": "ディーのフィブリノゲンは、血の塊を作る繊維のもとで、ドアックが直接抑える相手ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q38-14-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[オ]",
+      "say": "イーのプロトロンビンは作られる前の形で、薬が直接狙うのは活性化したトロンビンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "E"
+    },
+    {
+      "id": "q38-15-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "ドアックは薬の種類に応じて、活性化第10因子かトロンビンを直接抑えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "incorrect",
+      "judgement_span": "Ⅸa 因子",
+      "error_span": "Ⅸa 因子",
+      "reason_mode": "brief",
+      "covered_by": "q38-12-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "correct",
+      "judgement_span": "Ⅹa 因子",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q38-11-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "correct",
+      "judgement_span": "トロンビン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q38-11-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "フィブリノゲン",
+      "error_span": "フィブリノゲン",
+      "reason_mode": "brief",
+      "covered_by": "q38-13-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "プロトロンビン",
+      "error_span": "プロトロンビン",
+      "reason_mode": "brief",
+      "covered_by": "q38-14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DOAC",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ドアック"
+    },
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q38（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q38-11-reason",
+      "kind": "compare",
+      "title": "DOACが直接抑える場所",
+      "rows": [
+        [
+          "活性化第10因子",
+          "トロンビンを作る手前に働く"
+        ],
+        [
+          "トロンビン",
+          "血の塊を作る反応に働く"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q65",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "定電流源を用いた電源回路を図に示す。P 点の対地電位［V］はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "2"
+      },
+      {
+        "label_official": "4",
+        "text": "3"
+      },
+      {
+        "label_official": "5",
+        "text": "5"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ピー点の対地電位はどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問65。電源回路。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "定電流源を用いた電源回路を図に示す。ピー 点の対地電位、単位はボルト、はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ピー点と接地の間に三つの枝がある回路です。一つは下向き五アンペアの定電流源、次は一オームの抵抗、最後は二オームの抵抗と十六ボルトの電源の直列で、電源のプラス側が抵抗に接続されています。",
+      "transform_codes": [
+        "figure",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピー点の対地電位はどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は3番。ピー点は接地より2ボルト高くなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "条件は、ピー点から地面へ流れる定電流が5アンペア、別の枝に1オーム、もう1つに2オームと16ボルトの電源です。ピー点から出る向きを正として、電位をブイとします。1オームの枝はブイ。2オームの枝は、電位差ブイ引く16を2で割ります。これらに定電流の5を足し、流れ出る分と入る分を合わせてゼロとします。式全体を2倍して整理すると、ブイの3倍は6です。3で割ると3番の2ボルトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "分かれ道では電流がたまらないので、入る電流と出る電流を足し合わせて電位を解きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": "0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2026-am-q65.png"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "［",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "、単位は"
+    },
+    {
+      "literal": "］",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "、"
+    },
+    {
+      "literal": "P",
+      "meaning": "式または図の変数・ラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "V",
+      "meaning": "式または図の変数・ラベル",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢番号",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢番号",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q65/explanation,choiceExplanations"
+    },
+    {
+      "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "P点から出る電流を足す",
+      "rows": [
+        [
+          "1 Ωの枝",
+          "V A"
+        ],
+        [
+          "2 Ωと16 Vの枝",
+          "（V − 16）÷ 2 A"
+        ],
+        [
+          "電流源",
+          "5 A"
+        ],
+        [
+          "電流のつり合い",
+          "V ＋（V − 16）÷ 2 ＋ 5 ＝ 0。V ＝ 2 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "定電流5 A",
+        "抵抗1 Ω・2 Ω",
+        "電源16 V"
+      ]
+    }
+  ]
+}

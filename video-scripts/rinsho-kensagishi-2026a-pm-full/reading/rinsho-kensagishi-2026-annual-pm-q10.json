@@ -1,0 +1,296 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q10",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "x̄-R 管理図法で管理するのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "施設間差"
+      },
+      {
+        "label_official": "2",
+        "text": "標準液の劣化"
+      },
+      {
+        "label_official": "3",
+        "text": "検体採取の過誤"
+      },
+      {
+        "label_official": "4",
+        "text": "分析機器の異常"
+      },
+      {
+        "label_official": "5",
+        "text": "パニック値の検出"
+      }
+    ],
+    "answer_official_label": "24"
+  },
+  "ask": {
+    "text": "エックスバー、アール管理図法で管理するのはどれか。二つ選べ。",
+    "direction": "other",
+    "selection": "count",
+    "required_count": 2
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "施設間差",
+      "error_span": "施設間差",
+      "reason_mode": "brief",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "標準液の劣化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "検体採取の過誤",
+      "error_span": "検体採取の過誤",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "分析機器の異常",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "パニック値の検出",
+      "error_span": "パニック値の検出",
+      "reason_mode": "brief",
+      "covered_by": "reason_5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。検査の精度管理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスバー、アール管理図法で管理するのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。施設間差",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。標準液の劣化",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。検体採取の過誤",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分析機器の異常",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。パニック値の検出",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスバー、アール管理図法で管理するのはどれか。二つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2,4]",
+      "say": "正解は2番と4番。標準液の劣化と分析機器の異常を管理します。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "24"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "エックスバーは複数の測定の平均で、アールは最も大きい値と小さい値の差です。決まった管理試料を繰り返し測ります。2番の標準液が劣化したときや、4番の装置の調子がおかしいときには、平均やばらつきの変化が手掛かりになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番の施設間差は、よその施設と同じような試料の測定結果を比べる外部精度管理で調べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番の採取の過誤は、患者から試料を取るときに起きる問題です。管理図は用意した試料を測るため、採取の段階を見ていません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番のパニック値は、患者の結果が緊急の対応を要する値かを判定するものです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "エックスバー、アール管理図は、同じ試料で装置や試薬の変化を早く見つけます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "x̄-R",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "エックスバー、アール"
+    },
+    {
+      "literal": "R",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "アール"
+    },
+    {
+      "literal": "x",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エックス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q10/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "管理試料で調べること",
+      "rows": [
+        [
+          "平均値",
+          "結果がいっせいに高く・低くなる変化"
+        ],
+        [
+          "範囲",
+          "測定のばらつき"
+        ],
+        [
+          "変化の原因例",
+          "標準液の劣化、分析機器の異常"
+        ]
+      ]
+    }
+  ]
+}

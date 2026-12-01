@@ -1,0 +1,302 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q13",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問13（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "13 学校歯科健康診断の顎関節の結果で、「1 」はどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "要観察"
+      },
+      {
+        "label_official": "B",
+        "text": "要注意"
+      },
+      {
+        "label_official": "C",
+        "text": "要治療"
+      },
+      {
+        "label_official": "D",
+        "text": "異常なし"
+      },
+      {
+        "label_official": "E",
+        "text": "要精密検査"
+      }
+    ],
+    "answer_official_label": "A"
+  },
+  "ask": {
+    "text": "学校歯科健康診断の顎関節の結果で、「1 」はどれか。1 つ選べ。",
+    "direction": "correct",
+    "selection": "one",
+    "required_count": 1
+  },
+  "segments": [
+    {
+      "id": "q13-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。口腔衛生。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q13-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "学校歯科健康診断の顎関節の結果で、1 はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "13 学校歯科健康診断の顎関節の結果で、「1 」はどれか。"
+    },
+    {
+      "id": "q13-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "1 つ選べ。"
+    },
+    {
+      "id": "q13-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。要観察",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "要観察"
+    },
+    {
+      "id": "q13-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。要注意",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "要注意"
+    },
+    {
+      "id": "q13-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。要治療",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "要治療"
+    },
+    {
+      "id": "q13-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。異常なし",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "異常なし"
+    },
+    {
+      "id": "q13-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。要精密検査",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "要精密検査"
+    },
+    {
+      "id": "q13-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "学校歯科健康診断の顎関節の結果で、1 はどれか。1 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q13-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエー。経過を観察する、要観察です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "A"
+    },
+    {
+      "id": "q13-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "学校の歯科健診では、あごの関節の所見を番号で記録します。エーは要観察でした。1に当たる場合は、あごの動きなどを引き続き見ていく区分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q13-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[エ]",
+      "say": "ディーは異常なしでした。異常がないときの番号は0です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q13-13-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "学校歯科健診の顎関節では、0が異常なし、1が要観察です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "要観察",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13-11-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "要注意",
+      "error_span": "要注意",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13-11-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "要治療",
+      "error_span": "要治療",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13-11-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "異常なし",
+      "error_span": "異常なし",
+      "reason_mode": "brief",
+      "covered_by": "q13-12-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "要精密検査",
+      "error_span": "要精密検査",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13-11-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q13（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13-11-reason",
+      "kind": "table",
+      "title": "学校歯科健診の顎関節の記号",
+      "rows": [
+        [
+          "0",
+          "異常なし"
+        ],
+        [
+          "1",
+          "要観察"
+        ]
+      ]
+    }
+  ]
+}

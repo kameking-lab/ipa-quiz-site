@@ -1,0 +1,331 @@
+{
+  "question_id": "rinsho-kensagishi-2026-annual-pm-q35",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "日本臨床化学会〈JSCC〉勧告法による酵素活性測定で340 nm の吸光度増加を測定するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ALP"
+      },
+      {
+        "label_official": "2",
+        "text": "AST"
+      },
+      {
+        "label_official": "3",
+        "text": "ChE"
+      },
+      {
+        "label_official": "4",
+        "text": "CK"
+      },
+      {
+        "label_official": "5",
+        "text": "γ-GT"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "勧告法による酵素活性測定で340ナノメートルの吸光度増加を測定するのはどれか。一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ALP",
+      "error_span": "ALP",
+      "reason_mode": "brief",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "AST",
+      "error_span": "AST",
+      "reason_mode": "brief",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ChE",
+      "error_span": "ChE",
+      "reason_mode": "brief",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "CK",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "γ-GT",
+      "error_span": "γ-GT",
+      "reason_mode": "brief",
+      "covered_by": "reason_5"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。酵素活性の測定法。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本臨床化学会、ジェイエスシーシー、勧告法による酵素活性測定で340ナノメートルの吸光度増加を測定するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーエルピー",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーエスティー",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーエイチイー",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーケー",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ガンマ、ジーティー",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "勧告法による酵素活性測定で340ナノメートルの吸光度増加を測定するのはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。340ナノメートルで吸光度の増加を見るのはシーケーです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "吸光度は、液がどれだけ光を吸収するかです。4番のシーケーは、いくつかの反応をつないで、340ナノメートルの光を吸収するエヌエーディーピーエイチを作ります。作られるにつれ、吸う光が増えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番のエーエルピーでは、反応でできる物質を405ナノメートル付近で測ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番のエーエスティーでは、340ナノメートルで光を吸う物質が使われて減るので、吸光度も下がります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番のシーエイチイーも、この勧告法では340ナノメートルで吸光度が下がる方を測ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason_5",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番のガンマジーティーは、生成物によって増える吸光度を405ナノメートル付近で測ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "波長が340ナノメートルでも、光の吸収が増えるか減るかで測定項目を区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ChE",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "シーエイチイー"
+    },
+    {
+      "literal": "nm",
+      "meaning": "原文の専門語・単位・略号",
+      "reading": "ナノメートル"
+    },
+    {
+      "literal": "ALP",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エーエルピー"
+    },
+    {
+      "literal": "AST",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "エーエスティー"
+    },
+    {
+      "literal": "CK",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "シーケー"
+    },
+    {
+      "literal": "GT",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ジーティー"
+    },
+    {
+      "literal": "JSCC",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ジェイエスシーシー"
+    },
+    {
+      "literal": "γ",
+      "meaning": "原文の表記。文脈に従い番号・型・単位・区切りを保持",
+      "reading": "ガンマ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答と解説の内容。原データの解説から口語化し、未記載の医学的・法的事実は追加しない。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/rinsho-kensagishi/2026-pm-plan5-reused30.json#rinsho-kensagishi-2026-annual-pm-q35/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "酵素測定で見る光の波長と変化",
+      "rows": [
+        [
+          "CK",
+          "340 nmで吸光度が増加"
+        ],
+        [
+          "AST・ChE",
+          "340 nmで吸光度が減少"
+        ],
+        [
+          "ALP・γ-GT",
+          "405 nm付近で吸光度が増加"
+        ]
+      ]
+    }
+  ]
+}

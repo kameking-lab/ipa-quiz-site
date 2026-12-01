@@ -1,0 +1,294 @@
+{
+  "question_id": "yakuzaishi-2026-annual-practical-q337",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source_path": "data/questions/yakuzaishi/2026-annual.json",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677932.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "注射剤の吸着や配合変化に関する記述として適切なのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ニトログリセリンは輸液ルートに吸着するため、ポリ塩化ビニル（PVC）フリーの輸液ルートを用いる。"
+      },
+      {
+        "label_official": "2",
+        "text": "ジアゼパム注射液には非水溶性溶媒が用いられているため、大量の輸液で希釈し投与する。"
+      },
+      {
+        "label_official": "3",
+        "text": "アミノ酸輸液（リン酸塩含有輸液）にグルコン酸カルシウムを混合すると、難溶性の塩を生成するため配合を避ける。"
+      },
+      {
+        "label_official": "4",
+        "text": "注射用アムホテリシン B リポソーム製剤の希釈時には沈殿を防ぐために、生理食塩液を用いる。"
+      },
+      {
+        "label_official": "5",
+        "text": "オメプラゾールナトリウム注射剤にアルカリ性の注射剤を混合すると白濁する。"
+      }
+    ],
+    "answer_official_label": "1,3"
+  },
+  "ask": {
+    "text": "注射剤の吸着や配合変化に関する記述として適切なのはどれか。２つ選べ。",
+    "direction": "correct",
+    "selection": "all",
+    "required_selections": 2
+  },
+  "segments": [
+    {
+      "id": "title_1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問337。注射剤の吸着と配合変化。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt_1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "注射剤の吸着や配合変化に関する記述として適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "prompt_2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ニトログリセリンは輸液ルートに吸着するため、ポリ塩化ビニル、ピーブイシー。フリーの輸液ルートを用いる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ジアゼパム注射液には非水溶性溶媒が用いられているため、大量の輸液で希釈し投与する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アミノ酸輸液、リン酸塩含有輸液。にグルコン酸カルシウムを混合すると、難溶性の塩を生成するため配合を避ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。注射用アムホテリシン ビー、リポソーム製剤の希釈時には沈殿を防ぐために、生理食塩液を用いる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。オメプラゾールナトリウム注射剤にアルカリ性の注射剤を混合すると白濁する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask_1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "注射剤の吸着や配合変化に関する記述として適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reveal_1",
+      "role": "reveal",
+      "source_ref": "choices[1,3]",
+      "say": "正解は1番と3番。ニトログリセリンではポリ塩化ビニルを含まない管を使い、リン酸塩とカルシウムの混合を避けます。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1,3"
+    },
+    {
+      "id": "reason_1",
+      "role": "reason",
+      "source_ref": "choices[1,3]",
+      "say": "注射薬は、管の素材に付いたり、混ぜたとき固まりができたりします。1番は、ニトログリセリンにポリ塩化ビニルを含まない管を使うという記述でした。管に付くと、体に届く薬の量が減るためです。3番は、リン酸塩入りの輸液とカルシウムを混ぜない、という記述でした。水に溶けにくいリン酸カルシウムの固まりができるためです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "reason_2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ジアゼパムを大量の輸液で薄めるという記述でした。この注射薬は溶けやすくする成分を含み、輸液で薄めると白く濁ったり固まりができたりします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason_3",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アムホテリシンビーのリポソーム製剤を生理食塩液で薄めるという記述でした。塩などを含む溶液では沈殿するため、この製剤では指定された注射用水とブドウ糖液を使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason_4",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、オメプラゾールをアルカリ性の注射剤に混ぜると白く濁るという説明でした。この薬は酸性側で不安定です。混ぜられるかどうかは、製品の資料で確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary_1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "注射薬では、薬が付着する管の素材と、別の薬や液を混ぜたときの変化を確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ニトログリセリンは輸液ルートに吸着するため、ポリ塩化ビニル（PVC）フリーの輸液ルートを用いる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ジアゼパム注射液には非水溶性溶媒が用いられているため、大量の輸液で希釈し投与する。",
+      "error_span": "ジアゼパム注射液には非水溶性溶媒が用いられているため、大量の輸液で希釈し投与する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "難溶性の塩を生成",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason_1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "注射用アムホテリシン B リポソーム製剤の希釈時には沈殿を防ぐために、生理食塩液を用いる。",
+      "error_span": "注射用アムホテリシン B リポソーム製剤の希釈時には沈殿を防ぐために、生理食塩液を用いる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_3"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "オメプラゾールナトリウム注射剤にアルカリ性の注射剤を混合すると白濁する。",
+      "error_span": "オメプラゾールナトリウム注射剤にアルカリ性の注射剤を混合すると白濁する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason_4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PVC",
+      "meaning": "原文の単位・略語・化学名",
+      "reading": "ピーブイシー"
+    },
+    {
+      "literal": "B リポソーム",
+      "meaning": "原文の単位・略語・化学名",
+      "reading": "ビー・リポソーム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "compare",
+      "title": "輸液で起こる2つの問題",
+      "rows": [
+        [
+          "管への吸着",
+          "ニトログリセリンが管に付き、届く量が減る"
+        ],
+        [
+          "沈殿",
+          "リン酸塩とカルシウムから固まりができる"
+        ]
+      ]
+    }
+  ]
+}

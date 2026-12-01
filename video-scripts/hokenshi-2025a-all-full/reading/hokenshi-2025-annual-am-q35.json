@@ -1,0 +1,308 @@
+{
+  "question_id": "hokenshi-2025-annual-am-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03a_01.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03seitou.pdf",
+    "attribution": "出典：厚生労働省「第112回保健師国家試験」午前 問35（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/hokenshi/112-am-completion.json"
+  },
+  "original": {
+    "prompt": "A市の保健師は通いの場に参加している高齢者を対象に、基本チェックリストを使用して生活機能を評価することにした。\n運動機能の低下を判断する基準に含まれる項目はどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "友人の家を訪ねていますか"
+      },
+      {
+        "label_official": "2",
+        "text": "15分位続けて歩いていますか"
+      },
+      {
+        "label_official": "3",
+        "text": "週に1回以上は外出していますか"
+      },
+      {
+        "label_official": "4",
+        "text": "転倒に対する不安は大きいですか"
+      },
+      {
+        "label_official": "5",
+        "text": "バスや電車で1人で外出していますか"
+      }
+    ],
+    "answer_official_label": "24"
+  },
+  "ask": {
+    "text": "運動機能の低下を判断する基準に含まれる項目はどれか。2つ選べ。",
+    "direction": "other",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "am35-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "午前、第35問。基本チェックリスト。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am35-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー市の保健師は通いの場に参加している高齢者を対象に、基本チェックリストを使用して生活機能を評価することにした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am35-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "運動機能の低下を判断する基準に含まれる項目はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am35-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am35-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。友人の家を訪ねていますか",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am35-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15分位続けて歩いていますか",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am35-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。週に1回以上は外出していますか",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am35-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。転倒に対する不安は大きいですか",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am35-09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。バスや電車で1人で外出していますか",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "am35-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "運動機能の低下を判断する基準に含まれる項目はどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am35-11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番と4番。15分ほど続けて歩くかと、転ぶ不安が大きいかです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "24"
+    },
+    {
+      "id": "am35-12",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "基本チェックリストは、高齢者の暮らしや体の機能を質問で確認します。2番の続けて歩く能力と、4番の転倒への不安は、ともに運動機能を判断する項目です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am35-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番の友人の家を訪ねる質問は、日常生活で人と関わり行動できるかを調べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am35-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番の週に1回以上外出するかは、家に閉じこもりがちかを見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am35-15",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番の1人でバスや電車で出かける質問は、日常生活で必要な移動を行えるかを見ます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "am35-16",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "運動機能の項目では、歩く力や転倒の心配など、移動の体の力を直接確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "友人の家を訪ねていますか",
+      "error_span": "友人の家を訪ねていますか",
+      "reason_mode": "brief",
+      "covered_by": "am35-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "15分位続けて歩いていますか",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am35-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "週に1回以上は外出していますか",
+      "error_span": "週に1回以上は外出していますか",
+      "reason_mode": "brief",
+      "covered_by": "am35-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "転倒に対する不安は大きいですか",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am35-12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "バスや電車で1人で外出していますか",
+      "error_span": "バスや電車で1人で外出していますか",
+      "reason_mode": "brief",
+      "covered_by": "am35-15"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/112-am-completion.json#hokenshi-2025-annual-am-q35/explanation",
+      "reference_urls": [
+        "https://www.mhlw.go.jp/topics/2009/05/dl/tp0501-1c_0002.pdf",
+        "https://www.mhlw.go.jp/content/000545093.pdf"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "am35-12",
+      "kind": "table",
+      "title": "基本チェックリストで見る内容",
+      "rows": [
+        [
+          "運動機能",
+          "15分ほど歩き続ける、転倒の不安"
+        ],
+        [
+          "閉じこもり",
+          "外出の頻度"
+        ],
+        [
+          "日常生活の動作",
+          "友人を訪ねる、公共交通機関で外出"
+        ]
+      ]
+    }
+  ]
+}

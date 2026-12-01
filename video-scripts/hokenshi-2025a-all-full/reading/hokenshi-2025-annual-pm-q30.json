@@ -1,0 +1,302 @@
+{
+  "question_id": "hokenshi-2025-annual-pm-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03seitou.pdf",
+    "attribution": "出典：厚生労働省「第112回保健師国家試験」午後 問30（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/hokenshi/latest-two-completion-20261011.json"
+  },
+  "original": {
+    "prompt": "令和5 年の労働災害による死傷者数（休業4 日以上）について正しいのはどれか。\n2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "業種別では建設業が最も多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "死傷者数は20 万人を超えている。"
+      },
+      {
+        "label_official": "3",
+        "text": "年齢別では60 歳以上が約3 割を占める。"
+      },
+      {
+        "label_official": "4",
+        "text": "事故の型別では「はさまれ・巻き込まれ」が最も多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "事業場の規模別では100 人未満の事業場が7 割以上を占める。"
+      }
+    ],
+    "answer_official_label": "35"
+  },
+  "ask": {
+    "text": "令和5年の労働災害による死傷者数（休業4日以上）について正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "pm30-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "午後、第30問。労働災害の統計。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm30-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和5年の労働災害による死傷者数、休業4日以上、について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm30-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm30-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。業種別では建設業が最も多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm30-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。死傷者数は20万人を超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm30-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。年齢別では60歳以上が約3割を占める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm30-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。事故の型別では「はさまれ・巻き込まれ」が最も多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm30-08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。事業場の規模別では100人未満の事業場が7割以上を占める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "pm30-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和5年の労働災害による死傷者数、休業4日以上、について正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm30-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番と5番。60歳以上が約3割で、100人未満の事業場が7割以上です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "35"
+    },
+    {
+      "id": "pm30-11",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "対象は令和5年に労働災害で死亡した人や、少なくとも4日休んだ人です。3番の60歳以上は全体の約3割、5番の100人未満の事業場で働く人は7割以上でした。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm30-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番の建設業が最多という説明は、業種別件数と合いません。製造業など、建設業より多い業種があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm30-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番の20万人超という説明は、実際の約13万人台より多く見積もっています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm30-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番のはさまれ・巻き込まれは事故の型の一つで、最も多かった型は転倒です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm30-15",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "休業4日以上の死傷者全体を、年齢別と職場の規模別に見た値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "業種別では建設業が最も多い。",
+      "error_span": "業種別では建設業が最も多い。",
+      "reason_mode": "detailed",
+      "covered_by": "pm30-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "死傷者数は20 万人を超えている。",
+      "error_span": "死傷者数は20 万人を超えている。",
+      "reason_mode": "detailed",
+      "covered_by": "pm30-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "年齢別では60 歳以上が約3 割を占める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "pm30-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "事故の型別では「はさまれ・巻き込まれ」が最も多い。",
+      "error_span": "事故の型別では「はさまれ・巻き込まれ」が最も多い。",
+      "reason_mode": "detailed",
+      "covered_by": "pm30-14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "事業場の規模別では100 人未満の事業場が7 割以上を占める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "pm30-11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-pm-q30/explanation",
+      "reference_urls": []
+    },
+    {
+      "claim": "令和5年の休業4日以上の死傷災害の内訳。",
+      "source": "https://www.mhlw.go.jp/stf/newpage_40395.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm30-11",
+      "kind": "table",
+      "title": "令和5年の労働災害",
+      "rows": [
+        [
+          "集計対象",
+          "休業4日以上の死傷者"
+        ],
+        [
+          "年齢",
+          "60歳以上が約3割"
+        ],
+        [
+          "事業場規模",
+          "100人未満が7割以上"
+        ],
+        [
+          "事故の型",
+          "最多は転倒"
+        ]
+      ]
+    }
+  ]
+}

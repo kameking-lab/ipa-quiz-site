@@ -1,0 +1,305 @@
+{
+  "question_id": "hokenshi-2025-annual-pm-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03seitou.pdf",
+    "attribution": "出典：厚生労働省「第112回保健師国家試験」午後 問32（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/hokenshi/latest-two-completion-20261011.json"
+  },
+  "original": {
+    "prompt": "市町村の予算について正しいのはどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "次年度予算の決定権は首長にある。"
+      },
+      {
+        "label_official": "2",
+        "text": "特定財源は使途が決められている。"
+      },
+      {
+        "label_official": "3",
+        "text": "会計年度は1 月1 日から12 月31 日である。"
+      },
+      {
+        "label_official": "4",
+        "text": "執行管理はPDCA サイクルに基づいて行われる。"
+      },
+      {
+        "label_official": "5",
+        "text": "公衆衛生看護活動の主な予算は特別会計で賄われる。"
+      }
+    ],
+    "answer_official_label": "24"
+  },
+  "ask": {
+    "text": "市町村の予算について正しいのはどれか。2つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "pm32-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "午後、第32問。市町村の予算。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm32-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "市町村の予算について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm32-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm32-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。次年度予算の決定権は首長にある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm32-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特定財源は使途が決められている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm32-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。会計年度は1月1日から12月31日である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm32-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。執行管理はピーディーシーエーサイクルに基づいて行われる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm32-08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。公衆衛生看護活動の主な予算は特別会計で賄われる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "pm32-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "市町村の予算について正しいのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm32-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番と4番。使い道が決まった特定財源と、計画から改善まで繰り返す執行管理です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "24"
+    },
+    {
+      "id": "pm32-11",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "2番の特定財源は支出先が指定されたお金です。4番のピーディーシーエーは、計画、実行、評価、改善の順に回す手順で、使った予算の結果を次の改善につなげます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm32-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番の首長が次年度予算を決めるという説明は、予算案を提出する役割と、議会が議決する役割を取り違えています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm32-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番の1月から12月という期間は暦の1年です。市町村の会計年度は4月1日から翌年3月31日までです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm32-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番の特別会計が中心という説明は、公衆衛生看護活動の主な予算が一般会計に置かれる点と合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "pm32-15",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "財源の使い道と、予算を執行して結果を見直す手順が問われています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "次年度予算の決定権は首長にある。",
+      "error_span": "次年度予算の決定権は首長にある。",
+      "reason_mode": "detailed",
+      "covered_by": "pm32-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "特定財源は使途が決められている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "pm32-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "会計年度は1 月1 日から12 月31 日である。",
+      "error_span": "会計年度は1 月1 日から12 月31 日である。",
+      "reason_mode": "detailed",
+      "covered_by": "pm32-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "執行管理はPDCA サイクルに基づいて行われる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "pm32-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "公衆衛生看護活動の主な予算は特別会計で賄われる。",
+      "error_span": "公衆衛生看護活動の主な予算は特別会計で賄われる。",
+      "reason_mode": "detailed",
+      "covered_by": "pm32-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PDCA",
+      "meaning": "原文中の略語・単位・記号",
+      "reading": "ピーディーシーエー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-pm-q32/explanation",
+      "reference_urls": []
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm32-11",
+      "kind": "table",
+      "title": "市町村予算の基本",
+      "rows": [
+        [
+          "特定財源",
+          "使い道を指定"
+        ],
+        [
+          "執行管理",
+          "計画 → 実行 → 評価 → 改善"
+        ],
+        [
+          "予算の議決",
+          "議会"
+        ],
+        [
+          "会計年度",
+          "4月1日〜翌年3月31日"
+        ]
+      ]
+    }
+  ]
+}

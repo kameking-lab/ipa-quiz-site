@@ -1,0 +1,318 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q80",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問80（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "80 インプラントのオッセオインテグレーション獲得に対するリスクファクターはど\nれか。3 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "喫　煙"
+      },
+      {
+        "label_official": "B",
+        "text": "高血圧"
+      },
+      {
+        "label_official": "C",
+        "text": "糖尿病"
+      },
+      {
+        "label_official": "D",
+        "text": "出血性素因"
+      },
+      {
+        "label_official": "E",
+        "text": "ブラキシズム"
+      }
+    ],
+    "answer_official_label": "ACE"
+  },
+  "ask": {
+    "text": "インプラントのオッセオインテグレーション獲得に対するリスクファクターはど れか。3 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 3
+  },
+  "segments": [
+    {
+      "id": "q80-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。歯科補綴学。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q80-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インプラントのオッセオインテグレーション獲得に対するリスクファクターはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "80 インプラントのオッセオインテグレーション獲得に対するリスクファクターはど\nれか。"
+    },
+    {
+      "id": "q80-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "3 つ選べ。"
+    },
+    {
+      "id": "q80-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。喫煙",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "喫　煙"
+    },
+    {
+      "id": "q80-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。高血圧",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "高血圧"
+    },
+    {
+      "id": "q80-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。糖尿病",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "糖尿病"
+    },
+    {
+      "id": "q80-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。出血性素因",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "出血性素因"
+    },
+    {
+      "id": "q80-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。ブラキシズム",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "ブラキシズム"
+    },
+    {
+      "id": "q80-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "インプラントのオッセオインテグレーション獲得に対するリスクファクターはどれか。3 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q80-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエーとシーとイー。喫煙、糖尿病、歯ぎしりなどのブラキシズムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ACE"
+    },
+    {
+      "id": "q80-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "オッセオインテグレーションとは、人工の歯の根が周りの骨と直接結び付くことです。エーの喫煙は、組織が治るのを妨げます。シーの糖尿病も、血糖の状態によっては傷が治りにくくなります。イーのブラキシズムとは、歯ぎしりや強い食いしばりです。強い力が繰り返しかかると、人工の根の安定が損なわれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q80-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[イ]",
+      "say": "ビーの高血圧は、手術の前後の安全に関わります。この設問で聞く、骨と根が結び付きにくくなる代表的な因子には入りません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q80-13-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[エ]",
+      "say": "ディーの出血性素因は血が止まりにくい体質などです。骨との結合より、切った場所の出血を管理する上で問題になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q80-14-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "人工の根が骨と結び付くには、周りの組織が治ることと、強い力が繰り返しかからないことが大切です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "喫　煙",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80-11-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "高血圧",
+      "error_span": "高血圧",
+      "reason_mode": "detailed",
+      "covered_by": "q80-12-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "correct",
+      "judgement_span": "糖尿病",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80-11-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "出血性素因",
+      "error_span": "出血性素因",
+      "reason_mode": "detailed",
+      "covered_by": "q80-13-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "ブラキシズム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q80-11-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q80（explanation, choiceExplanations）"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q80-11-reason",
+      "kind": "table",
+      "title": "インプラントと骨の結合を妨げる因子",
+      "rows": [
+        [
+          "喫煙",
+          "組織の治りに影響"
+        ],
+        [
+          "糖尿病",
+          "血糖の状態が傷の治りに影響"
+        ],
+        [
+          "ブラキシズム",
+          "歯ぎしりなどの力が繰り返しかかる"
+        ]
+      ]
+    }
+  ]
+}

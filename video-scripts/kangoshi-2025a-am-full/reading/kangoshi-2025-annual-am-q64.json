@@ -1,0 +1,288 @@
+{
+  "question_id": "kangoshi-2025-annual-am-q64",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05a_01.pdf#page=25",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-05seitou.pdf#page=1",
+    "attribution": "出典：厚生労働省「第115回看護師国家試験」午前 問64（問題PDF 25ページ・正答PDF 1ページ）。問題文・選択肢は原典どおりで、表示のため改行・字間・選択肢番号の書式のみ調整しています（加工）。解説は過去問AIが独自に作成したもので、厚生労働省とは関係ありません。"
+  },
+  "original": {
+    "prompt": "日本の人口動態統計における死亡率と計算式の組合せで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "周産期死亡率\n（妊娠満12 週以後の死産数＋早期新生児死亡数）÷\n出生数× 1,000"
+      },
+      {
+        "label_official": "2",
+        "text": "新生児死亡率\n新生児死亡数÷（出生数＋死産数）× 1,000"
+      },
+      {
+        "label_official": "3",
+        "text": "乳児死亡率\n乳児死亡数÷出生数× 1,000"
+      },
+      {
+        "label_official": "4",
+        "text": "妊産婦死亡率\n妊産婦死亡数÷出生数× 100,000"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "死亡率と計算式の組合せで正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q64-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問64。人口動態統計の死亡率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "q64-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の人口動態統計における死亡率と計算式の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "q64-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。周産期死亡率。妊娠満12週以後の死産数と早期新生児死亡数の和を、出生数で割り、1000を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q64-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。新生児死亡率。新生児死亡数を、出生数と死産数の和で割り、1000を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q64-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。乳児死亡率。乳児死亡数を出生数で割り、1000を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q64-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。妊産婦死亡率。妊産婦死亡数を出生数で割り、100000を掛ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q64-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "死亡率と計算式の組合せで正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q64-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。乳児死亡率。乳児死亡数を出生数で割り、1000を掛ける。生後1年未満の死亡を、出生1000人当たりで表します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q64-09",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "3番の乳児死亡率の分子は、生後1年未満に亡くなった人数です。その人数を出生数で割り、1000を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q64-10",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番の周産期死亡率は、妊娠満22週以後の死産と生後1週未満の死亡を足し、出生と妊娠満22週以後の死産を足した数で割ります。満12週や出生数だけを使う式は合いません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q64-11",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番の新生児死亡率の分子は、生後4週未満の死亡です。分母に死産は入れず、出生数で割って1000を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q64-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[4]",
+      "say": "4番の妊産婦死亡率は、出生数と死産数を合わせた出産数で割り、10万を掛けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q64-13",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "乳児死亡率では、生後1年未満の死亡数を、死産を含めない出生数で割ります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "周産期死亡率\n（妊娠満12 週以後の死産数＋早期新生児死亡数）÷\n出生数× 1,000",
+      "error_span": "周産期死亡率\n（妊娠満12 週以後の死産数＋早期新生児死亡数）÷\n出生数× 1,000",
+      "reason_mode": "detailed",
+      "covered_by": "q64-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "新生児死亡率\n新生児死亡数÷（出生数＋死産数）× 1,000",
+      "error_span": "新生児死亡率\n新生児死亡数÷（出生数＋死産数）× 1,000",
+      "reason_mode": "detailed",
+      "covered_by": "q64-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "乳児死亡率\n乳児死亡数÷出生数× 1,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q64-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "妊産婦死亡率\n妊産婦死亡数÷出生数× 100,000",
+      "error_span": "妊産婦死亡率\n妊産婦死亡数÷出生数× 100,000",
+      "reason_mode": "detailed",
+      "covered_by": "q64-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＋",
+      "meaning": "書式・数値・番号・演算または単位",
+      "reading": "足す"
+    },
+    {
+      "literal": "÷",
+      "meaning": "書式・数値・番号・演算または単位",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "書式・数値・番号・演算または単位",
+      "reading": "掛ける"
+    },
+    {
+      "literal": ",",
+      "meaning": "書式・数値・番号・演算または単位",
+      "reading": "桁区切りは発音しない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説の判断根拠。既存解説の内容を音声向けに整えた。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/kangoshi/2025-annual.json#kangoshi-2025-annual-am-q64/explanation,choiceExplanations",
+      "reference_urls": [
+        "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp260424-03_04_05.html"
+      ]
+    },
+    {
+      "claim": "乳児・新生児・周産期の死亡率の分子と分母。",
+      "source": "https://www.mhlw.go.jp/toukei/youran/datar01k/furoku-3.pdf",
+      "verification": "2026-12-01に一次資料の該当記載を確認。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q64-09",
+      "kind": "table",
+      "title": "人口動態統計の死亡率",
+      "rows": [
+        [
+          "乳児死亡率",
+          "生後1年未満の死亡数 ÷ 出生数 × 1,000"
+        ],
+        [
+          "新生児死亡率",
+          "生後4週未満の死亡数 ÷ 出生数 × 1,000"
+        ],
+        [
+          "妊産婦死亡率",
+          "妊産婦死亡数 ÷ 出産数 × 100,000"
+        ],
+        [
+          "周産期死亡率",
+          "妊娠満22週以後の死産と生後1週未満の死亡を集計"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,334 @@
+{
+  "question_id": "shinryo-hoshasengishi-2026-annual-am-q88",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "経静脈性尿路造影写真（別冊No. 9）を別に示す。時系列が正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア → イ → ウ → エ"
+      },
+      {
+        "label_official": "2",
+        "text": "イ → ウ → エ → ア"
+      },
+      {
+        "label_official": "3",
+        "text": "ウ → イ → ア → エ"
+      },
+      {
+        "label_official": "4",
+        "text": "エ → ア → ウ → イ"
+      },
+      {
+        "label_official": "5",
+        "text": "エ → ウ → イ → ア"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "時系列が正しいのはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問88。経静脈性尿路造影。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "経静脈性尿路造影写真、別冊番号 9、を示します。時系列が正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "ア、イ、ウ、エの四枚の尿路造影写真です。腎臓、尿管、膀胱の造影剤の分布や濃さが異なっています。",
+      "transform_codes": [
+        "figure",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice_1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア 、次に、 イ 、次に、 ウ 、次に、 エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice_2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イ 、次に、 ウ 、次に、 エ 、次に、 ア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice_3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ウ 、次に、 イ 、次に、 ア 、次に、 エ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice_4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エ 、次に、 ア 、次に、 ウ 、次に、 イ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice_5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エ 、次に、 ウ 、次に、 イ 、次に、 ア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "時系列が正しいのはどれか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は5番。造影前のエから、ウ、イ、アへ進みます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "静脈から入れた造影剤は、腎臓でこし取られ、尿とともに膀胱へ移ります。5番は、エで造影前、ウで尿路に出始め、イで腎臓から膀胱まで十分に写り、アで排尿後という順番でした。造影剤がどの場所まで達したかを追います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "explanation",
+      "say": "腎臓から膀胱へ移り、排尿で出るという造影剤の動きに沿って並べます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア → イ → ウ → エ",
+      "error_span": "ア → イ → ウ → エ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ → ウ → エ → ア",
+      "error_span": "イ → ウ → エ → ア",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ウ → イ → ア → エ",
+      "error_span": "ウ → イ → ア → エ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エ → ア → ウ → イ",
+      "error_span": "エ → ア → ウ → イ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "エ → ウ → イ → ア",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "image_urls": [
+        "/images/questions/shinryo-hoshasengishi/2026-am-q88-1.png",
+        "/images/questions/shinryo-hoshasengishi/2026-am-q88-2.png"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "No.",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "番号"
+    },
+    {
+      "literal": "→",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "（",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "、"
+    },
+    {
+      "literal": "）",
+      "meaning": "原文中の単位・核種・略語または表記",
+      "reading": "、"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式選択肢番号",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式選択肢番号",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式選択肢番号",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式選択肢番号",
+      "reading": "4番"
+    },
+    {
+      "literal": "5",
+      "meaning": "公式選択肢番号",
+      "reading": "5番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q88/explanation,choiceExplanations"
+    },
+    {
+      "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "timeline",
+      "title": "尿路造影の順番",
+      "rows": [
+        [
+          "エ",
+          "造影前"
+        ],
+        [
+          "ウ",
+          "造影剤が尿路へ出始める"
+        ],
+        [
+          "イ",
+          "腎盂・尿管・膀胱が十分に写る"
+        ],
+        [
+          "ア",
+          "排尿後"
+        ]
+      ]
+    }
+  ]
+}
