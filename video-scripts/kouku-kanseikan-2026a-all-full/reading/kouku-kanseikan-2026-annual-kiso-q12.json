@@ -1,0 +1,252 @@
+{
+  "question_id": "kouku-kanseikan-2026-annual-kiso-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018495.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018495.pdf#page=37"
+  },
+  "original": {
+    "prompt": "ある学校の生徒50人に、バイオリン、ピアノ、フルートのうち習ったことがある楽器について尋ねたところ、次のことが分かった。このとき、論理的に確実にいえるのはどれか。\n\n○ バイオリンを習ったことがある者は、ピアノを習ったことがある。\n○ バイオリン、ピアノ、フルートのいずれも習ったことがある者の人数は、いずれも習ったことがない者の人数より1人少ない。\n○ ピアノを習ったことがあるが、フルートを習ったことがない者の人数は、29人である。\n○ ピアノを習ったことがある者の人数は、34人である。\n○ フルートを習ったことがある者の人数は、バイオリン、ピアノ、フルートのいずれも習ったことがない人数の6倍である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バイオリンを習ったことがある者の人数は、34人である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ピアノだけを習ったことがある者の人数は、10人である。"
+      },
+      {
+        "label_official": "3",
+        "text": "ピアノを習ったことがない者は、フルートを習ったことがない。"
+      },
+      {
+        "label_official": "4",
+        "text": "フルートを習ったことがある者の人数は、18人である。"
+      },
+      {
+        "label_official": "5",
+        "text": "バイオリン、ピアノ、フルートのいずれも習ったことがない者の人数は、4人である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "このとき、論理的に確実にいえるのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。楽器を習った人数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある学校の生徒50人に、バイオリン、ピアノ、フルートのうち習ったことがある楽器について尋ねたところ、次のことが分かった。このとき、論理的に確実にいえるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件。バイオリンを習ったことがある者は、ピアノを習ったことがある。次の条件。バイオリン、ピアノ、フルートのいずれも習ったことがある者の人数は、いずれも習ったことがない者の人数より1人少ない。次の条件。ピアノを習ったことがあるが、フルートを習ったことがない者の人数は、29人である。次の条件。ピアノを習ったことがある者の人数は、34人である。次の条件。フルートを習ったことがある者の人数は、バイオリン、ピアノ、フルートのいずれも習ったことがない人数の6倍である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。バイオリンを習ったことがある者の人数は、34人である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピアノだけを習ったことがある者の人数は、10人である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピアノを習ったことがない者は、フルートを習ったことがない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フルートを習ったことがある者の人数は、18人である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。バイオリン、ピアノ、フルートのいずれも習ったことがない者の人数は、4人である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、論理的に確実にいえるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。フルートを習ったことがある者の人数は、18人である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "どの楽器も習ったことがない人数をエックス人とすると、フルート経験者はその6倍です。フルート経験者、フルートを習ったことがないピアノ経験者29人、どれも習ったことがないエックス人を足すと、全体の50人です。50から29を引くと21で、これはエックスの7倍なのでエックスは3です。フルート経験者はその6倍の18人です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。バイオリン経験者はピアノ経験者の一部であり、34人とまでは決まらない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ピアノだけの人数は、バイオリンを習った人数によって変わる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。フルート経験者18人のうちピアノ経験者は5人だけなので、ピアノなし・フルートありの者が13人いる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。29足す7エックスイコール50より、どれも習っていない人数は4人ではなく3人です。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全体を重ならない集団に分けると、人数の関係を式にできます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "バイオリンを習ったことがある者の人数は、34人である。",
+      "error_span": "バイオリンを習ったことがある者の人数は、34人である。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ピアノだけを習ったことがある者の人数は、10人である。",
+      "error_span": "ピアノだけを習ったことがある者の人数は、10人である。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ピアノを習ったことがない者は、フルートを習ったことがない。",
+      "error_span": "ピアノを習ったことがない者は、フルートを習ったことがない。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "フルートを習ったことがある者の人数は、18人である。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "バイオリン、ピアノ、フルートのいずれも習ったことがない者の人数は、4人である。",
+      "error_span": "バイオリン、ピアノ、フルートのいずれも習ったことがない者の人数は、4人である。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "x",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ]
+}

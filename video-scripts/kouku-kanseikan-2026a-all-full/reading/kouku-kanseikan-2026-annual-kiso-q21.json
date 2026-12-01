@@ -1,0 +1,240 @@
+{
+  "question_id": "kouku-kanseikan-2026-annual-kiso-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018495.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018495.pdf#page=37"
+  },
+  "original": {
+    "prompt": "図のような四つの正六角形で構成された図形の網掛け部分の面積はいくらか。\nただし、一番外側の正六角形の一辺の長さは1であり、残り三つの正六角形の頂点は、それぞれ外側の正六角形の各辺の中点で接している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(14√3 − 21)/32"
+      },
+      {
+        "label_official": "2",
+        "text": "25√3/256"
+      },
+      {
+        "label_official": "3",
+        "text": "75√3/128"
+      },
+      {
+        "label_official": "4",
+        "text": "(42√3 − 63)/8"
+      },
+      {
+        "label_official": "5",
+        "text": "75√3/64"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "四つの正六角形を重ねた図形で、網掛け部分の面積はいくらか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。正六角形の重なり。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような四つの正六角形で構成された図形の網掛け部分の面積はいくらか。ただし、一番外側の正六角形の一辺の長さは1であり、残り三つの正六角形の頂点は、それぞれ外側の正六角形の各辺の中点で接している。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "四つの正六角形が同じ中心を囲んでいます。一番外側と二番目との間、三番目と一番内側との間に、それぞれ六つずつの網掛けの三角形があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分子は14掛けるルート3から21を引いた値。分母は32。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分子は25掛けるルート3。分母は256。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。分子は75掛けるルート3。分母は128。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。分子は42掛けるルート3から63を引いた値。分母は8。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。分子は75掛けるルート3。分母は64。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "四つの正六角形を重ねた図形で、網掛け部分の面積はいくらか。一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。分子は75掛けるルート3。分母は128。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "中点を結んだ正六角形の辺は、ひとつ外側の正六角形の辺の長さの半分にルート3を掛けた長さです。従って面積は4分の3ずつになります。外の面積を1としたとき網掛けは、1から4分の3を引いた分と、16分の9から64分の27を引いた分を加えた64分の25です。外の六角形の面積はルート3の2分の3倍なので、網掛けはルート3の128分の75倍です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。正六角形の面積は平方根3の定数倍となり、この式には不要な有理数項が含まれる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "相似な図形の面積比は、対応する辺の長さの比を二乗した値です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(14√3 − 21)/32",
+      "error_span": "(14√3 − 21)/32",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "25√3/256",
+      "error_span": "25√3/256",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "75√3/128",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(42√3 − 63)/8",
+      "error_span": "(42√3 − 63)/8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "75√3/64",
+      "error_span": "75√3/64",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "√",
+      "meaning": "平方根",
+      "reading": "平方根"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "image_urls": [
+        "/questions/kouku-kanseikan/2026/q21-1.png"
+      ]
+    }
+  ]
+}

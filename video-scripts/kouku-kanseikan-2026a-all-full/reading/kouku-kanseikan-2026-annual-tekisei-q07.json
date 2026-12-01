@@ -1,0 +1,252 @@
+{
+  "question_id": "kouku-kanseikan-2026-annual-tekisei-q07",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018529.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000018529.pdf#page=15"
+  },
+  "original": {
+    "prompt": "25,000フィート以下の高度で飛行中の航空機は何機か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1機"
+      },
+      {
+        "label_official": "2",
+        "text": "2機"
+      },
+      {
+        "label_official": "3",
+        "text": "3機"
+      },
+      {
+        "label_official": "4",
+        "text": "4機"
+      },
+      {
+        "label_official": "5",
+        "text": "5機"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "25000フィート以下の高度で飛行中の航空機は何機か。一つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。高度条件を満たす航空機数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "25000フィート以下の高度で飛行中の航空機は何機か。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "北を上にした記憶図で、点線が第1区から第5区の境界です。町は二重丸、山は三角形、航空機は機首で進む向きが分かり、機体名のそばにある括弧内の数字は100フィート単位の高度です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1機。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2機。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3機。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4機。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。5機。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "25000フィート以下の高度で飛行中の航空機は何機か。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。3機。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "25000フィートは図の、250、に相当します。これ以下なのは、180、のエル・エム・ビーのはち・ゼロ・に、200、のイー・ケー・ワイのに・さん・はち、210、のエム・ジー・ピーのに・ゼロ・さんの3機です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。4番目に低いディー・エー・ティーのはち・さん・ゼロの、290、は29000フィートであり、25000フィート以下には入らない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "以下という条件では、指定の高度と等しい機体も数に含めます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1機",
+      "error_span": "1機",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2機",
+      "error_span": "2機",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "3機",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4機",
+      "error_span": "4機",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5機",
+      "error_span": "5機",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "LMB－802",
+      "meaning": "識別番号",
+      "reading": "エル・エム・ビーのはち・ゼロ・に"
+    },
+    {
+      "literal": "EKY－238",
+      "meaning": "識別番号",
+      "reading": "イー・ケー・ワイのに・さん・はち"
+    },
+    {
+      "literal": "MGP－203",
+      "meaning": "識別番号",
+      "reading": "エム・ジー・ピーのに・ゼロ・さん"
+    },
+    {
+      "literal": "DAT－830",
+      "meaning": "識別番号",
+      "reading": "ディー・エー・ティーのはち・さん・ゼロ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "image_urls": [
+        "/questions/kouku-kanseikan/2026/tekisei/memory.webp"
+      ]
+    }
+  ]
+}

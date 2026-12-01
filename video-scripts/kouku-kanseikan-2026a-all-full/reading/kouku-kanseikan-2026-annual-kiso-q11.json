@@ -1,0 +1,242 @@
+{
+  "question_id": "kouku-kanseikan-2026-annual-kiso-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018495.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018495.pdf#page=37"
+  },
+  "original": {
+    "prompt": "あるグループのメンバーに、いくつかの動物について、それぞれ飼ったことがあるかないかを尋ねたところ、次のことが分かった。このとき、論理的に確実にいえるのはどれか。\n\n○ 犬を飼ったことがある者は、猫を飼ったことがある。\n○ うさぎを飼ったことがある者は、猫を飼ったことがない。\n○ インコを飼ったことがある又はハムスターを飼ったことがある者は、うさぎを飼ったことがある。\n○ ハムスターを飼ったことがあり、かつ、犬を飼ったことがない者は、インコを飼ったことがある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "犬を飼ったことがない者は、インコを飼ったことがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "猫を飼ったことがない者は、ハムスターを飼ったことがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "うさぎを飼ったことがある者は、ハムスターを飼ったことがない。"
+      },
+      {
+        "label_official": "4",
+        "text": "インコを飼ったことがある者は、猫を飼ったことがある。"
+      },
+      {
+        "label_official": "5",
+        "text": "ハムスターを飼ったことがある者は、犬を飼ったことがない。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "このとき、論理的に確実にいえるのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。動物の飼育経験。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるグループのメンバーに、いくつかの動物について、それぞれ飼ったことがあるかないかを尋ねたところ、次のことが分かった。このとき、論理的に確実にいえるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件。犬を飼ったことがある者は、猫を飼ったことがある。次の条件。うさぎを飼ったことがある者は、猫を飼ったことがない。次の条件。インコを飼ったことがある又はハムスターを飼ったことがある者は、うさぎを飼ったことがある。次の条件。ハムスターを飼ったことがあり、かつ、犬を飼ったことがない者は、インコを飼ったことがある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。犬を飼ったことがない者は、インコを飼ったことがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。猫を飼ったことがない者は、ハムスターを飼ったことがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。うさぎを飼ったことがある者は、ハムスターを飼ったことがない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。インコを飼ったことがある者は、猫を飼ったことがある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ハムスターを飼ったことがある者は、犬を飼ったことがない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このとき、論理的に確実にいえるのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。ハムスターを飼ったことがある者は、犬を飼ったことがない。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "ハムスターを飼ったことがあるなら、うさぎを飼ったことがあり、猫を飼ったことがありません。犬を飼ったことがあるなら猫を飼ったことがあるので、その対偶から、猫を飼ったことがない者は犬を飼ったことがありません。したがってハムスターから犬なしを導ける。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。犬なしという条件だけでは、インコの飼育経験は導けない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ハムスターから猫なしは導けるが、その逆は成り立つとは限らない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。ハムスターを飼った者はうさぎも飼っているので、うさぎとハムスターの経験は両立します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。インコから次にうさぎから次に猫なしとなり、猫を飼ったという結論とは逆になります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "条件の向きとその対偶を使い、成り立つ関係をつなげます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "犬を飼ったことがない者は、インコを飼ったことがある。",
+      "error_span": "犬を飼ったことがない者は、インコを飼ったことがある。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "猫を飼ったことがない者は、ハムスターを飼ったことがある。",
+      "error_span": "猫を飼ったことがない者は、ハムスターを飼ったことがある。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "うさぎを飼ったことがある者は、ハムスターを飼ったことがない。",
+      "error_span": "うさぎを飼ったことがある者は、ハムスターを飼ったことがない。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "インコを飼ったことがある者は、猫を飼ったことがある。",
+      "error_span": "インコを飼ったことがある者は、猫を飼ったことがある。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ハムスターを飼ったことがある者は、犬を飼ったことがない。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "から次に",
+      "reading": "から次に"
+    }
+  ]
+}
