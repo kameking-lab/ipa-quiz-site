@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。1番小学校、2番中学校、3番高等学校。という記述です。",
+      "say": "正解はア。件数が多い線から、小学校、中学校、高等学校です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "図の1番は件数が最も多い小学校、2番は中学校、3番は件数が最も少ない高等学校に対応する。",
+      "say": "アは、1番の認知件数が最も多い線を小学校、2番を中学校、3番を高等学校としています。認知件数とは、学校がいじめとして把握した数です。人数あたりの割合を比べるグラフとは意味が異なります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、高等学校に当たるのは最も下の3番であり、最も多い1番は小学校です。",
+      "say": "イは1番を高校にしています。最上段の、認知件数が最も多い線は小学校です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、中学校は2番、高等学校は3番で、最も件数が多い小学校は1番に対応する。",
+      "say": "ウは3番を小学校にしています。いちばん下の線は高校です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,7 +200,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、3番の高等学校は合うが、小学校は1番、中学校は2番で、最初の二つが逆です。",
+      "say": "エは高校の位置だけが合います。1番が小学校、2番が中学校です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -211,7 +211,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは、2番の中学校は合うが、小学校は最多の1番、高等学校は最少の3番に対応する。",
+      "say": "オは中学校の位置は合っています。小学校と高校の位置が逆です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -222,7 +222,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全体の線を比較から外すと、学校種別の三本は上から小学校、中学校、高等学校の順に並ぶ。",
+      "say": "グラフでは、学校種別の認知件数の順序を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -242,23 +242,23 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "① 高等学校 ／ ② 小学校 ／ ③ 中学校",
-      "error_span": "① 高等学校 ／ ② 小学校 ／ ③ 中学校",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "① 中学校 ／ ② 高等学校 ／ ③ 小学校",
-      "error_span": "① 中学校 ／ ② 高等学校 ／ ③ 小学校",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "① 中学校 ／ ② 小学校 ／ ③ 高等学校",
-      "error_span": "① 中学校 ／ ② 小学校 ／ ③ 高等学校",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
@@ -266,7 +266,7 @@
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "① 高等学校 ／ ② 中学校 ／ ③ 小学校",
-      "error_span": "① 高等学校 ／ ② 中学校 ／ ③ 小学校",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-16"
     }
@@ -340,6 +340,28 @@
     {
       "claim": "この設問の解説の判断材料",
       "source": "https://www.mext.go.jp/content/20251029-mxt_jidou02-100002753_2_5.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "いじめの認知件数と学校種",
+      "rows": [
+        [
+          "1 最多",
+          "小学校"
+        ],
+        [
+          "2 中位",
+          "中学校"
+        ],
+        [
+          "3 最少",
+          "高等学校"
+        ]
+      ],
+      "caption": "調査で把握した件数を比較"
     }
   ]
 }

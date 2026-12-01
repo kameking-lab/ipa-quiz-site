@@ -105,7 +105,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。1年2組の中央値のほうが大きいです。",
+      "say": "正解はイ。中央値が大きいのは、1年2組です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -116,7 +116,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "1組の15、16番目は20分以上30分未満、2組の15、16番目は30分以上40分未満の階級にある。したがって2組の中央値の方が大きい。",
+      "say": "イは、1年2組の中央値のほうが大きいという答えです。条件は全体60人、グラフでは各組30人です。短い順に並べ、15番目と16番目の平均を取ります。棒の人数を短いほうから足すと、1組の2人は20分以上30分未満です。2組の2人は30分以上40分未満です。だから2組の中央値が大きくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -127,7 +127,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、1組の中央に当たる15番目と16番目は20分以上30分未満であり、2組の中央の生徒が属する階級より短い。",
+      "say": "アは1組の中央値が大きいとしています。1組の真ん中は30分未満で、2組の真ん中は30分以上に入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって2組の中央値の方が大きい。",
+      "say": "グラフの棒を短い時間から足し、真ん中の2人が入る範囲を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "1年1組の中央値のほうが大きい。",
-      "error_span": "1年1組の中央値のほうが大きい。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -180,6 +180,35 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "calc",
+      "title": "通学時間の中央値が入る階級",
+      "rows": [
+        [
+          "30人の真ん中",
+          "15番目と16番目の平均"
+        ],
+        [
+          "1年1組",
+          "どちらも20分以上30分未満"
+        ],
+        [
+          "1年2組",
+          "どちらも30分以上40分未満"
+        ]
+      ],
+      "caption": "棒から15番目と16番目が入る範囲を探す",
+      "progressive": true,
+      "pinned_numbers": [
+        "全体 60人",
+        "各組 30人",
+        "中央 15番目と16番目",
+        "階級の幅 10分"
+      ]
     }
   ]
 }

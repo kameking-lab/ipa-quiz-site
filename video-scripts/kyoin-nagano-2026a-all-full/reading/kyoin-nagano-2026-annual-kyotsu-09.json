@@ -220,7 +220,7 @@
       "id": "reveal-16",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。1番道徳心、2番創造性、3番公共の精神、4番環境の保全、5番伝統。という記述です。",
+      "say": "正解はウ。道徳心、創造性、公共の精神、環境の保全、伝統の順です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -232,7 +232,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "第2条の文言は順に、道徳心、創造性、公共の精神、環境の保全、伝統です。",
+      "say": "ウは、豊かな情操と道徳心、能力と創造性を育てるとしています。自分から社会に関わる土台は公共の精神です。生命や自然を大切にすることは環境の保全につながります。最後は、伝統と文化を尊重するとしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -242,7 +242,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、1番は合うが、2番は、創造性、3番は、公共の精神、4番は、環境の保全、5番は、伝統、です。",
+      "say": "アは独創性と遵法精神を入れています。条文が挙げるのは創造性と公共の精神です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -253,7 +253,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、2番、4番、5番は合うが、1番は、道徳心、3番は、公共の精神、とされます。",
+      "say": "イは情操と組み合わせる語を倫理観とします。ここは道徳心です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -264,7 +264,7 @@
       "id": "reason-20",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、3番と5番は合うが、1番は、道徳心、2番は、創造性、4番は、環境の保全、です。",
+      "say": "エは自然を大切にする項目に社会の発展を当てています。その項目が目指すのは環境の保全です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -275,7 +275,7 @@
       "id": "reason-21",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは、1番から4番までは一致するが、第5号は、伝統と文化、を尊重すると規定している。",
+      "say": "オは最後だけ歴史としています。条文は伝統と文化を続けて述べています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -286,7 +286,7 @@
       "id": "summary-22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公共の精神は社会の形成への参画、環境の保全は自然を大切にする態度につながる。",
+      "say": "教育基本法第2条は、個人の成長、社会参加、自然や文化を大切にする態度を扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -298,7 +298,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "① 道徳心 ／ ② 独創性 ／ ③ 遵法精神 ／ ④ 社会の発展 ／ ⑤ 歴史",
-      "error_span": "① 道徳心 ／ ② 独創性 ／ ③ 遵法精神 ／ ④ 社会の発展 ／ ⑤ 歴史",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-18"
     },
@@ -306,7 +306,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "① 倫理観 ／ ② 創造性 ／ ③ 遵法精神 ／ ④ 環境の保全 ／ ⑤ 伝統",
-      "error_span": "① 倫理観 ／ ② 創造性 ／ ③ 遵法精神 ／ ④ 環境の保全 ／ ⑤ 伝統",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-19"
     },
@@ -322,7 +322,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "① 倫理観 ／ ② 独創性 ／ ③ 公共の精神 ／ ④ 社会の発展 ／ ⑤ 伝統",
-      "error_span": "① 倫理観 ／ ② 独創性 ／ ③ 公共の精神 ／ ④ 社会の発展 ／ ⑤ 伝統",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-20"
     },
@@ -330,7 +330,7 @@
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "① 道徳心 ／ ② 創造性 ／ ③ 公共の精神 ／ ④ 環境の保全 ／ ⑤ 歴史",
-      "error_span": "① 道徳心 ／ ② 創造性 ／ ③ 公共の精神 ／ ④ 環境の保全 ／ ⑤ 歴史",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-21"
     }
@@ -425,6 +425,38 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-17",
+      "kind": "table",
+      "title": "教育基本法2条の語句",
+      "rows": [
+        [
+          "第1号・第2号",
+          "道徳心・創造性"
+        ],
+        [
+          "第3号",
+          "公共の精神"
+        ],
+        [
+          "第4号",
+          "環境の保全"
+        ],
+        [
+          "第5号",
+          "伝統"
+        ]
+      ],
+      "caption": "前後の内容と用語を結び付ける"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "教育基本法第2条。",
+      "source": "https://laws.e-gov.go.jp/law/418AC0000000120"
     }
   ]
 }

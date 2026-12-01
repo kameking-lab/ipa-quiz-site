@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。夏に南西からのモンスーンの影響を受けるです。",
+      "say": "正解はア。南アジアには、夏に南西から季節風が吹きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "夏はインド洋から南西の季節風が吹き、多くの水蒸気を運ぶ。インドをはじめとする南アジアの広い範囲に雨季をもたらす。",
+      "say": "アのモンスーンは、季節で風の向きが変わる季節風です。夏の南西風はインド洋から水蒸気を運び、インドを含む南アジアの多くの場所に雨を降らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,17 +135,37 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、南アジアには乾燥地域もあるが、モンスーンにより雨季に多くの雨が降る地域もある。",
+      "say": "イは1年中乾燥としている記述です。乾燥地帯もありますが、夏の季節風によって雨の多い地域もあります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "イ"
     },
     {
+      "id": "rev22-reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "say": "ウは砂漠がないとしています。インド北西部からパキスタンにかけて、タール砂漠があります。"
+    },
+    {
+      "id": "rev22-reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "say": "エは高山地帯がないとしています。南アジアの北部にはヒマラヤ山脈があります。"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インドをはじめとする南アジアの広い範囲に雨季をもたらす。",
+      "say": "夏はインド洋からの風が水蒸気を運び、広い地域に雨季をもたらします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,8 +184,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "一年中乾燥した気候である",
-      "error_span": "一年中乾燥した気候である",
+      "judgement_span": "一年中乾燥した気候",
+      "error_span": "一年中乾燥した気候",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -174,16 +194,38 @@
       "verdict": "incorrect",
       "judgement_span": "砂漠が存在しない",
       "error_span": "砂漠が存在しない",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-ウ"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "高山地帯がない",
       "error_span": "高山地帯がない",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "detailed",
+      "covered_by": "rev22-reason-エ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "南アジアの自然の特徴",
+      "rows": [
+        [
+          "夏の季節風",
+          "南西の海から湿った空気"
+        ],
+        [
+          "乾燥地帯",
+          "タール砂漠など"
+        ],
+        [
+          "高山地帯",
+          "ヒマラヤ山脈"
+        ]
+      ],
+      "caption": "地域ごとに雨の量や地形に違いがある"
     }
   ]
 }

@@ -160,7 +160,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。1番授業の過程、2番限度、3番利益、4番補償金。という記述です。",
+      "say": "正解はア。授業の過程、限度、利益、補償金の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "第35条は授業の過程での利用について、必要な限度、著作権者の利益への配慮、公衆送信の補償金を規定している。",
+      "say": "アは、授業の過程で使うために、必要な限度で著作物を複製などできるという内容です。著作権者の利益を不当に害する使い方は対象外です。公衆送信を行う場合、教育機関の設置者には補償金の支払いが原則として求められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、1番は、授業の過程、2番は必要な、限度、であり、公衆送信について設置者が負うのは補償金の支払いです。",
+      "say": "イは利用場面を教育活動としています。条文は授業の過程と定めています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、2番と4番は合うが、利用の場面は、授業の過程、不当に害してはならないものは著作権者の、利益、です。",
+      "say": "ウの必要な限度と補償金は合います。著作権者についての空欄には、権利の代わりに利益が入ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは、1番と3番は合うが、2番は、限度、4番は、補償金、です。",
+      "say": "エは弁償代としています。条文に出てくる名目は補償金です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -215,7 +215,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは、1番と4番は合うが、著作物の利用は必要な、限度、に限られ、著作権者の、利益、を不当に害してはならない。",
+      "say": "オは程度を挙げていますが、利用は必要と認められる限度までです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -226,7 +226,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "文は著作権法第三十五条の一部の問題では、問いが求める条件を確かめましょう。",
+      "say": "授業で使う必要な範囲を守り、著作権者の利益に配慮します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -246,7 +246,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "① 教育活動 ／ ② 程度 ／ ③ 権利 ／ ④ 弁償代",
-      "error_span": "① 教育活動 ／ ② 程度 ／ ③ 権利 ／ ④ 弁償代",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -254,7 +254,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "① 教育活動 ／ ② 限度 ／ ③ 権利 ／ ④ 補償金",
-      "error_span": "① 教育活動 ／ ② 限度 ／ ③ 権利 ／ ④ 補償金",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
@@ -262,16 +262,16 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "① 授業の過程 ／ ② 程度 ／ ③ 利益 ／ ④ 弁償代",
-      "error_span": "① 授業の過程 ／ ② 程度 ／ ③ 利益 ／ ④ 弁償代",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-15"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "① 授業の過程 ／ ② 程度 ／ ③ 権利 ／ ④ 補償金",
-      "error_span": "① 授業の過程 ／ ② 程度 ／ ③ 権利 ／ ④ 補償金",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-16"
     }
   ],
@@ -350,6 +350,38 @@
       "literal": "/",
       "meaning": "区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "table",
+      "title": "授業と著作権法35条",
+      "rows": [
+        [
+          "利用場面",
+          "授業の過程"
+        ],
+        [
+          "範囲",
+          "必要と認められる限度"
+        ],
+        [
+          "例外",
+          "著作権者の利益を不当に害する場合"
+        ],
+        [
+          "公衆送信",
+          "補償金の規定あり"
+        ]
+      ],
+      "caption": "利用の場面・範囲・補償を確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "著作権法第35条。",
+      "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
     }
   ]
 }

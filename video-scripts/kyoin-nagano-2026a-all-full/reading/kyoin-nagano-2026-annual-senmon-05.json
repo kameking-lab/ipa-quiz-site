@@ -132,7 +132,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。エー大きく、ビー小さくです。",
+      "say": "正解はエ。水が氷になると、体積は大きく、密度は小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "水が凍ると、同じ質量のまま体積が大きくなり、単位体積当たりの質量である密度が小さくなる。このため、氷は水に浮く。",
+      "say": "エは体積が増えて密度が下がる組み合わせです。密度は同じ体積あたりの重さです。水が凍っても重さは同じで、占める場所が広がります。体積あたりの重さが小さくなり、氷は水に浮きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、もし体積が減れば同じ質量で密度は大きくなるが、水が凍ると実際には体積が増える。",
+      "say": "アは体積を小さくしています。水は凍ると、逆に体積が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、水が凍ると密度は小さくなるが、体積は小さくならず大きくなる。",
+      "say": "イの密度が小さくなる部分は合います。体積は小さくなるのでなく、大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、水が凍ると体積は増えるが質量は変わらないため、密度は大きくならず小さくなる。",
+      "say": "ウの体積は合っています。重さが同じで体積が増えるので、密度は下がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "このため、氷は水に浮く。",
+      "say": "氷は同じ重さでより広い場所を占めるので、水に浮きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "a 小さく／b 大きく",
-      "error_span": "a 小さく／b 大きく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -204,15 +204,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "a 小さく／b 小さく",
-      "error_span": "a 小さく／b 小さく",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "a 大きく／b 大きく",
-      "error_span": "a 大きく／b 大きく",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -255,6 +255,28 @@
       "literal": "/",
       "meaning": "区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "水が凍るときの変化",
+      "rows": [
+        [
+          "質量",
+          "変わらない"
+        ],
+        [
+          "体積",
+          "大きくなる"
+        ],
+        [
+          "密度",
+          "小さくなる"
+        ]
+      ],
+      "caption": "質量を体積で割ると密度になる"
     }
   ]
 }
