@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。偏心コア型はセンターコア型に比べ、住戸を整形にしやすいため、吹き抜けを設ける場合は少ない。という記述です。",
+      "say": "正解は4番。偏心コア型では吹抜けを設ける場合が少ないとする記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "偏心コア型ではコア配置による不整形部分や採光、通風条件を調整するため、吹抜けを設ける例があります。少ないと言い切る記述が不適当。",
+      "say": "4番のコアは、階段やエレベーターなどを集めた部分です。偏心コア型ではこれを中央からずらします。その配置では住戸の形や光、風の入り方を整えるために吹抜けを設ける例があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、階段室型は共用廊下の通行が住戸前に連続しにくく、プライバシーを確保しやすい。",
+      "say": "1番の階段室型では住戸の前を大勢が共用廊下で通りにくく、私生活が外から見えにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、片廊下型は一つの廊下から多数の住戸へアクセスでき、階段、エレベーターを共用しやすい。",
+      "say": "2番の片廊下型は、廊下の片側に部屋を並べ、階段やエレベーターを多くの住戸で使えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、中廊下型の住棟を南北方向に延ばすと、両側の住戸が東向き、西向きとなり、日照条件を均等化しやすい。",
+      "say": "3番の中廊下型は、建物を南北に延ばすと両側の住戸が東向きと西向きになり、日照をそろえやすくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平面形式では採光と通風も確認しましょう。",
+      "say": "住棟の形式は、廊下や階段を置く場所と、住戸に届く光や風から考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "階段室型は、各住戸のプライバシーを保ちやすい利点がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "片廊下型は、住戸密度を上げつつ、階段やエレベーターをなるべく少なくしようとした形式である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -197,14 +197,14 @@
       "verdict": "incorrect",
       "judgement_span": "中廊下型では、各住戸の日照条件をできるだけ均等にするため、住棟を南北方向に配置する例が多くみられる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "偏心コア型はセンターコア型に比べ、住戸を整形にしやすいため、吹き抜けを設ける場合は少ない。",
-      "error_span": "偏心コア型はセンターコア型に比べ、住戸を整形にしやすいため、吹き抜けを設ける場合は少ない。",
+      "judgement_span": "吹き抜けを設ける場合は少ない",
+      "error_span": "吹き抜けを設ける場合は少ない",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -214,6 +214,32 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "住棟の平面形式",
+      "rows": [
+        [
+          "階段室型",
+          "住戸の前を人が通りにくい"
+        ],
+        [
+          "片廊下型",
+          "廊下の片側に住戸を並べる"
+        ],
+        [
+          "中廊下型",
+          "廊下の両側に住戸がある"
+        ],
+        [
+          "偏心コア型",
+          "階段などのまとまりを中央からずらす"
+        ]
+      ],
+      "caption": "通路の位置と住戸の条件が関係する"
     }
   ]
 }

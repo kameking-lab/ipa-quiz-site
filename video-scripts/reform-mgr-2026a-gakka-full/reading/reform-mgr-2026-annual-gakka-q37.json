@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。片引き戸は、開いた際に壁との間に湿気がこもりやすいため、建具と壁や方立ての隙間を極力なくすように施工した。という記述です。",
+      "say": "正解は4番。片引き戸と壁のすき間を極力なくした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "隙間をなくすと建具の擦れや湿気の滞留を招く。開閉、通気を考慮した適切なクリアランスが必要です。",
+      "say": "4番の片引き戸は壁に沿って動く戸です。壁などとのすき間をなくすと、開閉のときにこすれ、空気も流れにくくなります。湿気や動きに配慮して、適切な間隔を取ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、スライド丁番は収納扉の面付け等に広く利用され、取付位置の調整もしやすい。",
+      "say": "1番のスライド丁番は、収納の外側に重なるように扉を付けるときなどに使う金具です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、上吊り建具は鴨居等へ荷重が掛かるため、構造体から補強してたわみを抑える。",
+      "say": "2番では天井からつるす戸の重さで横の材がたわまないよう、建物の骨組みから補強します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、排気ファンを設けても給気経路がなければ必要風量を確保できないため、アンダーカット等を設ける。",
+      "say": "3番のアンダーカットドアは、戸の下に少しすき間を作ります。換気で外に空気を出すなら、入って来る道も必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "扉の隙間は開閉や通気にも関わります。",
+      "say": "建具に必要なすき間は、開け閉めや換気のための空気の通りを考えて決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "収納扉を面付けとするため、スライド丁番を用いた。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハンガードアを設置する場合、鴨居のたわみや振動を防止するため、天井裏の構造体から吊り材などを用いて堅固に補強した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -201,8 +201,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "片引き戸は、開いた際に壁との間に湿気がこもりやすいため、建具と壁や方立ての隙間を極力なくすように施工した。",
-      "error_span": "片引き戸は、開いた際に壁との間に湿気がこもりやすいため、建具と壁や方立ての隙間を極力なくすように施工した。",
+      "judgement_span": "隙間を極力なくす",
+      "error_span": "隙間を極力なくす",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -212,6 +212,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "建具の取り付けで見る条件",
+      "rows": [
+        [
+          "片引き戸",
+          "開閉・通気のために適切なすき間を確保"
+        ],
+        [
+          "上つり戸",
+          "天井裏の構造体から補強"
+        ],
+        [
+          "アンダーカットドア",
+          "戸の下を空気の通り道にする"
+        ]
+      ],
+      "caption": "動きと空気の道を妨げない"
     }
   ]
 }

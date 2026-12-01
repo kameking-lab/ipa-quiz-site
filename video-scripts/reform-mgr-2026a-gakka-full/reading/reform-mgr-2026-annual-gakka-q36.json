@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。床材の軽量床衝撃音レベル低減量は、デルタエルエル等級がエルエル、1から5の5段階で表示され、等級の数字が小さいほど床衝撃音低減性能が高い。という記述です。",
+      "say": "正解は3番。デルタエルエルの等級は数字が小さいほど音を減らすとした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "デルタエルエル等級は数字が大きいほど床衝撃音の低減性能が高い。旧来の床衝撃音レベルの数値との向きを混同しない。",
+      "say": "3番のデルタエルエルは、軽い物を落とすなどの音を床材がどれだけ減らすかの等級です。数字が大きい方が、音を減らす性能が高くなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、タイルは硬く耐水、耐久性に優れるが、下地調整や接着、目地施工に手間を要する。",
+      "say": "1番のタイルは硬く水にも強いですが、貼る前の面の調整や目地の工事に手間がかかります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、カーペットからフローリングへの変更は階下への音に影響するため、規約の制限を確認する。",
+      "say": "2番のカーペットを木の床材にする工事では、下の階に聞こえる音が変わるので規約を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、重量床衝撃音の試験には、重い衝撃源であるバングマシン等を使用する。",
+      "say": "4番のバングマシンは重い衝撃を床に与え、重い物を落とした場合に近い条件で調べる機械です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "遮音の等級は数値の大小が何を表すか確認します。",
+      "say": "デルタエルエルは軽い衝撃音をどれだけ減らすかの等級で、数字が大きいほど低減性能が高くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "タイル仕上げは、硬度が高く、耐水性や耐久性に優れるが、施工に手間と時間がかかる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -191,14 +191,14 @@
       "verdict": "incorrect",
       "judgement_span": "カーペット類を木質床材（フローリング類）に変更する際、マンションの管理規約でリフォーム規制の有無を確認する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "床材の軽量床衝撃音レベル低減量は、ΔＬＬ等級がＬＬ- １〜５の５段階で表示され、等級の数字が小さいほど床衝撃音低減性能が高い。",
-      "error_span": "床材の軽量床衝撃音レベル低減量は、ΔＬＬ等級がＬＬ- １〜５の５段階で表示され、等級の数字が小さいほど床衝撃音低減性能が高い。",
+      "judgement_span": "等級の数字が小さいほど",
+      "error_span": "等級の数字が小さいほど",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "床材の重量床衝撃音レベル低減量は、バングマシンを使用して測定される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -246,6 +246,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "床材の衝撃音の試験",
+      "rows": [
+        [
+          "軽い衝撃音",
+          "ΔLL等級は数字が大きいほどよく減らす"
+        ],
+        [
+          "重い衝撃音",
+          "バングマシンなどで重い衝撃を再現"
+        ],
+        [
+          "床材の変更",
+          "マンションの管理規約で制限を確認"
+        ]
+      ],
+      "caption": "音の値そのものと、音を減らす量の等級を区別"
     }
   ]
 }

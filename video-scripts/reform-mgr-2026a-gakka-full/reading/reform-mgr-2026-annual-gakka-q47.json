@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エルピーガスは空気より軽いので、ガス漏れ警報器は上部に設置する。という記述です。",
+      "say": "正解は1番。エルピーガスは空気より軽く、警報器を上に付けるとした記述が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エルピーガスは空気より重く、低い場所に滞留しやすいため、警報器を床面近くの所定位置に設置する。",
+      "say": "1番はガスの重さと警報器を置く位置が逆です。エルピーガスは空気より重く、漏れると低い所にたまりやすいので、警報器は床に近い所定の位置に設置します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、密閉式は室内空気を燃焼に使わず、屋外から給気して燃焼排ガスも屋外へ排出する。",
+      "say": "2番の密閉式は室内の空気と分け、屋外から空気を取り入れ、燃えた後のガスも屋外へ出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、供給区域、事業者等によってガスの種類や燃焼性が異なる場合があるため、機器の適合を確認する。",
+      "say": "3番は供給する都市ガスの性質が事業者などで異なることがあるため、機器が対応するか確認する話です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、マイコンメーターは一定以上の揺れや異常流量等を検知して、ガス供給を遮断する。",
+      "say": "4番のマイコンメーターは、揺れや異常な流れなどを検知し、ガスの供給を自動で止めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "警報器の位置はガスがたまりやすい高さで考えます。",
+      "say": "ガスの警報器は、漏れたガスがたまりやすい位置に合わせて取り付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ＬＰガスは空気より軽いので、ガス漏れ警報器は上部に設置する。",
-      "error_span": "ＬＰガスは空気より軽いので、ガス漏れ警報器は上部に設置する。",
+      "judgement_span": "ＬＰガスは空気より軽い",
+      "error_span": "ＬＰガスは空気より軽い",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "密閉式ガス機器は、屋内空気と隔離された燃焼室内で、屋外から取り入れた空気により燃焼し、屋外に燃焼排ガスを排出する方式である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "都市ガス供給の場合、供給事業者によってガスの発熱量や燃焼性が異なる場合がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "マイコンメーターは、地震時の揺れや、ガスの漏洩を検知し、自動的にガスを遮断する機能を有する装置である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -225,6 +225,32 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ガス設備で安全を確保する機能",
+      "rows": [
+        [
+          "LPガスの性質",
+          "空気より重く、低い所にたまりやすい"
+        ],
+        [
+          "LPガス警報器",
+          "床に近い所定の位置"
+        ],
+        [
+          "密閉式の給排気",
+          "屋外から給気し、屋外へ排気"
+        ],
+        [
+          "マイコンメーター",
+          "揺れや異常を検知して遮断"
+        ]
+      ],
+      "caption": "漏れの検知・燃焼・遮断を分けて考える"
     }
   ]
 }

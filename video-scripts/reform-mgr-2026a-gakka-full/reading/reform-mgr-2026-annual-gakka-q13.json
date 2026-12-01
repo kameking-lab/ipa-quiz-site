@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。自動火災報知設備が設置されている共同住宅には、ベルなどの非常警報設備の設置は必要ない。という記述です。",
+      "say": "正解は4番。自動火災報知設備がある共同住宅には、ベルなどの非常警報設備を別に設ける必要はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自動火災報知設備が設けられている場合は、重複する非常警報設備を別に設けない扱いが認められる。",
+      "say": "4番の自動火災報知設備は、火災を見つけて警報を知らせます。同じ役割が重なる非常警報設備を別に設けなくてよい扱いがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、非常用コンセント設備は原則として11階以上の階に必要であり、10階部分に必須とする記述は誤り。",
+      "say": "1番は非常用コンセントが10階にも必要としています。この設問の必要な範囲は11階以上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、二方向避難の確保と住宅用火災警報器の設置義務は別の要件であり、避難経路だけでは不要にならない。",
+      "say": "2番は二つの経路で避難できれば住宅用火災警報器がいらないとします。避難の経路と火災に気付くための警報器は別の要件です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、連結送水管の設置対象となる高層共同住宅では7階も対象に含まれ、不要とすることはできません。",
+      "say": "3番の連結送水設備は消防隊が上の階で放水するためのものです。この高さの建物では7階部分も対象に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "消防設備では既設の設備による免除の条件を確認します。",
+      "say": "避難の経路、警報で知らせる設備、消防隊の活動を助ける設備の要件は別々です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,24 +176,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "地上13 階建ての共同住宅の10 階部分には、非常用コンセント設備の設置は必要である。",
-      "error_span": "地上13 階建ての共同住宅の10 階部分には、非常用コンセント設備の設置は必要である。",
+      "judgement_span": "10 階部分",
+      "error_span": "10 階部分",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "二方向避難が可能な住戸であれば、住宅用火災警報器の設置は必要ない。",
-      "error_span": "二方向避難が可能な住戸であれば、住宅用火災警報器の設置は必要ない。",
+      "judgement_span": "住宅用火災警報器の設置は必要ない",
+      "error_span": "住宅用火災警報器の設置は必要ない",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "地上15 階建ての共同住宅の７階部分には、連結送水設備の設置は必要ない。",
-      "error_span": "地上15 階建ての共同住宅の７階部分には、連結送水設備の設置は必要ない。",
+      "judgement_span": "連結送水設備の設置は必要ない",
+      "error_span": "連結送水設備の設置は必要ない",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -204,6 +204,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "消防設備ごとの役割",
+      "rows": [
+        [
+          "自動火災報知設備",
+          "感知し、警報で知らせる"
+        ],
+        [
+          "非常用コンセント",
+          "所定階で消防活動の電源を取る"
+        ],
+        [
+          "連結送水設備",
+          "消防隊が上の階などで放水するために使う"
+        ]
+      ],
+      "caption": "設備の働きごとに設置規定を確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "消防法施行令の消防用設備等の設置。",
+      "source": "https://laws.e-gov.go.jp/law/336CO0000000037"
     }
   ]
 }

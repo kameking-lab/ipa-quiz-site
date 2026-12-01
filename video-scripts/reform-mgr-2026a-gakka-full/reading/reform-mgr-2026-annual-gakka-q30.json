@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。事業者は、工事の瑕疵に対して補修費用等の保険金が支払われるリフォーム瑕疵保険への加入が義務づけられている。という記述です。",
+      "say": "正解は1番。リフォーム瑕疵保険に事業者が必ず加入する、という記述が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リフォーム瑕疵保険は任意の保険であり、すべてのリフォーム事業者に加入が義務付けられているわけではありません。",
+      "say": "1番の瑕疵とは、工事の欠陥などのことです。リフォーム瑕疵保険は、欠陥が見つかったときなどに補修費用を支える任意の保険です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、リフォーム瑕疵保険は工事中の検査と引渡し後の一定の瑕疵に対する保証を組み合わせる。",
+      "say": "2番は、工事の検査と、引渡し後に所定の欠陥に備える保証がセットになっているという内容です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、窓ガラス等の専用使用部分の通常の使用に伴う補修は、一般に専用使用権者の負担とされます。",
+      "say": "3番は共用部分の窓でも、特定の住戸が使う権利がある場合の、通常の使用によるガラス交換の扱いです。一般に使う権利を持つ人が負担します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エフフォースターの等級はホルムアルデヒド発散に関するもので、他の化学物質全般の安全性を示すものではありません。",
+      "say": "4番のエフフォースターは、ホルムアルデヒドという物質の放散量の等級です。ほかの化学物質の量まで示す表示ではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "瑕疵保険の任意性と施工者の責任は別です。",
+      "say": "リフォーム瑕疵保険は検査と保証を組み合わせた任意の保険で、工事ごとに対象を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "事業者は、工事の瑕疵に対して補修費用等の保険金が支払われるリフォーム瑕疵保険への加入が義務づけられている。",
-      "error_span": "事業者は、工事の瑕疵に対して補修費用等の保険金が支払われるリフォーム瑕疵保険への加入が義務づけられている。",
+      "judgement_span": "加入が義務づけられている",
+      "error_span": "加入が義務づけられている",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "リフォーム瑕疵保険は、リフォーム時の検査と保証がセットになった保険である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -218,6 +218,28 @@
       "literal": "F☆☆☆☆",
       "meaning": "略語・単位",
       "reading": "エフフォースター"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "工事前に確認する制度や表示",
+      "rows": [
+        [
+          "リフォーム瑕疵保険",
+          "任意。検査と保証を組み合わせる"
+        ],
+        [
+          "窓の通常使用による補修",
+          "専用使用権者が負担することが多い"
+        ],
+        [
+          "F☆☆☆☆",
+          "ホルムアルデヒドの放散に関する等級"
+        ]
+      ],
+      "caption": "保険・費用負担・材料の表示は別の条件"
     }
   ]
 }

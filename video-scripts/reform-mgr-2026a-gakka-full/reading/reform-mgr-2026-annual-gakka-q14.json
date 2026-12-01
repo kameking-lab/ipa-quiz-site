@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。区分所有者には、管理組合に加入しない自由も脱退する自由もない。という記述です。",
+      "say": "正解は1番。区分所有者は、管理組合に入るかどうかを自由に選べません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "区分所有者は全員で建物等を管理する団体を構成し、任意加入の団体のように加入拒否や自由脱退はできません。",
+      "say": "1番は、建物の一部を持つ区分所有者全員が、共用部分などを管理する団体を構成するということです。部屋を持つことで構成員になるため、加入を拒んだり、持ったまま自由に脱退したりはできません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、規約を定めなくても区分所有法に基づく管理は可能であり、規約制定が団体成立の必須要件ではありません。",
+      "say": "2番は管理規約を必ず作る義務があるとしています。規約を作る前でも、区分所有法に基づく管理の団体は成り立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、管理組合を構成するのは居住者ではなく区分所有者全員で、外部に居住する所有者も含まれる。",
+      "say": "3番は住んでいる所有者に限っています。別の所に住む人も、所有者なら構成員です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、管理組合は区分所有関係によって当然に成立する。設立総会や役員選任が成立要件ではありません。",
+      "say": "4番は最初の総会で理事を選ぶと成立するとしています。区分所有関係があれば団体は成立します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "区分所有に伴って管理団体の構成員になります。",
+      "say": "管理組合を構成するのは、居住しているかどうかにかかわらず、区分所有者全員です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "管理組合は、必ず規約（管理規約）を定めなければならない。",
-      "error_span": "管理組合は、必ず規約（管理規約）を定めなければならない。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "管理組合は、当該マンションに居住する区分所有者で組織する団体である。",
-      "error_span": "管理組合は、当該マンションに居住する区分所有者で組織する団体である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "管理組合は、設立総会で理事が選任された時点で成立する。",
-      "error_span": "管理組合は、設立総会で理事が選任された時点で成立する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -218,6 +218,34 @@
       "literal": ")",
       "meaning": "挿入の終わり",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "管理組合の構成と成立",
+      "rows": [
+        [
+          "構成員",
+          "区分所有者全員"
+        ],
+        [
+          "居住の有無",
+          "ほかに住む所有者も含む"
+        ],
+        [
+          "成立",
+          "区分所有関係によって成立"
+        ]
+      ],
+      "caption": "居住者の任意の会とは仕組みが違う"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建物の区分所有等に関する法律第3条。",
+      "source": "https://laws.e-gov.go.jp/law/337AC0000000069"
     }
   ]
 }

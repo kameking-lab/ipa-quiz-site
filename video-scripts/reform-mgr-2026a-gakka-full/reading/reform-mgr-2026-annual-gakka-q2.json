@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。関東大震災復興のために日本住宅公団が設立され、以降、地方公共団体では公営住宅および日本各地に団地が多く建設された。という記述です。",
+      "say": "正解は1番。関東大震災の復興のため日本住宅公団が設立されたとする記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "関東大震災復興のため設立されたのは同潤会です。日本住宅公団の設立は戦後の1955年です。",
+      "say": "1番は震災後にできた組織の名前が誤りです。関東大震災の復興に向けて設立されたのは同潤会です。日本住宅公団は戦後の1955年に設立されました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、戦前の都市型アールシー造集合住宅には高家賃のものが多く、文化人や外国人など限られた層が入居した。",
+      "say": "2番の鉄筋コンクリート造の集合住宅は、戦前には家賃が高いものが多く、文化人など入居者は限られていました。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、1970年代の大衆化に伴い、間口を狭くして戸数を確保する片廊下型や高層化が進んだ。",
+      "say": "3番はマンションが広く普及した1970年代です。片側に廊下を通し、間口を狭くして、一つの階に住戸を多く配置できるようにしました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、既存建物の用途を転換するコンバージョンは、住宅ストックを活用する方法の一つです。",
+      "say": "4番のコンバージョンは、元の建物を別の用途に転用することです。オフィスをマンションにするのが一例です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "集合住宅の歴史では設立の時期と目的を押さえましょう。",
+      "say": "震災復興の同潤会、戦後の日本住宅公団、1970年代の大衆化という順に押さえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "関東大震災復興のために日本住宅公団が設立され、以降、地方公共団体では公営住宅および日本各地に団地が多く建設された。",
-      "error_span": "関東大震災復興のために日本住宅公団が設立され、以降、地方公共団体では公営住宅および日本各地に団地が多く建設された。",
+      "judgement_span": "日本住宅公団が設立され",
+      "error_span": "日本住宅公団が設立され",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "第２次世界大戦以前のＲＣ造集合住宅は、民間資本による賃貸が基本で、家賃が高いこともあり、文化人や外国人などのごく限られた層が居住者であった。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -213,6 +213,28 @@
       "literal": "RC",
       "meaning": "文字の読み",
       "reading": "アールシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "集合住宅の歴史",
+      "rows": [
+        [
+          "関東大震災の復興",
+          "同潤会"
+        ],
+        [
+          "1955年",
+          "日本住宅公団が設立"
+        ],
+        [
+          "1970年代",
+          "マンションの大衆化・高層化"
+        ]
+      ],
+      "caption": "名称と時代を結び付ける"
     }
   ]
 }

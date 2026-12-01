@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。新たな躯体穿孔が認められるかどうかについては、標準管理規約を確認する。という記述です。",
+      "say": "正解は1番。骨組みに新たな穴を開けられるかを、標準管理規約で判断するとした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "新たな躯体穿孔の可否は、当該マンションの管理規約、使用細則や管理組合の判断を確認する。一般的なひな型である標準管理規約だけでは判断できません。",
+      "say": "1番は、例として示された標準管理規約を確認するという内容です。躯体とは建物の骨組みです。実際に穴を開けてよいかは、そのマンションの管理規約や細則、管理組合の判断を確かめます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、共用設備の劣化調査は棟全体の計画修繕と連動して実施し、その情報を専有部分の改修にも活用する。",
+      "say": "2番は建物全体の修繕の機会に、共用設備がどれだけ傷んでいるかを調べる手順です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、解体前に見えない配管は、ピーエスとの位置関係や床、天井内の空間などから経路を推定する。",
+      "say": "3番のパイプスペースは配管を通す場所です。解体するまでは、設備との距離や床下などの空間から配管を推定します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、古い機器は補修部品の供給やメーカーの対応の可否を調べ、継続使用、交換の判断材料とします。",
+      "say": "4番は古い設備について、メーカーに部品や修理の対応があるかを調べて、交換の判断に使います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "着工前にそのマンションで有効な規約を確認します。",
+      "say": "骨組みや共用部分に手を加える前には、その建物に実際に適用される規約と承認を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "新たな躯体穿孔が認められるかどうかについては、標準管理規約を確認する。",
-      "error_span": "新たな躯体穿孔が認められるかどうかについては、標準管理規約を確認する。",
+      "judgement_span": "標準管理規約を確認する",
+      "error_span": "標準管理規約を確認する",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "劣化調査は、棟全体の大規模修繕工事の時などに、共用部分の工事の一環として実施しておく。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "古い設備機器がある場合、元のメーカーが対応しているかどうかを調査することは、それ以降の段取りを決定するポイントとなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -230,6 +230,34 @@
       "literal": ")",
       "meaning": "挿入の終わり",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "現況調査で確かめるもの",
+      "rows": [
+        [
+          "躯体に穴を開ける工事",
+          "当該マンションの規約・細則・管理組合の判断"
+        ],
+        [
+          "見えない配管",
+          "機器配置やパイプスペースから経路を推定"
+        ],
+        [
+          "古い設備",
+          "メーカーや補修部品の対応を確認"
+        ]
+      ],
+      "caption": "一般例と対象マンションの条件を区別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "国土交通省のマンション標準管理規約。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html"
     }
   ]
 }

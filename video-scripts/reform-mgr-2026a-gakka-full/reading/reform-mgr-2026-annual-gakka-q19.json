@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。長期修繕計画は、計画期間がおおむね25年以上であり、大規模修繕工事が1回以上含まれていること。という記述です。",
+      "say": "正解は2番。長期修繕計画が25年以上で、大規模修繕が1回以上という条件が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "長期修繕計画は30年以上で、残存期間内に大規模修繕工事2回以上を含むことが求められる。25年以上、1回では足りない。",
+      "say": "2番の長期修繕計画は、将来どの工事をいつ行い、いくら蓄えるかを示す計画です。認定基準では、30年以上の計画期間で、残りの期間に大規模修繕工事を2回以上含む必要があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、管理費と修繕積立金は用途が異なるため、区分して経理することが認定基準です。",
+      "say": "1番の管理費は日常の管理に、修繕積立金は先々の修繕に使います。別々に経理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、計画期間全体で算定した修繕積立金の平均額が著しく低額でないことが必要です。",
+      "say": "3番は計画した期間全体で、修繕積立金の平均が著しく低くなっていないかの確認です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、組合員、居住者名簿を備え、少なくとも年1回内容を確認することが認定基準に含まれる。",
+      "say": "4番は組合員や居住者の名簿を備え、内容を年に1回以上確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "認定基準では修繕計画の長さと工事回数を確認します。",
+      "say": "長期修繕計画の認定では、計画期間と、残る期間内の大規模修繕の回数を両方確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "長期修繕計画は、計画期間がおおむね25 年以上であり、大規模修繕工事が１回以上含まれていること。",
-      "error_span": "長期修繕計画は、計画期間がおおむね25 年以上であり、大規模修繕工事が１回以上含まれていること。",
+      "judgement_span": "おおむね25 年以上",
+      "error_span": "おおむね25 年以上",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "長期修繕計画の計画期間全体での修繕積立金の総額から算定された修繕積立金の平均額が、著しく低額でないこと。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "組合員名簿、居住者名簿を備え、1 年に1 回以上内容の確認を行っていること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -213,6 +213,38 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "管理計画の認定基準",
+      "rows": [
+        [
+          "計画期間",
+          "30年以上"
+        ],
+        [
+          "残存期間の大規模修繕",
+          "2回以上"
+        ],
+        [
+          "経理",
+          "管理費と修繕積立金を区分"
+        ],
+        [
+          "名簿",
+          "年に1回以上確認"
+        ]
+      ],
+      "caption": "年数と回数を両方満たす"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "国土交通省のマンション管理計画認定制度。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/mansionkeikakunintei.html"
     }
   ]
 }

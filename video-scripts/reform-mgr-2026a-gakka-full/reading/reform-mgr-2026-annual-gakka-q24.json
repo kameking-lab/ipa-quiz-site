@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。防火区画を貫通する部分の汚水管に、ブイピー管を使用した。という記述です。",
+      "say": "正解は4番。一般のブイピー管を、防火区画を貫く汚水管に使った記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般のブイピー管を防火区画貫通部へそのまま使うことはできません。必要な不燃化や認定された防火措置等を満たす必要があります。",
+      "say": "4番のブイピー管は一般の硬い塩化ビニル管です。防火区画は火や煙が広がらないように分けた部分なので、管が通る所には所定の防火性能が必要です。一般の管をそのまま使っただけでは足りません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、玄関扉の内部塗装部分は専有部分とされ、規約等に従って再塗装できる。",
+      "say": "1番の玄関扉の室内側の塗装は専有部分なので、規約などの条件で塗り直せます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、住宅の居室の採光面積は原則として床面積の7分の1以上で、5分の1を確保する計画はこれを満たす。",
+      "say": "2番の書斎は床面積の5分の1の採光用の開口を確保しました。原則の7分の1以上を満たします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、バルコニーの仕上げを変更しても、避難ハッチや避難通路の使用を妨げてはならない。",
+      "say": "3番はバルコニーにすのこを敷いても、避難するために開けるハッチを使えるようにしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "区画の貫通部では防火性能を確保します。",
+      "say": "配管が防火区画を通る所や、バルコニーの避難口では、改修後も火災時の機能を確保します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "リフォーム時に、玄関ドアの室内側を再塗装した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -199,14 +199,14 @@
       "verdict": "incorrect",
       "judgement_span": "バルコニーの床全面にスノコを敷設した際、避難ハッチは常に使用可能とした。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "防火区画を貫通する部分の汚水管に、ＶＰ管を使用した。",
-      "error_span": "防火区画を貫通する部分の汚水管に、ＶＰ管を使用した。",
+      "judgement_span": "ＶＰ管を使用した",
+      "error_span": "ＶＰ管を使用した",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -226,6 +226,34 @@
       "literal": "1/7",
       "meaning": "分数",
       "reading": "7分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "改修で維持する条件",
+      "rows": [
+        [
+          "防火区画の貫通",
+          "所定の防火措置を満たす"
+        ],
+        [
+          "居室の採光",
+          "有効な開口面積を確認"
+        ],
+        [
+          "バルコニー",
+          "避難ハッチを使用可能に保つ"
+        ]
+      ],
+      "caption": "工事で必要な性能を損なわない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法及び施行令の防火区画等。",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
     }
   ]
 }

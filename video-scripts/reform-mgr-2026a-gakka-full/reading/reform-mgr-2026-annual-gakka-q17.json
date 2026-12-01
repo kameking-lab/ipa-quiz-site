@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。雑排水管及び汚水管は、専有部分内にある部分を専有部分、それ以外の部分を共用部分とする。という記述です。",
+      "say": "正解は1番。住戸内にある排水管を、一律に専有部分とした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "雑排水管、汚水管の範囲は、単に住戸内にあるかではなく、継手や本管との接続など標準管理規約別表の定めで判断する。住戸内をすべて専有部分とするのは誤り。",
+      "say": "1番は配管の境目を室内かどうかだけで決めています。汚水管などでは、共用の管と住戸の管のつなぎ目など、規約の定めで範囲を分けます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、玄関扉では錠と内部塗装が専有部分とされ、扉本体の共用部分としての扱いと区別されます。",
+      "say": "2番は玄関の扉で、鍵と内側の塗装は専有部分です。扉自体の扱いとは分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、給水管は本管から各住戸のメーターを含む部分まで共用部分とされます。",
+      "say": "3番の給水管は、共同で使う本管から各戸の水量計を含む部分までは共用部分です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、天井、床、壁は躯体部分を除く部分が専有部分であり、構造躯体は共用部分として扱う。",
+      "say": "4番の天井、床、壁は、建物を支える骨組みを除いた部分を専有部分として扱います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配管の区分は位置だけで決まりません。",
+      "say": "どの人が使うかや室内にあるかだけで決めず、規約で定めた設備ごとの境目を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "雑排水管及び汚水管は、専有部分内にある部分を専有部分、それ以外の部分を共用部分とする。",
-      "error_span": "雑排水管及び汚水管は、専有部分内にある部分を専有部分、それ以外の部分を共用部分とする。",
+      "judgement_span": "専有部分内にある部分を専有部分",
+      "error_span": "専有部分内にある部分を専有部分",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "給水管は、本管から各住戸メーターを含む部分を共用部分とする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "天井、床及び壁は、躯体部分を除く部分を専有部分とする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -213,6 +213,38 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "専有部分と共用部分の境目",
+      "rows": [
+        [
+          "排水管",
+          "継手など設備の接続位置を確認"
+        ],
+        [
+          "玄関扉",
+          "鍵と室内側の塗装は専有部分"
+        ],
+        [
+          "給水管",
+          "本管から各住戸メーターを含む部分は共用"
+        ],
+        [
+          "天井・床・壁",
+          "躯体を除く部分は専有"
+        ]
+      ],
+      "caption": "規約が設備ごとに境目を定める"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "マンション標準管理規約の専有部分の範囲及び共用部分の範囲。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html"
     }
   ]
 }

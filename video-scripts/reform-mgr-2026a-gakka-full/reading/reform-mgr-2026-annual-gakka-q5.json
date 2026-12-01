@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1960年代半ばごろ、自然排気方式のビーエフ式風呂釜に代わって、外壁に開けた給排気口で燃焼用空気と排気ガスを交換するシーエフ式風呂釜が登場し、浴室の安全性は飛躍的に高まった。という記述です。",
+      "say": "正解は2番。自然排気方式と密閉式の風呂釜の名前を逆にした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -129,7 +129,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "シーエフ式は室内の空気を燃焼に使う自然排気方式、ビーエフ式は屋外と給排気する密閉方式です。名称と特徴が逆です。",
+      "say": "2番は室内の空気を使う自然排気をビーエフ式、外と空気をやりとりする式をシーエフ式としました。実際は逆です。密閉式のビーエフ式は、燃焼に使う空気を屋外から取り、排気も屋外へ出します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1970年代半ばには大容量給湯機による給湯が普及し、浴槽への給湯落し込み方式が広まった。",
+      "say": "1番は大容量の給湯機が広まり、浴室だけの釜から、給湯機で作った湯を浴槽に入れる方法に変わったという内容です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、家庭用燃料電池は発電時の排熱を給湯にも用いるコージェネレーションで、エネルギーを有効利用する。",
+      "say": "3番のエネファームは家庭で発電し、そのとき出る熱で湯も作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エコキュートはシーオーツー自然冷媒を用いるヒートポンプ給湯機で、2000年代初めに実用化された。",
+      "say": "4番のエコキュートは、二酸化炭素を冷媒として使い、ヒートポンプで外気などの熱をくみ上げて湯を作ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "給湯機は空気の取り入れ先と排気経路が判断材料です。",
+      "say": "シーエフ式は室内の空気を使い、密閉したビーエフ式は屋外から給気して屋外へ排気します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,14 +184,14 @@
       "verdict": "incorrect",
       "judgement_span": "1970 年代半ばごろ、号数の大きな給湯機が普及し、浴室専用の風呂釜はなくなり、セントラル給湯によって浴槽に湯張りする給湯落し込み方式に変わってきた。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "1960 年代半ばごろ、自然排気方式のＢＦ式風呂釜に代わって、外壁に開けた給排気口で燃焼用空気と排気ガスを交換するＣＦ式風呂釜が登場し、浴室の安全性は飛躍的に高まった。",
-      "error_span": "1960 年代半ばごろ、自然排気方式のＢＦ式風呂釜に代わって、外壁に開けた給排気口で燃焼用空気と排気ガスを交換するＣＦ式風呂釜が登場し、浴室の安全性は飛躍的に高まった。",
+      "judgement_span": "ＣＦ式風呂釜",
+      "error_span": "ＣＦ式風呂釜",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "「燃料電池式エネファーム」は、各住戸で発電する機能を有し、発電の際発生する熱を利用して湯を沸かすシステムで、エネルギーを有効に活用できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "2000 年代に入り、ＣＯ₂ 自然冷媒を利用した、高効率のヒートポンプ式給湯機「エコキュート」が開発された。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -237,6 +237,24 @@
       "literal": "CO₂",
       "meaning": "略語・単位",
       "reading": "シーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "風呂釜の給排気方式",
+      "rows": [
+        [
+          "CF式",
+          "室内の空気で燃焼、自然排気"
+        ],
+        [
+          "BF式",
+          "屋外から給気し、屋外に排気する密閉式"
+        ]
+      ],
+      "caption": "空気をどこから取るかが違う"
     }
   ]
 }

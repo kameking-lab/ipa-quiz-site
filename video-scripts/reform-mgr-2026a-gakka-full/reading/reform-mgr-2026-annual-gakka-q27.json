@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。工事価格は、純工事費および一般管理費で構成される。という記述です。",
+      "say": "正解は1番。工事価格の内訳を、純工事費と一般管理費だけとした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "工事価格には純工事費と一般管理費だけでなく現場管理費も含まれる。費用構成から現場管理費が抜けている。",
+      "say": "1番は現場管理費を数えていません。純工事費に、現場を運営するための現場管理費を加えて工事原価を出します。それに会社全体を運営する一般管理費などを加えたものが工事価格です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、仕上げの積算では原則として壁芯からの寸法を用い、極端に厚い壁などは個別に扱う。",
+      "say": "2番は仕上げの数量を数えるとき、一般に壁の中心線から寸法を取るという内容です。壁が極端に厚い場合などは扱いが変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、所要数量は正味の設計数量に、規格寸法による端材や施工ロス等を加えた数量です。",
+      "say": "3番の所要数量は、設計上使う量だけでなく、規格の長さに合わせた端材や、施工時に失う分も足した量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、部屋や部位別の内訳は工事範囲を把握しやすく、設計変更時の比較も行いやすい。",
+      "say": "4番の部分別内訳は、部屋などの部分ごとに工事を示す書き方で、変更の前後を比べやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "現場管理費も工事価格の構成に入ります。",
+      "say": "見積りでは、現場を運営する費用と会社全体の経費を、材料などの工事費と分けて確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,8 +176,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "工事価格は、純工事費および一般管理費で構成される。",
-      "error_span": "工事価格は、純工事費および一般管理費で構成される。",
+      "judgement_span": "純工事費および一般管理費で構成される",
+      "error_span": "純工事費および一般管理費で構成される",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "所要数量は、市場の規格寸法による無駄や、施工上生じる損耗を含んだ数量である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -202,8 +202,30 @@
       "verdict": "incorrect",
       "judgement_span": "部分別内訳書式の見積書は、発注者にはわかりやすい書式であり、設計内容の変更にも対応しやすい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "工事価格の内訳",
+      "rows": [
+        [
+          "純工事費",
+          "工事そのものにかかる費用など"
+        ],
+        [
+          "工事原価",
+          "純工事費に現場管理費を加える"
+        ],
+        [
+          "工事価格",
+          "工事原価に一般管理費等を加える"
+        ]
+      ],
+      "caption": "現場管理費を落とさない"
     }
   ]
 }

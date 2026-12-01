@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。マンションストックの増加にともない管理をめぐる諸問題が顕在化したことにより、2000年に標準管理規約が公表された。という記述です。",
+      "say": "正解は3番。標準管理規約が2000年に初めて公表されたとする記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "標準管理規約の最初の公表は1982年であり、2000年ではありません。2000年制定のマンション管理適正化法と区別する。",
+      "say": "3番は管理組合のルールのひな型が2000年に公表されたとしています。国のひな型の最初の公表は1982年です。2000年はマンション管理適正化法の制定の年と区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1962年制定の区分所有法は、区分所有権、共用部分、管理者や集会などの基本関係を整備した。",
+      "say": "1番の1962年の区分所有法は、建物の一部をそれぞれが持つとき、どこが共用か、誰が管理に加わるかなどを定めました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、被災区分所有建物の再建等に関する特別措置法は1995年の阪神、淡路大震災を契機に制定された。",
+      "say": "2番は阪神・淡路大震災をきっかけに、被災した建物の建直しを進めやすくするための特別法です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、2026年施行の改正法は、建替え以外の再生手法として建物更新を多数決で進める仕組みを設けた。",
+      "say": "4番は2026年に施行された改正です。建物を残しながら一棟の中を大きく作り替える建物更新も、多数決で決められる仕組みが設けられました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規約のひな型の公表と法律の制定は別の出来事です。",
+      "say": "管理の基本を定める法律と、管理組合で使う規約のひな型は、成立や公表の年を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "1962 年に制定された区分所有法では、区分所有権の対象を明確化し、共用部分の範囲及び所有関係、管理者、集会などについて規定された。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -189,14 +189,14 @@
       "verdict": "incorrect",
       "judgement_span": "1995 年の阪神・淡路大震災を契機に、大規模な震災で滅失した区分所有建物の再建を容易にするため「被災区分所有建物の再建等に関する特別措置法」が制定された。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "マンションストックの増加にともない管理をめぐる諸問題が顕在化したことにより、2000 年に標準管理規約が公表された。",
-      "error_span": "マンションストックの増加にともない管理をめぐる諸問題が顕在化したことにより、2000 年に標準管理規約が公表された。",
+      "judgement_span": "2000 年に標準管理規約が公表された",
+      "error_span": "2000 年に標準管理規約が公表された",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -234,6 +234,38 @@
       "literal": ")",
       "meaning": "挿入の終わり",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "マンション管理制度の年",
+      "rows": [
+        [
+          "1962年",
+          "区分所有法を制定"
+        ],
+        [
+          "1982年",
+          "管理規約のひな型を初公表"
+        ],
+        [
+          "2000年",
+          "マンション管理適正化法を制定"
+        ],
+        [
+          "2026年",
+          "改正法が施行され、選べる再生方法が拡大"
+        ]
+      ],
+      "caption": "法律の制定とひな型の公表を区別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "国土交通省のマンション標準管理規約。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html"
     }
   ]
 }

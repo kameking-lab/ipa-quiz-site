@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。理事長の承認を受けて実施したリフォーム工事により共用部分又は他の専有部分に影響が生じた場合、その復旧費用は原則として管理組合が負担する。という記述です。",
+      "say": "正解は4番。承認済みの工事で他の部分に影響が出たとき、管理組合が復旧費用を負担するという記述が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "承認を受けた工事でも、他の部分に影響が生じた場合の復旧費用は原則として工事を行った区分所有者が負担する。",
+      "say": "4番は、承認して工事した以上、管理組合が修理代を払うとしています。承認を受けても、共用部などに影響が出たときは、工事を行った区分所有者が原則として復旧します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、工事内容と他の部分への影響を審査できるよう、設計図、仕様書、工程表を添えて申請する。",
+      "say": "1番は、どんな工事をいつ行うかを確認できるよう、図面、仕様書、工程表を添えて理事長に申請します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、理事長の承認、不承認は理事会の決議を経て行う。理事長の単独判断と区別する。",
+      "say": "2番の理事長は、一人で決めず、理事会で決議したうえで承認か不承認かを決めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、承認した工事の状況を確認するため、必要な範囲で立入り、調査を行うことが認められる。",
+      "say": "3番は工事の状態を確認するために、理事長などが必要な範囲で立ち入って調べられるという内容です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工事の承認と第三者への影響に対する費用負担は別です。",
+      "say": "工事を承認されたあとも、他の部分に影響が出た場合の復旧は、工事をする区分所有者の責任です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "区分所有者は、専有部分のリフォームに関する申請をするときは、設計図、仕様書及び工程表を添付した申請書を理事長に提出しなければならない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "理事長は、理事会の決議を経た上で、専有部分のリフォームに関する申請の承認又は不承認を行うことができる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -197,14 +197,14 @@
       "verdict": "incorrect",
       "judgement_span": "理事長又はその指定を受けた者は、申請に係る工事について、必要な範囲内において、修繕等の箇所に立ち入り、必要な調査を行うことができる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "理事長の承認を受けて実施したリフォーム工事により共用部分又は他の専有部分に影響が生じた場合、その復旧費用は原則として管理組合が負担する。",
-      "error_span": "理事長の承認を受けて実施したリフォーム工事により共用部分又は他の専有部分に影響が生じた場合、その復旧費用は原則として管理組合が負担する。",
+      "judgement_span": "原則として管理組合が負担する",
+      "error_span": "原則として管理組合が負担する",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -214,6 +214,38 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "専有部分の工事の手続",
+      "rows": [
+        [
+          "申請",
+          "設計図・仕様書・工程表を添える"
+        ],
+        [
+          "承認",
+          "理事会の決議を経て理事長が判断"
+        ],
+        [
+          "工事の確認",
+          "必要な範囲で立入り・調査"
+        ],
+        [
+          "他の部分に影響",
+          "原則として工事をした区分所有者が復旧"
+        ]
+      ],
+      "caption": "承認と復旧の費用負担は別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "マンション標準管理規約の専有部分の修繕等。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html"
     }
   ]
 }

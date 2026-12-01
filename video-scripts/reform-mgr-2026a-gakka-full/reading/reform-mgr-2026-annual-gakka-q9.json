@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。概略プラン、打合せ図、は、発注者がすべての内容を了解できるようにするため、平面図、断面図、設備図、天井伏図を必ず作成する。という記述です。",
+      "say": "正解は2番。概略プランでは設備図などを必ず一式作成するとした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "概略プランは計画の方向性を共有するための図面で、断面図、設備図、天井伏図を常に一式作る必要はない。",
+      "say": "2番の概略プランは、発注者と工事の方向を話し合う図面です。伝える内容に応じて図面を選び、断面図や設備図、天井を下から見た図まで必ず揃えるわけではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、現地で確認した寸法や設備を既存図へ書き込む方法でも、必要情報が伝われば現況図として利用できる。",
+      "say": "1番の現況図は今の状態を伝えるものです。既存の図に調査結果を書き足したものでも、必要な内容が分かれば使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、撤去、取り外して再利用、存置を色分けすると、解体範囲や再利用材の誤認を防ぎやすい。",
+      "say": "3番の解体指示図は、捨てる、外して再利用する、残す、という違いを示します。色分けすると取り違えを防げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、現場指示図を見やすい色や大きさで掲示することは、作業内容の共有と施工間違いの防止に役立つ。",
+      "say": "4番は工事の指示図を大きく掲示し、作業する人全員が見やすくする工夫です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "概略プランでは工事の方向性を共有します。",
+      "say": "現況図は今の状態、概略プランは話し合う内容、解体指示図は撤去や再利用の範囲を伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,8 +188,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "概略プラン（打合せ図）は、発注者がすべての内容を了解できるようにするため、平面図、断面図、設備図、天井伏図を必ず作成する。",
-      "error_span": "概略プラン（打合せ図）は、発注者がすべての内容を了解できるようにするため、平面図、断面図、設備図、天井伏図を必ず作成する。",
+      "judgement_span": "必ず作成する",
+      "error_span": "必ず作成する",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "現場指示図のうち、全体平面図や断面図、詳細図などは、色付きで大判の図として、現場に張れるようにする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -225,6 +225,32 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "図面を使う目的",
+      "rows": [
+        [
+          "現況図",
+          "今の寸法や設備を伝える"
+        ],
+        [
+          "概略プラン",
+          "発注者と計画の方向を共有する"
+        ],
+        [
+          "解体指示図",
+          "撤去・再利用・存置を分ける"
+        ],
+        [
+          "現場指示図",
+          "作業者が見やすく掲示する"
+        ]
+      ],
+      "caption": "目的に合う図面を用意"
     }
   ]
 }

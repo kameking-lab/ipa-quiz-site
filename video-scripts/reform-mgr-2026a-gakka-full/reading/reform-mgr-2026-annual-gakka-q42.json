@@ -117,7 +117,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。テレビ共聴設備の修繕周期は、おおむね35年である。という記述です。",
+      "say": "正解は3番。テレビ共聴設備の修繕周期をおおむね35年とした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "テレビ共聴設備の更新は一般に十数年程度を目安に検討し、35年を修繕周期とするのは長過ぎる。",
+      "say": "3番のテレビ共聴設備は、一つの受信設備を建物全体で使う仕組みです。更新は一般に十数年程度を目安に考え、35年は長すぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、硬質塩化ビニルライニング鋼管の耐用年数は、目安として25から30年程度です。実際は水質等にも左右されます。",
+      "say": "1番は内側を硬いビニルで覆った鋼管です。25年から30年が耐用年数の目安ですが、水質などにも左右されます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、受水槽、高置水槽は材質や環境によるが、耐用年数の目安は20から30年程度とされます。",
+      "say": "2番は水をためる受水槽や高置水槽で、材質や置かれた環境を考えつつ20年から30年を目安とします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、自動火災報知設備は、おおむね20年程度を目安に更新、修繕を検討する。",
+      "say": "4番の自動火災報知設備は、おおむね20年を修繕や更新の目安にします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設備を更新する目安は設備ごとに異なります。",
+      "say": "修繕の目安は設備の種類で異なり、実際の更新時期は点検の結果も見て判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,14 +192,14 @@
       "verdict": "incorrect",
       "judgement_span": "受水槽・高置水槽の耐用年数の目安は、20 ～30 年である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "テレビ共聴設備の修繕周期は、おおむね35 年である。",
-      "error_span": "テレビ共聴設備の修繕周期は、おおむね35 年である。",
+      "judgement_span": "おおむね35 年",
+      "error_span": "おおむね35 年",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "自動火災報知設備の修繕周期は、おおむね20 年である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -227,6 +227,32 @@
       "literal": "〜",
       "meaning": "から",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "設備ごとの年数の目安",
+      "rows": [
+        [
+          "硬質塩化ビニルライニング鋼管",
+          "25〜30年"
+        ],
+        [
+          "受水槽・高置水槽",
+          "20〜30年"
+        ],
+        [
+          "テレビ共聴設備",
+          "十数年程度"
+        ],
+        [
+          "自動火災報知設備",
+          "おおむね20年"
+        ]
+      ],
+      "caption": "年数は設備の状態と合わせて使う"
     }
   ]
 }

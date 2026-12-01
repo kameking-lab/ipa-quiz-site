@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。リフォーム業者がおこなうメンテナンスとは、リフォーム工事の維持、管理、保守などのことで、無償でおこなう。という記述です。",
+      "say": "正解は1番。リフォームのメンテナンスはすべて無償で行う、という記述が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "通常の維持管理、保守には有償のものもある。契約不適合や保証に基づく無償対応とは別です。",
+      "say": "1番は維持や保守を無償としています。日常の点検や、傷んだ部分を整えるメンテナンスには有償のものもあります。保証の対象となる補修とは条件が違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、保証工事は、保証範囲、期間の条件に従い、対象の事故等を原状に回復するために行う。",
+      "say": "2番の保証工事は、保証の期間中、対象者や対象部分などの決まりに沿って、元の状態に戻すために行います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、点検で異常を把握し、その結果に速やかに対応することがメンテナンスの基本です。",
+      "say": "3番の点検は、傷みを見つけ、結果を放置せず迅速に対応することで役に立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アフターケアには、保証対応と苦情、不具合への対応も含まれる。",
+      "say": "4番のアフターケアは、引渡し後の保証や、苦情や不具合への対応も含む広い言い方です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保守の費用は保証の対象かどうかで判断します。",
+      "say": "引渡し後は、保証で行う補修と、維持するための通常の点検や手入れを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,8 +181,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "リフォーム業者がおこなうメンテナンスとは、リフォーム工事の維持・管理・保守などのことで、無償でおこなう。",
-      "error_span": "リフォーム業者がおこなうメンテナンスとは、リフォーム工事の維持・管理・保守などのことで、無償でおこなう。",
+      "judgement_span": "無償でおこなう",
+      "error_span": "無償でおこなう",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "保証として行われる工事は、保証期間内に保証の対象部分に生じた事故に対して、保証した時点の原状に回復する工事である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "メンテナンスのポイントは、確実な点検をおこなうことと、点検結果に対する迅速な対応処置をとることである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -216,6 +216,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "引渡し後の対応",
+      "rows": [
+        [
+          "保証",
+          "期間や範囲に沿って復旧"
+        ],
+        [
+          "メンテナンス",
+          "点検・手入れ。費用がかかる場合もある"
+        ],
+        [
+          "アフターケア",
+          "保証対応や苦情処理などを含む"
+        ]
+      ],
+      "caption": "同じ補修でも、契約上の扱いを確認"
     }
   ]
 }

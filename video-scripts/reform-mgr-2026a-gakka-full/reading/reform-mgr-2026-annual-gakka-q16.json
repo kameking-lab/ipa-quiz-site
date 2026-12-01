@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。区分所有者が専有部分を第三者へ賃貸する際の賃貸借契約締結の承認。という記述です。",
+      "say": "正解は2番。専有部分の賃貸借契約の承認は、標準管理規約の管理組合の業務に含まれません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "専有部分の賃貸借契約締結そのものを管理組合が承認する業務は定められていない。賃借人への規約遵守の要求とは別です。",
+      "say": "2番は、個人が部屋を貸す契約をする際、管理組合がその契約自体を承認するという内容です。借りる人に規約を守ってもらうこととは別で、契約そのものの承認は組合の業務に挙がっていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、管理組合は、自ら管理する敷地、共用部分等の修繕を行う。",
+      "say": "1番の敷地や共用部分の修繕は、建物全体を維持するための管理組合の仕事です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、長期修繕計画の作成、変更や計画書の管理は、計画的な維持保全に必要な管理組合の業務です。",
+      "say": "3番は、将来の大規模工事を見据えて、長期修繕計画を作成し、内容を見直して保管する仕事です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、修繕等の履歴情報を整理、管理し、将来の維持管理や工事に活用することも管理組合の業務に含まれる。",
+      "say": "4番は、どこをどのように修理したかの履歴を保管し、次の工事に使えるようにする業務です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "契約の承認と賃借人に規約を守らせることは別です。",
+      "say": "管理組合は共用部分を維持する計画、修繕、履歴の管理を行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,8 +187,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "区分所有者が専有部分を第三者へ賃貸する際の賃貸借契約締結の承認",
-      "error_span": "区分所有者が専有部分を第三者へ賃貸する際の賃貸借契約締結の承認",
+      "judgement_span": "賃貸借契約締結の承認",
+      "error_span": "賃貸借契約締結の承認",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "長期修繕計画の作成又は変更に関する業務及び長期修繕計画書の管理",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "修繕等の履歴情報の整理及び管理等",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -214,6 +214,34 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "管理組合の業務",
+      "rows": [
+        [
+          "対象",
+          "管理する敷地・共用部分など"
+        ],
+        [
+          "長期修繕計画",
+          "作成・変更し、計画書を管理"
+        ],
+        [
+          "修繕履歴",
+          "整理して次の計画に生かす"
+        ]
+      ],
+      "caption": "専有部分の賃貸契約の承認は業務に含まれない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "マンション標準管理規約の管理組合の業務。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/mansionkiyaku.html"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。防犯のためのリフォーム工事は、所得税控除の対象となる。という記述です。",
+      "say": "正解は2番。防犯工事だけでリフォームの所得税控除を受けられる、とした記述が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "防犯工事だけを理由とする一般的なリフォーム所得税控除は設けられていない。耐震、省エネ、バリアフリー等の対象要件と区別する。",
+      "say": "2番は防犯を目的とすることだけで所得税が軽くなるとしています。一般のリフォーム減税で対象となるのは、耐震、省エネ、バリアフリーなどの決められた工事です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、工事規模に応じ、仕様の内容を設計図書や見積書へ記載し、契約書の添付資料として明確にする。",
+      "say": "1番は契約書に添える工事の仕様を、規模に応じて設計図書や見積書に書く方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、一定の性能向上リフォームには、ローン利用を要件としない所得税控除の制度もある。",
+      "say": "3番は住宅ローンを使わなくても対象になり得る所得税控除があるという説明です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、介護保険による住宅改修費の支給は、保険者である市区町村が実施する。",
+      "say": "4番の介護保険の住宅改修では、保険者である市区町村が費用の支給を扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "所得税の控除は工事の種類ごとに対象要件を確認します。",
+      "say": "減税や助成を使えるかは、工事の目的と要件、手続を扱う機関を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,14 +179,14 @@
       "verdict": "incorrect",
       "judgement_span": "契約書に添付する必要のある仕様書は、大規模工事では設計図書に、少額工事では見積書に記載する場合がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "防犯のためのリフォーム工事は、所得税控除の対象となる。",
-      "error_span": "防犯のためのリフォーム工事は、所得税控除の対象となる。",
+      "judgement_span": "所得税控除の対象となる",
+      "error_span": "所得税控除の対象となる",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "住宅リフォームの減税制度のひとつである所得税の控除には、住宅ローンの利用の有無に関わらず利用可能な制度がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "介護保険制度による住宅改修への助成制度は、市区町村が実施している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -212,6 +212,34 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "改修の費用と制度",
+      "rows": [
+        [
+          "所得税の控除",
+          "定められた工事と要件を確認"
+        ],
+        [
+          "住宅ローン",
+          "利用が要件でない制度もある"
+        ],
+        [
+          "介護保険の住宅改修",
+          "市区町村が支給を扱う"
+        ]
+      ],
+      "caption": "防犯工事だけでは一般の所得税控除の対象にならない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "国土交通省の住宅リフォームにおける減税制度。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/jutakukentiku_house_tk4_000255.html"
     }
   ]
 }

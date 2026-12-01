@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。高齢者が居住する住宅の設計に係る指針、では、段差が7ミリメートル以下の床を、段差のない構造、の床と規定している。という記述です。",
+      "say": "正解は1番。段差が7ミリメートル以下なら、段差のない構造だとした記述が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "指針にいう段差のない構造は原則5ミリメートル以下の段差をいいます。7ミリメートル以下という数値が誤り。",
+      "say": "1番の指針は、対象となる床で、段差がない構造に含める小さな段差を5ミリメートル以下としています。7ミリメートルではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、設備の高さは利用者の身長、動作、身体機能に合わせて設計する。",
+      "say": "2番では台所や洗面台、スイッチなどを、使う人の身長や手の届く範囲に合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、便器横に有効幅500ミリメートル以上の介助空間を設けることで、介助者が動作を補助しやすくなる。",
+      "say": "3番は介助に必要な場所を便器の横に取る例です。介助者が動ける幅を確保します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、浴槽のまたぎ越し部分の縦手すりは、出入りの際に体を支えるのに有効です。",
+      "say": "4番は浴槽をまたぐ位置に縦の手すりを設ける工夫です。出入りの高さが変わる間も手で体を支えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "段差には指針が定めた数値の基準があります。",
+      "say": "高齢者のための改修では、段差の基準のほか、手が届く高さと介助に必要な広さも確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,8 +181,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "「高齢者が居住する住宅の設計に係る指針」では、段差が７mm 以下の床を「段差のない構造」の床と規定している。",
-      "error_span": "「高齢者が居住する住宅の設計に係る指針」では、段差が７mm 以下の床を「段差のない構造」の床と規定している。",
+      "judgement_span": "７mm 以下",
+      "error_span": "７mm 以下",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -226,6 +226,34 @@
       "literal": "」",
       "meaning": "挿入の終わり",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "高齢者が使うための寸法や場所",
+      "rows": [
+        [
+          "段差のない構造",
+          "指針は5 mm以下の段差を含む"
+        ],
+        [
+          "設備やスイッチの高さ",
+          "使う人の体に合わせる"
+        ],
+        [
+          "トイレ・浴室",
+          "介助の空間や体を支える手すりを確保"
+        ]
+      ],
+      "caption": "小さな段差も基準の値で確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "高齢者が居住する住宅の設計に係る指針の段差に関する基準。",
+      "source": "https://www.mlit.go.jp/jutakukentiku/house/torikumi/koureisya.html"
     }
   ]
 }

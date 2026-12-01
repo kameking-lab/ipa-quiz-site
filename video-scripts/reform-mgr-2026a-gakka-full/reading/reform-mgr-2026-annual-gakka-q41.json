@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ガス設備は、一般的にガスメーターまでが共用設備となっており、ガスメーターは管理組合の所有、管理部分とされている。という記述です。",
+      "say": "正解は2番。ガスメーターを管理組合の所有・管理部分とした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -127,7 +127,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ガスメーターは一般にガス供給事業者の所有、管理であり、管理組合所有とする説明は誤り。",
+      "say": "2番のガスメーターは使ったガスの量を測る機器です。一般にガス供給事業者が所有、管理し、管理組合のものではありません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、メーターボックス内の給水用減圧弁、逆止弁は、一般に共用設備として管理する。",
+      "say": "1番の減圧弁は水の圧力を下げ、逆止弁は逆流を防ぎます。メーターボックス内でも、一般には共用設備です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、排水横枝管は一般に立管との継手までが専有設備とされ、立管側と区別する。",
+      "say": "3番の排水横枝管は住戸の排水を縦の管に送る横の管です。一般に縦の管の継手部までを専有設備として扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、下階天井裏等の配管は、一住戸だけでは管理しにくい位置にあるため共用設備とされる場合があります。",
+      "say": "4番の下の階の天井裏などの配管は、その住戸だけでは維持しにくく、共用設備とされる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "メーターの所有者とその設置場所は別々に確認します。",
+      "say": "メーターボックスや住戸内にあるという理由だけで、設備の持ち主や管理の区分を決めません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,8 +188,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ガス設備は、一般的にガスメーターまでが共用設備となっており、ガスメーターは管理組合の所有・管理部分とされている。",
-      "error_span": "ガス設備は、一般的にガスメーターまでが共用設備となっており、ガスメーターは管理組合の所有・管理部分とされている。",
+      "judgement_span": "管理組合の所有・管理部分",
+      "error_span": "管理組合の所有・管理部分",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "上階の住戸専有部分に属する配管類が、スラブを貫通して階下住戸の天井裏などに設置されている場合は、共用設備に位置付けている場合がある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -215,6 +215,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "設備の所有・管理の例",
+      "rows": [
+        [
+          "ガスメーター",
+          "一般にガス供給事業者"
+        ],
+        [
+          "給水の減圧弁・逆止弁",
+          "一般に共用設備"
+        ],
+        [
+          "排水横枝管",
+          "一般に立管の継手部まで専有設備"
+        ]
+      ],
+      "caption": "設備ごとに管理する相手を確認"
     }
   ]
 }

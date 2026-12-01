@@ -116,7 +116,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。食器洗浄機などが設置され、高温水が排水される可能性がある場合は、耐熱性硬質ポリ塩化ビニル管、エイチティーブイピー、を使用する。という記述です。",
+      "say": "正解は3番。高温の排水が出る場所には、耐熱性のエイチティーブイピー管を使うという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -128,7 +128,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高温排水が想定される箇所には、耐熱性能を持つエイチティーブイピー等を用いる。",
+      "say": "3番のエイチティーブイピーは、熱に強い硬質の塩化ビニル管です。食器洗浄機などの熱い水が流れる所には、温度に耐えられる管材を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ポリブテン管等は主に給水、給湯に使われ、列挙した管材を一括して住戸内排水の主材料とする説明は誤り。",
+      "say": "1番のポリブテン管などは主に給水や給湯に使われ、列挙したものすべてを住戸内排水の代表的な材料とするのは違います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、強度、耐久性を重視する建物内では一般に厚肉のブイピー管を用いる。薄肉ブイユー管を選ぶ説明が逆です。",
+      "say": "2番は耐久性を重視して薄いブイユー管を使うとしていますが、建物内で厚みや強さを求めるときは一般にブイピー管です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、近年のマンションでは特殊継手を用いる伸頂通気方式等が普及し、各個通気方式が多いとする説明は不適当。",
+      "say": "4番の通気は排水管の空気の通りを保つ仕組みです。マンションでは伸頂通気方式なども使われ、各個通気が多いとの説明は適切ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "排水管の材料は排水温度に応じて選びます。",
+      "say": "排水管は流れる水の温度や必要な強度を考え、通気の方式とは分けて選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,16 +183,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "住戸内排水管として使用されている主な材料には、配管用炭素鋼鋼管、排水用鋳鉄管、排水用銅管、排水用ポリブテン管などがある。",
-      "error_span": "住戸内排水管として使用されている主な材料には、配管用炭素鋼鋼管、排水用鋳鉄管、排水用銅管、排水用ポリブテン管などがある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "硬質ポリ塩化ビニル管にはＶＰ管とＶＵ（薄肉）管があり、建物内の場合は強度や耐久性の観点からＶＵ管を使用する。",
-      "error_span": "硬質ポリ塩化ビニル管にはＶＰ管とＶＵ（薄肉）管があり、建物内の場合は強度や耐久性の観点からＶＵ管を使用する。",
-      "reason_mode": "detailed",
+      "judgement_span": "ＶＵ管を使用する",
+      "error_span": "ＶＵ管を使用する",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,8 +206,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "通気方式の種類は、伸頂通気方式、ループ通気方式、各個通気方式などがあり、近年のマンションでは各個通気方式が多く採用されている。",
-      "error_span": "通気方式の種類は、伸頂通気方式、ループ通気方式、各個通気方式などがあり、近年のマンションでは各個通気方式が多く採用されている。",
+      "judgement_span": "各個通気方式が多く採用されている",
+      "error_span": "各個通気方式が多く採用されている",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     }
@@ -242,6 +242,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "ビニル管の違い",
+      "rows": [
+        [
+          "HTVP",
+          "熱い水を流す場所など"
+        ],
+        [
+          "VP",
+          "厚肉。強度や耐久性を求める場合"
+        ],
+        [
+          "VU",
+          "薄肉。必要な強度や場所に応じて使う"
+        ]
+      ],
+      "caption": "排水の温度と管の厚さを確認"
     }
   ]
 }

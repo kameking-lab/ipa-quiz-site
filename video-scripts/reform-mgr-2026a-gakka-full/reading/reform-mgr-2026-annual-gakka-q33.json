@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。勾配天井の居室において、天井の最高高さが建築基準法に定められた居室の天井高さとなるよう設計した。という記述です。",
+      "say": "正解は1番。勾配天井の高さを、最高点の高さで確認する設計が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "高さの異なる天井では平均の高さによって居室の天井高さを算定する。最高点だけを基準にしてはならない。",
+      "say": "1番の勾配天井は斜めになっており、場所によって床からの高さが違います。居室の天井高さの規定は、最も高い所だけでなく、平均の高さで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、設備利用の可否は現在の容量と今後の共用設備改修計画の両方を考慮する。",
+      "say": "2番は共用設備の容量を、現在だけでなく建物全体の改修計画も含めて調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、職種別に工程と担当を明確にすると、短期間の複合作業を調整しやすい。",
+      "say": "3番の実施工程表では、電気や配管など職種ごとの担当と作業の順を分かるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、中間検査で発注者と設計監理者が確認すれば、意図の相違や隠れる部分の不具合を早期に発見できる。",
+      "say": "4番の中間検査は、完成すると見えなくなる部分などを、発注者と設計監理者の立会いで確かめる方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "勾配天井では最も高い部分だけで判定しません。",
+      "say": "天井が斜めなどで高さが異なる居室は、平均の高さで建築基準を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,8 +177,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "勾配天井の居室において、天井の最高高さが建築基準法に定められた居室の天井高さとなるよう設計した。",
-      "error_span": "勾配天井の居室において、天井の最高高さが建築基準法に定められた居室の天井高さとなるよう設計した。",
+      "judgement_span": "天井の最高高さ",
+      "error_span": "天井の最高高さ",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "既存建物の共用設備容量について、現状の容量の確認に加え、管理組合の改修計画も考慮したうえで設計した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "各職種別の役割分担を明確にするため、職種別作業工程を明示した実施工程表を作成した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "発注者の意図に沿ったものを確実に引き渡すために、中間検査は発注者および設計監理者の立ち会いのもとで実施した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -212,6 +212,30 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "居室の天井高さ",
+      "rows": [
+        [
+          "天井が一定の高さ",
+          "床面から測る"
+        ],
+        [
+          "天井の高さが場所で異なる",
+          "平均の高さで判断"
+        ]
+      ],
+      "caption": "最高点だけを測っても基準の確認にならない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法施行令第21条の居室の天井の高さ。",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
     }
   ]
 }

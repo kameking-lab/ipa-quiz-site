@@ -114,7 +114,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。器具への給水管の接続管径は、器具の口径と同等またはそれ以下とし、器具口径より大きくしてはならない。という記述です。",
+      "say": "正解は4番。給水管を器具の口径より大きくしてはいけない、とした記述が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "接続管径を器具口径以下に一律に制限するのは誤り。必要流量と圧力損失等に応じた管径を確保する。",
+      "say": "4番は水を送る管の太さを、器具の入口の太さ以下に一律に制限しています。管が細いと流れにくく、水圧が落ちやすいため、必要な水の量や圧力をもとに太さを決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、直結増圧方式は水道本管の水を増圧して各住戸へ供給し、受水槽や高置水槽を設けない方式です。",
+      "say": "1番の直結増圧は道路の水道管から引いた水の圧力を上げ、受水槽などを通さずに各戸へ送ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高置水槽方式は従来多く使われたが、衛生、保守等の面から直結方式等への移行が進んでいる。",
+      "say": "2番の高置水槽方式は上にある水槽から水を配ります。従来多く使われましたが、今は直結方式なども使われます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、スロッシングは周期的な振動によって水槽の水面が大きく揺れる現象です。",
+      "say": "3番のスロッシングは、地震などの繰り返す揺れで、水槽の水面が大きく波打つ現象です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "管径は必要流量と圧力の条件を踏まえて決めます。",
+      "say": "給水管の太さは、器具の口径だけでなく、水を必要な量と圧力で届けられるかで決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "直結増圧方式は、水道本管から分岐した水道引込み管から増圧給水装置を経て、直接各住戸に給水する方式で、受水槽や高置水槽が不要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -195,14 +195,14 @@
       "verdict": "incorrect",
       "judgement_span": "地震により水槽に周期的な振動が加わった際に、水面が大きくうねる現象をスロッシングという。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "器具への給水管の接続管径は、器具の口径と同等またはそれ以下とし、器具口径より大きくしてはならない。",
-      "error_span": "器具への給水管の接続管径は、器具の口径と同等またはそれ以下とし、器具口径より大きくしてはならない。",
+      "judgement_span": "器具口径より大きくしてはならない",
+      "error_span": "器具口径より大きくしてはならない",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -212,6 +212,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "給水設備の仕組み",
+      "rows": [
+        [
+          "直結増圧",
+          "水道本管の水を増圧し、各戸へ送る"
+        ],
+        [
+          "高置水槽",
+          "高い所の水槽から各戸へ配る"
+        ],
+        [
+          "接続する管の太さ",
+          "必要流量と圧力損失などから決める"
+        ]
+      ],
+      "caption": "配り方と配管の大きさを確認"
     }
   ]
 }

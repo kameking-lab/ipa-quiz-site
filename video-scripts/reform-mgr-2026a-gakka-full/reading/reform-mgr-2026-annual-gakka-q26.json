@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。天井のフトコロ寸法を、断面図で確認したです。",
+      "say": "正解は3番。天井の奥行きを断面図だけで確認した記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図面は現況と違うことがあるため、天井懐の寸法は現地で実測して確認する。図面だけでは詳細調査として不十分。",
+      "say": "3番の天井のフトコロは、仕上げ天井の上にある空間です。配管や配線を納められるかに関わるため、図面だけで済ませず現地の寸法を測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、上層階は水圧が不足する場合があるため、機器が必要とする給水圧を確認する。",
+      "say": "1番は上の階の水圧です。上層階では機器が必要とする圧力に足りない場合があるため、注意して調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、上がり框などの高さは、床スラブから仕上げ面までの空間を推測する手掛かりとなります。",
+      "say": "2番の上がり框は玄関から室内に上がる段の縁です。高さから床の仕上げと骨組みの間の空間を推定できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、竣工時期や施工者等の情報から設備仕様の傾向をつかみ、現地確認に役立てられる。",
+      "say": "4番の竣工年や建設会社の情報は、どの設備や配管が使われていそうかを調べる手がかりになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "納まりを左右する天井裏の寸法は現地で確認します。",
+      "say": "現地では、図面で見当を付けたあと、設備が入る寸法や使える水圧を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,8 +193,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "天井のフトコロ寸法を、断面図で確認した。",
-      "error_span": "天井のフトコロ寸法を、断面図で確認した。",
+      "judgement_span": "断面図で確認した",
+      "error_span": "断面図で確認した",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "マンションの竣工年月・分譲会社・建設会社などを確認し、給排水管などの設備仕様の概略を類推した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -212,6 +212,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "詳細現地調査で見るもの",
+      "rows": [
+        [
+          "天井のフトコロ",
+          "現地で実測し、設備が入るか確認"
+        ],
+        [
+          "玄関の上がり框",
+          "床の仕上げまでの高さの手がかり"
+        ],
+        [
+          "最上階に近い住戸",
+          "給水圧を確認"
+        ]
+      ],
+      "caption": "図面と現況の違いを確かめる"
     }
   ]
 }

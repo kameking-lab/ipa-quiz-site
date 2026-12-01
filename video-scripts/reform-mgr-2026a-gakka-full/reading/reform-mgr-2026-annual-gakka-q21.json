@@ -115,7 +115,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。企画段階では、発注者の要望にこたえる計画図、工事費、設計期間も含めた工事期間について、じっくり時間をかけて正確に提示する。という記述です。",
+      "say": "正解は4番。企画段階で図面、金額、工期を時間をかけて正確に確定するとした記述が、不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "企画段階は概略の実現性、費用、期間を示す段階で、詳細設計前に時間をかけて正確な計画図等を確定提示する段階ではありません。",
+      "say": "4番の企画は、できる工事の方向や大まかな費用、期間を確認する段階です。詳しい条件を詰める前なので、見積りや日程の正確な確定は実施設計などで行います。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、構造、築年数、修繕履歴や居住者の傾向を調べると、改修可能な範囲や注意点を把握できる。",
+      "say": "1番の構造、築年数、修繕履歴は、何を変えられるかの判断材料です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、概略プランでは、発注者の希望と既存条件、予算の関係から実現可能な範囲を示します。",
+      "say": "2番では概略プランを使い、発注者の希望のうちどれが実現できそうかを説明します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イメージと予算のどちらを重視するかを早期に把握すれば、提案の方向性を合わせやすい。",
+      "say": "3番の予算と仕上がりのイメージは、どちらをより重視するかで提案の内容が変わります。早めに確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "企画の概略と詳細設計の確定を区別します。",
+      "say": "企画では希望と既存の制約から実現の方向を絞り、金額や仕様の細部は後で詰めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "リフォームしようとするマンションの構造や築年数、土地柄や入居者の傾向、共用部分の大規模修繕履歴などを事前に知っておく。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "概略プラン作成の段階で最も留意することは、発注者の要望がどの程度実現可能かを明確にすることである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -204,8 +204,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "企画段階では、発注者の要望にこたえる計画図、工事費、設計期間も含めた工事期間について、じっくり時間をかけて正確に提示する。",
-      "error_span": "企画段階では、発注者の要望にこたえる計画図、工事費、設計期間も含めた工事期間について、じっくり時間をかけて正確に提示する。",
+      "judgement_span": "じっくり時間をかけて正確に提示する",
+      "error_span": "じっくり時間をかけて正確に提示する",
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -215,6 +215,28 @@
       "literal": "・",
       "meaning": "並列",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-09",
+      "kind": "table",
+      "title": "企画で行うこと",
+      "rows": [
+        [
+          "事前調査",
+          "構造・築年数・修繕履歴などを確認"
+        ],
+        [
+          "打合せ",
+          "イメージと予算の優先度を確認"
+        ],
+        [
+          "概略プラン",
+          "実現性と概算費用・期間を示す"
+        ]
+      ],
+      "caption": "詳細な確定は次の段階"
     }
   ]
 }
