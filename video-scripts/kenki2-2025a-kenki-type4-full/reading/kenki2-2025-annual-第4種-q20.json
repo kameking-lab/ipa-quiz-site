@@ -1,0 +1,381 @@
+{
+  "question_id": "kenki2-2025-annual-第4種-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/⑥２級第一次検定（択一式種別第４種）試験問題.pdf#page=6",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/⑲２級第一次検定（択一式種別）正解.pdf"
+  },
+  "original": {
+    "prompt": "下記の条件で、タイヤローラ1台で路盤の転圧を行う場合の運転1時間当たりの転圧作業面積として次のうち、適切なものはどれか。\n\n（条件）\n\n作業速度：6.0km/h\n1回の有効締固め幅：2.0m\n作業効率：0.6\n締固め回数：8回",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "375m²/h"
+      },
+      {
+        "label_official": "2",
+        "text": "625m²/h"
+      },
+      {
+        "label_official": "3",
+        "text": "900m²/h"
+      },
+      {
+        "label_official": "4",
+        "text": "1,500m²/h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "第4種(締固め機械について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。第4種(締固め機械。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下記の条件で、タイヤローラ1台で路盤の転圧を行う場合の運転1時間当たりの転圧作業面積として次のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "作業速度、6.0キロメートル 割る エイチ。1回の有効締固め幅、2.0メートル。作業効率、0.6。締固め回数、8回。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。375平方メートル 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。625平方メートル 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。900平方メートル 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1、500平方メートル 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "第4種(締固め機械について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。900平方メートル 割る エイチ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を整理します。1台、1時間、6.0キロメートル、1回、2.0メートル、0.6。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、900平方メートル 割る エイチ、という内容でした。6000 掛ける 2.0 掛ける 0.6 割る 8 イコール 900平方メートル 割る エイチ。走行速度と有効幅に効率を掛け、転圧回数で割る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q20.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、375平方メートル 割る エイチ、という内容でした。375平方メートル 割る エイチは条件から得られる有効面積と一致しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q20.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、625平方メートル 割る エイチ、という内容でした。625平方メートル 割る エイチは条件から得られる有効面積と一致しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1、500平方メートル 割る エイチ、という内容でした。1500平方メートル 割る エイチは作業効率0.6を掛ける前の面積です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q20.16",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "走行速度と有効幅に効率を掛け、転圧回数で割る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "375m²/h",
+      "error_span": "375m²/h",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "625m²/h",
+      "error_span": "625m²/h",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "900m²/h",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1,500m²/h",
+      "error_span": "1,500m²/h",
+      "reason_mode": "brief",
+      "covered_by": [
+        "q20.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(条件)",
+      "meaning": "補足を区切って読む",
+      "reading": "条件"
+    },
+    {
+      "literal": "km",
+      "meaning": "単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算または単位当たり",
+      "reading": "割る"
+    },
+    {
+      "literal": "h",
+      "meaning": "文字の読み方",
+      "reading": "エイチ"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": ",",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・範囲・記号",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・範囲・記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.11",
+        "q20.12"
+      ],
+      "kind": "calc",
+      "title": "第4種(締固め機械の計算",
+      "rows": [
+        [
+          "手順1",
+          "6000×2.0×0.6÷8=900m2/h"
+        ]
+      ],
+      "progressive": false,
+      "caption": "走行速度と有効幅に効率を掛け、転圧回数で割る",
+      "pinned_numbers": [
+        "1台",
+        "1時間",
+        "6.0km",
+        "1回",
+        "2.0m",
+        "0.6",
+        "8回"
+      ]
+    },
+    {
+      "after_segment": "q20.13",
+      "kind": "compare",
+      "title": "第4種(締固め機械",
+      "rows": [],
+      "error_span": "375m²/h",
+      "caption": "375m2/hは条件から得られる有効面積と一致しない"
+    }
+  ]
+}
