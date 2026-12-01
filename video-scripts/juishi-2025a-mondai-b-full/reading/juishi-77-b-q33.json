@@ -1,0 +1,235 @@
+{
+  "question_id": "juishi-77-b-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-142.pdf",
+    "answer_url": "https://www.maff.go.jp/j/syouan/tikusui/zyui/shiken/attach/pdf/shiken-146.pdf",
+    "attribution": "出典：農林水産省 第77回獣医師国家試験（令和7年度）学説試験 問題B 問33。公式問題PDFの本文・選択肢を転記し、改行と空白を整えた。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "要因Aが疾患Bのリスク要因となる条件として不可欠なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "要因Aが疾患Bの発症に先行する。"
+      },
+      {
+        "label_official": "2",
+        "text": "要因Aを疾患Bの多くが有している。"
+      },
+      {
+        "label_official": "3",
+        "text": "要因Aと疾患Bの関連が複数の国で報告されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "要因Aが疾患Bに対して量反応関係がある。"
+      },
+      {
+        "label_official": "5",
+        "text": "要因Aによって疾患Bが発症することを動物実験で再現できる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "要因エーが疾患ビーのリスク要因となる条件として不可欠なのはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。疫学のリスク要因。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "要因エーが疾患ビーのリスク要因となる条件として不可欠なのはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。要因エーが疾患ビーの発症に先行する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。要因エーを疾患ビーの多くが有している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。要因エーと疾患ビーの関連が複数の国で報告されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。要因エーが疾患ビーに対して量反応関係がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。要因エーによって疾患ビーが発症することを動物実験で再現できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "要因エーが疾患ビーのリスク要因となる条件として不可欠なのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、要因エーが疾患ビーの発症に先行するです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "原因として作用する要因は結果である発症に先行しなければならない。因果関係を考える上で時間的先行性は不可欠である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。誤り。まれな曝露でも発症リスクを高め得るため、多くの患者がその要因を持つ必要はない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。誤り。複数地域での再現性は因果推論を補強するが、地域に限局した要因でもリスクとなり得る。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。誤り。量反応関係は因果推論を補強するが、閾値や複雑な関係を示す場合もあり、常に不可欠ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。誤り。動物実験による再現は有力な補強材料だが、適切な動物モデルがない場合にもヒトや動物のリスク要因は成立する。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "関連の一貫性、量反応関係、実験的再現性などは補強材料となるが、すべてが必須ではない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "要因Aが疾患Bの発症に先行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "要因Aを疾患Bの多くが有している。",
+      "error_span": "要因Aを疾患Bの多くが有している。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "要因Aと疾患Bの関連が複数の国で報告されている。",
+      "error_span": "要因Aと疾患Bの関連が複数の国で報告されている。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "要因Aが疾患Bに対して量反応関係がある。",
+      "error_span": "要因Aが疾患Bに対して量反応関係がある。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "要因Aによって疾患Bが発症することを動物実験で再現できる。",
+      "error_span": "要因Aによって疾患Bが発症することを動物実験で再現できる。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "原文の記号または識別子",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の記号または識別子",
+      "reading": "ビー"
+    }
+  ]
+}
