@@ -1,0 +1,181 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-riron-q4-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "Windowsのコマンドプロンプトから入力されるpingコマンドは、調べたいパーソナルコンピュータ(PC)の(エ)を指定することにより、ICMPメッセージを用いて初期設定値の32バイトのデータを送信し、PCからの返信により接続の正常性を確認することができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "MACアドレス"
+      },
+      {
+        "label_official": "2",
+        "text": "IPアドレス"
+      },
+      {
+        "label_official": "3",
+        "text": "ポート番号"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ピングで接続の正常性を確認するとき、相手のコンピュータの何を指定しますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。端末間の接続確認。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ウィンドウズのコマンドプロンプトから入力されるピングコマンドは、調べたいパーソナルコンピュータ、ピーシー、の空欄エを指定することにより、アイシーエムピーメッセージを用いて初期設定値の32バイトのデータを送信し、ピーシーからの返信により接続の正常性を確認することができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エムエーシーアドレス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アイピーアドレス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ポート番号。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ピングで接続の正常性を確認するとき、相手のコンピュータの何を指定しますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。アイピーアドレスです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ピングでは相手のアイピーアドレスなどを指定し、アイシーエムピーの要求と応答によって到達性を確認します。この設問の空欄はアイピーアドレスです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。エムエーシーアドレスは、このピングコマンドの宛先として指定するアドレスではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。ポート番号はティーシーピーやユーディーピーのサービス識別で使い、ここで問うアイシーエムピーのピングの宛先指定ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この設問の空欄はアイピーアドレスです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "MACアドレス",
+      "error_span": "MACアドレス",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "IPアドレス",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ポート番号",
+      "error_span": "ポート番号",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ]
+}

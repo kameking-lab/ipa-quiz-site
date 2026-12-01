@@ -1,0 +1,191 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-riron-q2-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "光アクセスネットワークの設備構成のうち、SS方式は、電気通信事業者側の設備とユーザ側の設備の間において1心の光ファイバを1ユーザが専有する構成を採る方式であり、ユーザ側には、光信号を電気信号に、電気信号を光信号に変換する(イ)などが設置される。",
+    "conditions": [
+      "空欄内の同じ記号は、同じ解答を示す。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "セットトップボックス"
+      },
+      {
+        "label_official": "2",
+        "text": "ケーブルモデム"
+      },
+      {
+        "label_official": "3",
+        "text": "メディアコンバータ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エスエス方式で、利用者側で光信号と電気信号を相互に変換する装置はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。光アクセスの利用者側設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "光アクセスネットワークの設備構成のうち、エスエス方式は、電気通信事業者側の設備とユーザ側の設備の間において1心の光ファイバを1ユーザが専有する構成を採る方式であり、ユーザ側には、光信号を電気信号に、電気信号を光信号に変換する空欄イなどが設置される。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "空欄内の同じ記号は、同じ解答を示す。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。セットトップボックス。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ケーブルモデム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。メディアコンバータ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスエス方式で、利用者側で光信号と電気信号を相互に変換する装置はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。メディアコンバータです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エスエス方式のユーザ側では、メディアコンバータなどによって光信号と電気信号を相互変換します。1ユーザが1心を専有する構成と結び付けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。セットトップボックスは、ここで問う光電変換装置ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ケーブルモデムはシーエーティーブイ網のデータ通信で用いる装置で、設問の光電変換装置とは異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "1ユーザが1心を専有する構成と結び付けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "セットトップボックス",
+      "error_span": "セットトップボックス",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ケーブルモデム",
+      "error_span": "ケーブルモデム",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "メディアコンバータ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ]
+}
