@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アール、添字エー、マイナス6キロニュートン、アール、添字ビー、プラス6キロニュートン、キュー、添字シーの絶対値、6キロニュートン。",
+      "say": "正解は1番。Aは下向き6、Bは上向き6です。Cのせん断力の大きさは6キロニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "水平荷重の合力は2かける6イコール12キロニュートン、エー点に対するモーメントは12かける3イコール36キロニュートンメートル。支点間6メートルよりアール、添字ビーイコールプラス6キロニュートン、鉛直力の釣合いからアール、添字エーイコールマイナス6キロニュートン。梁シー断面のせん断力の絶対値は6キロニュートン。",
+      "say": "柱の高さも支点間も6メートルです。左柱の右向きの荷重は毎メートル2キロニュートンです。合計12が高さ3メートルで働くので、A周りを回す力は36です。6メートル離れたBが上向き6でこれを打ち消します。鉛直の外力がないのでAは下向き6です。Cで切ると片側の鉛直力は6なので、梁のせん断力の大きさも6です。左右の符号が逆の組合せや、横の合力12をCのせん断力とする組合せは外れます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "水平荷重の合力は2かける6イコール12キロニュートン、エー点に対するモーメントは12かける3イコール36キロニュートンメートル。",
+      "say": "横の荷重が骨組みを回そうとするのを、左右の支点に生じる縦の力が打ち消します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,8 +200,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "R_A：−6 kN、R_B：+6 kN、Q_Cの絶対値：12 kN",
-      "error_span": "R_A：−6 kN、R_B：+6 kN、Q_Cの絶対値：12 kN",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -210,8 +210,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "R_A：+6 kN、R_B：−6 kN、Q_Cの絶対値：6 kN",
-      "error_span": "R_A：+6 kN、R_B：−6 kN、Q_Cの絶対値：6 kN",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -220,8 +220,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "R_A：+6 kN、R_B：−6 kN、Q_Cの絶対値：12 kN",
-      "error_span": "R_A：+6 kN、R_B：−6 kN、Q_Cの絶対値：12 kN",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -230,8 +230,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "R_A：+6 kN、R_B：+6 kN、Q_Cの絶対値：12 kN",
-      "error_span": "R_A：+6 kN、R_B：+6 kN、Q_Cの絶対値：12 kN",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -330,6 +330,41 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "水平荷重から支点と梁の力を求める",
+      "caption": "Aのまわりの回転と、縦方向の力の釣合いを見る",
+      "rows": [
+        [
+          "左柱の水平合力",
+          "2 × 6 ＝ 12 kN、高さ3 m"
+        ],
+        [
+          "Aまわりのモーメント",
+          "12 × 3 ＝ 36 kN·m"
+        ],
+        [
+          "鉛直反力",
+          "Bは36 ÷ 6 ＝ +6 kN、Aは−6 kN"
+        ],
+        [
+          "Cで梁を切る",
+          "せん断力の絶対値は6 kN"
+        ]
+      ],
+      "pinned_numbers": [
+        "2 kN/m",
+        "6 m",
+        "12 kN",
+        "3 m",
+        "36 kN·m",
+        "6 kN"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

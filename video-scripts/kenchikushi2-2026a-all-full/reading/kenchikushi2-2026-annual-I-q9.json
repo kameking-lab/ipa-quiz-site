@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空気中の音速は、気温にかかわらず、340メートル毎秒である。",
+      "say": "正解は3番。空気中の音速は気温が高いほど速くなります。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空気中の音速は温度に依存し、概算でシーイコール331.5プラス0.6ティー、エム割るエス、ティーは度、と表せる。約340メートル毎秒は通常の室温付近で用いる近似値である。",
+      "say": "3番は気温に関係なく音速を340とします。空気中では、気温が1度上がると音速は毎秒およそ0.6メートル増えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。人の聴覚感度は周波数によって異なるため、同じ音圧レベルでも同じ大きさに聞こえるとは限らない。等ラウドネス曲線がこの関係を表す。",
+      "say": "1番の同じ音圧でも感じる大きさが異なるのは、耳の感度が音の高さによって変わるためです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。行路差17メートルは音速340メートル毎秒で約0.05秒の遅れに当たる。遅れた反射音が直接音と分離して聞こえるとエコーが生じる可能性がある。",
+      "say": "2番の17メートルの行路差は、音速を約340とすると約0.05秒の到着差です。反射音が遅れて届くと、別の音として聞こえることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。複数の音の中から特定の話し手の声などを選択的に聞き取る心理的な働きをカクテルパーティ効果という。",
+      "say": "4番のカクテルパーティ効果は、何人も話す場で、聞きたい人の声に注意を向けて聞ける効果です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。サウンドスケープは、音量などの物理量だけでなく、地域、活動、文化との関係や音の意味を含めて環境を音の風景として捉える概念である。",
+      "say": "5番のサウンドスケープは、音を景色の一部として捉える考え方です。たとえば鐘の音が地域の人に持つ意味も含めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -204,7 +204,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空気中の音速は温度に依存し、概算でシーイコール331.5プラス0.6ティー、エム割るエス、ティーは度、と表せる。",
+      "say": "340メートル毎秒は音速のおおよその値です。正確に扱うときは空気の温度を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -235,8 +235,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "空気中の音速は、気温にかかわらず、340 m／sである。",
-      "error_span": "空気中の音速は、気温にかかわらず、340 m／sである。",
+      "judgement_span": "気温にかかわらず、340 m／s",
+      "error_span": "気温にかかわらず、340 m／s",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -308,6 +308,34 @@
       "literal": "s",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "反響として聞こえる時間差",
+      "caption": "行路差を音速で割る。音速は気温で変わる",
+      "rows": [
+        [
+          "行路差",
+          "17 m"
+        ],
+        [
+          "音速の近似値",
+          "340 m/s"
+        ],
+        [
+          "到着時間の差",
+          "17 ÷ 340 ＝ 0.05 s"
+        ]
+      ],
+      "pinned_numbers": [
+        "17",
+        "340",
+        "0.05"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

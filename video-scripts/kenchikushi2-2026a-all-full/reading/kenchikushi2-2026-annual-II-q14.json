@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。保健所です。",
+      "say": "正解は1番。敷地の過半を占める用途地域の規定を使うと、建てられるのは保健所です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "近隣商業地域の敷地部分は20かける18イコール360平方メートル、第一種中高層住居専用地域は15かける18プラス10かける10イコール370平方メートル。過半の第一種中高層住居専用地域の用途制限を敷地全体に適用する。保健所は建築できる。",
+      "say": "1番の保健所は、第一種中高層住居専用地域で認められます。近隣商業地域は20メートル掛ける18で360平方メートルです。第一種中高層は15掛ける18に10掛ける10を足して370です。過半なので、敷地全体にこちらの用途制限を使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。新築できない。独立した自動車車庫は第一種中高層住居専用地域では原則として2階以下等に限られる。設問の3階建てはその範囲を外れる。",
+      "say": "2番の独立した自動車車庫は、この地域では原則2階以下などの条件があります。建物は3階建てなので建てられません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。新築できない。第一種中高層住居専用地域で認められる学習塾等は3階以上の部分をその用途に供しないものに限られる。設問の3階建ての学習塾は該当しない。",
+      "say": "3番の学習塾は、この地域では3階以上をその用途に使えません。建物全体を学習塾にする案は該当しません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -203,7 +203,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。新築できない。料理店は第一種中高層住居専用地域で認められる一般の食堂等とは扱いが異なり、禁止される用途である。",
+      "say": "4番の料理店は法律上、普通の食堂とは区分が異なり、この地域では認められない用途です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -215,7 +215,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。新築できない。この地域で許される事務所兼用住宅は所定の兼用住宅の範囲に限られる。事務所100平方メートルは非住宅部分50平方メートル以下の条件を満たさない。",
+      "say": "5番の事務所兼用住宅では1階の100平方メートルが事務所です。認められる兼用住宅の非住宅部分50平方メートル以下を満たしません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -227,7 +227,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "近隣商業地域の敷地部分は20かける18イコール360平方メートル、第一種中高層住居専用地域は15かける18プラス10かける10イコール370平方メートル。",
+      "say": "敷地が用途地域をまたぐとき、建物の位置だけで決めず、敷地面積が過半の地域を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -249,7 +249,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "自動車車庫",
-      "error_span": "自動車車庫",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -259,7 +259,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "学習塾",
-      "error_span": "学習塾",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -269,7 +269,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "料理店",
-      "error_span": "料理店",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -279,7 +279,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "事務所兼用住宅(1階が事務所、2階及び3階が住宅)",
-      "error_span": "事務所兼用住宅(1階が事務所、2階及び3階が住宅)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -329,6 +329,37 @@
     {
       "claim": "近隣商業地域の敷地部分は20×18=360 m²、第一種中高層住居専用地域は15×18+10×10=370 m²。過半の第一種中高層住居専用地域の用途制限を敷地全体に適用する。保健所は建築できる。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "敷地の過半を占める用途地域を求める",
+      "caption": "第一種中高層住居専用地域の制限で判定",
+      "rows": [
+        [
+          "近隣商業地域",
+          "20 × 18 ＝ 360 m²"
+        ],
+        [
+          "第一種中高層住居専用地域",
+          "15 × 18 ＋ 10 × 10 ＝ 370 m²"
+        ],
+        [
+          "許される用途",
+          "保健所"
+        ]
+      ],
+      "pinned_numbers": [
+        "20 m",
+        "18 m",
+        "15 m",
+        "10 m",
+        "360 m²",
+        "370 m²"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

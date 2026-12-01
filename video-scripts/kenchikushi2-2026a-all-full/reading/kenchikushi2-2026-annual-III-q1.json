@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1.6です。",
+      "say": "正解は3番。断面BはAの約1.64倍なので、最も近い1.6です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "長方形の断面二次モーメントは、幅に高さの3乗を掛けて12で割ります。エーは幅6、高さ10なので500センチメートルの4乗です。ビーは外側の長方形の値から、左右の欠けた部分の合計を引きます。分子は12かける10の3乗から、10かける6の3乗を引いた値で、12で割って820です。820を500で割ると1.64なので、最も近いのは1.6です。",
+      "say": "Aは幅6センチ、高さ10センチの長方形です。幅に高さの3乗を掛け、12で割ると500です。Bの外側は幅12、高さ10です。左右の欠けた所は、合わせて幅10、高さ6です。外側から欠けた部分の値を引くと820です。単位はどちらもセンチメートルの4乗です。820を500で割ると1.64です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "求める比は、断面ビーが分子、断面エーが分母です。",
+      "say": "面積が同じでも、曲がるときの軸から離れた所に材料を置くほど、断面二次モーメントは大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,8 +188,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.6",
-      "error_span": "0.6",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -198,8 +198,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.4",
-      "error_span": "1.4",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -218,8 +218,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2.0",
-      "error_span": "2.0",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -228,8 +228,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3.2",
-      "error_span": "3.2",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -263,6 +263,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "断面Bは外側から欠けた部分を引く",
+      "caption": "強軸まわりでは高さを3乗する",
+      "rows": [
+        [
+          "長方形 A",
+          "6 × 10³ ÷ 12 ＝ 500 cm⁴"
+        ],
+        [
+          "H形 B",
+          "(12 × 10³ − 10 × 6³) ÷ 12 ＝ 820 cm⁴"
+        ],
+        [
+          "BとAの比",
+          "820 ÷ 500 ＝ 1.64"
+        ]
+      ],
+      "pinned_numbers": [
+        "6 cm",
+        "10 cm",
+        "12 cm",
+        "500 cm⁴",
+        "820 cm⁴",
+        "1.64"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

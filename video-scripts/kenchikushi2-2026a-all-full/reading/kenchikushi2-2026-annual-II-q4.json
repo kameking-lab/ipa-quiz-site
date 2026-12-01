@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。12.0平方メートルです。",
+      "say": "正解は4番。採光に有効な面積は12.0平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "道路の反対側境界までの水平距離を用いると、軒先では、4.0プラス1.5マイナス0.5、割る5.0かける6マイナス1.4イコール4.6。採光補正係数は3.0が上限なので、有効面積は4.0かける3.0イコール12.0平方メートルとなる。",
+      "say": "窓面積は4.0平方メートルです。軒先から道路反対側の境界までは、道路幅4.0に壁の後退1.5を足し、軒の出0.5を引いて5.0メートルです。窓の中心から軒先までの高さも5.0メートルです。低層の住宅地の式では、距離を高さで割り、6倍して1.4を引くと4.6です。係数を上限3.0に直し、窓面積に掛けると4番の12.0になります。5番の18.4は上限を使わない場合の数字です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "道路の反対側境界までの水平距離を用いると、軒先では、4.0プラス1.5マイナス0.5、割る5.0かける6マイナス1.4イコール4.6。",
+      "say": "窓の実面積に採光補正係数を掛けます。この係数の上限は3です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,8 +188,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4.0m²",
-      "error_span": "4.0m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -198,8 +198,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "8.8m²",
-      "error_span": "8.8m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -208,8 +208,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "11.2m²",
-      "error_span": "11.2m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -228,8 +228,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "18.4m²",
-      "error_span": "18.4m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -288,6 +288,45 @@
     {
       "claim": "道路の反対側境界までの水平距離を用いると、軒先では(4.0+1.5-0.5)/5.0×6-1.4=4.6。採光補正係数は3.0が上限なので、有効面積は4.0×3.0=12.0 m²となる。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "道路に面する窓の有効採光面積",
+      "caption": "係数は計算値と上限を比べる",
+      "rows": [
+        [
+          "水平距離",
+          "4.0 ＋ 1.5 − 0.5 ＝ 5.0 m"
+        ],
+        [
+          "計算上の係数",
+          "(5.0 ÷ 5.0) × 6 − 1.4 ＝ 4.6"
+        ],
+        [
+          "係数の上限",
+          "3.0"
+        ],
+        [
+          "採光有効面積",
+          "4.0 × 3.0 ＝ 12.0 m²"
+        ]
+      ],
+      "pinned_numbers": [
+        "4.0 m²",
+        "4.0 m",
+        "1.5 m",
+        "0.5 m",
+        "5.0 m",
+        "6",
+        "1.4",
+        "4.6",
+        "3.0",
+        "12.0 m²"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

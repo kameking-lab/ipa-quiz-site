@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。12キロニュートンメートルです。",
+      "say": "正解は1番。A点の曲げモーメントの大きさは12キロニュートンメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エー点の左側は水平投影長さ2メートルの張出し部で、荷重合力6かける2イコール12キロニュートンがエー点から水平距離1メートルに作用する。エー点の曲げモーメントの大きさは12かける1イコール12キロニュートンメートル。",
+      "say": "1番の12を求めます。A点より左に水平に2メートル張り出し、下向きに1メートルあたり6キロニュートンです。合計12キロニュートンがその中央に作用します。A点までの水平距離は1メートルなので、曲げの大きさは12です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不正解。15キロニュートンメートルではない。荷重は水平投影長さ当たりで定められているため、傾斜した梁の実長を荷重長さに用いない。",
+      "say": "2番は15です。梁が傾いていても、分布荷重は斜めの長さではなく水平の長さに掛けます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。24キロニュートンメートルは合力12キロニュートンに張出し長さ2メートルをそのまま乗じた値。合力の作用位置は張出し部の中央なので、腕の長さは1メートルとなる。",
+      "say": "3番の24は、荷重の合計12に張出し全体の2を掛けた値です。合力は中央にあるので、腕の長さは1です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -202,7 +202,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。27キロニュートンメートルではない。エー点の左側部分の釣合いだけで求められ、右側支間全体の荷重を直接加える必要はない。",
+      "say": "4番は27です。A点で切って左側を見ると、その張出しの荷重だけで曲げが求まります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -214,7 +214,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。30キロニュートンメートルではない。エー点の曲げは張出し部の等分布荷重による負曲げで、その絶対値は6かける2の2乗割る2イコール12キロニュートンメートル。",
+      "say": "5番は30です。全長8メートルの荷重から考える必要はなく、左の2メートルの中央に載る力で求めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -228,7 +228,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エー点の左側は水平投影長さ2メートルの張出し部で、荷重合力6かける2イコール12キロニュートンがエー点から水平距離1メートルに作用する。",
+      "say": "鉛直の荷重では、荷重を数える長さも、曲げの腕の長さも水平に測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -250,7 +250,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "15kN・m",
-      "error_span": "15kN・m",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -260,7 +260,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "24kN・m",
-      "error_span": "24kN・m",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -270,7 +270,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "27kN・m",
-      "error_span": "27kN・m",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -280,7 +280,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "30kN・m",
-      "error_span": "30kN・m",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -335,6 +335,36 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "張出しの荷重がA点を曲げる",
+      "caption": "荷重の合力は張出しの中央に働く",
+      "rows": [
+        [
+          "荷重合計",
+          "6 × 2 ＝ 12 kN"
+        ],
+        [
+          "腕の長さ",
+          "2 ÷ 2 ＝ 1 m"
+        ],
+        [
+          "A点の曲げ",
+          "12 × 1 ＝ 12 kN·m"
+        ]
+      ],
+      "pinned_numbers": [
+        "6 kN/m",
+        "2 m",
+        "1 m",
+        "12 kN",
+        "12 kN·m"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

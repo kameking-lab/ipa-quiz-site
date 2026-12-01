@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ハとニです。",
+      "say": "正解は5番。正しい組合せはハとニです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "設問内のイとロは誤り、ハとニは正しい。高さを減少する所定の軽微な変更と、完了前に検査を引き受けた場合の検査期限の起算日が判断点となる。",
+      "say": "イの高さを低くする変更は、最低限度のない区域で法令に適合するため、所定の軽微な変更です。再確認は不要です。ロは完了前に引き受けた日から7日としています。この場合は工事完了日から数えます。ハの区域や期間などを限る中間検査の指定はできます。ニのガスや水道の設備に関わる所定の規定も、建築基準関係規定です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -152,7 +152,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "設問内のイとロは誤り、ハとニは正しい。",
+      "say": "変更の再確認が要るかと、完了検査の7日をどの日から数えるかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,8 +164,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イとロ",
-      "error_span": "イとロ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -174,8 +174,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イとハ",
-      "error_span": "イとハ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -184,8 +184,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロとニ",
-      "error_span": "ロとニ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -194,8 +194,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロとハ",
-      "error_span": "ロとハ",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -246,6 +246,32 @@
     {
       "claim": "設問内のイとロは誤り、ハとニは正しい。高さを減少する所定の軽微な変更と、完了前に検査を引き受けた場合の検査期限の起算日が判断点となる。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "イからニの判断",
+      "caption": "ハとニを選ぶ",
+      "rows": [
+        [
+          "イ 高さを低くする",
+          "この条件では軽微な変更"
+        ],
+        [
+          "ロ 完了前に検査を引受け",
+          "期限は完了日から7日"
+        ],
+        [
+          "ハ 特定工程",
+          "特定行政庁が区域等を限って指定できる"
+        ],
+        [
+          "ニ 関係規定",
+          "所定のガス・水道の規定を含む"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

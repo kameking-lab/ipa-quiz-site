@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。地盤の平板載荷試験における載荷板は、直径250ミリメートル、厚さ20ミリメートルの鋼板を用いた。",
+      "say": "正解は3番。平板載荷試験の標準の鋼板は、直径300ミリで、厚さは25ミリ以上です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "地盤の平板載荷試験の標準的な載荷板は直径300ミリメートル、厚さ25ミリメートル以上の鋼板。直径250ミリメートル、厚さ20ミリメートルとする3は規定の寸法を満たさない。",
+      "say": "3番の載荷板は直径250ミリ、厚さ20ミリです。標準は直径300ミリ、厚さ25ミリ以上なので、どちらの寸法も不足します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。布掘りの作業余裕として、法面下部と型枠組立材料との間隔500ミリメートルを確保するのは、基礎工事を施工する空間の取り方として妥当である。",
+      "say": "1番の布掘りは、基礎の形に沿って溝を掘ります。斜面の下と型枠の資材との間に500ミリの作業空間を取っています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。透水性が悪い埋戻し材料は、水締めに頼らず適切なまき出し厚さで機械締固めする。約300ミリメートルごとの締固めは妥当である。",
+      "say": "2番の水を通しにくい山砂は、一気に厚く戻さず、約300ミリずつ敷いて機械で締め固めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。セメントミルク工法の既製コンクリート杭では、特記がない場合の支持地盤への掘削1.5メートル、杭の根入れ1.0メートルは標準的な値である。",
+      "say": "4番の杭では、支持地盤を1.5メートル掘り、杭は1.0メートル入れます。掘る深さと、杭を入れる深さを区別します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。床下防湿層には連続したポリエチレンフィルム等を用いる。厚さ0.15ミリメートルは標準的な防湿フィルムの厚さに該当する。",
+      "say": "5番の厚さ0.15ミリのポリエチレンフィルムは、床下から湿気が上がってくるのを抑えるために敷きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "地盤の平板載荷試験の標準的な載荷板は直径300ミリメートル、厚さ25ミリメートル以上の鋼板。",
+      "say": "地盤を板で押して沈み方を調べる試験では、指定の大きさと厚さの板を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -232,8 +232,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "地盤の平板載荷試験における載荷板は、直径250mm、厚さ20mmの鋼板を用いた。",
-      "error_span": "地盤の平板載荷試験における載荷板は、直径250mm、厚さ20mmの鋼板を用いた。",
+      "judgement_span": "直径250mm、厚さ20mm",
+      "error_span": "直径250mm、厚さ20mm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -276,6 +276,24 @@
     {
       "claim": "地盤の平板載荷試験の標準的な載荷板は直径300 mm、厚さ25 mm以上の鋼板。直径250 mm・厚さ20 mmとする3は規定の寸法を満たさない。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "平板載荷試験の鋼板の寸法",
+      "caption": "板に力を掛けて地盤の沈み方を測る",
+      "rows": [
+        [
+          "設問",
+          "直径250 mm、厚さ20 mm"
+        ],
+        [
+          "標準",
+          "直径300 mm、厚さ25 mm以上"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

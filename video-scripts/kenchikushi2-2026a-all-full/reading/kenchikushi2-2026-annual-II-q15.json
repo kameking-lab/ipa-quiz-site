@@ -154,7 +154,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。276平方メートルです。",
+      "say": "正解は4番。この敷地に建てられる建築面積の上限は276平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "南側2項道路は中心線から2メートル後退するため敷地側の1メートルを除く。北側100平方メートル、南側280平方メートルとなる。全敷地を準防火地域内とみなす緩和と角地緩和を適用し、100かける0.8プラス280かける0.7イコール276平方メートル。",
+      "say": "南側の道路は幅2メートルです。中心から片側2メートルになるよう、敷地側を1メートル後退します。北側は幅20、奥行5で100平方メートルです。南側は幅20と奥行14で280です。準防火地域にまたがる準耐火建築物の緩和と、指定角地の緩和を合わせて、北側を80パーセント、南側を70パーセントとします。建築面積は80と196を足して276です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "南側2項道路は中心線から2メートル後退するため敷地側の1メートルを除く。",
+      "say": "まず道路に入る部分を敷地から引きます。次に地域ごとの建蔽率を、緩和も含めて掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,8 +190,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "200m²",
-      "error_span": "200m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "238m²",
-      "error_span": "238m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -210,8 +210,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "250m²",
-      "error_span": "250m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -230,8 +230,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "290m²",
-      "error_span": "290m²",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -290,6 +290,45 @@
     {
       "claim": "南側2項道路は中心線から2 m後退するため敷地側の1 mを除く。北側100 m²、南側280 m²となる。全敷地を準防火地域内とみなす緩和と角地緩和を適用し、100×0.8+280×0.7=276 m²。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "道路後退と建蔽率の緩和を反映",
+      "caption": "区域の面積にそれぞれ建蔽率を掛けて足す",
+      "rows": [
+        [
+          "有効敷地 北側",
+          "20 × 5 ＝ 100 m²"
+        ],
+        [
+          "有効敷地 南側",
+          "20 × (15 − 1) ＝ 280 m²"
+        ],
+        [
+          "緩和後の建蔽率",
+          "北側80%、南側70%"
+        ],
+        [
+          "最高限度",
+          "100 × 0.8 ＋ 280 × 0.7 ＝ 276 m²"
+        ]
+      ],
+      "pinned_numbers": [
+        "2 m",
+        "1 m",
+        "20 m",
+        "5 m",
+        "15 m",
+        "100 m²",
+        "280 m²",
+        "80%",
+        "70%",
+        "276 m²"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

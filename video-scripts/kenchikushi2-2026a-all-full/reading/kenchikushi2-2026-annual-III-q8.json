@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。200ニュートン毎平方メートルです。",
+      "say": "正解は2番。A点の風圧力の大きさは200ニュートン毎平方メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー点は風下側壁で外圧係数マイナス0.40、内圧係数マイナス0.20。風力係数はマイナス0.40マイナス、マイナス0.20、イコールマイナス0.20で、風圧力の大きさは1000かける0.20イコール200ニュートン毎平方メートル。",
+      "say": "2番の200を求めます。速度圧は1,000です。外圧係数はマイナス0.40、内圧係数はマイナス0.20です。外から内を引き、係数はマイナス0.20です。大きさの0.20を速度圧に掛けると200です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不正解。150ニュートン毎平方メートルではない。風圧力は外圧係数と内圧係数の差に速度圧を乗じて求める。係数を掛け合わせない。",
+      "say": "1番の150は、風下壁の外圧と内圧の差からは出ません。屋根や風上壁ではなくA点の風下壁を選びます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。不正解。350ニュートン毎平方メートルではない。エー点は風下側の鉛直壁にあり、風上側壁や屋根の外圧係数を用いない。図のマイナス0.40を使う。",
+      "say": "3番の350は、A点の内外の差を掛けた値ではありません。図ではA点は屋根の面にはありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -203,7 +203,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。不正解。400ニュートン毎平方メートルは外圧係数だけで計算した値。建築物内部の圧力も作用するため、外圧と内圧の差を考慮する必要がある。",
+      "say": "4番の400は、外圧の0.40だけを掛けた値です。室内の圧力も壁に働きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -215,7 +215,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。不正解。600ニュートン毎平方メートルは係数の絶対値0.40と0.20を足した値。両係数が負なので差はマイナス0.20となり、その絶対値を使う。",
+      "say": "5番の600は、外と内の係数の大きさを足した値です。向きを含めて外圧から内圧を引くので差は0.20です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -227,7 +227,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エー点は風下側壁で外圧係数マイナス0.40、内圧係数マイナス0.20。",
+      "say": "壁の外と室内から掛かる圧力を引き算します。負になったら、大きさを求めるときは符号を外します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -239,7 +239,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "150N/m²",
-      "error_span": "150N/m²",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
@@ -259,7 +259,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "350N/m²",
-      "error_span": "350N/m²",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
@@ -269,7 +269,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "400N/m²",
-      "error_span": "400N/m²",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-15"
@@ -279,7 +279,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "600N/m²",
-      "error_span": "600N/m²",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-16"
@@ -324,6 +324,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "風下側の壁にかかる風圧",
+      "caption": "室内と屋外の両方から壁に圧力がかかる",
+      "rows": [
+        [
+          "係数の差",
+          "−0.40 − (−0.20) ＝ −0.20"
+        ],
+        [
+          "風圧力の大きさ",
+          "1,000 × 0.20 ＝ 200 N/m²"
+        ]
+      ],
+      "pinned_numbers": [
+        "1,000 N/m²",
+        "−0.40",
+        "−0.20",
+        "0.20",
+        "200 N/m²"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

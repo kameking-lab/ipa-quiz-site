@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。外壁乾式工法による石工事において、取付け代については、石材の裏面と躯体コンクリート面との間隔を40ミリメートルとした。",
+      "say": "正解は5番。外壁を乾式で石張りする場合、石の裏からコンクリート面までの取付け代は通常70ミリ程度です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "外壁乾式石張りの標準的な取付け代は、石材裏面と躯体コンクリート面の間で70ミリメートル程度。40ミリメートルでは取付け金物の納まり、調整の空間として不足する。",
+      "say": "5番の40ミリは、乾式で外壁に石を取り付けるためのすき間として狭過ぎます。石の裏と躯体の間は、標準では70ミリ程度です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。コンクリート床のモルタル塗りは、コンクリート硬化後なるべく早く行う。十分に清掃、下地処理して付着を確保する。",
+      "say": "1番の床にモルタルを塗るのは、コンクリートが固まった後の早い時期です。下地との付着を確保しやすくします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。外壁のモルタルによるタイル張りは、硬化後に全面を打診し、浮き等がないか確認する。",
+      "say": "2番のタイルの打診は、モルタルが固まってから全面を軽くたたき、音の違いで浮きなどを確かめます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。乾燥の著しい下地には前日から十分に吸水させ、モルタルの水分を急激に奪うドライアウトを防ぐ。",
+      "say": "3番のとても乾いた下地には前日に散水します。下地が新しいモルタルの水分を急に吸い過ぎるのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。石材の金物穴、道切り、座掘り等は工場で精度よく加工し、現場では取り付けを行う。現場での無理な加工による損傷も避けられる。",
+      "say": "4番の石材の孔や溝を工場で加工してから現場に運ぶと、金物を合わせる寸法を管理しやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "外壁乾式石張りの標準的な取付け代は、石材裏面と躯体コンクリート面の間で70ミリメートル程度。",
+      "say": "乾式石張りは金物で石を支えます。裏側には金物を取り付け、位置を調整する場所が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "外壁のセメントモルタルによるタイル張りにおいて、セメントモルタルの硬化後、全面にわたり打診を行った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-12"
       ]
@@ -250,8 +250,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "外壁乾式工法による石工事において、取付け代については、石材の裏面と躯体コンクリート面との間隔を40mmとした。",
-      "error_span": "外壁乾式工法による石工事において、取付け代については、石材の裏面と躯体コンクリート面との間隔を40mmとした。",
+      "judgement_span": "40mm",
+      "error_span": "40mm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -269,6 +269,24 @@
     {
       "claim": "外壁乾式石張りの標準的な取付け代は、石材裏面と躯体コンクリート面の間で70 mm程度。40 mmでは取付け金物の納まり・調整の空間として不足する。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "乾式石張りの取付け代",
+      "caption": "石材裏面と躯体の間で金物の納まりを確保",
+      "rows": [
+        [
+          "設問",
+          "40 mm"
+        ],
+        [
+          "標準の取付け代",
+          "70 mm程度"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

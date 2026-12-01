@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。梁は、腹を上端にして取り付けた。",
+      "say": "正解は5番。木の梁に反りがあるときは、出っ張っている背を上にします。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "木材の梁は、そりの背を上端にして取り付ける。腹を上端にすると、荷重による下向きのたわみとそりが重なる方向となり不適当。",
+      "say": "5番は反りの内側にあたる腹を上にします。そうすると荷重で下にたわむ方向と反りが重なります。反りの外側の背を上にします。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胴差と通し柱の仕口は羽子板ボルト等で補強し、胴差の抜出し等を防ぐ。仕口の形状と必要耐力に応じた金物を用いる。",
+      "say": "1番の胴差は外周で階の境に入る横材です。通し柱との継ぎ目を羽子板ボルトで引き寄せて補強します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。非耐力壁の厚さ12ミリメートル合板に長さ32ミリメートルの釘を用いるのは、合板厚に対する必要な留付け長さを確保する標準的な扱いである。",
+      "say": "2番は耐力壁ではない壁の12ミリの合板に、長さ32ミリの釘を使って固定します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。垂木の継手は支持部となるもや上に置き、隣接材の継手位置が一列へ集中しないよう乱に配置する。",
+      "say": "3番の垂木の継手は、屋根の横材である母屋の上に置き、継ぎ目が一列に並ばないようにします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。筋かいと間柱が交差する箇所は間柱側を欠き取り、筋かいを切り欠かない。耐力を負担する筋かいの断面を確保するためである。",
+      "say": "4番は間柱と筋かいが重なる箇所で、斜め材の方を削らず、間柱を欠き取って釘で留めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "木材の梁は、そりの背を上端にして取り付ける。",
+      "say": "梁の上向きの反りを先に使うと、上から荷重が載って下がる方向のたわみと打ち消し合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -252,8 +252,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "梁は、腹を上端にして取り付けた。",
-      "error_span": "梁は、腹を上端にして取り付けた。",
+      "judgement_span": "腹を上端",
+      "error_span": "腹を上端",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -276,6 +276,24 @@
     {
       "claim": "木材の梁は、そりの背を上端にして取り付ける。腹を上端にすると、荷重による下向きのたわみとそりが重なる方向となり不適当。",
       "source": "https://www.mlit.go.jp/gobuild/moku_hyoushi.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "反りのある木の梁を取り付ける向き",
+      "caption": "上から荷重が載ると梁は下へたわむ",
+      "rows": [
+        [
+          "背を上にする",
+          "先に上向きの反りを取れる"
+        ],
+        [
+          "腹を上にする",
+          "下向きの反りとたわみが重なる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

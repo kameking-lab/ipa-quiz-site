@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。異形棒鋼エスディー345の引張強さの下限値は、345ニュートン毎平方ミリメートルである。",
+      "say": "正解は5番。SD345の345は降伏点または耐力の下限です。引張強さの下限は490です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エスディー345の345は降伏点又は耐力の下限値に対応し、引張強さの下限値ではない。引張強さの下限値は490ニュートン毎平方ミリメートルである。",
+      "say": "5番はSD345の345を引張強さの下限とします。これは元に戻らない変形が始まる降伏点などの下限です。引張強さの下限は490ニュートン毎平方ミリメートルです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。鋼材の線膨張係数は常温でおよそ1.2かける10のマイナス5乗度当たり。10メートルかける10度で約1.2ミリメートル伸びるため、約1ミリメートルという記述は妥当。",
+      "say": "1番の10メートルの鋼材を10度上げると、長さは約1ミリ伸びます。線膨張係数を1度あたり約10万分の1とすると求められます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。一般的な炭素鋼の熱伝導率はステンレス鋼より大きい。ステンレス鋼のほうが熱を伝えにくい。",
+      "say": "2番の一般的な鋼は、ステンレス鋼より熱を伝えやすいので、熱伝導率は大きくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一般に炭素量が多くなると軟鋼は硬くなり、引張強さは大きくなる一方、延性や溶接性には不利となる。",
+      "say": "3番の軟鋼は、炭素が多くなるにつれ硬くなり、一般に引張りに対して強くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。鋼材の比重はおよそ7.85、アルミニウムはおよそ2.7で、鋼材はアルミニウムの約3倍の密度である。",
+      "say": "4番の鋼材の比重は約7.9、アルミニウムは約2.7です。同じ体積なら鋼材はおよそ3倍重くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エスディー345の345は降伏点又は耐力の下限値に対応し、引張強さの下限値ではない。",
+      "say": "鋼を引くと、元に戻れない変形が始まる点と、耐えられる力が最大になる点があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -254,8 +254,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "異形棒鋼SD345の引張強さの下限値は、345N/mm²である。",
-      "error_span": "異形棒鋼SD345の引張強さの下限値は、345N/mm²である。",
+      "judgement_span": "引張強さの下限値",
+      "error_span": "引張強さの下限値",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -313,6 +313,24 @@
     {
       "claim": "SD345の345は降伏点又は耐力の下限値に対応し、引張強さの下限値ではない。引張強さの下限値は490 N/mm²である。",
       "source": "https://www.shimizusteel.co.jp/products/products_toma08.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "SD345が示す2つの強さ",
+      "caption": "単位はいずれもN/mm²",
+      "rows": [
+        [
+          "降伏点または耐力の下限",
+          "345"
+        ],
+        [
+          "引張強さの下限",
+          "490"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

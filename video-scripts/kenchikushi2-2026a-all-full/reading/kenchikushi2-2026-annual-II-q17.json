@@ -155,7 +155,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。20.00メートルです。",
+      "say": "正解は2番。A点では北側からの制限が一番厳しく、高さの上限は20.00メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エー点の北側隣地境界までの真北距離は3プラス5イコール8メートルで、北側高さ制限は10プラス1.25かける8イコール20メートル。道路斜線は水路と後退距離を考慮して21.25メートル、隣地斜線も20メートルより緩いため、20.00メートルが上限となる。",
+      "say": "A点から北の敷地境界までは3メートルと5メートルを足して8メートルです。北側には広場がありますが、この北側高さ制限では広場による緩和を使いません。起点の高さ10に、8の1.25倍を足すと20です。南はA点から境界まで6、道路幅5、水路幅3、建物の後退3を足して17メートルです。道路からの上限はその1.25倍で、3番の21.25です。隣地の制限も20より高いので、2番の20.00を選びます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -179,7 +179,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エー点の北側隣地境界までの真北距離は3プラス5イコール8メートルで、北側高さ制限は10プラス1.25かける8イコール20メートル。",
+      "say": "高さの制限をいくつか受ける場合は、それぞれを計算し、最も低い上限を採ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,8 +191,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "19.38m",
-      "error_span": "19.38m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -211,8 +211,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "21.25m",
-      "error_span": "21.25m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -221,8 +221,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "22.50m",
-      "error_span": "22.50m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -231,8 +231,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "23.75m",
-      "error_span": "23.75m",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -286,6 +286,44 @@
     {
       "claim": "A点の北側隣地境界までの真北距離は3+5=8 mで、北側高さ制限は10+1.25×8=20 m。道路斜線は水路と後退距離を考慮して21.25 m、隣地斜線も20 mより緩いため、20.00 mが上限となる。",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20251201_507CO0000000377"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "A点にかかる高さの制限を比べる",
+      "caption": "複数の上限の中で一番低い値を選ぶ",
+      "rows": [
+        [
+          "北側までの真北距離",
+          "3 ＋ 5 ＝ 8 m"
+        ],
+        [
+          "北側高さ制限",
+          "10 ＋ 1.25 × 8 ＝ 20.00 m"
+        ],
+        [
+          "道路高さ制限",
+          "(6 ＋ 5 ＋ 3 ＋ 3) × 1.25 ＝ 21.25 m"
+        ],
+        [
+          "A点の上限",
+          "20.00 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "3 m",
+        "5 m",
+        "8 m",
+        "10 m",
+        "1.25",
+        "6 m",
+        "17 m",
+        "20.00 m",
+        "21.25 m"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

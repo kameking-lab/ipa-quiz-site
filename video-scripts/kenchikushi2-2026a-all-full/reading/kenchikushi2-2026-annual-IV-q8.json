@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。屋根スラブの下端筋として用いるディー13の鉄筋の直線定着の長さは、特記がなかったので、130ミリメートルとした。",
+      "say": "正解は2番。D13の下端筋の直線定着は、130ミリでも、もう一つの下限150ミリに足りません。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "小梁、スラブの下端筋の直線定着は、一般に10ディー以上かつ150ミリメートル以上。ディー13の10ディーは130ミリメートルだが、150ミリメートルの下限も満たす必要がある。",
+      "say": "2番はD13の下端筋を130ミリ埋めます。直径の10倍は130ミリですが、150ミリ以上という別の条件もあるので、150ミリ必要です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同径のガス圧接継手の中心軸偏心量は、一般に鉄筋径の5分の1以下とする。6分の1は5分の1より小さいため許容範囲内である。",
+      "say": "1番のガス圧接で鉄筋の中心がずれた量は、直径の6分の1です。許容する5分の1以下に収まります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。帯筋の加工後の外側寸法の許容誤差は一般にプラスマイナス5ミリメートルであり、プラス5ミリメートルはその範囲内である。",
+      "say": "3番の帯筋の外側寸法の誤差がプラス5ミリなら、特記がない標準の許容範囲に収まります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。フックあり重ね継手の長さは直線部で確保し、末端のフック部分の長さは重ね継手長さに算入しない。",
+      "say": "4番ではフック付きの重ね継手の長さに、曲げたフック部分を加えません。重なる部分の長さを取ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。異径鉄筋の重ね継手長さのディーは細いほうの呼び名の数値を用いる。ディー10とディー13なら45かける10イコール450ミリメートルとなる。",
+      "say": "5番の異なる径の鉄筋では、細い方のD10を基準にします。45倍なので450ミリです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -211,7 +211,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "小梁、スラブの下端筋の直線定着は、一般に10ディー以上かつ150ミリメートル以上。",
+      "say": "鉄筋がコンクリートから抜けないよう、鉄筋の太さから求めた長さと、一律の最低長さを両方確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -232,8 +232,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "屋根スラブの下端筋として用いるD13の鉄筋の直線定着の長さは、特記がなかったので、130mmとした。",
-      "error_span": "屋根スラブの下端筋として用いるD13の鉄筋の直線定着の長さは、特記がなかったので、130mmとした。",
+      "judgement_span": "130mm",
+      "error_span": "130mm",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -326,6 +326,35 @@
     {
       "claim": "小梁・スラブの下端筋の直線定着は、一般に10d以上かつ150 mm以上。D13の10dは130 mmだが、150 mmの下限も満たす必要がある。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "屋根スラブの下端筋をどれだけ埋めるか",
+      "caption": "2つの最小値から大きい方を選ぶ",
+      "rows": [
+        [
+          "鉄筋径による下限",
+          "10 × 13 ＝ 130 mm"
+        ],
+        [
+          "一律の下限",
+          "150 mm"
+        ],
+        [
+          "必要な直線定着長さ",
+          "150 mm以上"
+        ]
+      ],
+      "pinned_numbers": [
+        "D13",
+        "10倍",
+        "130 mm",
+        "150 mm"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

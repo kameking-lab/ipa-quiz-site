@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。",
+      "say": "正解は1番。横張りのALC外壁パネルでは、5段以下ごとに重さを受ける金物を設けます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "横壁アンカー構法の自重受け金物は、パネル積上げ5段以下ごとに設ける。6段ごととする1では受金物間の積上げ段数が多過ぎる。",
+      "say": "1番は横壁アンカー構法で6段ごとに支えます。自重を受ける金物は、積上げ5段以下ごとに設けます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。縦壁ロッキング構法のスラブ取合い部では、パネルの動きを拘束しないよう絶縁材を入れ、モルタル等を充塡する。",
+      "say": "2番は縦壁ロッキング構法の外壁と床の間です。外壁の板をモルタルと直接つなげないよう、先に絶縁材を張ってから詰めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。外壁パネル短辺小口相互の接合部は伸縮目地とする。特記がない場合の目地幅10から20ミリメートルの範囲に10ミリメートルは含まれる。",
+      "say": "3番の短辺の接合では、伸縮を受けるすき間を設けます。特記がなければ目地幅10ミリとします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。雨掛りのパネル目地にはシーリング材を充塡し、外部からの雨水の浸入を防ぐ。",
+      "say": "4番の雨がかかる目地にはシーリング材を詰め、水がすき間から入るのを抑えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。補修用シーラーで下地を処理し、パネルの吸水等を調整して補修モルタルとの付着を確保する。",
+      "say": "5番の補修用シーラーは下地を整え、補修用モルタルが板に付くようにします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "横壁アンカー構法の自重受け金物は、パネル積上げ5段以下ごとに設ける。",
+      "say": "軽いコンクリートの板でも、何段も載せると下の板に重さが集まるので途中で支えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,8 +212,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。",
-      "error_span": "外壁パネルを横壁アンカー構法で取り付けるに当たり、自重受け金物は、パネル積上げ段数6段ごとに設けた。",
+      "judgement_span": "6段ごと",
+      "error_span": "6段ごと",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "雨掛り部分のパネルの目地には、シーリング材を充塡した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-13"
       ]
@@ -281,6 +281,24 @@
     {
       "claim": "横壁アンカー構法の自重受け金物は、パネル積上げ5段以下ごとに設ける。6段ごととする1では受金物間の積上げ段数が多過ぎる。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "横張りALCパネルの自重受け",
+      "caption": "積み重なる板の重さを途中で支える",
+      "rows": [
+        [
+          "設問の間隔",
+          "6段ごと"
+        ],
+        [
+          "標準の間隔",
+          "積上げ5段以下ごと"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

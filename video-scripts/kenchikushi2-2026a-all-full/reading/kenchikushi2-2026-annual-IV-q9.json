@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。柱の型枠の加工及び組立てに当たっては、コンクリート打込み後の清掃用に、型枠下部に掃除口を設けた。",
+      "say": "正解は3番。型枠の掃除口は、コンクリートを流し込む前に、底に落ちたごみなどを出すために設けます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "柱型枠下部の掃除口は、コンクリートを打ち込む前に内部の木くず等を除去するために設ける。打込み後の清掃用とした3は目的と時期が誤っている。",
+      "say": "3番は打込み後の清掃用に掃除口を設けるとします。打込み前に底のごみを除くための開口です。掃除の後は閉じてから打ち込みます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。スラブ下の支柱は原則所定の強度まで存置するが、圧縮強度12ニュートン毎平方ミリメートル以上かつ施工中荷重等に対する安全性を構造計算で確認した条件では取り外せる。",
+      "say": "1番は強度が12に達し、工事中の荷重に耐えられることを計算で確認してから、床を支える支柱を外しています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。支柱取外し時期の判定に用いる供試体は、構造体の温度条件に近い工事現場で水中養生又は封かん養生する。標準養生と目的を区別する。",
+      "say": "2番の現場水中養生は、支柱をいつ外せるか判断するための試料を、現場で水中に入れて育てる方法です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。良好な打放し面を得る場合、コーンを用いて型枠締付け金物の端部を適切に処理し、仕上がりを確保する。",
+      "say": "4番の仕上げの美しい打放しでは、締付け金物にコーンを使い、型枠を外した跡を整えやすくします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。必要な精度、強度を確保できる範囲で型枠を転用し、資材消費と廃棄物発生を抑える。",
+      "say": "5番の型枠は、品質を保てる範囲で別の場所にも使うと、材料や廃棄物を減らせます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "柱型枠下部の掃除口は、コンクリートを打ち込む前に内部の木くず等を除去するために設ける。",
+      "say": "型枠を閉じる前後に中を確認し、木くずなどを残したままコンクリートを入れないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,8 +230,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "柱の型枠の加工及び組立てに当たっては、コンクリート打込み後の清掃用に、型枠下部に掃除口を設けた。",
-      "error_span": "柱の型枠の加工及び組立てに当たっては、コンクリート打込み後の清掃用に、型枠下部に掃除口を設けた。",
+      "judgement_span": "コンクリート打込み後の清掃用",
+      "error_span": "コンクリート打込み後の清掃用",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "型枠については、廃棄物の発生を抑制する等のために、可能な限り転用した。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "reason-14"
       ]
@@ -269,6 +269,24 @@
     {
       "claim": "柱型枠下部の掃除口は、コンクリートを打ち込む前に内部の木くず等を除去するために設ける。打込み後の清掃用とした3は目的と時期が誤っている。",
       "source": "https://www.mlit.go.jp/gobuild/content/001888816.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "柱の型枠の掃除口を使う時期",
+      "caption": "コンクリートにごみを混ぜない",
+      "rows": [
+        [
+          "打込み前",
+          "底に落ちた木くずなどを取り除く"
+        ],
+        [
+          "掃除後",
+          "掃除口を閉じて打ち込む"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

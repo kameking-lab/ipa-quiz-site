@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。耐力壁線相互の間隔は、15メートル以下とする。",
+      "say": "正解は5番。構造計算を行わない場合、耐力壁線の間隔は原則12メートル以下です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "構造計算を行わない枠組壁工法では、耐力壁線相互の間隔は原則12メートル以下。15メートル以下とする5は規定を緩め過ぎている。",
+      "say": "5番は耐力壁線の間隔を15メートル以下とします。構造計算をしないこの設問では、原則として12メートル以下に区切ります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。床根太相互及び床根太と側根太の間隔は65センチメートル以下とし、床下地等を適切に支持する。",
+      "say": "1番の床根太は床板を下から支えます。床の板を確実に支えるため、互いの間隔などを65センチ以下にします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -165,7 +165,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。幅90センチメートル以上の開口部上部にはまぐさを設け、まぐさ受けを介して開口上部の荷重を側部へ伝達する。",
+      "say": "2番の幅90センチ以上の開口には、上の荷重を左右へ渡すまぐさを置き、まぐさ受けで支えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -177,7 +177,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アンカーボルトは間隔2メートル以下とし、隅角部と土台継手部にも配置して、土台を基礎へ緊結する。",
+      "say": "3番のアンカーボルトは土台を基礎に止めます。2メートル以内の間隔で、隅や土台の継ぎ目にも置きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。同一壁に複数仕様を併用した場合、仕様ごとの倍率を合算できるが、7倍が上限となる。無制限に加算できるわけではない。",
+      "say": "4番の壁倍率の加算では、同じ壁に使った抵抗の仕組みを足せますが、上限を7倍とします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "構造計算を行わない枠組壁工法では、耐力壁線相互の間隔は原則12メートル以下。",
+      "say": "枠組壁工法では、壁と床の面で横の力を伝えます。壁の筋が離れ過ぎないように配置します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -252,8 +252,8 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "耐力壁線相互の間隔は、15m以下とする。",
-      "error_span": "耐力壁線相互の間隔は、15m以下とする。",
+      "judgement_span": "15m以下",
+      "error_span": "15m以下",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -276,6 +276,32 @@
     {
       "claim": "構造計算を行わない枠組壁工法では、耐力壁線相互の間隔は原則12 m以下。15 m以下とする5は規定を緩め過ぎている。",
       "source": "https://www.mlit.go.jp/common/001769650.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "枠組壁工法の間隔などの上限",
+      "caption": "構造計算を行わない設問の条件",
+      "rows": [
+        [
+          "床根太の間隔",
+          "65 cm以下"
+        ],
+        [
+          "アンカーボルトの間隔",
+          "2 m以下"
+        ],
+        [
+          "耐力壁線の間隔",
+          "原則12 m以下"
+        ],
+        [
+          "同じ壁の壁倍率を加算",
+          "7倍まで"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
