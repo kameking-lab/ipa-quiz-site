@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-gunma-2025-annual-gakka-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/678201.pdf#page=3",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/678203.pdf#page=1",
+    "law_reference_date": "2025-09-09"
+  },
+  "original": {
+    "prompt": "次の職業病と主な症状、原因の組合せのうち、誤っているものを選びなさい。病名 主な症状 原因",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "熱中症 頭 痛 、 嘔 気 高温多湿下での調理"
+      },
+      {
+        "label_official": "2",
+        "text": "減圧症 筋肉痛、めまい 真空包装機の使用"
+      },
+      {
+        "label_official": "3",
+        "text": "凍 傷 皮 膚 障 害 長時間の寒冷作業"
+      },
+      {
+        "label_official": "4",
+        "text": "静脈瘤 静 脈 の は れ 長時間の立ち仕事"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "職業病と主な症状、原因の組合せについて、誤っている組合せを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。職業病と主な症状、原因の組合せ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の職業病と主な症状、原因の組合せのうち、誤っているものを選びなさい。病名主な症状原因。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。熱中症頭痛、嘔気高温多湿下での調理。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。減圧症筋肉痛、めまい、真空包装機の使用。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。凍傷皮膚障害長時間の寒冷作業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。静脈瘤静脈のはれ、長時間の立ち仕事。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "職業病と主な症状、原因の組合せについて、誤っている組合せを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。減圧症筋肉痛、めまい、真空包装機の使用。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、減圧症筋肉痛、めまい、真空包装機の使用、という内容でした。減圧症は潜水後などに周囲の圧力が急低下して生じる。真空包装機の使用は典型的な原因ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、熱中症頭痛、嘔気高温多湿下での調理、という内容でした。暑く湿った調理場では放熱しにくくなり、頭痛や吐き気を伴う熱中症が起こり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、凍傷皮膚障害長時間の寒冷作業、という内容でした。強い寒冷への曝露が続くと凍傷で皮膚やその下の組織が傷つく。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、静脈瘤静脈のはれ、長時間の立ち仕事、という内容でした。立ち仕事では脚に血液がたまりやすく、下肢静脈が拡張して静脈瘤ができやすくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "真空包装機の使用は典型的な原因ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "熱中症 頭 痛 、 嘔 気 高温多湿下での調理",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "減圧症 筋肉痛、めまい 真空包装機の使用",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "凍 傷 皮 膚 障 害 長時間の寒冷作業",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "静脈瘤 静 脈 の は れ 長時間の立ち仕事",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問5。職業病と主な症状、原因の組合せ。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "職業病と主な症状、原因の組合せ",
+      "rows": [
+        [
+          "2番",
+          "減圧症は潜水後などに周囲の圧力が急低下して生じる"
+        ],
+        [
+          "1番",
+          "暑く湿った調理場では放熱しにくくなり、頭痛や吐き気を伴う熱中症が起こり得る"
+        ],
+        [
+          "3番",
+          "強い寒冷への曝露が続くと凍傷で皮膚やその下の組織が傷つく"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "職業病と主な症状、原因の組合せ"
+    }
+  ]
+}

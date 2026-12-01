@@ -1,0 +1,262 @@
+{
+  "question_id": "chori-gunma-2025-annual-gakka-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/678201.pdf#page=14",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/678203.pdf#page=1",
+    "law_reference_date": "2025-09-09"
+  },
+  "original": {
+    "prompt": "次の食品の色素に関する記述のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肉や赤身の魚は、加熱によりミオグロビンがメトミオクロモーゲンに変わることで、灰褐色になる。"
+      },
+      {
+        "label_official": "2",
+        "text": "中華麺は、小麦粉のフラボノイドがかん水と反応し、黄色くなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "れんこんやごぼうは、酢で煮ると、フラボノイドが無色となるため、白くなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "梅干しをしそで包んでおくと、しそのアスタシンが酸の影響を受け赤くなる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "食品の色素について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。食品の色素。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品の色素に関する記述のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肉や赤身の魚は、加熱によりミオグロビンがメトミオクロモーゲンに変わることで、灰褐色になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。中華麺は、小麦粉のフラボノイドがかん水と反応し、黄色くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。れんこんやごぼうは、酢で煮ると、フラボノイドが無色となるため、白くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。梅干しをしそで包んでおくと、しそのアスタシンが酸の影響を受け赤くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の色素について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。梅干しをしそで包んでおくと、しそのアスタシンが酸の影響を受け赤くなる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、梅干しをしそで包んでおくと、しそのアスタシンが酸の影響を受け赤くなる、という内容でした。赤じその赤色は酸性で発色するアントシアニンによります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、肉や赤身の魚は、加熱によりミオグロビンがメトミオクロモーゲンに変わることで、灰褐色になる、という内容でした。肉などのミオグロビンは加熱で変性して灰褐色の色素になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、中華麺は、小麦粉のフラボノイドがかん水と反応し、黄色くなる、という内容でした。中華麺の黄色はかん水でアルカリ性になり、小麦のフラボノイドの発色が強まることによります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、れんこんやごぼうは、酢で煮ると、フラボノイドが無色となるため、白くなる、という内容でした。れんこんなどのフラボノイド系色素は酸性で無色になり、酢で煮ると白く仕上がる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "赤じその赤色は酸性で発色するアントシアニンによります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肉や赤身の魚は、加熱によりミオグロビンがメトミオクロモーゲンに変わることで、灰褐色になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "中華麺は、小麦粉のフラボノイドがかん水と反応し、黄色くなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "れんこんやごぼうは、酢で煮ると、フラボノイドが無色となるため、白くなる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "梅干しをしそで包んでおくと、しそのアスタシンが酸の影響を受け赤くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "title": "問48。食品の色素。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "食品の色素",
+      "rows": [
+        [
+          "4番",
+          "赤じその赤色は酸性で発色するアントシアニンによる"
+        ],
+        [
+          "1番",
+          "肉などのミオグロビンは加熱で変性して灰褐色の色素になる"
+        ],
+        [
+          "2番",
+          "小麦のフラボノイドの発色が強まることによる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "食品の色素"
+    }
+  ]
+}

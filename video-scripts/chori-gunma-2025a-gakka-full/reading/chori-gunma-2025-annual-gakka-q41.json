@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-gunma-2025-annual-gakka-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/678201.pdf#page=13",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/678203.pdf#page=1",
+    "law_reference_date": "2025-09-09"
+  },
+  "original": {
+    "prompt": "次の揚げ調理に関する記述のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "天ぷらの衣は、粘りのある強力粉を低温の水でよく溶き、溶いたらすぐ揚げる。"
+      },
+      {
+        "label_official": "2",
+        "text": "揚げ物の温度は、一般的に160℃～190℃、特に180℃前後が適温とされる。"
+      },
+      {
+        "label_official": "3",
+        "text": "フライは、小麦粉を撹拌しないため、衣のつけ置きや冷凍も可能である。"
+      },
+      {
+        "label_official": "4",
+        "text": "食用油は、水に比べて比熱が小さく、その分温めやすく冷めやすい。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "揚げ調理について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。揚げ調理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の揚げ調理に関する記述のうち、誤っているものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。天ぷらの衣は、粘りのある強力粉を低温の水でよく溶き、溶いたらすぐ揚げる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。揚げ物の温度は、一般的に160度から190度、特に180度前後が適温とされる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フライは、小麦粉を撹拌しないため、衣のつけ置きや冷凍も可能である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。食用油は、水に比べて比熱が小さく、その分温めやすく冷めやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "揚げ調理について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。天ぷらの衣は、粘りのある強力粉を低温の水でよく溶き、溶いたらすぐ揚げる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、天ぷらの衣は、粘りのある強力粉を低温の水でよく溶き、溶いたらすぐ揚げる、という内容でした。天ぷらでは薄力粉と冷水を使い、混ぜすぎずグルテンの形成を抑える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、揚げ物の温度は、一般的に160度から190度、特に180度前後が適温とされる、という内容でした。揚げ油の温度の目安は160から190度程度で、食材と仕上がりに応じて調整します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、フライは、小麦粉を撹拌しないため、衣のつけ置きや冷凍も可能である、という内容でした。フライは粉、卵、パン粉の順に衣をつけ、粉を練らないため衣をつけて冷凍できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、食用油は、水に比べて比熱が小さく、その分温めやすく冷めやすい、という内容でした。油は水より比熱が小さく、同じ熱量を加えたり取り去ったりしたときの温度変化が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "天ぷらでは薄力粉と冷水を使い、混ぜすぎずグルテンの形成を抑える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "天ぷらの衣は、粘りのある強力粉を低温の水でよく溶き、溶いたらすぐ揚げる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "揚げ物の温度は、一般的に160℃～190℃、特に180℃前後が適温とされる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フライは、小麦粉を撹拌しないため、衣のつけ置きや冷凍も可能である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食用油は、水に比べて比熱が小さく、その分温めやすく冷めやすい。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問41。揚げ調理。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "揚げ調理",
+      "rows": [
+        [
+          "1番",
+          "天ぷらでは薄力粉と冷水を使い、混ぜすぎずグルテンの形成を抑える"
+        ],
+        [
+          "2番",
+          "揚げ油の温度の目安は160～190℃程度で、食材と仕上がりに応じて調整する"
+        ],
+        [
+          "3番",
+          "フライは粉、卵、パン粉の順に衣をつけ、粉を練らないため衣をつけて冷凍できる"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "揚げ調理"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    },
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}
