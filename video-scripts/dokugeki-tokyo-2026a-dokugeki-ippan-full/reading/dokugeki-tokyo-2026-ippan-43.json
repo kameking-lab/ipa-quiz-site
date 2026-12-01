@@ -119,7 +119,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、誤り、ビー、正しい、シー、正しいです。",
+      "say": "正解は4番。ぎ酸は刺激臭と還元性を持ち、指定では90パーセント以下を含むものが除かれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーは誤、ぎ酸は刺激臭を持つ、ビーは正、ぎ酸は還元性を示す、シーは正、90パーセント以下を含むものは指定から除かれる。",
+      "say": "4番はビーとシーが正しい組合せです。エーは無臭としていますが、ぎ酸は刺激臭を持ちます。ビーの還元性は、ぎ酸自身が酸化されるとき相手を還元する性質です。シーの指定では、90パーセント以下を含むものを劇物から除きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -142,7 +142,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは誤、ぎ酸は刺激臭を持つ。",
+      "say": "1番は、無臭を含めて全部を正しいとしています。刺激臭があるので、エーが誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーは誤、ぎ酸は刺激臭を持つ、シーは正、90パーセント以下を含むものは指定から除かれる。",
+      "say": "2番は無臭を正しいとし、90パーセント以下を除く条件を誤りとしています。刺激臭があり、劇物指定の除外条件もあります。",
       "transform_codes": [
         "label",
         "format",
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーは誤、ぎ酸は刺激臭を持つ、ビーは正、ぎ酸は還元性を示す。",
+      "say": "3番は無臭とし、還元性を否定しています。ぎ酸は刺激臭と還元性を持ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ぎ酸の性質と規制は、エー、誤り、ビー、正しい、シー、正しいがこの問での判断です。",
+      "say": "ぎ酸の性質は刺激臭と還元性。劇物指定の濃度条件は90パーセントを超えるものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,25 +193,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：正",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -219,7 +219,7 @@
       "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：正",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -262,6 +262,28 @@
       "literal": "/",
       "meaning": "除算又は列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ぎ酸の性質と劇物指定",
+      "rows": [
+        [
+          "臭い",
+          "刺激臭がある"
+        ],
+        [
+          "還元性",
+          "ある"
+        ],
+        [
+          "劇物指定",
+          "90%以下は除外"
+        ]
+      ],
+      "caption": "出題された三つの判断",
+      "after_segment": "09"
     }
   ]
 }

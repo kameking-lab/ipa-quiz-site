@@ -172,7 +172,7 @@
       "id": "12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、カルボスルファン、ビー、フルスルファミド、シー、アクリルアミド、ディー、三塩化硼素です。",
+      "say": "正解は3番。まず液体と気体を分け、固体二つは色と性質で見分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは褐色で水に溶けにくい粘稠液体はカルボスルファン、ビーはアセトンに溶けやすい淡黄色粉末はフルスルファミド、シーは光や熱で重合する結晶はアクリルアミド、ディーは刺激臭があり不燃性の無色気体は三塩化硼素。",
+      "say": "3番が四つとも合います。エーの粘りがある褐色の液体はカルボスルファン。ビーの淡黄色の結晶性粉末はフルスルファミド。シーの光や高温で重合する結晶はアクリルアミド。ディーの刺激臭がある無色の不燃性気体は三塩化ホウ素です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは褐色で水に溶けにくい粘稠液体はカルボスルファン、ビーはアセトンに溶けやすい淡黄色粉末はフルスルファミド。",
+      "say": "1番は褐色の液体をフルスルファミド、淡黄色の結晶性粉末をカルボスルファンとしています。エーとビーが入れ替わっています。",
       "transform_codes": [
         "label",
         "format",
@@ -208,7 +208,7 @@
       "id": "15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーは光や熱で重合する結晶はアクリルアミド、ディーは刺激臭があり不燃性の無色気体は三塩化硼素。",
+      "say": "4番は重合する結晶を三塩化ホウ素、不燃性の気体をアクリルアミドとしています。シーとディーが逆です。2番はエーとビーも、シーとディーも逆です。",
       "transform_codes": [
         "label",
         "format",
@@ -221,7 +221,7 @@
       "id": "16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "性状による物質の識別は、エー、カルボスルファン、ビー、フルスルファミド、シー、アクリルアミド、ディー、三塩化硼素がこの問での判断です。",
+      "say": "粘る褐色の液体、淡黄色の粉末、重合する結晶、不燃性の気体を順に対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -233,17 +233,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ：フルスルファミド ／ Ｂ：カルボスルファン ／ Ｃ：アクリルアミド ／ Ｄ：三塩化硼素",
-      "error_span": "Ａ：フルスルファミド ／ Ｂ：カルボスルファン ／ Ｃ：アクリルアミド ／ Ｄ：三塩化硼素",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ：フルスルファミド ／ Ｂ：カルボスルファン ／ Ｃ：三塩化硼素 ／ Ｄ：アクリルアミド",
-      "error_span": "Ａ：フルスルファミド ／ Ｂ：カルボスルファン ／ Ｃ：三塩化硼素 ／ Ｄ：アクリルアミド",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "3"
+      "covered_by": "13"
     },
     {
       "choice_label": "3",
@@ -251,15 +251,15 @@
       "judgement_span": "Ａ：カルボスルファン ／ Ｂ：フルスルファミド ／ Ｃ：アクリルアミド ／ Ｄ：三塩化硼素",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ａ：カルボスルファン ／ Ｂ：フルスルファミド ／ Ｃ：三塩化硼素 ／ Ｄ：アクリルアミド",
-      "error_span": "Ａ：カルボスルファン ／ Ｂ：フルスルファミド ／ Ｃ：三塩化硼素 ／ Ｄ：アクリルアミド",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15"
     }
   ],
   "symbols": [
@@ -329,6 +329,32 @@
       "id": "table-2",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "4つの容器の物質を見分ける",
+      "rows": [
+        [
+          "A 粘りのある褐色の液体",
+          "カルボスルファン"
+        ],
+        [
+          "B 淡黄色の結晶性粉末",
+          "フルスルファミド"
+        ],
+        [
+          "C 光や熱で重合する結晶",
+          "アクリルアミド"
+        ],
+        [
+          "D 刺激臭のある無色の気体",
+          "三塩化ホウ素"
+        ]
+      ],
+      "caption": "状態と特徴で組み合わせる",
+      "after_segment": "13"
     }
   ]
 }

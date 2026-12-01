@@ -133,7 +133,7 @@
       "id": "09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、誤り、ビー、正しい、シー、誤り、ディー、正しいです。",
+      "say": "正解は3番。販売店の移転では、営業前に新店舗で登録を受け、旧店舗の廃止後に廃止届を出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは誤、店舗所在地が変わる場合は変更届だけでは足りない、ビーは正、新しい店舗で業務を始める前に新規登録を受ける、シーは誤、移転に必要なのは書換え交付でなく新店舗の登録である、ディーは正、旧店舗の廃止後は30日以内に廃止届を出す。",
+      "say": "3番はビーとディーが正しい組合せです。登録は店舗ごとです。エーの所在地の変更届とシーの登録票の書換えだけでは、新店舗で営業できません。ビーの板橋区の新店舗の登録が必要です。ディーの中央区の旧店舗の廃止届は廃止から30日以内に提出します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは誤、店舗所在地が変わる場合は変更届だけでは足りない、ビーは正、新しい店舗で業務を始める前に新規登録を受ける。",
+      "say": "1番は所在地の変更届を正しいとし、新規登録を誤りとしています。新しい場所で営業するには、その店舗の登録を受けます。",
       "transform_codes": [
         "label",
         "format",
@@ -169,7 +169,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーは誤、店舗所在地が変わる場合は変更届だけでは足りない、ビーは正、新しい店舗で業務を始める前に新規登録を受ける、ディーは正、旧店舗の廃止後は30日以内に廃止届を出す。",
+      "say": "2番は変更届を正しいとし、新規登録と廃止届を誤りとしています。新規登録と旧店舗の廃止届が必要です。",
       "transform_codes": [
         "label",
         "format",
@@ -182,7 +182,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーは正、新しい店舗で業務を始める前に新規登録を受ける、シーは誤、移転に必要なのは書換え交付でなく新店舗の登録である、ディーは正、旧店舗の廃止後は30日以内に廃止届を出す。",
+      "say": "4番では、新規登録と旧店舗廃止の届出が不要で、登録票を書き換えると判定しています。別の場所に移る場合は、その新しい店舗で登録を受けます。",
       "transform_codes": [
         "label",
         "format",
@@ -195,7 +195,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "店舗の移転と廃止は、エー、誤り、ビー、正しい、シー、誤り、ディー、正しいがこの問での判断です。",
+      "say": "新店舗は営業前に登録、旧店舗は廃止してから30日以内に届出です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,17 +207,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤 ／ ｄ：正",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤 ／ ｄ：正",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤 ／ ｄ：誤",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：誤 ／ ｄ：誤",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "3",
@@ -225,15 +225,15 @@
       "judgement_span": "ａ：誤 ／ ｂ：正 ／ ｃ：誤 ／ ｄ：正",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正 ／ ｄ：誤",
-      "error_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正 ／ ｄ：誤",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "13"
     }
   ],
   "symbols": [
@@ -330,6 +330,24 @@
     {
       "claim": "エーは誤、店舗所在地が変わる場合は変更届だけでは足りない、ビーは正、新しい店舗で業務を始める前に新規登録を受ける、シーは誤、移転に必要なのは書換え交付でなく新店舗の登録である、ディーは正、旧店舗の廃止後は30日以内に廃止届を出す",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "販売店舗を移転する手続",
+      "rows": [
+        [
+          "新店舗",
+          "営業開始前に新規登録"
+        ],
+        [
+          "旧店舗",
+          "廃止後30日以内に廃止届"
+        ]
+      ],
+      "caption": "登録は店舗ごと",
+      "after_segment": "10"
     }
   ]
 }

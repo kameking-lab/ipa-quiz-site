@@ -133,7 +133,7 @@
       "id": "09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ピーエイチ11です。",
+      "say": "正解は4番。電離したアンモニアから生じる水酸化物イオンの濃度を先に求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "電離度を掛けて得る水酸化物イオン濃度は0.0010モル毎リットルで、ピーエイチは11です。",
+      "say": "4番はピーエイチ11です。アンモニアの濃度0.040モル毎リットルに、電離した割合0.025を掛けます。水酸化物イオンの濃度は0.0010モル毎リットル、つまり10のマイナス3乗です。ピーオーエイチは3。25度ではピーエイチとピーオーエイチの和が14なので、14引く3で11です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ピーエイチ10なら水酸化物イオン濃度は0.00010モル毎リットルで、電離量の計算値より小さくなります。",
+      "say": "3番のピーエイチ10ではピーオーエイチは4で、求めた水酸化物イオンの濃度より10分の1になります。",
       "transform_codes": [
         "label",
         "format",
@@ -169,7 +169,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。3はピーオーエイチであり、ピーエイチは14マイナス3イコール11となります。",
+      "say": "1番の3は、水酸化物イオンの濃度から得たピーオーエイチの値です。質問はピーエイチなので、14からその3を引きます。",
       "transform_codes": [
         "label",
         "format",
@@ -182,7 +182,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ピーエイチ4は酸性で、アンモニア水の塩基性と一致しません。",
+      "say": "2番のピーエイチ4は酸性を表します。アンモニア水は水酸化物イオンを生じるので塩基性です。",
       "transform_codes": [
         "label",
         "format",
@@ -195,7 +195,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "電離度を掛けて得る水酸化物イオン濃度は0.0010モル毎リットルで、ピーエイチは11です。",
+      "say": "濃度に電離度を掛け、水酸化物イオンからピーオーエイチを求めて14から引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,25 +207,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ｐＨ ３",
-      "error_span": "ｐＨ ３",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ｐＨ ４",
-      "error_span": "ｐＨ ４",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｐＨ １０",
-      "error_span": "ｐＨ １０",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
@@ -233,7 +233,7 @@
       "judgement_span": "ｐＨ １１",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     }
   ],
   "symbols": [
@@ -281,6 +281,37 @@
       "literal": "mol/L",
       "meaning": "単位",
       "reading": "0.0010 モル毎リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "アンモニア水のpH",
+      "rows": [
+        [
+          "OH⁻の濃度",
+          "0.040 × 0.025 = 0.0010 mol/L"
+        ],
+        [
+          "pOH",
+          "3"
+        ],
+        [
+          "pH",
+          "14 − 3 = 11"
+        ]
+      ],
+      "caption": "25 ℃で pH と pOH の和は14",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "0.040 mol/L",
+        "電離度 0.025",
+        "25 ℃",
+        "0.0010 mol/L",
+        "pOH 3",
+        "pH 11"
+      ]
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。19.6キログラムです。",
+      "say": "正解は3番。反応式の前後で硫黄原子を数えると、硫黄と硫酸のモル数は1対1になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "原子数の対応は1対1なので、硫黄の質量にモル質量比98割る32を掛ける。",
+      "say": "3番は19.6キログラムです。最初の硫黄原子1個が、最後には硫酸の式1個に入ります。硫黄のモル質量は32グラム、硫酸のモル質量は水素2、硫黄32、酸素64を足して98グラムです。同じモル数で質量は98割る32倍になるので、6.4キログラムにこの比を掛けると19.6キログラムです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。生成物の質量には水素と酸素の寄与も加わる。",
+      "say": "1番の6.4キログラムは、出発時の硫黄だけの重さです。硫酸には酸素と水素の質量も含まれます。",
       "transform_codes": [
         "label",
         "format",
@@ -169,7 +169,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。硫黄原子と硫酸の物質量は1対1であり、途中式の係数から生成量を半分にしません。",
+      "say": "2番の9.8キログラムは求めた量の半分です。途中の反応式に付く2は硫黄原子を半分に減らしません。",
       "transform_codes": [
         "label",
         "format",
@@ -182,7 +182,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。途中式の係数2は同一化学式の比であり、硫黄1モルから硫酸2モルにはならない。",
+      "say": "4番の39.2キログラムは求めた量の2倍です。途中の係数が2でも、硫黄原子1個からできる硫酸の式の数は1個です。",
       "transform_codes": [
         "label",
         "format",
@@ -195,7 +195,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "原子数の対応は1対1なので、硫黄の質量にモル質量比98割る32を掛ける。",
+      "say": "同じモル数で質量がどう変わるかを、硫黄32と硫酸98のモル質量の比で計算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,17 +207,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "６．４ ｋｇ",
-      "error_span": "６．４ ｋｇ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "９．８ ｋｇ",
-      "error_span": "９．８ ｋｇ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "3",
@@ -225,15 +225,15 @@
       "judgement_span": "１９．６ ｋｇ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３９．２ ｋｇ",
-      "error_span": "３９．２ ｋｇ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
     }
   ],
   "symbols": [
@@ -311,6 +311,35 @@
       "literal": "mol",
       "meaning": "単位",
       "reading": "モル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "硫黄原子を追って硫酸の質量を求める",
+      "rows": [
+        [
+          "物質量の比",
+          "硫黄：硫酸は1：1"
+        ],
+        [
+          "モル質量",
+          "硫黄32 g/mol、硫酸98 g/mol"
+        ],
+        [
+          "硫酸の質量",
+          "6.4 × 98 ÷ 32 = 19.6 kg"
+        ]
+      ],
+      "caption": "硫黄原子は反応の前後に1個ずつ",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "6.4 kg",
+        "32 g/mol",
+        "98 g/mol",
+        "19.6 kg"
+      ]
     }
   ]
 }

@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。物質ビーです。",
+      "say": "正解は2番。ビーのニコチンが、四つの中で毒物に指定されています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ニコチンは毒物に指定されています。",
+      "say": "2番の物質ビーです。空気に触れると褐色に変わる無色の油状液体はニコチンで、法令の指定は毒物です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ベタナフトールは毒物の指定品目ではない。",
+      "say": "1番の物質エーはベタナフトールです。エタノールに溶けやすい固体で、毒物指定ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -182,7 +182,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。重クロム酸アンモニウムは劇物です。",
+      "say": "3番の物質シーは重クロム酸アンモニウムです。強い酸化剤ですが、問われた法令の区分は劇物です。",
       "transform_codes": [
         "label",
         "format",
@@ -195,7 +195,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。五塩化アンチモンは劇物です。",
+      "say": "4番の物質ディーは五塩化アンチモンです。水で分解する性質があり、区分は劇物です。",
       "transform_codes": [
         "label",
         "format",
@@ -208,7 +208,7 @@
       "id": "15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ニコチンは毒物に指定されています。",
+      "say": "物質名を先に照合し、四つのうちニコチンが毒物と決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,9 +220,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "物質Ａ",
-      "error_span": "物質Ａ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "2",
@@ -230,23 +230,23 @@
       "judgement_span": "物質Ｂ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "物質Ｃ",
-      "error_span": "物質Ｃ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "物質Ｄ",
-      "error_span": "物質Ｄ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14"
     }
   ],
   "symbols": [
@@ -286,6 +286,28 @@
       "id": "table-2",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "毒物に指定される物質",
+      "rows": [
+        [
+          "B ニコチン",
+          "毒物"
+        ],
+        [
+          "C 重クロム酸アンモニウム",
+          "劇物"
+        ],
+        [
+          "D 五塩化アンチモン",
+          "劇物"
+        ]
+      ],
+      "caption": "AからDの物質名と法令上の区分を結ぶ",
+      "after_segment": "11"
     }
   ]
 }

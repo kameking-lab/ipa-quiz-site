@@ -119,7 +119,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ディーです。",
+      "say": "正解は2番。設問の量を車両で運ぶ場合は、運転時間による交替要員の規定と書面の備付けが当てはまります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは2日を平均して1日9時間を超える場合は交替運転者を同乗させる、ディーは物質名・成分・含量と事故時の応急措置を書面で備える。",
+      "say": "2番はエーとディーです。エーの基準は、始業から48時間で平均した1日の運転が9時間を超えるときに、交替する人を同乗させるものです。ディーの事故対応などを記した書面も車両に備えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -142,7 +142,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーは2日を平均して1日9時間を超える場合は交替運転者を同乗させる、ビーは文字は、劇、でなく、毒、である、シーは保護具は乗員が一人でも2人分以上を備える、ディーは物質名・成分・含量と事故時の応急措置を書面で備える。",
+      "say": "3番は標識に劇と書くことと、保護具を1人分だけ備えることです。標識の文字は毒で、保護具は乗員が1人でも2人分以上です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エーは2日を平均して1日9時間を超える場合は交替運転者を同乗させる、シーは保護具は乗員が一人でも2人分以上を備える。",
+      "say": "4番の書面の備付けは正しいですが、保護具1人分は基準を満たしません。",
       "transform_codes": [
         "label",
         "format",
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビーは文字は、劇、でなく、毒、である、ディーは物質名・成分・含量と事故時の応急措置を書面で備える。",
+      "say": "1番の交替運転者の記述は合っています。前後の標識に劇と表示する記述は、指定された文字が違います。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "車両による運搬は、エー、ディーがこの問での判断です。",
+      "say": "この運搬条件では、運転時間、毒の標識、2人分以上の保護具、書面の四つを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,9 +193,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
-      "error_span": "ａ、ｂ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "2",
@@ -203,23 +203,23 @@
       "judgement_span": "ａ、ｄ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
-      "error_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
-      "error_span": "ｃ、ｄ",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "11"
     }
   ],
   "symbols": [
@@ -281,6 +281,36 @@
     {
       "claim": "エーは2日を平均して1日9時間を超える場合は交替運転者を同乗させる、ディーは物質名・成分・含量と事故時の応急措置を書面で備える",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    },
+    {
+      "claim": "運搬方法の基準",
+      "source": "https://laws.e-gov.go.jp/law/330CO0000000261"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "劇物の車両運搬で確認する事項",
+      "rows": [
+        [
+          "運転",
+          "2日平均で1日9時間を超えれば交替要員"
+        ],
+        [
+          "標識",
+          "前後に「毒」"
+        ],
+        [
+          "保護具",
+          "2人分以上"
+        ],
+        [
+          "書面",
+          "名称・成分と含量・事故時の応急措置"
+        ]
+      ],
+      "caption": "この設問の運搬条件",
+      "after_segment": "09"
     }
   ]
 }

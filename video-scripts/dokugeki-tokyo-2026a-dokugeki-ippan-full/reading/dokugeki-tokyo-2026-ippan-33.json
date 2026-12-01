@@ -139,7 +139,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。シーエイチ3、シーエイチ3が枝に付いたシーエイチ、シーエイチ2、オーエイチの順に結合した式です。",
+      "say": "正解は3番。ヒドロキシ基の付く炭素を1番と数えると、次の炭素にメチル基の枝がある構造です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "末端にヒドロキシ基をもち、2位にメチル基をもつ。",
+      "say": "3番は、端にヒドロキシ基のある炭素3個の鎖で、端から2番目にメチル基が枝分かれしています。1プロパノールは、炭素3個の鎖の1番にヒドロキシ基があるという意味です。その2番にメチル基が付くので、名前の条件に合います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。メチル基の枝がない1、ブタノールの構造です。",
+      "say": "1番は、炭素が枝分かれせず4個並び、端にヒドロキシ基が付いています。これは1ブタノールです。",
       "transform_codes": [
         "label",
         "format",
@@ -175,7 +175,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ヒドロキシ基が内部の炭素にある2、ブタノールです。",
+      "say": "2番も炭素4個の鎖です。ヒドロキシ基は端から2番目に付くので、2ブタノールです。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +188,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ヒドロキシ基の付く炭素にメチル基が三つ結合した2、メチル、2、プロパノールです。",
+      "say": "4番は、真ん中の炭素にメチル基が三つ付いています。ヒドロキシ基も真ん中の炭素にあるので、2メチル2プロパノールです。",
       "transform_codes": [
         "label",
         "format",
@@ -201,7 +201,7 @@
       "id": "15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "末端にヒドロキシ基をもち、2位にメチル基をもつ。",
+      "say": "ヒドロキシ基の位置は1番、メチル基の枝は2番。炭素3個の主鎖を探します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,17 +213,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "CH₃–CH₂–CH₂–CH₂–OH",
-      "error_span": "CH₃–CH₂–CH₂–CH₂–OH",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "CH₃–CH₂–CH(OH)–CH₃",
-      "error_span": "CH₃–CH₂–CH(OH)–CH₃",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
     },
     {
       "choice_label": "3",
@@ -231,15 +231,15 @@
       "judgement_span": "CH₃–CH(CH₃)–CH₂–OH",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(CH₃)₃C–OH",
-      "error_span": "(CH₃)₃C–OH",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14"
     }
   ],
   "symbols": [
@@ -280,5 +280,30 @@
       "kind": "formula",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "figure_marks",
+      "title": "2-メチル-1-プロパノールの構造",
+      "rows": [
+        [
+          "主鎖",
+          "炭素3個"
+        ],
+        [
+          "1番炭素",
+          "ヒドロキシ基が付く"
+        ],
+        [
+          "2番炭素",
+          "メチル基が枝分かれ"
+        ]
+      ],
+      "caption": "ヒドロキシ基の側から数える",
+      "after_segment": "11"
+    }
+  ],
+  "imageUrls": [
+    "/questions/dokugeki-tokyo/2026/33.webp"
   ]
 }

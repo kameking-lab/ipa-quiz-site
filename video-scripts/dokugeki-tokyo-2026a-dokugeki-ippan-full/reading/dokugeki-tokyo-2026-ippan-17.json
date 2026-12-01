@@ -185,7 +185,7 @@
       "id": "13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。30パーセント硝酸水溶液の輸入を行う前に、輸入品目の登録の変更を受けなければならない。",
+      "say": "正解は2番。新たに濃度30パーセントの水溶液を輸入するには、先に輸入品目の変更登録を受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "製剤の輸入を始める前に輸入品目の変更登録を受ける。",
+      "say": "2番は、輸入前に変更登録を受ける手続です。登録済みの品目は硝酸の原体だけです。今回の水溶液を加えるなら、その製剤も登録に入ってから輸入します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -208,7 +208,7 @@
       "id": "15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。原体の登録だけでは、対象の製剤の追加はできません。",
+      "say": "1番は原体が登録済みなら手続不要としています。登録品目の追加が必要です。",
       "transform_codes": [
         "label",
         "format",
@@ -221,7 +221,7 @@
       "id": "16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。変更届の提出とは異なり、事前に変更登録を受ける手続です。",
+      "say": "3番は輸入の前という時期は合っています。必要なのは変更届の提出で済ませることではなく、変更登録を受けることです。",
       "transform_codes": [
         "label",
         "format",
@@ -234,7 +234,7 @@
       "id": "17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。輸入後30日以内の届出では事前の変更登録の要件を満たさない。",
+      "say": "4番は輸入後30日以内の変更届です。品目を追加する場合は、輸入より前に変更登録を終えます。",
       "transform_codes": [
         "label",
         "format",
@@ -247,7 +247,7 @@
       "id": "18",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "製剤の輸入を始める前に輸入品目の変更登録を受ける。",
+      "say": "問われた輸入品目の追加は、輸入前に変更登録を受ける手続です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -259,9 +259,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "原体である硝酸の輸入の登録を受けているため、法的手続は要しない。",
-      "error_span": "原体である硝酸の輸入の登録を受けているため、法的手続は要しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15"
     },
     {
       "choice_label": "2",
@@ -269,23 +269,23 @@
       "judgement_span": "３０％硝酸水溶液の輸入を行う前に、輸入品目の登録の変更を受けなければならない。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "３０％硝酸水溶液の輸入を行う前に、輸入品目の登録を変更する旨の変更届を提出しなければならない。",
-      "error_span": "３０％硝酸水溶液の輸入を行う前に、輸入品目の登録を変更する旨の変更届を提出しなければならない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "16"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３０％硝酸水溶液の輸入を行った後、３０日以内に輸入品目の登録を変更した旨の変更届を提出しなければならない。",
-      "error_span": "３０％硝酸水溶液の輸入を行った後、３０日以内に輸入品目の登録を変更した旨の変更届を提出しなければならない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "17"
     }
   ],
   "symbols": [
@@ -337,6 +337,29 @@
     {
       "claim": "製剤の輸入を始める前に輸入品目の変更登録を受ける",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "輸入品目を追加する順序",
+      "rows": [
+        [
+          "現在",
+          "原体の硝酸のみ登録"
+        ],
+        [
+          "輸入前",
+          "品目の変更登録を受ける"
+        ],
+        [
+          "登録後",
+          "追加した水溶液を輸入"
+        ]
+      ],
+      "caption": "原体のみの登録に水溶液を加える",
+      "progressive": true,
+      "after_segment": "14"
     }
   ]
 }

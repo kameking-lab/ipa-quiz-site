@@ -133,7 +133,7 @@
       "id": "09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0.10モル毎リットルです。",
+      "say": "正解は2番。水酸化ナトリウムのグラム数をモルに直し、溶液のリットル数で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "0.0300モルを0.300リットルで割り0.10モル毎リットルとなります。",
+      "say": "2番は0.10モル毎リットルです。水酸化ナトリウムのモル質量は23足す16足す1で、1モル当たり40グラムです。1.20グラムを40で割ると0.0300モルです。300ミリリットルは0.300リットルなので、0.0300を0.300で割ると0.10です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。0.030は含まれる物質量の値であり、体積0.300リットルで割る必要があります。",
+      "say": "1番の0.030は、水酸化ナトリウムの物質量です。濃度にするには、溶液0.300リットルで割ります。",
       "transform_codes": [
         "label",
         "format",
@@ -169,7 +169,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。0.33モル毎リットルでは0.300リットル中に約0.10モルとなり、条件より大きくなります。",
+      "say": "3番の0.33モル毎リットルなら、0.300リットルに約0.10モル含まれます。実際に溶かした0.0300モルより大きい値です。",
       "transform_codes": [
         "label",
         "format",
@@ -182,7 +182,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。1.0モル毎リットルならエヌエーオーエイチは0.300モル必要であり、実際の10倍です。",
+      "say": "4番の1.0モル毎リットルなら0.300リットルに0.300モル必要で、用いた量の10倍です。",
       "transform_codes": [
         "label",
         "format",
@@ -195,7 +195,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "0.0300モルを0.300リットルで割り0.10モル毎リットルとなります。",
+      "say": "モル濃度の分子は溶質のモル数、分母は溶液全体のリットル数です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,9 +207,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "０．０３０ mol/Ｌ",
-      "error_span": "０．０３０ mol/Ｌ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
@@ -217,23 +217,23 @@
       "judgement_span": "０．１０ mol/Ｌ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "０．３３ mol/Ｌ",
-      "error_span": "０．３３ mol/Ｌ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１．０ mol/Ｌ",
-      "error_span": "１．０ mol/Ｌ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "13"
     }
   ],
   "symbols": [
@@ -301,6 +301,36 @@
       "literal": "NaOH",
       "meaning": "アルファベットの表記",
       "reading": "エヌエーオーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "水酸化ナトリウムのモル濃度",
+      "rows": [
+        [
+          "モル質量",
+          "23 + 16 + 1 = 40 g/mol"
+        ],
+        [
+          "物質量",
+          "1.20 ÷ 40 = 0.0300 mol"
+        ],
+        [
+          "モル濃度",
+          "0.0300 ÷ 0.300 = 0.10 mol/L"
+        ]
+      ],
+      "caption": "質量と体積を先に換算",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "1.20 g",
+        "300 mL",
+        "40 g/mol",
+        "0.0300 mol",
+        "0.10 mol/L"
+      ]
     }
   ]
 }

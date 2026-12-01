@@ -133,7 +133,7 @@
       "id": "09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。45グラムです。",
+      "say": "正解は2番。析出するのは、冷やす前に溶けていた量と、冷やした後に溶けていられる量の差です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "溶解度の差36グラムを水125グラムに換算すると45グラムが析出します。",
+      "say": "2番は45グラムです。60度では水100グラムに124グラム溶けるので、溶液224グラムに水100グラムが含まれます。280グラムの溶液なら水は125グラムです。冷やすと、水100グラム当たり溶ける量が124から88へ減り、差は36グラムです。125グラムの水に換算すると、36の1.25倍で45グラムです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水は125グラムあり、温度差による溶解量の減少は水100グラムにつき36グラムです。",
+      "say": "1番の20グラムでは、水100グラムで出る36グラムより少なくなります。この試料に含まれる水は125グラムなので、析出する量は36グラムより多くなります。",
       "transform_codes": [
         "label",
         "format",
@@ -169,7 +169,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。110グラムは20度で水125グラムに引き続き溶ける質量です。",
+      "say": "3番の110グラムは、冷却後も水125グラムに溶けている質量です。取り出された結晶の質量とは別です。",
       "transform_codes": [
         "label",
         "format",
@@ -182,7 +182,7 @@
       "id": "13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。155グラムは冷やす前に溶けていた溶質の全量です。",
+      "say": "4番の155グラムは、60度で水125グラムに溶けていた全量です。このうち110グラムは冷却後も溶けています。",
       "transform_codes": [
         "label",
         "format",
@@ -195,7 +195,7 @@
       "id": "14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "溶解度の差36グラムを水125グラムに換算すると45グラムが析出します。",
+      "say": "溶解度は水100グラムが基準です。この溶液に入っている水125グラムに換算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,9 +207,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２０ ｇ",
-      "error_span": "２０ ｇ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
@@ -217,23 +217,23 @@
       "judgement_span": "４５ ｇ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１１０ ｇ",
-      "error_span": "１１０ ｇ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１５５ ｇ",
-      "error_span": "１５５ ｇ",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "13"
     }
   ],
   "symbols": [
@@ -251,6 +251,42 @@
       "literal": "g",
       "meaning": "アルファベットの表記",
       "reading": "ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "硝酸ナトリウムの析出量",
+      "rows": [
+        [
+          "60 ℃の溶液224 g",
+          "水100 g ＋ 溶質124 g"
+        ],
+        [
+          "溶液280 g中の水",
+          "280 × 100 ÷ 224 = 125 g"
+        ],
+        [
+          "溶解度の差",
+          "124 − 88 = 36 g"
+        ],
+        [
+          "析出量",
+          "36 × 125 ÷ 100 = 45 g"
+        ]
+      ],
+      "caption": "溶液の質量から水の質量を求める",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "60 ℃",
+        "20 ℃",
+        "280 g",
+        "124 g",
+        "88 g",
+        "125 g",
+        "45 g"
+      ]
     }
   ]
 }
