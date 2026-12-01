@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。上向きに加速する荷物をつるロープの張力は千ニュートンです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "張力は、重力を支える分と、荷物を上向きに加速する分を足した力です。重力加速度9.8と上向きの加速度0.2を足し、その合計に質量100キログラムを掛けます。",
+      "say": "条件は質量百キログラム、上向きの加速度が毎秒毎秒零点二メートル、重力加速度が毎秒毎秒九点八メートルです。重さを支える分に、上に加速する分を加えます。加速度の九点八と零点二を足し、質量の百を掛けると千ニュートンです。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この条件での張力は1000ニュートンです。",
+      "say": "ロープは荷物の重さを支えた上で、さらに上に加速させる力を出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,14 +109,14 @@
       "verdict": "correct",
       "judgement_span": "ロープを使用して、質量100kgの荷物を加速度0.2m/s²で吊り上げる場合、重力加速度を9.8m/s²とすると、ロープの張力は1000Nとなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "ロープを使用して、質量100kgの荷物を加速度0.2m/s²で吊り上げる場合、重力加速度を9.8m/s²とすると、ロープの張力は1000Nとなる。",
-      "error_span": "ロープを使用して、質量100kgの荷物を加速度0.2m/s²で吊り上げる場合、重力加速度を9.8m/s²とすると、ロープの張力は1000Nとなる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -146,6 +146,29 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "calc",
+      "title": "ロープの張力",
+      "rows": [
+        [
+          "加速度を足す",
+          "9.8 + 0.2 = 10 m/s²"
+        ],
+        [
+          "質量を掛ける",
+          "100 kg × 10 m/s² = 1,000 N"
+        ]
+      ],
+      "pinned_numbers": [
+        "質量 100 kg",
+        "上向きの加速度 0.2 m/s²",
+        "重力加速度 9.8 m/s²"
+      ],
+      "progressive": true
     }
   ]
 }

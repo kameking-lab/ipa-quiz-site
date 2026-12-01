@@ -99,7 +99,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。溶接部の断面と、示された溶接記号は対応しています。",
       "transform_codes": [
         "label"
       ],
@@ -109,7 +109,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "図ビーは図エーの開先角度60度や溶接深さ16などに対応する記号です。実形の断面と記号で示す寸法を対応させて読み取ります。",
+      "say": "断面には、ブイ字の溝の深さ十六、底のすきま二、角度六十度が示されています。溶接記号では、基線の下のブイ字と数字がその形と寸法を伝えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -120,7 +120,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "実形の開先角度、深さ、底の間隔を、記号のそれぞれの寸法に対応させます。",
+      "say": "記号を解くには、溝の形、深さ、すきま、角度を断面と照らし合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,14 +131,14 @@
       "verdict": "correct",
       "judgement_span": "図Aに示す溶接部の実形を溶接記号で図示すると、図Bのようになる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "図Aに示す溶接部の実形を溶接記号で図示すると、図Bのようになる。",
-      "error_span": "図Aに示す溶接部の実形を溶接記号で図示すると、図Bのようになる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
     }
@@ -177,5 +177,29 @@
       "meaning": "角度の単位",
       "reading": "度"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "V形開先の断面と記号",
+      "rows": [
+        [
+          "深さ",
+          "16"
+        ],
+        [
+          "底のすきま",
+          "2"
+        ],
+        [
+          "開先角度",
+          "60°"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/plant-haikan-seizu1/plant-haikan-seizu1-2024-late-002.png"
   ]
 }

@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。軸流式ポンプです。",
+      "say": "正解はロ。主軸と同じ方向へ流すのは軸流式ポンプです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "軸流式では主軸に沿う流れとなり、主軸と同心の円筒面内を流れます。",
+      "say": "ロの軸流式では、羽根を回す軸に沿って流体が進みます。同じ軸を中心とする筒の形に沿って、先へ流れます。扇風機の風が軸と同じ向きに出るのと似ています。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。遠心式は主に半径方向へ流れが向かいます。",
+      "say": "イの遠心式では、流体は羽根車から円の外側へ向かいます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。斜流式では軸方向と半径方向の成分を持つ流れとなります。",
+      "say": "ハの斜流式では、軸に沿う成分と、外へ向かう成分の両方があります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。容積の変化を利用する方式で、設問の羽根車による分類ではありません。",
+      "say": "ニの容積式は、部屋の容積を変えて流体を押し出す方式です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "軸流式は、吐出しの流れを主軸に沿わせます。",
+      "say": "羽根車を出た流れの向きを、軸を基準に見ると方式を区別できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "軸流式ポンプ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -189,8 +189,29 @@
       "verdict": "incorrect",
       "judgement_span": "容積式ポンプ",
       "error_span": "容積式ポンプ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "羽根車から出る流れ",
+      "rows": [
+        [
+          "軸流式",
+          "主軸に沿う"
+        ],
+        [
+          "遠心式",
+          "軸から外へ向かう"
+        ],
+        [
+          "斜流式",
+          "軸方向と外向きの両方"
+        ]
+      ]
     }
   ]
 }

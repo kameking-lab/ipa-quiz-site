@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。エスティーピーエー24です。",
+      "say": "正解はロ。比較した鋼管で最も高温に対応するのは、エスティーピーエー二十四です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "本問で挙げる材料のうち高温用途に最も適するのはエスティーピーエー24です。合金鋼管の材料記号に着目します。",
+      "say": "ロのエスティーピーエー二十四は合金鋼鋼管の一種です。合金鋼は、鉄に別の元素を加えて性質を調整した鋼です。設問の比較では、高温で使うときの強さを持つこの材種を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。高温配管用の炭素鋼管ですが、本問ではエスティーピーエー24が選ばれます。",
+      "say": "ハのエスティーピーティー三百七十は、高温配管用の炭素鋼です。比較ではエスティーピーエー二十四がより高温に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。低温配管用の鋼管であり、本問の高温用途の選択ではありません。",
+      "say": "ニのエスティーピーエル三百八十は、低温でも粘りを保つ用途の鋼管です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "使用温度の判断には、鋼管の材料記号と用途を照らし合わせます。",
+      "say": "鋼管は、記号が表す材種と使用温度を対応させて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "correct",
       "judgement_span": "STPA24",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "STPL380",
       "error_span": "STPL380",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     }
   ],
@@ -200,6 +200,27 @@
       "literal": "STPL",
       "meaning": "アルファベットの記号・略称",
       "reading": "エスティーピーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "設問の鋼管と温度",
+      "rows": [
+        [
+          "STPA24",
+          "比較した中で最も高温向け"
+        ],
+        [
+          "STPT370",
+          "高温配管用炭素鋼鋼管"
+        ],
+        [
+          "STPL380",
+          "低温配管用鋼管"
+        ]
+      ]
     }
   ]
 }

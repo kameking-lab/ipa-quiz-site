@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「安全弁の設定圧力以上とする」という記述です。",
+      "say": "正解はハ。配管の設計圧力は、安全弁の設定圧力以上です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "保護される配管系の設計圧力は、安全弁の設定圧力以上にします。",
+      "say": "ハの設定圧力とは、安全弁が開き始めるように決めた圧力です。配管は、安全弁が開くまでの圧力に耐えられるように設計します。そのため設計圧力を設定圧力以上にします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。呼び圧力は機器を区分する呼称で、ここで比較する設定圧力とは役割が異なります。",
+      "say": "イの呼び圧力は、機器の種類を表す区分に使う名称です。安全弁が開く値は、設定圧力です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設計圧力の下限を判断する基準は、安全弁が作動する設定圧力です。",
+      "say": "安全弁を使う配管では、弁が開く圧力と設計圧力を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "verdict": "correct",
       "judgement_span": "安全弁の設定圧力以上とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -171,6 +171,23 @@
       "error_span": "安全弁の設定圧力未満とする。",
       "reason_mode": "omitted_trivial",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "安全弁と配管の圧力",
+      "rows": [
+        [
+          "安全弁",
+          "設定圧力に達すると作動"
+        ],
+        [
+          "配管の設計圧力",
+          "設定圧力以上"
+        ]
+      ]
     }
   ]
 }

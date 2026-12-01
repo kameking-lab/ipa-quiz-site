@@ -82,7 +82,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。両端を固定して熱を加えたときの応力の大きさは、示された式で表せます。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "式の対象は、熱で伸び縮みする弾性体を両端で拘束した場合です。縦弾性係数、線膨張係数、温度変化を掛けて熱応力を表します。問題文の剛体という表記は、公式問題のとおりです。",
+      "say": "材料は温度が上がると伸びようとします。両端の固定で伸びられず、内部に押し合う力が生じます。まず最終温度から初温度を引き、線膨張係数を掛けます。さらに、伸びにくさの尺度である縦弾性係数を掛けます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -100,7 +100,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "拘束された熱伸縮では、最終温度と初温度の差に応じて熱応力が生じます。",
+      "say": "完全に伸びを止めると、自由に伸びるはずの割合と材料の硬さで熱応力が決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,14 +111,14 @@
       "verdict": "correct",
       "judgement_span": "両端を固定した剛体に生じる熱応力σは、次式によって表される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "両端を固定した剛体に生じる熱応力σは、次式によって表される。",
-      "error_span": "両端を固定した剛体に生じる熱応力σは、次式によって表される。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     }
@@ -163,6 +163,34 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "calc",
+      "title": "両端を固定した部材の熱応力",
+      "rows": [
+        [
+          "温度の変化",
+          "t − t₀"
+        ],
+        [
+          "伸びの割合",
+          "α × (t − t₀)"
+        ],
+        [
+          "熱応力",
+          "E × α × (t − t₀)"
+        ]
+      ],
+      "pinned_numbers": [
+        "最終温度 t（℃）",
+        "初温度 t₀（℃）",
+        "縦弾性係数 E",
+        "線膨張係数 α"
+      ],
+      "progressive": true
     }
   ]
 }

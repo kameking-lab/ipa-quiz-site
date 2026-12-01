@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空欄エーは1。空欄ビーは35です。",
+      "say": "正解はイ。圧力が一メガパスカル、温度が三十五度の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "高圧ガス保安法第2条では、設問の圧縮ガスについてゲージ圧力1メガパスカル以上、温度基準35度としています。",
+      "say": "イは、圧力の境目を一メガパスカル、温度の基準を三十五度としています。ゲージ圧力とは、周りの大気圧をゼロとして測る圧力です。高圧ガス保安法では、常用の温度で現に圧力がその値以上か、三十五度でその値以上になるかを見ます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。圧力は対応しますが、温度は35度です。",
+      "say": "ロは圧力が一メガパスカルで、温度を十五度としています。法律に示される温度の基準は三十五度です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。温度は対応しますが、一般の圧縮ガスの圧力は1メガパスカルです。",
+      "say": "ハは温度が三十五度で、圧力を零点二メガパスカルとしています。設問の一般の圧縮ガスの圧力条件は一メガパスカル以上です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "空欄エーは圧力の1メガパスカル、空欄ビーは温度の35度です。",
+      "say": "一般の圧縮ガスの定義では、圧力一メガパスカル以上と、基準温度三十五度を対応させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "correct",
       "judgement_span": "A：1　B：35",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：1　B：15",
       "error_span": "A：1　B：15",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -201,6 +201,27 @@
     {
       "claim": "圧縮ガスの定義の圧力と温度",
       "source": "https://laws.e-gov.go.jp/law/326AC0000000204"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "高圧ガス保安法の圧縮ガスの条件",
+      "rows": [
+        [
+          "圧力",
+          "ゲージ圧力1 MPa以上"
+        ],
+        [
+          "判定する温度",
+          "常用の温度または35℃"
+        ],
+        [
+          "範囲",
+          "圧縮アセチレンガスを除く"
+        ]
+      ]
     }
   ]
 }

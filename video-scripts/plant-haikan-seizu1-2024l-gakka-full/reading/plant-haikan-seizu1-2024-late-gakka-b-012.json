@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。バイメタル式です。",
+      "say": "正解はハ。蒸気と復水の温度差を使うのはバイメタル式です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "バイメタルは温度による伸び方が異なる二種類の金属を合わせたもので、温度変化で曲がって弁を動かします。",
+      "say": "ハのバイメタルは、温度による伸び方が違う二種類の金属を重ねたものです。温度が変わると、伸び方の差で曲がります。この動きで弁を開閉し、蒸気から水に戻ったドレンを排出します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。浮力などを利用する機械式で、温度変化を直接使う方式ではありません。",
+      "say": "イのフロート式では、たまった復水で浮きが持ち上がり、弁を開きます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。バケットの浮沈を利用する機械式です。",
+      "say": "ロのバケット式では、容器の浮き沈みを使って弁を動かします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。オリフィスの絞りを利用する方式です。",
+      "say": "ニのオリフィス式は小さな穴で流れを絞り、復水を通します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度そのものを作動に使うのはバイメタル式です。",
+      "say": "バイメタル式は、温度の変化を金属の曲がりに変えて弁を動かします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "フロート式",
       "error_span": "フロート式",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "correct",
       "judgement_span": "バイメタル式",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -191,6 +191,27 @@
       "error_span": "オリフィス式",
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "蒸気トラップの方式",
+      "rows": [
+        [
+          "バイメタル式",
+          "温度による金属の曲がり"
+        ],
+        [
+          "フロート式・バケット式",
+          "浮力"
+        ],
+        [
+          "オリフィス式",
+          "小さな絞り穴"
+        ]
+      ]
     }
   ]
 }

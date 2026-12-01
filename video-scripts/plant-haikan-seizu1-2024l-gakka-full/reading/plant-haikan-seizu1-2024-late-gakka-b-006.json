@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「多管円筒型熱交換器に比べて据え付け面積が小さい」という記述です。",
+      "say": "正解はハ。空冷式の方が据付け面積が小さいという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "空冷式は空気側の伝熱面積や通風空間を要し、据付け面積が小さいとする説明は誤りです。",
+      "say": "ハは、空冷式熱交換器の面積が小さいとしています。空気は水ほど熱を受け取りやすくないため、空気に触れる広い面と風を通す場所が要ります。その分、設置には面積が必要です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。空気を送って管内流体から熱を取り去る方式です。",
+      "say": "イの強制通風は、ファンで管の外側に空気を送り、管内の流体から熱を取ることです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。空気側の伝熱面積を広げるため外面にフィンを設けます。",
+      "say": "ロのフィンは管の外側に付ける薄い板です。空気に触れる面積を増やして熱を逃がします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。冷却水の使用を抑えられるため、水不足の地域に適します。",
+      "say": "ニの工業用水が不足する地域では、冷却水をあまり使わない空冷式が役立ちます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "冷却に水を使わない分、送風や伝熱に必要な空間を確保します。",
+      "say": "空冷式は冷却水を節約でき、代わりに空気を通す場所を取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "空気を強制通風させて伝熱管内部の流体を冷却する。",
-      "error_span": "空気を強制通風させて伝熱管内部の流体を冷却する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,25 +172,42 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "通常、伝熱管外面にフィンを付ける。",
-      "error_span": "通常、伝熱管外面にフィンを付ける。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "多管円筒型熱交換器に比べて据え付け面積が小さい。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "多管円筒型熱交換器に比べて据え付け面積が小さい。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "工業用水の不足している地域でのプラントに適する。",
-      "error_span": "工業用水の不足している地域でのプラントに適する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "空冷式熱交換器の特徴",
+      "rows": [
+        [
+          "長所",
+          "冷却水を節約できる"
+        ],
+        [
+          "必要な空間",
+          "空気に触れる面と風の通り道"
+        ]
+      ]
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。「グラスウールは、ロックウールよりも熱間収縮温度が高い」という記述です。",
+      "say": "正解はニ。グラスウールの方が高温で縮みにくいとする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "本問では熱間収縮温度の大小関係が逆です。",
+      "say": "ニは、グラスウールの熱間収縮温度がロックウールより高いという説明です。熱間収縮は、加熱で材料が縮むことです。この比較では、ロックウールの方が高い温度まで形を保ちます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -127,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。けい酸カルシウム保温材を多孔質系とする説明は適切です。",
+      "say": "イの多孔質とは、細かな穴が多く、そこに空気を含む形のことです。けい酸カルシウム保温材はこの形です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ロックウールは蒸気管などの保温用途に用いられます。",
+      "say": "ロのロックウールは、鉱物から作る繊維です。蒸気管などを保温するのに使います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。発泡によって形状に合わせた施工が可能です。",
+      "say": "ハのウレタンフォームは、液を入れたり吹き付けたりした場所で発泡し、その形に合わせられます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ロックウールのほうが高温側の用途に対応します。",
+      "say": "保温材は、熱を逃がしにくいだけでなく、その温度で縮みにくいものを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,23 +167,23 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "けい酸カルシウム保温材は、多孔質系である。",
-      "error_span": "けい酸カルシウム保温材は、多孔質系である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ロックウール保温材は、蒸気管などの保温材として使用される。",
-      "error_span": "ロックウール保温材は、蒸気管などの保温材として使用される。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ウレタンフォームは、注入や吹き付けにより任意の形状に発泡できる。",
-      "error_span": "ウレタンフォームは、注入や吹き付けにより任意の形状に発泡できる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
     },
@@ -191,8 +191,8 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "グラスウールは、ロックウールよりも熱間収縮温度が高い。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "グラスウールは、ロックウールよりも熱間収縮温度が高い。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
   ],
@@ -201,6 +201,27 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "保温・保冷材の特徴",
+      "rows": [
+        [
+          "けい酸カルシウム",
+          "細かな穴を含む"
+        ],
+        [
+          "ロックウール",
+          "蒸気管などの保温"
+        ],
+        [
+          "ウレタンフォーム",
+          "発泡してすきまを埋める"
+        ]
+      ]
     }
   ]
 }

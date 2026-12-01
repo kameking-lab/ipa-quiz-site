@@ -78,7 +78,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。線が重なった場合は中心線が優先です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "中心線は、図形や穴の中心の位置を表すために使います。重心線と重なるときは中心線を優先します。",
+      "say": "中心線は、穴や円などの中心を通る線です。重心線は、重さがつり合う位置を示します。同じ所に重なる場合、製図では中心線を描く決まりです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "線が重なったら、図形の中心を伝える線を残します。",
+      "say": "中心線と重心線を一緒に描けないときは、中心線を残します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,7 +106,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
-      "error_span": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "07-reason"
     },
@@ -114,8 +114,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "図形を描く場合、中心線と重心線とが重なるときには、重心線を優先し、中心線を省略する。",
+      "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
   ],
@@ -129,6 +129,23 @@
       "literal": "×",
       "meaning": "真偽法の公式選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "製図で2種類の線が重なるとき",
+      "rows": [
+        [
+          "中心線",
+          "穴や円などの中心を通る線、優先"
+        ],
+        [
+          "重心線",
+          "重さがつり合う位置を示す線"
+        ]
+      ]
     }
   ]
 }

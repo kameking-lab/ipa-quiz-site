@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「ピストン速度を適正に保つために、回転数を低くする減速装置を必要とする場合が多い」という記述です。",
+      "say": "正解はロ。往復動圧縮機では、ピストンの速さを抑えるために減速することがあります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ピストン速度を過大にしないよう回転数を下げることがあり、適切な説明です。",
+      "say": "ロの減速装置は、動力の回転を落としてピストンを適度な速さで動かします。ピストンは筒の中で行ったり来たりして気体を押します。速すぎると部品の負担が増えるので、回転数を合わせる必要があります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。往復動による吐出には脈動が生じるため、説明は適切ではありません。",
+      "say": "イは、気体が連続で出るとしています。往復動では押すときに気体が出るため、流量が脈打ちます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。方式によって潤滑油の混入が問題になるため、一律にほとんどないとはいえません。",
+      "say": "ハは、気体に潤滑油がほとんど混ざらないとしています。油を使う方式では、気体に油が混ざることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。吐出側の締切りは圧力上昇を招き、安全装置が必要です。",
+      "say": "ニは、出口を閉じても安全装置が要らないとしています。気体を押し続ければ圧力が上がるため、過圧を防ぐ必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "往復動式ではピストン速度と吐出側の圧力上昇に注意します。",
+      "say": "ピストンを往復させる速さを決めるため、動力側の回転数を調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "correct",
       "judgement_span": "ピストン速度を適正に保つために、回転数を低くする減速装置を必要とする場合が多い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -189,8 +189,29 @@
       "verdict": "incorrect",
       "judgement_span": "風量により風圧は著しく変化するが、吐出側を締め切っても圧力上昇にはある限度があり、安全装置を必要としない。",
       "error_span": "風量により風圧は著しく変化するが、吐出側を締め切っても圧力上昇にはある限度があり、安全装置を必要としない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "往復動圧縮機の特徴",
+      "rows": [
+        [
+          "ピストン速度",
+          "必要に応じて減速"
+        ],
+        [
+          "出る気体",
+          "押す動きに合わせて脈動"
+        ],
+        [
+          "出口の閉塞",
+          "圧力上昇への対策が必要"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「流体に脈動がある場合でも誤差を生じない」という記述です。",
+      "say": "正解はハ。流れに脈動があっても誤差が出ないという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "流れに脈動があると差圧測定に影響し、誤差の原因になります。",
+      "say": "ハの脈動は、流れの強さが時間とともに上下することです。オリフィス式では、穴の開いた板の前後で圧力を測り、その差から流量を求めます。流れが大きく変動すると、測る圧力差にも影響します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。流れを整えるため、前後の直管長を確保します。",
+      "say": "イの前後の直管は、曲がりなどで生じた流れの乱れを小さくします。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。絞り穴径を変更すると差圧と流量の関係が変わり、測定範囲を変更できます。",
+      "say": "ロの絞り穴の径を変えると、同じ流量でも圧力差が変わり、測定範囲を変えられます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。差圧を利用する方式で、液体・気体の測定に用います。",
+      "say": "ニの液体と気体は、どちらも絞りの前後に圧力差を作るので測定に使えます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流れの脈動は、流量を推定するための差圧を変動させます。",
+      "say": "測定に使う圧力差を安定させるには、流れの乱れを抑えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "前後に直管長を必要とする。",
-      "error_span": "前後に直管長を必要とする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,25 +172,47 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "測定範囲の変更は、絞り穴径を変更することで可能である。",
-      "error_span": "測定範囲の変更は、絞り穴径を変更することで可能である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "流体に脈動がある場合でも誤差を生じない。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "流体に脈動がある場合でも誤差を生じない。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "液体や気体の測定ができる。",
-      "error_span": "液体や気体の測定ができる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "オリフィスで流量を測る",
+      "rows": [
+        [
+          "流れを整える",
+          "前後に直管を確保"
+        ],
+        [
+          "絞り穴",
+          "圧力差を作る"
+        ],
+        [
+          "測定",
+          "圧力差から流量を求める"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

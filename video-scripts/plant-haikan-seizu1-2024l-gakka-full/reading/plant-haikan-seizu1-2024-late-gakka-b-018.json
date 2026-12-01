@@ -130,7 +130,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。管は真上で左右に分岐し、水平に向かい合う二方向に出口があります。",
+      "say": "正解はニ。左右対称に放出するニで、推力が最も小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは左右の出口が対称で、流体を双方に放出したときの反力が互いに打ち消し合います。",
+      "say": "ニの出口は左右で逆向きです。流体を片側へ出すと、管には反対向きの力がかかります。左右へ同じように出せば、二つの反対向きの力が打ち消し合います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "推力を抑えるポイントは、放出流の方向を対称にすることです。",
+      "say": "出口から押し出す向きが左右で対称だと、管を押す力が互いに打ち消し合います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "図のニ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -194,5 +194,25 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "compare",
+      "title": "出口の向きと管にかかる力",
+      "rows": [
+        [
+          "片側への放出",
+          "反対向きの力が残る"
+        ],
+        [
+          "左右対称の放出",
+          "反対向きの力が打ち消し合う"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/plant-haikan-seizu1/plant-haikan-seizu1-2024-late-043.png"
   ]
 }

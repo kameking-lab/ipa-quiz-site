@@ -132,7 +132,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。異なる平面で二回曲がった後に直管が続きます。",
+      "say": "正解はハ。異なる平面に曲がりが続くハが、最も長い直管を必要とします。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "異なる平面の二つの曲がりにより旋回などの流れの乱れが残りやすく、最も長い直管長が必要です。",
+      "say": "ハは、上流で管が曲がり、続けて違う平面へ曲がる形です。曲がりが続くと水の流れが回り込み、絞り板の前でも乱れが残ります。乱れが落ち着くまで長くまっすぐな管を通します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -150,7 +150,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "曲がりの向きが平面をまたぐと、乱れを整える直管がより長く必要です。",
+      "say": "絞り板の手前では、上流の曲がりで生じた流れの乱れを直管で抑えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "correct",
       "judgement_span": "図のハ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -208,5 +208,26 @@
       "meaning": "アルファベットの記号・略称",
       "reading": "エル"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "絞り板の手前の流れ",
+      "rows": [
+        [
+          "異なる平面で曲がる",
+          "流れの回り込みが残りやすい"
+        ],
+        [
+          "直管部を取る",
+          "流れが整うまでの距離を確保"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/plant-haikan-seizu1/plant-haikan-seizu1-2024-late-040.png"
   ]
 }

@@ -130,7 +130,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。立ち上がりが中央に一つあり、左端の斜線部は縦向き、右端の斜線部は横向きです。",
+      "say": "正解はイ。高さが一度変わり、端の向きも合うイです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "配管の途中で高さが一度変わり、左端が縦向き、右端が横向きになる組合せはイです。",
+      "say": "イでは、途中に高さが変わる部分があり、左端は縦向き、右端は横向きです。等角投影図は、平面図で重なって見える高さと奥行きも一枚に示します。管を端から順にたどり、曲がり方と高さを照らし合わせます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -148,7 +148,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平面図を立体に直すときは、折れ曲がりの位置と端部の向きを合わせます。",
+      "say": "平面図と等角投影図は、両端の向きだけでなく途中の曲がりも比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "図のイ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -194,5 +194,30 @@
       "audio_mode": "overview",
       "gist_note": null
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "配管の投影図を照合する",
+      "rows": [
+        [
+          "出発点",
+          "左端の管の向き"
+        ],
+        [
+          "途中",
+          "高さが何回変わるか"
+        ],
+        [
+          "終点",
+          "右端の管の向き"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/plant-haikan-seizu1/plant-haikan-seizu1-2024-late-028.png"
   ]
 }

@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。アンダカットです。",
+      "say": "正解はイ。溶接金属の端にできた溝はアンダカットです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "溶接止端に沿って母材などにできた溝をアンダカットと呼びます。",
+      "say": "イのアンダカットは、溶けて付いた金属と元の材料が出会う縁に残る溝です。この縁を止端といいます。そこがえぐれているかを見ると、溶接の奥の欠陥と見分けられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -127,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。溶込み不良は必要な深さまで溶け込んでいない欠陥です。",
+      "say": "ロの溶込み不良は、継ぎ目の奥まで金属が必要な深さで溶けなかった状態です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。低温割れは溶接後の比較的低い温度で生じる割れです。",
+      "say": "ハの低温割れは、溶接の後に温度が下がった段階で生じる割れです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。融合不良は接合すべき面が十分に融合していない欠陥です。",
+      "say": "ニの融合不良は、つながるはずの面が十分に溶け合わなかった欠陥です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アンダカットの目印は、ビードの端に沿ってできる溝です。",
+      "say": "溶接の欠陥は、どの場所にどんな形で現れるかから名前を判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "アンダカット",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -206,6 +206,31 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "溶接部に現れる欠陥",
+      "rows": [
+        [
+          "アンダカット",
+          "止端に溝が残る"
+        ],
+        [
+          "溶込み不良",
+          "十分な深さまで溶けない"
+        ],
+        [
+          "低温割れ",
+          "温度が下がった後の割れ"
+        ],
+        [
+          "融合不良",
+          "接合面が十分に溶け合わない"
+        ]
+      ]
     }
   ]
 }

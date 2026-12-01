@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。「気密試験は、耐圧試験の前に行う」という記述です。",
+      "say": "正解はロ。高圧ガス配管は耐圧試験を先に、気密試験を後に行います。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "気密試験は耐圧試験の後に行うため、順序が逆です。",
+      "say": "ロは、漏れを調べる気密試験を先にするという内容です。まず耐圧試験で、管が圧力に耐えられることを確かめます。その後、定めた圧力を保って気体が漏れないかを確認します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。試験に危険性のない気体を用いるという説明は適切です。",
+      "say": "イは、気体で耐圧試験をするときに空気など危険性のない気体を使う条件です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。本問の気密試験の保持と確認の説明は適切です。",
+      "say": "ハは、気密試験で定められた圧力を十分間以上保ち、その後に漏れを確認する条件です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。常用圧力以上の圧力で気密性を確認する説明は適切です。",
+      "say": "ニは、ふだん使う圧力以上で気密試験を行う条件です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高圧ガス配管では、耐圧性を確かめてから気密性を確認します。",
+      "say": "高圧ガス配管では、圧力に耐えることを確認してから、漏れを調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "耐圧試験に気体を使用するときは、空気又は危険性のない気体でなければならない。",
-      "error_span": "耐圧試験に気体を使用するときは、空気又は危険性のない気体でなければならない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,15 +172,15 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "気密試験は、耐圧試験の前に行う。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "気密試験は、耐圧試験の前に行う。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "気密試験では、規定圧力を10分間以上保持した後に漏洩の確認を行う。",
-      "error_span": "気密試験では、規定圧力を10分間以上保持した後に漏洩の確認を行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
@@ -188,9 +188,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "気密試験圧力は、常用の圧力以上とする。",
-      "error_span": "気密試験圧力は、常用の圧力以上とする。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "高圧ガス配管の試験順",
+      "rows": [
+        [
+          "1 耐圧試験",
+          "圧力で破損しないか"
+        ],
+        [
+          "2 気密試験",
+          "所定の圧力を保って漏れを確認"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

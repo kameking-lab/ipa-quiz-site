@@ -109,7 +109,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。非破壊検査です。",
+      "say": "正解はロ。原則として熱処理の前に済ませるのは非破壊検査です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "原則は、溶接と仕上げ、非破壊検査、補修などを終えてから熱処理を行うことです。ただし、材料の種類や寸法によっては、熱処理後に非破壊検査を行ってもよいとされています。",
+      "say": "ロの非破壊検査は、管を壊さずに溶接部の傷などを調べます。原則は、溶接と仕上げ、検査と必要な補修を終えてから、溶接後熱処理を行うことです。材料の種類や寸法によっては、熱処理の後で検査を行えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -127,7 +127,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "以上が、溶接後熱処理の手順での判断です。",
+      "say": "熱処理と非破壊検査の順番は、原則と材料による例外を合わせて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -146,7 +146,7 @@
       "verdict": "correct",
       "judgement_span": "非破壊検査",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
@@ -171,6 +171,24 @@
       "literal": "（ ）",
       "meaning": "穴埋めの同一語句",
       "reading": "空欄ア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "溶接後熱処理と非破壊検査",
+      "rows": [
+        [
+          "原則",
+          "非破壊検査と補修を終えてから熱処理"
+        ],
+        [
+          "例外",
+          "材料の種類や寸法によっては熱処理後に検査"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

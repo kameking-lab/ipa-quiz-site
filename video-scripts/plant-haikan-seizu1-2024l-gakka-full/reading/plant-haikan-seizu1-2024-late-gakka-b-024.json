@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。放射線透過試験です。",
+      "say": "正解はニ。溶接部の内側を調べるのは放射線透過試験です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "放射線の透過像から溶接部内部の欠陥を調べる方法です。",
+      "say": "ニの放射線透過試験では、配管の片側から放射線を当てます。向こう側に届く量が、傷や穴の部分と金属が詰まった部分で違います。その違いから、表面から見えない欠陥を調べられます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。主に表面・表面近傍の欠陥を検出する方法です。",
+      "say": "イの磁気探傷では、傷の近くで漏れる磁気を利用し、主に表面の近くを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。表面に開口する欠陥を検出する方法です。",
+      "say": "ロの浸透探傷は、表面に口がある傷へ液を入れて見つけます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。耐圧性を確認する試験で、内部欠陥を画像として調べる方法ではありません。",
+      "say": "ハの耐圧試験は、配管を加圧して所定の圧力に耐えるかを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配管の溶接部で、表面に開いていない欠陥を調べるときは放射線透過試験を選びます。",
+      "say": "内部の傷を調べるには、材料を通った放射線から内部の様子を読み取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "耐圧試験",
       "error_span": "耐圧試験",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "12-reason"
     },
     {
@@ -189,8 +189,33 @@
       "verdict": "correct",
       "judgement_span": "放射線透過試験",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "term_list",
+      "title": "溶接部の試験で調べること",
+      "rows": [
+        [
+          "放射線透過",
+          "内部の傷"
+        ],
+        [
+          "磁気探傷",
+          "主に表面や表面近く"
+        ],
+        [
+          "浸透探傷",
+          "表面に口を持つ傷"
+        ],
+        [
+          "耐圧試験",
+          "圧力に耐えるか"
+        ]
+      ]
     }
   ]
 }

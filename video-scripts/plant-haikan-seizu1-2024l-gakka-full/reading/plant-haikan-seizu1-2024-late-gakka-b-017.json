@@ -106,7 +106,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。「入口ノズルと出口ノズルをできるだけ近づける」という記述です。",
+      "say": "正解はハ。槽の入口と出口をできるだけ近づける配置が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "入口と出口を近づけ過ぎると流れが短絡しやすいため、不適切です。",
+      "say": "ハは、入口と出口のノズルを近くに置くという内容です。ノズルは槽と配管をつなぐ口です。近すぎると、入った液が槽の中へ広がらず、すぐ出口へ抜けてしまいます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。出口をポンプ側に配置するのは適切です。",
+      "say": "イの出口をポンプ側に向ける配置は、槽からポンプへ流す経路を取りやすくします。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。本問の横形槽の配置比較では適切な記述として扱われます。",
+      "say": "ロは圧力計とベントを槽の位置に合わせて置くという内容です。設問では入口と出口ほど近さが問題になる組合せではありません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。入口付近の流れの影響を避けて液面を測る配置です。",
+      "say": "ニの液面計を入口から離す配置では、流れ込む液の揺れを受けにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入口と出口を離すことで、入った流体がすぐに出口へ抜けるのを防ぎます。",
+      "say": "槽の中を液が十分に通るよう、入口と出口を配置します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "出口ノズルは、ポンプ側に配置する。",
-      "error_span": "出口ノズルは、ポンプ側に配置する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
@@ -172,23 +172,23 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "圧力計、ベントノズルは、任意な配置でよい。",
-      "error_span": "圧力計、ベントノズルは、任意な配置でよい。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "入口ノズルと出口ノズルをできるだけ近づける。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "入口ノズルと出口ノズルをできるだけ近づける。",
+      "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "液面計ノズルは、入口ノズルから離して配置する。",
-      "error_span": "液面計ノズルは、入口ノズルから離して配置する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "12-reason"
     }
