@@ -1,0 +1,262 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-senmon-17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/09/00_小学校_択一式.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/09/00小学校_択一正答.pdf"
+  },
+  "original": {
+    "prompt": "右の図のように、半径 4 cm、高さ 12 cm の円柱の容器があり、高さが 4 cm のところまで水を入れた。容器の中に、半径 2 cm、高さが 12 cm の石でできた円柱を、円柱の底面と容器の底面とが全て接するように入れた。このとき水面の高さとして正しいものはどれか。次の１～５から一つ選べ。ただし、石でできた円柱の中には水が入らないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "8/3 cm"
+      },
+      {
+        "label_official": "2",
+        "text": "16/3 cm"
+      },
+      {
+        "label_official": "3",
+        "text": "6 cm"
+      },
+      {
+        "label_official": "4",
+        "text": "20/3 cm"
+      },
+      {
+        "label_official": "5",
+        "text": "8 cm"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "石の円柱を底まで入れたとき、水面の高さとして正しいものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。円柱を入れたときの水位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "半径4センチメートル、高さ12センチメートルの円柱の容器があり、高さが4センチメートルのところまで水を入れた。容器の中に、半径2センチメートル、高さが12センチメートルの石でできた円柱を、円柱の底面と容器の底面とが全て接するように入れた。このとき水面の高さとして正しいものはどれか。次の1から5から一つ選べ。ただし、石でできた円柱の中には水が入らないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "太い円柱の容器に水が入っています。細い石の円柱をまっすぐに底まで差し込むと、水は石の周りだけに広がり、水面が上がります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3分の8センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3分の16センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3分の20センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。8センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "石の円柱を底まで入れたとき、水面の高さとして正しいものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3分の16センチメートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "はじめの水の体積は、半径4センチメートルの円の面積に水深4センチメートルを掛けた、64パイ立方センチメートルです。石を入れた後に水が占める断面積は、半径4と半径2の円の面積の差で、12パイ平方センチメートルです。水の体積をこの面積で割ると、3分の16センチメートルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水の体積を、容器の断面積から石の断面積を引いた面積で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "8/3 cm",
+      "error_span": "8/3 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "16/3 cm",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6 cm",
+      "error_span": "6 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "20/3 cm",
+      "error_span": "20/3 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "8 cm",
+      "error_span": "8 cm",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

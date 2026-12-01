@@ -1,0 +1,252 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-chusho-seisaku-q15-p2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/G1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026G.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "次の文章を読んで、下記の設問に答えよ。\n\n\n 　財務省「年次別法人企業統計調査」等に基づき、大・中堅企業、中小企業それぞれ\n                          ①\n について、有形固定資産比率と現預金比率の推移を見ると、それぞれ特徴があるこ\n とが分かる。\n 　また、中小企業の手元流動性を製造業と非製造業に分けて見ると、その推移には\n     ②\n 特徴が見られる。",
+    "conditions": [
+      "なお、ここでは、資本金１億円以上の企業を大・中堅企業、資本金１億円未満の\n 企業を中小企業とする。\n 　有形固定資産比率は、総資産に占める有形固定資産（除く土地）の比率とし、現預\n 金比率は、総資産に占める現金・預金の比率とする。手元流動性は、流動資産であ\n る現金・預金及び有価証券の合計が売上高に占める比率とする。",
+      "（設問２）\n  　文中の下線部②について、中小企業を製造業と非製造業に分けて、2003 年度\n  と2020 年度の手元流動性をそれぞれ比較した場合の記述として、最も適切なも\n のはどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "製造業、非製造業ともに手元流動性が上昇している。"
+      },
+      {
+        "label_official": "イ",
+        "text": "製造業、非製造業ともに手元流動性が低下している。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "製造業では手元流動性が上昇し、非製造業では手元流動性が低下している。"
+      },
+      {
+        "label_official": "エ",
+        "text": "製造業では手元流動性が低下し、非製造業では手元流動性が上昇している。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "中小企業の手元流動性について、最も適切な記述はどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。手元流動性の推移。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読む文章についての問題です。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "財務省年次別法人企業統計調査等に基づき、大・中堅企業、中小企業それぞれについて、有形固定資産比率と現預金比率の推移を見ると、それぞれ特徴があることが分かる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "また、中小企業の手元流動性を製造業と非製造業に分けて見ると、その推移には特徴が見られる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、ここでは、資本金1億円以上の企業を大・中堅企業、資本金1億円未満の企業を中小企業とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "有形固定資産比率は、総資産に占める有形固定資産、除く土地、の比率とし、現預金比率は、総資産に占める現金・預金の比率とする。手元流動性は、流動資産である現金・預金及び有価証券の合計が売上高に占める比率とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "設問2、中小企業を製造業と非製造業に分けて、2003年度と2020年度の手元流動性をそれぞれ比較した場合の記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。製造業、非製造業ともに手元流動性が上昇している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。製造業、非製造業ともに手元流動性が低下している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。製造業では手元流動性が上昇し、非製造業では手元流動性が低下している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。製造業では手元流動性が低下し、非製造業では手元流動性が上昇している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "中小企業の手元流動性について、最も適切な記述はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s13",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。製造業、非製造業ともに手元流動性が上昇しているという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "手元流動性は現金・預金と有価証券の合計を売上高で割った比率。2003年度から2020年度への比較では中小企業の製造業と非製造業の双方が上昇した。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "手元流動性では、現預金と有価証券を合わせて売上高と比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "製造業、非製造業ともに手元流動性が上昇している。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "製造業、非製造業ともに手元流動性が低下している。",
+      "error_span": "製造業、非製造業ともに手元流動性が低下している。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "製造業では手元流動性が上昇し、非製造業では手元流動性が低下している。",
+      "error_span": "製造業では手元流動性が上昇し、非製造業では手元流動性が低下している。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "製造業では手元流動性が低下し、非製造業では手元流動性が上昇している。",
+      "error_span": "製造業では手元流動性が低下し、非製造業では手元流動性が上昇している。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "下線の識別番号",
+      "reading": "対象の語句を読む"
+    },
+    {
+      "literal": "②",
+      "meaning": "下線の識別番号",
+      "reading": "対象の語句を読む"
+    }
+  ]
+}

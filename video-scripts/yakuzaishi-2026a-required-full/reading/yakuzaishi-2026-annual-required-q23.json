@@ -1,0 +1,246 @@
+{
+  "question_id": "yakuzaishi-2026-annual-required-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677927.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "ヒドロキソコバラミンを解毒薬として用いる中毒原因物質はどれか。1 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "モルヒネ"
+      },
+      {
+        "label_official": "2",
+        "text": "タリウム"
+      },
+      {
+        "label_official": "3",
+        "text": "鉛"
+      },
+      {
+        "label_official": "4",
+        "text": "シアン化カリウム"
+      },
+      {
+        "label_official": "5",
+        "text": "アニリン"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ヒドロキソコバラミンを解毒薬として用いる中毒の原因物質はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。中毒と解毒薬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヒドロキソコバラミンを解毒薬として用いる中毒原因物質はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。モルヒネ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。タリウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。鉛。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シアン化カリウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アニリン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ヒドロキソコバラミンを解毒薬として用いる中毒の原因物質はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。シアン化カリウムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ヒドロキソコバラミンは、シアン化物イオンを結合してシアノコバラミンになります。この仕組みでシアン化物の毒性を抑えるため、設問の中毒原因物質はシアン化カリウムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。モルヒネ中毒にはオピオイド受容体拮抗薬のナロキソンを用います。ヒドロキソコバラミンは用いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。タリウム中毒にはプルシアンブルーなどを用います。ヒドロキソコバラミンは用いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。鉛中毒にはキレート剤、エデト酸カルシウムナトリウムなど、を用います。ヒドロキソコバラミンは用いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。アニリンはメトヘモグロビン血症を起こします。解毒にはメチレンブルーなどを用い、ヒドロキソコバラミンは用いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この仕組みでシアン化物の毒性を抑えるため、設問の中毒原因物質はシアン化カリウムです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "モルヒネ",
+      "error_span": "モルヒネ",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "タリウム",
+      "error_span": "タリウム",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "鉛",
+      "error_span": "鉛",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "シアン化カリウム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "アニリン",
+      "error_span": "アニリン",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ]
+}

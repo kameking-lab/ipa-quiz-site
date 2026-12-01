@@ -1,0 +1,306 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-chusho-seisaku-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/G1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026G.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "財務省「法人企業統計調査年報」に基づき、2000 年度から2023 年度の期間につい\n て、労働分配率の推移を企業規模別に見た場合の記述として、最も適切なものはど\n れか。",
+    "conditions": [
+      "なお、ここで大企業とは資本金10 億円以上、中規模企業とは資本金1,000 万円\n 以上１億円未満、小規模企業とは資本金1,000 万円未満の企業とし、金融業、保険\n 業は含まない。\n 　労働分配率は人件費を付加価値額で除して算出する。付加価値額は、営業純益\n （営業利益－支払利息等）＋人件費＋支払利息等＋動産・不動産賃借料＋租税公課で\n ある。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "大企業の労働分配率は、一貫して60 ％を超えている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "中規模企業の労働分配率は、一貫して70 ％を超えている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "中規模企業の労働分配率は、大企業の労働分配率を一貫して下回っている。"
+      },
+      {
+        "label_official": "エ",
+        "text": "小規模企業の労働分配率は、一貫して90 ％を超えている。"
+      },
+      {
+        "label_official": "オ",
+        "text": "小規模企業の労働分配率は、中規模企業の労働分配率を一貫して下回ってい る。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "労働分配率の企業規模別の推移として、最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。企業規模別の労働分配率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "財務省法人企業統計調査年報に基づき、2000年度から2023年度の期間について、労働分配率の推移を企業規模別に見た場合の記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、ここで大企業とは資本金10億円以上、中規模企業とは資本金1000万円以上1億円未満、小規模企業とは資本金1000万円未満の企業とし、金融業、保険業は含まない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "労働分配率は人件費を付加価値額で除して算出する。付加価値額は、営業利益から支払利息等を引いた営業純益に、人件費、支払利息等、動産・不動産賃借料、租税公課を足した額である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。大企業の労働分配率は、一貫して60パーセントを超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。中規模企業の労働分配率は、一貫して70パーセントを超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。中規模企業の労働分配率は、大企業の労働分配率を一貫して下回っている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。小規模企業の労働分配率は、一貫して90パーセントを超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。小規模企業の労働分配率は、中規模企業の労働分配率を一貫して下回っている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働分配率の企業規模別の推移として、最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。中規模企業の労働分配率は、一貫して70パーセントを超えているという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "労働分配率は、人件費を付加価値額で割った比率です。この設問の資本金区分では、中規模企業は2000年度から2023年度まで、毎年度70パーセントを超えています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アについて。大企業の比率には60パーセント以下の年度があり、一貫して60パーセント超は成立しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウについて。中規模企業の労働分配率は大企業を常に下回るのでなく、むしろ高い水準にある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エについて。小規模企業には90パーセント以下の年度もあるので、全年度で90パーセント超とはいえない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オについて。小規模企業を中規模企業より全年度低いとするのは逆です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人件費が付加価値額に占める割合を労働分配率と呼びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "大企業の労働分配率は、一貫して60 ％を超えている。",
+      "error_span": "大企業の労働分配率は、一貫して60 ％を超えている。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "中規模企業の労働分配率は、一貫して70 ％を超えている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "中規模企業の労働分配率は、大企業の労働分配率を一貫して下回っている。",
+      "error_span": "中規模企業の労働分配率は、大企業の労働分配率を一貫して下回っている。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "小規模企業の労働分配率は、一貫して90 ％を超えている。",
+      "error_span": "小規模企業の労働分配率は、一貫して90 ％を超えている。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "小規模企業の労働分配率は、中規模企業の労働分配率を一貫して下回ってい る。",
+      "error_span": "小規模企業の労働分配率は、中規模企業の労働分配率を一貫して下回ってい る。",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "－",
+      "meaning": "列挙の順序、または式の減算",
+      "reading": "次に、または引く"
+    }
+  ]
+}

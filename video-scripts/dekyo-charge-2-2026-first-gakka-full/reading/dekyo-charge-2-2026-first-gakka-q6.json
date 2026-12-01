@@ -1,0 +1,263 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "図1に示す波形の入力電圧Vᵢを(イ)に示す回路に加えると、出力電圧Vₒは、図2に示すような波形となる。ただし、ダイオードは理想的な特性を持ち、|V|>|E|とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図の①の回路"
+      },
+      {
+        "label_official": "2",
+        "text": "図の②の回路"
+      },
+      {
+        "label_official": "3",
+        "text": "図の③の回路"
+      },
+      {
+        "label_official": "4",
+        "text": "図の④の回路"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "図1の入力から、負側を制限した図2の出力を得る回路はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。ダイオードと入出力波形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1の入力電圧ブイの添字アイを空欄イに示す回路に加えると、出力電圧ブイの添字オーは図2の波形になります。ただし、ダイオードは理想的な特性を持ち、ブイの絶対値はイーの絶対値より大きいとします。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "図1は横軸が時間、縦軸が入力電圧の波形で、最大はブイ、最小はマイナスブイです。図2の出力波形は、プラス側は同じで、マイナスイーより下の部分が一定の電圧になっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アノードは出力側、電源の正極は抵抗側です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アノードは入力側、電源の正極は抵抗側です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アノードは入力側、電源の正極は共通線側です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アノードは出力側、電源の正極は共通線側です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図1の入力から、負側を制限した図2の出力を得る回路はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。アノードは入力側、電源の正極は共通線側です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "出力側の抵抗につながる電源端子が負極なので、ダイオードが遮断したときは出力がマイナスイーになります。入力がマイナスイーを上回る区間をそのまま出力するには、アノードを入力側に向けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。ダイオードと電源の向きが、負側を引くイーに制限する条件と合いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。正側の波形まで変えてしまい、示された出力と一致しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。負側を引くイーに制限して正側をそのまま通す構成ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "波形の制限値は直流電源の極性で、どの側が制限されるかはダイオードの向きで決まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図の①の回路",
+      "error_span": "図の①の回路",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図の②の回路",
+      "error_span": "図の②の回路",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "図の③の回路",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図の④の回路",
+      "error_span": "図の④の回路",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ">",
+      "meaning": "大小関係",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の図、表、または式の読み方",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=3"
+    }
+  ]
+}

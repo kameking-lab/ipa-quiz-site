@@ -1,0 +1,292 @@
+{
+  "question_id": "kokka-sogo-in-2026-annual-kiso-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "表は、あるリフォーム業者による2020〜2024年におけるリフォーム箇所（キッチン及び浴室）別、住居形態（戸建て及びマンション）別にみたリフォームの施工件数及びその売上高の推移をそれぞれ示したものである。これらから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2020〜2024年において、施工件数に占める戸建ての割合が最も低いのは、2022年である。"
+      },
+      {
+        "label_official": "2",
+        "text": "2023年における施工件数をリフォーム箇所別、住居形態別でみると、対前年増加率が最も高いのは、浴室リフォーム（戸建て）である。"
+      },
+      {
+        "label_official": "3",
+        "text": "2020〜2024年において、売上高に占めるマンションの割合は、一貫して低下している。"
+      },
+      {
+        "label_official": "4",
+        "text": "2021〜2024年において、浴室リフォームの売上高の対前年増加率が最も高いのは、2023年である。"
+      },
+      {
+        "label_official": "5",
+        "text": "2024年におけるキッチンリフォーム（戸建て）の売上単価は、同年における浴室リフォーム（戸建て）の売上単価の1.5倍以上である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "施工件数と売上高から確実にいえることとして、最も妥当なのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。リフォームの施工と売上。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、あるリフォーム業者による2020年から2024年におけるリフォーム箇所、キッチン及び浴室、別、住居形態、戸建て及びマンション、別にみたリフォームの施工件数及びその売上高の推移をそれぞれ示したものである。これらから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "施工件数の単位は件です。2020年から2024年の順です。施工件数の合計は、4845、4395、4680、5065、5461件。キッチン合計は、1951、1802、1942、2169、2371件。キッチンの戸建ては、919、870、972、1109、1212件。キッチンのマンションは、1032、932、970、1060、1159件。浴室合計は、2894、2593、2738、2896、3090件。浴室の戸建ては、1400、1270、1365、1466、1590件。浴室のマンションは、1494、1323、1373、1430、1500件。売上高の単位は百万円です。2020年から2024年の順です。売上高の合計は、5462、4998、5316、5848、6300百万円。キッチン合計は、2598、2392、2550、2850、3096百万円。キッチンの戸建ては、1308、1202、1420、1672、1862百万円。キッチンのマンションは、1290、1190、1130、1178、1234百万円。浴室合計は、2864、2606、2766、2998、3204百万円。浴室の戸建ては、1464、1308、1520、1729、1894百万円。浴室のマンションは、1400、1298、1246、1269、1310百万円。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2020年から2024年において、施工件数に占める戸建ての割合が最も低いのは、2022年である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2023年における施工件数をリフォーム箇所別、住居形態別でみると、対前年増加率が最も高いのは、浴室リフォーム、戸建て、である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2020年から2024年において、売上高に占めるマンションの割合は、一貫して低下している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2021年から2024年において、浴室リフォームの売上高の対前年増加率が最も高いのは、2023年である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2024年におけるキッチンリフォーム、戸建て、の売上単価は、同年における浴室リフォーム、戸建て、の売上単価の1点5倍以上である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施工件数と売上高から確実にいえることとして、最も妥当なのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2021年から2024年において、浴室リフォームの売上高の対前年増加率が最も高いのは、2023年であるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "浴室リフォームの売上高は、2020年から順に2864、2606、2766、2998、3204百万円です。2023年は前年の2766百万円から2998百万円に増えています。増加分の232を前年の2766で割ると約8点4パーセントになり、四つの対前年増加率のうちで最も高くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。戸建ての施工件数の割合は2020年の2319割る4845が最も低い。2022年の2337割る4680ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。2023年のキッチン、戸建て、は1109割る972引く1で約14点1パーセント増。浴室、戸建て、の1466割る1365引く1、約7点4パーセント増を上回ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。2020年から2021年にかけて、マンションの売上高の割合は2690割る5462から2488割る4998へ上昇している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。2024年の施工1件当たりの売上高の比は、1862割る1212、割る、1894割る1590、で約1点29倍。1点5倍に届かない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "対前年増加率を比べるには、増加額を前年の売上高で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2020〜2024年において、施工件数に占める戸建ての割合が最も低いのは、2022年である。",
+      "error_span": "2020〜2024年において、施工件数に占める戸建ての割合が最も低いのは、2022年である。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2023年における施工件数をリフォーム箇所別、住居形態別でみると、対前年増加率が最も高いのは、浴室リフォーム（戸建て）である。",
+      "error_span": "2023年における施工件数をリフォーム箇所別、住居形態別でみると、対前年増加率が最も高いのは、浴室リフォーム（戸建て）である。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2020〜2024年において、売上高に占めるマンションの割合は、一貫して低下している。",
+      "error_span": "2020〜2024年において、売上高に占めるマンションの割合は、一貫して低下している。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2021〜2024年において、浴室リフォームの売上高の対前年増加率が最も高いのは、2023年である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2024年におけるキッチンリフォーム（戸建て）の売上単価は、同年における浴室リフォーム（戸建て）の売上単価の1.5倍以上である。",
+      "error_span": "2024年におけるキッチンリフォーム（戸建て）の売上単価は、同年における浴室リフォーム（戸建て）の売上単価の1.5倍以上である。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "図表の構成と発話内で用いる数値",
+      "source": "https://www.jinji.go.jp/content/000018339.pdf#page=30"
+    }
+  ]
+}

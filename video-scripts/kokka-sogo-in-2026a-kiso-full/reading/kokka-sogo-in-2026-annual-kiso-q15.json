@@ -1,0 +1,342 @@
+{
+  "question_id": "kokka-sogo-in-2026-annual-kiso-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある飲食店に、Ａ～Ｅの５人のアルバイトがいる。ある週の月曜日から金曜日の５日間におけるこの５人の勤務について次のことが分かっているとき、確実にいえるのはどれか。\n○ 水曜日と金曜日は、それぞれ３人が勤務し、それ以外の３日は、それぞれ２人が勤務した。\n○ Ａは連続した３日のみ勤務した。\n○ Ｂは連続した２日のみ勤務した。\n○ Ｃは、Ａが勤務しなかった全ての日に勤務したが、それ以外の日は勤務しなかった。\n○ Ｄは３日勤務したが、そのうちの２日は月曜日と金曜日だった。また、月曜日と金曜日以外でＤが勤務した日の少なくとも当日と翌日にはＡが勤務した。\n○ Ｅは水曜日と金曜日にのみ勤務した。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａは木曜日に勤務した。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂは２日ともＡと一緒に勤務した。"
+      },
+      {
+        "label_official": "3",
+        "text": "ＢはＤと一緒に勤務した日はなかった。"
+      },
+      {
+        "label_official": "4",
+        "text": "ＣとＤは２日だけ同じ日に勤務した。"
+      },
+      {
+        "label_official": "5",
+        "text": "ＥはＡ～Ｄの全員とそれぞれ１日だけ同じ日に勤務した。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "五人の勤務について、確実にいえるのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。アルバイトの勤務日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある飲食店に、エーからイーの5人のアルバイトがいる。ある週の月曜日から金曜日の5日間におけるこの5人の勤務について次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水曜日と金曜日は、それぞれ3人が勤務し、それ以外の3日は、それぞれ2人が勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーは連続した3日のみ勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ビーは連続した2日のみ勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シーは、エーが勤務しなかった全ての日に勤務したが、それ以外の日は勤務しなかった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーは3日勤務したが、そのうちの2日は月曜日と金曜日だった。また、月曜日と金曜日以外でディーが勤務した日の少なくとも当日と翌日にはエーが勤務した。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イーは水曜日と金曜日にのみ勤務した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは木曜日に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーは2日ともエーと一緒に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーはディーと一緒に勤務した日はなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーとディーは2日だけ同じ日に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イーはエーからディーの全員とそれぞれ1日だけ同じ日に勤務した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "五人の勤務について、確実にいえるのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s15",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビーはディーと一緒に勤務した日はなかったという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "エーの連続3日を月から水、火から木、水から金に分けて条件を埋めると、勤務表は3通りに絞れる。対応するビーの勤務は順に水・木、水・木、火・水。ディーは順に月・火・金、月・火・金、月・木・金となります。どの表でもビーとディーの勤務日は重ならないので、選択肢3が確実にいえる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。エーが月・火・水に勤務する表も条件を満たすため、木曜勤務とは限らない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。エーが月から水、ビーが水・木に勤務する表では、一緒になるのは水曜日だけ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。エーが月から水の表ではシーは木・金、ディーは月・火・金なので、重なるのは金曜日の1日だけ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。エーが水から金の表ではイーは水・金ともエーと一緒で、シーとは一度も重ならない。全員と1日ずつではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エーの連続三日間の置き方を分け、どの場合にも成り立つ条件を探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａは木曜日に勤務した。",
+      "error_span": "Ａは木曜日に勤務した。",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂは２日ともＡと一緒に勤務した。",
+      "error_span": "Ｂは２日ともＡと一緒に勤務した。",
+      "reason_mode": "detailed",
+      "covered_by": "s18"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ＢはＤと一緒に勤務した日はなかった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＣとＤは２日だけ同じ日に勤務した。",
+      "error_span": "ＣとＤは２日だけ同じ日に勤務した。",
+      "reason_mode": "detailed",
+      "covered_by": "s19"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ＥはＡ～Ｄの全員とそれぞれ１日だけ同じ日に勤務した。",
+      "error_span": "ＥはＡ～Ｄの全員とそれぞれ１日だけ同じ日に勤務した。",
+      "reason_mode": "detailed",
+      "covered_by": "s20"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    }
+  ]
+}

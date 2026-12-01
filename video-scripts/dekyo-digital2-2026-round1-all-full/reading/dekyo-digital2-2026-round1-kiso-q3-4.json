@@ -1,0 +1,192 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-kiso-q3-4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "次の論理関数Xは、ブール代数の公式等を利用して変形し、簡単にすると、(エ)になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "A＋B・¬C"
+      },
+      {
+        "label_official": "3",
+        "text": "A＋B＋¬C"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ブール代数の公式を使って、論理関数エックスを簡単にした式はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。ブール代数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の論理関数エックスは、ブール代数の公式等を利用して変形し、簡単にすると、空欄エになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "formula-1",
+      "say": "エックスは三項の論理和です。最初の項は、エーとビーの論理和と、エーと否定シーの論理和の、論理積です。次の項は、否定エーと否定ビーの論理積を全体として否定した値。最後の項は、否定エーとシーの論理積を全体として否定した値です。",
+      "transform_codes": [
+        "formula",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーと否定シーの論理積に、エーを論理和で加えた式。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、ビー、否定シーの三つの論理和。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブール代数の公式を使って、論理関数エックスを簡単にした式はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エー、ビー、否定シーの三つの論理和です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ド・モルガンの法則で、第二項はエーとビーの論理和、第三項はエーと否定シーの論理和です。第一項はちょうどその二つの論理積なので、吸収則で取り除けます。残るのはエー、ビー、否定シーの論理和です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "否定の範囲を確認してから、ド・モルガンの法則と吸収則を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A＋B・¬C",
+      "error_span": "A＋B・¬C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "A＋B＋¬C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    }
+  ],
+  "figures": [
+    {
+      "id": "formula-1",
+      "kind": "formula",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題の図表または数式の記載",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf#page=5"
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本アクセスメタリック加入者線伝送方式において使用されるDSUでは、一般に、規格が(ア)のモジュラジャックをU点又はLI点といわれる参照点に相当する端子として用いている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "RJ-11"
+      },
+      {
+        "label_official": "2",
+        "text": "RJ-45"
+      },
+      {
+        "label_official": "3",
+        "text": "RJ-48"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "参照点ユーまたはエルアイに使うモジュラジャックの規格はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。モジュラジャックの規格。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本アクセスメタリック加入者線伝送方式において使用されるディーエスユーでは、一般に、規格が空欄アのモジュラジャックをユー点又はエルアイ点といわれる参照点に相当する端子として用いている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アールジェー、ハイフン11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アールジェー、ハイフン45。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アールジェー、ハイフン48。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "参照点ユーまたはエルアイに使うモジュラジャックの規格はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。アールジェー、ハイフン11です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "設問のディーエスユーでユー点またはエルアイ点に相当する加入者線側端子には、アールジェー、ハイフン11のモジュラジャックが使われます。宅内側のインタフェースや他の規格名を選ばず、どの参照点の端子を問うかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。このユー点・エルアイ点の端子として問われた規格ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。このディーエスユーの加入者線側端子に対応する規格ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "宅内側のインタフェースや他の規格名を選ばず、どの参照点の端子を問うかを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "RJ-11",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "RJ-45",
+      "error_span": "RJ-45",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "RJ-48",
+      "error_span": "RJ-48",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ]
+}

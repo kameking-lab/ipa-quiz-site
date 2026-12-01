@@ -1,0 +1,305 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-kyotsu-20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%EF%BC%88%E3%83%9E%E3%82%B9%E3%82%AF%E7%89%88%EF%BC%89.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/06/R09_%EF%BC%91%E6%AC%A1%E5%95%8F%E9%A1%8C%E6%AD%A3%E7%AD%94.pdf"
+  },
+  "original": {
+    "prompt": "Ａさんは学校行事を実施するのに必要な作業を①～⑦の７つに分け、各作業にかかるおおよその日数と先行作業を記載した表を作成した。下の表は、Ａさんが作成した表である。表中の先行作業とは、その作業を始めるにあたって事前に完了している必要がある作業のことである。\n\n作業を行うにあたり、複数の作業を並行して行うことができるが、先行作業のある作業は、先行作業が完了しない限り、その作業を始めることができない。\nこのとき、確実にいえるものはどれか。１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "表に記載されている通りの作業日数で各作業を行った場合、作業①～⑦をすべて完了するのに必要な最小の日数は11日である。"
+      },
+      {
+        "label_official": "2",
+        "text": "作業①を１日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "作業②を２日、作業③を３日でそれぞれ完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を２日短縮することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "作業④を４日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。"
+      },
+      {
+        "label_official": "5",
+        "text": "作業⑤を１日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "作業をすべて完了するための最小日数について、正しい記述はどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。学校行事の作業日程。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんは学校行事を実施するのに必要な作業を1番から7番の7つに分け、各作業にかかるおおよその日数と先行作業を記載した表を作成した。下の表は、エーさんが作成した表である。表中の先行作業とは、その作業を始めるにあたって事前に完了している必要がある作業のことである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "作業を行うにあたり、複数の作業を並行して行うことができるが、先行作業のある作業は、先行作業が完了しない限り、その作業を始めることができない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このとき、確実にいえるものはどれか。1から5から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "作業1は2日で、先行作業なし。作業2は3日で、作業1の後。作業3は4日で、作業1の後。作業4は5日で、先行作業なし。作業5は2日で、作業2と3の後。作業6は4日で、作業4の後。作業7は1日で、作業5と6の後です。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。表に記載されている通りの作業日数で各作業を行った場合、作業1番から7番をすべて完了するのに必要な最小の日数は11日である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。作業1番を1日で完了させると、作業1番から7番をすべて完了するのに必要な最小の日数を1日短縮することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。作業2番を2日、作業3番を3日でそれぞれ完了させると、作業1番から7番をすべて完了するのに必要な最小の日数を2日短縮することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。作業4番を4日で完了させると、作業1番から7番をすべて完了するのに必要な最小の日数を1日短縮することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。作業5番を1日で完了させると、作業1番から7番をすべて完了するのに必要な最小の日数を1日短縮することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業をすべて完了するための最小日数について、正しい記述はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。作業4番を4日で完了させると、作業1番から7番をすべて完了するのに必要な最小の日数を1日短縮することができるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番、を1日短縮すると6番が終わるまで8日になり、5番が終わる日とそろう。7番を翌日に実施できるので、最短日数は10日から9日へ縮む。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。5番、が終わるのは8日目、6番が終わるのは9日目であり、7番はその後に1日かかる。最短は10日です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。1番、を1日で終えると5番までの経路が短くなるが、4番・6番を終えるのに9日かかるため、全体は10日のままです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。2番、と3番の両方を短縮しても、7番の先行作業6番に至る4番、次に、6番の9日は変化しません。全体も10日で変わらない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。5番、はもともと8日目に終わるので、さらに早めても6番が終わる9日目まで7番は始められない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "完了までの所要日数は、同時に進める作業のうち最も長い経路に支配されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "表に記載されている通りの作業日数で各作業を行った場合、作業①～⑦をすべて完了するのに必要な最小の日数は11日である。",
+      "error_span": "表に記載されている通りの作業日数で各作業を行った場合、作業①～⑦をすべて完了するのに必要な最小の日数は11日である。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "作業①を１日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。",
+      "error_span": "作業①を１日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "作業②を２日、作業③を３日でそれぞれ完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を２日短縮することができる。",
+      "error_span": "作業②を２日、作業③を３日でそれぞれ完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を２日短縮することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "作業④を４日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "作業⑤を１日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。",
+      "error_span": "作業⑤を１日で完了させると、作業①～⑦をすべて完了するのに必要な最小の日数を１日短縮することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

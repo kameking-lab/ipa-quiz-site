@@ -1,0 +1,164 @@
+{
+  "question_id": "kikai-hozen-denki3-2026-round1-gakka-004",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_mondai1.pdf#page=2",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2026/2026_3kyu_denki_kaitou1.pdf"
+  },
+  "original": {
+    "prompt": "60Hzで使用している三相誘導電動機を50Hzで使用すると、回転数は6/5倍になる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "電動機の周波数と回転数の記述は正しいですか、誤っていますか。まるかばつで答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。電動機の周波数と回転数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "60ヘルツで使用している三相誘導電動機を50ヘルツで使用すると、回転数は5分の6倍になる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電動機の周波数と回転数の記述は正しいですか、誤っていますか。まるかばつで答えてください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤っています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "極数が同じとき、同期速度は周波数に比例します。50ヘルツを60ヘルツで割ると6分の5です。したがって、回転数はもとの値より小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "したがって、回転数はもとの値より小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": "正しい（○）",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s07"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    },
+    {
+      "literal": "Hz",
+      "meaning": "周波数",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "6/5",
+      "meaning": "分数",
+      "reading": "5分の6"
+    }
+  ]
+}

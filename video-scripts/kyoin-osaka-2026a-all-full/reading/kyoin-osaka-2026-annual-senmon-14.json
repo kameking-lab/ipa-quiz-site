@@ -1,0 +1,235 @@
+{
+  "question_id": "kyoin-osaka-2026-annual-senmon-14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/09/00_小学校_択一式.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2026/09/00小学校_択一正答.pdf"
+  },
+  "original": {
+    "prompt": "Ａさんは、店にある油をすべて使いきったので、月曜日に油を 100 L 購入した。月曜日は、購入した油を使わなかった。火曜日は、月曜日に購入した油の20％を使った。水曜日は、火曜日の残りの油の30％を使った。木曜日は、水曜日の残りの油の50％を使った。この時点でまだ使っていない残りの油の量として、正しいものはどれか。次の１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0L"
+      },
+      {
+        "label_official": "2",
+        "text": "2.8 L"
+      },
+      {
+        "label_official": "3",
+        "text": "3L"
+      },
+      {
+        "label_official": "4",
+        "text": "28 L"
+      },
+      {
+        "label_official": "5",
+        "text": "30 L"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "油の購入量と毎日の使用割合の条件から求めた値で、正しいものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。消費後に残る油の量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんは、店にある油をすべて使いきったので、月曜日に油を100リットル購入した。月曜日は、購入した油を使わなかった。火曜日は、月曜日に購入した油の20パーセントを使った。水曜日は、火曜日の残りの油の30パーセントを使った。木曜日は、水曜日の残りの油の50パーセントを使った。この時点でまだ使っていない残りの油の量として、正しいものはどれか。次の1から5から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2点8リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。28リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。30リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "油の購入量と毎日の使用割合の条件から求めた値で、正しいものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。28リットルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "火曜の後は100掛ける0点8イコール80リットル、水曜の後は80掛ける0点7イコール56リットル、木曜の後は56掛ける0点5イコール28リットルとなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "火曜の後は100掛ける0点8イコール80リットル、水曜の後は80掛ける0点7イコール56リットル、木曜の後は56掛ける0点5イコール28リットルとなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0L",
+      "error_span": "0L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2.8 L",
+      "error_span": "2.8 L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3L",
+      "error_span": "3L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "28 L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "30 L",
+      "error_span": "30 L",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

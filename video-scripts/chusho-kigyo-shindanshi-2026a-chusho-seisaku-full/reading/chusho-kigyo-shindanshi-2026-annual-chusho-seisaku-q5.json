@@ -1,0 +1,275 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-chusho-seisaku-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/G1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026G.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "次の文章の空欄Ａ～Ｃに入る語句の組み合わせとして、最も適切なものを下記の\n 解答群から選べ。\n\n\n 　財務省「法人企業統計調査年報」に基づき、2023 年度における借入金依存度を企\n 業規模別及び業種別に見る。企業規模別に見ると、中小企業の借入金依存度は、大\n 企業と比較して　 Ａ  。また、大企業と中小企業の借入金依存度の差を、建設\n 業、宿泊業・飲食サービス業、製造業について見た場合、 　 Ｂ  で最も大き\n く、　 Ｃ  で最も小さい。",
+    "conditions": [
+      "なお、ここでは、資本金10 億円以上の企業を大企業、資本金１億円未満の企業\n を中小企業とし、金融業・保険業は含まない。\n 　また、借入金依存度は、（金融機関借入金＋その他の借入金＋社債）÷負債・純資\n 産合計とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Ａ：高い　　Ｂ：建設業　　　　　　　　　　Ｃ：製造業"
+      },
+      {
+        "label_official": "イ",
+        "text": "Ａ：高い　　Ｂ：宿泊業・飲食サービス業　　Ｃ：製造業"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Ａ：高い　　Ｂ：製造業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業"
+      },
+      {
+        "label_official": "エ",
+        "text": "Ａ：低い　　Ｂ：建設業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業"
+      },
+      {
+        "label_official": "オ",
+        "text": "Ａ：低い　　Ｂ：宿泊業・飲食サービス業　　Ｃ：建設業"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "借入金依存度について、空欄エーからシーの組み合わせで最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。企業の借入金依存度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章の空欄エーからシーに入る語句の組み合わせとして、最も適切なものを解答群から選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "財務省法人企業統計調査年報に基づき、2023年度における借入金依存度を企業規模別及び業種別に見る。企業規模別に見ると、中小企業の借入金依存度は、大企業と比較して空欄エー。また、大企業と中小企業の借入金依存度の差を、建設業、宿泊業・飲食サービス業、製造業について見た場合、空欄ビーで最も大きく、空欄シーで最も小さい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、ここでは、資本金10億円以上の企業を大企業、資本金1億円未満の企業を中小企業とし、金融業・保険業は含まない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "また、借入金依存度は、金融機関借入金とその他の借入金と社債の合計を、負債・純資産合計で割った値とする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エーは、高い。空欄ビーは、建設業。空欄シーは、製造業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは、高い。空欄ビーは、宿泊業・飲食サービス業。空欄シーは、製造業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エーは、高い。空欄ビーは、製造業。空欄シーは、宿泊業・飲食サービス業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エーは、低い。空欄ビーは、建設業。空欄シーは、宿泊業・飲食サービス業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。空欄エーは、低い。空欄ビーは、宿泊業・飲食サービス業。空欄シーは、建設業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "借入金依存度について、空欄エーからシーの組み合わせで最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。空欄エーは、高い。空欄ビーは、宿泊業・飲食サービス業。空欄シーは、製造業という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "借入金依存度は、借入金と社債の合計を負債・純資産合計で割った値です。2023年度は中小企業の方が大企業より高く、規模による差は宿泊業・飲食サービス業で最も大きく、製造業で最も小さくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "借入金依存度を比較するときは、業種ごとに大企業と中小企業の値の差を見ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：高い　　Ｂ：建設業　　　　　　　　　　Ｃ：製造業",
+      "error_span": "Ａ：高い　　Ｂ：建設業　　　　　　　　　　Ｃ：製造業",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "Ａ：高い　　Ｂ：宿泊業・飲食サービス業　　Ｃ：製造業",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：高い　　Ｂ：製造業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
+      "error_span": "Ａ：高い　　Ｂ：製造業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：低い　　Ｂ：建設業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
+      "error_span": "Ａ：低い　　Ｂ：建設業　　　　　　　　　　Ｃ：宿泊業・飲食サービス業",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "Ａ：低い　　Ｂ：宿泊業・飲食サービス業　　Ｃ：建設業",
+      "error_span": "Ａ：低い　　Ｂ：宿泊業・飲食サービス業　　Ｃ：建設業",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "：",
+      "meaning": "ラベルと内容の対応",
+      "reading": "は、または区切り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "借入金依存度は借入金と社債の合計を負債・純資産合計で割る。2023年度は中小企業の方が大企業より高く、業種別の規模間格差は宿泊業・飲食サービス業が最大、製造業が最小。",
+      "source": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/b1_1_2.html"
+    }
+  ]
+}

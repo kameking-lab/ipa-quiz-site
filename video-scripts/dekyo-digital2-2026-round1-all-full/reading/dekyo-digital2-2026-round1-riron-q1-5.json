@@ -1,0 +1,183 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-riron-q1-5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "IEEE802.3atType1として標準化されたPoEにおいて、オルタナティブB方式は、100BASE-TXのイーサネットのLAN配線のうち、(オ)を使ってPoE対応のIP電話機などに給電することができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4対8心"
+      },
+      {
+        "label_official": "2",
+        "text": "信号対の2対4心"
+      },
+      {
+        "label_official": "3",
+        "text": "予備対(空き対)の2対4心"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "オルタナティブビーは、給電にどの配線を使いますか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。ネットワーク配線による給電。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ・トリプルイー802点3エーティー、タイプ1として標準化されたピーオーイーにおいて、オルタナティブビー方式は、100ベース・ティーエックスのイーサネットのエルエーエヌ配線のうち、空欄オを使ってピーオーイー対応のアイピー電話機などに給電することができる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4対8心。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。信号対の2対4心。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。予備対、空き対、の2対4心。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "オルタナティブビーは、給電にどの配線を使いますか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。予備対、空き対、の2対4心です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "100ベース・ティーエックスのオルタナティブビーでは、通信信号に使わない予備対の2対4心を給電に使います。信号対を用いる方法との違いが要点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。このオルタナティブビーの給電経路を4対8心とはしません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。信号に用いる対を使う方法と、オルタナティブビーの予備対を使う方法を区別します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "信号対を用いる方法との違いが要点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4対8心",
+      "error_span": "4対8心",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "信号対の2対4心",
+      "error_span": "信号対の2対4心",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "予備対(空き対)の2対4心",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "question_id": "kokka-sogo-in-2026-annual-kiso-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "５分を計ることのできる砂時計Ｘ、８分を計ることのできる砂時計Ｙがそれぞれ一つずつある。この二つの砂時計を用い、「どちらか片方の砂時計の砂が落ちきったときに、どちらか片方又は両方の砂時計をひっくり返す」という動作を繰り返して時間を計ることを考える。例えば、ＸとＹともに砂が落ちきった状態のときに、Ｘのみをひっくり返してから時間を計り始め、５分後にＸの砂が落ちきったときにＹのみをひっくり返すと、Ｙの砂が落ちきったときの経過時間は13分となる。この例では、13分を計るとき、Ｘを１回、Ｙを１回ひっくり返していることになる。\nここで、最初に砂が落ちきった状態のＸとＹを使って、砂時計をひっくり返すと同時に時間を計り始め、12分を計ることを考える。このとき、Ｘをひっくり返した回数とＹをひっくり返した回数の積の最小値として最も妥当なのはどれか。ただし、最初に砂時計をひっくり返す動作も１回と数えるものとする。",
+    "conditions": [
+      "なお、砂時計の砂が落ちきること以外で時間の経過を計ることはできず、それぞれの砂時計をひっくり返すのに掛かる時間は考慮しないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4"
+      },
+      {
+        "label_official": "2",
+        "text": "6"
+      },
+      {
+        "label_official": "3",
+        "text": "8"
+      },
+      {
+        "label_official": "4",
+        "text": "9"
+      },
+      {
+        "label_official": "5",
+        "text": "12"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "12分を計るとき、二つの砂時計をひっくり返す回数の積の最小値はいくつですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。二つの砂時計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5分を計ることのできる砂時計エックス、8分を計ることのできる砂時計ワイがそれぞれ一つずつある。この二つの砂時計を用い、どちらか片方の砂時計の砂が落ちきったときに、どちらか片方又は両方の砂時計をひっくり返すという動作を繰り返して時間を計ることを考える。例えば、エックスとワイともに砂が落ちきった状態のときに、エックスのみをひっくり返してから時間を計り始め、5分後にエックスの砂が落ちきったときにワイのみをひっくり返すと、ワイの砂が落ちきったときの経過時間は13分となる。この例では、13分を計るとき、エックスを1回、ワイを1回ひっくり返していることになる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで、最初に砂が落ちきった状態のエックスとワイを使って、砂時計をひっくり返すと同時に時間を計り始め、12分を計ることを考える。このとき、エックスをひっくり返した回数とワイをひっくり返した回数の積の最小値として最も妥当なのはどれか。ただし、最初に砂時計をひっくり返す動作も1回と数えるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、砂時計の砂が落ちきること以外で時間の経過を計ることはできず、それぞれの砂時計をひっくり返すのに掛かる時間は考慮しないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。12。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "12分を計るとき、二つの砂時計をひっくり返す回数の積の最小値はいくつですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。6です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "開始時に両方を返し、5分時にエックスを返す。8分時に空になったワイを返し、10分時にエックスが空になったらワイを返す。この時ワイの上側には6分分残っているため、反転後は2分で落ちきり、開始から12分となります。回数はエックスが2回、ワイが3回で積は6。積が6未満となる正の整数の回数の組を、砂が空になる時点ごとに追っても12分には一致しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "途中で砂時計を返した後に測れるのは、反転前に下へ落ちていた砂の分の時間です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": "4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "8",
+      "error_span": "8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "9",
+      "error_span": "9",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": "12",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ]
+}

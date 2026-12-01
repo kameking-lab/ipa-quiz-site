@@ -1,0 +1,173 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "磁気回路において、磁束をΦ、起磁力をF、磁気抵抗をRとすると、これらの間には、Φ=(ウ)の関係がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "F/R"
+      },
+      {
+        "label_official": "2",
+        "text": "R/F"
+      },
+      {
+        "label_official": "3",
+        "text": "RF"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "磁束ファイを起磁力エフと磁気抵抗アールで表す式はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。磁気回路の磁束。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "磁気回路において、磁束をファイ、起磁力をエフ、磁気抵抗をアールとすると、ファイは空欄ウに等しいという関係があります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。起磁力エフを磁気抵抗アールで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。磁気抵抗アールを起磁力エフで割った値。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。磁気抵抗アールと起磁力エフの積。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "磁束ファイを起磁力エフと磁気抵抗アールで表す式はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。起磁力エフを磁気抵抗アールで割った値です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "磁束は起磁力に比例し、磁気抵抗に反比例します。よって、起磁力エフを磁気抵抗アールで割った値です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "起磁力と磁気抵抗は、電気回路での電圧と抵抗に対応します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "F/R",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "R/F",
+      "error_span": "R/F",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "RF",
+      "error_span": "RF",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s08"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の図、表、または式の読み方",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=2"
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "ユーザごとに割り当てられたタイムスロットを使用し、同一の伝送路を複数のユーザが時分割して利用する多元接続方式は、(イ)といわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "TDMA"
+      },
+      {
+        "label_official": "2",
+        "text": "CDMA"
+      },
+      {
+        "label_official": "3",
+        "text": "FDMA"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "タイムスロットを割り当てて同じ伝送路を使う多元接続方式はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。多元接続方式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ユーザごとに割り当てられたタイムスロットを使用し、同一の伝送路を複数のユーザが時分割して利用する多元接続方式は、空欄イといわれる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ティーディーエムエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。シーディーエムエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エフディーエムエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "タイムスロットを割り当てて同じ伝送路を使う多元接続方式はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ティーディーエムエーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ティーディーエムエーは、時間を区切ったタイムスロットをユーザに割り当てる方式です。同じ伝送路を時間で分けるという設問の条件に一致します。シーディーエムエーは符号、エフディーエムエーは周波数で分ける方式として区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シーディーエムエーは符号、エフディーエムエーは周波数で分ける方式として区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "TDMA",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "CDMA",
+      "error_span": "CDMA",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "FDMA",
+      "error_span": "FDMA",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s08"
+    }
+  ]
+}

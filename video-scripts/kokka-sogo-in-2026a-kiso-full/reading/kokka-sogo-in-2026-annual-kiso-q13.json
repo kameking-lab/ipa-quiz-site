@@ -1,0 +1,285 @@
+{
+  "question_id": "kokka-sogo-in-2026-annual-kiso-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "Ａ、Ｂ、Ｃの３本の容器と数字が書かれたボールを用意し、Ａの容器には、①、③、④のボールをそれぞれ一つずつ、②のボールを二つ、図Ⅰのように縦一列に入れ、ＢとＣの容器は空にした。この状態から、５個のボールを次のルールに沿って図ⅡのようにＣの容器に移すこととした。\n○ １回の移動につき、ボール１個を他の容器に移す。\n○ あるボールの上に置くことができるのは、同じ数字か小さい数字が書かれたボールのみとする。例えば、②のボールの上には、①や②のボールは置くことができるが、③や④のボールは置くことができない。\nこのとき、ボールを最低19回動かせば、図ⅡのようにボールをＣの容器に移すことができる。この場合の10回目の移動の内容として妥当なのはどれか。ただし、いずれの容器もボールを横に２個以上並べることはできないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①のボールをＣからＡに移す。"
+      },
+      {
+        "label_official": "2",
+        "text": "③のボールをＢからＣに移す。"
+      },
+      {
+        "label_official": "3",
+        "text": "③のボールをＡからＢに移す。"
+      },
+      {
+        "label_official": "4",
+        "text": "④のボールをＡからＣに移す。"
+      },
+      {
+        "label_official": "5",
+        "text": "④のボールをＢからＡに移す。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "全てのボールを移す19回のうち、10回目の移動として妥当なのはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。容器間のボール移動。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビー、シーの3本の容器と数字が書かれたボールを用意し、エーの容器には、1番、3番、4番のボールをそれぞれ一つずつ、2番のボールを二つ、図1のように縦一列に入れ、ビーとシーの容器は空にした。この状態から、5個のボールを次のルールに沿って図2のようにシーの容器に移すこととした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1回の移動につき、ボール1個を他の容器に移す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるボールの上に置くことができるのは、同じ数字か小さい数字が書かれたボールのみとする。例えば、2番のボールの上には、1番や2番のボールは置くことができるが、3番や4番のボールは置くことができない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このとき、ボールを最低19回動かせば、図2のようにボールをシーの容器に移すことができる。この場合の10回目の移動の内容として妥当なのはどれか。ただし、いずれの容器もボールを横に2個以上並べることはできないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "図1は、容器エーに下から4、3、2、2、1のボールが入り、ビーとシーは空です。図2では、その五つが同じ順序で容器シーに入り、エーとビーは空です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1番のボールをシーからエーに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3番のボールをビーからシーに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3番のボールをエーからビーに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4番のボールをエーからシーに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4番のボールをビーからエーに移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全てのボールを移す19回のうち、10回目の移動として妥当なのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。4番のボールをエーからシーに移すという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "最下段の4番をシーへ運ぶには、上の4球をいったんビーへまとめる。1番と二つの2番を一時容器へ4回で移し、3番を1回、その上へ同じ3球を4回で移すと計9回。10回目で4番をエーからシーへ移し、残り4球をビーからシーへ9回で移すと全19回になる。同じ2番同士は重ねられる点が通常の異なる大きさの円盤の問題と異なる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一番下の球を移す前に、上の球を一度ほかの容器にまとめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①のボールをＣからＡに移す。",
+      "error_span": "①のボールをＣからＡに移す。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "③のボールをＢからＣに移す。",
+      "error_span": "③のボールをＢからＣに移す。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③のボールをＡからＢに移す。",
+      "error_span": "③のボールをＡからＢに移す。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "④のボールをＡからＣに移す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "④のボールをＢからＡに移す。",
+      "error_span": "④のボールをＢからＡに移す。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "図表の構成と発話内で用いる数値",
+      "source": "https://www.jinji.go.jp/content/000018339.pdf#page=21"
+    }
+  ]
+}

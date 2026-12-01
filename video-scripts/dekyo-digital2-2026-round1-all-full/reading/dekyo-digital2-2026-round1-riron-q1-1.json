@@ -1,0 +1,183 @@
+{
+  "question_id": "dekyo-digital2-2026-round1-riron-q1-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a1629b61aea9.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162aed065bd.pdf"
+  },
+  "original": {
+    "prompt": "GE-PONシステムについて述べた次の記述のうち、誤っているものは、(ア)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "OLTとONUの間において光/電気変換を行わず、光スプリッタを用いて光信号を複数に分岐することにより、光ファイバの1心を複数のユーザで共用する方式を採っている。"
+      },
+      {
+        "label_official": "2",
+        "text": "OLTからの下り方向の通信では、OLTは、どのONUに送信するフレームかを判別し、送信するフレームの宛先アドレスフィールドに送信先のONU用の識別子を埋め込んだものをネットワークに送出する。"
+      },
+      {
+        "label_official": "3",
+        "text": "OLTからの下り信号は、放送形式で配下の全ONUに到達するため、各ONUは受信したフレームが自分宛であるかどうかを判断し、取捨選択を行う。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ジーイー・ピーオーエヌシステムの記述で、誤っているものはどれですか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。光アクセスの分岐構成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジーイー・ピーオーエヌシステムについて述べた次の記述のうち、誤っているものは、空欄アである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。オーエルティーとオーエヌユーの間において光、スラッシュ、電気変換を行わず、光スプリッタを用いて光信号を複数に分岐することにより、光ファイバの1心を複数のユーザで共用する方式を採っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。オーエルティーからの下り方向の通信では、オーエルティーは、どのオーエヌユーに送信するフレームかを判別し、送信するフレームの宛先アドレスフィールドに送信先のオーエヌユー用の識別子を埋め込んだものをネットワークに送出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オーエルティーからの下り信号は、放送形式で配下の全オーエヌユーに到達するため、各オーエヌユーは受信したフレームが自分宛であるかどうかを判断し、取捨選択を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ジーイー・ピーオーエヌシステムの記述で、誤っているものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。オーエルティーからの下り方向の通信では、オーエルティーは、どのオーエヌユーに送信するフレームかを判別し、送信するフレームの宛先アドレスフィールドに送信先のオーエヌユー用の識別子を埋め込んだものをネットワークに送出するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "オーエヌユーを識別するための情報とイーサネットフレームの宛先アドレスフィールドを混同しています。下りを放送形式で送り、オーエヌユー側で自分宛てを選別する構成と区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。光スプリッタによる受動分岐で、1心を複数ユーザが共用する説明は正しいため、誤りとしては選びません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。下り信号が全オーエヌユーに届き、各オーエヌユーで取捨選択する説明は適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "下りを放送形式で送り、オーエヌユー側で自分宛てを選別する構成と区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "OLTとONUの間において光/電気変換を行わず、光スプリッタを用いて光信号を複数に分岐することにより、光ファイバの1心を複数のユーザで共用する方式を採っている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "OLTからの下り方向の通信では、OLTは、どのONUに送信するフレームかを判別し、送信するフレームの宛先アドレスフィールドに送信先のONU用の識別子を埋め込んだものをネットワークに送出する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "OLTからの下り信号は、放送形式で配下の全ONUに到達するため、各ONUは受信したフレームが自分宛であるかどうかを判断し、取捨選択を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ]
+}

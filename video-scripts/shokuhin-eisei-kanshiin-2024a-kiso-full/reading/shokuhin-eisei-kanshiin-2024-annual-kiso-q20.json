@@ -1,0 +1,270 @@
+{
+  "question_id": "shokuhin-eisei-kanshiin-2024-annual-kiso-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007518.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000007518.pdf"
+  },
+  "original": {
+    "prompt": "図のような直角三角形ABCの三つの頂点を中心として等しい半径の扇形を描いたとき、斜線部の面積はいくらか。",
+    "conditions": [
+      "なお、頂点Aを中心とする扇形と頂点Cを中心とする扇形は辺AC上で接しているものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "6－3π/2 cm²"
+      },
+      {
+        "label_official": "2",
+        "text": "6－9π/8 cm²"
+      },
+      {
+        "label_official": "3",
+        "text": "6－4π/9 cm²"
+      },
+      {
+        "label_official": "4",
+        "text": "4π/9 cm²"
+      },
+      {
+        "label_official": "5",
+        "text": "9π/4 cm²"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "三つの扇形を除いた斜線部分の面積はいくらですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。直角三角形と扇形の面積。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような直角三角形エービーシーの三つの頂点を中心として等しい半径の扇形を描いたとき、斜線部の面積はいくらか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、頂点エーを中心とする扇形と頂点シーを中心とする扇形は辺エーシー上で接しているものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "直角はシーにあります。辺エービーは5センチメートル、ビーシーは4センチメートル、エーシーは3センチメートルです。三つの頂点から三角形の内側へ扇形を描き、扇形の外に残った部分に斜線が付いています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6引く2分の3パイ平方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6引く8分の9パイ平方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6引く9分の4パイ平方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。9分の4パイ平方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。4分の9パイ平方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三つの扇形を除いた斜線部分の面積はいくらですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。6引く8分の9パイ平方センチメートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "直角三角形は3掛ける4割る2で、面積は6平方センチメートルです。エーとシーの扇形は長さ3の辺の中央で接するので、半径は2分の3センチメートルです。三角形の内角を合計すると180度なので、三つの扇形を合わせた面積は半円一つ分の8分の9パイ平方センチメートルです。6からその面積を引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "三つの頂点の角を合わせると180度なので、三つの等しい半径の扇形は半円一つ分です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "6－3π/2 cm²",
+      "error_span": "6－3π/2 cm²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "6－9π/8 cm²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6－4π/9 cm²",
+      "error_span": "6－4π/9 cm²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4π/9 cm²",
+      "error_span": "4π/9 cm²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "9π/4 cm²",
+      "error_span": "9π/4 cm²",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ]
+}

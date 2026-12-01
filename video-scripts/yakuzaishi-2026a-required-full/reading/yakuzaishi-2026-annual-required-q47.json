@@ -1,0 +1,247 @@
+{
+  "question_id": "yakuzaishi-2026-annual-required-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677927.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "TDMの実施が望ましい薬物のうち、臨床用量で体内動態が非線形性を示す薬物はどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "カルバマゼピン"
+      },
+      {
+        "label_official": "2",
+        "text": "ジゴキシン"
+      },
+      {
+        "label_official": "3",
+        "text": "バンコマイシン"
+      },
+      {
+        "label_official": "4",
+        "text": "フェニトイン"
+      },
+      {
+        "label_official": "5",
+        "text": "フェノバルビタール"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "治療薬物モニタリングが望ましい薬物のうち、臨床用量で非線形の体内動態を示すものはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。治療薬物モニタリング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ティーディーエム、治療薬物モニタリングの実施が望ましい薬物のうち、臨床用量で体内動態が非線形性を示す薬物はどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。カルバマゼピン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ジゴキシン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バンコマイシン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フェニトイン。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。フェノバルビタール。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "治療薬物モニタリングが望ましい薬物のうち、臨床用量で非線形の体内動態を示すものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。フェニトインです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "フェニトインは、臨床用量の範囲内で肝代謝が飽和する薬物です。投与量を少し増やしたときに血中濃度が比率以上に上がることがあり、治療薬物モニタリングが望まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。カルバマゼピンはティーディーエム対象薬だが、臨床用量では概ね線形とみなされる。非線形性を代表する薬物ではない。また自己誘導により経時的にクリアランスが変化する点が特徴で、この設問の趣旨には合わないので誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ジゴキシンはティーディーエム対象薬だが、臨床用量では概ね線形の体内動態を示します。非線形性を代表する薬物ではないので誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。バンコマイシンはティーディーエム対象薬だが、主に腎排泄され、臨床用量では概ね線形です。非線形性を代表する薬物ではないので誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。フェノバルビタールはティーディーエム対象薬だが、臨床用量では概ね線形です。非線形性を代表する薬物ではないので誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "投与量を少し増やしたときに血中濃度が比率以上に上がることがあり、治療薬物モニタリングが望まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "カルバマゼピン",
+      "error_span": "カルバマゼピン",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ジゴキシン",
+      "error_span": "ジゴキシン",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バンコマイシン",
+      "error_span": "バンコマイシン",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "フェニトイン",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "フェノバルビタール",
+      "error_span": "フェノバルビタール",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ]
+}

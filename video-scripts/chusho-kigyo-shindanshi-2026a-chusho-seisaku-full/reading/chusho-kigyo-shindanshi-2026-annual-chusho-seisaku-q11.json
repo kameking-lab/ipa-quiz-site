@@ -1,0 +1,251 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2026-annual-chusho-seisaku-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2026/G1JC2026.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r08/1ji_seikai/2026G.pdf",
+    "law_reference_date": "2026-05-01"
+  },
+  "original": {
+    "prompt": "小規模事業者では、人的リソースの確保において、副業人材の活用も１つの方法\n として考えられる。\n 　総務省「就業構造基本調査」に基づき、2012 年、2017 年、2022 年における副業が\n ある者の数及び追加就業希望者数の推移を見た場合の記述として、最も適切なもの\n はどれか。",
+    "conditions": [
+      "なお、「副業」とは、主な仕事以外に就いている仕事を指す。「追加就業希望者」と\n は、現在就いている仕事を続けながら、他の仕事もしたいと思っている者を指す。\n 　また、有業者のうち本業の産業が「農業、林業」、「漁業」、「分類不能の産業」以外\n の者を集計している。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "副業がある者の数、追加就業希望者数とも増加傾向にある。"
+      },
+      {
+        "label_official": "イ",
+        "text": "副業がある者の数、追加就業希望者数とも横ばい傾向にある。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "副業がある者の数は減少傾向、追加就業希望者数は増加傾向にある。"
+      },
+      {
+        "label_official": "エ",
+        "text": "副業がある者の数は増加傾向、追加就業希望者数は減少傾向にある。"
+      },
+      {
+        "label_official": "オ",
+        "text": "副業がある者の数は増加傾向、追加就業希望者数は横ばい傾向にある。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "副業がある者と追加就業希望者の数の推移で、最も適切なものはどれですか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。副業と追加就業。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "小規模事業者では、人的リソースの確保において、副業人材の活用も1つの方法として考えられる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "総務省就業構造基本調査に基づき、2012年、2017年、2022年における副業がある者の数及び追加就業希望者数の推移を見た場合の記述として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "なお、副業とは、主な仕事以外に就いている仕事を指す。追加就業希望者とは、現在就いている仕事を続けながら、他の仕事もしたいと思っている者を指す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "また、有業者のうち本業の産業が農業、林業、漁業、分類不能の産業以外の者を集計している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。副業がある者の数、追加就業希望者数とも増加傾向にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。副業がある者の数、追加就業希望者数とも横ばい傾向にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。副業がある者の数は減少傾向、追加就業希望者数は増加傾向にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。副業がある者の数は増加傾向、追加就業希望者数は減少傾向にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。副業がある者の数は増加傾向、追加就業希望者数は横ばい傾向にある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "副業がある者と追加就業希望者の数の推移で、最も適切なものはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。副業がある者の数、追加就業希望者数とも増加傾向にあるという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "就業構造基本調査で本業の農林・漁業・分類不能を除いた有業者を比較すると、副業のある者も、現在の仕事を続けつつ追加就業を望む者も2012年、次いで2017年、次いで2022年で増加傾向です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "いま副業をしている人と、今後の追加就業を希望する人は別々の集計です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "副業がある者の数、追加就業希望者数とも増加傾向にある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "副業がある者の数、追加就業希望者数とも横ばい傾向にある。",
+      "error_span": "副業がある者の数、追加就業希望者数とも横ばい傾向にある。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "副業がある者の数は減少傾向、追加就業希望者数は増加傾向にある。",
+      "error_span": "副業がある者の数は減少傾向、追加就業希望者数は増加傾向にある。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "副業がある者の数は増加傾向、追加就業希望者数は減少傾向にある。",
+      "error_span": "副業がある者の数は増加傾向、追加就業希望者数は減少傾向にある。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "副業がある者の数は増加傾向、追加就業希望者数は横ばい傾向にある。",
+      "error_span": "副業がある者の数は増加傾向、追加就業希望者数は横ばい傾向にある。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "並び順",
+      "reading": "次に"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "就業構造基本調査で本業の農林・漁業・分類不能を除いた有業者を比較すると、副業のある者も、現在の仕事を続けつつ追加就業を望む者も2012→2017→2022年で増加傾向。",
+      "source": "https://www.chusho.meti.go.jp/pamflet/hakusyo/2025/chusho/b1_1_3.html"
+    }
+  ]
+}
