@@ -1,0 +1,225 @@
+{
+  "question_id": "chori-kanagawa-2026-annual-gakka-q39",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r8monndai.pdf#page=14",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r8kaitou.pdf#page=1",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "アニサキスに関する次の記述のうち、正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アニサキスが産生するエンテロトキシンという毒素が、食中毒の原因となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "一般的な料理で使う食酢での処理は、アニサキスを死滅させる効果がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "60 ℃で1分間以上加熱しても、アニサキスは死滅しない。"
+      },
+      {
+        "label_official": "4",
+        "text": "−20 ℃で24時間以上冷凍する処理は、アニサキスを死滅させる効果がある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "アニサキスに関する記述のうち、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。アニサキス。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アニサキスに関する次の記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アニサキスが産生するエンテロトキシンという毒素が、食中毒の原因となる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。一般的な料理で使う食酢での処理は、アニサキスを死滅させる効果がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。60度で1分間以上加熱しても、アニサキスは死滅しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。マイナス20度で24時間以上冷凍する処理は、アニサキスを死滅させる効果がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アニサキスに関する記述のうち、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。マイナス20度で24時間以上冷凍する処理は、アニサキスを死滅させる効果がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "マイナス20度で24時間以上の冷凍は、アニサキスを死滅させる方法として示されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。食中毒症状は主に、摂取した幼虫が胃や腸の壁に入り込むことで起こる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。一般的な酢じめでアニサキスを死滅させることはできない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。厚生労働省が示す予防法では60度で1分以上の加熱は有効です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "マイナス20度で24時間以上の冷凍は、アニサキスを死滅させる方法として示されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アニサキスが産生するエンテロトキシンという毒素が、食中毒の原因となる。",
+      "error_span": "アニサキスが産生するエンテロトキシンという毒素が、食中毒の原因となる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "一般的な料理で使う食酢での処理は、アニサキスを死滅させる効果がある。",
+      "error_span": "一般的な料理で使う食酢での処理は、アニサキスを死滅させる効果がある。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "60 ℃で1分間以上加熱しても、アニサキスは死滅しない。",
+      "error_span": "60 ℃で1分間以上加熱しても、アニサキスは死滅しない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "−20 ℃で24時間以上冷凍する処理は、アニサキスを死滅させる効果がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "−",
+      "meaning": "負符号または減算",
+      "reading": "マイナス"
+    }
+  ]
+}

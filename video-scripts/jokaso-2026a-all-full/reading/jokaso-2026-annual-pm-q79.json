@@ -1,0 +1,188 @@
+{
+  "question_id": "jokaso-2026-annual-pm-q79",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/4553/202610261619471400.pdf#page=21",
+    "answer_url": "https://www.jeces.or.jp/files/libs/4560/202610280936067724.pdf"
+  },
+  "original": {
+    "prompt": "下記の条件で稼働している浄化槽において、1 日当たりに発生する汚泥量\n (kg/日)として、正しいものは次のうちどれか。\n 〔条件〕\n 流入汚水量 : 10 m3/日\n 流入BOD :200 mg/L\n 流出BOD : 20 mg/L\n 汚泥転換率 : 60 %\n 汚泥の含水率: 98 %",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "540"
+      },
+      {
+        "label_official": "2",
+        "text": "54"
+      },
+      {
+        "label_official": "3",
+        "text": "5.4"
+      },
+      {
+        "label_official": "4",
+        "text": "0.54"
+      },
+      {
+        "label_official": "5",
+        "text": "0.054"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "一日当たりの汚泥発生量について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。一日当たりの汚泥発生量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件で稼働している浄化槽において、1日当たりに発生する汚泥量、単位はキログラム毎日、として正しいものは次のうちどれか。条件。流入汚水量は10立方メートル毎日。流入ビーオーディーは200ミリグラム毎リットル。流出ビーオーディーは20ミリグラム毎リットル。汚泥転換率は60パーセント。汚泥の含水率は98パーセント。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。540。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。54。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。5.4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0.54。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0.054。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "一日当たりの汚泥発生量について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。54です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ビーオーディーの減少濃度は200から20を引いて180ミリグラム毎リットル。日流入量1万リットルを掛けた除去量は1.8キログラム毎日です。60パーセントが汚泥に転換するので乾燥汚泥は1.08キログラム。含水率98パーセントでは固形分率は0.02なので、1.08を0.02で割った54キログラム毎日です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "含水率から固形分率を求めると、乾燥汚泥量を水分込みの汚泥量に換算できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "540",
+      "error_span": "540",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "54",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "5.4",
+      "error_span": "5.4",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0.54",
+      "error_span": "0.54",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "0.054",
+      "error_span": "0.054",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ]
+}

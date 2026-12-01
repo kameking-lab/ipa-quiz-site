@@ -1,0 +1,216 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=12",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "調理の意義・目的に関する記述で、空欄に入る語句の組み合わせとして、最も適当なものを一つ選びなさい。『調理とは、食品の（A）を高め、（B）な食べ物とし、（C）を向上させ、食文化を理解・継承することである。』",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "保存性 ――― 安全 ――― 刺激性"
+      },
+      {
+        "label_official": "2",
+        "text": "保存性 ――― 珍味 ――― 嗜好性"
+      },
+      {
+        "label_official": "3",
+        "text": "栄養効率 ―― 安全 ――― 嗜好性"
+      },
+      {
+        "label_official": "4",
+        "text": "栄養効率 ―― 珍味 ――― 刺激性"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "調理の意義、目的に関する記述で、空欄に入る語句の組み合わせとして、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。調理の意義と目的。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "調理の意義、目的に関する記述で、空欄に入る語句の組み合わせとして、最も適当なものを一つ選びなさい。調理とは、食品の空欄エーを高め、空欄ビーな食べ物とし、空欄シーを向上させ、食文化を理解、継承することである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーは、保存性。空欄ビーは、安全。空欄シーは、刺激性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーは、保存性。空欄ビーは、珍味。空欄シーは、嗜好性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーは、栄養効率。空欄ビーは、安全。空欄シーは、嗜好性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーは、栄養効率。空欄ビーは、珍味。空欄シーは、刺激性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理の意義、目的に関する記述で、空欄に入る語句の組み合わせとして、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。空欄エーは、栄養効率。空欄ビーは、安全。空欄シーは、嗜好性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "消化しやすくして栄養を利用しやすくし、安全で好まれる食事にすることは、いずれも調理の目的に合う。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。安全性は目的に含まれるが、刺激性を高めることを調理一般の目的とはしない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。嗜好性は目的に含まれるが、珍味にすることは調理全般に共通しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。栄養効率を高める点は合うが、珍味にしたり刺激性を高めたりすることは一般的な目的ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "消化しやすくして栄養を利用しやすくし、安全で好まれる食事にすることは、いずれも調理の目的に合う。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "保存性 ――― 安全 ――― 刺激性",
+      "error_span": "保存性 ――― 安全 ――― 刺激性",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "保存性 ――― 珍味 ――― 嗜好性",
+      "error_span": "保存性 ――― 珍味 ――― 嗜好性",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "栄養効率 ―― 安全 ――― 嗜好性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "栄養効率 ―― 珍味 ――― 刺激性",
+      "error_span": "栄養効率 ―― 珍味 ――― 刺激性",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄ビー"
+    },
+    {
+      "literal": "(C)",
+      "meaning": "穴埋めのラベル",
+      "reading": "空欄シー"
+    }
+  ]
+}

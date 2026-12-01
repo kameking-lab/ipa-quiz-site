@@ -1,0 +1,276 @@
+{
+  "question_id": "kyoin-tokyo-2026-annual-senmon-13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E5%95%8F%E9%A1%8C/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/recruit/exam_r8/%E6%AD%A3%E7%AD%94%E8%A1%A8/%E5%B0%8F%E5%AD%A6%E6%A0%A1%E5%85%A8%E7%A7%91.pdf"
+  },
+  "original": {
+    "prompt": "次の図は、ある地層を模式的に表したものである。図中のＡ～Ｄに関する記述ア～エを、年代の古いものから順に並べたものとして適切なものは、下の1～4のうちのどれか。",
+    "conditions": [
+      "ただし、地層の逆転はないものとする。\n\nア　Ａが堆積した。\nイ　Ｂが堆積した。\nウ　Ｃの断層が生じた。\nエ　Ｄが堆積した。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア→イ→ウ→エ"
+      },
+      {
+        "label_official": "2",
+        "text": "ア→イ→エ→ウ"
+      },
+      {
+        "label_official": "3",
+        "text": "イ→ア→ウ→エ"
+      },
+      {
+        "label_official": "4",
+        "text": "イ→ア→エ→ウ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "地層と断層の記述を年代の古い順に並べたものとして、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。地層と断層の年代。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "地層の断面図です。傾いた地層の上がエー、下がビーで、両方を断層シーが横切ります。断層シーは不整合面で途切れ、その上の地層ディーには届きません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ここで説明する図は、ある地層を模式的に表したものである。図中のエーからディーに関する記述アからエを、年代の古いものから順に並べたものとして適切なものは、下の1から4のうちのどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-0",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、地層の逆転はないものとする。記述ア。エーが堆積した。記述イ。ビーが堆積した。記述ウ。シーの断層が生じた。記述エ。ディーが堆積した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、次に、イ、次に、ウ、次に、エ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、次に、イ、次に、エ、次に、ウ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、次に、ア、次に、ウ、次に、エ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イ、次に、ア、次に、エ、次に、ウ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "地層と断層の記述を年代の古い順に並べたものとして、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。イ、次に、ア、次に、ウ、次に、エです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ビーの上にエーが堆積し、その両方をシーの断層が切っている。断層は不整合面より上のディーに達していないため、ビー、エー、シーの断層、ディーの順となります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "断層は不整合面より上のディーに達していないため、ビー、エー、シーの断層、ディーの順となります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア→イ→ウ→エ",
+      "error_span": "ア→イ→ウ→エ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア→イ→エ→ウ",
+      "error_span": "ア→イ→エ→ウ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "イ→ア→ウ→エ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イ→ア→エ→ウ",
+      "error_span": "イ→ア→エ→ウ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "ア",
+      "meaning": "記述のラベル",
+      "reading": "記述ア。"
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ。"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "記述のラベル",
+      "reading": "記述ウ。"
+    },
+    {
+      "literal": "エ",
+      "meaning": "記述のラベル",
+      "reading": "記述エ。"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "→",
+      "meaning": "推移",
+      "reading": "、次に、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q8",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=3",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次の上水道に関する記述のうち、正しいものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水道水中のクリプトスポリジウムは、塩素消毒で死滅する。"
+      },
+      {
+        "label_official": "2",
+        "text": "わが国の上水道普及率は令和6年度末で81．8％であり、先進国の中では低い。"
+      },
+      {
+        "label_official": "3",
+        "text": "令和6年4月以降の上水道行政は、文部科学省が担っている。"
+      },
+      {
+        "label_official": "4",
+        "text": "水道法に基づく水質基準では、給水栓（蛇口）における水の遊離残留塩素は0．1ｍｇ／Ｌ以上を保持しなければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "次の上水道に関する記述のうち、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。上水道。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の上水道に関する記述のうち、正しいものを選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水道水中のクリプトスポリジウムは、塩素消毒で死滅する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。わが国の上水道普及率は令和6年度末で81.8パーセントであり、先進国の中では低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。令和6年4月以降の上水道行政は、文部科学省が担っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水道法に基づく水質基準では、給水栓、蛇口、における水の遊離残留塩素は0.1ミリグラム毎リットル以上を保持しなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の上水道に関する記述のうち、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。水道法に基づく水質基準では、給水栓、蛇口、における水の遊離残留塩素は0.1ミリグラム毎リットル以上を保持しなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "給水栓における遊離残留塩素は通常、0.1ミリグラム毎リットル以上を維持することとされる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。クリプトスポリジウムのオーシストは塩素に強いため、ろ過などを組み合わせて対策する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。日本の水道普及率は全国で98パーセント台であり、81.8パーセントではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。令和6年4月の移管後、水道整備、管理行政は主に国土交通省、水質、衛生に関わる分野は環境省が担う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "給水栓における遊離残留塩素は通常、0.1ミリグラム毎リットル以上を維持することとされる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水道水中のクリプトスポリジウムは、塩素消毒で死滅する。",
+      "error_span": "水道水中のクリプトスポリジウムは、塩素消毒で死滅する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "わが国の上水道普及率は令和6年度末で81．8％であり、先進国の中では低い。",
+      "error_span": "わが国の上水道普及率は令和6年度末で81．8％であり、先進国の中では低い。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "令和6年4月以降の上水道行政は、文部科学省が担っている。",
+      "error_span": "令和6年4月以降の上水道行政は、文部科学省が担っている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "水道法に基づく水質基準では、給水栓（蛇口）における水の遊離残留塩素は0．1ｍｇ／Ｌ以上を保持しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "単位",
+      "reading": "ミリグラム毎リットル"
+    }
+  ]
+}

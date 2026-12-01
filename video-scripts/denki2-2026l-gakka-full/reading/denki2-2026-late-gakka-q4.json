@@ -1,0 +1,195 @@
+{
+  "question_id": "denki2-2026-late-gakka-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=3",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2dg_mondai.pdf#page=27"
+  },
+  "original": {
+    "prompt": "回転速度1500 min⁻¹のときの誘導起電力が100 Vの他励式直流発電機を，回転速度1200 min⁻¹で運転したときの誘導起電力の値〔V〕として，正しいものはどれか。",
+    "conditions": [
+      "ただし，界磁電流は一定とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "64 V"
+      },
+      {
+        "label_official": "2",
+        "text": "80 V"
+      },
+      {
+        "label_official": "3",
+        "text": "100 V"
+      },
+      {
+        "label_official": "4",
+        "text": "125 V"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "他励式直流発電機の誘導起電力について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。他励式直流発電機の誘導起電力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回転速度が毎分1500回転のとき、誘導起電力が100ボルトの他励式直流発電機を、毎分1200回転で運転したときの誘導起電力の値、単位はボルト、として正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-0",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、界磁電流は一定とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。64ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。80ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。125ボルト。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "他励式直流発電機の誘導起電力について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。80ボルトです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "界磁電流が一定なら磁束は一定で、誘導起電力は回転速度に比例します。回転速度の比は1200を1500で割って0.8なので、100ボルトの0.8倍、80ボルトです。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "他励式直流発電機は、界磁が一定なら回転速度の比で誘導起電力を換算できます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "64 V",
+      "error_span": "64 V",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "80 V",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "100 V",
+      "error_span": "100 V",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "125 V",
+      "error_span": "125 V",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    }
+  ]
+}

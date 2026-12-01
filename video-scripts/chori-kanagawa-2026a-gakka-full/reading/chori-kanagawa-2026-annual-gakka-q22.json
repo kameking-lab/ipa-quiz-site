@@ -1,0 +1,195 @@
+{
+  "question_id": "chori-kanagawa-2026-annual-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/5214/r8monndai.pdf#page=9",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/5214/r8kaitou.pdf#page=1",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次のうち、消化器と、その主な働きの組合せとして、誤っているものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "胃 ― 食物の殺菌作用"
+      },
+      {
+        "label_official": "2",
+        "text": "膵臓 ― 消化酵素を含む膵液の分泌"
+      },
+      {
+        "label_official": "3",
+        "text": "口腔 ― 物理的消化"
+      },
+      {
+        "label_official": "4",
+        "text": "小腸 ― 糞便の形成"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "消化器と、その主な働きの組合せとして、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。消化器の働き。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、消化器と、その主な働きの組合せとして、誤っているものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。消化器は、胃。主な働きは、食物の殺菌作用。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。消化器は、膵臓。主な働きは、消化酵素を含む膵液の分泌。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。消化器は、口腔。主な働きは、物理的消化。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。消化器は、小腸。主な働きは、糞便の形成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消化器と、その主な働きの組合せとして、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。消化器は、小腸。主な働きは、糞便の形成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "糞便が形成されるのは主に大腸で、小腸は消化と栄養素の吸収を担う。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。胃酸による強い酸性は、食物とともに入った微生物の多くを死滅させる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。膵臓はアミラーゼやリパーゼなどを含む膵液を分泌する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。口腔では歯で食べ物をかみ砕く物理的消化が行われる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "糞便が形成されるのは主に大腸で、小腸は消化と栄養素の吸収を担う。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "胃 ― 食物の殺菌作用",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "膵臓 ― 消化酵素を含む膵液の分泌",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "口腔 ― 物理的消化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "小腸 ― 糞便の形成",
+      "error_span": "小腸 ― 糞便の形成",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ]
+}

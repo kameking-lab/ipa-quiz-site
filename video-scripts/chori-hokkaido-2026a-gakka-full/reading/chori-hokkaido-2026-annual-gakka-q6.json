@@ -1,0 +1,231 @@
+{
+  "question_id": "chori-hokkaido-2026-annual-gakka-q6",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/4/0/7/1/_/R8%20%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.pref.hokkaido.lg.jp/fs/1/3/2/2/4/0/7/2/_/R8%20%E8%A7%A3%E7%AD%94.pdf#page=1",
+    "law_reference_date": "2026-08-25"
+  },
+  "original": {
+    "prompt": "生活習慣病に関する組み合わせのうち、正しいものを1つ選びなさい。（ 原因・検査値 ） （ 病名 ）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ヘモグロビンA1c高値 ― 糖尿病"
+      },
+      {
+        "label_official": "2",
+        "text": "野菜の摂取不足 ― 肝臓病"
+      },
+      {
+        "label_official": "3",
+        "text": "腹囲（男性85cm以上、女性90cm以上） ― 皮下脂肪型肥満"
+      },
+      {
+        "label_official": "4",
+        "text": "食塩の過剰摂取 ― 痛風"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "生活習慣病に関する組み合わせのうち、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。生活習慣病と検査値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生活習慣病に関する組み合わせのうち、正しいものを1つ選びなさい。原因、検査値、病名。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。原因または検査値は、ヘモグロビンエーワンシー高値。病名は、糖尿病。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。原因または検査値は、野菜の摂取不足。病名は、肝臓病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。原因または検査値は、腹囲、男性85センチメートル以上、女性90センチメートル以上。病名は、皮下脂肪型肥満。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。原因または検査値は、食塩の過剰摂取。病名は、痛風。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生活習慣病に関する組み合わせのうち、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。原因または検査値は、ヘモグロビンエーワンシー高値。病名は、糖尿病。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エイチ、ビー、エー、1、シーは過去1から2か月の血糖状態を反映し、糖尿病の診断などに用いられる指標です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。肝臓病の原因にはウイルスや過度の飲酒などがあり、野菜不足だけを直接結び付けられない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。この腹囲の基準は内臓脂肪の蓄積を判定するために使われる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。食塩の過剰摂取は高血圧に関係する。痛風は尿酸の結晶が関節などにたまって起こる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エイチ、ビー、エー、1、シーは過去1から2か月の血糖状態を反映し、糖尿病の診断などに用いられる指標です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ヘモグロビンA1c高値 ― 糖尿病",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "野菜の摂取不足 ― 肝臓病",
+      "error_span": "野菜の摂取不足 ― 肝臓病",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "腹囲（男性85cm以上、女性90cm以上） ― 皮下脂肪型肥満",
+      "error_span": "腹囲（男性85cm以上、女性90cm以上） ― 皮下脂肪型肥満",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "食塩の過剰摂取 ― 痛風",
+      "error_span": "食塩の過剰摂取 ― 痛風",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A1c",
+      "meaning": "略号",
+      "reading": "エーワンシー"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "HbA1c",
+      "meaning": "英字・略号",
+      "reading": "エイチ、ビー、エー、1、シー"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

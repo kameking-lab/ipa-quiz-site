@@ -1,0 +1,220 @@
+{
+  "question_id": "chori-gunma-2026-annual-gakka-q39",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/716740.pdf#page=12",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/716743.pdf#page=1",
+    "law_reference_date": "2026-09-08"
+  },
+  "original": {
+    "prompt": "次の微生物の制御方法に関する記述のうち、誤っているものを選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "紫外線殺菌は、光線が直接照射された表面にのみ殺菌効果を発揮する。"
+      },
+      {
+        "label_official": "2",
+        "text": "牛乳の低温殺菌法は、63℃〜65℃で30分間以上加熱する方法である。"
+      },
+      {
+        "label_official": "3",
+        "text": "煮沸消毒は、ボツリヌス菌などの芽胞を数秒で完全に死滅させることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "牛乳の超高温殺菌法は、120℃～150℃で数秒間加熱する方法である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "次の微生物の制御方法に関する記述のうち、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。微生物の制御。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の微生物の制御方法に関する記述のうち、誤っているものを選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。紫外線殺菌は、光線が直接照射された表面にのみ殺菌効果を発揮する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。牛乳の低温殺菌法は、63度から65度で30分間以上加熱する方法である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。煮沸消毒は、ボツリヌス菌などの芽胞を数秒で完全に死滅させることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。牛乳の超高温殺菌法は、120度から150度で数秒間加熱する方法である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の微生物の制御方法に関する記述のうち、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。煮沸消毒は、ボツリヌス菌などの芽胞を数秒で完全に死滅させることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ボツリヌス菌などの芽胞は熱に強く、通常の煮沸で短時間に死滅するわけではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。紫外線の殺菌効果は直接照射された面で得られ、影や内部に届きにくい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。低温保持殺菌では63度台などで30分間以上保持する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。超高温殺菌では、120度以上の高温で数秒間加熱する方式が用いられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ボツリヌス菌などの芽胞は熱に強く、通常の煮沸で短時間に死滅するわけではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "紫外線殺菌は、光線が直接照射された表面にのみ殺菌効果を発揮する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "牛乳の低温殺菌法は、63℃〜65℃で30分間以上加熱する方法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "煮沸消毒は、ボツリヌス菌などの芽胞を数秒で完全に死滅させることができる。",
+      "error_span": "煮沸消毒は、ボツリヌス菌などの芽胞を数秒で完全に死滅させることができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "牛乳の超高温殺菌法は、120℃～150℃で数秒間加熱する方法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

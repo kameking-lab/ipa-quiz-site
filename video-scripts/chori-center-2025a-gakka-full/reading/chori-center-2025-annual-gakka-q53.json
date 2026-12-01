@@ -1,0 +1,216 @@
+{
+  "question_id": "chori-center-2025-annual-gakka-q53",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476320.pdf#page=15",
+    "answer_url": "https://www.pref.gifu.lg.jp/uploaded/attachment/476321.pdf#page=1",
+    "law_reference_date": "2025-10-25"
+  },
+  "original": {
+    "prompt": "調理機器・器具に関する記述について、最も適当なものを一つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "電磁（IH）調理器の熱効率は、ガスや電気コンロより低い。"
+      },
+      {
+        "label_official": "2",
+        "text": "魚をおろすときは、薄刃包丁が使われる。"
+      },
+      {
+        "label_official": "3",
+        "text": "冷蔵庫のチルド室の庫内温度は、5 ℃前後である。"
+      },
+      {
+        "label_official": "4",
+        "text": "銅鍋は、ステンレス鍋より熱伝導率が高い。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "調理機器、器具に関する記述について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。調理機器と器具。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "調理機器、器具に関する記述について、最も適当なものを一つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。電磁、アイ、エイチ、調理器の熱効率は、ガスや電気コンロより低い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。魚をおろすときは、薄刃包丁が使われる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。冷蔵庫のチルド室の庫内温度は、5度前後である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。銅鍋は、ステンレス鍋より熱伝導率が高い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理機器、器具に関する記述について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。銅鍋は、ステンレス鍋より熱伝導率が高い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "銅はステンレスより熱伝導率が高く、鍋全体に熱を伝えやすい。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。アイ、エイチは鍋自体を発熱させるため、一般に熱効率が高い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。魚をおろすときは出刃包丁が向き、薄刃包丁は主に野菜の調理に使う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。チルド室は一般に0度前後に保たれ、5度前後の通常の冷蔵室より低い。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "銅はステンレスより熱伝導率が高く、鍋全体に熱を伝えやすい。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "電磁（IH）調理器の熱効率は、ガスや電気コンロより低い。",
+      "error_span": "電磁（IH）調理器の熱効率は、ガスや電気コンロより低い。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "魚をおろすときは、薄刃包丁が使われる。",
+      "error_span": "魚をおろすときは、薄刃包丁が使われる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "冷蔵庫のチルド室の庫内温度は、5 ℃前後である。",
+      "error_span": "冷蔵庫のチルド室の庫内温度は、5 ℃前後である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "銅鍋は、ステンレス鍋より熱伝導率が高い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IH",
+      "meaning": "英字・略号",
+      "reading": "アイ、エイチ"
+    },
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度"
+    }
+  ]
+}

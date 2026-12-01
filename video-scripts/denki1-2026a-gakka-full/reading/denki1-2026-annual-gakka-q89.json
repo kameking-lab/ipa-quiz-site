@@ -1,0 +1,222 @@
+{
+  "question_id": "denki1-2026-annual-gakka-q89",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=42",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_1dg_mondai.pdf#page=44",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "騒音の規制に関する記述として，「 騒音規制法 」上，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "特定建設作業とは，建設工事として行われる作業のうち，著しい騒音を発生する作業であって政令で定めるものをいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "特定施設とは，工場又は事業場に設置される施設のうち，著しい騒音を発生する施設であって政令で定めるものをいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "指定地域内において，特定建設作業を伴う建設工事を施工しようとする者は，当該特定建設作業の開始の日の7 日前までに，省令で定めるところにより，市町村長に届け出なければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "指定地域内において，特定施設が設置されていない事業場に特定施設を設置しようとする者は，その特定施設の設置の工事の開始の日の14 日前までに，省令で定める\nところにより，市町村長に届け出なければならない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "騒音の規制に関する記述として、騒音規制法上、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問89。騒音規制の届出。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "騒音の規制に関する記述として、騒音規制法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。特定建設作業とは、建設工事として行われる作業のうち、著しい騒音を発生する作業であって政令で定めるものをいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特定施設とは、工場又は事業場に設置される施設のうち、著しい騒音を発生する施設であって政令で定めるものをいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。指定地域内において、特定建設作業を伴う建設工事を施工しようとする者は、当該特定建設作業の開始の日の7日前までに、省令で定めるところにより、市町村長に届け出なければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。指定地域内において、特定施設が設置されていない事業場に特定施設を設置しようとする者は、その特定施設の設置の工事の開始の日の14日前までに、省令で定めるところにより、市町村長に届け出なければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "騒音の規制に関する記述として、騒音規制法上、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。指定地域内において、特定施設が設置されていない事業場に特定施設を設置しようとする者は、その特定施設の設置の工事の開始の日の14日前までに、省令で定めるところにより、市町村長に届け出なければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "特定施設を初めて設置する工事は開始30日前までに届け出る。14日前ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。特定建設作業は著しい騒音を生じる政令指定の建設作業をいう。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。特定施設は工場、事業場の政令指定施設をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。特定建設作業の実施届は原則として開始7日前までに市町村長へ提出する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "14日前ではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "source_ref": "prompt",
+      "say": "同じ資格を過去問エーアイで解き直せます。リンクは概要欄です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "特定建設作業とは，建設工事として行われる作業のうち，著しい騒音を発生する作業であって政令で定めるものをいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特定施設とは，工場又は事業場に設置される施設のうち，著しい騒音を発生する施設であって政令で定めるものをいう。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "指定地域内において，特定建設作業を伴う建設工事を施工しようとする者は，当該特定建設作業の開始の日の7 日前までに，省令で定めるところにより，市町村長に届け出なければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "指定地域内において，特定施設が設置されていない事業場に特定施設を設置しようとする者は，その特定施設の設置の工事の開始の日の14 日前までに，省令で定める\nところにより，市町村長に届け出なければならない。",
+      "error_span": "指定地域内において，特定施設が設置されていない事業場に特定施設を設置しようとする者は，その特定施設の設置の工事の開始の日の14 日前までに，省令で定める\nところにより，市町村長に届け出なければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "略号",
+      "reading": "エーアイ"
+    }
+  ]
+}
