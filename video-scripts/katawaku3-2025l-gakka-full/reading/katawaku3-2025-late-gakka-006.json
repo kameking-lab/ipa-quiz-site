@@ -1,0 +1,151 @@
+{
+  "question_id": "katawaku3-2025-late-gakka-006",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D18-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-2-D18-%E5%9E%8B%E6%9E%A0%E6%96%BD%E5%B7%A5%EF%BC%88%E5%9E%8B%E6%9E%A0%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "スチールテープで直角を求めるときは、各辺の長さが4m、5m、6mの三角形を描けばよい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。テープによる直角出し。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スチールテープで直角を求めるときは、各辺の長さが4メートル、5メートル、6メートルの三角形を描けばよい。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "直角三角形なら、短い二辺の長さの二乗を足した値が、最も長い辺の長さの二乗に等しくなります。4の二乗と5の二乗の和は41で、6の二乗の36とは一致しません。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "s08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "たとえば3メートル、4メートル、5メートルなら、9と16の和が25になるので直角を出せます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "スチールテープで直角を求めるときは、各辺の長さが4m、5m、6mの三角形を描けばよい。",
+      "error_span": "スチールテープで直角を求めるときは、各辺の長さが4m、5m、6mの三角形を描けばよい。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "スチールテープで直角を求めるときは、各辺の長さが4m、5m、6mの三角形を描けばよい。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s07"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値に付く単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法の正しい記述",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の誤った記述",
+      "reading": "ばつ"
+    }
+  ]
+}
