@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。タックコートは、一般にゴム入りアスファルト乳剤、ピーケーアールティー、が用いられる。",
+      "say": "正解は2番。タックコートには一般に、ゴム入りのピーケーアールティーを使うという記述です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一般のタックコートはピーケー4等を用います。ピーケーアールティーは排水性舗装等で用いる特定の乳剤。",
+      "say": "2番は、一般のタックコートにゴム入りの乳剤を使うとしました。タックコートは、上下の舗装の層を接着するために散布する液です。一般的な材料はピーケー4などです。ゴム入りのピーケーアールティーは、排水性が必要な舗装などで使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、養生後は汚れや損傷を避けるため、次層を速やかに施工します。",
+      "say": "1番は材料が落ち着いた後に早く次の層を敷く話で、接着面が汚れるのを防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、適切な加温で低温下の分解、養生を促進できます。",
+      "say": "3番は寒い時期に適切に加温して散布し、乳剤が接着できる状態になるまでの時間を短くする方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ディストリビュータで所定量を均一に散布します。",
+      "say": "4番は散布機を使う内容で、ノズルを通して材料を幅全体に均等にまきます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "タックコートは、上下のアスファルト層を付着させるために散布します。",
+      "say": "タックコートは舗装の層を接着し、乳剤は舗装の種類に合わせて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,15 +178,19 @@
       "judgement_span": "タックコートの養生後は、できるだけ早く次の層を施工する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-2"
+      "covered_by": [
+        "reason-2"
+      ]
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "タックコートは、一般にゴム入りアスファルト乳剤（PKR-T）が用いられる。",
-      "error_span": "タックコートは、一般にゴム入りアスファルト乳剤（PKR-T）が用いられる。",
+      "judgement_span": "ゴム入りアスファルト乳剤（PKR-T）",
+      "error_span": "ゴム入りアスファルト乳剤（PKR-T）",
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -194,7 +198,9 @@
       "judgement_span": "寒冷期は、加温して散布するとタックコートの養生時間を短縮できる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-3"
+      "covered_by": [
+        "reason-3"
+      ]
     },
     {
       "choice_label": "4",
@@ -202,7 +208,9 @@
       "judgement_span": "タックコートの散布は、一般にアスファルトディストリビュータを使用する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "reason-4"
+      "covered_by": [
+        "reason-4"
+      ]
     }
   ],
   "symbols": [
@@ -221,6 +229,24 @@
     {
       "claim": "問題と各肢の判定・技術上の説明",
       "source": "data/qualification-staging/kenki/level2/2026-type5.json#13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "タックコートの乳剤を選ぶ条件",
+      "rows": [
+        [
+          "一般的な舗装",
+          "PK-4など"
+        ],
+        [
+          "排水性舗装など",
+          "PKR-T"
+        ]
+      ],
+      "caption": "舗装の用途に応じて使い分ける"
     }
   ]
 }

@@ -181,7 +181,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。25トンです。",
+      "say": "正解は3番。追加で必要なアスファルト混合物は、25トンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -192,7 +192,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "厚さ6センチメートルを0.06メートルに直します。40メートルに幅5メートルと厚さ0.06メートルをかけると、必要体積は12立方メートルです。密度2.5トン毎立方メートルをかけて全量は30トン。手持ちの5トンを引くと、追加分は25トンです。",
+      "say": "3番は、追加の材料が25トンという答えです。残りの距離が40メートル、幅が5メートル、厚さが6センチメートルです。締め固めた材料は1立方メートル当たり2点5トンで、手元に5トンあります。まず厚さを0点06メートルにそろえます。距離と幅と厚さを掛けると12立方メートルです。これに密度2点5を掛けて、舗装に必要な全量は30トンです。手元にある5トンを引くと、追加分は25トンです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "30トンは残りの区間を舗装するための全量です。追加の量は手持ちを引いて求めます。",
+      "say": "4番の30トンは残りを舗装するための総量です。追加するときは、手元の5トンを差し引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な体積に締固め後の密度を掛け、現場で使える手持ち量を引きます。",
+      "say": "残りの舗装に使う体積を質量に直し、手元にある材料の質量を引きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,7 +224,9 @@
       "judgement_span": "6t",
       "error_span": "6t",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "2",
@@ -232,7 +234,9 @@
       "judgement_span": "12t",
       "error_span": "12t",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "3",
@@ -240,15 +244,19 @@
       "judgement_span": "25t",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-1"
+      "covered_by": [
+        "reason-1"
+      ]
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "30t",
       "error_span": "30t",
-      "reason_mode": "detailed",
-      "covered_by": "reason-2"
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
     }
   ],
   "symbols": [
@@ -277,6 +285,51 @@
     {
       "claim": "問題と各肢の判定・技術上の説明",
       "source": "data/qualification-staging/kenki/level2/2026-type5.json#18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "舗装に追加する混合物の質量",
+      "rows": [
+        [
+          "舗装の体積",
+          "40 × 5 × 0.06 ＝ 12 m³"
+        ],
+        [
+          "残りの区間に必要な全量",
+          "12 × 2.5 ＝ 30 t"
+        ],
+        [
+          "追加で必要な量",
+          "30 − 5 ＝ 25 t"
+        ]
+      ],
+      "caption": "厚さの単位をメートルにそろえる",
+      "pinned_numbers": [
+        [
+          "残りの距離",
+          "40 m"
+        ],
+        [
+          "舗装幅",
+          "5 m"
+        ],
+        [
+          "舗装厚",
+          "6 cm"
+        ],
+        [
+          "締固め後の密度",
+          "2.5 t/m³"
+        ],
+        [
+          "手元にある混合物",
+          "5 t"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
