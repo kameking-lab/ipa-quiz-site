@@ -1,0 +1,185 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q60",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=19",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "日本の郷土料理と地域の組み合わせのうち、最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "出雲そば ― 東北地方"
+      },
+      {
+        "label_official": "2",
+        "text": "チャンプルー ― 沖縄地方"
+      },
+      {
+        "label_official": "3",
+        "text": "きりたんぽ ― 北海道地方"
+      },
+      {
+        "label_official": "4",
+        "text": "ジンギスカン鍋 ― 中国地方"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "郷土料理と地域について、最も適切な組み合わせを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。郷土料理と地域。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の郷土料理と地域の組み合わせのうち、最も適切なものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。出雲そば、東北地方。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。チャンプルー、沖縄地方。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。きりたんぽ、北海道地方。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジンギスカン鍋、中国地方。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "郷土料理と地域について、最も適切な組み合わせを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。チャンプルー、沖縄地方です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "チャンプルーは豆腐や野菜などを炒め合わせる沖縄の料理である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、出雲そばは島根県、すなわち中国地方の郷土料理である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、きりたんぽは秋田県、すなわち東北地方の郷土料理である。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "エについて補足すると、ジンギスカン鍋は羊肉と野菜を焼く北海道の郷土料理である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "出雲そば ― 東北地方",
+      "error_span": "出雲そば ― 東北地方",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "チャンプルー ― 沖縄地方",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "きりたんぽ ― 北海道地方",
+      "error_span": "きりたんぽ ― 北海道地方",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ジンギスカン鍋 ― 中国地方",
+      "error_span": "ジンギスカン鍋 ― 中国地方",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ]
+}

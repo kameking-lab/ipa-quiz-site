@@ -1,0 +1,185 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=12",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "食品中の汚染物質に関する次の記述のうち、適切でないものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アフラトキシン（かび毒）は、通常の殺菌工程では分解されない。"
+      },
+      {
+        "label_official": "2",
+        "text": "食品に残留する農薬、飼料添加物および動物用医薬品について、平成 18 年からネガティブリスト制度が実施されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "豆類や生あんに含まれるシアン（青酸）化合物には、基準値が設定されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "厚生労働省による「妊婦への魚介類の摂取と水銀に関する注意事項」では、妊婦が水銀濃度の高い魚介類を偏って多量に食べることは避け、水銀摂取量を減らすことで魚食のメリットを活かすことが期待されている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "食品中の汚染物質について、適切でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。食品中の汚染物質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "食品中の汚染物質に関する次の記述のうち、適切でないものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アフラトキシン、かび毒、は、通常の殺菌工程では分解されない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。食品に残留する農薬、飼料添加物および動物用医薬品について、平成、18、年からネガティブリスト制度が実施されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。豆類や生あんに含まれるシアン、青酸、化合物には、基準値が設定されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。厚生労働省による、妊婦への魚介類の摂取と水銀に関する注意事項、では、妊婦が水銀濃度の高い魚介類を偏って多量に食べることは避け、水銀摂取量を減らすことで魚食のメリットを活かすことが期待されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品中の汚染物質について、適切でないものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。食品に残留する農薬、飼料添加物および動物用医薬品について、平成、18、年からネガティブリスト制度が実施されている、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2006年に導入されたのはポジティブリスト制度で、基準を超えて農薬などが残留する食品の販売を原則禁止する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、アフラトキシンは熱に安定で、通常の加熱殺菌での除去は難しい。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、豆類や生あんにはシアン化合物について食品の規格基準がある。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "エについて補足すると、妊婦には一部魚介類の水銀摂取量に注意しながら、魚介類の栄養も利用することが勧められる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アフラトキシン（かび毒）は、通常の殺菌工程では分解されない",
+      "error_span": "アフラトキシン（かび毒）は、通常の殺菌工程では分解されない",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "食品に残留する農薬、飼料添加物および動物用医薬品について、平成 18 年からネガティブリスト制度が実施されている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "豆類や生あんに含まれるシアン（青酸）化合物には、基準値が設定されている",
+      "error_span": "豆類や生あんに含まれるシアン（青酸）化合物には、基準値が設定されている",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "厚生労働省による「妊婦への魚介類の摂取と水銀に関する注意事項」では、妊婦が水銀濃度の高い魚介類を偏って多量に食べることは避け、水銀摂取量を減らすことで魚食のメリットを活かすことが期待されている",
+      "error_span": "厚生労働省による「妊婦への魚介類の摂取と水銀に関する注意事項」では、妊婦が水銀濃度の高い魚介類を偏って多量に食べることは避け、水銀摂取量を減らすことで魚食のメリットを活かすことが期待されている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ]
+}

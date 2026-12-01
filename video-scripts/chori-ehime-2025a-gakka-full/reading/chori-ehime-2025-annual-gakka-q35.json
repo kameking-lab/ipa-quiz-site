@@ -1,0 +1,191 @@
+{
+  "question_id": "chori-ehime-2025-annual-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/156910.pdf#page=12",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/156912.pdf#page=1",
+    "law_reference_date": "2025-08-19"
+  },
+  "original": {
+    "prompt": "洗浄と消毒に関する次の記述のうち、最も適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "次亜塩素酸ナトリウムは、食品添加物に指定されていないため、食品の消毒殺菌には使用できない。"
+      },
+      {
+        "label_official": "2",
+        "text": "消毒用エタノールの消毒力は、70％に薄めた溶液よりも 100％のものの方が強い。"
+      },
+      {
+        "label_official": "3",
+        "text": "クレゾール石けん液は、芽胞やウイルスを死滅させる効果がない。"
+      },
+      {
+        "label_official": "4",
+        "text": "逆性せっけん（陽イオン界面活性剤）は、殺菌力はほとんどないが、洗浄力が非常に強い。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "洗浄と消毒について、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。洗浄と消毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "洗浄と消毒に関する次の記述のうち、最も適切なものを1つ選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。次亜塩素酸ナトリウムは、食品添加物に指定されていないため、食品の消毒殺菌には使用できない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。消毒用エタノールの消毒力は、70パーセントに薄めた溶液よりも、100パーセントのものの方が強い。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。クレゾール石けん液は、芽胞やウイルスを死滅させる効果がない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。逆性せっけん、陽イオン界面活性剤、は、殺菌力はほとんどないが、洗浄力が非常に強い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "洗浄と消毒について、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。クレゾール石けん液は、芽胞やウイルスを死滅させる効果がない、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "クレゾール石けん液は一般細菌の消毒に用いられるが、芽胞や一部のウイルスには十分に効かない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、次亜塩素酸ナトリウムは指定添加物で、基準に従い食品の殺菌にも用いられる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、逆性せっけんは殺菌に用いるが、汚れを落とす洗浄力は弱い。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-12",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "イについて補足すると、エタノールは一定量の水を含む消毒用濃度の方が、無水のものより消毒に適する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "次亜塩素酸ナトリウムは、食品添加物に指定されていないため、食品の消毒殺菌には使用できない",
+      "error_span": "次亜塩素酸ナトリウムは、食品添加物に指定されていないため、食品の消毒殺菌には使用できない",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "消毒用エタノールの消毒力は、70％に薄めた溶液よりも 100％のものの方が強い",
+      "error_span": "消毒用エタノールの消毒力は、70％に薄めた溶液よりも 100％のものの方が強い",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "クレゾール石けん液は、芽胞やウイルスを死滅させる効果がない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "逆性せっけん（陽イオン界面活性剤）は、殺菌力はほとんどないが、洗浄力が非常に強い",
+      "error_span": "逆性せっけん（陽イオン界面活性剤）は、殺菌力はほとんどないが、洗浄力が非常に強い",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位・演算・記号",
+      "reading": "パーセント"
+    }
+  ]
+}
