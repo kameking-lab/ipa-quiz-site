@@ -1,0 +1,238 @@
+{
+  "question_id": "takken-2023-october-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R5_qestion_answer%E3%80%80.pdf",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2025/03/R5_qestion_answer%E3%80%80.pdf",
+    "law_reference_date": "2023-04-01",
+    "attribution": "出典：一般財団法人不動産適正取引推進機構 令和5年度宅地建物取引士資格試験 問題・正解番号表。"
+  },
+  "original": {
+    "prompt": "建築基準法に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "地方公共団体は、条例で、津波、高潮、出水等による危険の著しい区域を災害危険区域として指定し、当該区域内における住居の用に供する建築物の建築を禁止することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "3 階建て以上の建築物の避難階以外の階を、床面積の合計が1,500 m2 を超える物品販売業の店舗の売場とする場合には、当該階から避難階又は地上に通ずる2 以上の直通階段を設けなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築物が防火地域及び準防火地域にわたる場合、その全部について準防火地域内の建築物に関する規定を適用する。"
+      },
+      {
+        "label_official": "4",
+        "text": "石綿等をあらかじめ添加した建築材料は、石綿等を飛散又は発散させるおそれがないものとして国土交通大臣が定めたもの又は国土交通大臣の認定を受けたものを除き、使用してはならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法に関する次の記述のうち、誤っているものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。建築基準法。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。地方公共団体は、条例で、津波、高潮、出水等による危険の著しい区域を災害危険区域として指定し、当該区域内における住居の用に供する建築物の建築を禁止することができる。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3階建て以上の建築物の避難階以外の階を、床面積の合計が1、500平方メートルを超える物品販売業の店舗の売場とする場合には、当該階から避難階又は地上に通ずる2以上の直通階段を設けなければならない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築物が防火地域及び準防火地域にわたる場合、その全部について準防火地域内の建築物に関する規定を適用する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。石綿等をあらかじめ添加した建築材料は、石綿等を飛散又は発散させるおそれがないものとして国土交通大臣が定めたもの又は国土交通大臣の認定を受けたものを除き、使用してはならない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法に関する次の記述のうち、誤っているものはどれですか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。建築物が防火地域及び準防火地域にわたる場合、その全部について準防火地域内の建築物に関する規定を適用する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "防火地域と準防火地域にまたがる場合、原則として全部に厳しい防火地域の規定が適用される。防火壁で区画する場合等の例外とは区別する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。地方公共団体は条例で災害危険区域を指定し、居住用建築物の建築を禁止する等の制限を定められる。建築基準法39条。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。所定規模を超える物品販売店舗の売場には、避難のため2以上の直通階段を設ける必要がある。建築基準法施行令121条。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。石綿等をあらかじめ添加した建材は、飛散、発散のおそれがないものとして指定、認定されたもの等を除き使用できない。建築基準法28条の2。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "出題時の建築基準法65条。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "地方公共団体は、条例で、津波、高潮、出水等による危険の著しい区域を災害危険区域として指定し、当該区域内における住居の用に供する建築物の建築を禁止することができる。",
+      "error_span": "地方公共団体は、条例で、津波、高潮、出水等による危険の著しい区域を災害危険区域として指定し、当該区域内における住居の用に供する建築物の建築を禁止することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3 階建て以上の建築物の避難階以外の階を、床面積の合計が1,500 m2 を超える物品販売業の店舗の売場とする場合には、当該階から避難階又は地上に通ずる2 以上の直通階段を設けなければならない。",
+      "error_span": "3 階建て以上の建築物の避難階以外の階を、床面積の合計が1,500 m2 を超える物品販売業の店舗の売場とする場合には、当該階から避難階又は地上に通ずる2 以上の直通階段を設けなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "建築物が防火地域及び準防火地域にわたる場合、その全部について準防火地域内の建築物に関する規定を適用する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "石綿等をあらかじめ添加した建築材料は、石綿等を飛散又は発散させるおそれがないものとして国土交通大臣が定めたもの又は国土交通大臣の認定を受けたものを除き、使用してはならない。",
+      "error_span": "石綿等をあらかじめ添加した建築材料は、石綿等を飛散又は発散させるおそれがないものとして国土交通大臣が定めたもの又は国土交通大臣の認定を受けたものを除き、使用してはならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " m2",
+      "meaning": "面積または体積の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "防火地域と準防火地域にまたがる場合、原則として全部に厳しい防火地域の規定が適用される。防火壁で区画する場合等の例外とは区別する。出題時の建築基準法65条。",
+      "source": "https://www.retio.or.jp/wp-content/uploads/2025/03/R5_qestion_answer%E3%80%80.pdf"
+    },
+    {
+      "claim": "防火地域と準防火地域にまたがる場合、原則として全部に厳しい防火地域の規定が適用される。防火壁で区画する場合等の例外とは区別する。出題時の建築基準法65条。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201_20230401_504AC0000000069"
+    },
+    {
+      "claim": "防火地域と準防火地域にまたがる場合、原則として全部に厳しい防火地域の規定が適用される。防火壁で区画する場合等の例外とは区別する。出題時の建築基準法65条。",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338_20230401_505CO0000000034"
+    }
+  ]
+}

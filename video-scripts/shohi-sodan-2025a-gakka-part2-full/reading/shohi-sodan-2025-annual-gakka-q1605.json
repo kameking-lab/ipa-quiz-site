@@ -1,0 +1,221 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1605",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=24",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "次の文章の［］に入る最も適切な語句を、各文章に続けて示す選択肢の中から１つ選び、解答用紙の解答欄にその番号をマークしなさい。\n\n住宅ローン金利には、変動金利型、固定金利期間選択型、全期間固定金利型があるが、変動金利型は、一般的に［オ］ごとに金利の見直しが行われる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "３ヵ月"
+      },
+      {
+        "label_official": "2",
+        "text": "６ヵ月"
+      },
+      {
+        "label_official": "3",
+        "text": "９ヵ月"
+      },
+      {
+        "label_official": "4",
+        "text": "１年"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "住宅ローンの変動金利型について、空欄オに入る最も適切な語句を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17の5。住宅ローンの変動金利。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章の空欄に入る最も適切な語句を、各文章に続けて示す選択肢の中から1つ選び、番号で答えなさい。住宅ローン金利には、変動金利型、固定金利期間選択型、全期間固定金利型があるが、変動金利型は、一般的に空欄オごとに金利の見直しが行われる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3ヵ月。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6ヵ月。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9ヵ月。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1年。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅ローンの変動金利型について、空欄オに入る最も適切な語句を一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。6ヵ月。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "変動金利は一般に6か月ごとに見直す。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。一般的な金利見直し周期は3か月ではなく半年です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。一般的な金利見直し周期は9か月ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "返済額の見直し周期とは区別する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "３ヵ月",
+      "error_span": "３ヵ月",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "６ヵ月",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "９ヵ月",
+      "error_span": "９ヵ月",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "１年",
+      "error_span": "１年",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "［オ］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄オ"
+    },
+    {
+      "literal": "[]",
+      "meaning": "無記入欄",
+      "reading": "空欄"
+    }
+  ]
+}

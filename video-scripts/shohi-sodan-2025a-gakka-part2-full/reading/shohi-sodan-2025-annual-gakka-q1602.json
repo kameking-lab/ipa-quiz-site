@@ -1,0 +1,221 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1602",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=23",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "次の文章の［］に入る最も適切な語句を、各文章に続けて示す選択肢の中から１つ選び、解答用紙の解答欄にその番号をマークしなさい。\n\nクレジットカードは、商品やサービスなどの決済においてカード保有者の信用によって後払いが可能となっている。このため、クレジットカードは、［イ］が承認した利用限度額の範囲内で決済を行うことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "加盟店"
+      },
+      {
+        "label_official": "2",
+        "text": "決済代行会社"
+      },
+      {
+        "label_official": "3",
+        "text": "信用調査会社"
+      },
+      {
+        "label_official": "4",
+        "text": "カード会社"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "クレジットカードの空欄イに入る最も適切な語句を一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17の2。カードの利用限度額。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章の空欄に入る最も適切な語句を、各文章に続けて示す選択肢の中から1つ選び、番号で答えなさい。クレジットカードは、商品やサービスなどの決済においてカード保有者の信用によって後払いが可能となっている。このため、クレジットカードは、空欄イが承認した利用限度額の範囲内で決済を行うことができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。加盟店。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。決済代行会社。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。信用調査会社。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。カード会社。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クレジットカードの空欄イに入る最も適切な語句を一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。カード会社。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。加盟店は支払いを受ける側で、カード保有者の利用枠を承認する主体ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。決済代行会社は決済処理等を媒介するが、保有者のカード利用枠の承認主体ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。信用調査会社は情報を提供することがあっても、直接カード利用限度額を承認する会社ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "発行カード会社が審査等に基づき承認した利用限度額の範囲で利用する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "加盟店",
+      "error_span": "加盟店",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "決済代行会社",
+      "error_span": "決済代行会社",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "信用調査会社",
+      "error_span": "信用調査会社",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "カード会社",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "［イ］",
+      "meaning": "空欄のラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "[]",
+      "meaning": "無記入欄",
+      "reading": "空欄"
+    }
+  ]
+}

@@ -1,0 +1,290 @@
+{
+  "question_id": "fp1-2026-september-gakka-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf",
+    "answer_url": "https://www2.kinzai.or.jp/data/202609/fp01_g.pdf",
+    "law_reference_date": "2026-04-01",
+    "attribution": "出典：一般社団法人金融財政事情研究会 ファイナンシャル・プランニング技能検定1級 学科試験 基礎編（2026年9月）。改行・空白を整形し、選択肢番号1～4をア～エへ変更。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "居住者であるＡさんは、2026年４月１日に特定口座（源泉徴収選択口座）で、国内\nの上場株式を投資対象とするＸファンドを購入した。下記の〈Ｘファンドに関する資\n料〉に基づき、Ｘファンドに係る購入日から2026年９月９日までのトータルリターンと\nして、次のうち最も適切なものはどれか。 \nなお、トータルリターンの算出にあたって、収益分配金の額は税引後の金額を用いるも\nのとし、収益分配金の受取時において所得税および復興特別所得税、住民税について源\n泉（特別）徴収される税額は円未満切捨てとすること。 \n \n〈Ｘファンドに関する資料〉 \n・分配金受取コースを選択 \n・購入時の基準価額    ： 15,000円 \n・購入時手数料      ： 購入時の基準価額の2.2％（税込） \n・買付口数        ： 100万口 \n・運用管理費用（信託報酬）： 0.55％（税込） \n・信託財産留保額         ： なし \n・決算日         ： 年１回（６月25日） \n・取引の状況。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "4,577円"
+      },
+      {
+        "label_official": "2",
+        "text": "10,906円"
+      },
+      {
+        "label_official": "3",
+        "text": "12,937円"
+      },
+      {
+        "label_official": "4",
+        "text": "14,969円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エックスファンドの購入日から2026年9月9日までのトータルリターンで、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。投資信託のトータルリターン。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "居住者であるエーさんは、2026年4月1日に特定口座、源泉徴収選択口座、で、国内の上場株式を投資対象とするエックスファンドを購入した。これから読む、エックスファンドに関する資料、に基づき、エックスファンドに係る購入日から2026年9月9日までのトータルリターンとして、次のうち最も適切なものはどれか。なお、トータルリターンの算出にあたって、収益分配金の額は税引後の金額を用いるものとし、収益分配金の受取時において所得税および復興特別所得税、住民税について源泉、特別、徴収される税額は円未満切捨てとすること。エックスファンドに関する資料。分配金受取コースを選択。購入時の基準価額、15000円。購入時手数料、購入時の基準価額の2.2パーセント、税込。買付口数、100万口。運用管理費用、信託報酬、0.55パーセント、税込。信託財産留保額、なし。決算日、年1回、6月25日。取引の状況。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "日付は2026年4月1日、基準価額は15000円、収益分配金は該当なし、取引の内容は100万口購入。日付は2026年6月25日、基準価額は14900円、注、収益分配金は300円、取引の内容は分配金受取。日付は2026年9月9日、基準価額は15200円、収益分配金は該当なし、取引の内容は該当なし。注、分配落ち後の基準価額である。注記。上記の資料において、基準価額、手数料および収益分配金は、1万口当たりの金額。である。注2026、年4月1日に100万口購入後、追加購入、解約等は行っていない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。4577円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10906円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。12937円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。14969円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスファンドの購入日から2026年9月9日までのトータルリターンで、最も適切なものはどれですか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。12937円。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "普通分配金は2万円、元本払戻金は1万円です。普通分配金から税額4063円を引くと、税引後の分配金の合計は25937円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "期末評価額152万円に税引後の分配金を足し、手数料込みの購入費用153万3000円を引くと12937円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "4,577円",
+      "error_span": "4,577円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10,906円",
+      "error_span": "10,906円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "12,937円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "14,969円",
+      "error_span": "14,969円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "15,000",
+      "meaning": "桁区切り",
+      "reading": "15000"
+    },
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "アルファベットの読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "X",
+      "meaning": "アルファベットの読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "※",
+      "meaning": "注記の開始",
+      "reading": "注記"
+    },
+    {
+      "literal": "※2026",
+      "meaning": "注記番号",
+      "reading": "注2026"
+    },
+    {
+      "literal": "14,900",
+      "meaning": "桁区切り",
+      "reading": "14900"
+    },
+    {
+      "literal": "15,200",
+      "meaning": "桁区切り",
+      "reading": "15200"
+    },
+    {
+      "literal": "4,577",
+      "meaning": "桁区切り",
+      "reading": "4577"
+    },
+    {
+      "literal": "10,906",
+      "meaning": "桁区切り",
+      "reading": "10906"
+    },
+    {
+      "literal": "12,937",
+      "meaning": "桁区切り",
+      "reading": "12937"
+    },
+    {
+      "literal": "14,969",
+      "meaning": "桁区切り",
+      "reading": "14969"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "普通分配金は2万円、元本払戻金は1万円です。普通分配金から税額4063円を引くと、税引後の分配金の合計は25937円です。",
+      "source": "https://direct.smd-am.co.jp/learn/guide/total-return/"
+    },
+    {
+      "claim": "普通分配金は2万円、元本払戻金は1万円です。普通分配金から税額4063円を引くと、税引後の分配金の合計は25937円です。",
+      "source": "https://www.imaj.or.jp/glossary/detail/58.html"
+    },
+    {
+      "claim": "普通分配金は2万円、元本払戻金は1万円です。普通分配金から税額4063円を引くと、税引後の分配金の合計は25937円です。",
+      "source": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf"
+    },
+    {
+      "claim": "普通分配金は2万円、元本払戻金は1万円です。普通分配金から税額4063円を引くと、税引後の分配金の合計は25937円です。",
+      "source": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1330.htm"
+    }
+  ]
+}

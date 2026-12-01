@@ -1,0 +1,235 @@
+{
+  "question_id": "fp1-2026-september-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf",
+    "answer_url": "https://www2.kinzai.or.jp/data/202609/fp01_g.pdf",
+    "law_reference_date": "2026-04-01",
+    "attribution": "出典：一般社団法人金融財政事情研究会 ファイナンシャル・プランニング技能検定1級 学科試験 基礎編（2026年9月）。改行・空白を整形し、選択肢番号1～4をア～エへ変更。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "下記の〈条件〉で、為替予約を付けずに円貨を外貨に交換して外貨預金に預け入れ、\n満期時に外貨を円貨に交換して受け取る場合における利回り（単利による年換算）と\nして、次のうち最も適切なものはどれか。なお、３カ月は0.25年として計算し、税金\n等は考慮せず、計算結果は表示単位の小数点以下第３位を四捨五入すること。 \n \n〈条件〉 \n・外貨預金の通貨、期間、利率 \n米ドル、期間３カ月、利率3.40％（年率） \n・為替レート",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.17％"
+      },
+      {
+        "label_official": "2",
+        "text": "0.67％"
+      },
+      {
+        "label_official": "3",
+        "text": "2.70％"
+      },
+      {
+        "label_official": "4",
+        "text": "2.92％"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "円で受け取る外貨預金の利回りを単利で年換算すると、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。外貨預金の利回り。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから読む、条件、で、為替予約を付けずに円貨を外貨に交換して外貨預金に預け入れ、満期時に外貨を円貨に交換して受け取る場合における利回り、単利による年換算、として、次のうち最も適切なものはどれか。なお、3カ月は0.25年として計算し、税金等は考慮せず、計算結果は表示単位の小数点以下第3位を四捨五入すること。条件。外貨預金の通貨、期間、利率米ドル、期間3カ月、利率3.40パーセント、年率。為替レート。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "時点は預入時為替レート、ティーティーエスは148.00円、ティーティーエムは147.00円、ティーティービーは146.00円。時点は満期時為替レート、ティーティーエスは149.00円、ティーティーエムは148.00円、ティーティービーは147.00円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.17パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.67パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2.70パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.92パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "円で受け取る外貨預金の利回りを単利で年換算すると、最も適切なものはどれですか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。0.67パーセント。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "預入時には銀行が外貨を売るレート148円を使い、満期時には銀行が外貨を買うレート147円を使います。3カ月の外貨の増加倍率は、1に3.40パーセントの4分の1を足した値です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "その倍率に147を掛けて148で割り、1を引いた値を4倍して年率に直すと、約0.67パーセントです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.17％",
+      "error_span": "0.17％",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.67％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2.70％",
+      "error_span": "2.70％",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2.92％",
+      "error_span": "2.92％",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "TTS",
+      "meaning": "アルファベットの読み",
+      "reading": "ティーティーエス"
+    },
+    {
+      "literal": "TTM",
+      "meaning": "アルファベットの読み",
+      "reading": "ティーティーエム"
+    },
+    {
+      "literal": "TTB",
+      "meaning": "アルファベットの読み",
+      "reading": "ティーティービー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "預入時には銀行が外貨を売るレート148円を使い、満期時には銀行が外貨を買うレート147円を使います。3カ月の外貨の増加倍率は、1に3.40パーセントの4分の1を足した値です。",
+      "source": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf"
+    }
+  ]
+}

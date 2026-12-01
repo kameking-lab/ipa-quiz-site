@@ -1,0 +1,182 @@
+{
+  "question_id": "yobi-tanto-2026-annual-admin-law-q19-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001466957.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001467794.pdf",
+    "law_reference_date": "2026-07-19",
+    "attribution": "出典：法務省 令和8年司法試験予備試験 短答式試験問題（行政法）第19問・同正解及び配点。問題文は公式PDFから文字起こしし、解答欄ごとに設問を分けて表示。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "訴えの利益に関する次のアからエまでの各記述について、最高裁判所の判例に照らし、それぞれ正しい場合には１を、誤っている場合には２を選びなさい。\n\nイ．免職処分を受けた公務員が、その後市議会議員選挙の候補者となり、公職選挙法の規定により公務員を退職したものとみなされることになる場合は、当該免職処分の取消しを求める訴えの利益は失われる。",
+    "conditions": [
+      "原問は記述ア・イ・ウ・エを解答欄［No.43］〜［No.46］で個別に解答します。この設問は記述イ（［No.44］）です。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "最高裁判所の判例に照らし、記述イは正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19の2。処分の効力と訴えの利益。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "訴えの利益に関する次のアからエまでの各記述について、最高裁判所の判例に照らし、それぞれ正しい場合には1を、誤っている場合には2を選びなさい。イ。免職処分を受けた公務員が、その後市議会議員選挙の候補者となり、公職選挙法の規定により公務員を退職したものとみなされることになる場合は、当該免職処分の取消しを求める訴えの利益は失われる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "原問は記述ア、イ、ウ、エを解答欄、番号43、から、番号46、で個別に解答します。この設問は記述イ、番号44、です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最高裁判所の判例に照らし、記述イは正しいですか、誤っていますか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "判例、最大判昭和40年4月28日、は、免職処分を受けた公務員が公職の候補者となり、公職選挙法の規定により公務員の職を辞したものとみなされる場合であっても、免職処分が取り消されれば、免職の日から辞職とみなされる日までの給料請求権等を回復できるから、免職処分の取消しを求める訴えの利益は失われないとした。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "行政事件訴訟法9条1項括弧書の、回復すべき法律上の利益、が認められる例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "\nイ.",
+      "meaning": "記述ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "No.43",
+      "meaning": "原問の番号",
+      "reading": "番号43"
+    },
+    {
+      "literal": "No.46",
+      "meaning": "原問の番号",
+      "reading": "番号46"
+    },
+    {
+      "literal": "No.44",
+      "meaning": "原問の番号",
+      "reading": "番号44"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

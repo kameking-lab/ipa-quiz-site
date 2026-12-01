@@ -1,0 +1,233 @@
+{
+  "question_id": "fp1-2026-september-gakka-q19",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf",
+    "answer_url": "https://www2.kinzai.or.jp/data/202609/fp01_g.pdf",
+    "law_reference_date": "2026-04-01",
+    "attribution": "出典：一般社団法人金融財政事情研究会 ファイナンシャル・プランニング技能検定1級 学科試験 基礎編（2026年9月）。改行・空白を整形し、選択肢番号1～4をア～エへ変更。解説は独自作成。"
+  },
+  "original": {
+    "prompt": "Ｘ株式会社のＲＯＥが8.0％、配当性向が40％であり、Ｘ社株式１株当たりの予想配当\nが60円である場合、定率で配当が成長して支払われる配当割引モデルにより計算した\nＸ社株式の理論株価として、次のうち最も適切なものはどれか。なお、期待収益率（割\n引率）は6.4％とし、期待成長率はサスティナブル成長率と同率であるものとして計算\nすること。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1,250円"
+      },
+      {
+        "label_official": "2",
+        "text": "1,875円"
+      },
+      {
+        "label_official": "3",
+        "text": "2,500円"
+      },
+      {
+        "label_official": "4",
+        "text": "3,750円"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エックス社株式の理論株価として、次のうち最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。配当割引モデル。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス株式会社のアールオーイーが8.0パーセント、配当性向が40パーセントであり、エックス社株式1株当たりの予想配当が60円である場合、定率で配当が成長して支払われる配当割引モデルにより計算したエックス社株式の理論株価として、次のうち最も適切なものはどれか。なお、期待収益率、割引率、は6.4パーセントとし、期待成長率はサスティナブル成長率と同率であるものとして計算すること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1250円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1875円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2500円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3750円。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックス社株式の理論株価として、次のうち最も適切なものはどれですか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。3750円。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "内部留保率は100パーセントから配当性向40パーセントを引いた60パーセントです。自己資本利益率8パーセントに内部留保率を掛けると、持続可能な成長率は4.8パーセントです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "予想配当60円を、割引率6.4パーセントから成長率4.8パーセントを引いた0.016で割り、3750円となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1,250円",
+      "error_span": "1,250円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1,875円",
+      "error_span": "1,875円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2,500円",
+      "error_span": "2,500円",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "3,750円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "割合",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "X",
+      "meaning": "アルファベットの読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "ROE",
+      "meaning": "アルファベットの読み",
+      "reading": "アールオーイー"
+    },
+    {
+      "literal": "1,250",
+      "meaning": "桁区切り",
+      "reading": "1250"
+    },
+    {
+      "literal": "1,875",
+      "meaning": "桁区切り",
+      "reading": "1875"
+    },
+    {
+      "literal": "2,500",
+      "meaning": "桁区切り",
+      "reading": "2500"
+    },
+    {
+      "literal": "3,750",
+      "meaning": "桁区切り",
+      "reading": "3750"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "内部留保率は100パーセントから配当性向40パーセントを引いた60パーセントです。自己資本利益率8パーセントに内部留保率を掛けると、持続可能な成長率は4.8パーセントです。",
+      "source": "https://www.kinzai.or.jp/uploads/lib/question/202609/fp01_g_kiso.pdf"
+    }
+  ]
+}
