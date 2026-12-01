@@ -1,0 +1,299 @@
+{
+  "question_id": "ahaki-anma-2024-annual-am-q78",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_32_anma_am.pdf#page=20",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_32_a.html"
+  },
+  "original": {
+    "prompt": "次の文で示す症例について、問題77、問題78の問いに答えよ。",
+    "conditions": [
+      "「87歳の女性。昨日から右膝痛と38℃の発熱が出現した。右膝関節に熱感、腫脹及び膝蓋跳動を認める。関節液の偏光顕微鏡観察で結晶を認めた。」",
+      "確認された結晶の成分で可能性が高いのはどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "尿酸ナトリウム"
+      },
+      {
+        "label_official": "2",
+        "text": "ヒアルロン酸ナトリウム"
+      },
+      {
+        "label_official": "3",
+        "text": "シュウ酸カルシウム"
+      },
+      {
+        "label_official": "4",
+        "text": "ピロリン酸カルシウム"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "確認された結晶の成分で可能性が高いのはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問78。文で示す症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文で示す症例について、問題77、問題78の問いに答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "87歳の女性。昨日から右膝痛と38°シーの発熱が出現した。右膝関節に熱感、腫脹及び膝蓋跳動を認める。関節液の偏光顕微鏡観察で結晶を認めた。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "確認された結晶の成分で可能性が高いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。尿酸ナトリウム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ヒアルロン酸ナトリウム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シュウ酸カルシウム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ピロリン酸カルシウム。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "確認された結晶の成分で可能性が高いのはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ピロリン酸カルシウムです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ピロリン酸カルシウムという内容でした。偽痛風では関節軟骨などに沈着したピロリン酸カルシウム結晶が関節炎を引き起こす。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、尿酸ナトリウムという内容でした。尿酸ナトリウム結晶は痛風の原因である。偽痛風の結晶とは成分が異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ヒアルロン酸ナトリウムという内容でした。ヒアルロン酸ナトリウムは関節液に含まれる成分で、偽痛風で確認される結晶ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シュウ酸カルシウムという内容でした。シュウ酸カルシウムは、偽痛風を起こす代表的な結晶ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "偽痛風では関節軟骨などに沈着したピロリン酸カルシウム結晶が関節炎を引き起こす。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "尿酸ナトリウム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ヒアルロン酸ナトリウム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "シュウ酸カルシウム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ピロリン酸カルシウム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "文で示す症例",
+      "rows": [
+        [
+          "4番",
+          "偽痛風では関節軟骨などに沈着したピロリン酸カルシウム結晶が関節炎を引き起こす"
+        ],
+        [
+          "1番",
+          "尿酸ナトリウム結晶は痛風の原因である"
+        ],
+        [
+          "2番",
+          "ヒアルロン酸ナトリウムは関節液に含まれる成分で、偽痛風で確認される結晶ではない"
+        ]
+      ],
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2
+      }
+    }
+  ]
+}

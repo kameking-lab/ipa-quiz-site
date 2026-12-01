@@ -1,0 +1,300 @@
+{
+  "question_id": "ahaki-anma-2024-annual-am-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_32_anma_am.pdf#page=21",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_32_a.html"
+  },
+  "original": {
+    "prompt": "次の文で示す症例について、問題79、問題80の問いに答えよ。",
+    "conditions": [
+      "「70歳の男性。胃全摘手術後3年。労作時息切れを訴えるようになった。眼瞼結膜は蒼白である。出血傾向、黄疸、浮腫はない。鉄剤は投与されている。」",
+      "最も考えられる検査所見はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "小球性低色素性貧血"
+      },
+      {
+        "label_official": "2",
+        "text": "大球性正色素性貧血"
+      },
+      {
+        "label_official": "3",
+        "text": "正球性正色素性貧血"
+      },
+      {
+        "label_official": "4",
+        "text": "汎血球減少"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "最も考えられる検査所見はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。文で示す症例。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文で示す症例について、問題79、問題80の問いに答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "70歳の男性。胃全摘手術後3年。労作時息切れを訴えるようになった。眼瞼結膜は蒼白である。出血傾向、黄疸、浮腫はない。鉄剤は投与されている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "最も考えられる検査所見はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。小球性低色素性貧血。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。大球性正色素性貧血。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。正球性正色素性貧血。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。汎血球減少。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最も考えられる検査所見はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。大球性正色素性貧血です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、大球性正色素性貧血という内容でした。胃全摘でビタミンビー12の吸収に必要な内因子が失われ、数年後に大球性の巨赤芽球性貧血が生じることがある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、小球性低色素性貧血という内容でした。小球性低色素性貧血は鉄欠乏などでみられる。胃全摘後に時間が経過し鉄剤が投与されているという条件も手掛かりになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、正球性正色素性貧血という内容でした。正球性正色素性貧血は腎性貧血などでみられる。胃全摘後のビタミンビー12欠乏では大球性になりやすい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、汎血球減少という内容でした。ビー12欠乏が重度ならほかの血球系列も減ることがある。この症例からまず推定するのは大球性貧血である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "胃全摘でビタミンビー12の吸収に必要な内因子が失われ、数年後に大球性の巨赤芽球性貧血が生じることがある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "小球性低色素性貧血",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "大球性正色素性貧血",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "正球性正色素性貧血",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "汎血球減少",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "文で示す症例",
+      "rows": [
+        [
+          "1番",
+          "小球性低色素性貧血は鉄欠乏などでみられる"
+        ],
+        [
+          "3番",
+          "正球性正色素性貧血は腎性貧血などでみられる"
+        ],
+        [
+          "4番",
+          "B12欠乏が重度ならほかの血球系列も減ることがある"
+        ]
+      ],
+      "active": {
+        "s12": 0,
+        "s13": 1,
+        "s14": 2
+      }
+    }
+  ]
+}
