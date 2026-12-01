@@ -1,0 +1,236 @@
+{
+  "question_id": "mankan-2022-annual-gakka-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mankan.org/pdf/R4_shiken.pdf",
+    "answer_url": "https://www.mankan.org/pdf/R04_answer.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "消防用設備等の設置及び点検に関する次の記述のうち、消防法（昭和23年法律第186 号）の規定によれば、誤っているものはどれか。ただし、特定共同住宅等はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "避難口誘導灯及び通路誘導灯は、地階及び無窓階のない、９階建ての共同住宅には設置する必要がない。"
+      },
+      {
+        "label_official": "2",
+        "text": "非常コンセント設備は、地階のない、10 階建ての共同住宅には設置する必要がない。"
+      },
+      {
+        "label_official": "3",
+        "text": "延べ面積が500 m² の共同住宅の消防用設備等に係る点検は、消防設備士免状の交付を受けている者又は総務省令で定める資格を有する者に行わせなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "共同住宅に設置された消防用設備等の点検結果は、３年に１回消防長（消防本部を置かない市町村においては、市町村長。）又は消防署長に報告しなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "消防法の規定では、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。共同住宅の消防設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防用設備等の設置及び点検に関する次の記述のうち、消防法、昭和23年法律第186 号、の規定によれば、誤っているものはどれか。ただし、特定共同住宅等はないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。避難口誘導灯及び通路誘導灯は、地階及び無窓階のない、9階建ての共同住宅には設置する必要がない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。非常コンセント設備は、地階のない、10 階建ての共同住宅には設置する必要がない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。延べ面積が500 平方メートル の共同住宅の消防用設備等に係る点検は、消防設備士免状の交付を受けている者又は総務省令で定める資格を有する者に行わせなければならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。共同住宅に設置された消防用設備等の点検結果は、3年に1回消防長、消防本部を置かない市町村においては、市町村長。、又は消防署長に報告しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q23.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法の規定では、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。延べ面積が500 平方メートル の共同住宅の消防用設備等に係る点検はです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「延べ面積が500 平方メートル の共同住宅の消防用設備等に係る点検は」という内容でした。500平方メートルの共同住宅であることだけでは、消防設備士等による点検が必須となる規模の条件を満たさない、同令36条。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「避難口誘導灯及び通路誘導灯は、地階及び無窓階のない、9階建ての共同住宅には設置する必要がない」という内容でした。共同住宅の誘導灯は、地階、無窓階、11階以上の部分に関する設置条件を確認する。設問の9階建てにはこれらがない、消防法施行令26条。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「非常コンセント設備は、地階のない、10 階建ての共同住宅には設置する必要がない」という内容でした。非常コンセント設備の対象には11階以上の部分等があります。地階のない10階建てという条件では設置を要しない、同令29条の2。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「共同住宅に設置された消防用設備等の点検結果は、3年に1回消防長(消防本部を置かない市町村においては、市町村長」という内容でした。共同住宅は非特定防火対象物であり、消防用設備等の点検結果の報告は3年に1回とされる、消防法施行規則31条の6。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共同住宅の消防設備では、記述の条件ごとに判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "避難口誘導灯及び通路誘導灯は、地階及び無窓階のない、９階建ての共同住宅には設置する必要がない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "非常コンセント設備は、地階のない、10 階建ての共同住宅には設置する必要がない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "延べ面積が500 m² の共同住宅の消防用設備等に係る点検は、消防設備士免状の交付を受けている者又は総務省令で定める資格を有する者に行わせなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q23.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "共同住宅に設置された消防用設備等の点検結果は、３年に１回消防長（消防本部を置かない市町村においては、市町村長。）又は消防署長に報告しなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q23.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積を含む単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m2",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "共同住宅の消防設備の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/323AC1000000186/20210901_503AC0000000036"
+    },
+    {
+      "claim": "共同住宅の消防設備の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/336CO0000000037/20220401_504CO0000000134"
+    },
+    {
+      "claim": "共同住宅の消防設備の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/336M50000008006/20220401_504M60000008028"
+    }
+  ]
+}

@@ -1,0 +1,238 @@
+{
+  "question_id": "mankan-2022-annual-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mankan.org/pdf/R4_shiken.pdf",
+    "answer_url": "https://www.mankan.org/pdf/R04_answer.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法（昭和25 年法律第201 号）に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "床面積の合計が200 m² を超える共同住宅（国、都道府県又は建築主事を置く市町村が所有し、又は管理するものを除く。）の場合、その所有者又は管理者は、その建築物の敷地、構造及び建築設備を常時適法な状態に維持するため、必要に応じ、その維持保全に関する準則又は計画を作成し、その他適切な措置を講じなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "防火地域又は準防火地域において共同住宅を改築しようとする場合、その改築に係る部分の床面積の合計が10 m² 以内であれば、建築確認を受ける必要はない。"
+      },
+      {
+        "label_official": "3",
+        "text": "防火地域内にある共同住宅の屋上に高さ２m の広告塔を設ける場合、その主要な部分を不燃材料で造り、又は覆わなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "共同住宅の居室の天井の高さは、居室の床面から測り、一室で天井の高さが異なる部分がある場合、その平均の高さが2.1 m 以上でなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築確認と建物の維持保全について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。建築確認と建物の維持保全。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法、昭和25 年法律第201 号、に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。床面積の合計が200 平方メートル を超える共同住宅、国、都道府県又は建築主事を置く市町村が所有し、又は管理するものを除く。、の場合、その所有者又は管理者は、その建築物の敷地、構造及び建築設備を常時適法な状態に維持するため、必要に応じ、その維持保全に関する準則又は計画を作成し、その他適切な措置を講じなければならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。防火地域又は準防火地域において共同住宅を改築しようとする場合、その改築に係る部分の床面積の合計が10 平方メートル 以内であれば、建築確認を受ける必要はない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。防火地域内にある共同住宅の屋上に高さ2メートル の広告塔を設ける場合、その主要な部分を不燃材料で造り、又は覆わなければならない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。共同住宅の居室の天井の高さは、居室の床面から測り、一室で天井の高さが異なる部分がある場合、その平均の高さが2.1メートル 以上でなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築確認と建物の維持保全について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「防火地域又は準防火地域において共同住宅を改築しようとする場合、その改築に係る部分の床面積の合計が10 平方メートル 以内であれば、建築確認を受ける必要はない」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「防火地域又は準防火地域において共同住宅を改築しようとする場合、その改築に係る部分の床面積の合計が10 平方メートル 以内であれば」という内容でした。10平方メートル以内の増築・改築・移転に関する確認の例外は、防火地域と準防火地域の外に適用される、同法6条2項。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「床面積の合計が200 平方メートル を超える共同住宅(国、都道府県又は建築主事を置く市町村が所有し、又は管理するものを除く」という内容でした。共同住宅は特殊建築物であり、対象用途に供する部分が200平方メートルを超える設問の建物は維持保全計画等の対象となる、建築基準法8条。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「防火地域内にある共同住宅の屋上に高さ2メートル の広告塔を設ける場合、その主要な部分を不燃材料で造り、又は覆わなければならない」という内容でした。防火地域内の屋上広告塔は主要部分を不燃材料で造るか覆う。屋上設置の場合は高さ2メートルでも対象になる、同法64条。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「共同住宅の居室の天井の高さは、居室の床面から測り、一室で天井の高さが異なる部分がある場合」という内容でした。天井の高さは床面から測り、同じ居室内で高さの異なる部分がある場合には平均で2.1メートル以上とする、建築基準法施行令21条。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建築確認と建物の維持保全では、記述の条件ごとに判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "床面積の合計が200 m² を超える共同住宅（国、都道府県又は建築主事を置く市町村が所有し、又は管理するものを除く。）の場合、その所有者又は管理者は、その建築物の敷地、構造及び建築設備を常時適法な状態に維持するため、必要に応じ、その維持保全に関する準則又は計画を作成し、その他適切な措置を講じなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "防火地域又は準防火地域において共同住宅を改築しようとする場合、その改築に係る部分の床面積の合計が10 m² 以内であれば、建築確認を受ける必要はない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "防火地域内にある共同住宅の屋上に高さ２m の広告塔を設ける場合、その主要な部分を不燃材料で造り、又は覆わなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "共同住宅の居室の天井の高さは、居室の床面から測り、一室で天井の高さが異なる部分がある場合、その平均の高さが2.1 m 以上でなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q21.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積を含む単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "m2",
+      "meaning": "数値の単位",
+      "reading": "平方メートル"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築確認と建物の維持保全の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201/20211101_503AC0000000031"
+    },
+    {
+      "claim": "建築確認と建物の維持保全の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338/20211101_503CO0000000296"
+    }
+  ]
+}

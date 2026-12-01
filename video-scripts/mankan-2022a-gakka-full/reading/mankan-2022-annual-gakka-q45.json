@@ -1,0 +1,278 @@
+{
+  "question_id": "mankan-2022-annual-gakka-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mankan.org/pdf/R4_shiken.pdf",
+    "answer_url": "https://www.mankan.org/pdf/R04_answer.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "マンションの建築設備に関する次の記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水栓を閉める際に生じるウォーターハンマーの防止策として、給水管内の流速の上限値を2.5 m/s とすることが有効である。"
+      },
+      {
+        "label_official": "2",
+        "text": "ガス給湯器の湯を供給する出湯能力は「号数」で表す。１号は入水温度を20℃上昇させた湯を毎分１ℓ出湯する能力を示す。"
+      },
+      {
+        "label_official": "3",
+        "text": "敷地内に設置する排水横主管の管径が125 mm の場合に、円滑に排水を流すために、勾配を150 分の１以上とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築基準法によれば、居室では、シックハウス対策として、換気回数0.4 回/h以上の機械換気設備の設置が必要である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築設備の設計条件について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。建築設備の設計条件。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マンションの建築設備に関する次の記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水栓を閉める際に生じるウォーターハンマーの防止策として、給水管内の流速の上限値を2.5メートルとs とすることが有効である。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ガス給湯器の湯を供給する出湯能力は「号数」で表す。1号は入水温度を20度上昇させた湯を毎分1l出湯する能力を示す。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。敷地内に設置する排水横主管の管径が125ミリメートル の場合に、円滑に排水を流すために、勾配を150 分の1以上とした。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築基準法によれば、居室では、シックハウス対策として、換気回数0.4 回とh以上の機械換気設備の設置が必要である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築設備の設計条件について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「敷地内に設置する排水横主管の管径が125ミリメートル の場合に、円滑に排水を流すために、勾配を150 分の1以上とした」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「敷地内に設置する排水横主管の管径が125ミリメートル の場合に、円滑に排水を流すために、勾配を150 分の1以上とした」という内容でした。管径125ミリメートルの横引き排水管の勾配の目安は150分の1以上です。落差を確保して汚水を自然流下させる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「水栓を閉める際に生じるウォーターハンマーの防止策として、給水管内の流速の上限値を2.5メートルとs とすることが有効である」という内容でした。ウォーターハンマーは流れの急停止で圧力が上がる現象です。速い流れを前提とせず、流速を抑え、急閉止を避ける。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「ガス給湯器の湯を供給する出湯能力は「号数」で表す」という内容でした。ガス給湯器の1号は、水の温度を25度上げて毎分1lの湯を供給する能力を表す。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「建築基準法によれば、居室では、シックハウス対策として、換気回数0.4 回とh以上の機械換気設備の設置が必要である」という内容でした。シックハウス対策の機械換気能力は居室の用途に応じて決まる。住宅の居室は原則として毎時0.5回相当である、建築基準法施行令20条の8。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q45.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "落差を確保して汚水を自然流下させる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水栓を閉める際に生じるウォーターハンマーの防止策として、給水管内の流速の上限値を2.5 m/s とすることが有効である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ガス給湯器の湯を供給する出湯能力は「号数」で表す。１号は入水温度を20℃上昇させた湯を毎分１ℓ出湯する能力を示す。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q45.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "敷地内に設置する排水横主管の管径が125 mm の場合に、円滑に排水を流すために、勾配を150 分の１以上とした。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築基準法によれば、居室では、シックハウス対策として、換気回数0.4 回/h以上の機械換気設備の設置が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q45.09",
+        "q45.13"
+      ],
+      "kind": "table",
+      "title": "建築設備の設計条件",
+      "rows": [
+        [
+          "判定",
+          "3番"
+        ],
+        [
+          "根拠",
+          "管径125mmの横引き排水管の勾配の目安は1/150以上です"
+        ],
+        [
+          "条件",
+          "落差を確保して汚水を自然流下させる"
+        ]
+      ],
+      "caption": "建築設備の設計条件の判断材料"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "数値の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "/",
+      "meaning": "組合せの区切り",
+      "reading": "と"
+    },
+    {
+      "literal": "°C",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "1/150",
+      "meaning": "分数",
+      "reading": "150分の1"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築設備の設計条件の解説根拠",
+      "source": "https://www.mlit.go.jp/gobuild/content/001879365.pdf"
+    },
+    {
+      "claim": "建築設備の設計条件の解説根拠",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338/20211101_503CO0000000296"
+    },
+    {
+      "claim": "建築設備の設計条件の解説根拠",
+      "source": "https://www.jgka.or.jp/torikae_kounyuu/choice/onsui/index.html"
+    }
+  ]
+}
