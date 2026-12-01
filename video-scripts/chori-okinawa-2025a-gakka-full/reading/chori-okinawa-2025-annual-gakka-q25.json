@@ -1,0 +1,276 @@
+{
+  "question_id": "chori-okinawa-2025-annual-gakka-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r7cook_qa.pdf#page=12",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/027/372/r7cook_qa.pdf#page=25",
+    "law_reference_date": "2025-04-24"
+  },
+  "original": {
+    "prompt": "次のうち、食品の保存方法に関する記述として、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "食品を低温で保存する冷蔵・冷凍法では、細菌の活動力を著しく弱めるが、細菌を死滅させることはできない。"
+      },
+      {
+        "label_official": "2",
+        "text": "びん詰・缶詰法における加熱温度と時間は、食品の種類、ｐＨ、水分活性、缶型などによって異なる。"
+      },
+      {
+        "label_official": "3",
+        "text": "真空包装は、食品を無酸素状態にして、すべての細菌の増殖を抑えることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "260ｎｍ付近の紫外線は強い殺菌力をもつが、効果は表面にとどまる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "食品の保存方法に関する記述として、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。食品の保存方法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のうち、食品の保存方法に関する記述として、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、食品を低温で保存する冷蔵、冷凍法では、細菌の活動力を著しく弱めるが、細菌を死滅させることはできない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、びん詰、缶詰法における加熱温度と時間は、食品の種類、ピーエイチ、水分活性、缶型などによって異なる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、真空包装は、食品を無酸素状態にして、すべての細菌の増殖を抑えることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、260nm付近の紫外線は強い殺菌力をもつが、効果は表面にとどまる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品の保存方法に関する記述として、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。真空包装は、食品を無酸素状態にして、すべての細菌の増殖を抑えることができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、真空包装は、食品を無酸素状態にして、すべての細菌の増殖を抑えることができるという内容でした。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ボツリヌス菌などの嫌気性菌は酸素が少ない条件でも増殖するため、真空包装だけで全細菌を抑えられない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、食品を低温で保存する冷蔵、冷凍法では、細菌の活動力を著しく弱めるが、細菌を死滅させることはできないという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "低温は細菌の増殖を抑えるが、冷蔵や冷凍の後にも生き残る細菌がある。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、びん詰、缶詰法における加熱温度と時間は、食品の種類、ピーエイチ、水分活性、缶型などによって異なるという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "密封食品の加熱条件は、食品の酸性度、容器の大きさ、熱の届きやすさなどに応じて設定する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、260nm付近の紫外線は強い殺菌力をもつが、効果は表面にとどまるという内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "紫外線消毒は光が直接当たる面に有効であり、内部や影には届きにくい。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "ボツリヌス菌などの嫌気性菌は酸素が少ない条件でも増殖するため、真空包装だけで全細菌を抑えられない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "食品を低温で保存する冷蔵・冷凍法では、細菌の活動力を著しく弱めるが、細菌を死滅させることはできない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11",
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "びん詰・缶詰法における加熱温度と時間は、食品の種類、ｐＨ、水分活性、缶型などによって異なる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "真空包装は、食品を無酸素状態にして、すべての細菌の増殖を抑えることができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9",
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "260ｎｍ付近の紫外線は強い殺菌力をもつが、効果は表面にとどまる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14",
+        "reason-15",
+        "reason-16"
+      ],
+      "kind": "compare",
+      "title": "食品の保存方法",
+      "rows": [
+        [
+          "3番",
+          "ボツリヌス菌などの嫌気性菌は酸素が少ない条件でも増殖するため"
+        ],
+        [
+          "1番",
+          "低温は細菌の増殖を抑えるが、冷蔵や冷凍の後にも生き残る細菌がある"
+        ],
+        [
+          "2番",
+          "密封食品の加熱条件は、食品の酸性度、容器の大きさ"
+        ],
+        [
+          "4番",
+          "紫外線消毒は光が直接当たる面に有効であり、内部や影には届きにくい"
+        ]
+      ],
+      "progressive": true,
+      "caption": "選択肢を判断するポイント"
+    }
+  ]
+}
