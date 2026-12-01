@@ -1,0 +1,208 @@
+{
+  "question_id": "fraise1-2024-early-gakka-b-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B10-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B10-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E3%83%95%E3%83%A9%E3%82%A4%E3%82%B9%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "抵抗値50 Ωの電気器具に電流2 Aが流れるときの消費電力はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "25 W"
+      },
+      {
+        "label_official": "ロ",
+        "text": "50 W"
+      },
+      {
+        "label_official": "ハ",
+        "text": "100 W"
+      },
+      {
+        "label_official": "ニ",
+        "text": "200 W"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "抵抗値五十オームの電気器具に電流二アンペアが流れるときの消費電力を一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。電気器具の消費電力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗値五十オームの電気器具に電流二アンペアが流れるときの消費電力はどれか。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。二十五ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。五十ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。百ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。二百ワット。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "抵抗値五十オームの電気器具に電流二アンペアが流れるときの消費電力を一つ選んでください。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。二百ワットです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "消費電力は、電流の二乗に抵抗を掛けた値です。電流二アンペアの二乗は四なので、これに五十オームを掛けて二百ワットです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。電流二アンペアと抵抗五十オームの積で求まるのは百ボルトという電圧です。電力にするには、さらに電流二アンペアを掛けます。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "抵抗値と電流が分かるときは、電流を二乗してから抵抗値を掛けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "25 W",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "50 W",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-main"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "100 W",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "200 W",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-main"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ω",
+      "meaning": "数量の単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "A",
+      "meaning": "数量の単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "W",
+      "meaning": "数量の単位",
+      "reading": "ワット"
+    },
+    {
+      "literal": "V",
+      "meaning": "数量の単位",
+      "reading": "ボルト"
+    }
+  ]
+}
