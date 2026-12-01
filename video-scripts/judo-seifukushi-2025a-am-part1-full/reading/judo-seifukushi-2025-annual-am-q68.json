@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。膨大部です。",
+      "say": "正解は2番。卵管で卵子と精子が出会う主な場所は、広がった膨大部です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "卵管膨大部は精子と卵子が出会い受精する主な部位である。",
+      "say": "2番の膨大部は漏斗に続く広い部分です。ふつうはここで卵子と精子が出会い、受精します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。漏斗部は卵巣側で卵子を取り込む部位で、受精の主な場所ではない。",
+      "say": "1番の漏斗は、卵巣に近く開いている端です。排卵された卵子を取り込むところです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。峡部は膨大部より子宮側の細い部分で、通常の受精部位ではない。",
+      "say": "3番の峡部は膨大部より子宮側の細い部分です。受精した卵はこの部分を通って進みます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。子宮部は卵管が子宮壁を貫く部分で、受精の主な場所ではない。",
+      "say": "4番の子宮部は、卵管が子宮の壁を通る部分です。卵巣側の膨大部から離れています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "卵管膨大部は精子と卵子が出会い受精する主な部位である。",
+      "say": "卵管は卵巣側で卵子を受け止め、子宮へ運びます。子宮に近い部分ほど細くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "漏斗",
-      "error_span": "漏斗",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "峡部",
-      "error_span": "峡部",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "子宮部",
-      "error_span": "子宮部",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "卵巣側から子宮へ卵管をたどる",
+      "caption": "受精が主に起こる位置を確認",
+      "rows": [
+        [
+          "卵巣に近い端",
+          "漏斗で卵子を取り込む"
+        ],
+        [
+          "広い部分",
+          "膨大部で主に受精"
+        ],
+        [
+          "子宮に近い側",
+          "峡部から子宮部へ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

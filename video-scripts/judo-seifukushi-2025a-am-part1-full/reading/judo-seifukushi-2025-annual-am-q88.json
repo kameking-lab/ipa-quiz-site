@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。嗅覚です。",
+      "say": "正解は1番。においの信号は、最初の経路では視床を通らずに大脳皮質へ届きます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "嗅覚の一次感覚情報は視床を経ずに嗅皮質へ投射する。",
+      "say": "1番の嗅覚では、鼻から来た信号が嗅球を経て、一次の嗅覚の皮質へ直接届きます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。視覚は外側膝状体という視床の中継核を経る。",
+      "say": "2番の視覚の信号は、網膜から視床にある外側膝状体を経て、後頭葉へ向かいます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。聴覚は内側膝状体という視床の中継核を経る。",
+      "say": "3番の聴覚の信号は、視床の内側膝状体を経て、大脳の聴覚を扱う場所へ向かいます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。味覚は視床の後内側腹側核などを経て皮質へ至る。",
+      "say": "4番の味覚も脳幹を通り、視床を経て味を感じる大脳皮質に届きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "嗅覚の一次感覚情報は視床を経ずに嗅皮質へ投射する。",
+      "say": "多くの感覚は、視床という中継点を通って大脳に届きます。嗅覚には別の経路があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "視覚",
-      "error_span": "視覚",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "聴覚",
-      "error_span": "聴覚",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "味覚",
-      "error_span": "味覚",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "大脳皮質に届くまでの視床",
+      "caption": "一次の感覚情報の経路を比較",
+      "rows": [
+        [
+          "嗅覚",
+          "嗅球から一次嗅皮質へ。先に視床を通らない"
+        ],
+        [
+          "視覚・聴覚・味覚",
+          "視床で中継して大脳皮質へ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

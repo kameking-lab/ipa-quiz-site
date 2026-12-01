@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。細胞膜です。",
+      "say": "正解は3番。ペプチドホルモンを受け取る目印は、細胞膜にあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "水溶性のペプチドホルモンは細胞膜を通過しにくく、膜表面の受容体に結合する。",
+      "say": "3番の細胞膜の受容体は、その外側でペプチドホルモンを受け取ります。受け取った情報が細胞の内側へ伝わります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。核内受容体は脂溶性のステロイド、甲状腺ホルモンなどで典型的である。",
+      "say": "1番の核では、細胞に入りやすいステロイドホルモンなどの受容体が働く場合があります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。細胞質内受容体は細胞膜を通過できる脂溶性ホルモンに多い。",
+      "say": "2番の細胞質にも、細胞の中へ入るステロイドホルモンなどの受容体があります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ミトコンドリアはエーティーピー産生に関わるが、ペプチドホルモンの主な受容体部位ではない。",
+      "say": "4番のミトコンドリアは主に細胞のエネルギーを作る場所です。ペプチドホルモンが最初に結び付く受容体の位置ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "水溶性のペプチドホルモンは細胞膜を通過しにくく、膜表面の受容体に結合する。",
+      "say": "水になじむホルモンは細胞膜を通りにくく、細胞の外側から信号を渡します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "核",
-      "error_span": "核",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -192,7 +192,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "細胞質",
-      "error_span": "細胞質",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -212,8 +212,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ミトコンドリア",
-      "error_span": "ミトコンドリア",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -224,6 +224,24 @@
       "literal": "ATP",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エーティーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ホルモンの受容体がある位置",
+      "caption": "細胞膜を通りやすいかで違う",
+      "rows": [
+        [
+          "ペプチドホルモン",
+          "水になじみ、細胞膜の受容体に結合"
+        ],
+        [
+          "ステロイドホルモンなど",
+          "膜を通り、細胞内の受容体に結合するものがある"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

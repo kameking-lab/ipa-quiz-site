@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。胆嚢癌です。",
+      "say": "正解は1番。この選択肢で女性に多い傾向があるのは、胆嚢癌です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "本問の公式正答は1、胆嚢癌、です。胆嚢癌は女性に多い傾向があり、大学病院の胆嚢癌を扱う資料でもその傾向が説明されています。胆管癌や肝内胆管癌とは発生部位を区別して理解します。これは女性だけに発生するという意味ではなく、胆嚢、胆道を合算した統計から胆嚢癌単独の性差を推定するものでもありません。",
+      "say": "1番の胆嚢癌は、胆汁を蓄える袋から発生します。男女ともに発生しますが、胆嚢癌だけを見たときは女性に多い傾向が知られています。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。本問の正答ではありません。胆管癌と胆嚢癌は区別します。徳島大学病院の説明では、胆管癌は男性に多い傾向とされています。",
+      "say": "2番の胆管癌は、胆汁が通る管に発生します。胆嚢のがんと合わせた数字から、個別の傾向を決めることはできません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。本問の正答ではありません。肝細胞癌は肝細胞から発生する癌で、男性に多い傾向があります。胆嚢癌とは発生部位、由来する細胞が異なります。",
+      "say": "3番の肝細胞癌は、肝臓の主な細胞から発生します。一般には男性に多い傾向です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。本問の正答ではありません。肝内胆管癌は肝臓内の胆管から発生する癌で、胆管細胞癌とも呼ばれます。胆嚢癌とは別の疾患として扱い、胆嚢癌の性差をそのまま当てはめません。",
+      "say": "4番の肝内胆管癌は、肝臓の中を通る胆管から生じます。胆汁をためる袋のがんとは発生部位が違います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "胆嚢癌は女性に多い傾向があり、大学病院の胆嚢癌を扱う資料でもその傾向が説明されています。",
+      "say": "胆汁が通る管と、胆汁をためる胆嚢は別の場所です。がんの傾向も、発生した場所ごとに見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,8 +190,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "胆管癌",
-      "error_span": "胆管癌",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -200,8 +200,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "肝細胞癌",
-      "error_span": "肝細胞癌",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -210,8 +210,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "肝内胆管癌",
-      "error_span": "肝内胆管癌",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -233,6 +233,28 @@
     {
       "claim": "本問の公式正答は1（胆嚢癌）です。胆嚢癌は女性に多い傾向があり、大学病院の胆嚢癌を扱う資料でもその傾向が説明されています。胆管癌や肝内胆管癌とは発生部位を区別して理解します。これは女性だけに発生するという意味ではなく、胆嚢・胆道を合算した統計から胆嚢癌単独の性差を推定するものでもありません。",
       "source": "https://www.tmd.ac.jp/grad/msrg/liver/cancer02.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "胆汁に関わる場所とがんの名称",
+      "caption": "部位別に頻度や傾向を見る",
+      "rows": [
+        [
+          "胆嚢",
+          "胆汁をためる袋。設問は胆嚢癌"
+        ],
+        [
+          "胆管",
+          "胆汁を運ぶ管"
+        ],
+        [
+          "肝内胆管",
+          "肝臓の中の胆管"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

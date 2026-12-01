@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。横隔神経です。",
+      "say": "正解は3番。横隔神経は、心臓を包む膜の横を通るため、中縦隔にあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "横隔神経は心膜側面を走る中縦隔の構造で、後縦隔には含まれない。",
+      "say": "3番の横隔神経は、肺の入口より前側で心膜の横を下り、横隔膜に向かいます。後縦隔ではなく中縦隔を通ります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胸管は後縦隔を上行するリンパ管である。",
+      "say": "1番の胸管は、体のリンパ液を集める太い管です。胸の後ろ側を上ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食道は後縦隔を通って横隔膜へ向かう。",
+      "say": "2番の食道は、気管や心臓の後ろを通り、横隔膜を抜けて胃へつながります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。胸大動脈は下行大動脈として後縦隔を通る。",
+      "say": "4番の胸大動脈のうち下行する部分は、背骨の近くの後縦隔を下っていきます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "横隔神経は心膜側面を走る中縦隔の構造で、後縦隔には含まれない。",
+      "say": "縦隔は左右の肺の間です。その後ろ側を通る食道や血管と、心臓の横を通る神経を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "胸管",
-      "error_span": "胸管",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "食道",
-      "error_span": "食道",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "胸大動脈",
-      "error_span": "胸大動脈",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "胸の中で前後の位置を区別",
+      "caption": "縦隔は左右の肺の間",
+      "rows": [
+        [
+          "中縦隔",
+          "心臓、心膜の側面を走る横隔神経"
+        ],
+        [
+          "後縦隔",
+          "食道、胸管、下行する胸大動脈"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

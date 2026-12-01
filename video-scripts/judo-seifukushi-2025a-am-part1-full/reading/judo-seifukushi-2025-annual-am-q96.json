@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。房室弁が閉鎖している。",
+      "say": "正解は3番。等容性収縮期は房室弁が閉じ、心室に血が出入りしません。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "等容性収縮期は房室弁が閉じ、半月弁が開く前で心室容積が一定である。",
+      "say": "3番の房室弁は、心房と心室の間の弁です。心室の圧が上がってこの弁が閉じ、出口もまだ開かない間は、血の出入りがありません。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピー波は心房の脱分極で、等容性収縮の直前に起こる。",
+      "say": "1番のP波は心房が電気で刺激されたときに出ます。心室が収縮し始める時期は、QRS波の後です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。第アイアイ心音は大動脈弁、肺動脈弁の閉鎖時、心室弛緩開始時に生じる。",
+      "say": "2番の第2心音は、血液を送り出した後に出口の弁が閉じる音です。等容性収縮が始まるときは、入り口の弁が閉じて第1心音がします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。心室圧が動脈圧を超えると半月弁が開くため、等容性収縮中は両者が常に等しいわけではない。",
+      "say": "4番は動脈圧と心室圧が等しいとします。この期間の多くは、心室圧が動脈の圧を下回り、出口の弁は閉じています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "等容性収縮期は房室弁が閉じ、半月弁が開く前で心室容積が一定である。",
+      "say": "心室は縮み始めますが、出口が開く前なので血液の量は変わりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "動脈圧は心室圧と等しい。",
       "error_span": "動脈圧は心室圧と等しい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -231,6 +231,28 @@
       "literal": "II",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "アイアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "心室が縮み始めてから血を出すまで",
+      "caption": "等容は血液の量が変わらないこと",
+      "rows": [
+        [
+          "開始",
+          "房室弁が閉じる。第1心音"
+        ],
+        [
+          "等容性収縮期",
+          "出口も閉じ、血の量は変わらず圧力が上がる"
+        ],
+        [
+          "駆出へ",
+          "心室圧が動脈圧を超えると出口が開く"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

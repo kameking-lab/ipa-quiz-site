@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ホルマリンです。",
+      "say": "正解は2番。採取した組織の形を保つため、ホルマリンで固定します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ホルマリンは組織タンパク質を固定し、病理検体の形態保存に広く用いる。",
+      "say": "2番のホルマリンは、組織のタンパク質を固定します。採取した組織が壊れたり形が変わったりするのを抑えます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。キシレンは標本作製の透徹に用い、採取直後の固定液ではない。",
+      "say": "1番のキシレンは、標本を透明にする工程などで使います。採取直後の組織の固定液ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。パラフィンは固定後の包埋材で、採取時の固定液ではない。",
+      "say": "3番のパラフィンは、組織を包んで固め、薄く切れるようにするろうのような材料です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エオジンはエイチとイー染色で細胞質を染める色素で、固定液ではない。",
+      "say": "4番のエオジンは色を付ける色素です。組織の細胞質などを染めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ホルマリンは組織タンパク質を固定し、病理検体の形態保存に広く用いる。",
+      "say": "病理検査は、採った組織の形を保ち、薄く切って色を付け、顕微鏡で見る検査です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,8 +182,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "キシレン",
-      "error_span": "キシレン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -202,7 +202,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "パラフィン",
-      "error_span": "パラフィン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "エオジン",
-      "error_span": "エオジン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -229,6 +229,28 @@
       "literal": "E",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "組織を採った後の病理標本の工程",
+      "caption": "各材料を使う場面を区別",
+      "rows": [
+        [
+          "固定",
+          "ホルマリンで形を保つ"
+        ],
+        [
+          "包埋・薄切",
+          "パラフィンで包み薄く切る"
+        ],
+        [
+          "染色",
+          "エオジンなどで組織に色を付ける"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

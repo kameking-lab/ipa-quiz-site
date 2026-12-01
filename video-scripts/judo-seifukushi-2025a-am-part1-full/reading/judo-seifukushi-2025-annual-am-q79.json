@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。椎骨動脈です。",
+      "say": "正解は1番。椎骨動脈は首の骨の中など深い場所を通り、体の表面からは脈を触れません。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "椎骨動脈は頸椎横突孔を通り深部にあるため、通常の体表触診で拍動を触れない。",
+      "say": "1番の椎骨動脈は、主に頸椎の横にある穴を通り、脳へ向かいます。首の深部にあるので、ふつうは体表から触れません。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。腋窩動脈は腋窩で上腕骨頭に向けて圧迫すると拍動を触れる。",
+      "say": "2番の腋窩動脈は脇の下を通り、そこで拍動を触れられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。大腿動脈は鼠径靱帯の直下で拍動を触れる。",
+      "say": "3番の大腿動脈は、脚の付け根の前で体表に近くなり、拍動を調べられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。足背動脈は足背の第1、第2中足骨間付近で拍動を触れる。",
+      "say": "4番の足背動脈は足の甲を通るため、その走行に沿って拍動を触れられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "椎骨動脈は頸椎横突孔を通り深部にあるため、通常の体表触診で拍動を触れない。",
+      "say": "脈を手で触れられる場所は、動脈が皮膚に近い所や、下に骨がある所です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "腋窩動脈",
-      "error_span": "腋窩動脈",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "大腿動脈",
-      "error_span": "大腿動脈",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "足背動脈",
-      "error_span": "足背動脈",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "動脈の拍動を触れられる位置",
+      "caption": "骨の中など深い動脈は体表から触れにくい",
+      "rows": [
+        [
+          "椎骨動脈",
+          "頸椎の深部を通るため通常は触れない"
+        ],
+        [
+          "大腿動脈",
+          "脚の付け根"
+        ],
+        [
+          "足背動脈",
+          "足の甲"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

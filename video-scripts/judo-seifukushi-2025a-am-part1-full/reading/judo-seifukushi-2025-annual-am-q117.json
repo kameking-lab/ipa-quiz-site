@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。梗塞です。",
+      "say": "正解は2番。梗塞は血液が届かなくなり、その範囲の組織が死ぬ状態です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "梗塞は血流遮断により支配領域が虚血性壊死を起こす循環障害である。",
+      "say": "2番の梗塞は、動脈などが詰まり、組織への血流が止まって起きる壊死です。循環障害による変化です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。壊死は細胞、組織の死という結果で、循環障害そのものの名称ではない。",
+      "say": "1番の壊死は、体の組織が死ぬこと全体です。血流不足だけでなく、感染やけがなどでも起こります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肉芽は修復過程で形成される新生血管や線維芽細胞を含む組織である。",
+      "say": "3番の肉芽は、傷を治す過程でできる新しい組織です。血流が遮られた状態の名前ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。転移は腫瘍細胞が別の部位へ広がる現象である。",
+      "say": "4番の転移は、がんなどの細胞がほかの場所に移り、増えることです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "梗塞は血流遮断により支配領域が虚血性壊死を起こす循環障害である。",
+      "say": "血流が止まると酸素などが届きません。血流の障害で組織が死んだ場合を梗塞と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "壊死",
-      "error_span": "壊死",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "肉芽",
-      "error_span": "肉芽",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "転移",
-      "error_span": "転移",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "血流が途絶えて組織が壊れるまで",
+      "caption": "梗塞は循環障害による壊死",
+      "rows": [
+        [
+          "血管が詰まるなど",
+          "組織に届く血液が減る"
+        ],
+        [
+          "酸素不足",
+          "組織の細胞が傷む"
+        ],
+        [
+          "不可逆な傷害",
+          "組織が壊死する"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

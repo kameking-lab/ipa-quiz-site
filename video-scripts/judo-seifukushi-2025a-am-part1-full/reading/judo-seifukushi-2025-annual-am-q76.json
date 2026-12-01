@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。眼球の上外側です。",
+      "say": "正解は1番。涙腺は、目を収めるくぼみの上外側にあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "涙腺は眼窩の上外側、前頭骨涙腺窩付近にある。",
+      "say": "1番の目の上で耳に近い外側に、涙腺があります。目を収める骨のくぼみの上外側です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。上内側には滑車や前頭洞側の構造があり、涙腺の位置ではない。",
+      "say": "2番の上内側は鼻に近い方です。涙を作る腺の位置は、上でも耳の方です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。下外側は涙腺の正常な位置より下方である。",
+      "say": "3番の下外側は左右の位置は合いますが、上下が逆で、涙腺は上にあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。下内側には鼻涙管へ向かう涙道があり、涙腺本体はない。",
+      "say": "4番の下内側は涙が集まる目頭側で、涙腺がある位置とは違います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "涙腺は眼窩の上外側、前頭骨涙腺窩付近にある。",
+      "say": "涙は上まぶたの外寄りで作られ、目の表面を通って、鼻に近い目頭側へ流れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "眼球の上内側",
-      "error_span": "眼球の上内側",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "眼球の下外側",
-      "error_span": "眼球の下外側",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "眼球の下内側",
-      "error_span": "眼球の下内側",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "涙が作られる場所と流れる向き",
+      "caption": "外側で作られ、内側から排出される",
+      "rows": [
+        [
+          "作る",
+          "目の上外側の涙腺"
+        ],
+        [
+          "広がる",
+          "まばたきで目の表面へ"
+        ],
+        [
+          "流れ出す",
+          "目頭の涙点から鼻へ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

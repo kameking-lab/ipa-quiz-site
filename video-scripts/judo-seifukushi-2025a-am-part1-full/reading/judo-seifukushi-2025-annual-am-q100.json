@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。体液量の増加です。",
+      "say": "正解は1番。塩分を多く取ると水分が体に残り、体液量が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "塩分過剰は水分保持と口渇を通じて細胞外液量を増加させる。",
+      "say": "1番の体液量の増加は、塩分を取り過ぎたときに起きます。血液が濃くなると、のどが渇き、水が体に残って細胞外の液が増えます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。塩分負荷直後は血漿浸透圧を上げる方向に働き、低下ではない。",
+      "say": "2番は血漿の浸透圧が低くなるとします。塩分が増えた直後は、溶けた粒が増えて浸透圧が上がります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。循環血液量の増加は通常レニン分泌を抑える。",
+      "say": "3番はレニンが多く出るとします。体液量や塩分が増えると、一般に腎臓からのレニンは抑えられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。心房伸展が増すとエーエヌピー分泌は促進され、抑制されない。",
+      "say": "4番は心房性ナトリウム利尿ペプチドが抑えられるとします。体液量が増え心房が伸びると、塩分と水を尿に出す方向に分泌されます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "塩分過剰は水分保持と口渇を通じて細胞外液量を増加させる。",
+      "say": "塩分が増えると、体は水を取り入れたり、尿に出す水を減らしたりして、濃さを戻そうとします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "血漿浸透圧の低下",
-      "error_span": "血漿浸透圧の低下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -202,7 +202,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "レニンの分泌亢進",
-      "error_span": "レニンの分泌亢進",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "心房性ナトリウム利尿ペプチドの分泌抑制",
-      "error_span": "心房性ナトリウム利尿ペプチドの分泌抑制",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -224,6 +224,28 @@
       "literal": "ANP",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エーエヌピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "塩分を多く取った後に起こる変化",
+      "caption": "濃さを戻す反応で体液量が増える",
+      "rows": [
+        [
+          "塩分摂取の直後",
+          "血漿の浸透圧が上がる"
+        ],
+        [
+          "水の調節",
+          "のどが渇き、水を体に保持しやすくなる"
+        ],
+        [
+          "結果",
+          "体液量が増え、塩分を排出する調節も起こる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

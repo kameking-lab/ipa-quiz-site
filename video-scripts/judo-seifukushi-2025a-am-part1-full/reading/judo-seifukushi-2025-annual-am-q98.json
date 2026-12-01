@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。横隔膜です。",
+      "say": "正解は2番。静かに息を吸うときは横隔膜が縮み、胸が広がります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "横隔膜が収縮して下降し、胸腔が広がることで安静吸息が起こる。",
+      "say": "2番の横隔膜は、胸とおなかを分ける筋肉です。縮むと下へ下がり、胸が広がって空気が入ります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肺自体に吸息のための骨格筋はなく、胸郭拡張に受動的に追従する。",
+      "say": "1番の肺は、胸が広がるのに合わせてふくらみます。安静に息を吸うとき、自分で筋のように縮むわけではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。胸膜は肺と胸壁を覆う膜で、収縮筋ではない。",
+      "say": "3番の胸膜は肺や胸の内側を覆う膜です。胸の動きが肺に伝わる助けになりますが、自分で縮みません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。内肋間筋は主として強制呼息に関わり、安静吸息の主働筋ではない。",
+      "say": "4番の内肋間筋のうち、肋骨の間にある主な部分は、力を入れて息を吐くときに働きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "横隔膜が収縮して下降し、胸腔が広がることで安静吸息が起こる。",
+      "say": "肺は自分でふくらむ筋肉ではありません。胸の空間が広がると、肺が引かれて空気が入ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "肺",
-      "error_span": "肺",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "胸膜",
-      "error_span": "胸膜",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "内肋間筋",
-      "error_span": "内肋間筋",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "安静に息を吸うときの動き",
+      "caption": "胸が広がると空気が入る",
+      "rows": [
+        [
+          "横隔膜",
+          "収縮して下へ下がる"
+        ],
+        [
+          "胸の内部",
+          "容積が増える"
+        ],
+        [
+          "肺",
+          "広がり、空気が入る"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

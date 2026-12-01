@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。理学療法士、電気刺激です。",
+      "say": "正解は2番。理学療法士は、物理療法の一つとして電気刺激を使います。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "理学療法士は医師の指示の下、電気刺激を含む物理療法を実施できる。",
+      "say": "2番の理学療法士と電気刺激の組合せが合います。医師の指示の下、運動の練習や電気刺激などで体の働きを支えます。1番の歯科技工士は入れ歯などを作ります。3番の臨床工学技士は人工呼吸器など生命維持の装置を扱い、MRIに携わるのは主に診療放射線技師です。4番の心電図は画像を撮る検査ではなく、臨床検査技師などが担当します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -136,7 +136,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "理学療法士は医師の指示の下、電気刺激を含む物理療法を実施できる。",
+      "say": "医療の資格ごとに、扱う機器や、どのような目的で業務をするかが決まっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "verdict": "incorrect",
       "judgement_span": "歯科技工士―診療の補助",
       "error_span": "歯科技工士―診療の補助",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "臨床工学技士―MRI検査",
       "error_span": "臨床工学技士―MRI検査",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "診療放射線技師―心電図",
       "error_span": "診療放射線技師―心電図",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -195,6 +195,32 @@
       "literal": "MRI",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エムアールアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "医療の資格と業務の例",
+      "caption": "検査や治療に使う機器の目的を確認",
+      "rows": [
+        [
+          "理学療法士",
+          "電気刺激などの物理療法"
+        ],
+        [
+          "歯科技工士",
+          "入れ歯などの製作"
+        ],
+        [
+          "臨床工学技士",
+          "生命維持管理装置"
+        ],
+        [
+          "診療放射線技師",
+          "MRIなどの画像検査"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

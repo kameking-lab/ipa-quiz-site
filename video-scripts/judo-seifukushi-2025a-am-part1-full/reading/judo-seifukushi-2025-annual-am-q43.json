@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。厚生労働省、指定登録機関です。",
+      "say": "正解は4番。名簿は厚生労働大臣が備え、登録事務は指定登録機関が扱います。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "柔道整復師名簿は厚生労働大臣が備え、指定登録機関が登録事務を行う。",
+      "say": "4番の厚生労働省が関わる登録です。厚生労働大臣が柔道整復師名簿を備え、指定された機関が登録事務を行います。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。保健所は施術所の届出などを扱うが、全国の柔道整復師名簿の登録主体ではない。",
+      "say": "1番の保健所は、施術所の開設などで届出の窓口となることがあります。国の資格の名簿を登録する機関ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。市町村は住民行政を担うが、柔道整復師名簿を登録しない。",
+      "say": "2番の市町村は住民の手続などを扱いますが、柔道整復師免許の登録先ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。都道府県は施術所の監督に関わるが、免許名簿の登録主体ではない。",
+      "say": "3番の都道府県は、施術所の届出や監督に関わります。免許の名簿は国の仕組みです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "柔道整復師名簿は厚生労働大臣が備え、指定登録機関が登録事務を行う。",
+      "say": "試験に合格した後に、施術所の届出とは別に、柔道整復師として国の名簿に登録します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "保健所",
-      "error_span": "保健所",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "市町村",
-      "error_span": "市町村",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "都道府県",
-      "error_span": "都道府県",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -215,6 +215,24 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "免許の登録と施術所の手続",
+      "caption": "同じ柔道整復に関する手続でも担当が違う",
+      "rows": [
+        [
+          "柔道整復師名簿",
+          "厚生労働大臣。登録事務は指定登録機関"
+        ],
+        [
+          "施術所の届出など",
+          "所管の自治体、窓口は保健所など"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }
