@@ -1,0 +1,124 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-level3-q03",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=48",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "次の2進数の計算を行い、2進数で答えなさい。\n① 1011＋101　② 1001−110　③ 1001×10",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "① 1 0000、② 11、③ 1 0010"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。情報処理の手順。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の2進数の計算を行い、2進数で答えなさい。丸番号1、 1011プラス101 、丸番号2、 1001 から引く 110 、丸番号3、 1001かける10。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、1は、いちぜろぜろぜろぜろ。2は、いちいち。3は、いちぜろぜろいちぜろです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は2進数で答えることです。加算は10進数にすると11と5を足すので16です。減算は9から6を引くので3です。掛け算は9の2倍で18です。それぞれを2進数の桁に戻します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "誤っていることを示す記号",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=60"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.c05"
+      ],
+      "kind": "calc",
+      "title": "情報処理の手順",
+      "pinned_numbers": [
+        "2進数1011＋101",
+        "1001−110",
+        "1001×10"
+      ],
+      "rows": [
+        [
+          "加算",
+          "16 → 1 0000"
+        ],
+        [
+          "減算",
+          "3 → 11"
+        ],
+        [
+          "乗算",
+          "18 → 1 0010"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

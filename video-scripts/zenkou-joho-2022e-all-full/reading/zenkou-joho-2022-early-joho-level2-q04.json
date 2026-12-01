@@ -1,0 +1,141 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-level2-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=37",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=59"
+  },
+  "original": {
+    "prompt": "図のDフリップフロップ回路について、出力Q₁〜Q₃のタイムチャートを完成させなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "CKの各上昇直後（左から5回）\nQ₁：1 1 0 0 0\nQ₂：0 1 1 0 0\nQ₃：0 0 1 1 0"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。情報処理の手順。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のディーフリップフロップ回路について、出力キュー1からキュー3のタイムチャートを完成させなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "ディー型のフリップフロップが3つあります。1段目に入力ディー、2段目はキュー1、3段目はキュー2を入力します。3段のクロックは共通で、立ち上がりは5回です。ディーは最初の2回が1、残りは0で、すべてのキューの初期値は0です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、シー・ケーの各上昇直後、左から5回。キュー1対1 1 0 0 0。キュー2対0 1 1 0 0。キュー3対0 0 1 1 0です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "各段はシー・ケーの立上り直前の入力を取り込む。キュー1にはディー、キュー2には更新前のキュー1、キュー3には更新前のキュー2が入る。ディーは初めの2回だけ1なので、同じ2クロック幅のパルスが段ごとに1クロックずつ遅れて現れる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=59"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c07"
+      ],
+      "kind": "table",
+      "title": "情報処理の手順",
+      "rows": [
+        [
+          "判断の根拠",
+          "各段はCKの立上り直前の入力を取り込む"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ディー型のフリップフロップが3つあります。1段目に入力ディー、2段目はキュー1、3段目はキュー2を入力します。3段のクロックは共通で、立ち上がりは5回です。ディーは最初の2回が1、残りは0で、すべてのキューの初期値は0です。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/68-level2-q04.webp"
+  ]
+}

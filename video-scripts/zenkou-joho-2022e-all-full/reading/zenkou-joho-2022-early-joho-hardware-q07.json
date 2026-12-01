@@ -1,0 +1,156 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-hardware-q07",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+  },
+  "original": {
+    "prompt": "Aの稼働率が93%、Bの稼働率が96%のとき、図の①並列、②直列のコンピュータシステム全体の稼働率を、百分率で小数第2位まで求めなさい。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "① 99.72%　② 89.28%"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーの稼働率が93パーセント、ビーの稼働率が96パーセントのとき、図の、丸番号1、並列、丸番号2、直列のコンピュータシステム全体の稼働率を、百分率で小数第2位まで求めなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "エーとビーを2通りにつなぐ図です。空欄1の並列では少なくとも1台で運用できます。空欄2の直列では2台とも必要です。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c06",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、並列が99.72パーセント、直列が89.28パーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.c07",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件はエーが93パーセント、ビーが96パーセントで独立に動くことです。並列では、両方が止まる確率は7パーセントと4パーセントの積です。1から引くと99.72パーセントです。直列では、両方が動く確率の積を取り、89.28パーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.c07"
+      ],
+      "kind": "calc",
+      "title": "ハードウェアの基礎知識",
+      "pinned_numbers": [
+        "A 93%",
+        "B 96%"
+      ],
+      "rows": [
+        [
+          "並列",
+          "1−0.07×0.04＝99.72%"
+        ],
+        [
+          "直列",
+          "0.93×0.96＝89.28%"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "エーとビーを2通りにつなぐ図です。空欄1の並列では少なくとも1台で運用できます。空欄2の直列では2台とも必要です。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/68-hardware-q07.webp"
+  ]
+}

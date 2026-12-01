@@ -1,0 +1,104 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-hardware-q04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+  },
+  "original": {
+    "prompt": "2の補数で負の数を表したとき、正の8ビットの2進数nに対し、−nを求める次の式の空欄に8ビットの2進数を埋めて完成しなさい。ただし、＋は加算、XORはビットごとの排他的論理和を表す。\n(n XOR □)＋0000 0001",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1111 1111"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2の補数で負の数を表したとき、正の8ビットの2進数エヌに対し、エヌを求める次の式の空欄に8ビットの2進数を埋めて完成しなさい。ただし、プラスは加算、エックス・オー・アールはビットごとの排他的論理和を表す。エヌ、エックス・オー・アール、空欄、プラス0000 0001。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、1111 1111です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "2の補数は全ビットを反転させて1を足す。エックス・オー・アールの相手が1のビットは反転し、0のビットは保持されるため、8か所をすべて1にする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.c05"
+      ],
+      "kind": "table",
+      "title": "ハードウェアの基礎知識",
+      "rows": [
+        [
+          "判断の根拠",
+          "2の補数は全ビットを反転させて1を足す"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

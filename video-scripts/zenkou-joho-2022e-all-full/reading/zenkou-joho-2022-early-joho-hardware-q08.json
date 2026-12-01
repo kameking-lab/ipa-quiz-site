@@ -1,0 +1,120 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-hardware-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=23",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+  },
+  "original": {
+    "prompt": "プロセッサの性能が15MIPSであるコンピュータで、60万個の命令のプログラムを実行した場合の処理時間は何秒か求めなさい。ただし、プロセッサの使用率を80%とし、他の要因で処理時間が遅くなることはないものとする。また、1MIPSは1秒間に100万個の命令を実行できる能力を意味している。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "0.05 秒"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロセッサの性能が15エム・アイ・ピー・エスであるコンピュータで、60万個の命令のプログラムを実行した場合の処理時間は何秒か求めなさい。ただし、プロセッサの使用率を80パーセントとし、他の要因で処理時間が遅くなることはないものとする。また、1エム・アイ・ピー・エスは1秒間に100万個の命令を実行できる能力を意味している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、0.05秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "条件は処理能力が毎秒1500万命令、使う割合が80パーセント、実行する命令数が60万です。1500万に0.8をかけ、毎秒1200万命令です。60万を1200万で割ると0.05秒です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.c05"
+      ],
+      "kind": "calc",
+      "title": "ハードウェアの基礎知識",
+      "pinned_numbers": [
+        "15 MIPS",
+        "使用割合80%",
+        "60万命令"
+      ],
+      "rows": [
+        [
+          "実効速度",
+          "15×0.8＝12 MIPS"
+        ],
+        [
+          "時間",
+          "60万÷1,200万＝0.05秒"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

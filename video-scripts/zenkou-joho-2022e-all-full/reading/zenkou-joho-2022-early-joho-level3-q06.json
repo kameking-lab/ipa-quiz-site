@@ -1,0 +1,232 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-level3-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=49",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "購入金額Kが5,000円を超えるときだけ1割引きする流れ図の①〜③を、公式解答群から選びなさい。",
+    "conditions": [
+      "ア。ケーを1.1倍してケーに入れる",
+      "イ。ケーを0.9倍してケーに入れる",
+      "ウ。ケーは5000以上",
+      "エ。ケーは5000を超える",
+      "オ。ケーを出力",
+      "カ。ケーを入力"
+    ],
+    "choices": [],
+    "answer_official_label": "① エ、② イ、③ オ"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。情報処理の手順。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "購入金額ケーが5000円を超えるときだけ1割引きする流れ図の、丸番号1、丸番号3、を、公式解答群から選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア。ケーを1.1倍してケーに入れる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ。ケーを0.9倍してケーに入れる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ。ケーは5000以上。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ。ケーは5000を超える。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "オ。ケーを出力。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c09",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "カ。ケーを入力。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c10",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "流れ図は金額ケーを入力し、空欄1を判定します。真のときだけ空欄2を実行します。その後または偽のときは空欄3を実行して終わります。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c12",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、丸番号1、 エ、丸番号2、 イ、丸番号3、 オです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.c13",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "5000円ちょうどは割引対象外なので、丸番号1、ケー より大きい 5000。ケー以上5000では境界値まで割引いてしまう。1割引きは金額の90パーセントを払うことなので、丸番号2、ケーへケーかける0.9。1.1倍では1割増になる。割引の有無に関係なく求めた額を、丸番号3、ケーを出力で表示する。もう一度入力すると計算結果を上書きしてしまう。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=60"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.c13"
+      ],
+      "kind": "calc",
+      "title": "価格と割引の条件",
+      "rows": [
+        [
+          "条件",
+          "5,000円を超える"
+        ],
+        [
+          "割引後",
+          "購入金額×0.9"
+        ],
+        [
+          "出力",
+          "割引の有無にかかわらず購入金額"
+        ]
+      ],
+      "pinned_numbers": [
+        "5,000円超",
+        "1割引き"
+      ],
+      "progressive": true
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "流れ図は金額ケーを入力し、空欄1を判定します。真のときだけ空欄2を実行します。その後または偽のときは空欄3を実行して終わります。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/68-level3-q06.webp"
+  ]
+}

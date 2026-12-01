@@ -1,0 +1,111 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-hardware-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=21",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+  },
+  "original": {
+    "prompt": "4けたの10進数の整数 (A₃A₂A₁A₀)₁₀ から、C＝mod((A₀×1＋A₁×2＋A₂×3＋A₃×4), 10) の演算でチェックディジットCを計算した。4けたの10進数の整数が (2022)₁₀ のとき、チェックディジットCの値はいくらになるか。ここでmod(x, y)はxをyで割った余りとする。",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。ハードウェアの基礎知識。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "4けたの10進数の整数 、エー3エー2エー1エー0、10 から、シーイコールエム・オー・ディー、エー0かける1プラスエー1かける2プラスエー2かける3プラスエー3かける4、 10、 の演算でチェックディジットシーを計算した。4けたの10進数の整数が 、2022、10進数、のとき、チェックディジットシーの値はいくらになるか。ここでエム・オー・ディー、エックス、 ワイ、はエックスをワイで割った余りとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、4です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c05",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "下位けたから順に重み1、2、3、4を掛ける。2かける1プラス2かける2プラス0かける3プラス2かける4イコール14を10で割ると余りが4になる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "誤っていることを示す記号",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=57"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c05"
+      ],
+      "kind": "table",
+      "title": "ハードウェアの基礎知識",
+      "rows": [
+        [
+          "判断の根拠",
+          "下位けたから順に重み1、2、3、4を掛ける"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

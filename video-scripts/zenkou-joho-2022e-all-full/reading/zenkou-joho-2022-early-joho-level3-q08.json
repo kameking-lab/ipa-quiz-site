@@ -1,0 +1,220 @@
+{
+  "question_id": "zenkou-joho-2022-early-joho-level3-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=50",
+    "answer_url": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=60"
+  },
+  "original": {
+    "prompt": "5個の正の整数を読み込み、最大値を出力する流れ図の①〜③を、公式解答群から選びなさい。",
+    "conditions": [
+      "ア。データはマックスより大きい",
+      "イ。データはカウントより大きい",
+      "ウ。マックスを出力",
+      "エ。カウントを出力",
+      "オ。マックスをデータに入れる",
+      "カ。データをマックスに入れる"
+    ],
+    "choices": [],
+    "answer_official_label": "① ア、② カ、③ ウ"
+  },
+  "ask": {
+    "text": "指定された解答欄に入る内容を答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。情報処理の手順。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "5個の正の整数を読み込み、最大値を出力する流れ図の、丸番号1、丸番号3、を、公式解答群から選びなさい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア。データはマックスより大きい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ。データはカウントより大きい。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ。マックスを出力。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ。カウントを出力。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "オ。マックスをデータに入れる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c09",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "カ。データをマックスに入れる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c10",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "最初にマックスを0にします。カウントを1から5まで1ずつ増やす繰り返しです。データを入力し、空欄1が真なら空欄2を実行します。5回を終えた後に空欄3を実行して終了します。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定された解答欄に入る内容を答えてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c12",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "解答は、丸番号1、 ア、丸番号2、 カ、丸番号3、 ウです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c13",
+      "role": "reason",
+      "source_ref": "answer_official_label",
+      "say": "正の整数を扱うので、初期値エム・エー・エックスイコール0は最初の入力より小さい。丸番号1、ディー・エー・ティー・エー より大きい、エム・エー・エックスなら、丸番号2、エム・エー・エックスへディー・エー・ティー・エーで保存する。代入を逆にすると保存側が更新されず、シー・エヌ・ティーと比較すると入力の順番と比較することになる。5回の終了後、丸番号3、エム・エー・エックスを出力する。シー・エヌ・ティーは回数を管理する変数で、最大値ではない。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://zenkoukyo.or.jp/web/content/uploads/68joho_kekka.pdf#page=60"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.c13"
+      ],
+      "kind": "table",
+      "title": "情報処理の手順",
+      "rows": [
+        [
+          "判断の根拠",
+          "正の整数を扱うので、初期値MAX＝0は最初の入力より小さい"
+        ]
+      ],
+      "progressive": false
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "最初にマックスを0にします。カウントを1から5まで1ずつ増やす繰り返しです。データを入力し、空欄1が真なら空欄2を実行します。5回を終えた後に空欄3を実行して終了します。"
+    }
+  ],
+  "imageUrls": [
+    "/question-assets/zenkou-joho/68-level3-q08.webp"
+  ]
+}
