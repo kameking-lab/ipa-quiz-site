@@ -124,10 +124,18 @@
       "choice_label": "ニ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、砂の温度を管理するという文でした。自硬性鋳型では、砂に混ぜた樹脂が反応して固まります。砂の温度が高いと反応が進みやすく、低いと遅くなります。砂温をそろえると、型を外せる時刻のばらつきが小さくなります。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "砂温が変わると樹脂の硬化速度や抜型できる時刻が変わるため、砂の温度をそろえます。",
+      "say": "固まる速さをそろえるには、出発点の砂の温度をそろえます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +174,9 @@
       "judgement_span": "砂の温度管理が必要である。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     }
   ],
   "visuals": []

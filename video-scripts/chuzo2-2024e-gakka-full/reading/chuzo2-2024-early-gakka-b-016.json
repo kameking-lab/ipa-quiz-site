@@ -124,10 +124,18 @@
       "choice_label": "ハ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、表面のき裂でした。浸透探傷は、細いすき間に入り込む液を使います。表面につけた液が開いたき裂に入り、表面だけ拭いても、き裂の中には残ります。残った液を表面ににじませると、き裂の位置が分かります。",
+      "transform_codes": [],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "き裂が表面まで開いていれば、浸透液が入り込み、きずの形を見つけられます。",
+      "say": "表面まで開いた傷なら、液が入り込んで見つけられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +166,9 @@
       "judgement_span": "表面のき裂",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     },
     {
       "choice_label": "ニ",
@@ -171,7 +181,7 @@
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "steps",
       "title": "浸透探傷試験",
       "caption": "液体が表面から入るきずが対象",

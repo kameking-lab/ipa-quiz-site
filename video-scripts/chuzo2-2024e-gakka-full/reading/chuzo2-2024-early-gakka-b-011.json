@@ -124,10 +124,18 @@
       "choice_label": "ニ"
     },
     {
+      "id": "reason-aud08",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、反りや変形を防ぐことが塗型の目的だという文でした。塗型は、砂型の表面に塗料を塗る作業です。熱い金属が砂の粒の間へ入り込むのを抑え、固まった後に砂をはがしやすくします。冷えるときの縮みの差で起こる反りとは、別の問題です。",
+      "transform_codes": [],
+      "choice_label": "ニ"
+    },
+    {
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "塗型は鋳型と湯の境目を保護し、砂をはがしやすくして鋳肌を整えます。",
+      "say": "塗型で主に整えるのは、砂型と金属が接する表面です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,12 +174,14 @@
       "judgement_span": "変形・反り欠陥を防止",
       "error_span": "変形・反り欠陥を防止",
       "reason_mode": "brief",
-      "covered_by": "summary-1"
+      "covered_by": [
+        "reason-aud08"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "summary-1",
+      "after_segment": "reason-aud08",
       "kind": "compare",
       "title": "塗型の目的",
       "caption": "鋳型と溶湯が触れる面への対策",
