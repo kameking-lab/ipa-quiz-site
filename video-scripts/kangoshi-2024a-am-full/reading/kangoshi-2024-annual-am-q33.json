@@ -120,7 +120,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。20歳以上女性の喫煙率は7.6パーセントです。",
+      "say": "正解は1番。令和元年の調査で、20歳以上の女性の習慣的な喫煙の割合は7.6パーセントでした。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "厚生労働省「令和元年国民健康・栄養調査結果の概要」では、現在習慣的に喫煙している者の割合は女性7.6パーセント、20歳代女性のやせの者の割合は20.7パーセント、食塩摂取量の平均値は女性9.3グラム、野菜摂取量の平均値は女性273.6グラムです。正答は1です。",
+      "say": "1番は、20歳以上の女性の喫煙率です。この年の調査で、習慣的に喫煙する人は7.6パーセントでした。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -142,7 +142,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、20歳代女性のやせの者の割合は20.7パーセントで、10.5パーセントではありません。",
+      "say": "2番は20歳代女性でやせている割合です。この年代の女性では約2割で、10.5パーセントより高い結果でした。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、20歳以上女性の食塩摂取量の平均値は9.3グラムスラッシュ日で、6.5グラムスラッシュ日ではありません。",
+      "say": "3番は、成人女性が一日に取った食塩が平均6.5グラムという説明です。6.5グラムは目標量の値です。調査の実際の平均は9グラム台でした。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、20歳以上女性の野菜摂取量の平均値は273.6グラムスラッシュ日で、400グラムスラッシュ日ではありません。",
+      "say": "4番は、成人女性の野菜摂取が平均400グラムという説明です。実際の平均は300グラム未満で、400グラムより少ない結果です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "厚生労働省「令和元年国民健康・栄養調査結果の概要」では、現在習慣的に喫煙している者の割合は女性7.6パーセント、20歳代女性のやせの者の割合は20.7パーセント、食塩摂取量の平均値は女性9.3グラム、野菜摂取量の平均値は女性273.6グラムです。",
+      "say": "統計の実測値と目標値を区別し、対象の年齢と性別も確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "20歳以上女性の喫煙率は7.6％",
+      "judgement_span": "喫煙率は7.6％",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -194,25 +194,25 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "20歳代女性のやせの割合は10.5％",
-      "error_span": "20歳代女性のやせの割合は10.5％",
-      "reason_mode": "brief",
+      "judgement_span": "やせの割合は10.5％",
+      "error_span": "やせの割合は10.5％",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "20歳以上女性の食塩摂取量の平均値は6.5g/日",
-      "error_span": "20歳以上女性の食塩摂取量の平均値は6.5g/日",
-      "reason_mode": "brief",
+      "judgement_span": "6.5g/日",
+      "error_span": "6.5g/日",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "20歳以上女性の野菜摂取量の平均値は400g/日",
-      "error_span": "20歳以上女性の野菜摂取量の平均値は400g/日",
-      "reason_mode": "brief",
+      "judgement_span": "400g/日",
+      "error_span": "400g/日",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -237,6 +237,32 @@
     {
       "claim": "厚生労働省「令和元年国民健康・栄養調査結果の概要」では、現在習慣的に喫煙している者の割合は女性7.6パーセント、20歳代女性のやせの者の割合は20.7パーセント、食塩摂取量の平均値は女性9.3グラム、野菜摂取量の平均値は女性273.6グラムです。正答は1です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "令和元年の国民健康・栄養調査",
+      "rows": [
+        [
+          "女性の喫煙率",
+          "20歳以上で7.6%"
+        ],
+        [
+          "やせ",
+          "20歳代女性では約2割"
+        ],
+        [
+          "食塩の平均",
+          "成人女性で9g台"
+        ],
+        [
+          "野菜の平均",
+          "成人女性で300g未満"
+        ]
+      ],
+      "caption": "20歳以上女性の喫煙率は7.6%"
     }
   ]
 }

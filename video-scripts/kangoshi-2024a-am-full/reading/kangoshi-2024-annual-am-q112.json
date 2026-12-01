@@ -148,7 +148,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、3番、「経産婦のほうが痛みを強く感じます」。5番、「子宮が元の大きさに戻るための痛みです」です。",
+      "say": "正解は3番と5番。産後に子宮が縮むと、出産経験がある人では、より強く痛むことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,21 +156,10 @@
       "choice_label": null
     },
     {
-      "id": "11-reason",
-      "role": "reason",
-      "source_ref": "prompt",
-      "say": "産褥1日の子宮は硬度良好で、子宮復古に伴う後陣痛を説明する場面です。公式正答は3・5。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、痛み止めを一律に使用できないとする説明は選ばない。",
+      "say": "1番は、痛み止めは使えないという説明です。痛みの程度を確認し、産後や授乳中に使える薬を医師などに相談できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +170,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、授乳に伴う子宮収縮は後陣痛につながるため、授乳すると和らぐとは説明しない。",
+      "say": "2番は、授乳で痛みが軽くなるとしています。授乳の刺激でオキシトシンが出て子宮が縮むため、一時的に痛みが強くなることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,10 +178,21 @@
       "choice_label": "2"
     },
     {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3番は、出産を経験した人のほうが、今回の産後の痛みを強く感じることがあるという説明です。最初の出産後より痛いというこの人の訴えと合います。5番は、出産で大きくなった子宮が、元に戻るために縮む痛みです。子宮の硬さなどの所見も良好で、設問の痛みと合います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、公式正答は3・5で、4は含まれない。痛みが続く日数には個人差があるため、この正答から「産後5日目の痛みは必ず異常」とは判断しない。",
+      "say": "4番は、痛みが5日ほど続くと説明します。子宮の収縮に伴う痛みは出産後の早い時期に強く、通常は次第に和らぎます。一律にこの日数とは言えません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "経産婦では痛みを強く感じることと、子宮が元の大きさに戻るための痛みであることを伝える。",
+      "say": "産後に子宮が縮む痛みを後陣痛と呼び、出産経験のある人で強くなることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,23 +214,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢痛み止めは使用できません｣",
-      "error_span": "｢痛み止めは使用できません｣",
-      "reason_mode": "brief",
+      "judgement_span": "痛み止めは使用できません",
+      "error_span": "痛み止めは使用できません",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "｢授乳をすると痛みが和らぎます｣",
-      "error_span": "｢授乳をすると痛みが和らぎます｣",
+      "judgement_span": "授乳をすると痛みが和らぎ",
+      "error_span": "授乳をすると痛みが和らぎ",
       "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "｢経産婦のほうが痛みを強く感じます｣",
+      "judgement_span": "経産婦のほうが痛みを強く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -238,15 +238,15 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "｢産後5日くらいまで痛みは続きます｣",
-      "error_span": "｢産後5日くらいまで痛みは続きます｣",
+      "judgement_span": "産後5日くらいまで痛みは続き",
+      "error_span": "産後5日くらいまで痛みは続き",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "｢子宮が元の大きさに戻るための痛みです｣",
+      "judgement_span": "子宮が元の大きさに戻るため",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -256,6 +256,28 @@
     {
       "claim": "産褥1日の子宮は硬度良好で、子宮復古に伴う後陣痛を説明する場面です。公式正答は3・5。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "出産後の子宮の収縮と痛み",
+      "rows": [
+        [
+          "産後",
+          "大きくなった子宮が収縮する"
+        ],
+        [
+          "痛み",
+          "経産婦では強く感じることがある"
+        ],
+        [
+          "授乳の刺激",
+          "収縮が強まり一時的に痛む場合がある"
+        ]
+      ],
+      "caption": "元の大きさに戻るときに起きる後陣痛"
     }
   ]
 }

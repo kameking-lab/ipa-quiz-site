@@ -114,21 +114,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。立位では支持基底面を広くとるです。",
+      "say": "正解は2番。立って作業するときは、足を広げると体を安定させやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "ボディメカニクスでは、支持基底面を広くとり、重心を低くして支持基底面の中に置くことで、少ない力で安定した動作ができます。正答は2です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -136,7 +125,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、重心を高くすると姿勢が不安定になります。",
+      "say": "1番は、体の重さの中心を高くするという説明です。ひざを曲げて重心を低くしたほうが、少し傾いても倒れにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,10 +133,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、両足が体を支える範囲を広く取ります。足を広げると、体の重さがかかる線を、その内側に保ちやすくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、重心線が支持基底面の外に出ると姿勢が不安定になって転倒しやすくなります。",
+      "say": "3番は、重さがかかる線を支える範囲の外に置きます。体が倒れやすくなるので、その線は範囲の内側に置きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、足底と床の間の摩擦力が小さいと滑りやすくなります。",
+      "say": "4番は、足と床の間を滑りやすくする説明です。足が滑ると体を支えられません。床や靴で、適度な摩擦を確保します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ボディメカニクスでは、支持基底面を広くとり、重心を低くして支持基底面の中に置くことで、少ない力で安定した動作ができます。",
+      "say": "足で支える範囲を広くし、重心を低く、その範囲の内側に置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,15 +180,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "動作時の重心は高い位置に置く。",
-      "error_span": "動作時の重心は高い位置に置く。",
-      "reason_mode": "brief",
+      "judgement_span": "重心は高い位置",
+      "error_span": "重心は高い位置",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "立位では支持基底面を広くとる。",
+      "judgement_span": "支持基底面を広く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -196,17 +196,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "重心線は支持基底面の外側に置く。",
-      "error_span": "重心線は支持基底面の外側に置く。",
-      "reason_mode": "brief",
+      "judgement_span": "支持基底面の外側",
+      "error_span": "支持基底面の外側",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "足底と床の間の摩擦力を小さくする。",
-      "error_span": "足底と床の間の摩擦力を小さくする。",
-      "reason_mode": "brief",
+      "judgement_span": "摩擦力を小さく",
+      "error_span": "摩擦力を小さく",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -214,6 +214,28 @@
     {
       "claim": "ボディメカニクスでは、支持基底面を広くとり、重心を低くして支持基底面の中に置くことで、少ない力で安定した動作ができます。正答は2です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "立って作業する時の安定",
+      "rows": [
+        [
+          "両足",
+          "離して支える範囲を広げる"
+        ],
+        [
+          "重心",
+          "低く、足元の範囲の内側"
+        ],
+        [
+          "床と靴",
+          "滑りにくさを確保"
+        ]
+      ],
+      "caption": "広い足元と低い重心を保つ"
     }
   ]
 }

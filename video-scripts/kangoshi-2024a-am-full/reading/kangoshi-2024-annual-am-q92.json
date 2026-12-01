@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。「ご自分の排尿間隔に合わせてトイレに行きましょう」です。",
+      "say": "正解は4番。本人の排尿の間隔に合わせ、尿意が強くなる前にトイレへ行く方法を提案します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,21 +138,10 @@
       "choice_label": "4"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "尿意切迫による切迫性尿失禁が疑われ、本人は排泄の自立を望んでいる。自立を保つ方法として、排尿パターンに合わせた早めのトイレ誘導が適切です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、自立意欲と羞恥心に反し、杖歩行が可能なのにオムツを勧めるのは時期尚早。",
+      "say": "1番は、尿が漏れても衣類を濡らしにくい用具です。本人は自分で排泄を続けたいと話しています。まず間に合いやすい方法を試せます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、歩行可能であり、自立を尊重する観点から第一の助言ではありません。",
+      "say": "2番は、近くに置ける簡易トイレです。移動が難しい場合は役立ちますが、この人は杖での移動が安定しています。行く時刻を工夫することから始められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +163,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、夕食後の水分制限は脱水や脳梗塞再発リスクの観点から不適切になりうる。",
+      "say": "3番は、夜の飲み方を変える方法です。夜だけ困るという情報はありません。自分の尿の間隔を調べる方が、この人の相談に合います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,10 +171,21 @@
       "choice_label": "3"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、いつもどれくらいで尿意が出るかを考え、早めにトイレへ行く方法です。一人で行える手段で、本人が大切にする自立も守れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "自立を保つ方法として、排尿パターンに合わせた早めのトイレ誘導が適切です。",
+      "say": "尿意が強くなってから急ぐより、本人の間隔に合わせて早めに行く方法を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,31 +196,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢パンツ型オムツを使ってみましょう｣",
-      "error_span": "｢パンツ型オムツを使ってみましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "パンツ型オムツ",
+      "error_span": "パンツ型オムツ",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "｢ポータブルトイレを使ってみましょう｣",
-      "error_span": "｢ポータブルトイレを使ってみましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "ポータブルトイレ",
+      "error_span": "ポータブルトイレ",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "｢夕食後は水分を摂り過ぎないようにしましょう｣",
-      "error_span": "｢夕食後は水分を摂り過ぎないようにしましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "夕食後は水分を摂り過ぎない",
+      "error_span": "夕食後は水分を摂り過ぎない",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "｢ご自分の排尿間隔に合わせてトイレに行きましょう｣",
+      "judgement_span": "ご自分の排尿間隔に合わせて",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -230,6 +230,28 @@
     {
       "claim": "尿意切迫による切迫性尿失禁が疑われ、本人は排泄の自立を望んでいる。自立を保つ方法として、排尿パターンに合わせた早めのトイレ誘導が適切です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "steps",
+      "title": "自分で排泄を続ける工夫",
+      "rows": [
+        [
+          "確認",
+          "普段の排尿間隔を把握"
+        ],
+        [
+          "対策",
+          "尿意が強くなる前にトイレに行く"
+        ],
+        [
+          "目的",
+          "自分で行ける時間を確保"
+        ]
+      ],
+      "caption": "本人の希望と今できる動きを活かす"
     }
   ]
 }

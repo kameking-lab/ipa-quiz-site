@@ -137,7 +137,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。右肺野の呼吸音は減弱しているです。",
+      "say": "正解は3番。右肺がしぼんでいるため、右の胸で息の音が弱くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,21 +145,10 @@
       "choice_label": "3"
     },
     {
-      "id": "11-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "高身長でやせ型、胸郭扁平、重喫煙の若年男性に突然の胸痛と呼吸困難が起こっており、自然気胸の典型像です。胸部CTでは右胸腔に大量の空気貯留を認め、右肺が虚脱した右気胸と判断できる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、SpO2は室内気で96パーセントと保たれており、現時点で低酸素血症はないため酸素吸入が必須とはいえない。治療は虚脱の程度に応じた安静観察や胸腔ドレナージによる脱気が中心となる。",
+      "say": "1番は、今すぐ酸素吸入が必要という説明です。室内の空気で測った酸素飽和度は96パーセントです。この値だけで酸素吸入が必須とは判断できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、発熱はなく、体温36.1度、CTの所見も感染による浸潤影ではなく胸腔内への空気貯留です。気胸そのものに抗菌薬投与の適応はない。",
+      "say": "2番は、細菌感染を治す薬が必要という説明です。画像の中心は、右肺の外に空気がたまった所見です。細菌の感染を示すものではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,10 +167,21 @@
       "choice_label": "2"
     },
     {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、右肺の息の音が弱いという説明です。画像では肺の模様がない空間が右胸にあり、肺が内側に縮んでいます。空気が肺の外に漏れた気胸なので、右で息の音が弱くなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、CTで異常があるのは右側で、貯留しているのは液体ではなく空気です。左胸腔に液体成分が占める所見、胸水・血胸、はみられない。",
+      "say": "4番は、左の胸に液体がたまったという説明です。所見は患者の右側で、空間を占めているのは液体ではなく空気です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "胸部CTでは右胸腔に大量の空気貯留を認め、右肺が虚脱した右気胸と判断できる。",
+      "say": "右の胸で肺がしぼむと、右の呼吸音が弱くなります。画像の左右は患者を基準に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,23 +203,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "酸素吸入が必要である。",
-      "error_span": "酸素吸入が必要である。",
+      "judgement_span": "酸素吸入が必要",
+      "error_span": "酸素吸入が必要",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "抗菌薬投与が必要である。",
-      "error_span": "抗菌薬投与が必要である。",
+      "judgement_span": "抗菌薬投与が必要",
+      "error_span": "抗菌薬投与が必要",
       "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "右肺野の呼吸音は減弱している。",
+      "judgement_span": "右肺野の呼吸音は減弱",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -227,8 +227,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "左胸腔内は液体成分で占められている。",
-      "error_span": "左胸腔内は液体成分で占められている。",
+      "judgement_span": "左胸腔内は液体成分",
+      "error_span": "左胸腔内は液体成分",
       "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
@@ -267,5 +267,30 @@
       "claim": "高身長でやせ型、胸郭扁平、重喫煙の若年男性に突然の胸痛と呼吸困難が起こっており、自然気胸の典型像です。胸部CTでは右胸腔に大量の空気貯留を認め、右肺が虚脱した右気胸と判断できる。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "11-reason",
+      "kind": "steps",
+      "title": "右気胸と聴診の所見",
+      "rows": [
+        [
+          "画像",
+          "右胸の肺と胸壁の間に空気"
+        ],
+        [
+          "右肺",
+          "内側にしぼむ"
+        ],
+        [
+          "聴診",
+          "右の呼吸音が弱い"
+        ]
+      ],
+      "caption": "左右は患者側を基準に判断する"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q51-1-figure.png"
   ]
 }

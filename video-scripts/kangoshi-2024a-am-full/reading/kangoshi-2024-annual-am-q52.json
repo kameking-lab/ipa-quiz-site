@@ -114,21 +114,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。Winslow、ウインスロー、孔です。",
+      "say": "正解は2番。ウインスロー孔は腹部にあり、膵臓の手術後に液体を排出する管の留置部位になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "膵頭十二指腸切除術では、膵空腸吻合部や胆管空腸吻合部の近くにドレーンを置き、膵液瘻・胆汁瘻・出血を早期に発見する。腹腔内の解剖学的な孔と、脳室系の孔を区別することが問われている。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -136,7 +125,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、Magendie孔は第四脳室の正中口で、脳脊髄液がくも膜下腔へ流出する経路です。腹部手術のドレーン留置部位ではありません。",
+      "say": "1番はマジャンディー孔です。脳の中の液が通る出口です。膵臓や十二指腸に近い腹部の穴ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,10 +133,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はウインスロー孔です。腹腔の大網の奥と、その外をつなぐ通り道です。膵臓などの手術後に液を外へ逃がす管を置く部位として挙がります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、Luschka孔は第四脳室の左右の外側口で、脳脊髄液の流出路です。腹腔内の構造ではないので、ドレーンは留置しない。",
+      "say": "3番はルシュカ孔です。脳の中の液が出る、左右にある出口です。腹部の手術で用いる場所とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、Monro孔は左右の側脳室と第三脳室をつなぐ室間孔です。脳神経外科領域の構造で、膵頭十二指腸切除術とは関係がない。",
+      "say": "4番はモンロー孔です。脳の中の空間をつなぎ、脳を覆う液が流れる通り道です。膵臓の周りにはありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "腹腔内の解剖学的な孔と、脳室系の孔を区別することが問われている。",
+      "say": "名前が似ていても、腹部にあるのはウインスロー孔です。ほかは脳の液の通り道です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,15 +180,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Magendie〈マジャンディー〉孔",
-      "error_span": "Magendie〈マジャンディー〉孔",
+      "judgement_span": "Magendie",
+      "error_span": "Magendie",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Winslow〈ウインスロー〉孔",
+      "judgement_span": "Winslow",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -196,16 +196,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Luschka〈ルシュカ〉孔",
-      "error_span": "Luschka〈ルシュカ〉孔",
+      "judgement_span": "Luschka",
+      "error_span": "Luschka",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Monro〈モンロー〉孔",
-      "error_span": "Monro〈モンロー〉孔",
+      "judgement_span": "Monro",
+      "error_span": "Monro",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -214,6 +214,28 @@
     {
       "claim": "膵頭十二指腸切除術では、膵空腸吻合部や胆管空腸吻合部の近くにドレーンを置き、膵液瘻・胆汁瘻・出血を早期に発見する。腹腔内の解剖学的な孔と、脳室系の孔を区別することが問われている。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "名称が付いた通り道",
+      "rows": [
+        [
+          "ウインスロー孔",
+          "腹部の腹腔をつなぐ"
+        ],
+        [
+          "マジャンディー孔・ルシュカ孔",
+          "脳室からの出口"
+        ],
+        [
+          "モンロー孔",
+          "脳室どうしをつなぐ"
+        ]
+      ],
+      "caption": "腹部にあるのはウインスロー孔"
     }
   ]
 }

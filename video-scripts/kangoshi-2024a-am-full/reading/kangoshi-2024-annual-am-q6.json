@@ -115,21 +115,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空腹を満たしたいです。",
+      "say": "正解は2番。空腹を満たすのは、生きるために体が必要とする欲求です。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "マズロー、Maslow、 エー. H.、の基本的欲求の階層では、最も基礎にあるのが生理的欲求で、食事・睡眠・排泄など生命を維持するための欲求です。「空腹を満たしたい」は生理的欲求にあたります。正答は2です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -137,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、仲間を持ちたいという欲求は、所属と愛の欲求にあたります。",
+      "say": "1番は、友達や仲間とつながりたい気持ちです。人との関係を求める所属と愛の欲求です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,10 +134,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空腹なので食べたいという気持ちです。食事や睡眠は、体を生かしておくための基礎です。これを生理的欲求といいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、自分らしくありたいという欲求は、最上位の自己実現の欲求にあたります。",
+      "say": "3番は、自分の力を活かして、自分らしく生きたい気持ちです。これは自己実現の欲求に近いものです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、他者から称賛されたいという欲求は、承認、自尊、の欲求にあたります。",
+      "say": "4番は、ほかの人から認められ、ほめてほしい気持ちです。これは承認の欲求です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "「空腹を満たしたい」は生理的欲求にあたります。",
+      "say": "食べることや眠ることは、体を維持するための生理的欲求です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,15 +181,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "仲間を持ちたい。",
-      "error_span": "仲間を持ちたい。",
-      "reason_mode": "brief",
+      "judgement_span": "仲間を持ちたい",
+      "error_span": "仲間を持ちたい",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "空腹を満たしたい。",
+      "judgement_span": "空腹を満たしたい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -197,17 +197,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "自分らしくありたい。",
-      "error_span": "自分らしくありたい。",
-      "reason_mode": "brief",
+      "judgement_span": "自分らしくありたい",
+      "error_span": "自分らしくありたい",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "他者から称賛されたい。",
-      "error_span": "他者から称賛されたい。",
-      "reason_mode": "brief",
+      "judgement_span": "他者から称賛されたい",
+      "error_span": "他者から称賛されたい",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -215,6 +215,32 @@
     {
       "claim": "マズロー、Maslow、 エー. H.、の基本的欲求の階層では、最も基礎にあるのが生理的欲求で、食事・睡眠・排泄など生命を維持するための欲求です。「空腹を満たしたい」は生理的欲求にあたります。正答は2です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "マズローの欲求の分類",
+      "rows": [
+        [
+          "食べたい",
+          "生理的欲求"
+        ],
+        [
+          "仲間を持ちたい",
+          "所属と愛の欲求"
+        ],
+        [
+          "認められたい",
+          "承認の欲求"
+        ],
+        [
+          "自分らしくありたい",
+          "自己実現の欲求"
+        ]
+      ],
+      "caption": "空腹を満たしたいのは生理的欲求"
     }
   ]
 }

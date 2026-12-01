@@ -129,7 +129,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アスコルビン酸です。",
+      "say": "正解は5番。アスコルビン酸が尿に多いと、血液があっても試験紙の色が変わりにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,21 +137,10 @@
       "choice_label": "5"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "試験紙法の尿潜血検査は、ヘモグロビンのペルオキシダーゼ様作用を利用する。アスコルビン酸、ビタミンシー、は還元作用が強く、この反応を妨げるため、大量摂取で偽陰性になることがある。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "5"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、葉酸は尿潜血の偽陰性の原因として知られていない。",
+      "say": "1番は葉酸です。細胞が増えるときなどに使われるビタミンで、この試験紙の反応を弱める代表成分ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビタミンエーは偽陰性の原因として知られていない。",
+      "say": "2番はビタミンAです。暗い所で物を見る働きなどに関わります。尿潜血の色の反応を妨げるものとして選びません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +162,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビタミンビー添字1は尿潜血検査の偽陰性の原因として知られていない。",
+      "say": "3番はビタミンビー1です。糖からエネルギーを取り出す働きを助けます。この検査で特に問題になるのはビタミンシーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +173,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、パントテン酸は尿潜血検査の偽陰性の原因として知られていない。",
+      "say": "4番はパントテン酸です。食べた物を体で使う反応を助けます。尿に血があるのに陰性になる、この試験紙の妨害とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,10 +181,21 @@
       "choice_label": "4"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番はアスコルビン酸、つまりビタミンシーです。酸化を抑える働きがあり、色の変化を弱めます。血が含まれていても陰性と出ることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "アスコルビン酸、ビタミンシー、は還元作用が強く、この反応を妨げるため、大量摂取で偽陰性になることがある。",
+      "say": "偽陰性は、実際には検出したいものがあるのに、検査で陰性と出ることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "葉酸",
       "error_span": "葉酸",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンA",
       "error_span": "ビタミンA",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンB₁",
       "error_span": "ビタミンB₁",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "パントテン酸",
       "error_span": "パントテン酸",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
     {
@@ -255,6 +255,28 @@
     {
       "claim": "試験紙法の尿潜血検査は、ヘモグロビンのペルオキシダーゼ様作用を利用する。アスコルビン酸、ビタミンシー、は還元作用が強く、この反応を妨げるため、大量摂取で偽陰性になることがある。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "steps",
+      "title": "尿潜血の試験紙で偽陰性になる理由",
+      "rows": [
+        [
+          "成分",
+          "尿中のビタミンCが多い"
+        ],
+        [
+          "試験紙",
+          "酸化による発色が妨げられる"
+        ],
+        [
+          "結果",
+          "血が混じっていても陰性"
+        ]
+      ],
+      "caption": "実際に血があっても陰性と出ることがある"
     }
   ]
 }

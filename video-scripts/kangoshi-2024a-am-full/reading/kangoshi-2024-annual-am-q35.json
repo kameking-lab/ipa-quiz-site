@@ -116,21 +116,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。背部に発汗があるです。",
+      "say": "正解は2番。看護師が目で確かめた汗は、観察した事実です。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "客観的情報、O情報、は、看護師が観察や測定によって得た事実です。看護師が確認した「背部の発汗」は客観的情報にあたります。正答は2です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -138,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、「背中がかゆい」は患者が訴えた内容で、主観的情報、S情報、です。",
+      "say": "1番は、本人が感じたかゆみです。他の人が直接感じられないため、本人から聞いた主観的な情報です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,10 +135,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、背中で汗をかいていることです。看護師自身が観察して確かめた事実なので、客観的情報に当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、「坐薬の効果があった」は情報をもとにした看護師の判断、アセスメント、で、客観的情報そのものではありません。",
+      "say": "3番は、熱が下がった理由を坐薬だと判断することです。測った体温は事実ですが、薬が効いたという部分はその事実の解釈です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、「全身清拭を実施する」は看護計画、P、にあたり、客観的情報ではありません。",
+      "say": "4番は、体を拭くケアをすると決める内容です。これから行う計画なので、すでに観察した情報には入りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "看護師が確認した「背部の発汗」は客観的情報にあたります。",
+      "say": "本人の感覚、観察した事実、看護師の判断、これからの計画を分けて記録します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,15 +182,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "背中がかゆい。",
-      "error_span": "背中がかゆい。",
-      "reason_mode": "brief",
+      "judgement_span": "背中がかゆい",
+      "error_span": "背中がかゆい",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "背部に発汗がある。",
+      "judgement_span": "背部に発汗がある",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -198,17 +198,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "坐薬の効果があった。",
-      "error_span": "坐薬の効果があった。",
-      "reason_mode": "brief",
+      "judgement_span": "坐薬の効果があった",
+      "error_span": "坐薬の効果があった",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "全身清拭を実施する。",
-      "error_span": "全身清拭を実施する。",
-      "reason_mode": "brief",
+      "judgement_span": "全身清拭を実施する",
+      "error_span": "全身清拭を実施する",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -223,6 +223,32 @@
     {
       "claim": "客観的情報、O情報、は、看護師が観察や測定によって得た事実です。看護師が確認した「背部の発汗」は客観的情報にあたります。正答は2です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "看護記録の4つの分類",
+      "rows": [
+        [
+          "主観的情報",
+          "背中がかゆい"
+        ],
+        [
+          "客観的情報",
+          "背中の汗、測った体温"
+        ],
+        [
+          "評価",
+          "坐薬の効果があったと判断"
+        ],
+        [
+          "計画",
+          "体を拭く"
+        ]
+      ],
+      "caption": "見て確認した発汗は客観的情報"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。対象者のモニタリングを行うです。",
+      "say": "正解は4番。介護の計画を始めた後、本人の生活やサービスが合っているかを見直します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "ケアマネジメントは、アセスメント、ケアプランの作成、サービスの実施、モニタリング、評価を繰り返す過程です。介護支援専門員は定期的に対象者のモニタリングを行います。正答は4です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、地域の課題の抽出は地域ケア会議などで行う地域づくりの機能で、個別のケアマネジメントの過程ではありません。",
+      "say": "1番は、地域全体にどんな介護の問題があるか探します。本人一人に合う計画を立てて確認するケアマネジメントとは、対象の範囲が異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、地域ケア会議は市町村や地域包括支援センターが開催するもので、個別のケアマネジメントの過程ではありません。",
+      "say": "2番は、地域の関係者が集まり、支援や地域の課題を話します。この問で尋ねる個別の計画の進み具合を確認する仕事とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、要介護状態区分は市町村の介護認定審査会が判定するもので、ケアマネジメントで行うものではありません。",
+      "say": "3番は、どの程度の介護が必要かを決めることです。認定の審査会が判定し、市町村が認定します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,10 +155,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、計画の後の様子を定期的に確かめることです。サービスに無理があったり本人の状態が変わったりしたら、計画を見直します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "介護支援専門員は定期的に対象者のモニタリングを行います。",
+      "say": "本人の計画を作ったら、実際の生活を確認して、必要に応じて計画を変えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,31 +180,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "地域の課題を抽出する。",
-      "error_span": "地域の課題を抽出する。",
-      "reason_mode": "brief",
+      "judgement_span": "地域の課題を抽出",
+      "error_span": "地域の課題を抽出",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "地域ケア会議を開催する。",
-      "error_span": "地域ケア会議を開催する。",
-      "reason_mode": "brief",
+      "judgement_span": "地域ケア会議を開催",
+      "error_span": "地域ケア会議を開催",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "要介護状態区分を判定する。",
-      "error_span": "要介護状態区分を判定する。",
-      "reason_mode": "brief",
+      "judgement_span": "要介護状態区分を判定",
+      "error_span": "要介護状態区分を判定",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "対象者のモニタリングを行う。",
+      "judgement_span": "対象者のモニタリング",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -214,6 +214,28 @@
     {
       "claim": "ケアマネジメントは、アセスメント、ケアプランの作成、サービスの実施、モニタリング、評価を繰り返す過程です。介護支援専門員は定期的に対象者のモニタリングを行います。正答は4です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "steps",
+      "title": "個別のケアマネジメント",
+      "rows": [
+        [
+          "計画",
+          "本人の希望と必要な支援を整理"
+        ],
+        [
+          "実施",
+          "サービスを使い始める"
+        ],
+        [
+          "モニタリング",
+          "生活を確認し、必要なら計画を変更"
+        ]
+      ],
+      "caption": "計画は実施後に見直せる"
     }
   ]
 }

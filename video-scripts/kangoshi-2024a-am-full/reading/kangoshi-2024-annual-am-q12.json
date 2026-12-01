@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。生理的狭窄部位があるです。",
+      "say": "正解は3番。食道には、病気がなくても幅が狭い場所があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,21 +124,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "成人の食道は長さ約25センチメートルの管で、咽頭から胃の噴門につながります。起始部、気管分岐部、大動脈弓との交差部、横隔膜貫通部の3か所に生理的狭窄部位があります。正答は3です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、食道がつながるのは胃の入口である噴門です。",
+      "say": "1番は、食道が胃の幽門につながるという説明です。幽門は胃から小腸に出る出口です。食道は胃の入口である噴門につながります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、食道の上3分の1は横紋筋で、下3分の1が平滑筋、中3分の1は両者が混在しています。",
+      "say": "2番は、食道の上の3分の1が平滑筋だとしています。上部は骨格筋、下部は平滑筋が中心です。真ん中では両方が混ざります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,10 +146,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、正常でも狭い部分があるという説明です。入口付近や、周りの臓器が通る位置、横隔膜を抜ける場所などで狭くなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、成人の食道の長さは約25センチメートルです。",
+      "say": "4番は、食道自体の長さを約45センチメートルとしています。成人の食道はおよそ25センチメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "起始部、気管分岐部、大動脈弓との交差部、横隔膜貫通部の3か所に生理的狭窄部位があります。",
+      "say": "食道は約25センチメートルで、正常でも狭い部分があります。胃の入口につながります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,23 +182,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "胃の幽門につながる。",
-      "error_span": "胃の幽門につながる。",
-      "reason_mode": "brief",
+      "judgement_span": "胃の幽門につながる",
+      "error_span": "胃の幽門につながる",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "上1/3が平滑筋である。",
-      "error_span": "上1/3が平滑筋である。",
-      "reason_mode": "brief",
+      "judgement_span": "上1/3が平滑筋",
+      "error_span": "上1/3が平滑筋",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "生理的狭窄部位がある。",
+      "judgement_span": "生理的狭窄部位",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -206,9 +206,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "長さは約45cmである。",
-      "error_span": "長さは約45cmである。",
-      "reason_mode": "brief",
+      "judgement_span": "長さは約45cm",
+      "error_span": "長さは約45cm",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -228,6 +228,28 @@
     {
       "claim": "成人の食道は長さ約25センチメートルの管で、咽頭から胃の噴門につながります。起始部、気管分岐部、大動脈弓との交差部、横隔膜貫通部の3か所に生理的狭窄部位があります。正答は3です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "成人の食道の構造",
+      "rows": [
+        [
+          "長さ",
+          "約25cm"
+        ],
+        [
+          "上部と下部",
+          "上部は骨格筋、下部は平滑筋が中心"
+        ],
+        [
+          "胃につながる場所",
+          "噴門"
+        ]
+      ],
+      "caption": "病気がなくても狭い部分がある"
     }
   ]
 }

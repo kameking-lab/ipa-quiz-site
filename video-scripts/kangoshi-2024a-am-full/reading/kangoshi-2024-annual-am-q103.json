@@ -131,7 +131,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。血。圧です。",
+      "say": "正解は1番。脳梗塞の後に初めて起きるときは、姿勢の変化で血圧が変わらないかを優先します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "入院時血圧88分の210ミリメートル水銀柱で血栓溶解療法を受けた急性期の脳梗塞患者です。離床開始時は体位変換に伴う循環動態の変化を観察するため、血圧を優先する。",
+      "say": "1番は血圧です。寝た状態から起きると血圧が下がり、脳に届く血液が少なくなる場合があります。起きる前と、姿勢を変えたときの血圧を確認します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -153,7 +153,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、見当識の観察も重要だが、離床開始に伴う循環動態の確認より優先する項目ではありません。",
+      "say": "2番は、自分がいる場所や時刻が分からない問題です。脳の状態を見る大切な項目ですが、この場面では起き上がりに伴う血圧の変化を先に確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、知覚障害の観察も必要だが、離床開始時の最優先項目ではありません。",
+      "say": "3番は、脚に触れた感覚などの障害です。転倒を防ぐためにも必要ですが、離床直後の循環の安定を見てから活動を進めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、夜間の睡眠状況は、離床開始時の急な身体変化の観察項目としては優先度が低い。",
+      "say": "4番は、夜に眠れたかです。日中の体調の参考になりますが、姿勢を変えたときに血圧が保てるかを直接は示しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "個別の中止基準値は設問から定めない。",
+      "say": "脳梗塞後に初めて離床するときは、姿勢で血圧がどう変わるかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "血\n圧",
+      "judgement_span": "血",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "見当識障害",
       "error_span": "見当識障害",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "下肢の知覚障害",
       "error_span": "下肢の知覚障害",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "夜間の睡眠状況",
       "error_span": "夜間の睡眠状況",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -244,5 +244,6 @@
       "claim": "入院時血圧88分の210ミリメートル水銀柱で血栓溶解療法を受けた急性期の脳梗塞患者です。離床開始時は体位変換に伴う循環動態の変化を観察するため、血圧を優先する。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

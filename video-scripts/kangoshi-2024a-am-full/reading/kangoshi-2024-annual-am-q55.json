@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。「検査後は頭痛の有無を確認します」です。",
+      "say": "正解は3番。脊髄造影の後は、頭痛などの症状が出ていないかを確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "脊髄造影は、腰椎穿刺で造影剤をくも膜下腔に注入し、脊髄や神経根の圧迫を評価する検査です。検査後は造影剤が頭蓋内へ移動することや髄液漏出による頭痛・悪心・けいれんに注意する。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、造影剤による悪心・嘔吐と誤嚥を防ぐため、検査前は通常、食事を止める、絶食とする。食事制限がないという説明は誤りである。",
+      "say": "1番は、検査の前にいつでも食べられるという説明です。検査前の食事は、吐き気などに備えて、施設が指定した制限を守ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脊髄造影では造影剤を硬膜外腔ではなく、腰椎穿刺によってくも膜下腔に注入する。硬膜外腔に注入するのは硬膜外ブロックなどである。",
+      "say": "2番は、脊髄を包む膜の外側に造影剤を入れるという説明です。脊髄造影では、脊髄の周りの液がある、くも膜下腔に入れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,10 +144,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、検査後の頭痛の観察です。検査で針を通した場所から脊髄の周りの液が漏れるなどして、頭痛が出ることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、造影剤が頭蓋内へ流れ込むのを防ぐため、検査後はベッドの頭側を挙上した姿勢で一定時間安静にする。ベッドを水平にはしない。",
+      "say": "4番は、検査後にベッドを水平にするという説明です。設問では、造影剤が頭側に移りにくいように、指示に従って頭側を上げます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "検査後は造影剤が頭蓋内へ移動することや髄液漏出による頭痛・悪心・けいれんに注意する。",
+      "say": "検査後は指定された姿勢を保ち、頭痛や吐き気がないかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,23 +180,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢検査前の食事制限はありません｣",
-      "error_span": "｢検査前の食事制限はありません｣",
+      "judgement_span": "検査前の食事制限はありません",
+      "error_span": "検査前の食事制限はありません",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "｢造影剤が硬膜外腔に注入されます｣",
-      "error_span": "｢造影剤が硬膜外腔に注入されます｣",
+      "judgement_span": "造影剤が硬膜外腔に注入",
+      "error_span": "造影剤が硬膜外腔に注入",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "｢検査後は頭痛の有無を確認します｣",
+      "judgement_span": "頭痛の有無を確認",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -204,8 +204,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "｢検査後はベッドを水平にします｣",
-      "error_span": "｢検査後はベッドを水平にします｣",
+      "judgement_span": "ベッドを水平にします",
+      "error_span": "ベッドを水平にします",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -214,6 +214,28 @@
     {
       "claim": "脊髄造影は、腰椎穿刺で造影剤をくも膜下腔に注入し、脊髄や神経根の圧迫を評価する検査です。検査後は造影剤が頭蓋内へ移動することや髄液漏出による頭痛・悪心・けいれんに注意する。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "脊髄造影の前後で確認すること",
+      "rows": [
+        [
+          "検査前",
+          "指示された食事制限"
+        ],
+        [
+          "検査時",
+          "くも膜下腔に造影剤"
+        ],
+        [
+          "検査後",
+          "指示された姿勢と症状の確認"
+        ]
+      ],
+      "caption": "検査後に頭痛の有無を観察"
     }
   ]
 }

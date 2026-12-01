@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。虐待件数は養介護施設従事者等による虐待より養護者によるものが多いです。",
+      "say": "正解は4番。令和3年度の調査では、施設の職員などによる虐待より、家族など養護者による虐待が多くありました。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,21 +125,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "高齢者虐待防止法に基づく令和3年度の調査では、養介護施設従事者等による虐待と養護者、家族等、による虐待を分けて集計している。虐待の種別、被虐待者の属性、発生要因、件数の傾向を区別して押さえる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、養介護施設従事者等による虐待では身体的虐待が最も多く、心理的虐待はその次です。身体拘束などの身体的虐待が約半数を占める。",
+      "say": "1番は、施設の職員などの虐待で、心理的な虐待が最多としています。この調査では、暴力や不適切な身体拘束などの身体的虐待が最も多くなりました。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、被虐待高齢者は女性が多いものの、その割合は約7割程度であり、全体の90パーセントを占めるほどではない。",
+      "say": "2番は、施設職員などから虐待を受けた人の9割が女性という説明です。女性は多いものの、この調査ではおよそ7割です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +150,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、発生要因で最も多いのは、従事者の「教育・知識・介護技術等に関する問題」である。「ストレスや感情コントロールの問題」はそれより少ない。",
+      "say": "3番は、職員のストレスが一番多い発生要因という説明です。調査では、教育や知識、介護技術などに関する問題のほうが多く挙がりました。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,10 +158,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、施設の職員などと、普段介護する家族などを比べています。令和3年度は、家族など養護者によるものの件数が多い結果でした。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "虐待の種別、被虐待者の属性、発生要因、件数の傾向を区別して押さえる。",
+      "say": "施設職員による虐待の内訳と、家族などによる虐待との件数の比較を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,31 +183,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "虐待の種類は心理的虐待が最も多い。",
-      "error_span": "虐待の種類は心理的虐待が最も多い。",
+      "judgement_span": "心理的虐待が最も多い",
+      "error_span": "心理的虐待が最も多い",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "被虐待高齢者は女性が全体の90 % を占める。",
-      "error_span": "被虐待高齢者は女性が全体の90 % を占める。",
-      "reason_mode": "brief",
+      "judgement_span": "女性が全体の90 %",
+      "error_span": "女性が全体の90 %",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "発生要因は養介護施設従事者等のストレスの問題が最も多い。",
-      "error_span": "発生要因は養介護施設従事者等のストレスの問題が最も多い。",
+      "judgement_span": "ストレスの問題が最も多い",
+      "error_span": "ストレスの問題が最も多い",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "虐待件数は養介護施設従事者等による虐待より養護者によるものが多い。",
+      "judgement_span": "養護者によるものが多い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -224,6 +224,32 @@
     {
       "claim": "高齢者虐待防止法に基づく令和3年度の調査では、養介護施設従事者等による虐待と養護者、家族等、による虐待を分けて集計している。虐待の種別、被虐待者の属性、発生要因、件数の傾向を区別して押さえる。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "令和3年度の高齢者虐待調査",
+      "rows": [
+        [
+          "施設従事者等による虐待で多い種類",
+          "身体的虐待"
+        ],
+        [
+          "被虐待者の女性の割合",
+          "約7割"
+        ],
+        [
+          "施設従事者等による虐待の主な要因",
+          "教育・知識・介護技術など"
+        ],
+        [
+          "件数が多い区分",
+          "家族などの養護者による虐待"
+        ]
+      ],
+      "caption": "虐待の種類と誰による虐待かを区別"
     }
   ]
 }

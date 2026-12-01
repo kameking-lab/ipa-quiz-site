@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。「悪口を言われるとエーさんはどんな気持ちになりますか」です。",
+      "say": "正解は4番。悪口の真偽を争わず、本人がどんな気持ちでいるかを聞きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,21 +138,10 @@
       "choice_label": "4"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "妄想的訴えを否定も肯定もせず、感情に焦点を当てて受け止める。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、妄想内容を確かめる質問で、妄想を強化しうる。",
+      "say": "1番は、悪口を言ったと思う人を尋ねます。悪口の内容に話を集めるより、本人の怖さやつらさを聞く方が支援につながります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、考えを抑えるよう促すのは受容的でない。",
+      "say": "2番は、考えないようにと助言します。本人にとっては現実のように感じられ、考えないようにと言うだけでは、つらさを理解できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +163,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、事実を断定して否定すると、対立や興奮を招きやすい。",
+      "say": "3番は、本人が感じていることをすぐ打ち消します。否定されたと感じて興奮が強くなることもあります。気持ちを聞く対応を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,10 +171,21 @@
       "choice_label": "3"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、その体験でどんな気持ちになったかを尋ねます。実際に悪口があったと同意せずに、本人のつらさには耳を傾けられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "妄想的訴えを否定も肯定もせず、感情に焦点を当てて受け止める。",
+      "say": "事実かどうかを議論するより、体験で感じている恐れやつらさを受け止めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,31 +196,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢悪口を言うのはB 看護師ですか｣",
-      "error_span": "｢悪口を言うのはB 看護師ですか｣",
-      "reason_mode": "brief",
+      "judgement_span": "悪口を言うのはB 看護師",
+      "error_span": "悪口を言うのはB 看護師",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "｢悪いことは考えないほうがいいですよ｣",
-      "error_span": "｢悪いことは考えないほうがいいですよ｣",
-      "reason_mode": "brief",
+      "judgement_span": "悪いことは考えないほうが",
+      "error_span": "悪いことは考えないほうが",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "｢B 看護師はA さんの悪口は言っていません｣",
-      "error_span": "｢B 看護師はA さんの悪口は言っていません｣",
-      "reason_mode": "brief",
+      "judgement_span": "悪口は言っていません",
+      "error_span": "悪口は言っていません",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "｢悪口を言われるとA さんはどんな気持ちになりますか｣",
+      "judgement_span": "どんな気持ちになりますか",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -230,6 +230,24 @@
     {
       "claim": "妄想的訴えを否定も肯定もせず、感情に焦点を当てて受け止める。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "つらい体験を話したとき",
+      "rows": [
+        [
+          "迫る・否定する",
+          "話しにくくなることがある"
+        ],
+        [
+          "気持ちを尋ねる",
+          "本人のつらさを知る手掛かり"
+        ]
+      ],
+      "caption": "体験を事実と認めず、気持ちは受け止める"
     }
   ]
 }

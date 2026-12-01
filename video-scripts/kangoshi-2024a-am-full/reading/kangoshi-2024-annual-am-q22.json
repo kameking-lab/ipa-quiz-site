@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。N95マスクの着用です。",
+      "say": "正解は3番。空気中に漂う小さな粒に対しては、顔に密着するN95マスクを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,21 +124,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "空気感染、飛沫核感染、では、空気中を漂う微小な飛沫核を吸い込むことで感染するため、医療者は微粒子を通しにくいN95マスクを着用し、患者は陰圧の個室に収容します。正答は3です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、消毒薬を空気中に噴霧しても効果は確実でなく、人体への有害性もあるため、予防策として推奨されません。",
+      "say": "1番は消毒薬を空中に吹きかけます。漂う粒から呼吸を守る対策として、消毒薬を部屋に噴霧する方法は用いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、陽圧換気にすると病室の空気が室外へ流れ出てしまいます。",
+      "say": "2番は、部屋の空気を廊下へ押し出す陽圧です。感染した人を隔離する場合には、空気が外へ漏れにくい陰圧を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,10 +146,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はN95マスクを着ける対策です。小さな粒を吸い込みにくくするために、顔とマスクの間に隙間を作らないことが大切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ラビング法による手指消毒は接触感染などを防ぐ基本的な手指衛生で、空気感染に特有の予防策ではありません。",
+      "say": "4番は、手指に消毒薬をこすりつける方法です。手で触れたときの感染を防ぐ対策で、粒を吸い込むのを防ぐ手段とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "空気感染、飛沫核感染、では、空気中を漂う微小な飛沫核を吸い込むことで感染するため、医療者は微粒子を通しにくいN95マスクを着用し、患者は陰圧の個室に収容します。",
+      "say": "空気感染は、空気の流れる向きと、呼吸で粒を吸い込まない保護を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "消毒薬の噴霧",
       "error_span": "消毒薬の噴霧",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "病室の陽圧換気",
       "error_span": "病室の陽圧換気",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "ラビング法の手指消毒",
       "error_span": "ラビング法の手指消毒",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -216,6 +216,28 @@
     {
       "claim": "空気感染、飛沫核感染、では、空気中を漂う微小な飛沫核を吸い込むことで感染するため、医療者は微粒子を通しにくいN95マスクを着用し、患者は陰圧の個室に収容します。正答は3です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "空気感染を防ぐ対策",
+      "rows": [
+        [
+          "呼吸の保護",
+          "N95マスクを顔に密着させる"
+        ],
+        [
+          "病室",
+          "廊下へ空気が出にくい陰圧"
+        ],
+        [
+          "手指消毒",
+          "接触による感染を防ぐ"
+        ]
+      ],
+      "caption": "空気に漂う小さな粒から呼吸を守る"
     }
   ]
 }

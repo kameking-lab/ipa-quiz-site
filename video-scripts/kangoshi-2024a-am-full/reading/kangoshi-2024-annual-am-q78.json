@@ -129,7 +129,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。好中球です。",
+      "say": "正解は3番。膿ができる急な炎症では、白血球の一種の好中球が早く現場に集まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,21 +137,10 @@
       "choice_label": "3"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "急性の化膿性炎症では、まず好中球が血管外へ遊走して病巣に集まり、貪食・殺菌により炎症の中心となる。膿の主成分も好中球の死骸です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、血小板は止血に関わり、炎症の中心的な遊走細胞ではありません。",
+      "say": "1番は血小板です。血管が傷ついたとき血を止める働きが中心で、細菌を取り込む細胞ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、好酸球はアレルギー反応や寄生虫感染に関与する。",
+      "say": "2番は好酸球です。寄生虫への反応やアレルギーに関わる白血球で、急性の化膿の中心ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,10 +159,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は好中球です。血液の流れから出て、炎症を起こした場所へ早く移動し、細菌などを取り込んで処理します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、赤血球は酸素運搬を担い、炎症の主役ではありません。",
+      "say": "4番は赤血球です。体のすみずみへ酸素を運ぶ細胞で、炎症の場所へ移動して細菌を処理する役ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、リンパ球は慢性炎症や免疫応答で主に働く。",
+      "say": "5番はリンパ球です。特定の相手を見分ける免疫に関わります。急な化膿で最初の中心になるのは好中球です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "膿の主成分も好中球の死骸です。",
+      "say": "急な細菌性の炎症などで膿ができるときは、先に集まる好中球を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "血小板",
       "error_span": "血小板",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "好酸球",
       "error_span": "好酸球",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "赤血球",
       "error_span": "赤血球",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "リンパ球",
       "error_span": "リンパ球",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -248,6 +248,32 @@
     {
       "claim": "急性の化膿性炎症では、まず好中球が血管外へ遊走して病巣に集まり、貪食・殺菌により炎症の中心となる。膿の主成分も好中球の死骸です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "table",
+      "title": "血液の細胞と主な働き",
+      "rows": [
+        [
+          "好中球",
+          "細菌を取り込む"
+        ],
+        [
+          "好酸球",
+          "寄生虫やアレルギーに関わる"
+        ],
+        [
+          "赤血球・血小板",
+          "酸素を運ぶ・出血を止める"
+        ],
+        [
+          "リンパ球",
+          "相手を見分けて免疫反応を起こす"
+        ]
+      ],
+      "caption": "急性の化膿性炎症では好中球が先に集まる"
     }
   ]
 }

@@ -129,21 +129,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。「医療通訳の方に同席してもらいましょう」です。",
+      "say": "正解は2番。病状や治療の説明では、内容を正確に伝えられる医療通訳を頼みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "日本語が分からない患者への病状説明には、専門の医療通訳を同席させるのが適切。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -151,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、帰国を求めるのは現実的でなく、問題の解決にならない。",
+      "say": "1番は、海外にいる娘の夫に戻ってもらう案です。必要な説明が遅れるうえ、家族が医学的な内容を正確に訳せるとは限りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,10 +148,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、医療の言葉を扱う通訳に同席してもらう案です。本人が自分の病気を理解し、質問や希望を伝える助けになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、娘に説明を任せると負担が大きく、正確性も不安。",
+      "say": "3番は、娘が説明を聞いてから、本人に伝える案です。娘自身が難しいと話しています。本人が正確な説明を直接受け、質問できる方法を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、知人は医療用語や守秘の面で不適切。",
+      "say": "4番は、外国語が分かる知人を探す案です。病気の説明では、専門用語を正確に訳すことと個人情報を守ることが必要です。医療通訳が適しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "日本語が分からない患者への病状説明には、専門の医療通訳を同席させるのが適切。",
+      "say": "本人が自分で説明を理解し、疑問や希望を伝えられるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,15 +195,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢ご主人に帰国してもらいましょう｣",
-      "error_span": "｢ご主人に帰国してもらいましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "ご主人に帰国してもらい",
+      "error_span": "ご主人に帰国してもらい",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "｢医療通訳の方に同席してもらいましょう｣",
+      "judgement_span": "医療通訳の方に同席",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -211,17 +211,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "｢娘さんからA さんにお話しされてはいかがですか｣",
-      "error_span": "｢娘さんからA さんにお話しされてはいかがですか｣",
-      "reason_mode": "brief",
+      "judgement_span": "娘さんからA さんにお話",
+      "error_span": "娘さんからA さんにお話",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "｢通訳できる知人を探して、同席してもらいましょう｣",
-      "error_span": "｢通訳できる知人を探して、同席してもらいましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "通訳できる知人を探して",
+      "error_span": "通訳できる知人を探して",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -229,6 +229,28 @@
     {
       "claim": "日本語が分からない患者への病状説明には、専門の医療通訳を同席させるのが適切。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "table",
+      "title": "病状説明で医療通訳を使う理由",
+      "rows": [
+        [
+          "正確さ",
+          "医学の言葉を適切に訳す"
+        ],
+        [
+          "やりとり",
+          "本人が質問や希望を伝えられる"
+        ],
+        [
+          "個人情報",
+          "守秘に配慮する"
+        ]
+      ],
+      "caption": "説明を本人に直接届ける"
     }
   ]
 }

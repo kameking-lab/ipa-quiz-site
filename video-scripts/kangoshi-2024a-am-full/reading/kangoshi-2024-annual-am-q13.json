@@ -137,7 +137,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。波形4。幅の広い高い波が短い間隔で規則的に続きますです。",
+      "say": "正解は4番。幅広い波が、短い間隔で続く波形が心室頻拍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,10 +145,40 @@
       "choice_label": "4"
     },
     {
+      "id": "rev13-reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "say": "1番は、狭い波の間隔がばらばらで、小さな揺れが続きます。心房の細かい震えを伴う心房細動の特徴です。"
+    },
+    {
+      "id": "rev13-reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "say": "2番は、細い波の間に、早めの幅広い波が混じります。心室からいつもより早く打つ期外収縮で、幅広い波が連続するわけではありません。"
+    },
+    {
+      "id": "rev13-reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "say": "3番は、細い波がほぼ同じ間隔で現れ、一つずつ手前に小さな波があります。心臓の通常の電気信号に沿う洞調律を表しています。"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "心室頻拍では、幅の広いキューアールエス波が短い間隔で規則的に連続します。1は間隔が不規則で心房細動、2は途中に早い幅広の波が入る心室期外収縮、3は正常な洞調律の波形です。",
+      "say": "4番は、幅広い波が短い間隔で連続しています。心臓の下側の部屋である心室から、速い拍動が続く心室頻拍に合います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -159,7 +189,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "波の幅と、繰り返す速さと規則性を確認します。",
+      "say": "心室頻拍は、幅広い波が速く連続するかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,24 +202,24 @@
       "verdict": "incorrect",
       "judgement_span": "①",
       "error_span": "①",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "②",
       "error_span": "②",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "③",
       "error_span": "③",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "11-reason"
+      "reason_mode": "detailed",
+      "covered_by": "rev13-reason-3"
     },
     {
       "choice_label": "4",
@@ -212,5 +242,42 @@
       "claim": "心室頻拍では、幅の広いキューアールエス波が短い間隔で規則的に連続します。1は間隔が不規則で心房細動、2は途中に早い幅広の波が入る心室期外収縮、3は正常な洞調律の波形です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "rev13-reason-1",
+        "rev13-reason-2",
+        "rev13-reason-3",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "心電図の波を見分ける",
+      "rows": [
+        [
+          "1",
+          "幅が狭い、間隔が不規則"
+        ],
+        [
+          "2",
+          "幅広い波が途中に混じる"
+        ],
+        [
+          "3",
+          "幅が狭い波が規則的"
+        ],
+        [
+          "4",
+          "幅広い波が短い間隔で続く"
+        ]
+      ],
+      "caption": "幅広い波が速く続くのは4番"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q13-ecg1.png",
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q13-ecg2.png",
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q13-ecg3.png",
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q13-ecg4.png"
   ]
 }

@@ -128,21 +128,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。活動と休息のバランスです。",
+      "say": "正解は2番。夜に起きて昼に眠そうなので、活動と休息の時間が逆転していないかを優先して見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "夜間覚醒が続き日中は眠そうで活動に参加せず、活動と休息のバランスが崩れている。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -150,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、他患者と話せており、現状の主要な問題ではありません。",
+      "say": "1番は、一人の時間と人との交流です。ほかの患者と会話していて、問題も起きていません。今は、夜に眠れていないことがよりはっきりしています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,10 +147,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、いつ動き、いつ休むかです。夜に何度見ても起きており、昼は眠そうで活動を控えています。眠りと日中の活動の様子を確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、安全を保つ能力の問題を示す記載はない。",
+      "say": "3番は、自分や周囲の安全を保てるかです。大切な項目ですが、この場面で他の人とのトラブルはなく、夜の不眠と昼の疲れが目立ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、声かけで歯磨きや身だしなみを行えている。",
+      "say": "4番は、歯磨きや身だしなみのことです。声をかければ行えています。そのため、今は睡眠と活動を優先して観察します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "夜間覚醒が続き日中は眠そうで活動に参加せず、活動と休息のバランスが崩れている。",
+      "say": "どんな支援が必要かを、今できていることと、今困っていることに分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "孤独と付き合いのバランス",
       "error_span": "孤独と付き合いのバランス",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "安全を保つ能力",
       "error_span": "安全を保つ能力",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "個人衛生",
       "error_span": "個人衛生",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -229,5 +229,6 @@
       "claim": "夜間覚醒が続き日中は眠そうで活動に参加せず、活動と休息のバランスが崩れている。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

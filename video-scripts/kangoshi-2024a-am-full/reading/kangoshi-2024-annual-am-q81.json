@@ -129,21 +129,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。構音障害です。",
+      "say": "正解は2番。言う内容が分かっていても、口や舌を動かして音を作りにくいのが構音障害です。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "伝えたい内容はあるのに、ろれつが回らず正しく発音できない状態は構音障害です。発声・発音に関わる口唇・舌・軟口蓋などの運動障害で生じ、言語中枢の障害による失語とは異なる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -151,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、喚語困難は言いたい言葉が思い出せない状態で、失語症でみられる。",
+      "say": "1番は喚語困難です。言いたい物の名前など、単語が思い出せない状態です。言葉が思い浮かぶのに発音できない場合とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,10 +148,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は構音障害です。舌や唇などをうまく動かせず、言いたい言葉を正しく発音できません。外からはろれつが回らないように聞こえます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、吃音は音の繰り返しや引き延ばし、阻止などで流暢さが損なわれる状態です。",
+      "say": "3番は吃音です。初めの音が繰り返されたり、言葉が詰まったりします。音を作る筋肉の動きがうまくいかないという説明ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、錯語は意図した語と異なる音や語が出てしまう失語症状です。",
+      "say": "4番は錯語です。言おうとした語や音とは違う語や音が出る状態です。言葉の選び方に関わり、口を動かす問題とは区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、嗄声は声のかすれで、声帯の異常などで生じる。",
+      "say": "5番は嗄声です。声を作る声帯などの問題で、かすれて聞こえる状態です。発音全体が不明瞭になる構音障害とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "発声・発音に関わる口唇・舌・軟口蓋などの運動障害で生じ、言語中枢の障害による失語とは異なる。",
+      "say": "言葉を思い出すこと、口を動かして発音すること、声を作ることを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "喚語困難",
       "error_span": "喚語困難",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "吃音",
       "error_span": "吃音",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "錯語",
       "error_span": "錯語",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "嗄声",
       "error_span": "嗄声",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -248,6 +248,32 @@
     {
       "claim": "伝えたい内容はあるのに、ろれつが回らず正しく発音できない状態は構音障害です。発声・発音に関わる口唇・舌・軟口蓋などの運動障害で生じ、言語中枢の障害による失語とは異なる。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "table",
+      "title": "話すときの困り事",
+      "rows": [
+        [
+          "喚語困難・錯語",
+          "語が出ない、または別の語や音が出る"
+        ],
+        [
+          "構音障害",
+          "舌や唇を使った発音が難しい"
+        ],
+        [
+          "吃音",
+          "繰り返しや詰まりが起きる"
+        ],
+        [
+          "嗄声",
+          "声がかすれる"
+        ]
+      ],
+      "caption": "ろれつが回らないのは構音障害"
     }
   ]
 }

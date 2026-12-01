@@ -130,21 +130,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。胆汁瘻です。",
+      "say": "正解は2番。胆汁が漏れる胆汁瘻は、胆のうの手術に関係し、食事の再開が遅れることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "腹腔鏡下胆嚢摘出術後に3週間以上食事ができなかった合併症として、胆汁瘻が該当する。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -152,7 +141,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、肺炎は術後合併症だが、長期の絶食の説明としては合致しにくい。",
+      "say": "1番は肺炎です。手術後に起こる場合はありますが、主に呼吸の病気です。この問の、胆のうの手術に直接関係して長く食べられない場合では胆汁の漏れを考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,10 +149,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は胆汁瘻です。脂肪の消化を助ける胆汁が、手術した場所から漏れる合併症です。腹部の処置が必要になり、食事を始めるのが遅れることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、皮下気腫は気腹に伴うことがあるが、通常は食事不能が長期化する合併症ではありません。",
+      "say": "3番は、手術に使った気体などが皮膚の下に入る状態です。長く食事ができなかったことを、この選択肢から最もよく説明するものではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、深部静脈血栓症は食事ができなくなる合併症ではありません。",
+      "say": "4番は、脚などの深い静脈に血の塊ができる病気です。手術後に注意しますが、胆道から液が漏れ、食事が遅れる問題とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "腹腔鏡下胆嚢摘出術後に3週間以上食事ができなかった合併症として、胆汁瘻が該当する。",
+      "say": "胆のうの手術に直接関係し、食事を長く見合わせる合併症として胆汁瘻を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,9 +196,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "肺\n炎\npneumonia",
-      "error_span": "肺\n炎\npneumonia",
-      "reason_mode": "brief",
+      "judgement_span": "肺",
+      "error_span": "肺",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -214,15 +214,15 @@
       "verdict": "incorrect",
       "judgement_span": "皮下気腫",
       "error_span": "皮下気腫",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "深部静脈血栓症\ndeep vein thrombosis",
-      "error_span": "深部静脈血栓症\ndeep vein thrombosis",
-      "reason_mode": "brief",
+      "judgement_span": "深部静脈血栓症",
+      "error_span": "深部静脈血栓症",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -231,5 +231,6 @@
       "claim": "腹腔鏡下胆嚢摘出術後に3週間以上食事ができなかった合併症として、胆汁瘻が該当する。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

@@ -114,21 +114,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。Rohrer、ローレル、指数です。",
+      "say": "正解は2番。小学生など、学童の身長と体重から体格をみるときに、ローレル指数を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "学童の体格、肥満・やせ、の評価にはローレル、Rohrer、指数を用います。ローレル指数は体重、キログラム、 割る身長、センチメートル、の3乗かける 10の7乗で求めます。乳幼児にはカウプ指数を用い、タナー分類は第二次性徴の発達段階、スキャモンの発育曲線は臓器・組織ごとの発育パターンを示すもので、個人の体格評価には用いません。正答は2です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -136,7 +125,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、カウプ指数、体重、ジー、 割る身長、センチメートル、の2乗かける 10、は、乳幼児の体格、発育状態、の評価に用います。",
+      "say": "1番はカウプ指数です。身長と体重を使いますが、主に乳児や幼児の体格を見る指標です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,10 +133,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番はローレル指数です。小学生など、学童の体格を評価します。身長に比べて体重がどの程度かを一つの数字で表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、タナーの分類は、乳房・陰毛・外性器などの変化から第二次性徴の発達段階を評価するもので、体格の評価には用いません。",
+      "say": "3番はタナーの分類です。体に毛が生えるなど、思春期に体がどう成熟したかを段階で表します。体重と身長の釣り合いの指標ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、スキャモンの発育曲線は、一般型・神経型・リンパ型・生殖型の4つについて、臓器・組織ごとの発育の違いを示したものです。個人の体格評価には用いません。",
+      "say": "4番はスキャモンの発育曲線です。脳や身体などが、年齢によってどう成長していくかを表した曲線です。一人の子どもの体格を表す指数とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "乳幼児にはカウプ指数を用い、タナー分類は第二次性徴の発達段階、スキャモンの発育曲線は臓器・組織ごとの発育パターンを示すもので、個人の体格評価には用いません。",
+      "say": "カウプは主に乳幼児、ローレルは学童、タナーは思春期の成熟を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,15 +180,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Kaup〈カウプ〉指数",
-      "error_span": "Kaup〈カウプ〉指数",
-      "reason_mode": "brief",
+      "judgement_span": "Kaup",
+      "error_span": "Kaup",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Rohrer〈ローレル〉指数",
+      "judgement_span": "Rohrer",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -196,16 +196,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Tanner〈タナー〉の分類",
-      "error_span": "Tanner〈タナー〉の分類",
+      "judgement_span": "Tanner",
+      "error_span": "Tanner",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Scammon〈スキャモン〉の発育曲線",
-      "error_span": "Scammon〈スキャモン〉の発育曲線",
+      "judgement_span": "Scammon",
+      "error_span": "Scammon",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -251,6 +251,32 @@
     {
       "claim": "学童の体格、肥満・やせ、の評価にはローレル、Rohrer、指数を用います。ローレル指数は体重、キログラム、 割る身長、センチメートル、の3乗かける 10の7乗で求めます。乳幼児にはカウプ指数を用い、タナー分類は第二次性徴の発達段階、スキャモンの発育曲線は臓器・組織ごとの発育パターンを示すもので、個人の体格評価には用いません。正答は2です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "子どもの体格や成長を見る指標",
+      "rows": [
+        [
+          "カウプ指数",
+          "乳幼児の体格"
+        ],
+        [
+          "ローレル指数",
+          "学童の体格"
+        ],
+        [
+          "タナー分類",
+          "思春期の成熟"
+        ],
+        [
+          "スキャモンの発育曲線",
+          "体の各系統の発育"
+        ]
+      ],
+      "caption": "学童の体格にはローレル指数"
     }
   ]
 }

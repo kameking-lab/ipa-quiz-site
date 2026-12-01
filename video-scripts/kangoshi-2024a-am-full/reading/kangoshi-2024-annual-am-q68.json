@@ -116,21 +116,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。卵膜の子宮内遺残です。",
+      "say": "正解は2番。赤ちゃんを包んでいた膜が残ると、出産後に子宮が元へ戻りにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "子宮復古不全は、産褥期の子宮収縮が不良で、子宮が妊娠前の状態に戻るのが遅れる状態です。要因には、卵膜・胎盤の遺残、子宮の過伸展、多胎・羊水過多・巨大児、膀胱や直腸の充満、子宮内感染などがある。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -138,7 +127,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、胎児発育不全では子宮の過伸展は起こらないため、子宮復古不全の要因とはならない。過伸展の要因になるのは巨大児や多胎、羊水過多です。",
+      "say": "1番は、おなかの赤ちゃんが十分に育たなかった場合です。出産後の子宮の収縮を妨げる直接の要因としては、膜などが残ることに注目します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,10 +135,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、赤ちゃんを包む膜が子宮の中に残ることです。子宮が十分に縮むのを妨げ、出血が続くことがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、分娩直後の授乳では乳頭刺激によりオキシトシンが分泌され、子宮収縮が促進される。子宮復古を助ける方向に働くため、要因ではありません。",
+      "say": "3番は、出産後すぐに母乳を飲ませます。授乳の刺激で出るオキシトシンが子宮を縮めるので、元の大きさに戻るのを助けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、子宮復古を妨げるのは膀胱の充満による子宮の挙上・圧迫であり、膀胱炎そのものは直接の要因とはされない。産褥期は排尿を促し膀胱充満を避ける。",
+      "say": "4番は、尿をためる膀胱の炎症です。子宮の中の感染や残った組織とは部位が違い、この問の要因ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "要因には、卵膜・胎盤の遺残、子宮の過伸展、多胎・羊水過多・巨大児、膀胱や直腸の充満、子宮内感染などがある。",
+      "say": "出産後、子宮の収縮が妨げられる要因と、授乳のように収縮を助けることを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,8 +182,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "胎児発育不全〈FGR〉\nfetal growth restriction",
-      "error_span": "胎児発育不全〈FGR〉\nfetal growth restriction",
+      "judgement_span": "胎児発育不全",
+      "error_span": "胎児発育不全",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
@@ -206,8 +206,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "膀胱炎\ncystitis",
-      "error_span": "膀胱炎\ncystitis",
+      "judgement_span": "膀胱炎",
+      "error_span": "膀胱炎",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -216,6 +216,24 @@
     {
       "claim": "子宮復古不全は、産褥期の子宮収縮が不良で、子宮が妊娠前の状態に戻るのが遅れる状態です。要因には、卵膜・胎盤の遺残、子宮の過伸展、多胎・羊水過多・巨大児、膀胱や直腸の充満、子宮内感染などがある。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "出産後に子宮が縮む条件",
+      "rows": [
+        [
+          "卵膜が子宮内に残る",
+          "子宮の収縮を妨げる"
+        ],
+        [
+          "授乳",
+          "オキシトシンが分泌され、収縮を促す"
+        ]
+      ],
+      "caption": "卵膜が残ると元へ戻りにくい"
     }
   ]
 }

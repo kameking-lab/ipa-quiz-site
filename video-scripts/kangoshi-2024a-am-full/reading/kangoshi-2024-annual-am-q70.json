@@ -118,7 +118,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。肺血栓塞栓症。pulmonary thromboembolismです。",
+      "say": "正解は4番。足を動かせないと血液が滞り、血の塊が肺の血管に詰まることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,21 +126,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "身体的拘束により下肢の運動が制限されると、静脈血のうっ滞から深部静脈血栓症が生じ、肺血栓塞栓症へ進展する危険がある。抗精神病薬の使用や脱水も血栓形成を助長するため、予防と観察が重要です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、糖尿病はインスリン作用の不足による慢性の代謝疾患です。抗精神病薬の副作用で高血糖をきたすことはあるが、身体的拘束中に発生しやすい合併症ではありません。",
+      "say": "1番は糖尿病です。血糖を調節しにくい病気で、体を拘束している間に直接起きやすい合併症として、この問が尋ねるものとは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +140,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、足白癬は白癬菌による皮膚真菌感染症であり、身体的拘束に特有の合併症ではありません。拘束中に起こりやすい皮膚の問題は、褥瘡や擦過傷です。",
+      "say": "2番は足白癬で、足に生じる水虫です。真菌が原因です。足を長く動かさないことで特に問題になるのは、血の流れの滞りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、悪性症候群は主に抗精神病薬などの薬剤によって起こる重篤な副作用で、高熱・筋強剛・意識障害などを呈する。身体的拘束の代表的合併症ではありません。",
+      "say": "3番は悪性症候群です。一部の薬の影響などで高熱や筋肉のこわばりが起きます。拘束で動けないこと自体の代表的な合併症ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,10 +159,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、血の塊が肺の血管をふさぐことです。動かずにいる間、足の静脈にできた塊が血流で肺へ運ばれることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "抗精神病薬の使用や脱水も血栓形成を助長するため、予防と観察が重要です。",
+      "say": "動かない、足の血が滞る、できた血の塊が肺に運ばれる、というつながりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,31 +184,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "糖尿病\ndiabetes mellitus",
-      "error_span": "糖尿病\ndiabetes mellitus",
+      "judgement_span": "糖尿病",
+      "error_span": "糖尿病",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "足白癬\ntinea pedis",
-      "error_span": "足白癬\ntinea pedis",
+      "judgement_span": "足白癬",
+      "error_span": "足白癬",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "悪性症候群\nmalignant syndrome",
-      "error_span": "悪性症候群\nmalignant syndrome",
+      "judgement_span": "悪性症候群",
+      "error_span": "悪性症候群",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "肺血栓塞栓症\npulmonary thromboembolism",
+      "judgement_span": "肺血栓塞栓症",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -218,6 +218,28 @@
     {
       "claim": "身体的拘束により下肢の運動が制限されると、静脈血のうっ滞から深部静脈血栓症が生じ、肺血栓塞栓症へ進展する危険がある。抗精神病薬の使用や脱水も血栓形成を助長するため、予防と観察が重要です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "体を動かせないときの血栓",
+      "rows": [
+        [
+          "足を動かせない",
+          "静脈の血流が滞る"
+        ],
+        [
+          "血の塊",
+          "足の静脈にできる"
+        ],
+        [
+          "肺塞栓",
+          "塊が流れて肺の血管をふさぐ"
+        ]
+      ],
+      "caption": "足でできた血の塊が肺の血管をふさぐことがある"
     }
   ]
 }

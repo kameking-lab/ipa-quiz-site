@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。下垂体後葉です。",
+      "say": "正解は1番。薄い尿が大量に出ているので、水を体に残すホルモンを血液へ出す下垂体後葉を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "多飲・多尿、低比重尿、1.005、低浸透圧尿、110mOsmスラッシュキログラム、から尿崩症が考えられる。抗利尿ホルモン、バソプレシン、の分泌低下による中枢性尿崩症が典型で、分泌器官は下垂体後葉です。",
+      "say": "1番は下垂体の後ろ側です。脳の一部で作られた抗利尿ホルモンを血液に出します。この働きが落ちると水を尿から戻しにくく、薄い尿が多くなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -152,7 +152,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、甲状腺ホルモンの異常は代謝や体温などに影響し、この所見の原因ではありません。",
+      "say": "2番は甲状腺です。体がエネルギーを使う速さなどを調整します。薄い尿を大量に出す原因として、水を戻すホルモンに注目します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、膵臓のインスリン異常は糖尿病で、尿比重は通常高くなる。",
+      "say": "3番は膵臓です。血糖を下げるインスリンを出します。この例では尿の比重も浸透圧も低いので、糖を含む尿より、水分の多い薄い尿を考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、副甲状腺ホルモンはカルシウム代謝に関わる。",
+      "say": "4番は副甲状腺です。血液のカルシウムの量を調整します。この問が示すのは、主に水を体に戻す仕組みの異常です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、副腎のホルモンは電解質やストレス応答に関わるが、本事例の原因ではありません。",
+      "say": "5番は副腎です。塩分や血圧に関わるホルモンなどを作ります。抗利尿ホルモンが放出される場所は下垂体の後ろ側です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "抗利尿ホルモン、バソプレシン、の分泌低下による中枢性尿崩症が典型で、分泌器官は下垂体後葉です。",
+      "say": "多尿だけでなく、尿が薄く水分が多いという条件から、水を体に保つホルモンを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "甲状腺",
       "error_span": "甲状腺",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "膵臓",
       "error_span": "膵臓",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "副甲状腺",
       "error_span": "副甲状腺",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "副腎",
       "error_span": "副腎",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -266,6 +266,35 @@
     {
       "claim": "多飲・多尿、低比重尿、1.005、低浸透圧尿、110mOsmスラッシュキログラム、から尿崩症が考えられる。抗利尿ホルモン、バソプレシン、の分泌低下による中枢性尿崩症が典型で、分泌器官は下垂体後葉です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "大量で薄い尿を読む",
+      "rows": [
+        [
+          "量",
+          "約5L/日"
+        ],
+        [
+          "尿比重",
+          "1.005"
+        ],
+        [
+          "尿浸透圧",
+          "110mOsm/kg"
+        ],
+        [
+          "下垂体後葉",
+          "抗利尿ホルモンを血中に放出"
+        ]
+      ],
+      "caption": "尿の濃さに注目すると抗利尿ホルモンが候補"
     }
   ]
 }

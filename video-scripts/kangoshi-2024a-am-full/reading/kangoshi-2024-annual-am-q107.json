@@ -169,7 +169,7 @@
       "id": "12-reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、1番、ぬいぐるみを取り除く。4番、点滴ルートの長さを延長するという選択肢です。",
+      "say": "正解は1番と4番。柵をよじ登る足掛かりをなくし、体を動かしても点滴の管が引っ張られないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "図では1歳4か月の患児が柵付きベッド内で立ち、両親へ手を伸ばしている。大きなぬいぐるみを除き、体動時に輸液ラインが引っ張られない長さを確保する。",
+      "say": "1番は、ベッド内の大きなぬいぐるみを移します。子どもが乗ると柵を越える足掛かりになるため、取り除くと転落の危険が減ります。4番は、点滴の管に長さの余裕を持たせます。医療者が安全に管を管理し、子どもが動いても強く引かれないようにします。絡まない配置も確かめます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -191,7 +191,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、毛布を柵に掛けると柵を乗り越える足掛かりになり得るため、柵は見える状態に保つ。",
+      "say": "2番は、柵に毛布を掛ける方法です。手や足をかけやすくなったり、子どもの様子が見えにくくなったりします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "15-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、患児はベッド内で立って手を伸ばしており、柵を半分まで下げると転落を防げない。",
+      "say": "3番は、柵を半分に下げます。子どもは立ち、両親に手を伸ばしています。柵が低いと乗り越えやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "16-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、スタンドを手の届く位置へ寄せると、患児が機器やラインを引っ張る危険が増す。",
+      "say": "5番は、子どもが触れられる場所までスタンドを寄せます。点滴の管や機器を引っ張る危険が増すので、手が届かない所に置きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "17-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ベッド柵は下げず、スタンドを患児の手が届く位置へ置かない。",
+      "say": "立てる幼児では、高い柵を保ち、登れる物と引っ張れる物を遠ざけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -235,7 +235,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ぬいぐるみを取り除く。",
+      "judgement_span": "ぬいぐるみを取り除く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13-reason"
@@ -243,23 +243,23 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "毛布をベッド柵にかける。",
-      "error_span": "毛布をベッド柵にかける。",
-      "reason_mode": "brief",
+      "judgement_span": "毛布をベッド柵にかける",
+      "error_span": "毛布をベッド柵にかける",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "柵を半分の高さまで降ろす。",
-      "error_span": "柵を半分の高さまで降ろす。",
-      "reason_mode": "brief",
+      "judgement_span": "柵を半分の高さまで降ろす",
+      "error_span": "柵を半分の高さまで降ろす",
+      "reason_mode": "detailed",
       "covered_by": "15-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "点滴ルートの長さを延長する。",
+      "judgement_span": "点滴ルートの長さを延長",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "13-reason"
@@ -267,9 +267,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "点滴スタンドをA ちゃんの手が届くところまで近づける。",
-      "error_span": "点滴スタンドをA ちゃんの手が届くところまで近づける。",
-      "reason_mode": "brief",
+      "judgement_span": "点滴スタンドをA ちゃんの手が届く",
+      "error_span": "点滴スタンドをA ちゃんの手が届く",
+      "reason_mode": "detailed",
       "covered_by": "16-reason"
     }
   ],
@@ -285,5 +285,30 @@
       "claim": "図では1歳4か月の患児が柵付きベッド内で立ち、両親へ手を伸ばしている。大きなぬいぐるみを除き、体動時に輸液ラインが引っ張られない長さを確保する。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "17-summary",
+      "kind": "table",
+      "title": "柵のあるベッドで転落などを防ぐ",
+      "rows": [
+        [
+          "ぬいぐるみ",
+          "大きな物をベッド内から取り除く"
+        ],
+        [
+          "柵",
+          "高さを保ち、毛布を掛けない"
+        ],
+        [
+          "点滴",
+          "体動に合わせて余裕を持たせ、スタンドは手が届かない位置"
+        ]
+      ],
+      "caption": "登る足掛かりと管の引っ張りを減らす"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/am-q107-figure.png"
   ]
 }

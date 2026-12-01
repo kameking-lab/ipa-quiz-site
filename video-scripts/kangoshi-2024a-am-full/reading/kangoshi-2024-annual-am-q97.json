@@ -133,21 +133,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。Ⅱハイフン20です。",
+      "say": "正解は2番。大声で呼ぶと目を開け、刺激がなくなるとまた眠るため、ジャパン・コーマ・スケールの20です。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "大声で呼びかけると開眼し、刺激をやめると再び眠る。Japan Coma Scaleの二桁群では通常の呼びかけで開眼する10ではなく、大声で開眼する20に当たる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -155,7 +144,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、Ⅱハイフン10は普通の呼びかけで容易に開眼する状態であり、本事例は大声が必要。",
+      "say": "1番は10です。普通の声かけなどで容易に目を開ける場合です。この人には大きな声が必要でした。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,10 +152,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は20です。大声で呼ぶか体を揺するなどすると目を開けます。この人は大声で目を開け、また閉じたので当てはまります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、Ⅲは刺激しても覚醒しない状態で、開眼しているため該当しない。",
+      "say": "3番は100です。刺激しても目は開けず、痛みを避けるような動きをする段階です。この人は大声で目を開けています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、Ⅲハイフン200も同様に該当しない。",
+      "say": "4番は200です。痛みにわずかな動きや表情で反応しますが、目を開けません。この人の反応より意識が深く低下しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "Japan Coma Scaleの二桁群では通常の呼びかけで開眼する10ではなく、大声で開眼する20に当たる。",
+      "say": "目を開けるか、どれくらい強い刺激で目を開けるかを順に見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⅱ-10",
       "error_span": "Ⅱ-10",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⅲ-100",
       "error_span": "Ⅲ-100",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⅲ-200",
       "error_span": "Ⅲ-200",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -233,6 +233,32 @@
     {
       "claim": "大声で呼びかけると開眼し、刺激をやめると再び眠る。Japan Coma Scaleの二桁群では通常の呼びかけで開眼する10ではなく、大声で開眼する20に当たる。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "14-summary",
+      "kind": "table",
+      "title": "ジャパン・コーマ・スケール",
+      "rows": [
+        [
+          "10",
+          "普通の声かけなどで開眼"
+        ],
+        [
+          "20",
+          "大声や揺さぶりで開眼"
+        ],
+        [
+          "100",
+          "開眼せず痛みを避ける動き"
+        ],
+        [
+          "200",
+          "開眼せず痛みにわずかな反応"
+        ]
+      ],
+      "caption": "大声で目を開けるのは20"
     }
   ]
 }

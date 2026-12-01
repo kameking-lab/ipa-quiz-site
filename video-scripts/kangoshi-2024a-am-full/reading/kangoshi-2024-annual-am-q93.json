@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。食事内容を見直すです。",
+      "say": "正解は1番。食事が同じものに偏り始めたので、便秘に関わる食事や水分をまず確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "活動量が減り、同じ物ばかり調理している状況から、食事内容の偏り、食物繊維や水分不足など、が便秘の背景と考えられる。まず生活面の見直しが適切。",
+      "say": "1番は、普段何を食べているかの確認です。同じ料理ばかりになり、食物繊維や水分が足りないことがあります。買いやすさや調理の負担も聞いて、続けられる方法を考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -152,7 +152,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、温罨法は補助的であり、原因への対応として第一ではありません。",
+      "say": "2番は、おなかを温めるケアです。楽になる場合はありますが、変わった食事や動く量を確かめるほうが先です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、浣腸の自己使用の勧奨は、まず生活調整を行う段階では不適切。",
+      "say": "3番は、薬液で便を出す方法です。便秘の原因を見ずに、市販品を最初に勧めるのは適切ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、薬の相談は生活調整で改善しない場合の次の段階と考えられる。",
+      "say": "4番は、便を出しやすくする薬を医師に相談します。必要なら検討できます。まず食事など生活の変化を把握します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "まず生活面の見直しが適切。",
+      "say": "便秘が始まる前と後の食事、水分、活動の変化を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "食事内容を見直す。",
+      "judgement_span": "食事内容を見直す",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -204,25 +204,25 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "腹部の温罨法を勧める。",
-      "error_span": "腹部の温罨法を勧める。",
-      "reason_mode": "brief",
+      "judgement_span": "腹部の温罨法",
+      "error_span": "腹部の温罨法",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "市販の浣腸液の使用を勧める。",
-      "error_span": "市販の浣腸液の使用を勧める。",
-      "reason_mode": "brief",
+      "judgement_span": "市販の浣腸液",
+      "error_span": "市販の浣腸液",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "主治医に緩下薬の処方を相談する。",
-      "error_span": "主治医に緩下薬の処方を相談する。",
-      "reason_mode": "brief",
+      "judgement_span": "緩下薬の処方を相談",
+      "error_span": "緩下薬の処方を相談",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -231,5 +231,6 @@
       "claim": "活動量が減り、同じ物ばかり調理している状況から、食事内容の偏り、食物繊維や水分不足など、が便秘の背景と考えられる。まず生活面の見直しが適切。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

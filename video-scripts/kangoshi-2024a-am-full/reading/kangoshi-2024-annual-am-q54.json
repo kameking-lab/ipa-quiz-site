@@ -137,7 +137,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。位置3。背面の正中から見て外側にある、骨盤上部の後ろの突起付近です。",
+      "say": "正解は3番。背中側の骨盤の端にある後腸骨稜は、成人の骨髄検査で選ぶ代表的な部位です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,21 +145,10 @@
       "choice_label": "3"
     },
     {
-      "id": "11-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "成人の骨髄穿刺・骨髄生検は、骨髄が豊富で周囲に重要臓器が少なく安全に行える後腸骨稜、上後腸骨棘付近、が第一選択となる。患者は腹臥位または側臥位をとる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、成人でも胸骨から骨髄を吸引することはあるが、胸骨は骨皮質が薄く、図の項目1。のような胸骨下部から剣状突起付近は心臓や大血管に近い。また胸骨では骨髄生検ができない。標準的な部位ではないため、成人の骨髄検査の穿刺部位として適切とはいえない。",
+      "say": "1番は、胸の前側の下寄りです。ここは心臓や太い血管に近く、成人の骨髄検査で一般に選ぶ位置とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脊柱正中、腰椎の正中部、は椎骨の棘突起が並ぶ部位で、骨髄検査の穿刺部位ではありません。この付近は腰椎穿刺などで扱う領域であり、骨髄穿刺・生検の標準部位としては用いない。",
+      "say": "2番は、背中の中央で背骨が並ぶところです。成人の骨髄検査で通常選ぶのは、そこから外側にある骨盤です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,10 +167,21 @@
       "choice_label": "2"
     },
     {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、背中側の骨盤の外寄りです。ここは骨髄が得やすく、周りに重要な臓器が少ない後腸骨稜です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、仙骨正中部は成人の骨髄検査の標準的な穿刺部位ではありません。標準部位は、骨髄が豊富で吸引と生検の両方が行える後腸骨稜、上後腸骨棘付近、である。",
+      "say": "4番は、腰より下の中央にある仙骨のあたりです。骨盤の外寄りにある後腸骨稜とは位置が違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "患者は腹臥位または側臥位をとる。",
+      "say": "成人の骨髄検査では、背中の中央ではなく、背中側の骨盤の外寄りに注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -257,5 +257,34 @@
       "claim": "成人の骨髄穿刺・骨髄生検は、骨髄が豊富で周囲に重要臓器が少なく安全に行える後腸骨稜、上後腸骨棘付近、が第一選択となる。患者は腹臥位または側臥位をとる。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "table",
+      "title": "成人の骨髄検査の候補位置",
+      "rows": [
+        [
+          "1番",
+          "胸の前側"
+        ],
+        [
+          "2番",
+          "腰の背骨の中央"
+        ],
+        [
+          "3番",
+          "背中側の骨盤の外寄り"
+        ],
+        [
+          "4番",
+          "仙骨に近い中央"
+        ]
+      ],
+      "caption": "3番は背面の骨盤にある後腸骨稜"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q54-1-figure.png"
   ]
 }

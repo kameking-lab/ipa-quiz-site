@@ -133,7 +133,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、3番、口角が垂れ下がる。5番、額にできるしわに左右差があるです。",
+      "say": "正解は3番と5番。顔面神経が片側で麻痺すると、口の端と額の動きに左右差が出ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,21 +141,10 @@
       "choice_label": null
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "prompt",
-      "say": "末梢性顔面神経麻痺では、病側の顔面表情筋が麻痺し、口角が下垂し、額のしわ寄せもできず左右差が出る。中枢性では額の動きは比較的保たれる点が異なる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、眼瞼下垂は動眼神経麻痺などで生じ、顔面神経麻痺の症状ではありません。",
+      "say": "1番は上まぶたが下がる状態です。まぶたを持ち上げる神経の障害などで起きます。顔面神経の麻痺では、目を閉じにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +155,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、顔面の知覚は三叉神経が担い、顔面神経麻痺では主症状でない。",
+      "say": "2番は、顔に触れた感覚が鈍くなるという説明です。顔の皮膚の感覚は主に三叉神経が伝えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,10 +163,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3番は、口の端が下がることです。顔面神経が表情を作る筋肉を動かすので、麻痺した側で口の端を持ち上げにくくなります。5番は、眉を上げたとき、額にできるしわが片側で少ないことです。末梢の顔面神経が麻痺すると、口だけでなく額の筋肉にも力が入りにくくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、複視は外眼筋を支配する神経の障害でみられる。",
+      "say": "4番は、左右の目が同じ方向を向かず、物が二つに見える状態です。眼球を動かす神経の問題などで起きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "中枢性では額の動きは比較的保たれる点が異なる。",
+      "say": "末梢性の片側の顔面神経麻痺では、額、まぶたを閉じる動き、口角を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,23 +199,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "眼瞼が下垂する。",
-      "error_span": "眼瞼が下垂する。",
-      "reason_mode": "brief",
+      "judgement_span": "眼瞼が下垂",
+      "error_span": "眼瞼が下垂",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "顔面の知覚が鈍い。",
-      "error_span": "顔面の知覚が鈍い。",
-      "reason_mode": "brief",
+      "judgement_span": "顔面の知覚が鈍い",
+      "error_span": "顔面の知覚が鈍い",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "口角が垂れ下がる。",
+      "judgement_span": "口角が垂れ下がる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -223,15 +223,15 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "物が二重に見える。",
-      "error_span": "物が二重に見える。",
-      "reason_mode": "brief",
+      "judgement_span": "物が二重に見える",
+      "error_span": "物が二重に見える",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "額にできるしわに左右差がある。",
+      "judgement_span": "額にできるしわに左右差",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -241,6 +241,28 @@
     {
       "claim": "末梢性顔面神経麻痺では、病側の顔面表情筋が麻痺し、口角が下垂し、額のしわ寄せもできず左右差が出る。中枢性では額の動きは比較的保たれる点が異なる。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "14-summary",
+      "kind": "table",
+      "title": "末梢性顔面神経麻痺の観察",
+      "rows": [
+        [
+          "額",
+          "麻痺した側のしわが少ない"
+        ],
+        [
+          "まぶた",
+          "目を閉じにくい"
+        ],
+        [
+          "口",
+          "麻痺した側の口角が下がる"
+        ]
+      ],
+      "caption": "顔の上側と下側の両方で動きが弱くなる"
     }
   ]
 }

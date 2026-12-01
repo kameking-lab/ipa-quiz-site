@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーさんが大切にしていることや生きがいについて話してもらうです。",
+      "say": "正解は4番。これからの医療やケアを考えるときは、本人が何を大切にしているかを聞きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,21 +138,10 @@
       "choice_label": "4"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "ACPは本人の価値観や大切にしていることを中心に話し合う過程です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、退院の手続きを進める段階ではなく、意向の共有が先。",
+      "say": "1番は、退院の準備を先に始めます。自宅に戻れるかを調整する前に、本人がなぜ帰りたいか、どんな生活を望むかを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、記録の提供は本人の同意と守秘義務の観点から検討するべきで、断定できない。",
+      "say": "2番は、本人が話した記録を病院の外に一切共有しないという説明です。本人の同意のもとで、今後の支援に関わる人と希望を共有することがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +163,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、娘の思いも重要だが、本人の意思が中心。",
+      "say": "3番は、娘の不安を優先して解決します。家族の事情も大切ですが、これからの医療やケアの話合いではまず本人の価値観を中心に据えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,10 +171,21 @@
       "choice_label": "3"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、何が本人の喜びで、どんな暮らしを続けたいかを聞きます。その考えを、家族や医療者が将来の医療やケアを一緒に考える土台にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ACPは本人の価値観や大切にしていることを中心に話し合う過程です。",
+      "say": "本人の大切にすることを起点に、家族や支援者と繰り返し話し合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,31 +196,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "退院調整看護師に退院の手続きを進めてもらう。",
-      "error_span": "退院調整看護師に退院の手続きを進めてもらう。",
-      "reason_mode": "brief",
+      "judgement_span": "退院の手続きを進めて",
+      "error_span": "退院の手続きを進めて",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "A さんの発言内容の記録は施設外の人には提供しない。",
-      "error_span": "A さんの発言内容の記録は施設外の人には提供しない。",
-      "reason_mode": "brief",
+      "judgement_span": "施設外の人には提供しない",
+      "error_span": "施設外の人には提供しない",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "娘の思いや不安に思っていることの解決が優先される。",
-      "error_span": "娘の思いや不安に思っていることの解決が優先される。",
-      "reason_mode": "brief",
+      "judgement_span": "娘の思いや不安",
+      "error_span": "娘の思いや不安",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "A さんが大切にしていることや生きがいについて話してもらう。",
+      "judgement_span": "大切にしていることや生きがい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -230,6 +230,28 @@
     {
       "claim": "ACPは本人の価値観や大切にしていることを中心に話し合う過程です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "14-summary",
+      "kind": "steps",
+      "title": "これからの医療やケアの話合い",
+      "rows": [
+        [
+          "本人",
+          "大切なことや望む暮らしを話す"
+        ],
+        [
+          "家族・支援者",
+          "希望と課題を一緒に考える"
+        ],
+        [
+          "今後",
+          "本人の気持ちの変化に合わせ見直す"
+        ]
+      ],
+      "caption": "本人の価値観を先に聞く"
     }
   ]
 }

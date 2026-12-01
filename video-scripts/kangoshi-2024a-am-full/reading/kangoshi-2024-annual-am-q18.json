@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。血球減少です。",
+      "say": "正解は3番。骨の中で血球を作る働きが弱まると、血球が減ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,21 +123,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "抗癌薬は分裂の盛んな細胞を障害するため、骨髄の造血細胞が抑えられ、白血球・赤血球・血小板が減少します、骨髄抑制。正答は3です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、嘔吐は、抗癌薬が嘔吐中枢や消化管を刺激して起こる副作用で、骨髄抑制によるものではありません。",
+      "say": "1番は嘔吐です。抗がん薬の影響で吐くことはありますが、吐く反射を起こす仕組みによるもので、血球を作れないことによる症状ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +137,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脱毛は、毛根の毛母細胞が障害されて起こる副作用で、骨髄抑制によるものではありません。",
+      "say": "2番は脱毛です。毛を作る細胞の働きが薬で弱くなり、毛が抜けます。骨の中で血球を作る働きとは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,10 +145,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、血液の中の細胞が減ることです。血球を作る骨髄の働きが抑えられると、赤血球や白血球、血小板が減ることがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、神経障害、末梢神経障害、は、抗癌薬が神経を直接障害して起こる副作用で、骨髄抑制によるものではありません。",
+      "say": "4番は、手足がしびれるなどの神経の障害です。薬の影響を受ける部分が神経であり、血球を作る骨髄ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "抗癌薬は分裂の盛んな細胞を障害するため、骨髄の造血細胞が抑えられ、白血球・赤血球・血小板が減少します、骨髄抑制。",
+      "say": "骨髄が弱ると、酸素を運ぶ赤血球、感染と戦う白血球、止血する血小板が減ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "嘔吐",
       "error_span": "嘔吐",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "脱毛",
       "error_span": "脱毛",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "神経障害",
       "error_span": "神経障害",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -215,6 +215,28 @@
     {
       "claim": "抗癌薬は分裂の盛んな細胞を障害するため、骨髄の造血細胞が抑えられ、白血球・赤血球・血小板が減少します、骨髄抑制。正答は3です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "骨髄で作られる血球",
+      "rows": [
+        [
+          "赤血球",
+          "酸素を運ぶ"
+        ],
+        [
+          "白血球",
+          "感染から守る"
+        ],
+        [
+          "血小板",
+          "出血を止める"
+        ]
+      ],
+      "caption": "骨髄抑制でこれらが減ることがある"
     }
   ]
 }

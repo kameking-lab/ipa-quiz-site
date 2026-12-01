@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。糖尿病です。",
+      "say": "正解は3番。糖尿病で糖を十分に使えないとき、体は脂肪を使い、ケトン体が増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "糖尿病でインスリンの作用が不足すると、ブドウ糖を利用できずに脂肪の分解が進み、ケトン体が増えて尿中に排泄されます。正答は3です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、痛風は尿酸の代謝異常による疾患で、尿中ケトン体陽性の原因ではありません。",
+      "say": "1番は痛風です。尿酸が結晶になり、関節が腫れて痛くなる病気です。尿酸と、脂肪を使う時にできるケトン体は別の物質です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、肝硬変では尿中ビリルビンなどの変化がみられることがありますが、尿中ケトン体陽性の代表的な疾患ではありません。",
+      "say": "2番は肝硬変です。肝臓が硬くなり、働きが落ちます。尿にケトン体が出る代表的な病気として、この選択肢では糖尿病を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,10 +144,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は糖尿病です。インスリンが不足すると、体が血液中の糖を十分に使えません。代わりに脂肪を使うとケトン体が増え、尿からも検出されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ネフローゼ症候群の特徴は高度のたんぱく尿で、尿中ケトン体陽性の原因ではありません。",
+      "say": "4番はネフローゼ症候群です。腎臓で血液をこす部分から、たんぱく質が多く尿に漏れます。この病気で特徴となるのは尿たんぱくです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "糖尿病でインスリンの作用が不足すると、ブドウ糖を利用できずに脂肪の分解が進み、ケトン体が増えて尿中に排泄されます。",
+      "say": "尿のケトン体は、体が糖を十分に使えず、代わりに脂肪を使っている手掛かりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "痛風",
       "error_span": "痛風",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "肝硬変",
       "error_span": "肝硬変",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ネフローゼ症候群",
       "error_span": "ネフローゼ症候群",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -214,6 +214,28 @@
     {
       "claim": "糖尿病でインスリンの作用が不足すると、ブドウ糖を利用できずに脂肪の分解が進み、ケトン体が増えて尿中に排泄されます。正答は3です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "糖尿病でケトン体が出る理由",
+      "rows": [
+        [
+          "インスリンが不足",
+          "糖を十分に使えない"
+        ],
+        [
+          "脂肪を使う",
+          "ケトン体が増える"
+        ],
+        [
+          "ケトン体が増える",
+          "尿でも検出される"
+        ]
+      ],
+      "caption": "糖が使えないと脂肪が使われる"
     }
   ]
 }

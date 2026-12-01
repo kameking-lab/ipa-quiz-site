@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。地域生活支援事業の1つとして位置付けられるです。",
+      "say": "正解は1番。成年後見制度を利用するための支援は、地域生活支援事業に位置付けられています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "障害者総合支援法の地域生活支援事業には、成年後見制度の利用にかかる費用を助成する「成年後見制度利用支援事業」が市町村の必須事業として位置付けられています。正答は1です。",
+      "say": "1番は、判断が難しい人が後見制度を使えるよう、地域の事業で支えることです。必要な人が申立てや費用の支援を受けられるようにしています。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、後見の対象者は、判断能力を欠く常況にある者です。",
+      "say": "2番は、多くのことを自分で決められる人です。法定後見のうち後見は、判断する力を欠くのが通常である人を対象とします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、後見開始の審判の申し立て先は家庭裁判所です。",
+      "say": "3番は、社会福祉協議会に審判を申し立てるとしています。相談に応じる機関と、制度の適用を決める機関は別です。申立先は家庭裁判所です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、判断能力の低下に備えてあらかじめ後見人を決めておくのは任意後見制度です。法定後見制度は判断能力が低下した後に家庭裁判所が後見人等を選任する制度です。",
+      "say": "4番は、判断する力があるうちに、将来助けてくれる人を契約で決める話です。これは任意後見です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "障害者総合支援法の地域生活支援事業には、成年後見制度の利用にかかる費用を助成する「成年後見制度利用支援事業」が市町村の必須事業として位置付けられています。",
+      "say": "能力が低下してから裁判所が決める法定後見と、前もって契約する任意後見があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "地域生活支援事業の1つとして位置付けられる。",
+      "judgement_span": "地域生活支援事業の1つ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -189,24 +189,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "後見の対象者は大体のことを自分で判断できる者である。",
-      "error_span": "後見の対象者は大体のことを自分で判断できる者である。",
-      "reason_mode": "brief",
+      "judgement_span": "大体のことを自分で判断できる",
+      "error_span": "大体のことを自分で判断できる",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "審判を受けるための申し立て先は社会福祉協議会である。",
-      "error_span": "審判を受けるための申し立て先は社会福祉協議会である。",
-      "reason_mode": "brief",
+      "judgement_span": "申し立て先は社会福祉協議会",
+      "error_span": "申し立て先は社会福祉協議会",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "法定後見制度とは判断能力の低下に備えあらかじめ後見人を決めておくことである。",
-      "error_span": "法定後見制度とは判断能力の低下に備えあらかじめ後見人を決めておくことである。",
+      "judgement_span": "あらかじめ後見人を決めておく",
+      "error_span": "あらかじめ後見人を決めておく",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -215,6 +215,24 @@
     {
       "claim": "障害者総合支援法の地域生活支援事業には、成年後見制度の利用にかかる費用を助成する「成年後見制度利用支援事業」が市町村の必須事業として位置付けられています。正答は1です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "法定後見と任意後見",
+      "rows": [
+        [
+          "法定後見",
+          "家庭裁判所への申立てで審判"
+        ],
+        [
+          "任意後見",
+          "判断力があるうちに備えて契約"
+        ]
+      ],
+      "caption": "利用の支援は地域生活支援事業に含まれる"
     }
   ]
 }

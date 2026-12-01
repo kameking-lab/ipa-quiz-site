@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。内服薬を一包化するという選択肢です。",
+      "say": "正解は1番。一回に飲む薬をまとめて袋に入れると、一人でも飲む薬を見分けやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自立度Ⅰはほぼ自立した生活ができる段階ですが、薬の種類が多く飲み残しがあります。服用時点ごとに1袋にまとめる一包化をすると、飲み忘れや飲み間違いを防げます。正答は1です。",
+      "say": "1番は、同じ時刻に飲む薬を、薬局で一つの袋にまとめる方法です。朝や夕方などを表示でき、袋一つで済むので、飲み忘れや選び間違いを減らせます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -139,7 +139,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、嚥下障害はないため、薬剤の形状を変更する必要はありません。",
+      "say": "2番は、錠剤を粉などに変える方法です。この人には飲み込みの問題がありません。どの薬をいつ飲むかが今回の課題です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、1日3回服用する薬を訪問看護師の訪問時だけに内服すると、決められた回数を服用できません。",
+      "say": "3番は、看護師が来た時だけ飲む方法です。薬は一日3回です。訪問の時だけでは、毎回決まった時刻に服用できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、複数の薬を1つの箱にまとめても、いつどの薬を飲むかがわかりにくく、飲み間違いの防止にはなりません。",
+      "say": "4番は、何種類もの薬を一箱に入れる方法です。探す場所は一つになりますが、一回にどの薬を選ぶかという悩みは残ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "服用時点ごとに1袋にまとめる一包化をすると、飲み忘れや飲み間違いを防げます。",
+      "say": "自分で飲み続けられるよう、薬を探すだけでなく、一回分の組合せまで分かるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "内服薬を一包化する。",
+      "judgement_span": "内服薬を一包化",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -191,24 +191,24 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "薬剤の形状を変更する。",
-      "error_span": "薬剤の形状を変更する。",
-      "reason_mode": "brief",
+      "judgement_span": "薬剤の形状を変更",
+      "error_span": "薬剤の形状を変更",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "訪問看護師の訪問時に内服する。",
-      "error_span": "訪問看護師の訪問時に内服する。",
-      "reason_mode": "brief",
+      "judgement_span": "訪問看護師の訪問時に内服",
+      "error_span": "訪問看護師の訪問時に内服",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "複数の内服薬を1つの箱にまとめて保管する。",
-      "error_span": "複数の内服薬を1つの箱にまとめて保管する。",
+      "judgement_span": "1つの箱にまとめて保管",
+      "error_span": "1つの箱にまとめて保管",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -217,6 +217,28 @@
     {
       "claim": "自立度Ⅰはほぼ自立した生活ができる段階ですが、薬の種類が多く飲み残しがあります。服用時点ごとに1袋にまとめる一包化をすると、飲み忘れや飲み間違いを防げます。正答は1です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "服薬を続けやすくする工夫",
+      "rows": [
+        [
+          "現状",
+          "一人暮らし、内服は1日3回"
+        ],
+        [
+          "課題",
+          "複数の薬を飲み分ける"
+        ],
+        [
+          "一包化",
+          "同じ時刻の薬を1袋にする"
+        ]
+      ],
+      "caption": "箱にまとめるだけでは一回分を選ぶ必要がある"
     }
   ]
 }

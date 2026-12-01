@@ -133,7 +133,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、4番、筋強剛。5番、アカシジアです。",
+      "say": "正解は4番と5番。ドパミンの作用を抑える薬で、筋肉がこわばったり、じっとしていられなくなったりします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,21 +141,10 @@
       "choice_label": null
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "prompt",
-      "say": "ドパミン受容体が遮断されると、錐体外路症状として筋強剛などのパーキンソン症状やアカシジア、静坐不能、が出現する。幻聴や妄想はドパミン過剰が関与する陽性症状で、抗精神病薬の標的となる症状です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、幻聴はドパミン過剰が関与する統合失調症の陽性症状で、遮断で出現する症状ではありません。",
+      "say": "1番は、実際に音がないのに声などが聞こえる幻聴です。ドパミンを抑える抗精神病薬で、むしろ治療の対象になる症状です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +155,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、口渇は抗コリン作用による副作用で、ドパミン遮断の直接の症状ではありません。",
+      "say": "2番は口の渇きです。薬の影響で起こることがありますが、主に唾液を出す別の信号が抑えられることと関係します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +166,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、妄想もドパミン過剰が関与する陽性症状です。",
+      "say": "3番は、事実とは違う考えを強く信じる妄想です。ドパミンの働きを抑える薬を使う際に、治療の対象となることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,10 +174,21 @@
       "choice_label": "3"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "4番は、筋肉がこわばり動かしにくくなることです。運動を調整する脳の回路でドパミンの働きが抑えられ、動きに影響します。5番は、落ち着かず、座ったままでいられないような状態です。ドパミンの作用を抑える薬で生じる運動の副作用の一つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "14-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "幻聴や妄想はドパミン過剰が関与する陽性症状で、抗精神病薬の標的となる症状です。",
+      "say": "治療したい症状と、薬の影響で新しく出る運動の症状を分けて見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "幻聴",
       "error_span": "幻聴",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "口渇",
       "error_span": "口渇",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "妄想",
       "error_span": "妄想",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -241,6 +241,24 @@
     {
       "claim": "ドパミン受容体が遮断されると、錐体外路症状として筋強剛などのパーキンソン症状やアカシジア、静坐不能、が出現する。幻聴や妄想はドパミン過剰が関与する陽性症状で、抗精神病薬の標的となる症状です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "ドパミンの作用を抑える薬の影響",
+      "rows": [
+        [
+          "筋強剛",
+          "筋肉がこわばり動かしにくい"
+        ],
+        [
+          "アカシジア",
+          "落ち着かずじっとしていられない"
+        ]
+      ],
+      "caption": "運動に関わる副作用を見分ける"
     }
   ]
 }

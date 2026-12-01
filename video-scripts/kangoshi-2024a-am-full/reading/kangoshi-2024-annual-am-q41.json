@@ -139,21 +139,10 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。側臥位で上側の膝を曲げて前に出し、体を安定させた体位です。",
+      "say": "正解は2番。回復体位は横向きで、上側の膝を曲げて体を安定させる姿勢です。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "11-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "回復体位は、呼吸はあるが反応がない人の気道を確保し、嘔吐物による窒息を防ぐための体位です。横向きに寝かせ、下あごを前に出し、上側の膝を曲げて体が倒れないように支えます。正答は2です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -161,7 +150,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、仰臥位では舌根沈下や嘔吐物の誤嚥で気道がふさがるおそれがあり、回復体位ではありません。",
+      "say": "1番は、あお向けで両足を伸ばしています。あお向けは胸骨圧迫をする姿勢です。自分で息をしている人を横に向ける回復体位とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,10 +158,21 @@
       "choice_label": "1"
     },
     {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、横を向き、上の膝を曲げて体を支えています。気道を保ち、吐いた物が口から外に出やすい姿勢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、仰臥位で下肢を挙上する体位はショック時の体位で、回復体位ではありません。",
+      "say": "3番は、あお向けのまま、両足を枕で高くしています。体は横を向かないので、回復体位のように口から外へ流れやすくする姿勢ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、上半身を高くした仰臥位は呼吸困難時などの体位で、回復体位ではありません。",
+      "say": "4番は、上半身を枕で起こしたあお向けです。回復体位では、上半身を起こすだけでなく、体を横に向けて安定させます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "横向きに寝かせ、下あごを前に出し、上側の膝を曲げて体が倒れないように支えます。",
+      "say": "回復体位は、意識がなくても普段どおり息をしている人の気道を守る横向きの体位です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,15 +205,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "（図）仰臥位で両下肢を伸ばした体位",
-      "error_span": "（図）仰臥位で両下肢を伸ばした体位",
-      "reason_mode": "brief",
+      "judgement_span": "仰臥位で両下肢を伸ばした",
+      "error_span": "仰臥位で両下肢を伸ばした",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "（図）側臥位で上側の膝を曲げて前に出し、体を安定させた体位",
+      "judgement_span": "上側の膝を曲げて前に出し",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "11-reason"
@@ -221,17 +221,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "（図）仰臥位で両下肢を枕の上に挙上した体位",
-      "error_span": "（図）仰臥位で両下肢を枕の上に挙上した体位",
-      "reason_mode": "brief",
+      "judgement_span": "両下肢を枕の上に挙上",
+      "error_span": "両下肢を枕の上に挙上",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "（図）上半身を枕で高くした仰臥位",
-      "error_span": "（図）上半身を枕で高くした仰臥位",
-      "reason_mode": "brief",
+      "judgement_span": "上半身を枕で高くした",
+      "error_span": "上半身を枕で高くした",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -247,5 +247,33 @@
       "claim": "回復体位は、呼吸はあるが反応がない人の気道を確保し、嘔吐物による窒息を防ぐための体位です。横向きに寝かせ、下あごを前に出し、上側の膝を曲げて体が倒れないように支えます。正答は2です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "compare",
+      "title": "回復体位の特徴",
+      "rows": [
+        [
+          "体の向き",
+          "横向き"
+        ],
+        [
+          "上側の膝",
+          "前に曲げて支えにする"
+        ],
+        [
+          "気道",
+          "口から吐いた物が流れ出やすい"
+        ]
+      ],
+      "caption": "横を向き、体を安定させる"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q41-choice1.png",
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q41-choice2.png",
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q41-choice3.png",
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q41-choice4.png"
   ]
 }

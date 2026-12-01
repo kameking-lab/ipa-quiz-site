@@ -117,7 +117,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。「おねしょをしても叱らないようにしましょう」です。",
+      "say": "正解は3番。おねしょを本人のせいにせず、安心して取り組めるようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,21 +125,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "夜尿症の生活指導の基本は「起こさない・焦らない・怒らない」であり、水分は朝から日中に多めにとり、夕方以降は控えるよう調整する。叱責は自尊心を傷つけ、改善を妨げる。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1日の水分量を全体的に減らす必要はない。朝から日中にしっかり飲み、夕食後から就寝までの摂取を控えるという時間配分の調整が指導の基本です。",
+      "say": "1番は、一日全体で飲む水を減らします。日中まで必要な水分を我慢させる必要はありません。飲む量は時間帯も見て調整します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +139,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、就寝直前の多量の水分摂取は夜間の尿量を増やし、夜尿を起こしやすくする。夕方以降、特に寝る前の水分は控えるよう指導する。",
+      "say": "2番は、寝る直前にたくさん飲ませます。夜の尿が増えやすくなるので、寝る前の飲みすぎは避けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,10 +147,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、おねしょをしても責めない対応です。寝ている間の排尿は本人の努力だけでは止められません。叱ると、本人の負担が大きくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、夜中に起こして排尿させると睡眠のリズムが乱れ、夜間の抗利尿ホルモンの分泌や膀胱容量の発達を妨げるおそれがある。「起こさない」が原則です。",
+      "say": "4番は、毎晩決まった時刻に起こします。睡眠を妨げるので、家族が夜中に起こすことを基本の対策にはしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "叱責は自尊心を傷つけ、改善を妨げる。",
+      "say": "夜尿は責めず、昼の水分を確保しながら就寝前のとり方を工夫します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,23 +183,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢1日に飲む水分の量を減らしましょう｣",
-      "error_span": "｢1日に飲む水分の量を減らしましょう｣",
+      "judgement_span": "1日に飲む水分の量を減ら",
+      "error_span": "1日に飲む水分の量を減ら",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "｢寝る直前に水分をしっかり飲ませましょう｣",
-      "error_span": "｢寝る直前に水分をしっかり飲ませましょう｣",
+      "judgement_span": "寝る直前に水分をしっかり",
+      "error_span": "寝る直前に水分をしっかり",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "｢おねしょをしても叱らないようにしましょう｣",
+      "judgement_span": "おねしょをしても叱らない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -207,8 +207,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "｢夜中、決めた時間に起こして排尿を促しましょう｣",
-      "error_span": "｢夜中、決めた時間に起こして排尿を促しましょう｣",
+      "judgement_span": "夜中、決めた時間に起こして",
+      "error_span": "夜中、決めた時間に起こして",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -218,5 +218,6 @@
       "claim": "夜尿症の生活指導の基本は「起こさない・焦らない・怒らない」であり、水分は朝から日中に多めにとり、夕方以降は控えるよう調整する。叱責は自尊心を傷つけ、改善を妨げる。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
     }
-  ]
+  ],
+  "visuals": []
 }

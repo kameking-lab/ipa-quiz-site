@@ -118,21 +118,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。6歳です。",
+      "say": "正解は2番。永久歯は、およそ6歳から生え始めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "乳歯は生後6から8か月頃から生え始め、2歳半から3歳頃に20本が生えそろいます。永久歯は6歳頃から、第一大臼歯、6歳臼歯、や下顎中切歯から生え始めます。その後乳歯と永久歯が混在する時期を経て、12歳頃に第二大臼歯が生え、親知らずを除く永久歯がそろいます。正答は2です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -140,7 +129,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、3歳頃は、乳歯20本が生えそろう時期です。",
+      "say": "1番は3歳です。この頃は乳歯が生えそろう時期で、通常、永久歯に生え替わり始める時期より早いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,10 +137,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は6歳です。この頃に、乳歯の列の奥に最初の大きな奥歯が生えたり、前歯が生え替わったりします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、9歳頃は、乳歯から永久歯への生え替わりが進んでいる途中の時期です。",
+      "say": "3番は9歳です。この頃も歯は生え替わりますが、永久歯が生え始める目安は、その前の6歳頃です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、12歳頃は第二大臼歯が生える時期で、乳歯がほぼ永久歯に生え替わる頃です。",
+      "say": "4番は12歳です。この頃には、最初の永久歯より奥に次の大きな奥歯が生えることがあります。最初が生える時期ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "その後乳歯と永久歯が混在する時期を経て、12歳頃に第二大臼歯が生え、親知らずを除く永久歯がそろいます。",
+      "say": "永久歯が生え始める目安は6歳頃です。生えそろう時期と分けて覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "3歳",
       "error_span": "3歳",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "9歳",
       "error_span": "9歳",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "12歳",
       "error_span": "12歳",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -225,6 +225,28 @@
     {
       "claim": "乳歯は生後6から8か月頃から生え始め、2歳半から3歳頃に20本が生えそろいます。永久歯は6歳頃から、第一大臼歯、6歳臼歯、や下顎中切歯から生え始めます。その後乳歯と永久歯が混在する時期を経て、12歳頃に第二大臼歯が生え、親知らずを除く永久歯がそろいます。正答は2です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "timeline",
+      "title": "歯が生え替わるおおよその時期",
+      "rows": [
+        [
+          "3歳頃",
+          "乳歯が生えそろう"
+        ],
+        [
+          "6歳頃",
+          "最初の永久歯が生える"
+        ],
+        [
+          "12歳頃",
+          "さらに奥の永久歯が生える"
+        ]
+      ],
+      "caption": "永久歯の始まりは6歳頃"
     }
   ]
 }

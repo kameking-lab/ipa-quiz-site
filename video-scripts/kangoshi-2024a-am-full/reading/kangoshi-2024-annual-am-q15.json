@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。橈骨神経麻痺です。",
+      "say": "正解は3番。橈骨神経が麻痺すると、手首を反らせず、手が下がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "下垂手は、手関節と手指を伸ばす筋を支配する橈骨神経の麻痺によって起こり、手首を背屈できずに手が垂れ下がります。正答は3です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、尺骨神経麻痺では、骨間筋などが麻痺して鷲手、かぎ爪手、になります。",
+      "say": "1番は尺骨神経の麻痺です。指を開いたり閉じたりする筋肉などが弱くなります。薬指と小指が曲がる、かぎ爪のような形が特徴です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、正中神経麻痺では、母指球筋が萎縮して母指の対立運動ができなくなり、猿手になります。",
+      "say": "2番は正中神経の麻痺です。親指を他の指に向かい合わせる動きなどが難しくなります。手首を反らせる筋肉の麻痺とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,10 +144,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は橈骨神経の麻痺です。この神経が、手首や指を伸ばす筋肉を動かします。力が入らなくなると、手首から先が垂れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、腓骨神経麻痺では足関節を背屈できなくなり、下垂足になります。",
+      "say": "4番は下腿にある腓骨神経の麻痺です。足先を上げにくくなり、足が垂れることがあります。手ではなく足で起きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "下垂手は、手関節と手指を伸ばす筋を支配する橈骨神経の麻痺によって起こり、手首を背屈できずに手が垂れ下がります。",
+      "say": "手首を反らせる神経は橈骨神経で、足先を上げる神経には腓骨神経が関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "尺骨神経麻痺",
       "error_span": "尺骨神経麻痺",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "正中神経麻痺",
       "error_span": "正中神経麻痺",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "腓骨神経麻痺",
       "error_span": "腓骨神経麻痺",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -214,6 +214,32 @@
     {
       "claim": "下垂手は、手関節と手指を伸ばす筋を支配する橈骨神経の麻痺によって起こり、手首を背屈できずに手が垂れ下がります。正答は3です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "compare",
+      "title": "麻痺で弱くなる動き",
+      "rows": [
+        [
+          "尺骨神経",
+          "指を開く、閉じる"
+        ],
+        [
+          "正中神経",
+          "親指を他の指に向ける"
+        ],
+        [
+          "橈骨神経",
+          "手首・指を伸ばす"
+        ],
+        [
+          "腓骨神経",
+          "足先を上げる"
+        ]
+      ],
+      "caption": "下垂手は橈骨神経の麻痺"
     }
   ]
 }

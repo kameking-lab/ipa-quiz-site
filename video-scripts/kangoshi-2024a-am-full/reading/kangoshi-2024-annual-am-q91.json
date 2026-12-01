@@ -129,7 +129,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。右上下肢の筋力です。",
+      "say": "正解は3番。左半身に麻痺があるため、歩くときに体を支える右側の筋力を調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,21 +137,10 @@
       "choice_label": "3"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "左片麻痺があり4点杖で歩くエーさんが買い物中にふらついた。転倒予防では歩行を支える右上下肢の筋力を確認することが、提示された選択肢の中で最も直接的です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、降圧薬・抗血栓薬は転倒時のリスク評価に関わりうるが、今回のふらつきの直接情報として最優先ではありません。",
+      "say": "1番は、薬を飲めているかの確認です。例えばふらつきと薬の関係を調べることはありますが、この問では歩く体の安定を直接見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、食事摂取量は全身状態の把握には有用だが、転倒しそうになった状況との関連は間接的。",
+      "say": "2番は、普段どのくらい食べるかです。健康を知る情報ですが、外で転びそうになった原因を見るには、歩くための筋力の確認が先です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,10 +159,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、麻痺のない右の腕と脚の力です。左をかばって右脚が体を支え、右腕が杖を使うため、右の力も歩く安定に関わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、交流頻度は社会参加の評価であり、転倒の直接要因の収集としては優先度が低い。",
+      "say": "4番は、人とどのくらい会うかです。暮らしの支援を考える情報ですが、歩くときに体を支えられるかを直接は示しません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "左片麻痺があり4点杖で歩くエーさんが買い物中にふらついた。",
+      "say": "麻痺がある側だけでなく、杖や体重を支える側の力にも注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "服薬の状況",
       "error_span": "服薬の状況",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "食事の摂取量",
       "error_span": "食事の摂取量",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "他者との交流の頻度",
       "error_span": "他者との交流の頻度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -230,5 +230,6 @@
       "claim": "左片麻痺があり4点杖で歩くエーさんが買い物中にふらついた。転倒予防では歩行を支える右上下肢の筋力を確認することが、提示された選択肢の中で最も直接的です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

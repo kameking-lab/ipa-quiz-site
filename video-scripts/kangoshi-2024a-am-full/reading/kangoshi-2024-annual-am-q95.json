@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。動脈血二酸化炭素分圧、PaCO2、の上昇です。",
+      "say": "正解は4番。おなかをふくらませる二酸化炭素が血液に吸収され、動脈の二酸化炭素が上がりやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,21 +138,10 @@
       "choice_label": "4"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "気腹に用いる二酸化炭素が吸収されるため、PaCO2が上昇しやすい。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、体温上昇が最も生じやすいとはいえない。",
+      "say": "1番は体温が上がるという説明です。全身麻酔中は体温の調整が働きにくく、むしろ体温が下がりやすいことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、気腹による静脈還流の低下で心拍出量は低下しうる。",
+      "say": "2番は、心臓から出る血液が増えるという説明です。おなかの圧が高まると静脈が押され、心臓に血液が戻りにくくなることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +163,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、気腹では腹腔内圧は上昇する。",
+      "say": "3番は、おなかの中の圧が下がるとしています。空間を広げるために気体を入れるので、圧は上がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,10 +171,21 @@
       "choice_label": "3"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、動脈の血液中の二酸化炭素の指標が上がることです。入れた二酸化炭素の一部が血液に吸収されるためです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "気腹に用いる二酸化炭素が吸収されるため、PaCO2が上昇しやすい。",
+      "say": "気腹はおなかの圧を上げ、使った二酸化炭素の一部は血液にも吸収されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "心拍出量の上昇",
       "error_span": "心拍出量の上昇",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -214,13 +214,13 @@
       "verdict": "incorrect",
       "judgement_span": "腹腔内圧の低下",
       "error_span": "腹腔内圧の低下",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "動脈血二酸化炭素分圧〈PaCO2〉の上昇",
+      "judgement_span": "動脈血二酸化炭素分圧",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -230,6 +230,27 @@
     {
       "claim": "気腹に用いる二酸化炭素が吸収されるため、PaCO2が上昇しやすい。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "13-reason",
+        "10-reason"
+      ],
+      "kind": "steps",
+      "title": "気腹による体の変化",
+      "rows": [
+        [
+          "おなかに気体を入れる",
+          "腹腔内圧が上がる"
+        ],
+        [
+          "二酸化炭素が血液に吸収",
+          "動脈血の二酸化炭素分圧が上がりやすい"
+        ]
+      ],
+      "caption": "気腹中は二酸化炭素分圧が上がりやすい"
     }
   ]
 }

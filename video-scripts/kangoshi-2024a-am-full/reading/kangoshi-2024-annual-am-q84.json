@@ -133,21 +133,10 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、2番、拒絶反応の防止。4番、腫瘍細胞の根絶です。",
+      "say": "正解は2番と4番。移植前の照射は、受け入れる側の拒絶を抑え、残っている腫瘍細胞を減らす目的で行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": null
-    },
-    {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "prompt",
-      "say": "同種造血幹細胞移植の前処置としての全身放射線照射は、腫瘍細胞を根絶することと、免疫を強く抑制して移植片への拒絶反応を防ぐことが目的です。GVHDの予防は主に免疫抑制薬で行う。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": null
     },
@@ -155,7 +144,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、感染予防が目的ではなく、むしろ免疫低下により感染リスクが高まる。",
+      "say": "1番は感染を防ぐ目的としています。移植前の処置で免疫の働きが弱まるので、むしろ感染を防ぐための別の対策が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,10 +152,21 @@
       "choice_label": "1"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "2番は、患者の免疫が提供者の細胞を拒むのを防ぐ目的です。患者の免疫を抑えると、新しい造血幹細胞を受け入れやすくなります。4番は、患者の体に残る腫瘍細胞をできる限りなくす目的です。全身への照射は、そのための移植前の処置に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、放射線は抗癌薬を活性化する目的では用いない。",
+      "say": "3番は、薬を効く形に変えるための照射としています。全身照射は、前処置として腫瘍や免疫に働きかけます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、GVHD予防は主に免疫抑制薬で、全身照射の目的ではありません。",
+      "say": "5番は、提供者の免疫細胞が患者の体を攻撃する状態を防ぐことです。患者が提供者の細胞を拒む反応とは向きが逆で、別の予防策を用います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "GVHDの予防は主に免疫抑制薬で行う。",
+      "say": "患者が移植した細胞を拒む反応と、移植した細胞が患者を攻撃する反応を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "感染の予防",
       "error_span": "感染の予防",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗癌薬の活性化",
       "error_span": "抗癌薬の活性化",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -231,9 +231,9 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "移植片対宿主病〈GVHD〉の予防",
-      "error_span": "移植片対宿主病〈GVHD〉の予防",
-      "reason_mode": "brief",
+      "judgement_span": "移植片対宿主病",
+      "error_span": "移植片対宿主病",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -241,6 +241,24 @@
     {
       "claim": "同種造血幹細胞移植の前処置としての全身放射線照射は、腫瘍細胞を根絶することと、免疫を強く抑制して移植片への拒絶反応を防ぐことが目的です。GVHDの予防は主に免疫抑制薬で行う。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "造血幹細胞移植の免疫反応",
+      "rows": [
+        [
+          "拒絶",
+          "患者の免疫が提供者の細胞に反応"
+        ],
+        [
+          "移植片対宿主病",
+          "提供者の免疫細胞が患者を攻撃"
+        ]
+      ],
+      "caption": "全身照射の目的には腫瘍細胞を減らすことも含む"
     }
   ]
 }

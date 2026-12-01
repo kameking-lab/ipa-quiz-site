@@ -133,7 +133,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、1番、ポリオ、急性灰白髄炎。5番、結核です。",
+      "say": "正解は1番と5番。感染症法では、ポリオと結核が2類です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "感染症法の2類感染症には、急性灰白髄炎、ポリオ、結核、ジフテリア、SARS、MERSなどが含まれる。細菌性赤痢は3類、狂犬病は4類、百日咳は5類に分類される。",
+      "say": "1番はポリオ、別名は急性灰白髄炎です。この法律では、感染拡大防止の対策を取る2類に分類されます。5番は結核です。肺などに症状が出る感染症で、感染症法の2類に入ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、細菌性赤痢は3類感染症です。",
+      "say": "2番は細菌性赤痢です。消化器に症状が出る感染症で、法律上は2類でなく3類です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、狂犬病は4類感染症です。",
+      "say": "3番は狂犬病です。主に感染した動物から人にうつる病気で、この法律では4類です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、百日咳は5類感染症です。",
+      "say": "4番は百日咳です。せきが長く続く病気で、法律の分類は5類です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細菌性赤痢は3類、狂犬病は4類、百日咳は5類に分類される。",
+      "say": "病気の重さだけから類を推測せず、法律に定められた分類を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ポリオ〈急性灰白髄炎〉",
+      "judgement_span": "ポリオ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "細菌性赤痢",
       "error_span": "細菌性赤痢",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "狂犬病",
       "error_span": "狂犬病",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "百日咳",
       "error_span": "百日咳",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -241,6 +241,32 @@
     {
       "claim": "感染症法の2類感染症には、急性灰白髄炎、ポリオ、結核、ジフテリア、SARS、MERSなどが含まれる。細菌性赤痢は3類、狂犬病は4類、百日咳は5類に分類される。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "14-summary",
+      "kind": "table",
+      "title": "感染症法の分類",
+      "rows": [
+        [
+          "2類",
+          "ポリオ、結核"
+        ],
+        [
+          "3類",
+          "細菌性赤痢"
+        ],
+        [
+          "4類",
+          "狂犬病"
+        ],
+        [
+          "5類",
+          "百日咳"
+        ]
+      ],
+      "caption": "ポリオと結核が2類"
     }
   ]
 }

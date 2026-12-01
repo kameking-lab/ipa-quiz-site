@@ -133,7 +133,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は、3番、療養介護。4番、重度訪問介護です。",
+      "say": "正解は3番と4番。療養介護と重度訪問介護は、障害者総合支援法の障害福祉サービスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,21 +141,10 @@
       "choice_label": null
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "prompt",
-      "say": "障害者総合支援法に基づく障害福祉サービスには、療養介護や重度訪問介護が含まれる。訪問介護と訪問リハビリテーションは介護保険のサービス、訪問看護は医療保険・介護保険で提供される。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": null
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、訪問介護は介護保険のサービス名で、障害福祉サービスでは居宅介護などと呼ぶ。",
+      "say": "1番は訪問介護です。介護の担当者が自宅を訪ね、食事や入浴などを助けます。ここで示す名称は介護保険のサービスです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +155,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、訪問看護は医療保険・介護保険によるサービスです。",
+      "say": "2番は訪問看護です。自宅で看護師などが状態を確認し、必要な看護を行います。医療保険や介護保険で提供されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,10 +163,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "3番は療養介護です。長期の医療と介護が必要な障害のある人に、病院などで医療と生活の支援を行う障害福祉サービスです。4番は重度訪問介護です。重い障害があって広く支援が必要な人に、家での介護や外出の支援などをまとめて行います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、訪問リハビリテーションは介護保険や医療保険のサービスです。",
+      "say": "5番は、自宅に訓練の担当者が来て、動作の練習などを行うサービスです。この名称は介護保険などで用います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "訪問介護と訪問リハビリテーションは介護保険のサービス、訪問看護は医療保険・介護保険で提供される。",
+      "say": "似た名前があるので、障害者総合支援法にあるサービス名と内容を結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "訪問介護",
       "error_span": "訪問介護",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "訪問看護",
       "error_span": "訪問看護",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "訪問リハビリテーション",
       "error_span": "訪問リハビリテーション",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -241,6 +241,24 @@
     {
       "claim": "障害者総合支援法に基づく障害福祉サービスには、療養介護や重度訪問介護が含まれる。訪問介護と訪問リハビリテーションは介護保険のサービス、訪問看護は医療保険・介護保険で提供される。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "compare",
+      "title": "障害福祉サービスの2つの例",
+      "rows": [
+        [
+          "療養介護",
+          "医療と介護を病院などで提供"
+        ],
+        [
+          "重度訪問介護",
+          "重い障害がある人の生活や外出を支援"
+        ]
+      ],
+      "caption": "障害者総合支援法に基づく"
     }
   ]
 }

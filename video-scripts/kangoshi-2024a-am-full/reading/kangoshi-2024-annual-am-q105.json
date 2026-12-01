@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ランクビーです。",
+      "say": "正解は3番。介助で車椅子へ移り、座って生活できる人はランクBです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,21 +138,10 @@
       "choice_label": "3"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "介助によって車いすに移乗でき、車いすで食事・排泄に移動する状態です。厚労省の判定基準では、介助を要するが座位を保ち、介助で車いすに移乗する状態はランクビーに該当する。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ランクJは独立して外出できる状態で、不適合。",
+      "say": "1番はランクジェイです。障害があっても暮らしはほぼ自立し、一人で外出できる段階です。今は車椅子への移動に手伝いが必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ランクエーは介助なしでは外出しない状態で、日中ほぼ起きているが、移乗に介助が必要な本事例には合わない。",
+      "say": "2番はランクエーです。屋内の生活はおおむね自立していますが、外に出るには手助けが要る段階です。今は屋内で車椅子に移るにも助けが要ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,10 +160,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番はランクビーです。屋内で手助けが要りますが、座って過ごすことができます。介助で車椅子へ移り、トイレへ行けることと合います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ランクシーは終日ベッド上で過ごす状態で不適合。",
+      "say": "4番はランクシーです。一日中ベッドの上で過ごす段階です。この人は車椅子で座って食事や作業をするため、合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "厚労省の判定基準では、介助を要するが座位を保ち、介助で車いすに移乗する状態はランクビーに該当する。",
+      "say": "車椅子で座って過ごせるか、そこに移るとき手伝いが要るかが見分ける手掛かりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランクJ",
       "error_span": "ランクJ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランクA",
       "error_span": "ランクA",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランクC",
       "error_span": "ランクC",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -230,6 +230,32 @@
     {
       "claim": "介助によって車いすに移乗でき、車いすで食事・排泄に移動する状態です。厚労省の判定基準では、介助を要するが座位を保ち、介助で車いすに移乗する状態はランクビーに該当する。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "14-summary",
+      "kind": "table",
+      "title": "日常生活自立度の4つのランク",
+      "rows": [
+        [
+          "J",
+          "ほぼ自立し、一人で外出できる"
+        ],
+        [
+          "A",
+          "屋内はおおむね自立、外出に介助"
+        ],
+        [
+          "B",
+          "屋内でも介助が要り、座ることは可能"
+        ],
+        [
+          "C",
+          "一日中ベッドで過ごす"
+        ]
+      ],
+      "caption": "介助で車椅子に移れ、座って過ごせるのはB"
     }
   ]
 }

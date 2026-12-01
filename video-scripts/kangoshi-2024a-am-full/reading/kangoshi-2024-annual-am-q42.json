@@ -115,21 +115,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。検査の12時間前から禁食とするという選択肢です。",
+      "say": "正解は2番。胃の中を空にするため、この設問では検査の12時間前から食事を止めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "上部消化管内視鏡検査では、胃の中を空にしておくため、検査前日の夕食後から、検査のおよそ12時間前から、禁食とします。正答は2です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -137,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、緩下薬を内服するのは下部消化管、大腸、内視鏡検査の前処置です。",
+      "say": "1番は、前夜に下剤を飲む準備です。主に大腸の中をきれいにして見る検査で使います。胃などを調べる検査で一般に必要な準備ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,10 +134,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、検査前に食べない時間を設ける方法です。食べ物が残ると胃などの内側が見にくく、吐いたものが気道に入る危険もあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、上部消化管内視鏡検査は、胃の形に沿ってスコープを挿入しやすい左側臥位で行います。",
+      "say": "3番は、右側を下にする姿勢です。口から上部消化管を調べる通常の検査は、左側を下にして行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、咽頭麻酔の効果が残っている間は誤嚥のおそれがあるため、終了後しばらく、1時間程度、は飲食を控えます。",
+      "say": "4番は、すぐに飲んだり食べたりできるとしています。のどの麻酔が残っていると、うまく飲み込めません。飲食の再開は指示と麻酔の回復を確認します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "上部消化管内視鏡検査では、胃の中を空にしておくため、検査前日の夕食後から、検査のおよそ12時間前から、禁食とします。",
+      "say": "検査前は胃を空にし、終わったらのどの状態を確認してから飲食を再開します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,15 +181,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "検査前日の就寝前に緩下薬を内服する。",
-      "error_span": "検査前日の就寝前に緩下薬を内服する。",
-      "reason_mode": "brief",
+      "judgement_span": "就寝前に緩下薬を内服",
+      "error_span": "就寝前に緩下薬を内服",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "検査の12時間前から禁食とする。",
+      "judgement_span": "12時間前から禁食",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -197,17 +197,17 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "検査時の体位は右側臥位とする。",
-      "error_span": "検査時の体位は右側臥位とする。",
-      "reason_mode": "brief",
+      "judgement_span": "右側臥位",
+      "error_span": "右側臥位",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "終了直後から飲食は可能である。",
-      "error_span": "終了直後から飲食は可能である。",
-      "reason_mode": "brief",
+      "judgement_span": "終了直後から飲食は可能",
+      "error_span": "終了直後から飲食は可能",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -215,6 +215,28 @@
     {
       "claim": "上部消化管内視鏡検査では、胃の中を空にしておくため、検査前日の夕食後から、検査のおよそ12時間前から、禁食とします。正答は2です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "timeline",
+      "title": "上部消化管内視鏡の前後",
+      "rows": [
+        [
+          "検査前",
+          "この設問では12時間前から禁食"
+        ],
+        [
+          "検査中",
+          "通常は左側を下にする"
+        ],
+        [
+          "検査後",
+          "のどの麻酔の回復と飲食の指示を確認"
+        ]
+      ],
+      "caption": "検査前と検査後で飲食の確認が必要"
     }
   ]
 }

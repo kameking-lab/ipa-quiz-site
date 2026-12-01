@@ -129,7 +129,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。特発性血小板減少性紫斑病、ITPです。",
+      "say": "正解は5番。免疫が自分の血小板を攻撃する病気は、細胞を標的とする2型に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,21 +137,10 @@
       "choice_label": "5"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[5]",
-      "say": "Ⅱ型アレルギー、細胞傷害型、は、細胞表面の抗原に抗体が結合して細胞が傷害される。特発性血小板減少性紫斑病は血小板に対する自己抗体により血小板が破壊されるⅡ型の代表例です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "5"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、糸球体腎炎は主に免疫複合体が関与するⅢ型で、本問の正答ではありません。",
+      "say": "1番は、腎臓で血液をこす部分の炎症です。原因はさまざまで、免疫の反応物が沈着する型もあります。病名だけで2型とは決められません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +151,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、関節リウマチは主にⅢ型・Ⅳ型の機序が関与する。",
+      "say": "2番は、免疫が関節などに炎症を起こす病気です。さまざまな免疫の仕組みが関係し、特定の細胞を攻撃する代表例としては5番を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +162,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アトピー性皮膚炎はⅠ型を中心に、Ⅳ型も関与する。",
+      "say": "3番は、かゆみのある湿疹が続く病気です。皮膚の守る力や免疫反応が関わり、血小板を抗体で壊す反応とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +173,7 @@
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、アレルギー性結膜炎はⅠ型アレルギーです。",
+      "say": "4番は、花粉などで目の表面がかゆくなる病気です。典型的には、すぐ反応が起こる1型のアレルギーです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,10 +181,21 @@
       "choice_label": "4"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、血を止める血小板が減る病気です。自分の血小板に抗体が付き、壊されやすくなります。細胞を攻撃する2型の反応に当たります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "特発性血小板減少性紫斑病は血小板に対する自己抗体により血小板が破壊されるⅡ型の代表例です。",
+      "say": "2型は、抗体が細胞などの表面にある目印を標的にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "糸球体腎炎",
       "error_span": "糸球体腎炎",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "関節リウマチ",
       "error_span": "関節リウマチ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "アトピー性皮膚炎",
       "error_span": "アトピー性皮膚炎",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -232,13 +232,13 @@
       "verdict": "incorrect",
       "judgement_span": "アレルギー性結膜炎",
       "error_span": "アレルギー性結膜炎",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "特発性血小板減少性紫斑病〈ITP〉",
+      "judgement_span": "特発性血小板減少性紫斑病",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -248,6 +248,28 @@
     {
       "claim": "Ⅱ型アレルギー、細胞傷害型、は、細胞表面の抗原に抗体が結合して細胞が傷害される。特発性血小板減少性紫斑病は血小板に対する自己抗体により血小板が破壊されるⅡ型の代表例です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "10-reason",
+      "kind": "steps",
+      "title": "血小板を標的にする2型の反応",
+      "rows": [
+        [
+          "標的",
+          "血小板の表面"
+        ],
+        [
+          "免疫の反応",
+          "抗体が付いた血小板が壊されやすくなる"
+        ],
+        [
+          "結果",
+          "血小板が減る"
+        ]
+      ],
+      "caption": "細胞の表面に抗体が付く"
     }
   ]
 }

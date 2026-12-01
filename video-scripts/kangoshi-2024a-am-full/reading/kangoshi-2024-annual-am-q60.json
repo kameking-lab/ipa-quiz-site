@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。要介護高齢者の長期療養・生活施設であるという選択肢です。",
+      "say": "正解は3番。介護医療院は、介護が必要な人が長期の医療を受けながら暮らす施設です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,21 +124,10 @@
       "choice_label": "3"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "介護医療院は2018年度に介護保険法上の介護保険施設として創設された。日常的な医学管理や看取り・ターミナルケアなどの医療機能と、生活施設としての機能をあわせ持つ。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、介護医療院は健康保険法ではなく介護保険法に基づいて設置される介護保険施設です。開設には都道府県知事の許可が必要です。",
+      "say": "1番は、健康保険の法律で設置するという説明です。介護医療院は、介護保険法に基づく介護保険施設です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +138,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、入所対象は長期療養が必要な要介護者、要介護1以上、である。入所を原則要介護3以上としているのは介護老人福祉施設、特別養護老人ホーム、である。",
+      "say": "2番は、要介護3以上だけが入れるという説明です。介護医療院では、長期の療養を必要とする要介護1以上の人が対象になり得ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,10 +146,21 @@
       "choice_label": "2"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、長期の治療や手当と、毎日の暮らしの両方を支えるという説明です。日常の医療管理を受けながら生活を続けられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、看護職員の配置基準は入所者6人に対して1人以上で、100人当たりでは約17人となる。100人当たり3人という基準は誤りである。",
+      "say": "4番は、入所者100人に対して看護職員3人としています。看護職員の基準は入所者6人に対しておおむね一人以上で、この数より多く必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "日常的な医学管理や看取り・ターミナルケアなどの医療機能と、生活施設としての機能をあわせ持つ。",
+      "say": "介護医療院は、介護保険の施設であり、長期療養する場と生活の場を兼ねます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,23 +182,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "健康保険法に基づき設置される。",
-      "error_span": "健康保険法に基づき設置される。",
+      "judgement_span": "健康保険法に基づき設置",
+      "error_span": "健康保険法に基づき設置",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "入所対象者は要介護3以上である。",
-      "error_span": "入所対象者は要介護3以上である。",
+      "judgement_span": "要介護3以上",
+      "error_span": "要介護3以上",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "要介護高齢者の長期療養・生活施設である。",
+      "judgement_span": "長期療養・生活施設",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -206,8 +206,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "看護職員数は入所者100 人当たり3人である。",
-      "error_span": "看護職員数は入所者100 人当たり3人である。",
+      "judgement_span": "入所者100 人当たり3人",
+      "error_span": "入所者100 人当たり3人",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -216,6 +216,28 @@
     {
       "claim": "介護医療院は2018年度に介護保険法上の介護保険施設として創設された。日常的な医学管理や看取り・ターミナルケアなどの医療機能と、生活施設としての機能をあわせ持つ。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "介護医療院の役割と基準",
+      "rows": [
+        [
+          "設置根拠",
+          "介護保険法"
+        ],
+        [
+          "対象",
+          "長期療養が必要な要介護者"
+        ],
+        [
+          "看護職員",
+          "入所者6人に1人以上が配置の基準"
+        ]
+      ],
+      "caption": "長期の医療と暮らしを支える"
     }
   ]
 }

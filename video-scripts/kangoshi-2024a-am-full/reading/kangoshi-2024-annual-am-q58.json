@@ -115,21 +115,10 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。看護小規模多機能型居宅介護です。",
+      "say": "正解は2番。看護小規模多機能型居宅介護は、通い、訪問、泊まりに、看護を組み合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
-      ],
-      "choice_label": "2"
-    },
-    {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[2]",
-      "say": "地域密着型サービスのうち、「通い」「訪問、介護・看護、」「泊まり」を1つの事業所で一体的に提供し、医療ニーズの高い要介護者に対応するのは看護小規模多機能型居宅介護、旧称、複合型サービス、である。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
       ],
       "choice_label": "2"
     },
@@ -137,7 +126,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、短期入所療養介護、医療型ショートステイ、は、地域密着型ではなく居宅サービスに分類される。介護老人保健施設などへの短期間の「泊まり」に限られる。",
+      "say": "1番は、医療の支援がある施設に短い間泊まるサービスです。通いや自宅への訪問も一体で組み合わせる制度ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,10 +134,21 @@
       "choice_label": "1"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、自宅で暮らし続けるため、通い、泊まり、自宅への訪問を必要に応じて組み合わせます。訪問看護も加わるので、医療の支援が必要な人に適しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、定員29人以下の介護付き有料老人ホームなどに入居する人へ介護を提供する居住系サービスです。通い・訪問・泊まりを組み合わせる形態ではありません。",
+      "say": "3番は、地域の対象施設に入居する人が、そこで介護を受けます。自宅を生活の場とし、通う日や泊まる日を組み合わせる制度とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、認知症の人が少人数で共同生活しながら介護を受ける居住系サービスです。医療ニーズへの対応や通い・訪問の組み合わせを目的としていない。",
+      "say": "4番は、認知症の人が支援を受けながら少人数で一緒に暮らします。訪問などを組み合わせて自宅での暮らしを続ける制度ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "地域密着型サービスのうち、「通い」「訪問、介護・看護、」「泊まり」を1つの事業所で一体的に提供し、医療ニーズの高い要介護者に対応するのは看護小規模多機能型居宅介護、旧称、複合型サービス、である。",
+      "say": "自宅を拠点に三つの利用方法を組み合わせ、医療が必要な人に看護を加えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,8 +205,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "認知症対応型共同生活介護〈グループホーム〉",
-      "error_span": "認知症対応型共同生活介護〈グループホーム〉",
+      "judgement_span": "認知症対応型共同生活介護",
+      "error_span": "認知症対応型共同生活介護",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
@@ -215,6 +215,28 @@
     {
       "claim": "地域密着型サービスのうち、「通い」「訪問、介護・看護、」「泊まり」を1つの事業所で一体的に提供し、医療ニーズの高い要介護者に対応するのは看護小規模多機能型居宅介護、旧称、複合型サービス、である。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "13-summary",
+      "kind": "table",
+      "title": "看護小規模多機能型居宅介護",
+      "rows": [
+        [
+          "通い",
+          "施設に通って支援を受ける"
+        ],
+        [
+          "訪問",
+          "介護や看護を自宅で受ける"
+        ],
+        [
+          "泊まり",
+          "必要に応じて短く宿泊する"
+        ]
+      ],
+      "caption": "自宅を拠点に、看護も組み合わせる"
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。「少しずつ歩けるようになってきていますよ」です。",
+      "say": "正解は3番。実際に歩けるようになった変化を伝え、自信につなげます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,21 +138,10 @@
       "choice_label": "3"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "転倒への恐怖と自信低下を訴える患者に、できている変化を伝えて自己効力感を高める声かけが最も適切。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、本人の不安に応えず、負担を増やす。",
+      "say": "1番は、歩く練習の回数を増やす提案です。本人が話したのはまた転ぶ怖さです。その不安を聞かずに負担を増やす対応は、今の声かけとして合いません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、栄養は大切だが、現在の訴えへの返答ではありません。",
+      "say": "2番は、骨に関わる栄養を取るように伝えます。今は歩く自信がないと話しています。食事の話では、練習で見られた回復を伝えられません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,10 +160,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、本人が少しずつできるようになった点を伝えます。杖で歩く練習で実際に得た変化なので、自分にもできると感じる手掛かりになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、本人の希望を聞かず退院先を決めつけている。",
+      "say": "4番は、看護師が退院先を施設に決めようとします。本人は自宅に帰りたいと考えています。今は本人が怖いと感じる理由と、できていることを一緒に整理します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "転倒への恐怖と自信低下を訴える患者に、できている変化を伝えて自己効力感を高める声かけが最も適切。",
+      "say": "不安を受け止め、具体的にできるようになったことを言葉にして返します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,23 +196,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "｢リハビリテーションの回数をもっと増やしましょう｣",
-      "error_span": "｢リハビリテーションの回数をもっと増やしましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "回数をもっと増やしましょう",
+      "error_span": "回数をもっと増やしましょう",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "｢カルシウムを多く含んだ食品を摂りましょう｣",
-      "error_span": "｢カルシウムを多く含んだ食品を摂りましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "カルシウムを多く含んだ食品",
+      "error_span": "カルシウムを多く含んだ食品",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "｢少しずつ歩けるようになってきていますよ｣",
+      "judgement_span": "少しずつ歩けるようになって",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -220,9 +220,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "｢退院先は介護老人保健施設にしましょう｣",
-      "error_span": "｢退院先は介護老人保健施設にしましょう｣",
-      "reason_mode": "brief",
+      "judgement_span": "介護老人保健施設にしましょう",
+      "error_span": "介護老人保健施設にしましょう",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -231,5 +231,6 @@
       "claim": "転倒への恐怖と自信低下を訴える患者に、できている変化を伝えて自己効力感を高める声かけが最も適切。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
     }
-  ]
+  ],
+  "visuals": []
 }

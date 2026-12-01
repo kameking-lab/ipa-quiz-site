@@ -130,7 +130,7 @@
       "id": "09-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。バイタルサインは正常であるという選択肢です。",
+      "say": "正解は3番。この赤ちゃんの体温、呼吸数、心拍数は新生児の通常の範囲です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,21 +138,10 @@
       "choice_label": "3"
     },
     {
-      "id": "10-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "出生時3200グラムから日齢4の3100グラムへの減少は100グラム、3.125パーセント。体温37.1 度、呼吸数48スラッシュ分、心拍数130スラッシュ分は新生児の通常の範囲内で、公式正答は3、ウ。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、在胎39週5日・日齢4の経皮ビリルビン10.0ミリグラム毎デシリットル、約171 ミューmolスラッシュL、は、満期産児の96時間以降の光線療法目安、血清ビリルビン350 ミューmolスラッシュL超、より低い。治療判断は在胎週数・出生後時間・危険因子と必要時の血清値で行うため、この値を直ちに「光線療法が必要」とはしない。",
+      "say": "1番は、黄疸の目安となる経皮ビリルビンが10.0で、すぐ光の治療が必要としています。治療は在胎週数や生後の時間、必要に応じて血液の値で判断します。この値だけで治療が必要とはいえません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +152,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、3200ハイフン3100、 割る 3200 かける 100 イコール 3.125パーセントの減少。生後早期の体重減少として、10パーセント超の著しい減少には当たらない。",
+      "say": "2番は、生まれた直後に普通に減る範囲を超えたとしています。出生時3,200グラムから3,100グラムになり、減ったのは100グラムです。出生時の約3.1パーセントで、著しい減少ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,10 +160,21 @@
       "choice_label": "2"
     },
     {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、体温37.1度、呼吸が毎分48回、心拍が毎分130回です。いずれも、新生児で普通に見られる値の範囲にあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、日齢4の排尿9回スラッシュ日は、少ない排尿回数ではありません。",
+      "say": "4番は、一日の排尿9回を少ないとしています。日齢4でこの回数は少なくありません。おしっこが出ていることは、哺乳の状態を見る手掛かりにもなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "14-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "経皮ビリルビン値10.0ミリグラム毎デシリットルだけで光線療法が必要とはいえず、排尿9回スラッシュ日も少なくない。",
+      "say": "体温、呼吸、心拍を確認し、体重の減り方は生まれたときから何パーセントかを計算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,23 +196,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "経皮ビリルビン値は光線療法が必要な値である。",
-      "error_span": "経皮ビリルビン値は光線療法が必要な値である。",
+      "judgement_span": "光線療法が必要な値",
+      "error_span": "光線療法が必要な値",
       "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "生理的体重減少の範囲を超えている。",
-      "error_span": "生理的体重減少の範囲を超えている。",
+      "judgement_span": "生理的体重減少の範囲を超えて",
+      "error_span": "生理的体重減少の範囲を超えて",
       "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "バイタルサインは正常である。",
+      "judgement_span": "バイタルサインは正常",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -220,9 +220,9 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "排尿回数が少ない。",
-      "error_span": "排尿回数が少ない。",
-      "reason_mode": "brief",
+      "judgement_span": "排尿回数が少ない",
+      "error_span": "排尿回数が少ない",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     }
   ],
@@ -282,6 +282,46 @@
     {
       "claim": "出生時3200グラムから日齢4の3100グラムへの減少は100グラム、3.125パーセント。体温37.1 度、呼吸数48スラッシュ分、心拍数130スラッシュ分は新生児の通常の範囲内で、公式正答は3、ウ。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12-reason",
+        "10-reason"
+      ],
+      "kind": "calc",
+      "title": "日齢4の体重と測定値",
+      "rows": [
+        [
+          "減った重さ",
+          "3,200gから3,100gを引く、100g"
+        ],
+        [
+          "体重減少率",
+          "100g÷3,200g×100、約3.1%"
+        ],
+        [
+          "バイタルサイン",
+          "37.1℃、呼吸48回/分、心拍130回/分"
+        ]
+      ],
+      "caption": "体重は約3.1%減、体温・呼吸・心拍は正常範囲",
+      "pinned_numbers": [
+        [
+          "出生時の体重",
+          "3,200g"
+        ],
+        [
+          "日齢4の体重",
+          "3,100g"
+        ],
+        [
+          "排尿",
+          "9回/日"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

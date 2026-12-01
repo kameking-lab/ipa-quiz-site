@@ -137,7 +137,7 @@
       "id": "10-reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。脊髄です。",
+      "say": "正解は3番。Aが示す神経管から、脊髄ができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,21 +145,10 @@
       "choice_label": "3"
     },
     {
-      "id": "11-reason",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "エーは外胚葉がくぼんで閉じてできた神経管です。神経管から中枢神経系の脳と脊髄が分化します。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "3"
-    },
-    {
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、気管は内胚葉に由来する前腸から分化します。",
+      "say": "1番は、空気が肺へ向かう気管です。気道の内側は主に内胚葉という内側の層から発生します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +159,7 @@
       "id": "13-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、食道は内胚葉に由来する前腸から分化します。",
+      "say": "2番は、食べ物を胃へ運ぶ食道です。食道の内側は主に内胚葉から作られます。神経管とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,10 +167,21 @@
       "choice_label": "2"
     },
     {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、背骨の中を通る脊髄です。背側の外胚葉が折れ曲がって神経管ができ、その体の尾に近い側が脊髄になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
       "id": "14-reason",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、大動脈は中胚葉から分化します。",
+      "say": "4番は、心臓から全身へ血を送る太い血管です。血管は主に中胚葉から作られ、神経管からはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "15-summary",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "外胚葉からできた神経管は、脳と脊髄のもとです。",
+      "say": "神経管からは脳や脊髄ができ、気管や食道の内側は内胚葉からできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "気管",
       "error_span": "気管",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "食道",
       "error_span": "食道",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "13-reason"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "大動脈",
       "error_span": "大動脈",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "14-reason"
     }
   ],
@@ -245,5 +245,30 @@
       "claim": "エーは外胚葉がくぼんで閉じてできた神経管です。神経管から中枢神経系の脳と脊髄が分化します。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "15-summary",
+      "kind": "compare",
+      "title": "胚子の組織からできる器官",
+      "rows": [
+        [
+          "神経管",
+          "脳と脊髄"
+        ],
+        [
+          "内胚葉",
+          "気管や食道の内側"
+        ],
+        [
+          "中胚葉",
+          "血管など"
+        ]
+      ],
+      "caption": "Aの神経管からは脊髄ができる"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kangoshi/2024-annual/q30-figure.png"
   ]
 }

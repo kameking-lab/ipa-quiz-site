@@ -114,7 +114,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。灰白です。",
+      "say": "正解は4番。胆汁が腸に届かなくなると、便は灰色がかった白になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,21 +122,10 @@
       "choice_label": "4"
     },
     {
-      "id": "09-reason",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "閉塞性黄疸では胆汁が腸管に流れなくなり、便の色のもとになるステルコビリンがつくられないため、灰白色の便になります。正答は4です。",
-      "transform_codes": [
-        "oral_syntax",
-        "format"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、赤い便、血便、は、大腸など下部消化管からの出血でみられます。",
+      "say": "1番は赤い便です。赤い血が混ざると便が赤くなることがあります。胆汁が腸に流れないことで生じる色とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、黄色の便は、胆汁色素が腸管に届いている状態でみられ、閉塞性黄疸の特徴ではありません。",
+      "say": "2番は黄色い便です。閉塞性黄疸では、胆汁に由来する色のもとが腸に届きません。そのため黄色よりも、白に近い色になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +147,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、黒色、タール、便は、胃や十二指腸など上部消化管からの出血でみられます。",
+      "say": "3番は黒い便です。胃などで出た血液が消化され、黒くなることがあります。胆汁の通り道が詰まった場合の変化とは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,10 +155,21 @@
       "choice_label": "3"
     },
     {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は灰色がかった白です。胆汁が腸に流れず、便を茶色くする色素が少なくなるため、この色になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
       "id": "13-summary",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "閉塞性黄疸では胆汁が腸管に流れなくなり、便の色のもとになるステルコビリンがつくられないため、灰白色の便になります。",
+      "say": "胆汁の通り道が詰まると、便の色のもとが減って白っぽくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "赤",
       "error_span": "赤",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "黄",
       "error_span": "黄",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "黒",
       "error_span": "黒",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     },
     {
@@ -214,6 +214,28 @@
     {
       "claim": "閉塞性黄疸では胆汁が腸管に流れなくなり、便の色のもとになるステルコビリンがつくられないため、灰白色の便になります。正答は4です。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp250428-03_04_05.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "閉塞性黄疸で便が白くなるまで",
+      "rows": [
+        [
+          "胆管が閉塞",
+          "胆汁の通り道が詰まる"
+        ],
+        [
+          "腸",
+          "胆汁由来の色素が減る"
+        ],
+        [
+          "便",
+          "灰白色になる"
+        ]
+      ],
+      "caption": "胆汁が腸に届かないと便に色が付かない"
     }
   ]
 }
