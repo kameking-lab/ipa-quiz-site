@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ガンマです。",
+      "say": "正解は4番。アメリシウム241の厚さ計では、ガンマ線を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アメリシウム241の厚さ計では低エネルギーのガンマ線を利用します。",
+      "say": "4番のガンマ線です。この核種はアルファ壊変します。その後に娘の核から出る透過性のある光を厚さ計に利用します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アルファ線はエー、エムの壊変で生じるが透過型厚さ計の利用放射線とは異なる。",
+      "say": "1番のアルファ線は壊変で出る粒ですが、物質を通り抜けにくく、ここで使う線とは違います。",
       "transform_codes": [
         "formula",
         "label"
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。の147乗ピー、エムのベータマイナス線を透過型厚さ計に用いる。",
+      "say": "2番のベータマイナス線は表のプロメチウム147の厚さ計に当てはまります。",
       "transform_codes": [
         "formula",
         "label",
@@ -218,7 +218,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。この3核種はベータプラス線源ではありません。",
+      "say": "3番のベータプラス線は陽電子の流れで、このガンマ線は電気を持たない光です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。特性エックス線は原子の電子殻遷移に伴う。本表ではの147乗ピー、エムはベータマイナス線、アメリシウム241はガンマ線を用います。",
+      "say": "5番の特性エックス線は原子の電子の状態が変わるときの光です。表の正答は核からの光です。",
       "transform_codes": [
         "formula",
         "label",
@@ -242,7 +242,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。この表の線源は中性子厚さ計ではありません。",
+      "say": "6番の中性子は核を作る粒子です。この厚さ計では光の透過を捉えます。",
       "transform_codes": [
         "label"
       ],
@@ -252,7 +252,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "空欄イーは、ガンマです。",
+      "say": "同じ線源でも、親の壊変の形式と、測定で利用する放射線の種類を分けて答えます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "α",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -303,7 +303,7 @@
       "verdict": "incorrect",
       "judgement_span": "中性子",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s19"
     }
   ],
@@ -407,6 +407,31 @@
       "literal": "Am",
       "meaning": "英字・変数",
       "reading": "エー、エム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "Am-241の壊変と厚さ測定",
+      "rows": [
+        [
+          "親の壊変",
+          "α壊変"
+        ],
+        [
+          "厚さ測定に利用",
+          "娘の核から出るγ線"
+        ]
+      ]
     }
   ]
 }

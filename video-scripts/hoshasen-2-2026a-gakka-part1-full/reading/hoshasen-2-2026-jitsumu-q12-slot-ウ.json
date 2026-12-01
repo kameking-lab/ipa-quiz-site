@@ -678,7 +678,7 @@
       "id": "s56",
       "role": "reveal",
       "source_ref": "choices[9]",
-      "say": "正解は9番。7.6かける10の1乗です。",
+      "say": "正解は9番。40時間の線量は、選択肢で76マイクロシーベルトです。",
       "transform_codes": [
         "formula",
         "label"
@@ -689,7 +689,7 @@
       "id": "s57",
       "role": "reason",
       "source_ref": "choices[9]",
-      "say": "使用時40時間で1.86かける40イコール74.4マイクロシーベルト、選択肢では7.6かける10の1乗が最近値。",
+      "say": "9番は「7.6かける10の1乗」でした。9番の76です。使用時の線量率は、丸める前の値で1.86マイクロシーベルト毎時です。1週間に40時間使う条件を掛けると74.4マイクロシーベルトとなり、この値に最も近い選択肢は76です。",
       "transform_codes": [
         "format",
         "formula",
@@ -701,7 +701,7 @@
       "id": "s58",
       "role": "summary",
       "source_ref": "choices[9]",
-      "say": "空欄ウは、7.6かける10の1乗です。",
+      "say": "毎時の値をそのまま週の限度と比べず、使用時間を掛けて単位をそろえます。",
       "transform_codes": [],
       "choice_label": "9"
     }
@@ -963,29 +963,36 @@
       "reading": "イコール"
     }
   ],
-  "imageUrls": [
-    "https://www.kakomon-ai.jp/images/questions/batch1/533fe7036d6e9676c4a6e8fcaf8ec2f400a476c2e263e1d0174d63098dab8741.png"
-  ],
   "visuals": [
     {
-      "after_segment": "s57",
+      "after_segment": [
+        "s57",
+        "s58"
+      ],
       "kind": "calc",
-      "title": "線量率を1週間の評価時間に換算",
+      "title": "常時立ち入る場所の1週間の線量",
       "rows": [
         [
-          "40時間分の線量",
-          "1.86 × 40 ＝ 74.4 μSv"
+          "使用時の線量率",
+          "1.86 μSv/h"
         ],
         [
-          "最も近い選択肢",
-          "7.6 × 10¹ μSv"
+          "40時間分",
+          "1.86 × 40 = 74.4 μSv"
+        ],
+        [
+          "選択肢",
+          "最も近い76 μSv"
         ]
       ],
-      "progressive": true,
       "pinned_numbers": [
-        "使用時の線量率1.86 μSv/h",
-        "1週間の使用時間40 h"
-      ]
+        "使用時1.86 μSv/h",
+        "1週間当たり40 h"
+      ],
+      "progressive": true
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/batch1/533fe7036d6e9676c4a6e8fcaf8ec2f400a476c2e263e1d0174d63098dab8741.png"
   ]
 }

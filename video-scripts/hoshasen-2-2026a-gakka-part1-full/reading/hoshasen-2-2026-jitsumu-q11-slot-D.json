@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ベータマイナスです。",
+      "say": "正解は2番。プロメチウム147の厚さ計に使われるのは、ベータマイナス線です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "の147乗ピー、エムを透過型厚さ計で利用する放射線はベータマイナス線です。",
+      "say": "2番のベータマイナス線です。核から出た電子のうち、測る物を通り抜けた分を数えます。同じ材質なら厚くなるほど透過する電子が減り、厚さの違いが分かります。",
       "transform_codes": [
         "formula",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アルファ線はエー、エムの壊変で生じるが透過型厚さ計の利用放射線とは異なる。",
+      "say": "1番のアルファ線は物質中で止まりやすく、この欄のプロメチウム147から出る線ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。この3核種はベータプラス線源ではありません。",
+      "say": "3番のベータプラス線は陽電子です。プロメチウム147が放つ電子は負の電気を持ちます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディーはの147乗ピー、エムの利用放射線を問うため、ガンマ線ではなくベータマイナス線を選ぶ。",
+      "say": "4番のガンマ線は表にもありますが、プロメチウム147の欄で使う線は電子です。",
       "transform_codes": [
         "formula",
         "label",
@@ -229,7 +229,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。特性エックス線は原子の電子殻遷移に伴う。本表ではの147乗ピー、エムはベータマイナス線、アメリシウム241はガンマ線を用います。",
+      "say": "5番の特性エックス線は電子殻のエネルギー差で生じる光です。ここで計測する電子とは別です。",
       "transform_codes": [
         "formula",
         "label",
@@ -242,7 +242,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "6番。この表の線源は中性子厚さ計ではありません。",
+      "say": "6番の中性子線は、中性子そのものが飛ぶ線です。この厚さ計は電子の透過を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -252,7 +252,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "空欄ディーは、ベータマイナスです。",
+      "say": "壊変で出る電子を直接使い、測定物を通過した数の減り方から厚さを読みます。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "α",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -279,7 +279,7 @@
       "verdict": "incorrect",
       "judgement_span": "β⁺",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -287,7 +287,7 @@
       "verdict": "incorrect",
       "judgement_span": "γ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -303,7 +303,7 @@
       "verdict": "incorrect",
       "judgement_span": "中性子",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s19"
     }
   ],
@@ -412,6 +412,31 @@
       "literal": "D",
       "meaning": "英字・変数",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "Pm-147を用いた透過型厚さ計",
+      "rows": [
+        [
+          "利用する放射線",
+          "β⁻線：電子"
+        ],
+        [
+          "同じ材質で厚さが増す",
+          "透過する電子は減る"
+        ]
+      ]
     }
   ]
 }

@@ -678,7 +678,7 @@
       "id": "s56",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。5.2かける10のマイナス2乗です。",
+      "say": "正解は5番。事業所の境界での使用時線量は、1時間当たり約0.052マイクロシーベルトです。",
       "transform_codes": [
         "formula",
         "label"
@@ -689,7 +689,7 @@
       "id": "s57",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「5.2かける10のマイナス2乗」でした。事業所境界の使用時は0.31かける1000かける0.15割る30の2乗イコール0.05167マイクロシーベルト毎時間。",
+      "say": "5番は「5.2かける10のマイナス2乗」でした。5番の0.052です。使用時に放射線が通るコンクリートの透過率は0.15です。実効線量率定数と1000メガベクレルにこの値を掛けます。事業所の境界までの最短距離30メートルを2乗して900で割ると、約0.05167マイクロシーベルト毎時です。",
       "transform_codes": [
         "format",
         "formula",
@@ -701,7 +701,7 @@
       "id": "s58",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "空欄カは、5.2かける10のマイナス2乗です。",
+      "say": "管理区域の境界からさらに外にある事業所の境界を評価するので、距離を5メートルから30メートルに置き換えます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -983,34 +983,36 @@
       "reading": "割る"
     }
   ],
-  "imageUrls": [
-    "https://www.kakomon-ai.jp/images/questions/batch1/533fe7036d6e9676c4a6e8fcaf8ec2f400a476c2e263e1d0174d63098dab8741.png"
-  ],
   "visuals": [
     {
-      "after_segment": "s57",
+      "after_segment": [
+        "s57",
+        "s58"
+      ],
       "kind": "calc",
-      "title": "使用時の事業所境界の線量率",
+      "title": "使用時の事業所境界線量",
       "rows": [
         [
-          "距離と壁の影響を反映",
+          "線量率",
           "0.31 × 1,000 × 0.15 ÷ 30²"
         ],
         [
           "計算値",
-          "約5.17 × 10⁻² μSv/h"
+          "0.05167 μSv/h"
         ],
         [
-          "最も近い選択肢",
-          "5.2 × 10⁻² μSv/h"
+          "選択肢",
+          "約5.2 × 10⁻² μSv/h"
         ]
       ],
-      "progressive": true,
       "pinned_numbers": [
-        "定数0.31 μSv·m²/(MBq·h)",
-        "放射能1,000 MBq・最短距離30 m",
-        "コンクリートの透過率0.15"
-      ]
+        "最短距離30 m",
+        "コンクリート透過率0.15"
+      ],
+      "progressive": true
     }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/batch1/533fe7036d6e9676c4a6e8fcaf8ec2f400a476c2e263e1d0174d63098dab8741.png"
   ]
 }
