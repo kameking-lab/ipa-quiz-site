@@ -1,0 +1,184 @@
+{
+  "question_id": "bousui-urethane2-2025-early-gakka-b-004",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E3%82%B4%E3%83%A0%E7%B3%BB%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E3%82%B4%E3%83%A0%E7%B3%BB%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "建築基準法関係法令によれば、不燃材料に含まれないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "モルタル"
+      },
+      {
+        "label_official": "ロ",
+        "text": "アルミニウム"
+      },
+      {
+        "label_official": "ハ",
+        "text": "木毛セメント板"
+      },
+      {
+        "label_official": "ニ",
+        "text": "陶磁器質タイル"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "建築基準法関係法令によれば、不燃材料に含まれないものはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。不燃材料の区分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令によれば、不燃材料に含まれないものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。モルタル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。アルミニウム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。木毛セメント板。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。陶磁器質タイル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法関係法令によれば、不燃材料に含まれないものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。木毛セメント板です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "モルタル、アルミニウム、陶磁器質タイルは、不燃材料の指定に含まれます。木毛セメント板は、問われた不燃材料の区分に含まれません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "セメントを含む板でも、材料の区分は個別に確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "モルタル",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "アルミニウム",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "木毛セメント板",
+      "error_span": "木毛セメント板",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "陶磁器質タイル",
+      "error_span": "",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s09"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "不燃材料の区分の判断に関係する法令",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}

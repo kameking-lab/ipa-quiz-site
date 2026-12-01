@@ -1,0 +1,245 @@
+{
+  "question_id": "bousui-urethane2-2025-early-gakka-b-022",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E3%82%B4%E3%83%A0%E7%B3%BB%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E3%82%B4%E3%83%A0%E7%B3%BB%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる数値として、適切なものはどれか。",
+    "conditions": [
+      "ウレタンゴム系塗膜防水工事において、立上りに硬化物比重が1.2のウレタンゴム系塗膜防水材を使用して厚さ2mmの防水層を施工する場合、1m²当たりの防水材の使用量は、( )kgである。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "2.0"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2.4"
+      },
+      {
+        "label_official": "ハ",
+        "text": "2.6"
+      },
+      {
+        "label_official": "ニ",
+        "text": "2.8"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "空欄に入る数値として、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。立上りの防水材使用量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる数値として、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ウレタンゴム系塗膜防水工事において、立上りに硬化物比重がいちてんにのウレタンゴム系塗膜防水材を使用して厚さ2ミリメートルの防水層を施工する場合、1平方メートル当たりの防水材の使用量は、空欄キログラムである。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。にてんれい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。にてんよん。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。にてんろく。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。にてんはち。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る数値として、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。にてんよんキログラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "1平方メートルに厚さ2ミリメートルで塗ると、体積はれいてんれいれいに立方メートル、つまり2リットルです。1リットル当たりいちてんにキログラムなので、2にいちてんにを掛けると、にてんよんキログラムです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "choices[ロ]",
+      "say": "面積と厚さで体積を求め、密度を掛けて質量に換算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2.0",
+      "error_span": "2.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "2.4",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "2.6",
+      "error_span": "2.6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "2.8",
+      "error_span": "2.8",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値に付く単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m²",
+      "meaning": "数値に付く単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "数値に付く単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "1.2",
+      "meaning": "小数の値",
+      "reading": "いちてんに"
+    },
+    {
+      "literal": "2.0",
+      "meaning": "小数の値",
+      "reading": "にてんれい"
+    },
+    {
+      "literal": "2.4",
+      "meaning": "小数の値",
+      "reading": "にてんよん"
+    },
+    {
+      "literal": "2.6",
+      "meaning": "小数の値",
+      "reading": "にてんろく"
+    },
+    {
+      "literal": "2.8",
+      "meaning": "小数の値",
+      "reading": "にてんはち"
+    }
+  ]
+}

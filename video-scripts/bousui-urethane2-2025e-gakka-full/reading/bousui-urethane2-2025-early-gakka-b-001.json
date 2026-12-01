@@ -1,0 +1,237 @@
+{
+  "question_id": "bousui-urethane2-2025-early-gakka-b-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E3%82%B4%E3%83%A0%E7%B3%BB%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88%E3%82%A6%E3%83%AC%E3%82%BF%E3%83%B3%E3%82%B4%E3%83%A0%E7%B3%BB%E5%A1%97%E8%86%9C%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の( )内に当てはまる語句として、適切なものはどれか。",
+    "conditions": [
+      "SRC造は、( )の略称である。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "木造"
+      },
+      {
+        "label_official": "ロ",
+        "text": "鉄骨造"
+      },
+      {
+        "label_official": "ハ",
+        "text": "鉄筋コンクリート造"
+      },
+      {
+        "label_official": "ニ",
+        "text": "鉄骨鉄筋コンクリート造"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "空欄に入る語句として、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。建物の構造の略称。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる語句として、適切なものはどれか。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エス・アール・シー造は、空欄の略称である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。木造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。鉄骨造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。鉄筋コンクリート造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。鉄骨鉄筋コンクリート造。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る語句として、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。鉄骨鉄筋コンクリート造です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "鉄骨と鉄筋コンクリートを組み合わせた構造をエス・アール・シー造という。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、鉄骨造はエス造です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、鉄筋コンクリート造はアール・シー造です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[ニ]",
+      "say": "エス・アール・シー造には、鉄骨と鉄筋コンクリートの両方が含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "木造",
+      "error_span": "木造",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造",
+      "error_span": "鉄骨造",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造",
+      "error_span": "鉄筋コンクリート造",
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "鉄骨鉄筋コンクリート造",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "穴埋めの空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "SRC",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "エス・アール・シー"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "エス"
+    },
+    {
+      "literal": "RC",
+      "meaning": "英字による略称・規格・記号",
+      "reading": "アール・シー"
+    }
+  ]
+}
