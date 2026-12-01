@@ -23,7 +23,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。電機子電圧を変える制御と、界磁磁束を弱める制御を区別する。",
+    "explanation": "他励電動機では、磁界を作る界磁巻線と、回転する電機子を別々の電源で動かします。磁束は界磁電流で決まり、磁束を一定にすると回す力であるトルクは電機子電流に比例します。電機子抵抗の電圧降下を無視すると回転速度は電機子電圧に比例し、磁束に反比例します。このため電圧を一定にしたまま界磁電流を弱めると回転数が上昇します。四つの語がそろう原本の(1)が正解です。(2)は界磁と電機子の電流を、(3)(5)は界磁電流と電機子電圧を、(4)は電機子の電流と電圧を取り違えています。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=4",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -66,7 +66,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。拘束試験で得た電機子抵抗を用い、無負荷の誘導起電力から負荷時の抵抗降下を引く。",
+    "explanation": "軸を固定すると回転による電圧が生じません。端子に3 Vを加えて1 Aが流れたことから、電機子巻線の抵抗は3÷1＝3 Ωです。定格回転時に内部で生じる電圧は開放時の測定から15 Vです。定格電流1 Aを取り出すと巻線で3×1＝3 V下がり、端子は12 Vになります。内部で生む15×1＝15 Wのうち端子から出るのは12×1＝12 Wなので、効率は12÷15×100＝80％、原本の(3)です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=6",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -107,7 +107,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。無負荷試験、拘束試験、巻線抵抗の測定で、それぞれ求められる回路定数を分けて考える。",
+    "explanation": "誘導電動機の等価回路は、電動機の働きを抵抗やコイルで表したものです。(1)(2)は停止中に直流で一次巻線の抵抗を測り、測った値を基準温度に換算する方法です。(3)は定格電圧・定格周波数で負荷をつながずに運転する無負荷試験です。(5)の励磁回路は無負荷試験、巻線の漏れリアクタンスや二次抵抗は拘束試験から推定できます。回転子を止めると巻線に大きな電流が流れやすくなるため、拘束試験は定格周波数の低い電圧から調整して定格電流を流します。定格一次電圧を加えるとした(4)が誤りです。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=7",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -148,7 +148,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。極の回転に伴う磁束の変化を追い、巻数・周波数・磁束が起電力にどう関わるかを確認する。",
+    "explanation": "磁極の間隔をτとすると、N極とS極の1組が通る距離は2τです。毎秒f周期なら周速は2τfなので、導体1本の起電力の最大値は2τf×Bₘ×lです。正弦波の1極分の磁束を求めるために使う磁束密度は1極内の平均値で、最大値の2/π倍です。導体1本の実効値が2.22fΦで、1巻には直列に働く導体が2本あるため、N巻では4.44fΦNとなります。短節巻と分布巻の両方の影響は巻線係数k_wで補正します。(1)は1本分の係数、(2)(4)は周速と平均値、(5)は平均値と実効値を取り違えており、原本の(3)です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=8",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -191,7 +191,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。電流が端子電圧と同相になる力率1の条件で、同期リアクタンスの電圧降下をベクトルとして扱う。",
+    "explanation": "力率1では、端子の相電圧Vと電流Iが同じタイミングで変わります。コイルに相当する同期リアクタンスでの電圧降下は8×10＝80 Vで、電流に対して90°進みます。内部の誘導起電力は、端子電圧200 Vからこの直角方向の80 Vを引いたベクトルです。長さは直角三角形で√(200²＋80²)≒215 Vとなるので原本の(4)です。120 Vや280 Vは、90°ずれた二つの電圧を同じ向きの数として引いたり足したりした値です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=10",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -232,7 +232,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "（ア） 逆になる　（イ） 大きく　（ウ） 高速　（エ） ユニバーサルモータ"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。直巻構造では電圧の極性が変わると磁束と電機子電流がともに反転するため、トルクの向きは変わらない。",
+    "explanation": "交流整流子モータでは、磁界を作る界磁巻線と回転する電機子が直列です。電源の極性が変わると、磁束と電機子電流の向きが一緒に逆になります。二つを掛けたトルクの向きは変わらないので、交流でも同じ向きに回り続けます。始動トルクが大きく、高速で回るため電動ドリルなどに使われます。交流・直流の両方で使える小容量のものがユニバーサルモータです。低速とする(1)、向きが変わらないとする(2)(3)、始動トルクが小さいとする(4)は条件に合わず、原本の(5)です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=11",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -267,7 +267,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。曲線の交点から速度が少しずれたとき、電動機トルクと負荷トルクの差が速度を元へ戻すかを確認する。",
+    "explanation": "電動機が負荷より強いトルクを出せば加速し、負荷の方が強ければ減速するので、両者が等しい点が運転点です。速度が少し増すと電動機側が弱くなり、少し下がると電動機側が強くなる交点なら、元に戻るので安定します。定トルク負荷と二つの交点があるときは、最大トルクを過ぎた高速側が安定で、低速側はずれを広げるため不安定です。加速時と減速時で安定な交点が変わるとした(4)が誤りです。(2)(3)(5)では運転点の付近で負荷のトルクが増え、電動機が出せるトルクが減る組合せです。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=12",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -308,7 +308,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "イ",
-    "explanation": "公式正答は (2)。巻線の配置、鉄心の材質、冷却器の構造が、損失や絶縁にどう関係するかを区別する。",
+    "explanation": "変圧器の鉄心では、何度も磁化するヒステリシス損と、鉄心の中を誘導電流が回る渦電流損を減らす必要があります。けい素を含む電磁鋼板は磁化の性質などを改善し、鋼板を一枚ずつ絶縁して積む構造は渦電流が何枚もの板をまたいで流れるのを抑えます。絶縁皮膜をヒステリシス損の低減用とした(2)が誤りです。(1)は巻線の材料・形状、(3)(4)は冷却・絶縁、(5)は油の膨張で湿った空気が入り油が劣化するのを抑える装置の説明です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=13",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -349,7 +349,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "840.0"
     },
     "answer": "イ",
-    "explanation": "公式正答は (2)。二次側と三次側で、有効電力と無効電力をそれぞれ合計してから一次側の量を求める。",
+    "explanation": "8,000 kVAは電圧と電流の大きさから求める皮相電力です。二次負荷が実際に消費する有効電力は8,000×0.8＝6,400 kWです。残りの遅れ無効電力は8,000×√(1−0.8²)＝4,800 kvarです。三次側のコンデンサが同じ4,800 kvarの進み無効電力を出すため、一次側から見ると相殺されます。一次側の皮相電力は6,400 kVAとなり、三相の式から電流は6,400÷(√3×66)≒56.0 Aです。原本の(2)で、(3)の約70 Aは二次負荷の8,000 kVAだけを使った場合です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=14",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -384,7 +384,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "イ",
-    "explanation": "公式正答は (2)。ゲート駆動方式が似ていても、導通時の電圧降下やスイッチング時の特性が異なる。",
+    "explanation": "IGBTとパワーMOSFETはともに、絶縁されたゲートに加える電圧でオン・オフを制御します。パワーMOSFETは主に一種類の電荷の担い手で動くユニポーラ形です。電荷がたまり切るのが遅れるバイポーラ形に比べて、高速で切り替えやすい特徴があります。電流駆動形で蓄積による損失が大きいとした(2)が誤りです。(1)はIGBTの制御、(3)はオン時の抵抗の比較、(4)は両方式を組み合わせたIGBTの特徴、(5)はSiCを使うと高い電圧に耐えつつオン抵抗を下げられる利点です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=15",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -425,7 +425,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "343"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。回転数を角速度に換算し、回転エネルギー½Jω²の減少分を2秒で割る。",
+    "explanation": "はずみ車は回転する物体に運動エネルギーを蓄えます。慣性モーメントJは回転の変わりにくさで、角速度ωでのエネルギーはJω²/2です。1回転は2π rad、1分は60秒なので、角速度は初めが1,500×2π/60＝50π rad/s、終わりが1,000×2π/60＝100π/3 rad/sです。減ったエネルギーは50×{(50π)²−(100π/3)²}/2≒343,000 Jです。2秒で割ると約171 kWになり、原本の(3)です。(5)の343は減ったエネルギーをkJで表した数です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=16",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -460,7 +460,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。床面積に目標照度を掛け、光源1個の光束に照明率と保守率を掛けた値で割る。",
+    "explanation": "照度1 lxは、1 m²につき1 lmの光が届くことを表します。床面積は15×10＝150 m²で、平均500 lxに必要な光は500×150＝75,000 lmです。光源1個の2,400 lmのうち、床面に届く割合60％と、使用中に残る明るさの割合70％を掛けると、見込める光は2,400×0.60×0.70＝1,008 lmです。75,000÷1,008≒74.4個となり、目標以上にするには切り上げて75個なので原本の(3)です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=17",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -501,7 +501,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "（ア） 温度差 θ　（イ） 熱流 Φ　（ウ） ［K/W］　（エ） ［J/W］"
     },
     "answer": "イ",
-    "explanation": "公式正答は (2)。電位差には温度差、電流には熱流、電気抵抗には熱抵抗が対応する。",
+    "explanation": "電圧の差で電流が流れるのと同じように、温度差があると熱が高温側から低温側へ流れます。電圧に対応する量は温度差[K]、電流に対応する量は1秒当たりに流れる熱量、すなわち熱流[W]です。電気抵抗が電圧÷電流であるように、熱抵抗は温度差÷熱流で単位はK/Wです。熱容量は温度を1 K上げるための熱量なのでJ/Kです。すべてそろう原本の(2)が正解です。(1)(4)は電圧と電流の対応が逆で、(3)(5)は熱抵抗か熱容量の単位が違います。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=18",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -536,7 +536,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。Xが1となる行を取り出し、その条件を積項で表して論理和を取る。",
+    "explanation": "真理値表は、入力の組合せごとに出力が0か1かを並べた表です。Cが1の4行ではAとBに関係なくXは1です。Cが0の4行ではAとBがともに1のときだけXが1です。したがって「AとBが両方1、またはCが1」で、論理式はA・B＋C、原本の(5)です。(1)はA・Bがともに0でCが1の行、(2)は入力がすべて0の行、(3)はAだけ1の行、(4)はBだけ1の行で表と一致しません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=19",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -577,7 +577,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。同期速度は120f÷極数で求め、滑りを使って実際の回転速度と区別する。",
+    "explanation": "誘導電動機の滑りsは、回転磁界と回転子の速さの差を、回転磁界の速さで割った値です。二次入力P₂のうち滑りに当たるsP₂は回転子の巻線や導体の損失となり、残りの(1−s)P₂が機械出力です。設問の計算では機械損を考えず定格出力45 kWを使うので、P₂＝45÷(1−0.02)＝45÷0.98≒45.92 kWです。これに最も近い46 kWは原本の(4)です。45 kWは損失を引いた後の値です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=20",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -621,7 +621,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。定格点の出力と、その出力に対応する角速度・トルクを照合する。",
+    "explanation": "出力は軸を回す力であるトルクと、回転の速さの積です。同じトルクなら出力の比は回転速度の比になります。4極の回転磁界は60 Hzで120×60÷4＝1,800 min⁻¹、50 Hzで1,500 min⁻¹です。回転子は滑りを引いて、それぞれ1,800×0.98＝1,764 min⁻¹と1,500×0.95＝1,425 min⁻¹です。出力は45×1,425÷1,764≒36.35 kWで、原本の(1)の36 kWが最も近い値です。周波数の比だけで求めると、滑りが増えた分を含められません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=20",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -665,7 +665,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。各スイッチの状態と負荷電流の向きから、出力端子の電位を追う。",
+    "explanation": "図2では、前半にS₁とS₄がオンとなり、負荷に＋Eが加わります。後半はS₂とS₃がオンとなり、同じ負荷に逆向きの−Eが加わります。実効値は、各時刻の電圧を二乗し、1周期で平均して平方根を取った値です。前半も後半も二乗するとE²なので、平均の平方根はEです。原本の(4)で、単純に平均した0 Vや、正弦波に使う係数では求められません。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=22",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -709,7 +709,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ア",
-    "explanation": "公式正答は (1)。インバータの通電経路をたどり、各区間で直流側へ流れる電流の向きを確認する。",
+    "explanation": "コイルには電流の急な変化を妨げる性質があります。前半に負荷電圧が＋Eになると、負荷電流は初めの負の値から連続して増え、後半の−Eでは正の値から連続して減ります。したがって負荷電流は図の(ア)です。直流側から見ると、前半は負荷電流と同じ向き、後半はスイッチの組が変わって逆向きです。切換え直後に負となって電源へエネルギーを戻し、その後は正に増える波形が(エ)です。原本の(1)が一致します。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=22",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -753,7 +753,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。折れ点の前後で片対数グラフの傾きがどう変化するかを確認する。",
+    "explanation": "ボード線図は、周波数を変えたときに入力が何倍になって出るかを示す図です。低周波での40 dBを倍率に直すと10^(40/20)＝100です。角周波数2 rad/sで折れ、その先で周波数が10倍になるごとに20 dB下がるため、分母は一次の1＋jω/2です。よって100/(1＋j0.5ω)の原本の(5)です。(1)(2)は低周波の倍率が40で、(3)は折れ点が1 rad/s、(4)は折れ点が200 rad/sになってしまいます。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=24",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -797,7 +797,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "エ",
-    "explanation": "公式正答は (4)。ゲインをデシベルに換算し、折れ点から周波数が変化したときの差を求める。",
+    "explanation": "積分器を通った直後の信号をXとします。原本の(4)では、入力Rから折り返した2Xを引いて積分器に入れるので、X＝(R−2X)/(jω)です。整理するとX/R＝1/(2＋jω)で、その後に200倍するため、C/R＝200/(2＋jω)＝100/(1＋j0.5ω)です。低周波で100倍、折れ点2 rad/sと図に一致します。(1)は倍率40、(2)(3)は折れ点が1、200 rad/s、(5)は倍率400で折れ点0.5 rad/sです。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=24",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -841,7 +841,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "オ",
-    "explanation": "公式正答は (5)。降順に並べるには、比較した値のうち大きい方が前へ移る条件を読む。",
+    "explanation": "降順とは、大きい値を前から並べる順番です。i番目の値a[i]より後ろのj番目の値a[j]が大きい、つまりa[i]＜a[j]のときに交換します。まず古いa[i]を一時変数mに保存し、a[i]へa[j]を入れ、最後にa[j]へmを入れると二つの値が失われずに入れ替わります。この順は原本の(5)です。(1)(2)は大小の条件が逆で、(3)(4)は先にa[j]を上書きしてしまいます。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=26",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
@@ -885,7 +885,7 @@ export const DENKEN3_2020_KIKAI_QUESTIONS: Question[] = [
       "オ": "原本の選択肢 (5)"
     },
     "answer": "ウ",
-    "explanation": "公式正答は (3)。繰返しごとに比較する範囲と、添字が最後まで進む条件を確かめる。",
+    "explanation": "Xは値を比べるたびに通るのではなく、前の値より後ろの値が大きく、交換するときだけ通ります。初めは[3, 1, 2, 5, 4]です。i＝1では5を先頭に置く1回、i＝2では1を2、3、4と交換する3回、i＝3では1を2、3と交換する2回、i＝4では1を2と交換する1回です。合計1＋3＋2＋1＝7回なので原本の(3)です。10回は交換をしない場合も含めた比較の回数です。",
     "explanationCoverage": "official-summary",
     "sourcePdfUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_q03.pdf#page=26",
     "sourceAnswerUrl": "https://www.shiken.or.jp/chief/upload/20200913_ch_third_a01.pdf",
