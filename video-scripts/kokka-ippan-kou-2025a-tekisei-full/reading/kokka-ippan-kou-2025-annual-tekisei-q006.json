@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2です。",
+      "say": "正解は4番。7掛ける3から19を引くと2です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "手引の丸5によると、アは掛ける、イは引くです。まず7掛ける3で21。次に21引く19で2です。",
+      "say": "条件は丸5で、7ア3イ19です。アは掛ける、イは引くに置き換えます。引き算より先に、7掛ける3を計算して21を出します。その21から19を引くと、差は2です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "かけ算とわり算を足し算と引き算より先に行い、優先順位が同じなら左から計算します。",
+      "say": "3と19の差を取る前に、7と3の積を出します。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -303,6 +303,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "21から19を引く",
+      "rows": [
+        [
+          "アとイ",
+          "ア ×、イ －"
+        ],
+        [
+          "先に計算",
+          "7 × 3 ＝ 21"
+        ],
+        [
+          "続けて計算",
+          "21 － 19 ＝ 2"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ⑤",
+        "7×3－19"
+      ]
     }
   ]
 }

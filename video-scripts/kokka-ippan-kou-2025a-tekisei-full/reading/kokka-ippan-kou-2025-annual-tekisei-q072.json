@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。小文字のイーです。",
+      "say": "正解は4番。くらもとの32歳は小文字のイーです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "くらもとの最初の文字、くはか行です。分類表エーではローマ数字の2に当たります。32は、分類表ビーの1から34までの範囲に入ります。この範囲でローマ数字の2に対応するのは小文字のイーです。",
+      "say": "「く」はか行なので、待合室の分類はローマ数字の2です。32歳は34を超えず、1から34歳の行に入ります。そこでローマ数字の2の列を読むと、小文字のイーです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "名前の頭文字で分類表ビーの列を決め、年齢が入る範囲で行を決めます。",
+      "say": "32歳は35歳からの行に移らないので、ローマ数字の2の記号はイーです。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "a",
-      "error_span": "a",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "b",
-      "error_span": "b",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "c",
-      "error_span": "c",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -228,7 +228,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "f",
-      "error_span": "f",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -350,6 +350,27 @@
       "literal": "|",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "32歳は34歳以下",
+      "rows": [
+        [
+          "名前の先頭",
+          "くはか行、分類はⅡ"
+        ],
+        [
+          "年齢",
+          "32は1～34の範囲"
+        ],
+        [
+          "Ⅱと1～34の交点",
+          "e"
+        ]
+      ]
     }
   ]
 }

@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。5です。",
+      "say": "正解は5番。22を11で割ってから3を足すと5です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "手引の丸2によると、アは足す、イは割るです。まず22割る11で2。次に3足す2で5です。",
+      "say": "丸2で、式の数字は3、22、11です。アは足す、イは割るです。足し算の前に、右側の22割る11を計算します。答えの2に左の3を足して5です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "かけ算とわり算を足し算と引き算より先に行い、優先順位が同じなら左から計算します。",
+      "say": "右の割り算が先なので、足す相手は22ではなく2です。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -303,6 +303,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "22÷11を先に計算",
+      "rows": [
+        [
+          "アとイ",
+          "ア ＋、イ ÷"
+        ],
+        [
+          "先に計算",
+          "22 ÷ 11 ＝ 2"
+        ],
+        [
+          "続けて計算",
+          "3 ＋ 2 ＝ 5"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ②",
+        "3＋22÷11"
+      ]
     }
   ]
 }

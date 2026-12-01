@@ -161,7 +161,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。丸4です。",
+      "say": "正解は2番。あまのの通園10分に対応するのは丸4です。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "あまのの最初の文字、あはあ行です。分類表エーでは冬期に当たります。10は、分類表ビーの1から22までの範囲に入ります。この範囲で冬期に対応するのは丸4です。",
+      "say": "「あ」はあ行に入り、分類は冬期です。10分は1から22分までの短い時間の行です。この範囲と冬期の列が交わると、丸4です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -179,7 +179,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "名前の頭文字で分類表ビーの列を決め、通園時間、分、が入る範囲で行を決めます。",
+      "say": "10分の行を選んでも4つの候補があるので、最後に冬期の列を選びます。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "②",
-      "error_span": "②",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "⑥",
-      "error_span": "⑥",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "⑩",
-      "error_span": "⑩",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -231,7 +231,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "⑪",
-      "error_span": "⑪",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -343,6 +343,27 @@
       "literal": "|",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "10分の冬期は④",
+      "rows": [
+        [
+          "名前の先頭",
+          "あはあ行、分類は冬期"
+        ],
+        [
+          "通園時間（分）",
+          "10は1～22の範囲"
+        ],
+        [
+          "冬期と1～22の交点",
+          "④"
+        ]
+      ]
     }
   ]
 }

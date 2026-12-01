@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エルです。",
+      "say": "正解は5番。くりはらの509番地はエルです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "くりはらの最初の文字、くはか行です。分類表エーでは青に当たります。509は、分類表ビーの346から512までの範囲に入ります。この範囲で青に対応するのはエルです。",
+      "say": "最初の「く」はか行なので青です。509番地は、上限が512の行に収まります。346から512までの行の青はエルです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "名前の頭文字で分類表ビーの列を決め、番地が入る範囲で行を決めます。",
+      "say": "509は512以下なので、346から512までの青の記号を選べます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "H",
-      "error_span": "H",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "I",
-      "error_span": "I",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "J",
-      "error_span": "J",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "K",
-      "error_span": "K",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -320,6 +320,27 @@
       "literal": "|",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "509番地と512の上限",
+      "rows": [
+        [
+          "名前の先頭",
+          "くはか行、分類は青"
+        ],
+        [
+          "番地",
+          "509は346～512の範囲"
+        ],
+        [
+          "青と346～512の交点",
+          "L"
+        ]
+      ]
     }
   ]
 }

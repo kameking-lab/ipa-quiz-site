@@ -161,7 +161,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。丸7です。",
+      "say": "正解は3番。すずきの通園56分は丸7です。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "すずきの最初の文字、すはさ行です。分類表エーでは夏期に当たります。56は、分類表ビーの45から60までの範囲に入ります。この範囲で夏期に対応するのは丸7です。",
+      "say": "「す」はさ行なので夏期です。56分が含まれる行は45から60分です。この行を夏期の列までたどると、丸7が対応します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -179,7 +179,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "名前の頭文字で分類表ビーの列を決め、通園時間、分、が入る範囲で行を決めます。",
+      "say": "さ行が夏期に入るので、56分の行の夏期を探します。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "⑤",
-      "error_span": "⑤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "⑥",
-      "error_span": "⑥",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "⑧",
-      "error_span": "⑧",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -231,7 +231,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "⑨",
-      "error_span": "⑨",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -343,6 +343,27 @@
       "literal": "|",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "56分とさ行の分類",
+      "rows": [
+        [
+          "名前の先頭",
+          "すはさ行、分類は夏期"
+        ],
+        [
+          "通園時間（分）",
+          "56は45～60の範囲"
+        ],
+        [
+          "夏期と45～60の交点",
+          "⑦"
+        ]
+      ]
     }
   ]
 }

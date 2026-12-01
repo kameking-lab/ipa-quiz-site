@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。9です。",
+      "say": "正解は5番。掛け算を先にすると9です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "手引の丸3によると、アは足す、イは掛けるです。まず4掛ける2で8。次に1足す8で9です。",
+      "say": "条件は丸3で、数字は1、4、2の順です。アは足す、イは掛けるです。かっこがないので、真ん中から後ろの4掛ける2を先にします。8が出たら、先頭の1を足して9です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "かけ算とわり算を足し算と引き算より先に行い、優先順位が同じなら左から計算します。",
+      "say": "式の左に足し算があっても、右の掛け算が先です。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -303,6 +303,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "1に掛け算の結果を足す",
+      "rows": [
+        [
+          "アとイ",
+          "ア ＋、イ ×"
+        ],
+        [
+          "先に計算",
+          "4 × 2 ＝ 8"
+        ],
+        [
+          "続けて計算",
+          "1 ＋ 8 ＝ 9"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ③",
+        "1＋4×2"
+      ]
     }
   ]
 }

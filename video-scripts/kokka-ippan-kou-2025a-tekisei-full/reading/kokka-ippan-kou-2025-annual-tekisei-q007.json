@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。9です。",
+      "say": "正解は5番。割った結果に3を掛けると9です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "手引の丸1によると、アは割る、イは掛けるです。まず18割る6で3。次に3掛ける3で9です。",
+      "say": "条件は丸1、数字の並びは18、6、3です。アに割る、イに掛けるを入れます。どちらも優先順位が同じです。左から18を6で割り、出てきた3に右端の3を掛ければ9です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "かけ算とわり算を足し算と引き算より先に行い、優先順位が同じなら左から計算します。",
+      "say": "6と3を先に掛けず、左の18を6で割ります。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -303,6 +303,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "18を6で割ってから3倍",
+      "rows": [
+        [
+          "アとイ",
+          "ア ÷、イ ×"
+        ],
+        [
+          "先に計算",
+          "18 ÷ 6 ＝ 3"
+        ],
+        [
+          "続けて計算",
+          "3 × 3 ＝ 9"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ①",
+        "18÷6×3"
+      ]
     }
   ]
 }

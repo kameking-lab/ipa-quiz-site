@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。4です。",
+      "say": "正解は4番。違う小文字を同じ位置ごとに数えると4か所です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1行2列は、正本が小文字のピー、副本が小文字のエフ。2行1列は、正本が小文字のエル、副本が小文字のシー。2行4列は、正本が小文字のビー、副本が小文字のユー。3行2列は、正本が小文字のティー、副本が小文字のケー。異なるのは、全部で4か所です。",
+      "say": "小文字が3行4列あります。1行目は2列目がピーからエフ、2行目は1列目がエルからシー、4列目がビーからユーです。3行目は2列目がティーからケーです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "上と下は2列目が違い、真ん中は両端が違うので4か所です。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -183,7 +183,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -213,7 +213,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -305,6 +305,36 @@
       "literal": "k",
       "reading": "ケー",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "上下の2列目と中段の両端",
+      "rows": [
+        [
+          "1行目",
+          "2列 p → f"
+        ],
+        [
+          "2行目",
+          "1列 l → c、4列 b → u"
+        ],
+        [
+          "3行目",
+          "2列 t → k"
+        ],
+        [
+          "違いの合計",
+          "1 + 2 + 1 ＝ 4か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }

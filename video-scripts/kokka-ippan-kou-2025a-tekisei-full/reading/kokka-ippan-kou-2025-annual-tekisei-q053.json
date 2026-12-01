@@ -143,7 +143,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。5です。",
+      "say": "正解は1番。ひらがなが異なるのは5か所です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1行1列は、正本がか、副本がも。1行2列は、正本がひ、副本がら。2行1列は、正本がゆ、副本がさ。2行4列は、正本がて、副本がち。3行4列は、正本がほ、副本がむ。異なるのは、全部で5か所です。",
+      "say": "条件はひらがなが3行4列です。1行目の先頭2つは「か」が「も」、「ひ」が「ら」です。2行目では両端の「ゆ」が「さ」、「て」が「ち」です。3行目の最後は「ほ」から「む」に変わります。2足す2足す1で5です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "2行目は両端が離れていても、2か所として加えます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -191,7 +191,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -211,7 +211,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -228,6 +228,36 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "先頭2つ・両端・最後",
+      "rows": [
+        [
+          "1行目",
+          "1列 か → も、2列 ひ → ら"
+        ],
+        [
+          "2行目",
+          "1列 ゆ → さ、4列 て → ち"
+        ],
+        [
+          "3行目",
+          "4列 ほ → む"
+        ],
+        [
+          "違いの合計",
+          "2 + 2 + 1 ＝ 5か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }

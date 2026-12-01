@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。5です。",
+      "say": "正解は1番。式の値は5です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "手引の丸4によると、アは割る、イは引くです。かっこの中を先に計算します。4引く1で3。次に15割る3で5です。",
+      "say": "条件は丸4と、15ア、かっこの中が4イ1です。アは割る、イは引くに当たります。まず、かっこを1つの数にします。4から1を引くと3。15をその3で割ると5です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "かっこの中を先に計算します。",
+      "say": "この式で15を割る数は、かっこを計算した3です。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "9",
-      "error_span": "9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -313,6 +313,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "15をかっこの値で割る",
+      "rows": [
+        [
+          "アとイ",
+          "ア ÷、イ －"
+        ],
+        [
+          "先に計算",
+          "4 － 1 ＝ 3"
+        ],
+        [
+          "続けて計算",
+          "15 ÷ 3 ＝ 5"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ④",
+        "15÷（4－1）"
+      ]
     }
   ]
 }

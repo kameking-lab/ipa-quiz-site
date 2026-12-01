@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。7です。",
+      "say": "正解は2番。3掛ける5から8を引くと7です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "手引の丸5によると、アは掛ける、イは引くです。まず3掛ける5で15。次に15引く8で7です。",
+      "say": "丸5で、3ア5イ8です。アは掛け算、イは引き算です。掛け算が先なので、3を5倍して15にします。それから15と8の差を取り、7になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "かけ算とわり算を足し算と引き算より先に行い、優先順位が同じなら左から計算します。",
+      "say": "右端の8を引く相手は、掛け算でできた15です。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -303,6 +303,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "3を5倍して8を引く",
+      "rows": [
+        [
+          "アとイ",
+          "ア ×、イ －"
+        ],
+        [
+          "先に計算",
+          "3 × 5 ＝ 15"
+        ],
+        [
+          "続けて計算",
+          "15 － 8 ＝ 7"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ⑤",
+        "3×5－8"
+      ]
     }
   ]
 }

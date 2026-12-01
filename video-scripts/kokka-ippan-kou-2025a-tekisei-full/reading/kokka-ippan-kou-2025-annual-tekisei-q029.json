@@ -143,7 +143,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。5です。",
+      "say": "正解は5番。異なるマスは5つです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "2行3列は、正本がゼロ、副本が7。2行4列は、正本が6、副本が3。3行1列は、正本が6、副本が1。3行2列は、正本が1、副本が2。3行3列は、正本が3、副本が4。異なるのは、全部で5か所です。",
+      "say": "3行4列の数字表で、1行目はすべて一致しています。2行目は3列目のゼロが7、4列目の6が3です。3行目は最初から順に6が1、1が2、3が4です。ゼロと2と3を足して5になります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "一致した1行目はゼロと記録し、残り2行を数えます。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "9",
-      "error_span": "9",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -191,7 +191,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -278,6 +278,36 @@
       "literal": "7 ",
       "reading": "7、",
       "meaning": "表の項目区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "1行目は全て一致",
+      "rows": [
+        [
+          "1行目",
+          "全て一致"
+        ],
+        [
+          "2行目",
+          "3列 0 → 7、4列 6 → 3"
+        ],
+        [
+          "3行目",
+          "1列 6 → 1、2列 1 → 2、3列 3 → 4"
+        ],
+        [
+          "違いの合計",
+          "0 + 2 + 3 ＝ 5か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }

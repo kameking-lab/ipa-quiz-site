@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。4です。",
+      "say": "正解は3番。2にかっこの値を掛けた結果は4です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "手引の丸5によると、アは掛ける、イは引くです。かっこの中を先に計算します。8引く6で2。次に2掛ける2で4です。",
+      "say": "条件は丸5で、式は2ア、かっこの中が8イ6です。手引のアは掛ける、イは引くです。先に、かっこに入っている8から6を引くと2。外の2にも、この2を掛けて4になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "かっこの中を先に計算します。",
+      "say": "手引を当てはめたら、外の掛け算より先にかっこを計算します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -313,6 +313,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "2にかっこの値を掛ける",
+      "rows": [
+        [
+          "アとイ",
+          "ア ×、イ －"
+        ],
+        [
+          "先に計算",
+          "8 － 6 ＝ 2"
+        ],
+        [
+          "続けて計算",
+          "2 × 2 ＝ 4"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ⑤",
+        "2×（8－6）"
+      ]
     }
   ]
 }

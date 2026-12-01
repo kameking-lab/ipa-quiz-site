@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。6です。",
+      "say": "正解は3番。かっこで出る3を2倍し、6になります。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "手引の丸3によると、アは掛ける、イは引くです。かっこの中を先に計算します。42引く39で3。次に2掛ける3で6です。",
+      "say": "条件は丸3で、先頭の2と、かっこにある42と39です。アは掛ける、イは引くです。42から39を引いてかっこを先に3にします。外の2を3に掛けて6です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "かっこの中を先に計算します。",
+      "say": "2を掛ける相手は42と39を引き算した結果です。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -313,6 +313,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "42と39の差を2倍",
+      "rows": [
+        [
+          "アとイ",
+          "ア ×、イ －"
+        ],
+        [
+          "先に計算",
+          "42 － 39 ＝ 3"
+        ],
+        [
+          "続けて計算",
+          "2 × 3 ＝ 6"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ③",
+        "2×（42－39）"
+      ]
     }
   ]
 }

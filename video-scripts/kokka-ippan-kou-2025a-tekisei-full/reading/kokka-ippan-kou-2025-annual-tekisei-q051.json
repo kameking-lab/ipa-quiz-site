@@ -143,7 +143,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。4です。",
+      "say": "正解は4番。ひらがなの違う場所は4か所です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "1行1列は、正本がな、副本がの。2行2列は、正本がる、副本がか。2行3列は、正本がい、副本があ。3行4列は、正本がき、副本がと。異なるのは、全部で4か所です。",
+      "say": "正本と副本は両方3行4列です。1行目の最初は「な」から「の」です。2行目は2列目の「る」が「か」、3列目の「い」が「あ」になります。3行目の最後は「き」から「と」です。1と2と1を合わせます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "2行目は変化が2つ並ぶので、ひとまとめにせず2か所と数えます。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -191,7 +191,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -211,7 +211,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -228,6 +228,36 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "ひらがなの違いは1・2・1",
+      "rows": [
+        [
+          "1行目",
+          "1列 な → の"
+        ],
+        [
+          "2行目",
+          "2列 る → か、3列 い → あ"
+        ],
+        [
+          "3行目",
+          "4列 き → と"
+        ],
+        [
+          "違いの合計",
+          "1 + 2 + 1 ＝ 4か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }

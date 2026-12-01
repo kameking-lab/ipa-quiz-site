@@ -160,7 +160,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。コです。",
+      "say": "正解は5番。さとざきは背番号4で、ロッカーはコです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "さとざきの最初の文字、さはさ行です。分類表エーでは廊下側に当たります。4は、分類表ビーの1から35までの範囲に入ります。この範囲で廊下側に対応するのはコです。",
+      "say": "「さ」はさ行で、廊下側の列です。4は1から35までの行に入ります。その行の廊下側はコです。たとえば同じ行のケは壁側に当たるので、列の違いに注意します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "名前の頭文字で分類表ビーの列を決め、背番号が入る範囲で行を決めます。",
+      "say": "同じ背番号の範囲でも場所ごとに記号が違い、廊下側はコです。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア",
-      "error_span": "ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ウ",
-      "error_span": "ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "オ",
-      "error_span": "オ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "キ",
-      "error_span": "キ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -270,6 +270,27 @@
       "literal": "|",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "背番号4は廊下側のコ",
+      "rows": [
+        [
+          "名前の先頭",
+          "さはさ行、分類は廊下側"
+        ],
+        [
+          "背番号",
+          "4は1～35の範囲"
+        ],
+        [
+          "廊下側と1～35の交点",
+          "コ"
+        ]
+      ]
     }
   ]
 }

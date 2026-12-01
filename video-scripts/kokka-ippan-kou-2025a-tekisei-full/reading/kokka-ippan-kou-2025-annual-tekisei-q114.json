@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。7です。",
+      "say": "正解は5番。小文字が違う位置は7か所です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "1行1列は、正本が小文字のケー、副本が小文字のディー。1行3列は、正本が小文字のゼット、副本が小文字のユー。2行1列は、正本が小文字のエス、副本が小文字のエー。2行2列は、正本が小文字のティー、副本が小文字のジー。2行3列は、正本が小文字のエル、副本が小文字のアイ。3行2列は、正本が小文字のエヌ、副本が小文字のビー。3行4列は、正本が小文字のティー、副本が小文字のピー。異なるのは、全部で7か所です。",
+      "say": "3行4列で、1行目の1列目はケーがディー、3列目はゼットがユーです。2行目は初めからエスがエー、ティーがジー、エルがアイです。3行目は2列目のエヌがビー、4列目のティーがピーです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "2行目の3か所と、その上下の2か所ずつで7です。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -183,7 +183,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -310,6 +310,36 @@
       "literal": "p",
       "reading": "ピー",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "小文字の違いは2・3・2",
+      "rows": [
+        [
+          "1行目",
+          "1列 k → d、3列 z → u"
+        ],
+        [
+          "2行目",
+          "1列 s → a、2列 t → g、3列 l → i"
+        ],
+        [
+          "3行目",
+          "2列 n → b、4列 t → p"
+        ],
+        [
+          "違いの合計",
+          "2 + 3 + 2 ＝ 7か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }

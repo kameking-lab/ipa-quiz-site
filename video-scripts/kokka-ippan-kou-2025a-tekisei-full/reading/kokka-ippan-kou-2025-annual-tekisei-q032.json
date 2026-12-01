@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。7です。",
+      "say": "正解は4番。63をかっこの中の9で割ると7です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "手引の丸4によると、アは割る、イは足すです。かっこの中を先に計算します。4足す5で9。次に63割る9で7です。",
+      "say": "丸4で、63アの後に、かっこの中が4イ5です。アは割る、イは足すです。まずかっこを計算して4足す5は9。63を9で割って7です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "かっこの中を先に計算します。",
+      "say": "63を割る相手は4だけではなく、4と5の合計です。",
       "transform_codes": [],
       "choice_label": "4"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -313,6 +313,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "63を4と5の合計で割る",
+      "rows": [
+        [
+          "アとイ",
+          "ア ÷、イ ＋"
+        ],
+        [
+          "先に計算",
+          "4 ＋ 5 ＝ 9"
+        ],
+        [
+          "続けて計算",
+          "63 ÷ 9 ＝ 7"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ④",
+        "63÷（4＋5）"
+      ]
     }
   ]
 }

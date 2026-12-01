@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。8です。",
+      "say": "正解は5番。49割る7に1を足して8です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "手引の丸5によると、アは割る、イは足すです。まず49割る7で7。次に7足す1で8です。",
+      "say": "丸5で、数字は49、7、1です。アは割るで、イは足すです。まず49を7で割ります。結果は7です。その7に最後の1を足せば8です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "かけ算とわり算を足し算と引き算より先に行い、優先順位が同じなら左から計算します。",
+      "say": "49を7で割った値が、1を足す前の数です。",
       "transform_codes": [],
       "choice_label": "5"
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -303,6 +303,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "49÷7の後に1を足す",
+      "rows": [
+        [
+          "アとイ",
+          "ア ÷、イ ＋"
+        ],
+        [
+          "先に計算",
+          "49 ÷ 7 ＝ 7"
+        ],
+        [
+          "続けて計算",
+          "7 ＋ 1 ＝ 8"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ⑤",
+        "49÷7＋1"
+      ]
     }
   ]
 }

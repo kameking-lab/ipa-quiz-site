@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。9です。",
+      "say": "正解は1番。先に足してから引くと9です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "手引の丸3によると、アは足す、イは引くです。まず11足す5で16。次に16引く7で9です。",
+      "say": "丸3で、11ア5イ7です。アは足す、イは引くです。同じ優先順位の演算なので、左の11足す5から始めます。そこで出る16から7を引くと9です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "かけ算とわり算を足し算と引き算より先に行い、優先順位が同じなら左から計算します。",
+      "say": "11と5を合わせた16から、最後の7を引きます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -303,6 +303,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "16から7を引く",
+      "rows": [
+        [
+          "アとイ",
+          "ア ＋、イ －"
+        ],
+        [
+          "先に計算",
+          "11 ＋ 5 ＝ 16"
+        ],
+        [
+          "続けて計算",
+          "16 － 7 ＝ 9"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ③",
+        "11＋5－7"
+      ]
     }
   ]
 }

@@ -161,7 +161,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。丸9です。",
+      "say": "正解は4番。なかやまの通園23分には丸9が対応します。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "なかやまの最初の文字、なはな行です。分類表エーでは秋期に当たります。23は、分類表ビーの23から44までの範囲に入ります。この範囲で秋期に対応するのは丸9です。",
+      "say": "名前は「な」から始まるので、な行の秋期です。23分は22分までの行には入りません。23から44分までの行の最初の値に当たります。その範囲の秋期は丸9です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -179,7 +179,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "名前の頭文字で分類表ビーの列を決め、通園時間、分、が入る範囲で行を決めます。",
+      "say": "23分ちょうどは、23から44分の範囲に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "②",
-      "error_span": "②",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "④",
-      "error_span": "④",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "⑦",
-      "error_span": "⑦",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -231,7 +231,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "⑩",
-      "error_span": "⑩",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-13"
@@ -343,6 +343,27 @@
       "literal": "|",
       "reading": "、",
       "meaning": "記号の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-13",
+      "kind": "steps",
+      "title": "23分は次の範囲の下限",
+      "rows": [
+        [
+          "名前の先頭",
+          "なはな行、分類は秋期"
+        ],
+        [
+          "通園時間（分）",
+          "23は23～44の範囲"
+        ],
+        [
+          "秋期と23～44の交点",
+          "⑨"
+        ]
+      ]
     }
   ]
 }

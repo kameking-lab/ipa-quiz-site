@@ -143,7 +143,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3です。",
+      "say": "正解は3番。違いは3か所です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1行1列は、正本が3、副本がゼロ。2行3列は、正本が8、副本が4。2行4列は、正本が7、副本が6。異なるのは、全部で3か所です。",
+      "say": "条件は、正本と副本が3行で、どの行にも4つの数字があることです。1行目は1列目だけが3からゼロに変わります。2行目は3列目が8から4、4列目が7から6です。3行目は全部同じなので、1足す2足すゼロで3か所です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "3行目には違いがないので、最初の2行の違いを足します。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -171,7 +171,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -201,7 +201,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -211,7 +211,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -268,6 +268,36 @@
       "literal": "0 ",
       "reading": "0、",
       "meaning": "表の項目区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "違いは最初の2行",
+      "rows": [
+        [
+          "1行目",
+          "1列 3 → 0"
+        ],
+        [
+          "2行目",
+          "3列 8 → 4、4列 7 → 6"
+        ],
+        [
+          "3行目",
+          "全て一致"
+        ],
+        [
+          "違いの合計",
+          "1 + 2 + 0 ＝ 3か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }

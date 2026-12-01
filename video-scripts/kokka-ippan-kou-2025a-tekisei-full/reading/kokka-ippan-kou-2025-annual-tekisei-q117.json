@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。4です。",
+      "say": "正解は3番。異なる位置は上から1つ、1つ、2つで4か所です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1行3列は、正本がジー、副本がダブリュー。2行2列は、正本がケー、副本がディー。3行1列は、正本がエム、副本がエー。3行4列は、正本がエー、副本がブイ。異なるのは、全部で4か所です。",
+      "say": "3行4列の大文字を比べます。1行目の3列目はジーからダブリューです。2行目は2列目がケーからディーです。最後の行の両端はエムからエー、エーからブイになります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "3行目は両端が変わるので2か所です。",
       "transform_codes": [],
       "choice_label": "3"
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -183,7 +183,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "3",
-      "error_span": "3",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -213,7 +213,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -305,6 +305,36 @@
       "literal": "V",
       "reading": "ブイ",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "3行目の両端も数える",
+      "rows": [
+        [
+          "1行目",
+          "3列 G → W"
+        ],
+        [
+          "2行目",
+          "2列 K → D"
+        ],
+        [
+          "3行目",
+          "1列 M → A、4列 A → V"
+        ],
+        [
+          "違いの合計",
+          "1 + 1 + 2 ＝ 4か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }

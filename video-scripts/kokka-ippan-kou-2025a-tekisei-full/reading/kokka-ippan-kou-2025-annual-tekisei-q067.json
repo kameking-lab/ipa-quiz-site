@@ -148,7 +148,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。9です。",
+      "say": "正解は1番。26引く23の結果を3倍すると9です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "手引の丸1によると、アは引く、イは掛けるです。まず26引く23で3。次に3掛ける3で9です。",
+      "say": "丸1で、26と23がかっこの中、3が外にあります。手引ではアが引く、イが掛けるです。26引く23は3です。かっこの外の3をその値に掛けて9になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "かっこの中を先に計算します。",
+      "say": "かっこの内と外に出てくる3を掛け合わせます。",
       "transform_codes": [],
       "choice_label": "1"
     }
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "8",
-      "error_span": "8",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7",
-      "error_span": "7",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -206,7 +206,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -313,6 +313,32 @@
       "literal": "】",
       "reading": "、",
       "meaning": "引用・括弧の区切り"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "差の3に外の3を掛ける",
+      "rows": [
+        [
+          "アとイ",
+          "ア －、イ ×"
+        ],
+        [
+          "先に計算",
+          "26 － 23 ＝ 3"
+        ],
+        [
+          "続けて計算",
+          "3 × 3 ＝ 9"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "手引 ①",
+        "（26－23）×3"
+      ]
     }
   ]
 }

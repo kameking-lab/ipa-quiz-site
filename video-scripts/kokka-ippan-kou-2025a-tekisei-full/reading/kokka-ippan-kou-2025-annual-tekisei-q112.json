@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。3です。",
+      "say": "正解は2番。1行目は一致し、残る2行で3か所違います。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2行2列は、正本が小文字のジー、副本が小文字のダブリュー。2行3列は、正本が小文字のエヌ、副本が小文字のアール。3行4列は、正本が小文字のゼット、副本が小文字のエー。異なるのは、全部で3か所です。",
+      "say": "条件は小文字が3行4列です。2行目の中央はジーがダブリュー、エヌがアールです。3行目の最後はゼットがエーです。1行目には差がありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -163,7 +163,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "行と列をそろえて、同じ位置の文字や数字が異なる箇所だけを数えます。",
+      "say": "2行目の中央2つと、3行目の最後を足します。",
       "transform_codes": [],
       "choice_label": "2"
     }
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -193,7 +193,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -203,7 +203,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -213,7 +213,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "6",
-      "error_span": "6",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "reason-12"
@@ -300,6 +300,36 @@
       "literal": "a",
       "reading": "エー",
       "meaning": "アルファベットのラベルまたは変数"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "中段の中央と右下",
+      "rows": [
+        [
+          "1行目",
+          "全て一致"
+        ],
+        [
+          "2行目",
+          "2列 g → w、3列 n → r"
+        ],
+        [
+          "3行目",
+          "4列 z → a"
+        ],
+        [
+          "違いの合計",
+          "0 + 2 + 1 ＝ 3か所"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "正本 → 副本",
+        "3行 × 4列"
+      ]
     }
   ]
 }
