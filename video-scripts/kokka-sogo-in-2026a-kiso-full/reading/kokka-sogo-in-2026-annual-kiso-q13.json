@@ -192,7 +192,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。4番のボールをエーからシーに移すという選択肢です。",
+      "say": "正解は4番。10回目に4のボールを容器エーから容器シーへ移します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "最下段の4番をシーへ運ぶには、上の4球をいったんビーへまとめる。1番と二つの2番を一時容器へ4回で移し、3番を1回、その上へ同じ3球を4回で移すと計9回。10回目で4番をエーからシーへ移し、残り4球をビーからシーへ9回で移すと全19回になる。同じ2番同士は重ねられる点が通常の異なる大きさの円盤の問題と異なる。",
+      "say": "4番で動かす4の球は、最初の容器のいちばん下にあります。条件は、容器が3本、球が5個で、1回に1個です。同じ数字は重ねられます。まず上3個は、1をよけ、2を2個移して、その上に1を置けば、4回でよけられます。次に3をビーへ1回で動かし、よけた3個をその上へ4回で戻します。ここまでで最短9回です。10回目に空いたシーへ4を動かし、残りを同じように9回でビーからシーに移すと19回です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一番下の球を移す前に、上の球を一度ほかの容器にまとめます。",
+      "say": "いちばん下の球を移す前と後で、上に乗る球の移動をそれぞれ数えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "①のボールをＣからＡに移す。",
-      "error_span": "①のボールをＣからＡに移す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -233,7 +233,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "③のボールをＢからＣに移す。",
-      "error_span": "③のボールをＢからＣに移す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -241,7 +241,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "③のボールをＡからＢに移す。",
-      "error_span": "③のボールをＡからＢに移す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -257,7 +257,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "④のボールをＢからＡに移す。",
-      "error_span": "④のボールをＢからＡに移す。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     }
@@ -280,6 +280,42 @@
     {
       "claim": "図表の構成と発話内で用いる数値",
       "source": "https://www.jinji.go.jp/content/000018339.pdf#page=21"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kokka-sogo-dai/2026-kiso-q13.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "calc",
+      "title": "5個の球を19回で移す",
+      "rows": [
+        [
+          "上の3個（1・2・2）をよける",
+          "4回"
+        ],
+        [
+          "3の球をBへ、上の3個を重ねる",
+          "1 + 4 = 5回"
+        ],
+        [
+          "いちばん下の4の球",
+          "10回目にA → C"
+        ],
+        [
+          "BからCへ残りを移す",
+          "9回。合計19回"
+        ]
+      ],
+      "caption": "同じ数字の2の球は重ねられる",
+      "progressive": true,
+      "pinned_numbers": [
+        "容器 3本",
+        "球 5個",
+        "1回に1個",
+        "同じ数字の2の球 2個"
+      ]
     }
   ]
 }

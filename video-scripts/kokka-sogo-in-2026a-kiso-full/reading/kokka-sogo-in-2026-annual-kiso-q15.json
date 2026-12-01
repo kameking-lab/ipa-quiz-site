@@ -213,7 +213,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーはディーと一緒に勤務した日はなかったという選択肢です。",
+      "say": "正解は3番。ビーとディーの勤務日は、どの場合も重なりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーの連続3日を月から水、火から木、水から金に分けて条件を埋めると、勤務表は3通りに絞れる。対応するビーの勤務は順に水・木、水・木、火・水。ディーは順に月・火・金、月・火・金、月・木・金となります。どの表でもビーとディーの勤務日は重ならないので、選択肢3が確実にいえる。",
+      "say": "3番の、ビーとディーが同じ日にならないことを確かめます。エーが3日続けて働くので、月から水、火から木、水から金の3通りです。シーはエーがいない日だけ、イーは水と金だけです。水と金には3人、それ以外は2人になるように埋めます。エーが月から水か火から木なら、ビーは水と木、ディーは月、火、金です。エーが水から金なら、ビーは火と水、ディーは月、木、金です。どの組でも重なりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -234,7 +234,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エーが月・火・水に勤務する表も条件を満たすため、木曜勤務とは限らない。",
+      "say": "1番の木曜にエーが勤務するという条件は、エーが月から水まで働く場合に成り立ちません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -245,7 +245,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エーが月から水、ビーが水・木に勤務する表では、一緒になるのは水曜日だけ。",
+      "say": "2番はビーの2日ともエーと一緒としています。エーが月から水、ビーが水と木の場合、一緒なのは水曜だけです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -256,7 +256,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エーが月から水の表ではシーは木・金、ディーは月・火・金なので、重なるのは金曜日の1日だけ。",
+      "say": "4番のシーとディーが2日重なるという説明は、エーが月から水の例で崩れます。この例のシーは木と金、ディーは月、火、金です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。エーが水から金の表ではイーは水・金ともエーと一緒で、シーとは一度も重ならない。全員と1日ずつではない。",
+      "say": "5番はイーが全員と1日ずつ重なるという説明です。エーが水から金の例では、イーは水と金の両方でエーと重なり、シーとは重なりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -278,7 +278,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーの連続三日間の置き方を分け、どの場合にも成り立つ条件を探します。",
+      "say": "全ての場合に確実に言えるかは、候補を全部出し、例外がないか調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -289,17 +289,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａは木曜日に勤務した。",
-      "error_span": "Ａは木曜日に勤務した。",
-      "reason_mode": "detailed",
+      "judgement_span": "木曜日",
+      "error_span": "木曜日",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ｂは２日ともＡと一緒に勤務した。",
-      "error_span": "Ｂは２日ともＡと一緒に勤務した。",
-      "reason_mode": "detailed",
+      "judgement_span": "２日とも",
+      "error_span": "２日とも",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -313,17 +313,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ＣとＤは２日だけ同じ日に勤務した。",
-      "error_span": "ＣとＤは２日だけ同じ日に勤務した。",
-      "reason_mode": "detailed",
+      "judgement_span": "２日だけ",
+      "error_span": "２日だけ",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ＥはＡ～Ｄの全員とそれぞれ１日だけ同じ日に勤務した。",
-      "error_span": "ＥはＡ～Ｄの全員とそれぞれ１日だけ同じ日に勤務した。",
-      "reason_mode": "detailed",
+      "judgement_span": "全員とそれぞれ１日だけ",
+      "error_span": "全員とそれぞれ１日だけ",
+      "reason_mode": "brief",
       "covered_by": "s20"
     }
   ],
@@ -337,6 +337,32 @@
       "literal": "○",
       "meaning": "正しい",
       "reading": "まる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s16",
+      "kind": "table",
+      "title": "Aの勤務で場合分け",
+      "rows": [
+        [
+          "Aの勤務",
+          "Bの勤務 ／ Dの勤務"
+        ],
+        [
+          "月〜水",
+          "水・木 ／ 月・火・金"
+        ],
+        [
+          "火〜木",
+          "水・木 ／ 月・火・金"
+        ],
+        [
+          "水〜金",
+          "火・水 ／ 月・木・金"
+        ]
+      ],
+      "caption": "どの行でもBとDの勤務日は重ならない"
     }
   ]
 }

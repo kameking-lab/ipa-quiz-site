@@ -193,7 +193,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。下辺の途中から右辺の上端を結び、左上からの点線を直角に交わらせる切り方です。",
+      "say": "正解は4番。下辺の途中から右端までの斜めの切り口に、左上から直角に切り込む図です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "元の面積は6掛ける6から2掛ける2を引いた32です。組み直した正方形の一辺は4ルート2で、もとの辺は新しい外周に使えません。4番の点線で切ってできる三片を並べ替えると、四辺をすべて点線の切り口で作れます。",
+      "say": "4番は、左上から伸びる切り口が、もう1本の斜めの切り口の真ん中に当たります。元は一辺6の正方形で、角から一辺2の正方形を取り除いています。残る面積は36引く4で、32です。これで作る正方形は、一辺が4ルート2です。4番では、左上からの切り口がちょうどその長さで、残る斜めの切り口は半分ずつに分かれます。長い切り口を2辺に、短い切り口を2本ずつつないで残りの2辺にできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "切り離した図形を組み直すときは、面積と、切り口だけで四辺を作れるかを確かめます。",
+      "say": "組み直した正方形の周りは、元の紙のふちを使わず、切り口だけで作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "図の１",
-      "error_span": "図の１",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -234,7 +234,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "図の２",
-      "error_span": "図の２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "図の３",
-      "error_span": "図の３",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -258,7 +258,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "図の５",
-      "error_span": "図の５",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     }
@@ -291,6 +291,41 @@
     {
       "claim": "図表の構成と発話内で用いる数値",
       "source": "https://www.jinji.go.jp/content/000018339.pdf#page=25"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kokka-sogo-in/2026-q17.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "calc",
+      "title": "切り口だけで囲む正方形",
+      "rows": [
+        [
+          "残る面積",
+          "6 × 6 − 2 × 2 = 32"
+        ],
+        [
+          "新しい辺の長さ",
+          "√32 = 4√2"
+        ],
+        [
+          "図4の切り口",
+          "4√2の辺2本、2√2の辺4本"
+        ],
+        [
+          "4辺の組み立て",
+          "短い辺2本で4√2の辺を作る"
+        ]
+      ],
+      "caption": "元の紙のふちは外周に使わない",
+      "progressive": true,
+      "pinned_numbers": [
+        "元の正方形の辺 6",
+        "取り除く正方形の辺 2",
+        "切る角度 45°"
+      ]
     }
   ]
 }

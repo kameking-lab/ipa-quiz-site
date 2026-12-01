@@ -166,7 +166,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。2対1です。",
+      "say": "正解は1番。登山口から山頂までと、山頂から温泉までの距離は2対1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "登りの速さを2ブイ、下りを3ブイ、登山口から山頂までの距離をエー、山頂から温泉まではビーとします。往路はエーを2ブイで割った時間に、ビーを3ブイで割った時間を足して16時間です。復路はビーを2ブイで割った時間に、エーを3ブイで割った時間を足して14時間です。両式を6ブイ倍すると、3エー足す2ビーが96ブイ、2エー足す3ビーが84ブイです。この二式を解くと、エーは24ブイ、ビーは12ブイで、比は2対1です。",
+      "say": "1番は、登山口側の区間が温泉側の2倍という比です。行きは16時間、帰りは14時間です。登りと下りの速さは2対3で、行き帰りとも変わりません。登る速さを1時間に2の距離、下る速さを1時間に3の距離とする単位を使います。登山口側の距離をエックス、温泉側をワイとします。行きはエックスを2で割った時間に、ワイを3で割った時間を足して16時間です。帰りはワイを2で割り、エックスを3で割って足すと14時間です。両方を6倍すると、3エックス足す2ワイは96、2エックス足す3ワイは84です。2式を足すとエックスとワイの和は36。引くと差は12。したがってエックスは24、ワイは12で、2対1です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "往路と復路では、各区間で適用する登りと下りの速さが入れ替わります。",
+      "say": "時間は距離を速さで割った値で、帰りは登る区間と下る区間が入れ替わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "３：１",
-      "error_span": "３：１",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "３：２",
-      "error_span": "３：２",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "４：３",
-      "error_span": "４：３",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -246,6 +246,38 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "往復の時間から距離を求める",
+      "rows": [
+        [
+          "距離",
+          "x：登山口〜山頂、y：山頂〜温泉"
+        ],
+        [
+          "行き",
+          "x/2 + y/3 = 16 → 3x + 2y = 96"
+        ],
+        [
+          "帰り",
+          "y/2 + x/3 = 14 → 2x + 3y = 84"
+        ],
+        [
+          "2式を解く",
+          "x = 24、y = 12 → 2：1"
+        ]
+      ],
+      "caption": "帰りは各区間の登り・下りが入れ替わる",
+      "progressive": true,
+      "pinned_numbers": [
+        "行き 16時間",
+        "帰り 14時間",
+        "登り：下りの速さ 2：3"
+      ]
     }
   ]
 }
