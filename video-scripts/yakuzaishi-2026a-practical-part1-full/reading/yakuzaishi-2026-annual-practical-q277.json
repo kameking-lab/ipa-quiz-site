@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。眩しさを感じることがあるので、就寝前に点眼してください、という選択肢です。",
+      "say": "正解は2番。まぶしさが出ることがあるため、就寝前に使います。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。頭痛や動悸といった全身性の副作用に注意してくださいです。",
+      "say": "3番も正解です。頭痛や動悸などに注意します。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アトロピンは散瞳、調節麻痺作用があり、眩しさを感じることがあるため、就寝前の点眼は理にかなっています、2。",
+      "say": "アトロピンは光が入る瞳孔を広げます。目に使った薬の一部は体内に入ることもあります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切。散瞳による眩しさが生じうるため、就寝前の点眼とします。",
+      "say": "2番は、光をまぶしく感じることに配慮し、処方どおり寝る前に点眼する説明です。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切。吸収された抗コリン作用による頭痛や動悸などの全身性副作用に注意するよう説明します。",
+      "say": "3番の頭痛や動悸は全身に薬が作用したときに出得るので、気付いたら相談するよう伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、処方された用法、用量、1回1滴、1日1回、を守るべきで、自己判断で増量すると副作用の危険が高まります。",
+      "say": "1番の自己判断で量を増やす方法では、副作用のおそれが増えます。処方の滴数を守ります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、院内製剤は承認された医薬品ではないため、公式の正答では副作用被害救済制度の対象として説明するのは適切とされていません。",
+      "say": "4番の副作用被害救済制度の対象として、この院内製剤を説明するのは適切ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、この設問の0.01パーセントアトロピン院内製剤による近視進行抑制治療は公的医療保険の対象外です。別の承認医薬品の適用とは区別します。",
+      "say": "5番のこの院内製剤による治療は、公的医療保険を適用する承認医薬品での治療とは異なります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "点眼薬でも吸収されると抗コリン作用による全身性の副作用、頭痛、動悸など、が起こりうるため、注意を促します、3。",
+      "say": "低濃度の点眼薬でも、目の変化と、全身に出る副作用の両方を説明します。",
       "transform_codes": [
         "format"
       ]
@@ -220,8 +220,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "効果が感じられない場合は、点眼量を増やしてください。",
-      "error_span": "効果が感じられない場合は、点眼量を増やしてください。",
+      "judgement_span": "点眼量を増や",
+      "error_span": "点眼量を増や",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -245,7 +245,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "副作用による被害が生じたときは、医薬品副作用被害救済制度の対象となります。",
-      "error_span": "副作用による被害が生じたときは、医薬品副作用被害救済制度の対象となります。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -253,7 +253,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "本院内製剤は、公的医療保険の適用対象です。",
-      "error_span": "本院内製剤は、公的医療保険の適用対象です。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -318,6 +318,34 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "低濃度アトロピン点眼の説明",
+      "rows": [
+        [
+          "用法",
+          "就寝前・処方の滴数を守る"
+        ],
+        [
+          "目",
+          "まぶしさ"
+        ],
+        [
+          "全身",
+          "頭痛・動悸が出たら相談"
+        ]
+      ]
     }
   ]
 }

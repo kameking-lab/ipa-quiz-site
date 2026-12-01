@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。入泳者数の多さや入水前のシャワーの不足により、過マンガン酸カリウム消費量が多くなる、という選択肢です。",
+      "say": "正解は4番。泳ぐ人が多く、シャワーが不足すると水の汚れが増えます。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。大腸菌が検出されているので、消毒剤を追加して水質の改善が確認できるまでは遊泳させない、という選択肢です。",
+      "say": "5番も正解です。大腸菌が検出されたら、改善を確かめるまで遊泳を止めます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "過マンガン酸カリウム消費量は水中の有機物量の指標で、汗、皮脂、尿など入泳者由来の汚れで増加します。入水前のシャワーが不十分でも増えます。また、大腸菌は検出されないことが基準であり、エーで検出されたため、消毒の強化と改善確認までの遊泳中止が必要です。",
+      "say": "4番の過マンガン酸カリウム消費量は、有機物が多いと増えます。シャワー不足などで、汗や皮脂が水に入ります。5番では採水点エーで大腸菌が出たので、消毒後の改善が確認されるまで泳がせません。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、有機物が多いほど、塩素と反応してトリハロメタンなどの消毒副生成物が生成しやすくなります。",
+      "say": "1番の有機物が増えると、塩素と反応してトリハロメタンなどが生じやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、水質改善には、オーバーフローさせながら補給水を入れて汚れた水面付近の水を排出するのが効果的です。オーバーフローしないように補給する、という助言は適切ではありません。",
+      "say": "2番の水を足す方法では、汚れた表面の水をあふれさせて入れ替えることも、水質を改善する方法です。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、循環ろ過装置は主に浮遊物などの粒子状物質、濁りを除去するもので、溶存する有機物を除去する目的ではありません。",
+      "say": "3番のろ過装置は、主に水に浮いている粒などを取り除きます。水に溶けた物を取り除く仕組みとは異なります。",
       "transform_codes": [
         "format"
       ],
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "よって4と5が適切です。",
+      "say": "有機物の量と、水を衛生的に使えるかを示す大腸菌の検査を両方確認します。",
       "transform_codes": []
     }
   ],
@@ -214,24 +214,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "過マンガン酸カリウム消費量が多いほど、塩素消毒するとトリハロメタンの生成が抑制できる。",
-      "error_span": "過マンガン酸カリウム消費量が多いほど、塩素消毒するとトリハロメタンの生成が抑制できる。",
+      "judgement_span": "生成が抑制",
+      "error_span": "生成が抑制",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "水質を改善するためにオーバーフローしないように注意しながら水を補給する。",
-      "error_span": "水質を改善するためにオーバーフローしないように注意しながら水を補給する。",
+      "judgement_span": "オーバーフローしないように",
+      "error_span": "オーバーフローしないように",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "循環ろ過装置は、水に溶存する有機物を除去するために設置している。",
-      "error_span": "循環ろ過装置は、水に溶存する有機物を除去するために設置している。",
+      "judgement_span": "溶存する有機物",
+      "error_span": "溶存する有機物",
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -276,5 +276,34 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/official-question-page-61408b35549256109547.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "学校プールの水質検査",
+      "rows": [
+        [
+          "消費量が増える",
+          "有機物の汚れ"
+        ],
+        [
+          "予防",
+          "入水前のシャワー"
+        ],
+        [
+          "大腸菌が検出",
+          "改善が確認されるまで遊泳中止"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/official-question-page-61408b35549256109547.png"
   ]
 }

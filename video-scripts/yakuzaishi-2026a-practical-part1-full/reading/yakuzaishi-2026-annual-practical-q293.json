@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。クエン酸第一鉄ナトリウム錠の追加です。",
+      "say": "正解は4番。鉄剤を加えます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ロキサデュスタット錠の追加です。",
+      "say": "5番も正解です。腎性貧血の薬ロキサデュスタットを提案します。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "この患者さんは慢性腎不全に伴う貧血、エイチビー7.6グラム毎デシリットル、があり、ティーエスエーティー15パーセントと鉄の利用も不足しています。そのため、鉄剤であるクエン酸第一鉄ナトリウムを追加して鉄を補います。さらに腎性貧血に対しては、エイチアイエフとピーエイチ阻害薬のロキサデュスタットで造血を促します。したがって4と5が適切です。",
+      "say": "腎機能が低下すると、血液を作るように促す信号が不足します。5番のロキサデュスタットは、赤血球の産生を増やす方向に働きます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ティーエスエーティー15パーセントと基準値を下回り、鉄が不足しています。鉄剤の追加は病態に合った提案であり、適切です。",
+      "say": "4番の鉄剤で、ヘモグロビンの材料を補います。鉄を運ぶタンパク質に鉄が付いた割合が低い所見に対応します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、血圧は上が128、下が72ミリメートル水銀柱、脈拍は75拍毎分です。エルブイイーエフ60パーセント、ビーエヌピーも基準未満で、増量が必要な根拠は示されていません。",
+      "say": "1番のカルベジロールの増量には、血圧や心機能の所見から、必要とする根拠がありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、血清ピーは4.4ミリグラム毎デシリットルで、増量が必要な高値ではありません。現在の用量で管理できていると考えられ、不適切です。",
+      "say": "2番はリンを下げる薬の増量です。血液のリンの値は、増量を要する高さではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、血圧は上が128、下が72ミリメートル水銀柱で、降圧薬を追加する必要性は示されていません。",
+      "say": "3番のニフェジピンは血圧を下げます。この人の血圧は上が百二十八、下が七十二です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "血圧、上が128、下が72ミリメートル水銀柱、とリン、4.4ミリグラム毎デシリットルは問題のない範囲にあり、1、2、3を提案する根拠はありません。",
+      "say": "赤血球を作る材料を補い、作るように促す信号も補います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "カルベジロール錠の増量",
-      "error_span": "カルベジロール錠の増量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "炭酸ランタン口腔内崩壊錠の増量",
-      "error_span": "炭酸ランタン口腔内崩壊錠の増量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ニフェジピン徐放錠の追加",
-      "error_span": "ニフェジピン徐放錠の追加",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -566,6 +566,29 @@
       "literal": "PH",
       "meaning": "文字、略号または型番",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "腎性貧血への処方提案",
+      "rows": [
+        [
+          "材料を補う",
+          "クエン酸第一鉄ナトリウム"
+        ],
+        [
+          "赤血球産生を促す",
+          "ロキサデュスタット"
+        ]
+      ]
     }
   ]
 }

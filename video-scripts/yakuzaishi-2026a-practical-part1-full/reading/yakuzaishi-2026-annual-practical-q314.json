@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。高カリウム血症です。",
+      "say": "正解は1番。血液中のカリウムが高くなるおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。低血圧関連事象です。",
+      "say": "3番も正解です。血圧が下がりすぎる場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "追加薬剤のエサキセレノンは、ミネラルコルチコイド受容体を遮断する降圧薬です。薬理作用に関連するリスクは、カリウム排泄が減ることによる高カリウム血症と、降圧作用による低血圧関連事象です。",
+      "say": "エサキセレノンは、腎臓などでミネラルコルチコイド受容体を遮断します。体に塩分や水をためる働きが抑えられ、血圧が下がります。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ミネラルコルチコイド受容体を遮断すると、カリウム排泄が減って高カリウム血症が起こり得ます。",
+      "say": "1番です。この受容体の働きを抑えると、尿に捨てるカリウムが減ります。すると血液中のカリウムが高くなりやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "降圧作用に関連した低血圧関連事象があります。",
+      "say": "3番です。血圧を下げる作用が強く出れば、めまいやふらつきにつながることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、薬理作用に直接関連したリスクとはいえません。公式の正答にも含まれていません。",
+      "say": "2番の生殖発生毒性は、子を作る働きや胎児の発育などへの影響です。設問で問う降圧作用や腎臓での働きから直接説明するリスクとは分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、キューティー延長はこの薬の薬理作用に関連したリスクではありません。",
+      "say": "4番のキューティー延長は心電図上の変化です。この薬の受容体を遮断する作用から、設問で直接結びつく項目はカリウム上昇と低血圧です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、血栓塞栓症は薬理作用に関連したリスクではありません。",
+      "say": "5番の血栓塞栓症は血のかたまりが血管を詰まらせる病気です。エサキセレノンの降圧作用から予測する項目にはあたりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって1と3が正解です。",
+      "say": "エサキセレノンでは、薬の作用から予測しやすい血中カリウムの上昇と低血圧に注意します。",
       "transform_codes": []
     }
   ],
@@ -222,7 +222,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "生殖発生毒性",
-      "error_span": "生殖発生毒性",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "QT 延長",
-      "error_span": "QT 延長",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -246,7 +246,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "血栓塞栓症",
-      "error_span": "血栓塞栓症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -321,6 +321,30 @@
       "literal": "QT",
       "meaning": "文字、略号または型番",
       "reading": "キューティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "エサキセレノンの薬理作用とリスク",
+      "rows": [
+        [
+          "腎臓でのK排泄が減る",
+          "高カリウム血症"
+        ],
+        [
+          "降圧作用が強く出る",
+          "低血圧関連事象"
+        ]
+      ]
     }
   ]
 }

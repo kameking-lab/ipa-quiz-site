@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。処方1の薬剤により、胆嚢の緊張が緩み、痛みの緩和が期待される、という選択肢です。",
+      "say": "正解は1番。処方一は胆道の筋を緩めます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。処方2の薬剤は、眼の調節障害を起こすことがある、という選択肢です。",
+      "say": "4番も正解です。処方二で目のピントを合わせにくくなることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "処方1のフロプロピオンは平滑筋、胆道系などの攣縮を緩めて疼痛を和らげる鎮痙薬です。処方2のブチルスコポラミンは抗コリン薬であり、毛様体筋の麻痺による調節障害、目のかすみ、を起こすことがある。したがって1と4が適切です。",
+      "say": "1番のフロプロピオンは胆道の筋のけいれんを緩め、痛みを軽くします。4番のブチルスコポラミンは、目のピントを調節する働きも弱めることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、フロプロピオンの作用機序は抗コリン作用ではなく、徐脈を起こす薬剤としての説明は適切でない。",
+      "say": "2番のフロプロピオンは胆道などの平滑筋を緩める薬で、脈が遅くなることを典型として説明する薬ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、ブチルスコポラミンは抗コリン薬で、食欲を抑える薬ではない。",
+      "say": "3番のブチルスコポラミンは内臓の筋のけいれんを抑えます。食欲を抑えるための薬ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、抗コリン作用により唾液分泌は減少、口渇、する。",
+      "say": "5番では唾液が増えるとしています。ブチルスコポラミンでは唾液が減り、口が渇くことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "仕事で車を運転することがあるとの記載があるため、4は服薬指導上も重要です。",
+      "say": "痛みを抑える作用と、運転に影響しうる副作用を説明します。",
       "transform_codes": [
         "format"
       ]
@@ -209,15 +209,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "処方1の薬剤は、徐脈を起こすことがある。",
-      "error_span": "処方1の薬剤は、徐脈を起こすことがある。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "処方2の薬剤により、食欲の抑制が期待される。",
-      "error_span": "処方2の薬剤により、食欲の抑制が期待される。",
+      "judgement_span": "食欲の抑制",
+      "error_span": "食欲の抑制",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -232,8 +232,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "処方2の薬剤は、唾液分泌量の増加を起こすことがある。",
-      "error_span": "処方2の薬剤は、唾液分泌量の増加を起こすことがある。",
+      "judgement_span": "唾液分泌量の増加",
+      "error_span": "唾液分泌量の増加",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -328,6 +328,28 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "胆道の痛みで使う薬と注意",
+      "rows": [
+        [
+          "処方1",
+          "平滑筋の緊張を緩める"
+        ],
+        [
+          "処方2",
+          "ピントが合いにくい・口が渇くことがある"
+        ]
+      ]
     }
   ]
 }

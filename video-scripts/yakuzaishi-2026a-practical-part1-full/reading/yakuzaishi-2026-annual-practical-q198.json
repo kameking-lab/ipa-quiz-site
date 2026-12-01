@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。服用は朝食後とする、という選択肢です。",
+      "say": "正解は1番。服用は朝食後にします。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。切り替えは低用量の3ミリグラムから開始する、という選択肢です。",
+      "say": "3番も正解です。この腎機能では三ミリグラムから始めます。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "本剤の用法は通常、朝食後の1日1回です。就寝前の処方予定は見直しを提案します、1。患者のシーシーアールは72ミリリットル毎分で、腎機能が軽度低下している目安にあたります。パリペリドンは主に腎排泄のため、低用量の3ミリグラムから開始する提案が適切です、3。",
+      "say": "パリペリドンは少しずつ成分が出る錠剤です。夜に六ミリグラムの予定ですが、添付文書の用法と、この人の腎臓の働きを確認します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "パリペリドン徐放錠は通常、朝食後に1日1回服用します。就寝前の予定は朝食後への変更を提案します。",
+      "say": "1番のパリペリドン徐放錠は、通常、朝食後に一日一回服用する薬です。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シーシーアール72ミリリットル毎分は軽度の腎機能低下にあたり、腎排泄型のパリペリドンは低用量の3ミリグラムから開始する提案が適切です。",
+      "say": "3番では、腎臓のろ過の目安であるクレアチニンクリアランスが毎分七十二です。腎臓から出る薬なので、三ミリグラムから始めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、リスペリドンはパリペリドンの前駆体で、同系統の薬を追加すると重複投与になります。また、アカシジアなどの錐体外路症状が悪化するおそれがあります。",
+      "say": "2番のリスペリドンは、体内でパリペリドンに変わる薬です。重ねると、同じ系統の作用や副作用が強くなるおそれがあります。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、オーアールオーエス製剤の放出は浸透圧で決まり、胃腸管のペーハーに左右されにくい設計です。酸化マグネシウムを他剤に変更する必然性はありません。",
+      "say": "4番の酸化マグネシウムで胃の酸性度が変わっても、この徐放錠の成分は主に浸透圧で出るため、変更する理由にはなりません。",
       "transform_codes": [
         "format",
         "label"
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、用量は定常状態に達してから評価します。2日目の評価では早すぎます。増量などの用量調整にも、数日以上の間隔を空けます。",
+      "say": "5番の二日目は、血液中の濃度が落ち着いて作用を評価するには早すぎます。",
       "transform_codes": [
         "format"
       ],
@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この2つが正解です。",
+      "say": "腎臓から出る徐放錠は、飲む時間と、腎機能に合った開始量を確かめます。",
       "transform_codes": []
     }
   ],
@@ -249,7 +249,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "統合失調症の悪化に備えリスペリドンを追加する。",
-      "error_span": "統合失調症の悪化に備えリスペリドンを追加する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -265,15 +265,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "酸化マグネシウムは他剤に変更する。",
-      "error_span": "酸化マグネシウムは他剤に変更する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "服用開始後2 日目に1 日用量の評価を行う。",
-      "error_span": "服用開始後2 日目に1 日用量の評価を行う。",
+      "judgement_span": "2 日目",
+      "error_span": "2 日目",
       "reason_mode": "detailed",
       "covered_by": "s18"
     }
@@ -392,5 +392,36 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/official-question-page-c1b58c3f7678da1bd0ef.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "table",
+      "title": "パリペリドン徐放錠への切り替え",
+      "rows": [
+        [
+          "服用",
+          "朝食後に1日1回"
+        ],
+        [
+          "CCr",
+          "72 mL/min"
+        ],
+        [
+          "開始量",
+          "3 mg"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/official-question-page-c1b58c3f7678da1bd0ef.png"
   ]
 }

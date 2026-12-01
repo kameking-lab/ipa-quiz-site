@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。無菌的に調製する必要がある、という選択肢です。",
+      "say": "正解は2番。無菌的に調製します。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。日本薬局方、エンドトキシン試験法、への適合を確認する必要はない、という選択肢です。",
+      "say": "4番も正解です。この点眼剤に日本薬局方のエンドトキシン試験への適合は求められません。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "本製剤は1パーセントアトロピン硫酸塩点眼液0.5ミリリットルを注射用生理食塩液49.5ミリリットルで希釈した、水性の点眼液です、0.5ミリリットルかける1パーセント割る50ミリリットルイコール0.01パーセント。点眼剤は無菌製剤なので、調製は無菌的に行う必要があります、2。",
+      "say": "原液は一パーセントで、零点五ミリリットルを最終五十ミリリットルに薄めます。原液は百倍に薄まり、零点零一パーセントの水性の液です。",
       "transform_codes": [
         "format",
         "formula",
@@ -164,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "点眼剤は無菌製剤なので、無菌的に調製する必要があります。",
+      "say": "2番の点眼液は無菌製剤です。院内で作るときも菌が入らない方法で調製します。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "公式の正答に従い、エンドトキシン試験法への適合を確認する必要はありません。",
+      "say": "4番のエンドトキシン試験は細菌由来の発熱物質などを調べます。この点眼剤には適合の確認を求められていません。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、希釈液は注射用生理食塩液で、水性点眼剤です。",
+      "say": "1番の非水性という分類は合いません。使う生理食塩液は水をもとにした液です。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、生理食塩液で約100倍に希釈しているため、浸透圧は生理食塩液に近い約300エムオーエスエム前後となり、600エムオーエスエムにはなりません。",
+      "say": "3番の六百は高すぎます。大部分が生理食塩液なので、浸透圧もその値に近くなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、ナトリウムイオンでゲル化する製剤ではありません。単に希釈した水性の点眼液です。",
+      "say": "5番のナトリウムでゲルになる仕組みは、この希釈した点眼液にはありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,7 +216,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本院内製剤は院内で調製する製剤であり、日本薬局方、エンドトキシン試験法、への適合を確認する必要はないというのが公式の正答です、4。",
+      "say": "点眼液は目に直接使うので、菌が入らないことと、適用される試験を分けて考えます。",
       "transform_codes": [
         "format"
       ]
@@ -226,8 +226,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "非水性点眼剤である。",
-      "error_span": "非水性点眼剤である。",
+      "judgement_span": "非水性",
+      "error_span": "非水性",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -242,8 +242,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "調製した製剤の浸透圧は、約 600 mOsm となる。",
-      "error_span": "調製した製剤の浸透圧は、約 600 mOsm となる。",
+      "judgement_span": "約 600 mOsm",
+      "error_span": "約 600 mOsm",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -259,7 +259,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "涙液中のナトリウムイオンによってゲル化することで効果が持続する。",
-      "error_span": "涙液中のナトリウムイオンによってゲル化することで効果が持続する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -369,6 +369,39 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "院内点眼剤の濃度と要件",
+      "rows": [
+        [
+          "希釈",
+          "50 ÷ 0.5 = 100倍"
+        ],
+        [
+          "濃度",
+          "1% ÷ 100 = 0.01%"
+        ],
+        [
+          "製剤",
+          "水性で無菌的に調製"
+        ]
+      ],
+      "pinned_numbers": [
+        "原液1%",
+        "原液0.5 mL",
+        "全量50 mL"
+      ]
     }
   ]
 }

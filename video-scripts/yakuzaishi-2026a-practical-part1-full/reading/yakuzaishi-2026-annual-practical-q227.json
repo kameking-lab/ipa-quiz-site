@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ウイルスの伝播、拡散を防止するために、手指衛生を徹底する、という選択肢です。",
+      "say": "正解は2番。院内で手指衛生を徹底します。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。インフルエンザエイチエーワクチンの接種前に、鶏卵や鶏肉アレルギーの有無を確認する、という選択肢です。",
+      "say": "3番も正解です。接種前に鶏卵や鶏肉へのアレルギーを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "公式の正答は2と3です。手指衛生は、飛沫、接触による伝播を防ぐ基本的な対策です。",
+      "say": "院内では患者の近くや共用の物に触れます。手の衛生と、予防接種に向けた確認を行います。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正しい選択肢です。手指衛生はウイルスの伝播、拡散防止の基本です。",
+      "say": "2番の手指衛生は、手に付いたウイルスを他の人や物へ移さないための基本です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しい選択肢です。ワクチンは発育鶏卵で製造されるため、卵などへのアレルギーの確認が必要です。公式の正答に含まれます。",
+      "say": "3番では、使うワクチンの成分を踏まえ、接種前の問診でアレルギー歴を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、インフルエンザの主な感染経路は飛沫感染と接触感染です。空気感染が主とはされていないので誤りです。",
+      "say": "1番の主な感染経路は、飛び散ったしぶきや、手や物に付いたものとの接触です。空気感染を主とする説明は合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、高齢者向け季節性インフルエンザの定期接種はビー類疾病で、65歳以上の対象者にも接種の努力義務は課されません。この肢は、努力義務である、とするため不適切です。",
+      "say": "4番の六十五歳以上への季節性インフルエンザ定期接種はビー類です。接種の努力義務はありません。",
       "transform_codes": [
         "format",
         "label"
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、感染予防、予防投与を目的とした使用は承認されていないので、不適切です。",
+      "say": "5番のペラミビルは治療に使う薬です。感染予防目的の投与としては承認されていません。",
       "transform_codes": [
         "format"
       ],
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エイチエーワクチンは鶏卵を用いて製造されるため、接種前にアレルギーの有無を確認します。",
+      "say": "感染を広げない手の衛生と、予防接種前の安全確認はどちらも必要です。",
       "transform_codes": [
         "format",
         "label"
@@ -220,7 +220,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "このウイルスの主な感染経路は空気感染である。",
-      "error_span": "このウイルスの主な感染経路は空気感染である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -243,8 +243,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "65 歳以上の高齢者に対するインフルエンザ HA ワクチンの定期予防接種は、努力義務である。",
-      "error_span": "65 歳以上の高齢者に対するインフルエンザ HA ワクチンの定期予防接種は、努力義務である。",
+      "judgement_span": "努力義務",
+      "error_span": "努力義務",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -252,7 +252,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "感染予防の目的で、ペラミビルを投与することができる。",
-      "error_span": "感染予防の目的で、ペラミビルを投与することができる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -287,6 +287,34 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "インフルエンザ対策",
+      "rows": [
+        [
+          "院内",
+          "手指衛生を徹底"
+        ],
+        [
+          "接種前",
+          "アレルギー歴を確認"
+        ],
+        [
+          "高齢者の定期接種",
+          "B類・努力義務なし"
+        ]
+      ]
     }
   ]
 }

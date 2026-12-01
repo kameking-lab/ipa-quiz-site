@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アンジオテンシンアイアイエーティー1受容体の遮断です。",
+      "say": "正解は5番。アンジオテンシンツーのエーティーワン受容体を遮断します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "血清ケーは5.9ミリ当量毎リットルで、高カリウム血症です。処方1から3でカリウム上昇の原因になり得るのは、処方3のオルメサルタンです。これはエーアールビーで、エーティー1受容体を遮断します。その結果、アルドステロン分泌が低下し、遠位尿細管、集合管でのカリウムイオン排泄が減ります。",
+      "say": "血液のカリウムは五点九です。オルメサルタンはエーティーワンを遮り、アルドステロンを減らします。尿にカリウムを出す働きが弱まります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、電位依存性エル型カルシウム二価陽イオンチャネル遮断はアムロジピンの作用機序で、高カリウム血症の原因として典型的ではありません。",
+      "say": "1番のエル型カルシウムチャネルを遮るのはアムロジピンです。血管を広げますが、ここで問うカリウムへの作用とは異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、エイチアイエフとピーエイチ阻害はダプロデュスタットの作用機序で、腎性貧血を治療します。血清カリウムを上昇させる機序ではありません。",
+      "say": "2番のヒフ・ピーエイチを抑えるのは、腎性貧血の治療薬ダプロデュスタットです。",
       "transform_codes": [
         "format",
         "label"
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、ビタミンディー受容体刺激はアルファカルシドール、活性型ビタミンディーの作用で、カリウム上昇の原因ではありません。",
+      "say": "3番のビタミンディー受容体に働くのは、アルファカルシドールからできる活性型ビタミンディーです。",
       "transform_codes": [
         "format",
         "label"
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、アルファ1受容体遮断はドキサゾシンの作用ですが、処方4の薬物です。設問は処方1から3に含まれる薬物を問うているため、対象外です。",
+      "say": "4番のアルファワンを遮るドキサゾシンは処方四であり、設問の処方一から三には入りません。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって5が正答です。",
+      "say": "血液にカリウムが増えたら、腎臓からカリウムを出しにくくする薬を確認します。",
       "transform_codes": []
     }
   ],
@@ -199,7 +199,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "電位依存性L型Ca2＋チャネルの遮断",
-      "error_span": "電位依存性L型Ca2＋チャネルの遮断",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "低酸素誘導因子-プロリン水酸化酵素(HIF-PH)の阻害",
-      "error_span": "低酸素誘導因子-プロリン水酸化酵素(HIF-PH)の阻害",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ビタミンD受容体の刺激",
-      "error_span": "ビタミンD受容体の刺激",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "アドレナリンα1受容体の遮断",
-      "error_span": "アドレナリンα1受容体の遮断",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -431,6 +431,33 @@
       "literal": "ARB",
       "meaning": "文字、略号または型番",
       "reading": "エーアールビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "オルメサルタンとカリウム",
+      "rows": [
+        [
+          "AT1遮断",
+          "アルドステロンが減る"
+        ],
+        [
+          "腎臓",
+          "K⁺の排泄が減る"
+        ],
+        [
+          "血液",
+          "K⁺が上がりうる"
+        ]
+      ]
     }
   ]
 }

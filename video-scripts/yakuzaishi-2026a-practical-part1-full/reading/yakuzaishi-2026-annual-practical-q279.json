@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。能動的ターゲッティング製剤である、という選択肢です。",
+      "say": "正解は3番。抗体で標的を見つける能動的な製剤です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。リソソーム内で分解されて、薬物が遊離される、という選択肢です。",
+      "say": "5番も正解です。細胞内で分解された後に薬が外れます。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーディーシーは抗体が抗原、エイチイーアール2を認識して標的細胞に結合する能動的ターゲッティング製剤です、3。",
+      "say": "抗体薬物複合体は、標的を見分ける抗体に、がん細胞を傷つける薬をつないだものです。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "抗体による抗原認識を利用した能動的ターゲッティングです。",
+      "say": "3番では、抗体が細胞の表面にあるハーツーに結合し、標的を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "リソソーム内で分解され、薬物が遊離されます。",
+      "say": "5番では、取り込まれた複合体がリソソームという細胞内の分解の場所に運ばれ、薬が切り離されます。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、抗体と薬物はリンカーを介した共有結合で結合しています。",
+      "say": "1番の抗体と薬のつなぎ目は、リンカーを介した共有結合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、薬物抗体比は1ではなく、1抗体あたり複数、約8の薬物が結合しています。",
+      "say": "2番の薬は一分子だけではなく、抗体一つ当たり平均で約八分子付いています。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、受動輸送ではなく、受容体介在性のエンドサイトーシスで取り込まれます。",
+      "say": "4番の細胞への取り込みは、受容体に結合して細胞が包み込む仕組みです。自然に膜を通る受動輸送ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細胞内にはインターナリゼーションで取り込まれ、リソソーム内でリンカーが切断、分解されて薬物が遊離します、5。",
+      "say": "抗体は目印のある細胞に薬を届け、細胞内で薬を放す役割を持ちます。",
       "transform_codes": [
         "format"
       ]
@@ -219,16 +219,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "抗体と薬物の結合は非共有結合である。",
-      "error_span": "抗体と薬物の結合は非共有結合である。",
+      "judgement_span": "非共有結合",
+      "error_span": "非共有結合",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "薬物抗体比（抗体1分子あたりの結合薬物数）は1である。",
-      "error_span": "薬物抗体比（抗体1分子あたりの結合薬物数）は1である。",
+      "judgement_span": "1である",
+      "error_span": "1である",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -243,8 +243,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "受動輸送で細胞内に取り込まれる。",
-      "error_span": "受動輸送で細胞内に取り込まれる。",
+      "judgement_span": "受動輸送",
+      "error_span": "受動輸送",
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -282,6 +282,34 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "抗体薬物複合体が働く流れ",
+      "rows": [
+        [
+          "抗体",
+          "細胞表面のHER2を認識"
+        ],
+        [
+          "細胞",
+          "受容体ごと取り込む"
+        ],
+        [
+          "リソソーム",
+          "薬物を切り離す"
+        ]
+      ]
     }
   ]
 }

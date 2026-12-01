@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。間質性肺疾患です。",
+      "say": "正解は2番。間質性肺疾患に注意します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。心機能低下です。",
+      "say": "4番も正解です。心機能の低下にも注意します。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "患者には胸壁、鎖骨上窩への放射線治療歴と肺転移があり、間質性肺疾患のリスクが高まると考えられます、2。",
+      "say": "以前の放射線や抗がん薬は、臓器によって影響が残る場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "胸部への放射線治療歴と肺転移が背景にあります。",
+      "say": "2番の間質性肺疾患は、肺胞の周りの組織が傷む状態です。胸部への放射線治療歴と肺転移が、この症例で考える背景です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ドキソルビシンによる前治療歴が背景にあります。",
+      "say": "4番の心機能の低下では、心臓に負担をかけることのあるドキソルビシンを以前に使っています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、本剤の副作用としてアイエヌエフユーエスアイオーエヌアールイーエーシーティーアイオーエヌが起こり得ないという意味ではありません。ただし、問題文の患者背景、胸壁、鎖骨上窩への放射線治療歴、肺転移、ドキソルビシンプラスシクロホスファミドによる前治療、には、アイエヌエフユーエスアイオーエヌアールイーエーシーティーアイオーエヌのリスクを特に高める事項は示されていません。そのため、この患者で特にリスクが高まる副作用としては選べません。",
+      "say": "1番の点滴時の反応に注意はしますが、この人の治療歴に、その反応を特に増やす手がかりは示されていません。",
       "transform_codes": [
         "format",
         "label"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、本剤の副作用として下痢が起こり得ないという意味ではありません。ただし、問題文の患者背景、胸壁、鎖骨上窩への放射線治療歴、肺転移、ドキソルビシンプラスシクロホスファミドによる前治療、には、下痢のリスクを特に高める事項は示されていません。",
+      "say": "3番の下痢についても、この症例で危険が高まると判断する背景は示されていません。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、原文の条件にこの副作用のリスクを高める背景はありません。",
+      "say": "5番の末梢神経障害を特に増やす背景は、この人の前治療などからは読み取れません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "また、前治療でドキソルビシン、アントラサイクリン系を投与されており、心機能低下のリスクが高まると考えられます、4。",
+      "say": "今回の薬の副作用の中から、これまでの治療や転移と関係するものを選びます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -217,7 +217,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Infusion reaction",
-      "error_span": "Infusion reaction",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -233,7 +233,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "下痢",
-      "error_span": "下痢",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -249,7 +249,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "末梢神経障害",
-      "error_span": "末梢神経障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -289,6 +289,30 @@
       "literal": "infusion",
       "meaning": "文字、略号または型番",
       "reading": "アイエヌエフユーエスアイオーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "患者背景から特に注意する副作用",
+      "rows": [
+        [
+          "胸部照射歴・肺転移",
+          "間質性肺疾患"
+        ],
+        [
+          "ドキソルビシンの前治療",
+          "心機能低下"
+        ]
+      ]
     }
   ]
 }

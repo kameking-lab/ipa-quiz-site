@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。16です。",
+      "say": "正解は3番。一リットル当たり約十六ミリグラムです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "0.002モル毎リットルの過マンガン酸カリウム10ミリリットルと、0.005モル毎リットルのシュウ酸ナトリウム10ミリリットルは、反応の比が2対5なので同じ酸化還元当量です。したがって、追加で使った5.0ミリリットルが検水中の消費量に相当します。これは0.010ミリモルで、式量158をかけると1.58ミリグラムです。",
+      "say": "最初の過マンガン酸カリウムとシュウ酸塩は、それぞれ一リットル当たり零点零〇二と零点零〇五モルで、十ミリリットルずつです。反応比が二対五なので、反応できる量は同じです。追加した過マンガン酸カリウム五ミリリットルは零点零一ミリモルです。式量百五十八を掛けると、検水百ミリリットルで一点五八ミリグラムです。十倍して一リットル当たり十五点八です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検水100ミリリットルを1リットル当たりに換算すると、約16ミリグラム毎リットルです。",
+      "say": "試験で消費された量を、採った水百ミリリットルから一リットル分に換算します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "8.0",
-      "error_span": "8.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "12",
-      "error_span": "12",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "80",
-      "error_span": "80",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -202,7 +202,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "160",
-      "error_span": "160",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -231,5 +231,41 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-practical-q240-calculation-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "検水の過マンガン酸カリウム消費量",
+      "rows": [
+        [
+          "反応当量",
+          "最初の酸化剤とシュウ酸塩が等量"
+        ],
+        [
+          "追加分",
+          "0.002 × 5.0 = 0.010 mmol"
+        ],
+        [
+          "質量",
+          "0.010 × 158 = 1.58 mg"
+        ],
+        [
+          "1 L換算",
+          "1.58 × 10 ≈ 16 mg/L"
+        ]
+      ],
+      "pinned_numbers": [
+        "検水100 mL",
+        "追加5.0 mL",
+        "濃度0.002 mol/L",
+        "式量158"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-practical-q240-calculation-original-1.png"
   ]
 }

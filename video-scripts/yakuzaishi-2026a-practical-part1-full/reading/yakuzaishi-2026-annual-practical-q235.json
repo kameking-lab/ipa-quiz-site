@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アセトアミノフェン由来の芳香環に、硫黄を介してグルタチオンが結合した構造です。",
+      "say": "正解は5番。硫黄を介してグルタチオンが結び付いた形です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エヌ、アセチルシステインは、肝臓内でシステインを供給し、グルタチオンの合成を促す。グルタチオンは、アセトアミノフェンの毒性代謝物エヌエーピーキューアイと抱合して無毒化する。",
+      "say": "エヌアセチルシステインは、肝臓にグルタチオンの材料を補います。作られたグルタチオンが、有害な代謝物を結び付けて無毒化します。",
       "transform_codes": [
         "format",
         "label"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、図の構造はアセトアミノフェン自体、ピー、ヒドロキシアセトアニリド、で、代謝物ではない。",
+      "say": "1番の構造は、もとのアセトアミノフェンです。新しい物質は付いていません。",
       "transform_codes": [
         "format",
         "label"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、図の構造は毒性代謝物エヌエーピーキューアイ、エヌ、アセチル、ピー、ベンゾキノンイミン。エヌエーシーはこれを減らす方向に働く。",
+      "say": "2番のキノンイミン型は、有害な代謝物です。解毒で結び付けて処理する対象です。",
       "transform_codes": [
         "format",
         "label"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、エヌエーシーの投与で主に増える代謝物ではない。",
+      "say": "3番は硫酸を付けた構造です。ここで増やすのは、グルタチオンを付ける経路です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、図の構造はグルクロン酸抱合体。",
+      "say": "4番はグルクロン酸を付けた形です。解毒薬が補うグルタチオンは付いていません。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "このため、増えるのはグルタチオン抱合体である選択肢5。",
+      "say": "解毒薬を使うと、有害な代謝物にグルタチオンが結び付いた物が増えます。",
       "transform_codes": []
     }
   ],
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（構造式の画像選択肢。図参照）",
-      "error_span": "（構造式の画像選択肢。図参照）",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（構造式の画像選択肢。図参照）",
-      "error_span": "（構造式の画像選択肢。図参照）",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（構造式の画像選択肢。図参照）",
-      "error_span": "（構造式の画像選択肢。図参照）",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（構造式の画像選択肢。図参照）",
-      "error_span": "（構造式の画像選択肢。図参照）",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -351,5 +351,36 @@
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/content/001677930.pdf#page=47"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "解毒薬で増える代謝物",
+      "rows": [
+        [
+          "N-アセチルシステイン",
+          "グルタチオンの材料を補う"
+        ],
+        [
+          "有害な代謝物",
+          "グルタチオンが結合"
+        ],
+        [
+          "増えるもの",
+          "グルタチオン抱合体"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/official-question-page-3282fa4cea121c65d3d4.png",
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/111-day2-1/q235-choices.webp"
   ]
 }

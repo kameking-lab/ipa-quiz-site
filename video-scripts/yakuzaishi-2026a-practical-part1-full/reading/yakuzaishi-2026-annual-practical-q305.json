@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アセタゾラミドです。",
+      "say": "正解は1番。アセタゾラミドで尿をアルカリ性に近づけます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ホリナートカルシウムです。",
+      "say": "4番も正解です。ホリナートカルシウムで正常な細胞を守ります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "大量メトトレキサートでは、尿細管での析出による腎障害と骨髄抑制や粘膜障害などの副作用を防ぐ必要があります。尿をアルカリ化して排泄を促すアセタゾラミドと、解毒、救援、療法のホリナートカルシウムを投与します。",
+      "say": "この治療には大量のメトトレキサートが含まれます。尿に薬が溶けにくくなると、腎臓に負担がかかります。正常な細胞にも薬の影響が出ます。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "適切です。尿をアルカリ化してメトトレキサートの溶解性と排泄を高め、腎障害を予防します。",
+      "say": "1番のアセタゾラミドは尿のペーハーを上げます。こうすると薬が尿に溶けやすくなり、腎臓の中で結晶ができにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "適切です。ホリナートカルシウムはメトトレキサートの毒性を軽減する救援療法に用います。",
+      "say": "4番のホリナートカルシウムは、メトトレキサートで妨げられた葉酸の働きを補い、正常な細胞への毒性を軽くします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、セベラマーはリン吸着薬で、エムエーピー療法の副作用予防には用いません。",
+      "say": "2番のセベラマーは、腸でリンを吸着し、体内に吸収される量を減らす薬です。",
       "transform_codes": [
         "format",
         "label"
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、トリクロルメチアジドはサイアザイド系利尿薬で、尿酸性化などの面から不適切であり、メトトレキサートの副作用予防としては用いません。",
+      "say": "3番は尿量を増やす目的で使うことのある利尿薬です。この設問の予防で選ぶのは、尿のペーハーを上げる薬です。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、メスナはイホスファミドやシクロホスファミドの出血性膀胱炎予防薬です。このエムエーピー療法の薬剤には該当しません。",
+      "say": "5番のメスナは、イホスファミドなどによる出血性膀胱炎の予防に使います。今回の大量メトトレキサートで防ぎたい副作用とは異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正解は1と4です。",
+      "say": "大量メトトレキサートでは、腎臓で薬が結晶になるのを防ぐことと、正常な細胞を守ることが大切です。",
       "transform_codes": [
         "format"
       ]
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "セベラマー",
-      "error_span": "セベラマー",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -235,7 +235,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "トリクロルメチアジド",
-      "error_span": "トリクロルメチアジド",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "メスナ",
-      "error_span": "メスナ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -386,6 +386,30 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "大量メトトレキサートの副作用予防",
+      "rows": [
+        [
+          "腎臓での結晶化",
+          "アセタゾラミドで尿をアルカリ化"
+        ],
+        [
+          "正常な細胞への毒性",
+          "ホリナートカルシウムで救援"
+        ]
+      ]
     }
   ]
 }

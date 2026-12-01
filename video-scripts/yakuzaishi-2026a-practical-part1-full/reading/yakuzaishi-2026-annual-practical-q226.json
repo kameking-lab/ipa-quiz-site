@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。15です。",
+      "say": "正解は4番。オッズ比は約十五です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "55歳から64歳では感染者1000人のうち2人が亡くなったので、死亡のオッズは998分の2です。80歳から94歳では感染者1000人のうち30人が亡くなったので、死亡のオッズは970分の30です。後者を前者で割ると約15.4です。",
+      "say": "五十五歳から六十四歳は千人のうち二人が死亡し、九百九十八人が生存しました。八十歳から九十四歳は千人のうち三十人が死亡し、九百七十人が生存しました。後の群の三十割る九百七十を、前の群の二割る九百九十八で割ります。約十五点四です。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "死亡オッズは、死亡者の数を生存者の数で割って求めます。",
+      "say": "死亡のオッズは、亡くなった人数を、生存した人数で割ります。",
       "transform_codes": [
         "format"
       ]
@@ -166,7 +166,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.30",
-      "error_span": "0.30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -174,7 +174,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.5",
-      "error_span": "1.5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -182,7 +182,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3.0",
-      "error_span": "3.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -198,7 +198,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "30",
-      "error_span": "30",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -217,5 +217,35 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-practical-q226-calculation-original-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "年齢群別の死亡オッズ比",
+      "rows": [
+        [
+          "55～64歳",
+          "2 ÷ (1,000 − 2)"
+        ],
+        [
+          "80～94歳",
+          "30 ÷ (1,000 − 30)"
+        ],
+        [
+          "オッズ比",
+          "(30 ÷ 970) ÷ (2 ÷ 998) ≈ 15.4"
+        ]
+      ],
+      "pinned_numbers": [
+        "55～64歳 死亡2人/1,000人",
+        "80～94歳 死亡30人/1,000人"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-practical-q226-calculation-original-1.png"
   ]
 }

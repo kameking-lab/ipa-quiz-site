@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。治療中の咳、息苦しさなどの症状です。",
+      "say": "正解は3番。咳や息苦しさに注意します。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。治療中の甲状腺機能の異常です。",
+      "say": "4番も正解です。甲状腺の働きも確認します。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ペムブロリズマブは免疫チェックポイント阻害薬であり、免疫関連有害事象に注意が必要です。",
+      "say": "ペムブロリズマブは、免疫にかかるブレーキを弱める薬です。その分、正常な組織にも免疫が反応する場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "咳や息苦しさは間質性肺疾患の症状の可能性があり、治療中に確認すべき事項です。適切。",
+      "say": "3番の新しい咳や息苦しさは、肺の組織の炎症を示す場合があるため、治療中に確認します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "免疫関連有害事象として甲状腺機能異常が起こりうるため、治療中の観察が必要です。適切。",
+      "say": "4番の甲状腺では、ホルモンが多すぎる、または足りない状態に注意します。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、ペムブロリズマブは高度の催吐性リスクの薬剤ではなく、制吐剤の予防投与が必須の留意点とはいえない。",
+      "say": "1番の吐き気止めを事前に使うのが必須となるほど、この薬の吐き気の危険は高くありません。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ペムブロリズマブは体重あたりなどの用量調節を腎機能に応じて行う薬剤ではなく、腎機能に応じた用量調節は求められない。",
+      "say": "2番のこの抗体薬では、腎機能の値に合わせた開始量の調整を通常は行いません。治療中は副作用などを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、イージーエフアール遺伝子変異陰性であることが副作用を増悪させるという関係はない。",
+      "say": "5番のイージーエフアールの変異が陰性という情報は、それだけで副作用が強くなるという意味ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "咳や息苦しさは間質性肺疾患、肺臓炎の初期症状として、また甲状腺機能の異常、機能低下症、亢進症、も代表的な免疫関連有害事象として、治療中に留意する。",
+      "say": "免疫を働かせる治療では、がん以外の臓器に炎症や機能の変化が出ることがあります。",
       "transform_codes": [
         "format"
       ]
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "投与前における制吐剤の予防投与",
-      "error_span": "投与前における制吐剤の予防投与",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -223,7 +223,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "投与前における腎機能に応じた用量の調節",
-      "error_span": "投与前における腎機能に応じた用量の調節",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -247,7 +247,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "治療中のEGFR遺伝子変異陰性に伴う副作用の増悪",
-      "error_span": "治療中のEGFR遺伝子変異陰性に伴う副作用の増悪",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -332,6 +332,34 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "免疫チェックポイント阻害薬の観察",
+      "rows": [
+        [
+          "肺",
+          "新しい咳・息苦しさ"
+        ],
+        [
+          "甲状腺",
+          "ホルモン値の変化"
+        ],
+        [
+          "考えること",
+          "免疫が正常な組織にも反応"
+        ]
+      ]
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。水分は、多めに摂取してくださいです。",
+      "say": "正解は1番。水分を多めに取るよう伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。処方2の薬剤は、飲みにくければ水に溶かしてから服用しても構いませんです。",
+      "say": "3番も正解です。処方二の散剤は水に溶かして飲めます。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "尿酸の排泄を促し、尿酸が析出しにくい状態を保つ指導が適切です。",
+      "say": "尿の中に尿酸が濃くなり、酸性だと結晶ができやすくなります。水分と、尿の酸性度の両方に対応します。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "水分を多くとって尿量を確保すると、尿酸の排泄が促され、尿路での尿酸の析出も抑えられます。",
+      "say": "1番の水分を多めに取る指導は、尿量を確保し、尿酸を排出しやすくするためです。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "この散剤は水に溶けやすく、水に溶かして服用しても問題ありません。",
+      "say": "3番のクエン酸塩の散剤は、水に溶けやすいので、そのまま飲みにくい場合は水に混ぜられます。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、アルコールは尿酸値を上げ、痛風発作の誘因になります。ビールにはプリン体も含まれます。毎日飲み続けてよいとはいえません。",
+      "say": "2番のビールを毎日飲み続ける指導は合いません。酒は尿酸値を上げ、痛風の発作につながることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、クエン酸カリウム、クエン酸ナトリウムは尿をアルカリ化し、尿酸の溶解性を高める薬です。尿を酸性にする作用はありません。",
+      "say": "4番の処方二は、尿を酸性にする薬ではありません。アルカリ側にして、尿酸を溶けやすくします。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、食後に服用するのは、ナプロキセンなどエヌエスエーアイディーエスによる胃腸障害を軽減するためです。吸収をよくするためという理由は正しくありません。",
+      "say": "5番のナプロキセンを食後に飲む指示は、胃への負担を減らすためです。吸収を良くすることが理由ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、水分を多めにとること、1、と、処方2、クエン酸カリウム、クエン酸ナトリウム配合散、を水に溶かして服用してもよいこと、3が正解です。",
+      "say": "尿を十分に出し、尿酸が結晶になりにくい状態を保ちます。",
       "transform_codes": [
         "format"
       ]
@@ -229,7 +229,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "毎日ビールを飲み続けていて構いません。",
-      "error_span": "毎日ビールを飲み続けていて構いません。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -244,16 +244,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "処方2 の薬剤は、尿をより酸性にする作用があります。",
-      "error_span": "処方2 の薬剤は、尿をより酸性にする作用があります。",
+      "judgement_span": "より酸性",
+      "error_span": "より酸性",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "処方3 及び4 の薬剤は、吸収をよくするために食後に服用してください。",
-      "error_span": "処方3 及び4 の薬剤は、吸収をよくするために食後に服用してください。",
+      "judgement_span": "吸収をよくするため",
+      "error_span": "吸収をよくするため",
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -323,6 +323,34 @@
       "literal": "NSAIDs",
       "meaning": "文字、略号または型番",
       "reading": "エヌエスエーアイディーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "痛風の症例での服薬指導",
+      "rows": [
+        [
+          "水分",
+          "尿量を確保"
+        ],
+        [
+          "クエン酸塩の散剤",
+          "水に溶かして服用できる"
+        ],
+        [
+          "ナプロキセンの食後服用",
+          "胃の負担を減らす"
+        ]
+      ]
     }
   ]
 }

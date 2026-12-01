@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。乳酸アシドーシスです。",
+      "say": "正解は3番。乳酸が増えた乳酸アシドーシスです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "動脈血ペーハー7.25、基準範囲7.35から7.45は酸性側で、炭酸水素イオン10ミリ当量毎リットル、基準範囲22から26は低値です。ピーエーシーオーツー18ミリメートル水銀柱、基準範囲35から45、も低いが、この値を代償のみと断定しない。したがって代謝性アシドーシスです。アニオンギャップはエヌエーマイナス、シーエルプラス炭酸水素イオン、イコール132マイナス、105足す10、イコール17ミリ当量毎リットルとなり、開大している。血中ケトン体は陰性で、乳酸は203ミリグラム毎デシリットル、基準範囲3.7から16.3、と著明に高い。",
+      "say": "血液のペーハーは七点二五、炭酸水素イオンは十で、両方低い値です。ナトリウム百三十二から塩化物百五と炭酸水素イオン十を引くと十七です。この差が広がり、乳酸も一デシリットル当たり二百三ミリグラムと高いため、乳酸アシドーシスです。",
       "transform_codes": [
         "format",
         "formula",
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、代謝性アルカローシスはペーハー上昇と炭酸水素イオン上昇を示します。本例はペーハーも炭酸水素イオンも低く、合致しない。",
+      "say": "1番の代謝性アルカローシスなら、ペーハーと炭酸水素イオンは高い方へ動きます。",
       "transform_codes": [
         "format",
         "label"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、糖尿病ケトアシドーシスではケトン体が陽性となります。本例は血中ケトン体、で、乳酸が高値であるため合致しない。",
+      "say": "2番の糖尿病ケトアシドーシスなら、ケトン体が増えます。この人はケトン体が陰性です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、単独の呼吸性アルカローシスでは、ペーハー7.25の酸血症、炭酸水素イオン10ミリ当量毎リットルの低下、乳酸203ミリグラム毎デシリットルの著明な上昇を説明できない。",
+      "say": "4番の呼吸性アルカローシスだけでは、血液のペーハーが低く、乳酸が高い所見を説明できません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、遠位型尿細管性アシドーシスでは、アニオンギャップは正常の高シーエル性アシドーシスとなります。本例は乳酸が著明に高く、アニオンギャップも開大しているため合致しない。",
+      "say": "5番の遠位型尿細管性アシドーシスでは一般に、測ったイオン同士の差は広がりません。",
       "transform_codes": [
         "format",
         "label"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "以上より、乳酸アシドーシスが最も適切です。",
+      "say": "まず血液が酸性に傾いていることを見て、乳酸やケトン体で原因を絞ります。",
       "transform_codes": [
         "format"
       ]
@@ -200,7 +200,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "代謝性アルカローシス",
-      "error_span": "代謝性アルカローシス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -208,7 +208,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "糖尿病ケトアシドーシス",
-      "error_span": "糖尿病ケトアシドーシス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -224,7 +224,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "呼吸性アルカローシス",
-      "error_span": "呼吸性アルカローシス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -232,7 +232,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "遠位型尿細管性アシドーシス",
-      "error_span": "遠位型尿細管性アシドーシス",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -427,6 +427,38 @@
       "literal": "−",
       "meaning": "減算または電荷",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "酸性に傾いた原因を絞る",
+      "rows": [
+        [
+          "酸血症",
+          "pH 7.25・HCO₃⁻ 10 mEq/L"
+        ],
+        [
+          "アニオンギャップ",
+          "132 − (105 + 10) = 17 mEq/L"
+        ],
+        [
+          "原因",
+          "乳酸203 mg/dL・ケトン体陰性"
+        ]
+      ],
+      "pinned_numbers": [
+        "Na⁺ 132 mEq/L",
+        "Cl⁻ 105 mEq/L",
+        "HCO₃⁻ 10 mEq/L"
+      ]
     }
   ]
 }

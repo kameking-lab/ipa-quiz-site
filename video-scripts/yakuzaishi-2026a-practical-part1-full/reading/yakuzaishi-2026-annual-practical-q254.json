@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。イダルシズマブです。",
+      "say": "正解は1番。ダビガトランにはイダルシズマブを準備します。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "お薬手帳の抗血栓薬はダビガトランエテキシラートで、直接トロンビン阻害薬です。最終服薬は同日の朝7時で、病院到着は9時でした。この薬の中和薬は、特異的中和抗体フラグメントのイダルシズマブです。",
+      "say": "この人は今朝ダビガトランを飲んでいます。ダビガトランはトロンビンを直接抑えます。イダルシズマブはダビガトランに結合し、その作用を弱めます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、プロタミンはヘパリンの中和薬で、ダビガトランには使いません。",
+      "say": "2番のプロタミンは、ヘパリンの作用を中和するときに使います。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、乾燥濃縮人プロトロンビン複合体は、主にワルファリン等のビタミンケー拮抗薬の効果の是正に用いられます。ダビガトランの特異的な中和薬ではありません。",
+      "say": "3番のプロトロンビン複合体は凝固因子を補います。ダビガトランに結合する特異的な薬とは働きが違います。",
       "transform_codes": [
         "format",
         "label"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、アンデキサネットアルファは、第エックスエー因子阻害薬、アピキサバン、リバーロキサバン等の中和薬です。ダビガトランは第エックスエー因子阻害薬ではありません。",
+      "say": "4番のアンデキサネットは、第十エー因子を抑える薬を中和する場合に使います。",
       "transform_codes": [
         "format",
         "label"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、メナテトレノン、ビタミンケー2はワルファリンの作用に拮抗します。ダビガトランには効果がありません。",
+      "say": "5番のメナテトレノンはビタミンケーです。ワルファリンによる凝固への影響を戻すときに使います。",
       "transform_codes": [
         "format",
         "label"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって1が正答です。",
+      "say": "脳出血で急いで手術する場合は、使っていた抗凝固薬の種類を確かめ、その作用を止める薬を選びます。",
       "transform_codes": []
     }
   ],
@@ -202,7 +202,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "プロタミン",
-      "error_span": "プロタミン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -210,7 +210,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "乾燥濃縮人プロトロンビン複合体",
-      "error_span": "乾燥濃縮人プロトロンビン複合体",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "アンデキサネット　アルファ",
-      "error_span": "アンデキサネット　アルファ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -226,7 +226,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "メナテトレノン",
-      "error_span": "メナテトレノン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -356,6 +356,33 @@
       "literal": "K2",
       "meaning": "文字、略号または型番",
       "reading": "ケー2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "抗凝固薬と主な中和薬",
+      "rows": [
+        [
+          "ダビガトラン",
+          "イダルシズマブ"
+        ],
+        [
+          "ヘパリン",
+          "プロタミン"
+        ],
+        [
+          "第Xa因子阻害薬",
+          "アンデキサネット"
+        ]
+      ]
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。処方2の薬剤は、服薬時に数秒間口に含み、口腔内全体に行き渡らせた後に嚥下する旨を患者に指導した、という選択肢です。",
+      "say": "正解は3番。処方二の液を口全体に行き渡らせてから飲み込みます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "処方2のイトラコナゾール経口液は口腔咽頭カンジダ症に対して、口腔、咽頭粘膜に薬液を行き渡らせる局所作用も期待して用いる。",
+      "say": "イトラコナゾールの経口液は、口やのどのカンジダに用います。数秒間口に含んで全体に触れさせ、そのあと飲み込みます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、薬剤感受性試験ではピペラシリンはエムアイシー以上128マイクログラム毎ミリリットルで耐性、アールイーエスアイエスティーエーエヌティー、です。耐性の薬剤への切り替えは不適切です。感性と判定されたセフトリアキソンやタゾバクタム、ピペラシリンが候補になる。",
+      "say": "1番のピペラシリンには、検査で菌が耐性と判定されています。効きにくい薬へ単独で切り替える提案はしません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、30日以上の長期投与とする根拠は問題文にない。肺膿瘍は認められておらず、誤嚥性肺炎が軽快に向かっているので、不必要な長期投与は耐性菌や副作用のリスクを高める。",
+      "say": "2番の三十日以上の投与は、病状から必要とする根拠がありません。状態に合わせて期間を判断します。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、フルカリック輸液は高カロリー輸液で浸透圧が高い。末梢静脈から投与すると静脈炎などの原因になるため、中心静脈から投与する製剤です。",
+      "say": "4番の高カロリー輸液は濃く、末梢の細い静脈を刺激するため、中心静脈から使う製剤です。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、ジフェンヒドラミンは抗コリン作用をもつ第一世代の抗ヒスタミン薬です。誤嚥への対応として提案する根拠は問題文になく、高齢者では口渇などの抗コリン性の副作用も問題になる。",
+      "say": "5番のジフェンヒドラミンは抗ヒスタミン薬です。飲み込みの改善に使う薬ではなく、口が渇くことがあります。",
       "transform_codes": [
         "format"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そのため、数秒間口に含んで全体に行き渡らせてから嚥下するよう指導するのは適切です。",
+      "say": "口やのどに真菌の感染があるときは、薬の液がその場所に触れるようにします。",
       "transform_codes": [
         "format"
       ]
@@ -215,8 +215,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "薬剤感受性試験結果より、処方1 の薬剤をピペラシリンへ切り替えるよう提案した。",
-      "error_span": "薬剤感受性試験結果より、処方1 の薬剤をピペラシリンへ切り替えるよう提案した。",
+      "judgement_span": "ピペラシリン",
+      "error_span": "ピペラシリン",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "新たな抗生物質への切り替え後は、少なくとも 30 日以上投与することを提案した。",
-      "error_span": "新たな抗生物質への切り替え後は、少なくとも 30 日以上投与することを提案した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -239,8 +239,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "食事摂取困難の対応として、フルカリック輸液（注）を末梢静脈から投与するよう提案した。",
-      "error_span": "食事摂取困難の対応として、フルカリック輸液（注）を末梢静脈から投与するよう提案した。",
+      "judgement_span": "末梢静脈",
+      "error_span": "末梢静脈",
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -248,7 +248,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "誤嚥が認められた場合の対応として、ジフェンヒドラミンの使用を提案した。",
-      "error_span": "誤嚥が認められた場合の対応として、ジフェンヒドラミンの使用を提案した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -352,5 +352,35 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/111-day2-2-q246-original-table.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "口腔咽頭カンジダ症の経口液",
+      "rows": [
+        [
+          "薬",
+          "イトラコナゾール"
+        ],
+        [
+          "使い方",
+          "数秒間口に含み全体に行き渡らせる"
+        ],
+        [
+          "その後",
+          "飲み込む"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/111-day2-2-q246-original-table.png"
   ]
 }

@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アセトアルデヒドです。",
+      "say": "正解は5番。酸化でアセトアルデヒドができます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ロラタジンのエチルカルバメートは、シーワイピーによりエトキシ基のオー側のシーエイチ2が酸化、ヒドロキシ化、される。生じた不安定なヘミアセタール型中間体は分解して、アセトアルデヒド、シーエイチ3シーエイチオーを放出し、カルバミン酸、エヌとシーオーオーエイチ、となります。このカルバミン酸は脱炭酸、二酸化炭素の脱離によって第二級アミンエーを与える。",
+      "say": "ロラタジンの酸素の先に、炭素が二つ並んでいます。酸化されてそこが外れると、アセトアルデヒドになります。残った部分は二酸化炭素を失い、活性のあるエーになります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、ギ酸エチルは、カルバメートの酸化的脱離で生じる産物ではない。炭素数、酸化段階が合わない。",
+      "say": "1番のギ酸エチルには、酸素を挟んで炭素が三つあります。外れる二つの炭素と数が合いません。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、炭酸ジエチルは、ここでの反応式、エープラスビープラス二酸化炭素、から生じる化合物ではない。",
+      "say": "2番の炭酸ジエチルにはエチル基が二つあります。外れる片側の二炭素からはできません。",
       "transform_codes": [
         "format",
         "label"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、カルバミン酸エチルは窒素を含むが、窒素はエー側に残るため、ビーにはならない。",
+      "say": "3番のカルバミン酸エチルには窒素があります。もとの窒素はエーに残ります。",
       "transform_codes": [
         "format",
         "label"
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、エタノールは加水分解、エステラーゼ型、では生じうるが、シーワイピーによる酸化的脱アルキルでは、アセトアルデヒドが生成する。",
+      "say": "4番のエタノールは末端がアルコールです。この反応では酸化によってアルデヒドの形で外れます。",
       "transform_codes": [
         "format",
         "label"
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって、ビーはアセトアルデヒドである、選択肢5。",
+      "say": "酸化で外れた二つの炭素が、どんな分子になるかを追います。",
       "transform_codes": [
         "format",
         "label"
@@ -227,7 +227,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "（構造式画像：ギ酸エチル H–C(=O)–O–CH2CH3。画像参照）",
-      "error_span": "（構造式画像：ギ酸エチル H–C(=O)–O–CH2CH3。画像参照）",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -235,7 +235,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "（構造式画像：炭酸ジエチル CH3CH2O–C(=O)–OCH2CH3。画像参照）",
-      "error_span": "（構造式画像：炭酸ジエチル CH3CH2O–C(=O)–OCH2CH3。画像参照）",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "（構造式画像：カルバミン酸エチル CH3CH2O–C(=O)–NH2。画像参照）",
-      "error_span": "（構造式画像：カルバミン酸エチル CH3CH2O–C(=O)–NH2。画像参照）",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -251,7 +251,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "（構造式画像：エタノール CH3CH2OH。画像参照）",
-      "error_span": "（構造式画像：エタノール CH3CH2OH。画像参照）",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -363,5 +363,35 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/official-question-page-413105c37b0602cd1a83.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "ロラタジンの酸化による変化",
+      "rows": [
+        [
+          "外れる部分",
+          "炭素2個"
+        ],
+        [
+          "化合物B",
+          "アセトアルデヒド"
+        ],
+        [
+          "残った部分",
+          "二酸化炭素を失いAになる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/official-question-page-413105c37b0602cd1a83.png"
   ]
 }

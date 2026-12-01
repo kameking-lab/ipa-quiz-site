@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。鉄代謝異常です。",
+      "say": "正解は3番。鉄の利用に異常があります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。貧血です。",
+      "say": "5番も正解です。貧血が起きています。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイチビー7.6グラム毎デシリットル、赤血球230かける10の4乗毎マイクロリットルと低下しており、貧血があります。エムシーブイは80フェムトリットルで基準値内です。慢性腎不全、イージーエフアール14.4の患者さんなので、腎性貧血が考えられます。またトランスフェリン飽和度、ティーエスエーティー、は15パーセントで基準値、20から30パーセントを下回っており、鉄の利用が不足した鉄代謝異常の状態です。",
+      "say": "5番はヘモグロビンが一デシリットル当たり七点六と低いことから判断します。3番の鉄を運ぶタンパク質に鉄が付いている割合も十五パーセントで、基準を下回ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、エルブイイーエフは60パーセント、ビーエヌピーは17.2ピコグラム毎ミリリットルで基準値未満、下肢浮腫もありません。心不全を示す所見はなく、不適切です。",
+      "say": "1番の心不全を示すには、心臓が血を送り出す割合やビーエヌピーなどを見ます。結果は心不全を強く示していません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、補正シーエー8.7ミリグラム毎デシリットル、ピー4.4ミリグラム毎デシリットル、アイエヌティーエーシーティーとピーティーエイチ50ピコグラム毎ミリリットル、基準値10から65、はいずれも大きな異常がありません。現時点で骨代謝異常を示す所見はなく、不適切です。",
+      "say": "2番の骨代謝に関わるカルシウム、リン、副甲状腺ホルモンには、大きな異常が示されていません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、エーエスティー25国際単位毎リットル、エーエルティー15国際単位毎リットルは正常範囲です。血清アルブミン3.2グラム毎デシリットルはやや低めですが、肝不全と判断する根拠はなく、不適切です。",
+      "say": "4番の肝不全は、低めのアルブミンだけでは判断しません。ここで明らかなのは、腎機能の低下と貧血です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって3と5が適切です。",
+      "say": "赤血球の中のヘモグロビンと、赤血球を作るために使える鉄の量を見ます。",
       "transform_codes": [
         "format"
       ]
@@ -206,7 +206,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "心不全",
-      "error_span": "心不全",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "骨代謝異常",
-      "error_span": "骨代謝異常",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -230,7 +230,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "肝不全",
-      "error_span": "肝不全",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -543,6 +543,32 @@
       "literal": "]",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "慢性腎不全で見られる貧血",
+      "rows": [
+        [
+          "Hb",
+          "7.6 g/dLで低値"
+        ],
+        [
+          "TSAT",
+          "15%で低値"
+        ],
+        [
+          "病態",
+          "貧血と鉄代謝異常"
+        ]
+      ]
     }
   ]
 }

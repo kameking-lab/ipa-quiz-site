@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。屈折率は媒質の誘電率と光の波長に関係する、という選択肢です。",
+      "say": "正解は1番。屈折率には媒質の性質と光の波長が関わります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。コアの屈折率をエヌエー、クラッドの屈折率をエヌビーとすると、エヌエーはエヌビーより大きい、という選択肢です。",
+      "say": "3番も正解です。中心のコアのほうが屈折率は大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "屈折率は光が進む媒質の誘電率に関係し、同じ媒質でも光の波長によって変わります。光ファイバーのコアはクラッドより屈折率が高く、コア側から境界に当たる光は条件を満たすと全反射します。",
+      "say": "1番の屈折率は、光が媒質を進む速さに関わり、媒質の電気的な性質や光の波長で変わります。3番では、内側の屈折率を高くし、ある角度以上で光を境界から漏らさず反射させます。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、屈折率が大きい媒質ほど、光はゆっくり進みます。",
+      "say": "2番では媒質一の方が速いとしています。図では媒質一の角度の方が小さく、屈折率は高いので、光は遅く進みます。4番の式は、それぞれの媒質の屈折率と、同じ側の角度の正弦を掛けます。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、媒質2から逆向きに入射する場合、全反射が起きない範囲では、入射角を大きくすると屈折角も大きくなります。",
+      "say": "5番では、逆向きに光を入れると屈折角が小さくなるとしています。全反射しない範囲なら、入射角を大きくすると屈折角も大きくなります。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "屈折の角度を求めるときは、それぞれの媒質の屈折率と、その媒質側の角度のサインを掛け合わせます。",
+      "say": "光を繊維の中にとどめるには、屈折率の高いコアから低い外側へ向かう光を全反射させます。",
       "transform_codes": [
         "format"
       ]
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "媒質1中の光の速さは媒質2中よりも速い。",
-      "error_span": "媒質1中の光の速さは媒質2中よりも速い。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -232,7 +232,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "n1 sinθr = n2 sinθi が成り立つ。",
-      "error_span": "n1 sinθr = n2 sinθi が成り立つ。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -240,7 +240,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "媒質2からθrより大きい入射角で光を入射すると媒質1の屈折角はθiより小さくなる。",
-      "error_span": "媒質2からθrより大きい入射角で光を入射すると媒質1の屈折角はθiより小さくなる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     }
@@ -358,5 +358,33 @@
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/content/001677933.pdf#page=2"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "光ファイバーの全反射",
+      "rows": [
+        [
+          "中心のコア",
+          "屈折率が高い"
+        ],
+        [
+          "外側のクラッド",
+          "屈折率が低い"
+        ],
+        [
+          "屈折の式",
+          "n₁ sin θᵢ = n₂ sin θᵣ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/official-question-page-26999b3e1e4ec82ea982.png"
   ]
 }

@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2回です。",
+      "say": "正解は2番。一時間に二回の換気が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "教室の体積は面積80平方メートルに高さ2.5メートルをかけ、200立方メートルです。室内と外気の濃度差は0.06から0.01を引いた0.05ピーピーエムです。発生量0.02リットル毎時を、この濃度差の体積比で割ると換気量は400立方メートル毎時です。",
+      "say": "床は八十平方メートル、高さは二点五メートルなので、体積は二百立方メートルです。毎時のガスは零点零二リットルです。室内の目標零点零六から外気の零点零一を引くと、濃度差は零点零五ピーピーエムです。発生量をこの体積の割合で割ると、毎時四百立方メートルです。部屋の二百で割って、毎時二回になります。児童からのこのガスの発生は、条件に含めません。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "換気量を教室の容積200立方メートルで割ると、必要な換気回数は1時間当たり2回です。",
+      "say": "発生するガスを換気で運び出す量から、部屋の空気が入れ替わる回数を求めます。",
       "transform_codes": [
         "format"
       ]
@@ -152,7 +152,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1回",
-      "error_span": "1回",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "3回",
-      "error_span": "3回",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4回",
-      "error_span": "4回",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -184,9 +184,42 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5回",
-      "error_span": "5回",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "燃焼ガスを基準内に保つ換気",
+      "rows": [
+        [
+          "教室の体積",
+          "80 × 2.5 = 200 m³"
+        ],
+        [
+          "室内外の差",
+          "0.06 − 0.01 = 0.05 ppm"
+        ],
+        [
+          "必要換気量",
+          "0.00002 ÷ (0.05 × 10⁻⁶) = 400 m³/h"
+        ],
+        [
+          "換気回数",
+          "400 ÷ 200 = 2回/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "発生0.02 L/h",
+        "室内0.06 ppm",
+        "外気0.01 ppm",
+        "教室200 m³"
+      ]
     }
   ]
 }

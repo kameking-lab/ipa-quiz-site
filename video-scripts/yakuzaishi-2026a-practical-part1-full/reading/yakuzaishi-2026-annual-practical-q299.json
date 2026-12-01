@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。排尿困難の症状の有無です。",
+      "say": "正解は4番。尿が出にくくないか確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。緑内障の有無です。",
+      "say": "5番も正解です。緑内障の有無も確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "プロピベリンは抗コリン作用をもつ。そのため、排尿困難、尿閉のおそれ、や閉塞隅角緑内障がある人では症状を悪化させるおそれがある。",
+      "say": "プロピベリンには抗コリン作用があります。膀胱の収縮を抑える働きがあるので、すでに尿が出にくい人には注意が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "抗コリン作用により排尿困難が悪化し、尿閉を起こすおそれがあるため、事前に確認する。",
+      "say": "4番です。尿が出にくい状態が悪くなると、膀胱に尿がたまって出なくなるおそれがあります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "抗コリン作用により眼圧が上昇し、緑内障が悪化するおそれがあるため、事前に確認する。",
+      "say": "5番です。特に閉塞隅角緑内障では、目の中の圧力が上がり、病状が悪くなるおそれがあります。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、喫煙歴は、プロピベリンを使用できるかどうかを判断する重要な確認事項ではない。",
+      "say": "1番の喫煙歴よりも、この薬で悪化し得る排尿困難や緑内障を先に確認します。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、光線過敏症の既往歴は、プロピベリンの使用可否を判断する主要な確認事項ではない。",
+      "say": "2番の光線過敏症は、日光などで皮膚に症状が出ることです。今回の薬を選ぶときの主な確認点は、抗コリン作用に関わる症状です。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、この選択肢は、今回の使用可否の判断で優先して確認すべき内容としては選べない。優先すべきは抗コリン作用に関する確認です。",
+      "say": "3番のジュースを飲む習慣より、まず薬を使える体の状態かを確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "使用可否の判断のため、排尿困難の症状の有無、4、と緑内障の有無、5の確認が重要です。",
+      "say": "プロピベリンを使う前に、尿の出方と目の病気を確認します。",
       "transform_codes": [
         "format"
       ]
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "喫煙歴",
-      "error_span": "喫煙歴",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -223,7 +223,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "光線過敏症の既往歴",
-      "error_span": "光線過敏症の既往歴",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -231,7 +231,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "グレープフルーツジュースの飲用習慣",
-      "error_span": "グレープフルーツジュースの飲用習慣",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -277,6 +277,30 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "プロピベリンを使う前の確認",
+      "rows": [
+        [
+          "排尿困難",
+          "尿閉のおそれ"
+        ],
+        [
+          "閉塞隅角緑内障",
+          "眼圧上昇のおそれ"
+        ]
+      ]
     }
   ]
 }

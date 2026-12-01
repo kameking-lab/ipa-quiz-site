@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。このミネラルウォーターではなく、水道水などの軟水で服用してくださいです。",
+      "say": "正解は1番。この硬水は避け、水道水などで飲みます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。噛んだり舐めたりせずに服用してくださいです。",
+      "say": "4番も正解です。かんだりなめたりせずに飲み込みます。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リセドロン酸は、シーエー、エムジーなどの多価金属イオンとキレートを形成して吸収が低下します。そのため、硬度の高い水ではなく、水道水などの軟水、または水、で服用します。また、口腔、咽頭、食道の刺激や潰瘍を避けるため、噛んだり舐めたりせず、コップ1杯の水で服用します。よって1と4が適切です。",
+      "say": "1番のリセドロン酸は、硬水のカルシウムやマグネシウムと結合すると吸収が減ります。4番は、かんだりなめたりすると口に長く触れ、口やのどの粘膜を刺激するため、錠剤のまま飲みます。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、服用後は少なくとも30分間は飲食を避けるよう指導します。",
+      "say": "2番のすぐに朝食を取る行為は、吸収を妨げます。服用から少なくとも三十分は飲食を避けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、尿が橙赤色になる説明はリセドロン酸には当てはまりません。",
+      "say": "3番の橙赤色の尿は、この薬で通常説明する変化ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、飲み忘れた場合は、翌朝に1錠服用し、その後は定められた曜日の服用に戻します。同じ日の昼食前などに服用させません。",
+      "say": "5番の週一回の薬では、朝食を取った後に同日の昼にずらしません。飲み忘れは製品の指示に沿って、翌朝以降に対応します。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問238で求めた総硬度は約930ミリグラム毎リットルで、基準の300ミリグラム毎リットル以上にあたります。",
+      "say": "薬が水の中の金属と結び付かないようにし、口や食道に長く触れないようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -210,8 +210,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "服用後すぐに朝食を摂ってください。",
-      "error_span": "服用後すぐに朝食を摂ってください。",
+      "judgement_span": "すぐに朝食",
+      "error_span": "すぐに朝食",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -219,7 +219,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "代謝物で尿が橙赤色になることがあります。",
-      "error_span": "代謝物で尿が橙赤色になることがあります。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -234,8 +234,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "服用を忘れて朝食を摂った場合は、昼食前の空腹時に服用してください。",
-      "error_span": "服用を忘れて朝食を摂った場合は、昼食前の空腹時に服用してください。",
+      "judgement_span": "昼食前",
+      "error_span": "昼食前",
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -345,6 +345,32 @@
       "literal": "930 mg/L",
       "meaning": "数値と単位",
       "reading": "930ミリグラム毎リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "リセドロン酸の服用",
+      "rows": [
+        [
+          "水",
+          "水道水など・硬水は避ける"
+        ],
+        [
+          "飲み方",
+          "かまず、なめずに服用"
+        ],
+        [
+          "服用後",
+          "30分以上は飲食を避ける"
+        ]
+      ]
     }
   ]
 }

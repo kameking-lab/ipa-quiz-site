@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。反応ピーが主に脾臓などの細網内皮系で進行している、という選択肢です。",
+      "say": "正解は1番。ヘムが分解される主な場所は脾臓などです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。化合物ビーの尿中への排出が増加している、という選択肢です。",
+      "say": "5番も正解です。水に溶ける直接ビリルビンが尿に増えます。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "反応ピーはヘムオキシゲナーゼによるヘムの分解で、主に脾臓などの細網内皮系で進行する。化合物エーは非抱合型、間接、ビリルビン、反応キューは肝臓でのグルクロン酸抱合、化合物ビーは抱合型、直接、ビリルビンです。この患者は胆嚢結石で胆汁の排泄が妨げられ、直接ビリルビンが3ミリグラム毎デシリットルと上昇している。",
+      "say": "赤血球のヘムからできるエーは、水に溶けにくい間接ビリルビンです。肝臓で糖の仲間が付くと、水に溶けるビーになります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ヘムの分解、ヘム、続いて、ビリベルジン、は主に脾臓などの細網内皮系で行われる。この過程は通常どおり進行しており、該当する。",
+      "say": "1番の反応ピーは、脾臓などで古い赤血球のヘムを処理する反応です。5番では胆汁が流れにくくなり、ビーが血液に戻って尿に増えます。",
       "transform_codes": [
         "format",
         "formula"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、反応キューのグルクロン酸抱合は主に肝臓、肝細胞の小胞体、で行われる。",
+      "say": "2番の反応キューは、腎臓ではなく肝臓でグルクロン酸を付ける反応です。",
       "transform_codes": [
         "format",
         "label"
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、非抱合型ビリルビン、化合物エー、は水に難溶で、血中ではアルブミンと結合して運搬される。リポタンパク質ではないので誤り。",
+      "say": "3番のエーは水に溶けにくく、血液中ではアルブミンにつかまって運ばれます。",
       "transform_codes": [
         "format",
         "label"
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、本患者で上昇しているのは直接ビリルビン、化合物ビー、であり、化合物エーの血清値が正常より低いとする根拠はない。",
+      "say": "4番はエーが正常より低いとしています。検査で高くなっているのは直接のビーで、エーが低いとは判断できません。",
       "transform_codes": [
         "format",
         "label"
@@ -218,7 +218,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抱合型ビリルビンは水溶性のため血中に増えると尿中への排出が増加する。",
+      "say": "赤血球の色素が分解されたあと、肝臓で水に溶ける形に変わると、尿にも出せるようになります。",
       "transform_codes": []
     }
   ],
@@ -234,16 +234,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "反応Qが主に腎臓で進行している。",
-      "error_span": "反応Qが主に腎臓で進行している。",
+      "judgement_span": "腎臓",
+      "error_span": "腎臓",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "化合物Aが血液中でリポタンパク質に結合している。",
-      "error_span": "化合物Aが血液中でリポタンパク質に結合している。",
+      "judgement_span": "リポタンパク質",
+      "error_span": "リポタンパク質",
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -251,7 +251,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "化合物Aの血清値は正常の範囲よりも低い。",
-      "error_span": "化合物Aの血清値は正常の範囲よりも低い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
@@ -313,5 +313,35 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/official-question-page-7b6591a4587e957e46f8.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "steps",
+      "title": "ヘムからビリルビンへ",
+      "rows": [
+        [
+          "脾臓など",
+          "ヘムを分解"
+        ],
+        [
+          "肝臓",
+          "水に溶ける直接ビリルビンに変換"
+        ],
+        [
+          "胆汁の流れが悪い",
+          "直接ビリルビンが尿に増える"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/official-question-page-7b6591a4587e957e46f8.png"
   ]
 }

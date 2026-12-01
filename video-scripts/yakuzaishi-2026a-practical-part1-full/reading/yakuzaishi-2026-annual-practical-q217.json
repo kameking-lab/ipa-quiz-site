@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。症状が安定している日でも、毎日続けて処方1の薬剤を吸入するよう指導した、という選択肢です。",
+      "say": "正解は2番。調子の良い日も吸入を続けます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。処方1の薬剤の使用により、血圧が上昇するおそれがあることを説明した、という選択肢です。",
+      "say": "4番も正解です。血圧が上がる可能性を伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "処方1は長時間作用性抗コリン薬と長時間作用性ベータ2刺激薬の配合剤で、維持療法として症状の有無にかかわらず毎日継続します。",
+      "say": "処方の吸入薬は、気管支を長く広げる二種類の薬を含みます。症状が出たときだけ使う薬とは目的が違います。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "維持療法薬なので、症状が安定していても毎日継続するよう指導します。",
+      "say": "2番の毎日の吸入は、気管支を広い状態に保つ治療なので、症状が安定していても続けます。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ベータ2刺激薬により血圧上昇のおそれがあるため説明が必要です。",
+      "say": "4番の血圧上昇は、ベータツー受容体を刺激する成分の副作用として注意します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、シーオーピーディーでは運動療法を含む呼吸リハビリテーションが推奨され、安静一辺倒の指導は不適切です。",
+      "say": "1番の安静だけを指示するより、無理のない運動を取り入れる呼吸リハビリを行います。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、動悸が継続使用で治まると決めつけるのは不適切で、症状が出たら相談するよう伝えるべきです。",
+      "say": "3番の動悸は、使い続ければ治まると決めず、出た場合は相談するよう伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、シーオーピーディー患者ではインフルエンザワクチン接種が推奨されるため、接種しないよう説明するのは不適切です。",
+      "say": "5番のインフルエンザの予防は、肺の症状の悪化を防ぐためにも重要です。ワクチンを避ける理由はありません。",
       "transform_codes": [
         "format",
         "label"
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビランテロール、ベータ2刺激薬により血圧上昇や動悸などが起こりうるため、高血圧治療中の患者にはその説明が適切です。",
+      "say": "息切れを抑える毎日の吸入では、継続の目的と副作用が出た場合の相談先を伝えます。",
       "transform_codes": [
         "format"
       ]
@@ -223,7 +223,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "散歩などの運動は行わず、安静に生活するよう指導した。",
-      "error_span": "散歩などの運動は行わず、安静に生活するよう指導した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -239,7 +239,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "処方1の薬剤を吸入開始後に動悸が起こることがあるが、継続使用により動悸は治まると説明した。",
-      "error_span": "処方1の薬剤を吸入開始後に動悸が起こることがあるが、継続使用により動悸は治まると説明した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -255,7 +255,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "インフルエンザワクチンを接種しないよう説明した。",
-      "error_span": "インフルエンザワクチンを接種しないよう説明した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -320,6 +320,34 @@
       "literal": "β",
       "meaning": "ギリシャ文字または単位",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "COPDの維持吸入薬",
+      "rows": [
+        [
+          "日々の使用",
+          "症状が安定していても継続"
+        ],
+        [
+          "注意する症状",
+          "血圧上昇・動悸"
+        ],
+        [
+          "動悸が出たら",
+          "医療者へ相談"
+        ]
+      ]
     }
   ]
 }

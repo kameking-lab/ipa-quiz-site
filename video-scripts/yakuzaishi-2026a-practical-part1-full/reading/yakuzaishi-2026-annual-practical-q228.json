@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。バンコマイシンの中止です。",
+      "say": "正解は5番。この患者ではバンコマイシンの中止を提案します。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "バンコマイシン投与開始後7日目の所見は、体温36.2度、白血球8600毎マイクロリットル、シーアールピー0.25ミリグラム毎デシリットル、創部浸出液なしです。発熱や炎症所見は改善し、感染症の改善が示唆されます。血清クレアチニン0.6ミリグラム毎デシリットルで腎機能も保たれています。",
+      "say": "治療七日目に熱は下がり、炎症を示すシーアールピーも低くなっています。傷から出る液もありません。感染が改善したと判断し、抗菌薬の終了を提案します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、感染症の改善所見があり、副作用などで薬剤を変更すべき情報もありません。リネゾリドへ変更する必要はありません。",
+      "say": "1番のリネゾリドへの変更を考えるのは、今の薬で改善しないなどの理由がある場合です。この症例では改善しています。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、テイコプラニンも抗エムアールエスエー薬です。改善している以上、同系統の薬への変更は不要です。",
+      "say": "2番のテイコプラニンも同じ菌に対する薬です。改善しているため、別の薬へつなぐ根拠がありません。",
       "transform_codes": [
         "format",
         "label"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、セファゾリンはエムアールエスエーには無効です。変更する理由もありません。",
+      "say": "3番のセファゾリンは、検出されたメチシリン耐性黄色ブドウ球菌に対する薬として選べません。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、腎機能は保たれており、減量が必要な所見はありません。炎症所見が改善しているので、継続を前提にした減量より中止が適切です。",
+      "say": "4番の減量は治療を続ける前提です。腎機能の悪化もなく、感染が改善したため、ここでは治療を終える提案です。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "このため、薬剤師はバンコマイシンの中止、終了を提案するのが最も適切です。",
+      "say": "抗菌薬を続けるかは、菌が検出されたことだけで決めず、全身と傷の改善を見ます。",
       "transform_codes": [
         "format"
       ]
@@ -196,7 +196,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "バンコマイシンからリネゾリドへの変更",
-      "error_span": "バンコマイシンからリネゾリドへの変更",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -204,7 +204,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "バンコマイシンからテイコプラニンへの変更",
-      "error_span": "バンコマイシンからテイコプラニンへの変更",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -212,7 +212,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "バンコマイシンからセファゾリンへの変更",
-      "error_span": "バンコマイシンからセファゾリンへの変更",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -220,7 +220,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "バンコマイシンの減量",
-      "error_span": "バンコマイシンの減量",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -368,6 +368,33 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "抗菌薬を終える判断材料",
+      "rows": [
+        [
+          "全身",
+          "解熱・CRP 0.25 mg/dL"
+        ],
+        [
+          "創部",
+          "浸出液なし"
+        ],
+        [
+          "提案",
+          "投与7日目の所見から中止を検討"
+        ]
+      ]
     }
   ]
 }
