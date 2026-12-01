@@ -125,47 +125,17 @@
       "id": "q2.09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、「5年」という内容でした。義務船舶局を除く船舶局の免許有効期間として5年が指定されている。根拠規定との直接照合は未実施。",
+      "say": "2番の「5年」が正解です。有効期間は、いまの免許で無線局を運用できる期間です。電波法施行規則では、義務船舶局を除く船舶局の免許は、免許の日から5年です。義務船舶局は、法令によって無線設備の設置が必要な船舶局で、この設問では除かれています。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "2"
     },
     {
-      "id": "q2.10",
-      "role": "reason",
-      "source_ref": "choices[1]",
-      "say": "1番は、「10年」という内容でした。義務船舶局を除く船舶局の免許期間として公式解答が示す年数より長い。",
-      "transform_codes": [
-        "oral_syntax"
-      ],
-      "choice_label": "1"
-    },
-    {
-      "id": "q2.11",
-      "role": "reason",
-      "source_ref": "choices[3]",
-      "say": "3番は、「4年」という内容でした。当該船舶局の免許有効期間を4年とする選択肢は公式解答と一致しません。",
-      "transform_codes": [
-        "oral_syntax"
-      ],
-      "choice_label": "3"
-    },
-    {
-      "id": "q2.12",
-      "role": "reason",
-      "source_ref": "choices[4]",
-      "say": "4番は、「3年」という内容でした。当該船舶局の免許有効期間を3年とする選択肢は公式解答と一致しません。",
-      "transform_codes": [
-        "oral_syntax"
-      ],
-      "choice_label": "4"
-    },
-    {
       "id": "q2.13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "根拠規定との直接照合は未実施。",
+      "say": "この問では義務船舶局を除き、当てはまる5年を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +148,8 @@
       "verdict": "incorrect",
       "judgement_span": "１０年",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "q2.10"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.09"
     },
     {
       "choice_label": "2",
@@ -194,16 +164,16 @@
       "verdict": "incorrect",
       "judgement_span": "４年",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "q2.11"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "３年",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "q2.12"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.09"
     }
   ],
   "visuals": [
@@ -212,23 +182,25 @@
         "q2.09",
         "q2.13"
       ],
-      "kind": "table",
-      "title": "法規",
+      "kind": "compare",
+      "title": "船舶局の免許の有効期間",
       "rows": [
         [
-          "判定",
-          "2番"
+          "通常の船舶局",
+          "免許を受けた日から5年"
         ],
         [
-          "根拠",
-          "義務船舶局を除く船舶局の免許有効期間として5年が指定されている"
-        ],
-        [
-          "条件",
-          "根拠規定との直接照合は未実施"
+          "義務船舶局",
+          "この問題の対象外。免許の有効期間は無期限"
         ]
       ],
-      "caption": "法規の判断材料"
+      "caption": "船舶局の区分を先に確認"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "義務船舶局を除く船舶局の免許の有効期間は免許の日から5年",
+      "source": "https://laws.e-gov.go.jp/law/325M50080000014#Mp-At_7"
     }
   ]
 }
