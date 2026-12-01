@@ -1,0 +1,198 @@
+{
+  "question_id": "sekou-kenchiku2-2026-late-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf#page=27",
+    "law_reference_date": "2026-01-01",
+    "question_data_path": "data/questions/sekou-kenchiku2/2026-late.json"
+  },
+  "original": {
+    "prompt": "長方形断面を有する部材の応力度の算定とそれに用いる変数の組合せとして，最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "梁のせん断応力度の算定 — 梁幅"
+      },
+      {
+        "label_official": "2",
+        "text": "縁応力度の算定 — 断面係数"
+      },
+      {
+        "label_official": "3",
+        "text": "引張応力度の算定 — 断面二次半径"
+      },
+      {
+        "label_official": "4",
+        "text": "座屈応力度の算定 — 細長比"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "長方形断面の応力度と算定に用いる変数の組合せで、最も不適当なものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。断面の応力度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "長方形断面を有する部材の応力度の算定とそれに用いる変数の組合せとして、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。梁のせん断応力度の算定に用いる変数は、梁幅。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。縁応力度の算定に用いる変数は、断面係数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。引張応力度の算定に用いる変数は、断面二次半径。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。座屈応力度の算定に用いる変数は、細長比。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "長方形断面の応力度と算定に用いる変数の組合せで、最も不適当なものを一つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、3番。引張応力度の算定に用いる変数は、断面二次半径です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "軸方向の引張応力度は、引張力を断面積で割って求める。断面二次半径は、圧縮材の有効座屈長さから細長比を求める際に用いる。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、長方形断面のせん断応力度の式には梁幅が入る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、曲げの縁応力度は曲げモーメントを断面係数で割って求める。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、細長比は圧縮材の座屈しやすさを表す。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "引張り、曲げ、せん断、座屈では、使う断面の性質がそれぞれ異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "梁のせん断応力度の算定 — 梁幅",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "縁応力度の算定 — 断面係数",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "引張応力度の算定 — 断面二次半径",
+      "error_span": "引張応力度の算定 — 断面二次半径",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "座屈応力度の算定 — 細長比",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "s12"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,241 @@
+{
+  "question_id": "sekou-kenchiku2-2026-late-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r08_2kg_mondai.pdf#page=27",
+    "question_data_path": "data/questions/sekou-kenchiku2/2026-late.json"
+  },
+  "original": {
+    "prompt": "図に示す単純梁AB に等変分布荷重が作用したとき，支点Ａの垂直反力V_A及び支点Ｂの垂直反力V_Bの大きさの比率として，正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "V_A：V_B＝1：3"
+      },
+      {
+        "label_official": "2",
+        "text": "V_A：V_B＝1：2"
+      },
+      {
+        "label_official": "3",
+        "text": "V_A：V_B＝2：1"
+      },
+      {
+        "label_official": "4",
+        "text": "V_A：V_B＝3：1"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "支点Aと支点Bの垂直反力の大きさについて、正しい比率を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。単純梁の支点反力。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す単純梁エービー に等変分布荷重が作用したとき、支点エーの垂直反力ブイ、添字エー、及び支点ビーの垂直反力ブイ、添字ビー、の大きさの比率として、正しいものはどれか。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "両端を支えた梁の図です。下向きの荷重は左の支点エーでゼロで、右の支点ビーに向けて直線的に増えます。支点エーとビーに上向きの垂直反力が描かれています。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。支点エーの垂直反力と支点ビーの垂直反力の比は1対3。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。支点エーの垂直反力と支点ビーの垂直反力の比は1対2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。支点エーの垂直反力と支点ビーの垂直反力の比は2対1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。支点エーの垂直反力と支点ビーの垂直反力の比は3対1。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "支点エーと支点ビーの垂直反力の大きさについて、正しい比率を一つ選べ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、2番。支点エーの垂直反力と支点ビーの垂直反力の比は1対2です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "三角形の分布荷重を一つの合力に置き換えます。その位置は支点エーから梁の長さの3分の2です。支点エーのまわりのモーメントのつり合いから、支点ビーの反力は合力の3分の2です。鉛直方向の力のつり合いから、残りの3分の1が支点エーの反力になるので、1対2です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "三角形の分布荷重は、その重心に作用する一つの荷重に置き換えられます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "V_A：V_B＝1：3",
+      "error_span": "V_A：V_B＝1：3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "V_A：V_B＝1：2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "V_A：V_B＝2：1",
+      "error_span": "V_A：V_B＝2：1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "V_A：V_B＝3：1",
+      "error_span": "V_A：V_B＝3：1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "s11"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "式・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・変数",
+      "reading": "エー"
+    },
+    {
+      "literal": "AB",
+      "meaning": "英字・変数",
+      "reading": "エービー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": "V",
+      "meaning": "英字・変数",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "_A",
+      "meaning": "添字",
+      "reading": "、添字エー、"
+    },
+    {
+      "literal": "_B",
+      "meaning": "添字",
+      "reading": "、添字ビー、"
+    }
+  ]
+}
