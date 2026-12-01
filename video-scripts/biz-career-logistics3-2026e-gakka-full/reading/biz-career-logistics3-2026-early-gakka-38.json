@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。情報系情報システムとは、社内外のコミュニケーションを目的とした電子メールやホームページ、グループウェアなど情報伝達・共有・管理を目的としたシステムであるという選択肢です。",
+      "say": "正解はウ。メールや情報共有の道具は、情報系のシステムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "メールやグループウェアは、関係者への伝達と知識・情報の共有を支える情報系です。",
+      "say": "ウの情報系は、情報を伝え、仕事をする人同士で共有する仕組みです。例えば、電子メールで知らせたり、グループウェアで予定や資料を一緒に見たりできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。全社の財務・会計・人事など、企業活動を支える中核のデータ処理が基幹系です。",
+      "say": "アの日々の個別業務の処理を助ける仕組みは、設問の区分では業務系です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。日常の個別業務を支えるシステムが業務系です。選択肢の財務・会計・人事は基幹系に当たります。",
+      "say": "イの財務、会計、人事など、会社全体の土台を支える情報の処理は、設問の基幹系に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。計画系・実行系は業務を立案する処理と遂行する処理の区分です。設問のコミュニケーション中心の情報系を分ける説明ではありません。",
+      "say": "エの計画系と実行系は、業務を計画するか、実際に行うかという分け方です。ここでの情報共有の区分を分ける説明ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全社の財務・会計・人事など、企業活動を支える中核のデータ処理が基幹系です。",
+      "say": "企業活動の土台、個別の業務、情報の伝達のどれを支える仕組みかで見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "基幹系情報システムとは、企業活動における日常業務処理を行うシステムである。",
-      "error_span": "基幹系情報システムとは、企業活動における日常業務処理を行うシステムである。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -187,8 +187,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "業務系情報システムとは、企業経営に直接的に関係する財務、会計、人事などの情報を管理・処理するシステムである。",
-      "error_span": "業務系情報システムとは、企業経営に直接的に関係する財務、会計、人事などの情報を管理・処理するシステムである。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -203,9 +203,31 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "情報系情報システムは、さらに計画系、実行系の情報システムに分けられる。",
-      "error_span": "情報系情報システムは、さらに計画系、実行系の情報システムに分けられる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "企業の3種類の情報システム",
+      "rows": [
+        [
+          "基幹系",
+          "財務や会計など会社の土台を支える"
+        ],
+        [
+          "業務系",
+          "日常の個別業務を支える"
+        ],
+        [
+          "情報系",
+          "メールなどで情報を伝え、共有する"
+        ]
+      ],
+      "caption": "何を支えるシステムかを確認"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。商品が出荷される工場は、ノードには含まれないという選択肢です。",
+      "say": "正解はア。商品を出荷する工場はノードに含まれない、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "工場は貨物の出発点です。輸送ネットワークのノードには、通過する拠点に加え発着点も含まれます。",
+      "say": "アの工場は、荷が輸送の網に入る出発点です。ノードとは、荷が出る点、通る点、着く点です。荷をいったん積み替える場所だけでなく、最初に出す工場も含めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。流通業務団地やトラックターミナルは、貨物や輸送手段が集まる結節点です。",
+      "say": "イの流通業務団地やトラックターミナルは、荷やトラックが集まる中継のノードです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。消費地点は貨物の終点であり、ネットワーク上のノードに含まれます。",
+      "say": "ウの住宅や店舗は、荷を届ける最後の場所なので、終点のノードに入ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。リンクは拠点をつなぐ経路です。物流網はノードとリンクで表現できます。",
+      "say": "エがいうリンクは、工場から拠点へ、拠点から店舗へと、点同士を結ぶ道のことです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流通業務団地やトラックターミナルは、貨物や輸送手段が集まる結節点です。",
+      "say": "ノードは荷が出る、通る、着く地点で、リンクはその地点をつなぐ道です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +179,8 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "商品が出荷される工場は、ノードには含まれない。",
-      "error_span": "商品が出荷される工場は、ノードには含まれない。",
+      "judgement_span": "ノードには含まれない",
+      "error_span": "ノードには含まれない",
       "reason_mode": "brief",
       "covered_by": "s09"
     },
@@ -205,8 +205,34 @@
       "verdict": "incorrect",
       "judgement_span": "ノードとノードを結ぶ輸送経路のことを、リンクという。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "物流のノードとリンク",
+      "rows": [
+        [
+          "出発点",
+          "工場"
+        ],
+        [
+          "中継点",
+          "物流拠点・ターミナル"
+        ],
+        [
+          "到着点",
+          "住宅・店舗など"
+        ],
+        [
+          "点と点をつなぐ経路",
+          "リンク"
+        ]
+      ],
+      "caption": "出発・中継・到着の各地点がノード"
     }
   ]
 }

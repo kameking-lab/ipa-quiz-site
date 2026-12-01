@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。鉄道を利用する場合、駅までの集貨料は発送料として、駅からの配達料は到着料として鉄道利用運送事業者により届け出られているという選択肢です。",
+      "say": "正解はウ。鉄道を使うとき、駅までの集貨料が発送料、着いた駅からの配達料が到着料です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "鉄道利用運送では、発駅までの集貨にかかる発送料と、着駅からの配達にかかる到着料を区別します。",
+      "say": "ウは、鉄道に載せる前と、降ろしてから最後に届けるまでの料金を分けています。集貨は荷を集めることで、発駅までにかかるのが発送料です。着駅から受け取る人へ配達する分は到着料です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。積合せの運賃は積合せサービスの料金です。個々の便に現実に別の荷主の貨物があるかだけで決まるものではありません。",
+      "say": "アの積合せ運賃は、荷を集めて運ぶサービスの料金です。同じ便に別の荷主の荷が現に載った場合だけで決まるわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。鉄道貨物の運賃を、旅客で使われる普通と特急のように運行速度で区分するという説明は当たりません。",
+      "say": "イは、鉄道貨物を列車の速さで普通と特急の料金に分けています。ここで問われている鉄道貨物の料金の考え方ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。寄託契約でも保管料を個建てで定められます。算定単位だけで賃貸借契約になるわけではありません。",
+      "say": "エは、荷物1個などの単位で保管料を払うと貸し借りの契約になるとしています。荷を預かる寄託契約でも、個数を料金の単位にできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "積合せの運賃は積合せサービスの料金です。",
+      "say": "発送料と到着料は、鉄道で運ぶ区間の前後の集貨と配達の料金です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,15 +180,15 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "トラック積合せ運賃は、複数の荷主の貨物を混載できる場合に限り適用される。",
-      "error_span": "トラック積合せ運賃は、複数の荷主の貨物を混載できる場合に限り適用される。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "鉄道運賃は、貨物列車の運行スピードに応じて普通運賃と特急運賃に分かれる。",
-      "error_span": "鉄道運賃は、貨物列車の運行スピードに応じて普通運賃と特急運賃に分かれる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -204,9 +204,31 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "倉庫料金において、個建てで保管料を支払う場合には、倉庫業法に基づく寄託契約ではなく、スペース単位での賃貸借契約を結ぶ必要がある。",
-      "error_span": "倉庫料金において、個建てで保管料を支払う場合には、倉庫業法に基づく寄託契約ではなく、スペース単位での賃貸借契約を結ぶ必要がある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "timeline",
+      "title": "鉄道貨物の集貨と配達",
+      "rows": [
+        [
+          "荷主から発駅へ",
+          "集貨：発送料"
+        ],
+        [
+          "発駅から着駅へ",
+          "鉄道で輸送"
+        ],
+        [
+          "着駅から届け先へ",
+          "配達：到着料"
+        ]
+      ],
+      "caption": "鉄道に載せる前と降ろした後を区別"
     }
   ]
 }

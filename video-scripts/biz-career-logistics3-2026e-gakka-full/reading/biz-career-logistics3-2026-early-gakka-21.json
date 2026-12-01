@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。記載された貨物の引き渡し請求権を化体した有価証券であるという選択肢です。",
+      "say": "正解はイ。船荷証券は、貨物を引き渡してもらう権利を表す有価証券です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "証券で表された貨物の引渡し請求権を、正当な権利者が証券を用いて行使できます。",
+      "say": "イの有価証券は、紙などで権利を表したものです。船荷証券には運ぶ貨物が記されます。正当な権利を持つ人は、その証券によって、到着した荷を引き渡すよう請求できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。船荷証券は、運送人が貨物を受け取ったり船積みしたりしたことを証明します。",
+      "say": "アは、到着先が受け取った証明としています。証明するのは、運送人が貨物を受け取ったり、船に積み込んだりしたことです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。船荷証券の発行を運送人に請求するのは、原則として荷送人です。",
+      "say": "ウの荷を受け取る側ではなく、原則として荷を送り出す荷送人が証券の交付を求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。指図式の船荷証券は、裏書と交付で移転でき、その貨物の取引に使えます。",
+      "say": "エは裏書による移転を否定しています。指図式の証券なら、裏面に記載する裏書と交付で権利を譲れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "船荷証券は、運送人が貨物を受け取ったり船積みしたりしたことを証明します。",
+      "say": "船荷証券には、荷を預かった証明と、着いた荷の引渡しを求める権利の両方が関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "着荷主が貨物を受け取ったことを示す受取証としての役割をもつ。",
-      "error_span": "着荷主が貨物を受け取ったことを示す受取証としての役割をもつ。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "着荷主の請求があれば交付しなければならない。",
-      "error_span": "着荷主の請求があれば交付しなければならない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,9 +203,37 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "裏書により転売することは認められていない。",
-      "error_span": "裏書により転売することは認められていない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "商法の海上運送と船荷証券の規定",
+      "source": "https://laws.e-gov.go.jp/law/132AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "船荷証券の働き",
+      "rows": [
+        [
+          "受取りを証明",
+          "運送人が貨物を受け取ったことなど"
+        ],
+        [
+          "引渡し請求",
+          "証券の正当な権利者が請求"
+        ],
+        [
+          "指図式の譲渡",
+          "裏書して証券を引き渡す"
+        ]
+      ],
+      "caption": "受取りを証明する相手と場面を区別"
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。需要予測の精度を向上させることで、保管費と輸送費の間でトレードオフが生じるという選択肢です。",
+      "say": "正解はエ。需要予測が正確になると、保管費と輸送費が必ず引き換えになるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "予測精度が高まると余剰在庫や緊急輸送を同時に減らせます。一方の削減が他方の増加を招くとはいえません。",
+      "say": "エのトレードオフは、片方の費用を下げると別の費用が上がる関係です。売れる量を正確に見通せれば、売れ残りの在庫と、足りなくなって急いで届ける輸送の両方を減らせる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。拠点をまとめて施設費や保管費が下がると、配送先までの距離が伸びて輸送費が上がる場合があります。",
+      "say": "アの拠点統合は倉庫の費用が下がる一方、拠点から納品先へ運ぶ距離が伸びる場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。一度にまとめて運ぶと輸送頻度を下げられる一方、拠点で保有する在庫と保管費が増え得ます。",
+      "say": "イで一度に多く運ぶと、回数を減らせます。その分、拠点に保管する量と費用が増え得ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。パレットの借用費用は増えますが、機械荷役で人手と時間を削減できます。",
+      "say": "ウでは、荷を載せる台のレンタル費が増えますが、機械で荷を扱えるので、人手と時間を減らせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一方の削減が他方の増加を招くとはいえません。",
+      "say": "複数の費用が反対方向に動くのか、一緒に減り得るのかでトレードオフを見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "全国４ヵ所に設置しているＤＣを、東西２拠点に統合することで、保管費と輸送費の間でのトレードオフが生じる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＤＣの保管量を増やし、工場からＤＣへの輸送頻度を下げると、保管費と輸送費の間でトレードオフが生じる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "レンタルパレットを導入して荷役を機械化したとき、パレットのレンタル費用と荷役費のトレードオフが生じる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -209,6 +209,37 @@
       "error_span": "需要予測の精度を向上させることで、保管費と輸送費の間でトレードオフが生じる。",
       "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "物流を変えたときの費用",
+      "rows": [
+        [
+          "予測を改善",
+          "保管と緊急輸送をともに減らせる場合"
+        ],
+        [
+          "拠点を統合",
+          "保管費が減り、輸送費が増える場合"
+        ],
+        [
+          "まとめて輸送",
+          "輸送回数が減り、保管費が増える場合"
+        ],
+        [
+          "パレットを借りる",
+          "レンタル費が増え、荷役費が下がる場合"
+        ]
+      ],
+      "caption": "片方が減る一方で他方が増えるか"
     }
   ]
 }

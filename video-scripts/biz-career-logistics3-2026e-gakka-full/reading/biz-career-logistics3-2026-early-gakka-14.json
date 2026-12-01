@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。輸送経路は短くなるという選択肢です。",
+      "say": "正解はイ。ハブを経由するように変えると、輸送経路が短くなるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ハブ経由では、個々の貨物が出発地から目的地までに迂回する場合があります。リンク数の削減は経路の短縮を意味しません。",
+      "say": "イは、個々の荷が進む道のりについての説明です。ハブは、複数の拠点から荷を集める場所です。出発地から目的地へ直接進まず、そのハブを経由すると、個々の荷の道のりは長くなる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。各拠点を直結する方式からハブへの接続にまとめると、設ける輸送路の総数が減ります。",
+      "say": "アのリンクは、拠点を結ぶ道です。全ての拠点を直接つながずに、中心のハブにつなぐだけなら、道の本数を減らせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。ハブで仕分けや積替えを行う方式では、直行便より荷役回数が増え得ます。",
+      "say": "ウは、ハブで荷の載せ替えが入ると、積み下ろしが増える場合を指しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。集約する物量に対応するため、ハブで積替え設備や仕分け設備を増強する場合があります。",
+      "say": "エは、ハブに集まる荷を仕分け、載せ替えるための設備が必要になる場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リンク数の削減は経路の短縮を意味しません。",
+      "say": "つなぐ道の本数が減っても、1個の荷が運ばれる道のりが短くなるとは限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,8 +187,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "輸送経路は短くなる。",
-      "error_span": "輸送経路は短くなる。",
+      "judgement_span": "輸送経路は短くなる",
+      "error_span": "輸送経路は短くなる",
       "reason_mode": "brief",
       "covered_by": "s09"
     },
@@ -207,6 +207,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "直行便とハブ経由",
+      "rows": [
+        [
+          "直行便",
+          "出発地 → 目的地"
+        ],
+        [
+          "ハブ経由",
+          "出発地 → ハブ → 目的地"
+        ],
+        [
+          "効果と負担",
+          "リンク数は減るが、迂回や積替えが生じる"
+        ]
+      ],
+      "caption": "網の道の本数と1個の荷の道のりを区別"
     }
   ]
 }

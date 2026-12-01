@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。国は、トラック輸送の生産性の向上と物流の効率化、女性や60代以上のドライバーも働きやすい労働環境の実現といったホワイト物流の取組みを企業等に対して促しているという選択肢です。",
+      "say": "正解はイ。ホワイト物流は、輸送の効率と働きやすさをともに高める取組です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ホワイト物流の取組は、生産性や輸送効率の向上と、女性や高齢者を含む多様なドライバーが働き続けられる環境づくりを進めるものです。",
+      "say": "イでは、トラックで届ける仕事を効率よくし、女性や60代以上の人も働きやすくします。たとえば荷物を受け取る側が時刻を調整すれば、運転者は長く待たずに済みます。運ぶ会社だけでなく荷主の協力も必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。自動車運転業務に対する働き方改革の要点は、時間外労働の罰則付き上限規制の適用です。最低賃金の新設ではありません。",
+      "say": "アの最低賃金ではなく、この働き方改革で新たに適用されたのは時間外労働の上限規制です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。トラガール促進プロジェクトは女性がトラック運転職を選び、働き続けられるようにする取組です。",
+      "say": "ウのトラガール促進プロジェクトは、女性がトラック運転の仕事を選び、働き続けやすくするための取組です。運転技能の向上に限ったものではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。育成就労は特定技能1号水準の人材育成などを図る制度です。トラック運送分野の外国人受入れは特定技能制度と区別します。",
+      "say": "エの育成就労は人材育成の制度で、この設問でいう運送分野の受入れは、特定技能と区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自動車運転業務に対する働き方改革の要点は、時間外労働の罰則付き上限規制の適用です。",
+      "say": "運ぶ効率を上げることと、運転者の仕事を続けやすくすることの両方が、ホワイト物流の狙いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,8 +183,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "働き方改革関連法により、ドライバーの最低賃金に対する罰則付き規制の適用が始まった。",
-      "error_span": "働き方改革関連法により、ドライバーの最低賃金に対する罰則付き規制の適用が始まった。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -199,17 +199,49 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "国が実施しているトラガール促進プロジェクトは、女性ドライバーの運転技能向上を目的としている。",
-      "error_span": "国が実施しているトラガール促進プロジェクトは、女性ドライバーの運転技能向上を目的としている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "国は、外国人ドライバーの育成を目的に、新しい在留資格である「育成就労」制度を推進している。",
-      "error_span": "国は、外国人ドライバーの育成を目的に、新しい在留資格である「育成就労」制度を推進している。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ホワイト物流の取組の目的",
+      "source": "https://white-logistics-movement.mlit.go.jp/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "トラック輸送の人手不足への取組",
+      "rows": [
+        [
+          "ホワイト物流",
+          "生産性・効率と働きやすさを高める"
+        ],
+        [
+          "働き方改革",
+          "自動車運転の時間外労働に上限"
+        ],
+        [
+          "トラガール促進",
+          "女性の就業と活躍を後押し"
+        ]
+      ],
+      "caption": "制度や取組が何を改善するか"
     }
   ]
 }

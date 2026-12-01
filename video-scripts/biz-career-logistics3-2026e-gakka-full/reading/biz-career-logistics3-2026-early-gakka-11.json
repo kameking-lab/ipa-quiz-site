@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。短いリードタイムや低い誤配率などの実現が求められるという選択肢です。",
+      "say": "正解はア。早く届け、届け先や商品を間違えないことが求められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "注文を受けてから届くまでの時間と、届け先や商品の正確さは、顧客が直接感じる物流品質です。",
+      "say": "アのリードタイムは、注文を受けてから届くまでの時間です。誤配率は、配送のうち間違いが起きた割合です。短い時間で、指定どおりの場所に指定した品物が届くことは、顧客が直接感じる品質です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。追加配送や人員増が必要になることがあり、サービス水準を高めても物流コストが下がるとは限りません。",
+      "say": "イのようにサービス水準を高くしても、配送の回数や人手が増えれば、コストは上がる場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。商品提案や修理・保守は主に販売やアフターサービスの業務です。",
+      "say": "ウの商品の助言や修理は、販売や購入後の支援の仕事が中心です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。改善の検討では、顧客の要求を把握している営業部門などと、提供する水準を先にすり合わせます。",
+      "say": "エは、まず経理に相談するとしています。最初に把握したいのは、営業などが知る顧客が求める水準です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "追加配送や人員増が必要になることがあり、サービス水準を高めても物流コストが下がるとは限りません。",
+      "say": "どれだけ早く、どれだけ正確に届けるかを顧客の必要に合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,25 +187,43 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "物流サービスレベルを上げると売上増につながり、物流コストが下がる要因となる。",
-      "error_span": "物流サービスレベルを上げると売上増につながり、物流コストが下がる要因となる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "購入履歴の照会や製品のアドバイス、営業の各種提案、故障時の修理や保守が含まれることが多い。",
-      "error_span": "購入履歴の照会や製品のアドバイス、営業の各種提案、故障時の修理や保守が含まれることが多い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "物流サービスレベルの向上を検討する際は、まず、損益を管理している経理・財務部門に相談することが望ましい。",
-      "error_span": "物流サービスレベルの向上を検討する際は、まず、損益を管理している経理・財務部門に相談することが望ましい。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "顧客が感じる配送の品質",
+      "rows": [
+        [
+          "リードタイム",
+          "注文から届くまでの時間"
+        ],
+        [
+          "誤配率",
+          "届け先や商品を間違えた配送の割合"
+        ]
+      ],
+      "caption": "届く速さと正確さの両方を見る"
     }
   ]
 }

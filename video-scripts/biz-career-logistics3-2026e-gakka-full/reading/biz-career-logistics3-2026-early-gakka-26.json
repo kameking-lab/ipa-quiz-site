@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。貨物自動車による貨物輸送は、国内の全輸送量に対し、トンベースで見てもトンキロベースで見ても最大の割合を占めるという選択肢です。",
+      "say": "正解はエ。国内貨物では、重さだけでも、重さと距離を掛けても、トラックが最大の割合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "国内貨物では、重量で測った輸送量でも重量に距離を掛けた輸送量でも、貨物自動車の割合が最大です。",
+      "say": "エは、輸送量を2通りで比べています。トンは運んだ重さです。トンキロは、重さに移動した距離を掛けた単位です。国内の貨物では、どちらの指標で見てもトラック輸送の割合が最も大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。アールオーアールオー船やフェリーでも、コンテナを載せたシャーシを車両として搬入できます。",
+      "say": "アのコンテナは、コンテナ専用船に限りません。フェリーなどでも、コンテナを車台に載せたまま輸送できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。航空貨物では機体に適合する航空用のパレットやコンテナを使用します。ティー11型は主に陸上物流の標準です。",
+      "say": "イのティー11型は陸上物流で使う標準パレットです。航空貨物は機体に合う専用の器材に載せます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。鉄道貨物の車扱は貨車を単位とする輸送です。旅客車両に載せる輸送とは区別されます。",
+      "say": "ウの車扱輸送は、貨物を載せる貨車を単位とする輸送です。旅客車両に貨物を載せるという意味ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アールオーアールオー船やフェリーでも、コンテナを載せたシャーシを車両として搬入できます。",
+      "say": "トンは重さで、トンキロは重さに輸送した距離を加味した指標です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "貨物を輸送する船舶には、ＲＯＲＯ船、フェリー、コンテナ船等があるが、このうち、国際海上コンテナを輸送できるのは、コンテナ船のみである。",
-      "error_span": "貨物を輸送する船舶には、ＲＯＲＯ船、フェリー、コンテナ船等があるが、このうち、国際海上コンテナを輸送できるのは、コンテナ船のみである。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -191,16 +191,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "航空機で貨物を輸送する場合は、国が推奨する標準規格であるＴ11型のパレットが利用される。",
-      "error_span": "航空機で貨物を輸送する場合は、国が推奨する標準規格であるＴ11型のパレットが利用される。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "鉄道による貨物輸送は、貨物専用の車両を用いるものの他に、旅客車両に貨物を積載する「車扱輸送」もある。",
-      "error_span": "鉄道による貨物輸送は、貨物専用の車両を用いるものの他に、旅客車両に貨物を積載する「車扱輸送」もある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,6 +210,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "国内貨物輸送を比べる指標",
+      "rows": [
+        [
+          "トン",
+          "運んだ貨物の重さ"
+        ],
+        [
+          "トンキロ",
+          "貨物の重さ × 距離"
+        ],
+        [
+          "最も大きい輸送機関",
+          "どちらの指標でもトラック"
+        ]
+      ],
+      "caption": "貨物の重さと輸送距離を区別"
     }
   ]
 }

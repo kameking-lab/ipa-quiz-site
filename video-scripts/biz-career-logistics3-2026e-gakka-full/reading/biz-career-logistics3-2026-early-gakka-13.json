@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。物流品質の向上のためには、検査箇所・検査項目を増やすなどして、恒久的に検査を強化することが必要であるという選択肢です。",
+      "say": "正解はイ。検査を増やすことを、恒久的な対策にするという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "検査の追加は流出防止に役立ちますが、恒久対策はミスが起きる工程の原因を取り除くことです。",
+      "say": "イは、検査する箇所や項目をずっと増やす内容です。検査は、間違った品が外に出るのを防げます。ただ、間違いが起きた原因は残ります。例えば似た商品を別の棚に移すと、取り違える原因そのものを減らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。整理や整頓を習慣にすると、取り違えや放置による破損などを減らせます。",
+      "say": "アの整理や整頓、清掃は、商品を混同したり傷付けたりする事故を減らしやすくします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。全社の委員会は部署をまたぐ課題を共有し、改善の担当や期限を調整できます。",
+      "say": "ウの全社の品質向上委員会は、複数の部門にまたがる問題を見つけ、改善を分担する方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。現場で現物を確認すると、報告だけでは捉えにくい作業手順や発生条件まで調べられます。",
+      "say": "エは、報告だけで判断せず、現場の物と実際の手順を確認するという考え方です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "整理や整頓を習慣にすると、取り違えや放置による破損などを減らせます。",
+      "say": "検査は出荷前に間違いを発見する対策で、作業を直すことは間違いを減らす対策です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,14 +180,14 @@
       "verdict": "incorrect",
       "judgement_span": "物流品質の向上のためには、作業現場の整理・整頓・清掃・清潔等の実践が必要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "物流品質の向上のためには、検査箇所・検査項目を増やすなどして、恒久的に検査を強化することが必要である。",
-      "error_span": "物流品質の向上のためには、検査箇所・検査項目を増やすなどして、恒久的に検査を強化することが必要である。",
+      "judgement_span": "恒久的に検査を強化",
+      "error_span": "恒久的に検査を強化",
       "reason_mode": "brief",
       "covered_by": "s09"
     },
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "物流品質管理の向上の取組として、全社的な品質向上委員会等を設置することも有効である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -204,8 +204,26 @@
       "verdict": "incorrect",
       "judgement_span": "物流品質の向上活動においては、現場で現物と現実に向き合って確実に活動を実践することが必要である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "検査と原因への対策",
+      "rows": [
+        [
+          "検査を追加",
+          "起きた間違いを出荷前に見つける"
+        ],
+        [
+          "工程を改善",
+          "間違いが起きる原因を減らす"
+        ]
+      ],
+      "caption": "例：似た商品を別の棚に分ける"
     }
   ]
 }

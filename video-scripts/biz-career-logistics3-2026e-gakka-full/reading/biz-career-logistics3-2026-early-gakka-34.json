@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。発注情報の伝送を行うブイエーエヌには、業種ブイエーエヌや地域ブイエーエヌなどがあるという選択肢です。",
+      "say": "正解はウ。発注情報を運ぶブイエーエヌには、業種向けや地域向けなどがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ブイエーエヌは企業間のデータ伝送などを提供する網です。特定業界や地域向けのものがあります。",
+      "say": "ウのブイエーエヌは、企業同士で注文のデータなどを送れるようにする通信網です。利用者がどんな業界か、どの地域かによって、その分野に合う通信網があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。エーアイを使う自動発注では、需要予測や在庫情報から発注の要否・数量を算出します。決定済みの情報の伝送だけではありません。",
+      "say": "アの人工知能による自動発注は、すでに決めた注文の伝送だけでなく、需要などから注文量を判断する場合もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。イーオーエスは電子発注システムです。発注側の端末で発注データを入力し取引先へ送れます。",
+      "say": "イのイーオーエス端末は、注文を受け取ったと確認するだけでなく、発注側が注文のデータを入力して送る端末です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。自動化で入力ミスは減っても、予測や発注条件が不適切なら過剰在庫は発生します。",
+      "say": "エのコンピュータでの自動発注は計算ミスを抑えられますが、予測や発注の条件が合わなければ在庫は増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーアイを使う自動発注では、需要予測や在庫情報から発注の要否・数量を算出します。",
+      "say": "注文を決める機能と、決まった注文を他の会社に送る仕組みを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,16 +183,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "コンビニエンスストア等での利用拡大が期待されているＡＩによる自動発注は、担当者が決定した発注内容の伝送を自動化するものである。",
-      "error_span": "コンビニエンスストア等での利用拡大が期待されているＡＩによる自動発注は、担当者が決定した発注内容の伝送を自動化するものである。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ＥＯＳ端末は、受注内容を確認するために利用するものである。",
-      "error_span": "ＥＯＳ端末は、受注内容を確認するために利用するものである。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -207,9 +207,31 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ＣＡＯ（コンピュータによる自動発注）は計算ミスや入力ミスを防止できるので、過剰在庫を削減する最もよい方法である。",
-      "error_span": "ＣＡＯ（コンピュータによる自動発注）は計算ミスや入力ミスを防止できるので、過剰在庫を削減する最もよい方法である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "発注を支える仕組み",
+      "rows": [
+        [
+          "自動発注",
+          "需要などから注文する数量を決める"
+        ],
+        [
+          "EOS端末",
+          "発注データを入力して送る"
+        ],
+        [
+          "VAN",
+          "企業間のデータを中継する通信網"
+        ]
+      ],
+      "caption": "数量を決定する処理とデータの伝送を区別"
     }
   ]
 }

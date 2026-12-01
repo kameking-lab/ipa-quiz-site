@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。個装・内装・外装のいずれも、通常はメーカーにより施されるという選択肢です。",
+      "say": "正解はエ。日用品の個装、内装、外装は、通常メーカーが行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "販売用の個装に加え、まとめる内装や輸送用の外装も、通常はメーカーが施します。",
+      "say": "エの個装は、商品1つを包む包装です。内装は、箱の中で商品をまとめたり守ったりする包装です。外装は、運んだり保管したりするために外側を包みます。通常は製造した側がこの3段階を施します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。外装の主な目的は、輸送や保管の際にまとめて扱えるようにし、商品を保護することです。",
+      "say": "アは、買いたくなるデザインを外装の中心にしています。運送用の外装では、商品を守り、まとめて扱うことが中心です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。個装では内容物の保護、使用のしやすさ、表示なども必要で、リサイクル性だけを最優先にはしません。",
+      "say": "イのリサイクルしやすさのほか、個装では内容物の保護や、使いやすさ、表示なども考えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。表示の適用条件は、対象製品や表示内容によって異なります。自治体の規制が関係する場合もあります。",
+      "say": "ウは表示の規制を全国一律としています。内容や品目によって条件が異なり、地域の規制が関わる場合もあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外装の主な目的は、輸送や保管の際にまとめて扱えるようにし、商品を保護することです。",
+      "say": "個装、内装、外装は、どの範囲を包み、どの場面のために使うかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,24 +179,24 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "外装は、消費者の購買意欲を喚起するよう、工夫を凝らしたデザインとする。",
-      "error_span": "外装は、消費者の購買意欲を喚起するよう、工夫を凝らしたデザインとする。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "個装は、リサイクルのしやすさを最重視して設計する。",
-      "error_span": "個装は、リサイクルのしやすさを最重視して設計する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "消費者包装の表示についての規制は、全国一律である。",
-      "error_span": "消費者包装の表示についての規制は、全国一律である。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -206,6 +206,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "商品の3段階の包装",
+      "rows": [
+        [
+          "個装",
+          "商品1つを包む"
+        ],
+        [
+          "内装",
+          "箱の中で商品をまとめて保護"
+        ],
+        [
+          "外装",
+          "輸送中や保管中に外側を保護"
+        ]
+      ],
+      "caption": "通常は製造側が3段階の包装を施す"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。年間2000万トンキロ以上の貨物の輸送方法等を決定する荷主は、省エネ法、エネルギーの使用の合理化及び非化石エネルギーへの転換等に関する法律、の特定荷主であるという選択肢です。",
+      "say": "正解はア。特定荷主の基準を年間2000万トンキロ以上とした記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "省エネ法で特定荷主の指定基準となる年間輸送量は3000万トンキロ以上です。",
+      "say": "アは、荷主が決める貨物の年間輸送量に着目しています。荷主は、貨物を送り、運び方を決める側です。トンキロは荷の重さに運んだ距離を掛けた単位です。省エネ法の指定基準は、年間3000万トンキロ以上です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。ピーエムは粒子状物質です。ディーゼル車の排出ガスなどに含まれます。",
+      "say": "イのピーエムは粒子状物質です。ディーゼル車の排気ガスなどに含まれる小さな粒を指します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。自動車排出ガスによる大気汚染を巡って、沿道住民らが公害訴訟を起こした事例があります。",
+      "say": "ウは、自動車の排気による大気の汚れを巡り、沿道の住民などが訴訟を起こした事例を指しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。使用済み自動車の適正処理と再資源化を促す制度で、トラックも対象です。",
+      "say": "エの自動車リサイクル法は、使い終えたトラックなどを適切に処理し、資源として再利用する制度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピーエムは粒子状物質です。",
+      "say": "特定荷主の基準は、貨物の重さだけではなく、距離も掛けて求める年間輸送量で判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,8 +182,8 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "年間2,000万トンキロ以上の貨物の輸送方法等を決定する荷主は、省エネ法（エネルギーの使用の合理化及び非化石エネルギーへの転換等に関する法律）の特定荷主である。",
-      "error_span": "年間2,000万トンキロ以上の貨物の輸送方法等を決定する荷主は、省エネ法（エネルギーの使用の合理化及び非化石エネルギーへの転換等に関する法律）の特定荷主である。",
+      "judgement_span": "2,000万トンキロ以上",
+      "error_span": "2,000万トンキロ以上",
       "reason_mode": "brief",
       "covered_by": "s09"
     },
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "自動車ＮＯｘ・ＰＭ法（自動車から排出される窒素酸化物及び粒子状物質の特定地域における総量の削減等に関する特別措置法）におけるＰＭとは、ディーゼル車の排出ガスなどに含まれる粒子状物質のことである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "ディーゼルトラックなどの排気ガスを原因として、過去に公害訴訟を起こされたことがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -208,14 +208,33 @@
       "verdict": "incorrect",
       "judgement_span": "自動車リサイクル法（使用済自動車の再資源化等に関する法律）は、使用済みのトラックなどの再資源化を目的に定められている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
   "evidence": [
     {
-      "claim": "省エネ法で特定荷主の指定基準となる年間輸送量は3,000万トンキロ以上です。 「イ」の確認。ＰＭは粒子状物質です。ディーゼル車の排出ガスなどに含まれます。",
-      "source": "https://wwws.meti.go.jp/enecho/saveenergy2/enterprise/faq/qa04.html"
+      "claim": "特定荷主の指定基準と輸送トンキロ",
+      "source": "https://www.enecho.meti.go.jp/category/saving_and_new/saving/enterprise/transport/faq/index.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "省エネ法の特定荷主",
+      "rows": [
+        [
+          "輸送量の単位",
+          "トン × キロメートル"
+        ],
+        [
+          "指定基準",
+          "年間3,000万トンキロ以上"
+        ]
+      ],
+      "caption": "選択肢の2,000万トンキロは誤り",
+      "error_span": "2,000万トンキロ以上"
     }
   ]
 }

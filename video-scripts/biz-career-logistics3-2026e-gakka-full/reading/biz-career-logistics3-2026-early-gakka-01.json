@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。メーカーから卸売業者への販売物流では、自社で独自に決めた物流サービス水準で物流システムを構築するという選択肢です。",
+      "say": "正解はエ。メーカーが単独で決めたサービス水準を、卸売業者に当てはめるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "卸売業者ごとの納品条件や必要なサービス水準とすり合わせてから、メーカーの販売物流を設計します。",
+      "say": "エは、卸売業者が求める納品条件を考えず、自社だけで仕組みを決める内容です。販売物流は、作った品を買い手まで届ける流れです。納品できる時刻や場所は、相手の受入れ条件とすり合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。調達から納品までの順方向の流れが動脈物流です。",
+      "say": "アは調達から納品までです。材料や商品が消費者まで向かう流れを動脈物流と呼びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。国内調達では納入側が輸送を手配する取引が多く、自社の管理範囲は取引条件で決まります。",
+      "say": "イの国内調達で納入側に輸送を任せる慣行は、どちらが輸送を手配するかという取引の考え方です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。社内補充は需要と在庫を社内で把握しやすく、補充量や時期を効率のよい形に調整できます。",
+      "say": "ウの社内物流では、自社の拠点にいつ何個補充するかを調整しやすく、効率を重視できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "調達から納品までの順方向の流れが動脈物流です。",
+      "say": "納品先が社外なら、相手の受入れ条件を物流の設計に入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "動脈物流とは、原材料の調達から、製品や物資が最終消費者も含む納品先に届くまでの物流をいう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "調達物流の内、日本国内の調達先からの物流については、日本の商慣行では納入側の業務であるとし、自社ロジスティクス部門の管轄外としている企業が多い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -196,16 +196,42 @@
       "verdict": "incorrect",
       "judgement_span": "社内物流は、社内の物流拠点に補充する量やタイミングをコントロールしやすいことから、効率性を重視して構築される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "エ",
       "verdict": "correct",
-      "judgement_span": "メーカーから卸売業者への販売物流では、自社で独自に決めた物流サービス水準で物流システムを構築する。",
-      "error_span": "メーカーから卸売業者への販売物流では、自社で独自に決めた物流サービス水準で物流システムを構築する。",
+      "judgement_span": "自社で独自に決めた",
+      "error_span": "自社で独自に決めた",
       "reason_mode": "brief",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "動脈物流の対象",
+      "rows": [
+        [
+          "調達物流",
+          "仕入先から材料などを届ける"
+        ],
+        [
+          "社内物流",
+          "社内の拠点へ補充する"
+        ],
+        [
+          "販売物流",
+          "受取先の条件に合わせて納品"
+        ]
+      ],
+      "caption": "材料の調達から最終消費者への納品まで"
     }
   ]
 }
