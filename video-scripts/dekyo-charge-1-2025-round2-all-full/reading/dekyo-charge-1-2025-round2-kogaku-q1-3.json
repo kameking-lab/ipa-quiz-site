@@ -1,0 +1,267 @@
+{
+  "question_id": "dekyo-charge-1-2025-round2-kogaku-q1-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926371c03d29.pdf#page=8",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639569429b.pdf"
+  },
+  "original": {
+    "prompt": "デジタル式PBXにおけるアナログ式内線回路の機能について述べた次の二つの記述は、 (ウ) 。",
+    "conditions": [
+      "A 呼出信号は、デジタル式PBXの時分割通話路を通過することができないため、内線回路 には、呼出信号送出機能が設けられている。",
+      "B 内線回路は、内線に接続されたアナログ電話機からのアナログ音声信号をA/D変換した後、 2線-4線変換して時分割通話路に送出する機能を有する。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Bのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "AもBも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "AもBも正しくない"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "デジタル式交換機のアナログ内線回路で、正しい記述の組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。アナログ内線の呼出信号。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル式ピービーエックスにおけるアナログ式内線回路の機能について述べた次の二つの記述は、空欄ウ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー。呼出信号は、デジタル式ピービーエックスの時分割通話路を通過することができないため、内線回路には、呼出信号送出機能が設けられている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー。内線回路は、内線に接続されたアナログ電話機からのアナログ音声信号をエー、ディー変換した後、2線マイナス4線変換して時分割通話路に送出する機能を有する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述エー。のみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "25.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述ビー。のみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "25.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述エー。もビーも正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "25.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述エー。もビーも正しくない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "25.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタル式交換機のアナログ内線回路で、正しい記述の組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "25.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「内線回路が電話機を鳴らす信号を送る、記述エーだけが正しい」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "25.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「内線回路が電話機を鳴らす信号を送る、記述エーだけが正しい」という内容でした。アナログ電話機を鳴らす信号は、デジタルの通話路を通して送れないため、端末に近い内線回路から送ります。また、電話機側の2線を送受信で分ける変換の後に、アナログの音声をデジタル化します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "25.12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "呼出信号を作る場所と、音声を処理する順番を確かめます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aのみ正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "25.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "25.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "AもBも正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "25.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "AもBも正しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "25.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "25.11",
+        "25.12"
+      ],
+      "kind": "steps",
+      "title": "アナログ内線の呼出信号",
+      "rows": [
+        [
+          "電話を鳴らす信号",
+          "内線回路から送る"
+        ],
+        [
+          "音声",
+          "2線・4線変換の後にA/D変換"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PBX",
+      "meaning": "記号、単位または略称",
+      "reading": "ピービーエックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "A/D",
+      "meaning": "記号、単位または略称",
+      "reading": "エー・ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ]
+}

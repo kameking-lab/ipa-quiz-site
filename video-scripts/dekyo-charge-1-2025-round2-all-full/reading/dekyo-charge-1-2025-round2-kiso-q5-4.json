@@ -1,0 +1,256 @@
+{
+  "question_id": "dekyo-charge-1-2025-round2-kiso-q5-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files25276926371c03d29.pdf#page=7",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639569429b.pdf"
+  },
+  "original": {
+    "prompt": "雑音などについて述べた次の二つの記述は、 (エ) 。",
+    "conditions": [
+      "Ａ 再生中継を行っているデジタル伝送方式において、中継区間で発生する雑音には、ランダ ム雑音、熱雑音などがあり、これらの雑音は各中継区間ごとに累積されて伝達される。",
+      "Ｂ 増幅回路などにおける信号電力対雑音電力比の劣化の程度を表す尺度として、雑音指数が 用いられる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "ＡもＢも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "ＡもＢも正しくない"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "雑音について、正しい記述の組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。再生中継と雑音指数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "雑音などについて述べた次の二つの記述は、空欄エ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "21.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー。再生中継を行っているデジタル伝送方式において、中継区間で発生する雑音には、ランダム雑音、熱雑音などがあり、これらの雑音は各中継区間ごとに累積されて伝達される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "21.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー。増幅回路などにおける信号電力対雑音電力比の劣化の程度を表す尺度として、雑音指数が用いられる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "21.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。記述エー。のみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "21.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。記述ビー。のみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "21.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。記述エー。もビーも正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "21.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。記述エー。もビーも正しくない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "21.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "雑音について、正しい記述の組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "21.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「入力と出力の信号対雑音比の変化を雑音指数で表す、ビーだけが正しい」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "21.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「入力と出力の信号対雑音比の変化を雑音指数で表す、ビーだけが正しい」という内容でした。再生中継では、0と1を判定し、波形を新しく作ります。各区間の雑音がそのまま足され続けるという記述エーは誤りです。記述ビーの雑音指数は、回路を通って信号に対する雑音の影響がどれだけ悪くなったかを表します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "21.12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "雑音を持ち越すかと、回路を通った劣化を表す指標を区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "21.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Ｂのみ正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "21.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "21.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ＡもＢも正しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "21.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "21.11",
+        "21.12"
+      ],
+      "kind": "compare",
+      "title": "再生中継と雑音指数",
+      "rows": [
+        [
+          "再生中継",
+          "符号を判定して波形を作り直す"
+        ],
+        [
+          "雑音指数",
+          "入力と出力の信号対雑音比の劣化"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ]
+}
