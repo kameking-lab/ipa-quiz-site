@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "講道館柔道の修行の目的でないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "身体の鍛錬"
+      },
+      {
+        "label_official": "2",
+        "text": "精神の修養"
+      },
+      {
+        "label_official": "3",
+        "text": "柔術の習得"
+      },
+      {
+        "label_official": "4",
+        "text": "社会への貢献"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問1"
+  },
+  "ask": {
+    "text": "講道館柔道の修行の目的でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。講道館柔道の修行の目的。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "講道館柔道の修行の目的でないのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。身体の鍛錬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。精神の修養。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。柔術の習得。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。社会への貢献。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "講道館柔道の修行の目的でないものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq1.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、柔術の習得。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq1.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「柔術の習得」という内容でした。柔術の習得そのものは講道館柔道が掲げる修行の目的に含まれない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「身体の鍛錬」という内容でした。身体を鍛えることは柔道修行の目的の一つである。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq1.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「精神の修養」という内容でした。心を養い、心身の力を有効に使えるようにする。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq1.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「社会への貢献」という内容でした。自他共栄の考え方は、修行の成果を社会に生かすことにつながる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "身体の鍛錬",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq1.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "精神の修養",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq1.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "柔術の習得",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq1.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "社会への貢献",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq1.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq1.c09",
+        "amq1.c10",
+        "amq1.c11",
+        "amq1.c12"
+      ],
+      "kind": "compare",
+      "title": "講道館柔道の修行の目的",
+      "rows": [
+        [
+          "1番",
+          "身体の鍛錬"
+        ],
+        [
+          "2番",
+          "精神の修養"
+        ],
+        [
+          "3番",
+          "柔術の習得"
+        ],
+        [
+          "4番",
+          "社会への貢献"
+        ]
+      ],
+      "active": {
+        "amq1.c09": 2,
+        "amq1.c10": 0,
+        "amq1.c11": 1,
+        "amq1.c12": 3
+      }
+    }
+  ]
+}

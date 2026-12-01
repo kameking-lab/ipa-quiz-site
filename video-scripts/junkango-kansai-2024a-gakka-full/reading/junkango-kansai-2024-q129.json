@@ -1,0 +1,243 @@
+{
+  "question_id": "junkango-kansai-2024-q129",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5shikenmondai.pdf#page=29",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R5kaitou.pdf"
+  },
+  "original": {
+    "prompt": "正期産の範囲内にあるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "35 週 0 日"
+      },
+      {
+        "label_official": "2",
+        "text": "36 週 0 日"
+      },
+      {
+        "label_official": "3",
+        "text": "41 週 0 日"
+      },
+      {
+        "label_official": "4",
+        "text": "42 週 0 日"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "正期産の範囲内にあるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q129.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問129。正期産の範囲。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q129.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正期産の範囲内にあるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q129.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。35週0日。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q129.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。36週0日。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q129.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。41週0日。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q129.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。42週0日。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q129.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正期産の範囲内にあるものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q129.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。41週0日。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q129.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「41週0日」という内容でした。正期産は37週0日から41週6日までで、41週0日は範囲内です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q129.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「35週0日」という内容でした。35週0日は37週0日より前であり、早産の範囲に入る。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q129.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「36週0日」という内容でした。36週0日も37週0日には達していないため早産です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q129.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「42週0日」という内容でした。42週0日以降は過期産に分類します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q129.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正期産は37週0日から41週6日までで、41週0日は範囲内です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "35 週 0 日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q129.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "36 週 0 日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q129.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "41 週 0 日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q129.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "42 週 0 日",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q129.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q129.c09",
+        "q129.c10",
+        "q129.c11",
+        "q129.c12"
+      ],
+      "kind": "compare",
+      "title": "正期産の範囲",
+      "rows": [
+        [
+          "1番",
+          "35 週 0 日"
+        ],
+        [
+          "2番",
+          "36 週 0 日"
+        ],
+        [
+          "3番",
+          "41 週 0 日"
+        ],
+        [
+          "4番",
+          "42 週 0 日"
+        ]
+      ],
+      "active": {
+        "q129.c09": 2,
+        "q129.c10": 0,
+        "q129.c11": 1,
+        "q129.c12": 3
+      }
+    }
+  ]
+}

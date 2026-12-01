@@ -1,0 +1,233 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-pm-q97",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2023_31_gogo.pdf#page=30",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "骨棘が生じるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肩関節不安定症"
+      },
+      {
+        "label_official": "2",
+        "text": "ベネット（Bennett）損傷"
+      },
+      {
+        "label_official": "3",
+        "text": "バンカート（Bankart）損傷"
+      },
+      {
+        "label_official": "4",
+        "text": "ヒル・サックス（Hill-Sachs）損傷"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午後 問97"
+  },
+  "ask": {
+    "text": "骨棘が生じるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq97.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問97。骨棘ができる疾患。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq97.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "骨棘が生じるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq97.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肩関節不安定症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq97.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ベネット損傷。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq97.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。バンカート損傷。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq97.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヒル、サックス、ヒルサックス、損傷。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq97.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "骨棘が生じるものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq97.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、ベネット損傷。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq97.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「ベネット損傷」という内容でした。ベネット損傷では、投球を反復する肩の関節窩後下方に骨性隆起が生じます。関節唇損傷や骨頭の陥凹と区別する。肩甲骨関節窩の後下方に骨性の隆起を生じる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq97.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「肩関節不安定症」という内容でした。関節が安定しない状態を指し、骨棘を特定する診断名ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq97.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「バンカート損傷」という内容でした。肩の前方脱臼に伴う前下方関節唇などの損傷である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq97.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「ヒル、サックス、ヒルサックス、損傷」という内容でした。肩の前方脱臼で上腕骨頭後外側に生じる圧痕である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肩関節不安定症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq97.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ベネット（Bennett）損傷",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq97.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "バンカート（Bankart）損傷",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq97.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ヒル・サックス（Hill-Sachs）損傷",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq97.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq97.c09",
+        "pmq97.c10",
+        "pmq97.c11",
+        "pmq97.c12"
+      ],
+      "kind": "compare",
+      "title": "骨棘ができる疾患",
+      "rows": [
+        [
+          "1番",
+          "肩関節不安定症"
+        ],
+        [
+          "2番",
+          "ベネット（Bennett）損傷"
+        ],
+        [
+          "3番",
+          "バンカート（Bankart）損傷"
+        ],
+        [
+          "4番",
+          "ヒル・サックス（Hill-Sachs）損傷"
+        ]
+      ],
+      "active": {
+        "pmq97.c09": 1,
+        "pmq97.c10": 0,
+        "pmq97.c11": 2,
+        "pmq97.c12": 3
+      }
+    }
+  ]
+}

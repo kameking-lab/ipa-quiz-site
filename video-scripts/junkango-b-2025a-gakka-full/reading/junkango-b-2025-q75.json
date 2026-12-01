@@ -1,0 +1,209 @@
+{
+  "question_id": "junkango-b-2025-q75",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205237.pdf#page=18",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205238.pdf"
+  },
+  "original": {
+    "prompt": "脱水時に行われる輸液の目的・種類はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "維持輸液"
+      },
+      {
+        "label_official": "2",
+        "text": "補充輸液"
+      },
+      {
+        "label_official": "3",
+        "text": "栄養輸液"
+      },
+      {
+        "label_official": "4",
+        "text": "薬剤投与"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "脱水時に行われる輸液の目的、種類を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q75.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。脱水に対する輸液。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q75.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脱水時に行われる輸液の目的、種類はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。維持輸液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q75.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。補充輸液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q75.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。栄養輸液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q75.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。薬剤投与。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q75.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脱水時に行われる輸液の目的、種類を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q75.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。補充輸液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q75.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「補充輸液」という内容でした。脱水とは、体の中で必要な水分が不足した状態です。脱水では、すでに不足した細胞外液などを補うため補充輸液を行います。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q75.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「維持輸液」という内容でした。維持輸液は主として日々必要な水分や電解質を補う目的で行います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q75.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「栄養輸液」という内容でした。栄養輸液は食事などで十分に摂れないときに、エネルギーや栄養素を補う。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q75.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「薬剤投与」という内容でした。薬剤投与は薬効を得ることが目的で、水分や電解質の不足を補正する輸液とは目的が異なります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q75.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "脱水では、すでに不足した細胞外液などを補うため補充輸液を行います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "維持輸液",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q75.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "補充輸液",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q75.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "栄養輸液",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q75.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "薬剤投与",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q75.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q75.c09",
+      "kind": "term_list",
+      "title": "脱水",
+      "rows": [
+        [
+          "脱水",
+          "体の中で必要な水分が不足した状態"
+        ]
+      ]
+    }
+  ]
+}

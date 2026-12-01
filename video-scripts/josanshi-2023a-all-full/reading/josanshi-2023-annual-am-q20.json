@@ -1,0 +1,246 @@
+{
+  "question_id": "josanshi-2023-annual-am-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04a_01.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（初産婦、未婚）は、1人暮らしをしている。出産後3か月は実家に滞在する予定である。\n\n出生の届出書の提出で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "提出は出生後21日以内と規定されている。"
+      },
+      {
+        "label_official": "2",
+        "text": "届出者はAさんでなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "居住地区の保健所に提出する。"
+      },
+      {
+        "label_official": "4",
+        "text": "嫡出子の有無を記入する。"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午前 問20"
+  },
+  "ask": {
+    "text": "出生の届出書の提出で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq20.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。出生の届出書。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq20.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、初産婦、未婚、は、1人暮らしをしている。出産後3か月は実家に滞在する予定である。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq20.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "出生の届出書の提出で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq20.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。提出は出生後21日以内と規定されている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq20.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。届出者はエーさんでなければならない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq20.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。居住地区の保健所に提出する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq20.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。嫡出子の有無を記入する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq20.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出生の届出書の提出で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq20.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、嫡出子の有無を記入する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq20.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「嫡出子の有無を記入する」という内容でした。出生届には、その子が嫡出子か嫡出でない子かの区分を記載します。国内での届出期限は出生から14日以内で、提出先は市区町村です。母が届け出られない場合の順位も戸籍法に定められています。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq20.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「提出は出生後21日以内と規定されている」という内容でした。国内で出生した場合は出生の日から14日以内で、21日以内ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq20.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「届出者はエーさんでなければならない」という内容でした。この事例では母が第一の届出義務者ですが、届け出られない場合の定めがあり、母だけに限りません。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq20.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「居住地区の保健所に提出する」という内容でした。届出先は市区町村の窓口です。母子の健康支援を行う保健所とは区別します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "提出は出生後21日以内と規定されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq20.c11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "届出者はAさんでなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq20.c12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "居住地区の保健所に提出する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq20.c13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "嫡出子の有無を記入する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq20.c10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "A",
+      "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq20.c10",
+        "amq20.c11",
+        "amq20.c12",
+        "amq20.c13"
+      ],
+      "kind": "compare",
+      "title": "出生の届出書",
+      "rows": [
+        [
+          "1番",
+          "提出は出生後21日以内と規定されている"
+        ],
+        [
+          "2番",
+          "届出者はAさんでなければならない"
+        ],
+        [
+          "3番",
+          "居住地区の保健所に提出する"
+        ],
+        [
+          "4番",
+          "嫡出子の有無を記入する"
+        ]
+      ],
+      "active": {
+        "amq20.c10": 3,
+        "amq20.c11": 0,
+        "amq20.c12": 1,
+        "amq20.c13": 2
+      }
+    }
+  ]
+}

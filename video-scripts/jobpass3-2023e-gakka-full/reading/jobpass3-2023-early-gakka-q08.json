@@ -1,0 +1,173 @@
+{
+  "question_id": "jobpass3-2023-early-gakka-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-ans.pdf"
+  },
+  "original": {
+    "prompt": "指示の受け方に関する記述として、もっとも適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "上司から指示を受けるさい、自分の作業の区切りが悪かったためその作業を続けながら指示を受けた。"
+      },
+      {
+        "label_official": "イ",
+        "text": "いつ、何を、どのように、などの５Ｗ２Ｈを含めて要点をメモしながら指示を受けた後に疑問点を質問した。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "複数の業務の指示を受けたため、以前に経験がある取り組みやすい業務から順番に進めることにした。"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_label_official": "問題2（3）"
+  },
+  "ask": {
+    "text": "仕事の指示の受け方について、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。仕事の指示の受け方。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "指示の受け方に関する記述として、もっとも適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。上司から指示を受けるさい、自分の作業の区切りが悪かったためその作業を続けながら指示を受けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。いつ、何を、どのように、などの5ダブリュー2エイチを含めて要点をメモしながら指示を受けた後に疑問点を質問した。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。複数の業務の指示を受けたため、以前に経験がある取り組みやすい業務から順番に進めることにした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q8.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "仕事の指示の受け方について、適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q8.c07",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。いつ、何を、どのように、などの5ダブリュー2エイチを含めて要点をメモしながら指示を受けた後に疑問点を質問した。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.c08",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。ファイブダブリュー、ツーエイチを意識して要点を記録し、不明点をその場で確認すると、着手後の認識違いを防げる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q8.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アについて。上司の指示に注意を向けるため、作業をいったん止めて聞く。必要があれば作業の状況を一言伝える。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q8.c10",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウについて。仕事の着手順は経験の有無だけで決めず、指示を出した人に期限や優先順位を確認します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "上司から指示を受けるさい、自分の作業の区切りが悪かったためその作業を続けながら指示を受けた",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "いつ、何を、どのように、などの５Ｗ２Ｈを含めて要点をメモしながら指示を受けた後に疑問点を質問した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.c08"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "複数の業務の指示を受けたため、以前に経験がある取り組みやすい業務から順番に進めることにした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q8.c10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "W",
+      "meaning": "W",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "H",
+      "meaning": "H",
+      "reading": "エイチ"
+    }
+  ]
+}

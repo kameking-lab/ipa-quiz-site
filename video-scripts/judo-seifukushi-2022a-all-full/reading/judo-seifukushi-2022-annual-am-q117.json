@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q117",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=38",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "病名に経過が含まれているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "橋本病"
+      },
+      {
+        "label_official": "2",
+        "text": "気管支肺炎"
+      },
+      {
+        "label_official": "3",
+        "text": "急性虫垂炎"
+      },
+      {
+        "label_official": "4",
+        "text": "ウイルス性肝炎"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問117"
+  },
+  "ask": {
+    "text": "病名に経過が含まれているを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq117.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問117。病名と病気の経過。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq117.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "病名に経過が含まれているのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq117.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。橋本病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq117.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。気管支肺炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq117.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。急性虫垂炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq117.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウイルス性肝炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq117.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "病名に経過が含まれているを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq117.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、急性虫垂炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq117.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「急性虫垂炎」という内容でした。「急性」は発症や進行の時間的な経過を示す。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq117.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「橋本病」という内容でした。橋本は人名で、病気の経過を表す語ではない。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq117.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「気管支肺炎」という内容でした。気管支肺炎は炎症の部位と広がり方を示す名称である。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq117.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「ウイルス性肝炎」という内容でした。「ウイルス性」は病因を示し、経過を示す語ではない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "橋本病",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq117.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "気管支肺炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq117.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "急性虫垂炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq117.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウイルス性肝炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq117.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq117.c09",
+        "amq117.c10",
+        "amq117.c11",
+        "amq117.c12"
+      ],
+      "kind": "compare",
+      "title": "病名と病気の経過",
+      "rows": [
+        [
+          "1番",
+          "橋本病"
+        ],
+        [
+          "2番",
+          "気管支肺炎"
+        ],
+        [
+          "3番",
+          "急性虫垂炎"
+        ],
+        [
+          "4番",
+          "ウイルス性肝炎"
+        ]
+      ],
+      "active": {
+        "amq117.c09": 2,
+        "amq117.c10": 0,
+        "amq117.c11": 1,
+        "amq117.c12": 3
+      }
+    }
+  ]
+}

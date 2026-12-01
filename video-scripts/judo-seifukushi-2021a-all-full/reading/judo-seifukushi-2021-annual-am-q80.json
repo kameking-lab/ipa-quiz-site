@@ -1,0 +1,240 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q80",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=25",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "エックス線CT値が最も高いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "血液"
+      },
+      {
+        "label_official": "2",
+        "text": "脂肪"
+      },
+      {
+        "label_official": "3",
+        "text": "緻密質"
+      },
+      {
+        "label_official": "4",
+        "text": "脳髄質"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問80"
+  },
+  "ask": {
+    "text": "エックス線シーティー値が最も高いものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq80.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。組織ごとのシーティー値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq80.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス線シーティー値が最も高いのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "amq80.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。血液。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq80.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。脂肪。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq80.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。緻密質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq80.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。脳髄質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq80.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックス線シーティー値が最も高いものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq80.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、緻密質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq80.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「緻密質」という内容でした。骨緻密質は無機質に富み、選択肢の中でエックス線を最も強く減弱させる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq80.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「血液」という内容でした。血液はエックス線を減弱させるが、骨の緻密質よりシーティー値は低い。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq80.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「脂肪」という内容でした。脂肪は水よりシーティー値が低く、緻密質よりも低い。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq80.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「脳髄質」という内容でした。脳髄質は軟部組織であり、石灰化した骨緻密質のシーティー値には及ばない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "血液",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq80.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "脂肪",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq80.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "緻密質",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq80.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "脳髄質",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq80.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CT",
+      "meaning": "シーティー",
+      "reading": "シーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq80.c09",
+        "amq80.c10",
+        "amq80.c11",
+        "amq80.c12"
+      ],
+      "kind": "compare",
+      "title": "組織ごとのシーティー値",
+      "rows": [
+        [
+          "1番",
+          "血液"
+        ],
+        [
+          "2番",
+          "脂肪"
+        ],
+        [
+          "3番",
+          "緻密質"
+        ],
+        [
+          "4番",
+          "脳髄質"
+        ]
+      ],
+      "active": {
+        "amq80.c09": 2,
+        "amq80.c10": 0,
+        "amq80.c11": 1,
+        "amq80.c12": 3
+      }
+    }
+  ]
+}

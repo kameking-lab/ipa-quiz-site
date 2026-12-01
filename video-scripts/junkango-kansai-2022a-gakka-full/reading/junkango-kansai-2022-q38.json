@@ -1,0 +1,237 @@
+{
+  "question_id": "junkango-kansai-2022-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkanmondai.pdf#page=11",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkankaitou.pdf"
+  },
+  "original": {
+    "prompt": "看護活動でないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "診療の補助"
+      },
+      {
+        "label_official": "2",
+        "text": "相談・指導・調整"
+      },
+      {
+        "label_official": "3",
+        "text": "療養上の世話"
+      },
+      {
+        "label_official": "4",
+        "text": "診断・処方"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "看護活動でないものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q38.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。看護活動。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "看護活動でないのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。診療の補助。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q38.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。相談、指導、調整。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q38.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。療養上の世話。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q38.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。診断、処方。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q38.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "看護活動でないものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q38.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。診断、処方。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q38.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「診断、処方」という内容でした。医学的診断と処方は医師などが担い、看護師による看護上の判断とは区別される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q38.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「診療の補助」という内容でした。診療の補助は看護職が法令上の指示を受けて行う業務に含まれる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q38.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「相談、指導、調整」という内容でした。健康相談や療養上の指導、医療や福祉との調整は看護に含まれる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q38.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「療養上の世話」という内容でした。療養上の日常生活を支える世話は看護職の業務です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q38.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "医学的診断と処方は医師などが担い、看護師による看護上の判断とは区別される。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "診療の補助",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "相談・指導・調整",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "療養上の世話",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q38.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "診断・処方",
+      "error_span": "診断・処方",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q38.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q38.c09",
+        "q38.c10",
+        "q38.c11",
+        "q38.c12"
+      ],
+      "kind": "compare",
+      "title": "看護活動",
+      "rows": [
+        [
+          "1番",
+          "診療の補助"
+        ],
+        [
+          "2番",
+          "相談・指導・調整"
+        ],
+        [
+          "3番",
+          "療養上の世話"
+        ],
+        [
+          "4番",
+          "診断・処方"
+        ]
+      ],
+      "active": {
+        "q38.c09": 3,
+        "q38.c10": 0,
+        "q38.c11": 1,
+        "q38.c12": 2
+      }
+    }
+  ]
+}

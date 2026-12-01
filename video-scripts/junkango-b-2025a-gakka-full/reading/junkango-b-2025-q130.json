@@ -1,0 +1,221 @@
+{
+  "question_id": "junkango-b-2025-q130",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205237.pdf#page=29",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205238.pdf"
+  },
+  "original": {
+    "prompt": "分娩12 時間後の子宮底の高さはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "臍上2 横指"
+      },
+      {
+        "label_official": "2",
+        "text": "臍 高"
+      },
+      {
+        "label_official": "3",
+        "text": "臍下3 横指"
+      },
+      {
+        "label_official": "4",
+        "text": "恥骨結合上"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "分娩12時間後の子宮底の高さを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q130.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問130。分娩後の子宮底。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q130.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "分娩12時間後の子宮底の高さはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q130.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。へその上2横指。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q130.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。へその高さ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q130.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。へその下3横指。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q130.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。恥骨結合上。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q130.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分娩12時間後の子宮底の高さを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q130.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。へその高さ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q130.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「へその高さ」という内容でした。子宮底とは、子宮の一番上の部分です。分娩後約12時間には子宮底が一時的にへその高さに達することがあり、その後は日ごとに下降します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q130.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「へその上2横指」という内容でした。へその上2横指が続く場合は、膀胱充満や子宮収縮の状態などを確かめる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q130.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「へその下3横指」という内容でした。へその下3横指は、分娩からさらに時間が経過し子宮の復古が進んだ時期の目安です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q130.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「恥骨結合上」という内容でした。恥骨結合上は、子宮底がさらに骨盤に向かって下降してからみられる高さです。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q130.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分娩後約12時間には子宮底が一時的にへその高さに達することがあり、その後は日ごとに下降します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "臍上2 横指",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q130.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "臍 高",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q130.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "臍下3 横指",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q130.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "恥骨結合上",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q130.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q130.c09",
+      "kind": "term_list",
+      "title": "子宮底",
+      "rows": [
+        [
+          "子宮底",
+          "子宮の一番上の部分"
+        ]
+      ]
+    }
+  ]
+}

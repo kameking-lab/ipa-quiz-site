@@ -1,0 +1,155 @@
+{
+  "question_id": "jobpass3-2023-early-gakka-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_05first-ans.pdf"
+  },
+  "original": {
+    "prompt": "お客さまとの面談に関する記述として、適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "お客さまと初めて面談する場合、お互いの理解や親密度を高めるために世間話を長くして、時間があれば本題に入る。"
+      },
+      {
+        "label_official": "イ",
+        "text": "新任の上司とお客さまを訪問する場合、最初にお客さまを上司に紹介し、次に上司をお客さまに紹介する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "面談を終えたら、決定事項を上司や関係部署に報告し、返事を保留にしてきた案件があれば上司と相談してすみやかにお客さまに回答する。"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題2（5）"
+  },
+  "ask": {
+    "text": "お客さまとの面談について、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。お客さまとの面談。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "お客さまとの面談に関する記述として、適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。お客さまと初めて面談する場合、お互いの理解や親密度を高めるために世間話を長くして、時間があれば本題に入る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。新任の上司とお客さまを訪問する場合、最初にお客さまを上司に紹介し、次に上司をお客さまに紹介する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q10.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。面談を終えたら、決定事項を上司や関係部署に報告し、返事を保留にしてきた案件があれば上司と相談してすみやかにお客さまに回答する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "お客さまとの面談について、適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.c07",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。面談を終えたら、決定事項を上司や関係部署に報告し、返事を保留にしてきた案件があれば上司と相談してすみやかにお客さまに回答する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.c08",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウについて。面談後は決定事項を関係者と共有し、持ち帰った案件も社内で確認して早めに顧客に回答します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q10.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アについて。最初の挨拶や短い世間話で話しやすい雰囲気を作り、相手の時間を考慮して本題へ進む。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q10.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。顧客には、まず自社側の上司を紹介します。社外の相手より自社の人を先に紹介するのが基本です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "お客さまと初めて面談する場合、お互いの理解や親密度を高めるために世間話を長くして、時間があれば本題に入る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "新任の上司とお客さまを訪問する場合、最初にお客さまを上司に紹介し、次に上司をお客さまに紹介する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.c10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "面談を終えたら、決定事項を上司や関係部署に報告し、返事を保留にしてきた案件があれば上司と相談してすみやかにお客さまに回答する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.c08"
+      ]
+    }
+  ]
+}

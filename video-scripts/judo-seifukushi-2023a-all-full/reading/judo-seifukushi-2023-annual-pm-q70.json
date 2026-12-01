@@ -1,0 +1,268 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-pm-q70",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gogo.pdf#page=24",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "施術録へ記録するSOAPでAはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "評価"
+      },
+      {
+        "label_official": "2",
+        "text": "判断"
+      },
+      {
+        "label_official": "3",
+        "text": "治療"
+      },
+      {
+        "label_official": "4",
+        "text": "教育計画"
+      }
+    ],
+    "answer_official_label": "1",
+    "question_label_official": "午後 問70"
+  },
+  "ask": {
+    "text": "施術録へ記録するエス、オー、エー、ピーでエーを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq70.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問70。施術録とソープの記録。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq70.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "施術録へ記録するエス、オー、エー、ピーでエーはどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "pmq70.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq70.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。判断。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq70.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。治療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq70.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。教育計画。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq70.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施術録へ記録するエス、オー、エー、ピーでエーを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq70.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。1番、評価。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq70.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「評価」という内容でした。エーはエーエスエスイーエスエスエムイーエヌティーで、主観情報と客観情報を踏まえた評価を記載します。評価には判断も含まれるが、エス、オー、エー、ピーのエーの定訳は「評価」である。エーはエーエスエスイーエスエスエムイーエヌティーで、主観情報と客観情報を踏まえた評価を記載する。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq70.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「判断」という内容でした。評価には判断も含まれるが、エス、オー、エー、ピーのエーの定訳は「評価」である。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq70.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「治療」という内容でした。治療の計画はピー、ピーエルエーエヌに記録する。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq70.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「教育計画」という内容でした。教育計画は今後の対応に当たるためピー、ピーエルエーエヌに記録する。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "評価",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq70.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "判断",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq70.c10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "治療",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq70.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "教育計画",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq70.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SOAP",
+      "meaning": "SOAP",
+      "reading": "エス、オー、エー、ピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "A",
+      "reading": "エー"
+    },
+    {
+      "literal": "Assessment",
+      "meaning": "エーエスエスイーエスエスエムイーエヌティー",
+      "reading": "エーエスエスイーエスエスエムイーエヌティー"
+    },
+    {
+      "literal": "P",
+      "meaning": "P",
+      "reading": "ピー"
+    },
+    {
+      "literal": "Plan",
+      "meaning": "ピーエルエーエヌ",
+      "reading": "ピーエルエーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq70.c09",
+        "pmq70.c10",
+        "pmq70.c11",
+        "pmq70.c12"
+      ],
+      "kind": "compare",
+      "title": "施術録とソープの記録",
+      "rows": [
+        [
+          "1番",
+          "評価"
+        ],
+        [
+          "2番",
+          "判断"
+        ],
+        [
+          "3番",
+          "治療"
+        ],
+        [
+          "4番",
+          "教育計画"
+        ]
+      ],
+      "active": {
+        "pmq70.c09": 0,
+        "pmq70.c10": 1,
+        "pmq70.c11": 2,
+        "pmq70.c12": 3
+      }
+    }
+  ]
+}

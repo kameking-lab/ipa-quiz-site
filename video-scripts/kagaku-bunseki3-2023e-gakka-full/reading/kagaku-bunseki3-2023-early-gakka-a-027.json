@@ -1,0 +1,122 @@
+{
+  "question_id": "kagaku-bunseki3-2023-early-gakka-a-027",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D23-%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%EF%BC%88%E5%8C%96%E5%AD%A6%E5%88%86%E6%9E%90%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "水に対する固体の溶解度は、一般に、温度が高くなると小さくなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。温度と溶解度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水に対する固体の溶解度は、一般に、温度が高くなると小さくなる。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q27.c04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "温度が高いほど、固体が水に溶ける量は一般に少なくなるという記述でした。溶解度とは、決まった条件で溶ける量の上限です。固体の多くは、水温が上がるとより多く溶けます。例外があるので、物質ごとの溶解度も確認します。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q27.c08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "固体の水への溶解度は、一般に温度が高いほど大きくなります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "小さくなる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q27.c07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "小さくなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.c07"
+      ]
+    }
+  ]
+}

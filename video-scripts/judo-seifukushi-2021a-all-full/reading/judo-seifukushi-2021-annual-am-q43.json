@@ -1,0 +1,226 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "医療訴訟で誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "医療従事者の過失を問う。"
+      },
+      {
+        "label_official": "2",
+        "text": "刑事・民事及び行政責任を問う。"
+      },
+      {
+        "label_official": "3",
+        "text": "医療現場のヒヤリハットを問う。"
+      },
+      {
+        "label_official": "4",
+        "text": "医療経営者の使用者責任を問う。"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問43"
+  },
+  "ask": {
+    "text": "医療訴訟で誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq43.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。医療訴訟。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq43.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "医療訴訟で誤っているのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq43.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。医療従事者の過失を問う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq43.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。刑事、民事及び行政責任を問う。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq43.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。医療現場のヒヤリハットを問う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq43.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医療経営者の使用者責任を問う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq43.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医療訴訟で誤っているものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq43.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、医療現場のヒヤリハットを問う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq43.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「医療現場のヒヤリハットを問う」という内容でした。ヒヤリハットの把握は事故予防のための安全管理であり、それ自体を責任追及の対象とするものではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq43.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「医療従事者の過失を問う」という内容でした。医療者に必要な注意を怠ったかは、医療事故の責任を考える論点になる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq43.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「刑事、民事及び行政責任を問う」という内容でした。医療事故では、民事上の賠償、刑事上の責任、行政上の処分を区別する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq43.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「医療経営者の使用者責任を問う」という内容でした。従業者の業務上の行為について、医療機関側の使用者責任が問題となることがある。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "医療従事者の過失を問う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq43.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "刑事・民事及び行政責任を問う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq43.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "医療現場のヒヤリハットを問う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq43.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医療経営者の使用者責任を問う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq43.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq43.c09",
+        "amq43.c10",
+        "amq43.c11",
+        "amq43.c12"
+      ],
+      "kind": "compare",
+      "title": "医療訴訟",
+      "rows": [
+        [
+          "1番",
+          "医療従事者の過失を問う"
+        ],
+        [
+          "2番",
+          "刑事・民事及び行政責任を問う"
+        ],
+        [
+          "3番",
+          "医療現場のヒヤリハットを問う"
+        ],
+        [
+          "4番",
+          "医療経営者の使用者責任を問う"
+        ]
+      ],
+      "active": {
+        "amq43.c09": 2,
+        "amq43.c10": 0,
+        "amq43.c11": 1,
+        "amq43.c12": 3
+      }
+    }
+  ]
+}

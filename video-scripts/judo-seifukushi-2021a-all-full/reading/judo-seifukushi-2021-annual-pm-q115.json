@@ -1,0 +1,211 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-pm-q115",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2022_30_gogo.pdf#page=40",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=2",
+    "law_reference_date": "2022-03-06"
+  },
+  "original": {
+    "prompt": "20歳の男性。中華料理店でアルバイトをしている。最近、中華鍋を振る際、左手関節橈側付近に激しい痛みを自覚したため来所した。患部に熱感と腫脹がみられ、フィンケルスタインテストは陽性であった。\n物理療法で適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ホットパック療法"
+      },
+      {
+        "label_official": "2",
+        "text": "マイクロ波療法"
+      },
+      {
+        "label_official": "3",
+        "text": "局所浴療法"
+      },
+      {
+        "label_official": "4",
+        "text": "寒冷療法"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午後 問115"
+  },
+  "ask": {
+    "text": "物理療法で適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq115.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問115。物理療法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq115.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "20歳の男性。中華料理店でアルバイトをしている。最近、中華鍋を振る際、左手関節橈側付近に激しい痛みを自覚したため来所した。患部に熱感と腫脹がみられ、フィンケルスタインテストは陽性であった。物理療法で適切なのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "pmq115.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ホットパック療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq115.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイクロ波療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq115.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。局所浴療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq115.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。寒冷療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq115.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "物理療法で適切なものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq115.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、寒冷療法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq115.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「寒冷療法」という内容でした。腫脹は、組織が腫れてふくらむことです。母指側の腱鞘に炎症を示唆する腫脹、熱感があり、寒冷療法で急性期の痛みを抑える考え方です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq115.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「ホットパック療法」という内容でした。温熱を加える方法です。設問では熱感と腫脹のある局所に適した療法を選びます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq115.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「マイクロ波療法」という内容でした。マイクロ波療法は深部の加温を目的とし、熱感を伴う急性症状に対する選択肢ではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq115.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「局所浴療法」という内容でした。温水を用いる局所浴は加温が目的です。本例で選ぶのは冷却です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ホットパック療法",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq115.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "マイクロ波療法",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq115.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "局所浴療法",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq115.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "寒冷療法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq115.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pmq115.c09",
+      "kind": "term_list",
+      "title": "腫脹",
+      "rows": [
+        [
+          "腫脹",
+          "組織が腫れてふくらむこと"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時の制度や法令の参照先",
+      "source": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=2"
+    }
+  ]
+}

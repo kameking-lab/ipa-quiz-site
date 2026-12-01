@@ -1,0 +1,223 @@
+{
+  "question_id": "josanshi-2023-annual-pm-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04b_01.pdf#page=7",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-04seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "日本人女性の乳癌のリスク要因はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "やせ"
+      },
+      {
+        "label_official": "2",
+        "text": "遅い初経"
+      },
+      {
+        "label_official": "3",
+        "text": "授乳経験"
+      },
+      {
+        "label_official": "4",
+        "text": "アルコール摂取"
+      }
+    ],
+    "answer_official_label": "4",
+    "question_label_official": "午後 問3"
+  },
+  "ask": {
+    "text": "日本人女性の乳癌のリスク要因を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。乳癌のリスク要因。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本人女性の乳癌のリスク要因はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。やせ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。遅い初経。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。授乳経験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アルコール摂取。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq3.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本人女性の乳癌のリスク要因を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq3.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。4番、アルコール摂取。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq3.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「アルコール摂取」という内容でした。選択肢の中で、乳癌のリスク上昇と関連するのは飲酒です。授乳の経験や初経が遅いことを、ここでのリスク要因には挙げない。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq3.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「やせ」という内容でした。この設問で挙げるべきリスク要因は飲酒である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq3.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「遅い初経」という内容でした。月経が始まる時期が遅いことを、この設問のリスク要因としては選ばない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq3.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「授乳経験」という内容でした。授乳経験はここで問われるリスク要因に当たらない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "やせ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq3.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "遅い初経",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq3.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "授乳経験",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq3.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "アルコール摂取",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq3.c09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq3.c09",
+        "pmq3.c10",
+        "pmq3.c11",
+        "pmq3.c12"
+      ],
+      "kind": "compare",
+      "title": "乳癌のリスク要因",
+      "rows": [
+        [
+          "1番",
+          "やせ"
+        ],
+        [
+          "2番",
+          "遅い初経"
+        ],
+        [
+          "3番",
+          "授乳経験"
+        ],
+        [
+          "4番",
+          "アルコール摂取"
+        ]
+      ],
+      "active": {
+        "pmq3.c09": 3,
+        "pmq3.c10": 0,
+        "pmq3.c11": 1,
+        "pmq3.c12": 2
+      }
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "question_id": "judo-seifukushi-2023-annual-am-q118",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2024_32_gozen.pdf#page=36",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2024/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "疾病と原因の組合せで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "川崎病 ― 大気汚染"
+      },
+      {
+        "label_official": "2",
+        "text": "水俣病 ― 有機水銀"
+      },
+      {
+        "label_official": "3",
+        "text": "珪肺症 ― 石綿（アスベスト）"
+      },
+      {
+        "label_official": "4",
+        "text": "イタイイタイ病 ― ヒ素"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問118"
+  },
+  "ask": {
+    "text": "疾病と原因の組合せで正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq118.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問118。疾病と原因。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq118.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "疾病と原因の組合せで正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq118.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。川崎病、大気汚染。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq118.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水俣病、有機水銀。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq118.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。珪肺症、石綿、アスベスト。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq118.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イタイイタイ病、ヒ素。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq118.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "疾病と原因の組合せで正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq118.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、水俣病、有機水銀。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq118.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「水俣病、有機水銀」という内容でした。水俣病は、魚介類に蓄積したメチル水銀という有機水銀化合物を取り込むことで起こる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq118.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「川崎病、大気汚染」という内容でした。川崎病の原因は確定しておらず、大気汚染を直接の原因とする組合せは適切でない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq118.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「珪肺症、石綿、アスベスト、」という内容でした。珪肺症は結晶質シリカの粉じんの吸入が原因であり、石綿による石綿肺と区別する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq118.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「イタイイタイ病、ヒ素」という内容でした。イタイイタイ病はカドミウムの慢性中毒に関係します。ヒ素は原因物質ではない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "川崎病 ― 大気汚染",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq118.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "水俣病 ― 有機水銀",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq118.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "珪肺症 ― 石綿（アスベスト）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq118.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イタイイタイ病 ― ヒ素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq118.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq118.c09",
+        "amq118.c10",
+        "amq118.c11",
+        "amq118.c12"
+      ],
+      "kind": "compare",
+      "title": "疾病と原因",
+      "rows": [
+        [
+          "1番",
+          "川崎病 ― 大気汚染"
+        ],
+        [
+          "2番",
+          "水俣病 ― 有機水銀"
+        ],
+        [
+          "3番",
+          "珪肺症 ― 石綿（アスベスト）"
+        ],
+        [
+          "4番",
+          "イタイイタイ病 ― ヒ素"
+        ]
+      ],
+      "active": {
+        "amq118.c09": 1,
+        "amq118.c10": 0,
+        "amq118.c11": 2,
+        "amq118.c12": 3
+      }
+    }
+  ]
+}

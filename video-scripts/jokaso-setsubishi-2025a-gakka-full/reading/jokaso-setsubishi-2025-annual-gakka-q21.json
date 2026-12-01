@@ -1,0 +1,249 @@
+{
+  "question_id": "jokaso-setsubishi-2025-annual-gakka-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jeces.or.jp/files/libs/3225/20250714163125381.pdf#page=8",
+    "answer_url": "https://www.jeces.or.jp/files/libs/3227/202507151134224870.pdf"
+  },
+  "original": {
+    "prompt": "以下の条件で運転されているばっ気槽のBOD容積負荷を、現在の値から0.1kg/（m³・日）下げるために必要な増設容量（m³）として、正しい値は次のうちどれか。\n条件：流入汚水量 100m³/日\n流入BOD濃度 300mg/L\n現在のばっ気槽容量 100m³",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50"
+      },
+      {
+        "label_official": "2",
+        "text": "75"
+      },
+      {
+        "label_official": "3",
+        "text": "100"
+      },
+      {
+        "label_official": "4",
+        "text": "150"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ばっ気槽の増設容量について、正しい値を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。ばっ気槽の増設容量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の条件で運転されているばっ気槽のビーオーディー容積負荷を、現在の値から0点いちキログラム毎立方メートル毎日下げるために必要な増設容量、立方メートル、として、正しい値は次のうちどれか。条件、流入汚水量100立方メートル毎日。流入ビーオーディー濃度300ミリグラム毎リットル。現在のばっ気槽容量100立方メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。50立方メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。75立方メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。100立方メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。150立方メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ばっ気槽の増設容量について、正しい値を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。50立方メートル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、50立方メートル。条件は、一日に百立方メートルの水が入り、ビーオーディーは一リットル当たり三百ミリグラムです。槽は現在百立方メートルです。百立方メートルは十万リットルです。この水量に濃度を掛けると、一日の負荷は三十キログラムになります。槽の容量で割って、今は〇点三です。〇点一下げるので目標は〇点二です。三十を〇点二で割ると百五十立方メートルです。今の容量を引いて、増設は五十立方メートルです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "今の容量を引いて、増設は五十立方メートルです。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "50",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "75",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "100",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "150",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q21.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m3/日",
+      "meaning": "立方メートル毎日",
+      "reading": "立方メートル毎日"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "ミリグラム毎リットル",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": "BOD",
+      "meaning": "ビーオーディー",
+      "reading": "ビーオーディー"
+    },
+    {
+      "literal": "m3",
+      "meaning": "立方メートル",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "：",
+      "meaning": "、",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.c09",
+        "q21.c10"
+      ],
+      "kind": "calc",
+      "title": "ばっ気槽の増設容量",
+      "rows": [
+        [
+          "流入量に濃度を掛ける",
+          "30 kg/日"
+        ],
+        [
+          "容量当たりの負荷",
+          "0.3 → 0.2 kg/(m³・日)"
+        ],
+        [
+          "増設",
+          "30 ÷ 0.2 − 100 = 50 m³"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "流入",
+          "100 m³/日"
+        ],
+        [
+          "濃度",
+          "300 mg/L"
+        ],
+        [
+          "既存容量",
+          "100 m³"
+        ],
+        [
+          "下げる幅",
+          "0.1 kg/(m³・日)"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題の条件と途中計算",
+      "source": "https://www.jeces.or.jp/files/libs/3225/20250714163125381.pdf#page=8"
+    }
+  ]
+}

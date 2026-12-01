@@ -1,0 +1,194 @@
+{
+  "question_id": "junkango-b-2025-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205237.pdf#page=6",
+    "answer_url": "https://www.pref.yamaguchi.lg.jp/uploaded/attachment/205238.pdf"
+  },
+  "original": {
+    "prompt": "薬物の作用が最も速く現れるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "経口投与"
+      },
+      {
+        "label_official": "2",
+        "text": "直腸内投与"
+      },
+      {
+        "label_official": "3",
+        "text": "筋肉内注射"
+      },
+      {
+        "label_official": "4",
+        "text": "静脈内注射"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "薬物の作用が最も速く現れるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。薬の投与経路。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬物の作用が最も速く現れるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。経口投与。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。直腸内投与。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。筋肉内注射。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。静脈内注射。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬物の作用が最も速く現れるものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。静脈内注射。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「静脈内注射」という内容でした。静脈内注射は薬が直接血流に入るため、提示された投与経路で最も速く作用します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「経口投与」という内容でした。経口投与では消化管から吸収されるまでに時間がかかる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「直腸内投与」という内容でした。直腸内投与では直腸粘膜から吸収されて作用が現れる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「筋肉内注射」という内容でした。筋肉内投与では筋組織から血管へ薬が移行する時間が必要です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "静脈内注射は薬が直接血流に入るため、提示された投与経路で最も速く作用します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "経口投与",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "直腸内投与",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "筋肉内注射",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "静脈内注射",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c09"
+      ]
+    }
+  ]
+}

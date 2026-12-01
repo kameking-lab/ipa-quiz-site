@@ -1,0 +1,210 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=5",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1",
+    "law_reference_date": "2023-03-05"
+  },
+  "original": {
+    "prompt": "受領委任で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "患者が保険者に療養費の請求を行う。"
+      },
+      {
+        "label_official": "2",
+        "text": "施術録は療養費支給申請の根拠である。"
+      },
+      {
+        "label_official": "3",
+        "text": "患者は施術者に自己負担金を支払う必要がない。"
+      },
+      {
+        "label_official": "4",
+        "text": "施術者は登録（承諾）施術所での研修が必要である。"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問4"
+  },
+  "ask": {
+    "text": "受領委任で正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。受領委任。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "受領委任で正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq4.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。患者が保険者に療養費の請求を行う。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq4.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。施術録は療養費支給申請の根拠である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq4.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。患者は施術者に自己負担金を支払う必要がない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq4.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。施術者は登録、承諾、施術所での研修が必要である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "受領委任で正しいものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq4.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、施術録は療養費支給申請の根拠である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq4.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「施術録は療養費支給申請の根拠である」という内容でした。受領委任は、患者が療養費の受け取りを施術者に任せる仕組みです。施術録には負傷や施術の内容を記録し、支給申請の裏付けとなる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq4.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「患者が保険者に療養費の請求を行う」という内容でした。患者が保険者に直接請求するのは償還払いの手続である。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq4.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「患者は施術者に自己負担金を支払う必要がない」という内容でした。受領委任では患者が窓口で自己負担分を支払う。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq4.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「施術者は登録、承諾、施術所での研修が必要である」という内容でした。施術管理者の届出に必要な研修を、登録施術所内の研修とする記述は正しくない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "患者が保険者に療養費の請求を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq4.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "施術録は療養費支給申請の根拠である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq4.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "患者は施術者に自己負担金を支払う必要がない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq4.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "施術者は登録（承諾）施術所での研修が必要である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq4.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "amq4.c09",
+      "kind": "term_list",
+      "title": "受領委任",
+      "rows": [
+        [
+          "受領委任",
+          "患者が療養費の受け取りを施術者に任せる仕組み"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題時の制度や法令の参照先",
+      "source": "https://www.mhlw.go.jp/bunya/iryouhoken/iryouhoken13/dl/220216_02.pdf"
+    }
+  ]
+}

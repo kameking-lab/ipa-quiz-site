@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q60",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=22",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "胃の部位で一番高位にあるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "噴門"
+      },
+      {
+        "label_official": "2",
+        "text": "胃体"
+      },
+      {
+        "label_official": "3",
+        "text": "胃底"
+      },
+      {
+        "label_official": "4",
+        "text": "幽門"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問60"
+  },
+  "ask": {
+    "text": "胃の部位で一番高位にあるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq60.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。胃の部位で一番高位。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq60.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "胃の部位で一番高位にあるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq60.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。噴門。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq60.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。胃体。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq60.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。胃底。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq60.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。幽門。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq60.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "胃の部位で一番高位にあるものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq60.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、胃底。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq60.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「胃底」という内容でした。胃底は横隔膜の下でドーム状に張り出し、噴門より高い。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq60.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「噴門」という内容でした。食道との境にあり、その上方に胃底が張り出す。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq60.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「胃体」という内容でした。胃の主部で、胃底より下に続く。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq60.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「幽門」という内容でした。胃から十二指腸へ移る出口である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "噴門",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq60.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "胃体",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq60.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "胃底",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq60.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "幽門",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq60.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq60.c09",
+        "amq60.c10",
+        "amq60.c11",
+        "amq60.c12"
+      ],
+      "kind": "compare",
+      "title": "胃の部位で一番高位",
+      "rows": [
+        [
+          "1番",
+          "噴門"
+        ],
+        [
+          "2番",
+          "胃体"
+        ],
+        [
+          "3番",
+          "胃底"
+        ],
+        [
+          "4番",
+          "幽門"
+        ]
+      ],
+      "active": {
+        "amq60.c09": 2,
+        "amq60.c10": 0,
+        "amq60.c11": 1,
+        "amq60.c12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-pm-q106",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2022_30_gogo.pdf#page=36",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "20歳の男性。大学ラグビーの試合中にタックルを受け転倒し頭部を打った。\n最初に確認しなければならないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "頭部陥凹"
+      },
+      {
+        "label_official": "2",
+        "text": "耳鼻出血"
+      },
+      {
+        "label_official": "3",
+        "text": "意識障害"
+      },
+      {
+        "label_official": "4",
+        "text": "打撃部腫脹"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午後 問106"
+  },
+  "ask": {
+    "text": "最初に確認しなければならないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pmq106.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問106。頭部の確認項目。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq106.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "20歳の男性。大学ラグビーの試合中にタックルを受け転倒し頭部を打った。最初に確認しなければならないのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "pmq106.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。頭部陥凹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq106.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。耳鼻出血。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq106.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。意識障害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq106.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。打撃部腫脹。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pmq106.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最初に確認しなければならないものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "pmq106.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、意識障害。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq106.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「意識障害」という内容でした。頭部外傷では呼びかけへの反応などを確認し、意識障害の有無を優先して評価します。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "pmq106.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「頭部陥凹」という内容でした。頭部の陥凹は局所損傷の所見です。まず反応と意識の状態を確かめます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "pmq106.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「耳鼻出血」という内容でした。耳鼻出血は頭蓋底損傷などを疑う手掛かりですが、最初に確認する項目は意識です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "pmq106.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「打撃部腫脹」という内容でした。打撃部の腫脹は、生命に関わる初期評価の後に確認する局所所見です。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "頭部陥凹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq106.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "耳鼻出血",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq106.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "意識障害",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "pmq106.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "打撃部腫脹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "pmq106.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pmq106.c09",
+        "pmq106.c10",
+        "pmq106.c11",
+        "pmq106.c12"
+      ],
+      "kind": "compare",
+      "title": "頭部の確認項目",
+      "rows": [
+        [
+          "1番",
+          "頭部陥凹"
+        ],
+        [
+          "2番",
+          "耳鼻出血"
+        ],
+        [
+          "3番",
+          "意識障害"
+        ],
+        [
+          "4番",
+          "打撃部腫脹"
+        ]
+      ],
+      "active": {
+        "pmq106.c09": 2,
+        "pmq106.c10": 0,
+        "pmq106.c11": 1,
+        "pmq106.c12": 3
+      }
+    }
+  ]
+}

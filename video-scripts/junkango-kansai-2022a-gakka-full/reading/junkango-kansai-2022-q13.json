@@ -1,0 +1,230 @@
+{
+  "question_id": "junkango-kansai-2022-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkanmondai.pdf#page=6",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkankaitou.pdf"
+  },
+  "original": {
+    "prompt": "薬物とその副作用の組合せで、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "アトロピン／不眠"
+      },
+      {
+        "label_official": "2",
+        "text": "モルヒネ／下痢"
+      },
+      {
+        "label_official": "3",
+        "text": "シクロスポリン／日和見感染"
+      },
+      {
+        "label_official": "4",
+        "text": "ループ利尿薬／高カリウム血症"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "薬物とその副作用の組合せで、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。薬物の副作用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬物とその副作用の組合せで、正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アトロピンと不眠。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。モルヒネと下痢。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シクロスポリンと日和見感染。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ループ利尿薬と高カリウム血症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬物とその副作用の組合せで、正しいものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。シクロスポリンと日和見感染。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「シクロスポリンと日和見感染」という内容でした。シクロスポリンで免疫が抑制されると、日和見感染を起こすことがあります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「アトロピンと不眠」という内容でした。アトロピンの代表的な副作用には口渇、頻脈、散瞳などがあります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「モルヒネと下痢」という内容でした。モルヒネは腸の動きを抑えるため、下痢より便秘を起こしやすい。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「ループ利尿薬と高カリウム血症」という内容でした。ループ利尿薬はカリウムの尿中排泄を増やし、低カリウム血症を起こすことがあります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "シクロスポリンで免疫が抑制されると、日和見感染を起こすことがあります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "アトロピン／不眠",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "モルヒネ／下痢",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "シクロスポリン／日和見感染",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ループ利尿薬／高カリウム血症",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q13.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.c09",
+        "q13.c10",
+        "q13.c11",
+        "q13.c12"
+      ],
+      "kind": "compare",
+      "title": "薬物の副作用",
+      "rows": [
+        [
+          "1番",
+          "アトロピン／不眠"
+        ],
+        [
+          "2番",
+          "モルヒネ／下痢"
+        ],
+        [
+          "3番",
+          "シクロスポリン／日和見感染"
+        ],
+        [
+          "4番",
+          "ループ利尿薬／高カリウム血症"
+        ]
+      ],
+      "active": {
+        "q13.c09": 2,
+        "q13.c10": 0,
+        "q13.c11": 1,
+        "q13.c12": 3
+      }
+    }
+  ]
+}

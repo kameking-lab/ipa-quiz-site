@@ -1,0 +1,216 @@
+{
+  "question_id": "junkango-kansai-2022-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkanmondai.pdf#page=13",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkankaitou.pdf"
+  },
+  "original": {
+    "prompt": "体格指数(BMI)の計算式で、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "体重(kg)÷身長(m)²"
+      },
+      {
+        "label_official": "2",
+        "text": "体重(kg)÷身長(m)"
+      },
+      {
+        "label_official": "3",
+        "text": "身長(cm)÷体重(kg)"
+      },
+      {
+        "label_official": "4",
+        "text": "身長(cm)÷体重(kg)²"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "体格指数、ビーエムアイの正しい計算式を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q46.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。体格指数の計算式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q46.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体格指数、ビーエムアイ、の計算式で、正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。キログラムで表した体重を、メートルで表した身長の二乗で割る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q46.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。キログラムで表した体重を、メートルで表した身長で割る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q46.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。センチメートルで表した身長を、キログラムで表した体重で割る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q46.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。センチメートルで表した身長を、キログラムで表した体重の二乗で割る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q46.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体格指数、ビーエムアイの正しい計算式を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q46.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。キログラムで表した体重を、メートルで表した身長の二乗で割る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q46.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「キログラムで表した体重を、メートルで表した身長の二乗で割る」という内容でした。体格指数は、体重と身長を組み合わせて体格をみる値です。式の条件は、体重をキログラム、身長をメートルで入れることです。身長に同じ身長を掛けて二乗にします。体重をその値で割ると体格指数になります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q46.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体重をその値で割ると体格指数になります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "体重(kg)÷身長(m)²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "体重(kg)÷身長(m)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q46.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "身長(cm)÷体重(kg)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q46.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "身長(cm)÷体重(kg)²",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q46.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BMI",
+      "meaning": "ビーエムアイ",
+      "reading": "ビーエムアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46.c09",
+        "q46.c10"
+      ],
+      "kind": "calc",
+      "title": "体格指数の計算式",
+      "rows": [
+        [
+          "分母",
+          "身長 × 身長"
+        ],
+        [
+          "体格指数",
+          "体重 ÷ 身長²"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "体重の単位",
+          "kg"
+        ],
+        [
+          "身長の単位",
+          "m"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題に記載された条件と途中式",
+      "source": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkanmondai.pdf#page=13"
+    }
+  ]
+}

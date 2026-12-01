@@ -1,0 +1,225 @@
+{
+  "question_id": "judo-seifukushi-2021-annual-am-q120",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.zaijusei.com/doc/2022_30_gozen.pdf#page=36",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2022/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "間接ビリルビンが増加する疾患はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "胆管炎"
+      },
+      {
+        "label_official": "2",
+        "text": "新生児黄疸"
+      },
+      {
+        "label_official": "3",
+        "text": "ファーター（Vater）乳頭部癌"
+      },
+      {
+        "label_official": "4",
+        "text": "デュビン・ジョンソン（Dubin-Johnson）症候群"
+      }
+    ],
+    "answer_official_label": "2",
+    "question_label_official": "午前 問120"
+  },
+  "ask": {
+    "text": "間接ビリルビンが増加する疾患を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq120.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問120。間接ビリルビンと疾患。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq120.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "間接ビリルビンが増加する疾患はどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq120.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。胆管炎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq120.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。新生児黄疸。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq120.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ファーター、ブイエーティーイーアール、乳頭部癌。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq120.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。デュビン、ジョンソン、ディーユービーアイエヌ-ジェイオーエイチエヌエスオーエヌ、症候群。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq120.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "間接ビリルビンが増加する疾患を1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq120.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。2番、新生児黄疸。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq120.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「新生児黄疸」という内容でした。ビリルビンは、赤血球が壊れるときにできる黄色い色素です。新生児黄疸では、肝臓の抱合能が未熟なことなどから、非抱合型の間接ビリルビンが増えやすい。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq120.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「胆管炎」という内容でした。胆管の閉塞を伴う胆管炎では、排泄されにくくなった抱合型の直接ビリルビンが増えやすい。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq120.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「ファーター、ブイエーティーイーアール、乳頭部癌」という内容でした。乳頭部の癌で胆汁が流れにくくなると、閉塞性黄疸となり直接ビリルビンが増える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq120.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「デュビン、ジョンソン、ディーユービーアイエヌ-ジェイオーエイチエヌエスオーエヌ、症候群」という内容でした。この症候群は抱合後のビリルビンの胆汁への排泄が障害され、直接ビリルビンが増える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "胆管炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq120.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "新生児黄疸",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq120.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ファーター（Vater）乳頭部癌",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq120.c11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "デュビン・ジョンソン（Dubin-Johnson）症候群",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq120.c12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Vater",
+      "meaning": "ブイエーティーイーアール",
+      "reading": "ブイエーティーイーアール"
+    },
+    {
+      "literal": "Dubin",
+      "meaning": "ディーユービーアイエヌ",
+      "reading": "ディーユービーアイエヌ"
+    },
+    {
+      "literal": "Johnson",
+      "meaning": "ジェイオーエイチエヌエスオーエヌ",
+      "reading": "ジェイオーエイチエヌエスオーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "amq120.c09",
+      "kind": "term_list",
+      "title": "ビリルビン",
+      "rows": [
+        [
+          "ビリルビン",
+          "赤血球が壊れるときにできる黄色い色素"
+        ]
+      ]
+    }
+  ]
+}

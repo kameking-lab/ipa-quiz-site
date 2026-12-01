@@ -1,0 +1,223 @@
+{
+  "question_id": "judo-seifukushi-2022-annual-am-q63",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://zaijusei.com/doc/2023_31_gozen.pdf#page=23",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2023/siken16/dl/seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "右肺のみにあるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "胸膜洞"
+      },
+      {
+        "label_official": "2",
+        "text": "斜裂"
+      },
+      {
+        "label_official": "3",
+        "text": "水平裂"
+      },
+      {
+        "label_official": "4",
+        "text": "心圧痕"
+      }
+    ],
+    "answer_official_label": "3",
+    "question_label_official": "午前 問63"
+  },
+  "ask": {
+    "text": "右肺のみにあるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "amq63.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。右肺のみ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq63.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "右肺のみにあるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq63.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。胸膜洞。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq63.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。斜裂。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq63.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水平裂。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq63.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。心圧痕。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "amq63.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "右肺のみにあるものを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "amq63.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番、水平裂。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq63.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「水平裂」という内容でした。右肺の水平裂は上葉と中葉を分ける。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "amq63.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「胸膜洞」という内容でした。胸膜洞は壁側胸膜の折り返しで、両側にある。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "amq63.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「斜裂」という内容でした。斜裂は左右の肺にある。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "amq63.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「心圧痕」という内容でした。心圧痕は右肺だけにある構造ではなく、左肺でより明瞭である。",
+      "transform_codes": [],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "胸膜洞",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq63.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "斜裂",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq63.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "水平裂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "amq63.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "心圧痕",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "amq63.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "amq63.c09",
+        "amq63.c10",
+        "amq63.c11",
+        "amq63.c12"
+      ],
+      "kind": "compare",
+      "title": "右肺のみ",
+      "rows": [
+        [
+          "1番",
+          "胸膜洞"
+        ],
+        [
+          "2番",
+          "斜裂"
+        ],
+        [
+          "3番",
+          "水平裂"
+        ],
+        [
+          "4番",
+          "心圧痕"
+        ]
+      ],
+      "active": {
+        "amq63.c09": 2,
+        "amq63.c10": 0,
+        "amq63.c11": 1,
+        "amq63.c12": 3
+      }
+    }
+  ]
+}
