@@ -1,0 +1,289 @@
+{
+  "question_id": "sg-2026cbt-kamoku-a-q10",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf",
+    "attribution": "出典：独立行政法人情報処理推進機構（IPA）",
+    "data_path": "data/questions/sg/sg-2026cbt-kamoku-a-official.json"
+  },
+  "original": {
+    "prompt": "次のIPアドレスとサブネットマスクをもつPCがある。このPCのネットワークアドレスとして，適切なものはどれか。\n\nIPアドレス：10.170.70.19\nサブネットマスク：255.255.255.240",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10.170.70.0"
+      },
+      {
+        "label_official": "イ",
+        "text": "10.170.70.16"
+      },
+      {
+        "label_official": "ウ",
+        "text": "10.170.70.31"
+      },
+      {
+        "label_official": "エ",
+        "text": "10.170.70.255"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ネットワークアドレスとして，適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問十。ネットワークアドレス。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のアイピーアドレスとサブネットマスクをもつピーシーがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "このピーシーのネットワークアドレスとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーアドレスは、十、ドット、百七十、ドット、七十、ドット、十九。サブネットマスクは、二百五十五、ドット、二百五十五、ドット、二百五十五、ドット、二百四十。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。十、ドット、百七十、ドット、七十、ドット、零。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。十、ドット、百七十、ドット、七十、ドット、十六。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。十、ドット、百七十、ドット、七十、ドット、三十一。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。十、ドット、百七十、ドット、七十、ドット、二百五十五。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークアドレスとして、適切なものはどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。十、ドット、百七十、ドット、七十、ドット、十六です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "サブネットマスクの最後の値、二百四十は、二進数で上位四ビットが一、下位四ビットがゼロです。このため、最後の値は十六個ずつの範囲に区切られます。十九が入る範囲は十六から三十一で、先頭の十六がネットワークアドレスになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの末尾三十一は、この範囲の全てのホスト部のビットが一になった値です。ネットワークの先頭ではなく、ブロードキャストアドレスに当たります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サブネットマスクで範囲を求め、ホスト部をゼロにした先頭の値を選びます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10.170.70.0",
+      "error_span": "10.170.70.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "10.170.70.16",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "10.170.70.31",
+      "error_span": "10.170.70.31",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "10.170.70.255",
+      "error_span": "10.170.70.255",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1",
+        "reason-2"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PC",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の略語・識別子・型番または表記",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "：",
+      "meaning": "項目と値の区切り",
+      "reading": "は"
+    },
+    {
+      "literal": "\n",
+      "meaning": "行の区切り",
+      "reading": "文の区切り"
+    },
+    {
+      "literal": ".",
+      "meaning": "IPアドレスのオクテットの区切り",
+      "reading": "ドット"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答のラベル及び設問・選択肢に基づく理由。数値計算は設問の値からの導出。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_qs.pdf#page=5"
+    },
+    {
+      "claim": "公式正答ラベル",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/rcu1hd0000012qj6-att/2026r08_sg_ans.pdf"
+    },
+    {
+      "claim": "マスクでネットワーク部を求め、ホスト部が全て一の値はブロードキャストに用いる。",
+      "source": "https://www.rfc-editor.org/rfc/rfc950"
+    }
+  ]
+}
