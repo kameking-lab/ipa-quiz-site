@@ -1,0 +1,240 @@
+{
+  "question_id": "dokugeki-tokyo-2026-nougyou-41",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8nougyo",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次の記述の（ ① ）～（ ③ ）にあてはまる字句として、正しい組合せはどれか。\n\n１,１’－ジメチル－４,４’－ジピリジニウムジクロリドは、（ ① ）とも呼ばれる。農薬としての主な用途は（ ② ）であり、最も適切な廃棄方法は（ ③ ）である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "①：パラコート ／ ②：殺虫剤 ／ ③：アルカリ法"
+      },
+      {
+        "label_official": "2",
+        "text": "①：メトミル ／ ②：殺虫剤 ／ ③：燃焼法"
+      },
+      {
+        "label_official": "3",
+        "text": "①：パラコート ／ ②：除草剤 ／ ③：燃焼法"
+      },
+      {
+        "label_official": "4",
+        "text": "①：メトミル ／ ②：除草剤 ／ ③：アルカリ法"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "化学名で示した成分の別名、農薬としての用途、廃棄方法の正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。農薬成分の別名と用途。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述の空欄1から空欄3にあてはまる字句として、正しい組合せはどれか。1、1プライム、ジメチル、4、4プライム、ジピリジニウムジクロリドは、空欄1とも呼ばれる。農薬としての主な用途は空欄2であり、最も適切な廃棄方法は空欄3である。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、1番、パラコート、2番、殺虫剤、3番、アルカリ法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、1番、メトミル、2番、殺虫剤、3番、燃焼法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、1番、パラコート、2番、除草剤、3番、燃焼法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、1番、メトミル、2番、除草剤、3番、アルカリ法。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "化学名で示した成分の別名、農薬としての用途、廃棄方法の正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1番、パラコート、2番、除草剤、3番、燃焼法です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "化学名で示された化合物はパラコートです。農薬としては雑草を防除する除草剤で、出題基準では燃焼法が対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "化学名と別名を結び付けた上で、農薬としての用途と処理法を照合します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "①：パラコート ／ ②：殺虫剤 ／ ③：アルカリ法",
+      "error_span": "①：パラコート ／ ②：殺虫剤 ／ ③：アルカリ法",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "①：メトミル ／ ②：殺虫剤 ／ ③：燃焼法",
+      "error_span": "①：メトミル ／ ②：殺虫剤 ／ ③：燃焼法",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "①：パラコート ／ ②：除草剤 ／ ③：燃焼法",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "①：メトミル ／ ②：除草剤 ／ ③：アルカリ法",
+      "error_span": "①：メトミル ／ ②：除草剤 ／ ③：アルカリ法",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( ① )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄1"
+    },
+    {
+      "literal": "( ③ )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄3"
+    },
+    {
+      "literal": "( ② )",
+      "meaning": "空欄のラベル",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の符号又は名称の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "’",
+      "meaning": "化学名の位置番号のプライム",
+      "reading": "プライム"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "1番、"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "2番、"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸数字の項目ラベル",
+      "reading": "3番、"
+    },
+    {
+      "literal": ":",
+      "meaning": "ラベル又は記述の区切り",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "化学名で示された化合物はパラコートです。農薬としては雑草を防除する除草剤で、出題基準では燃焼法が対応します。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_haiki_00001.html"
+    }
+  ]
+}

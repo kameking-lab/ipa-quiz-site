@@ -1,0 +1,131 @@
+{
+  "question_id": "shashin1-2025-early-gakka-a-024",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B90-%E5%86%99%E7%9C%9F%EF%BC%88%E8%82%96%E5%83%8F%E5%86%99%E7%9C%9F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B90-%E5%86%99%E7%9C%9F%EF%BC%88%E8%82%96%E5%83%8F%E5%86%99%E7%9C%9F%E3%83%87%E3%82%B8%E3%82%BF%E3%83%AB%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "law_reference_date": "2025-09-03"
+  },
+  "original": {
+    "prompt": "法人である写真館が著作の名義を有している場合、その著作物の著作権の保護期間は、撮影者の死後70年である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "法人名義の写真の著作権は、撮影者の死後70年まで保護されるという記述は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。写真の著作権保護期間。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "法人である写真館が著作の名義を有している場合、その著作物の著作権の保護期間は、撮影者の死後70年である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "法人名義の写真の著作権は、撮影者の死後70年まで保護されるという記述は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "法人名義で公表された著作物の保護期間は、通常、著作権法では公表を起点に判断します。撮影者個人の死後70年とする記述は誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "写真の著作権の期間は、誰の名義の著作物かによって起点が変わります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "法人である写真館が著作の名義を有している場合、その著作物の著作権の保護期間は、撮影者の死後70年である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-6"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "法人である写真館が著作の名義を有している場合、その著作物の著作権の保護期間は、撮影者の死後70年である。",
+      "error_span": "法人である写真館が著作の名義を有している場合、その著作物の著作権の保護期間は、撮影者の死後70年である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-6"
+    }
+  ]
+}

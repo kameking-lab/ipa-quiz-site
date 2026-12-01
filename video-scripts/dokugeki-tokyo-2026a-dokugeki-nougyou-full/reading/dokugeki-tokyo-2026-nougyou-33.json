@@ -1,0 +1,214 @@
+{
+  "question_id": "dokugeki-tokyo-2026-nougyou-33",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8nougyo",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "２－メチル－１－プロパノールの化学式として、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CH₃–CH₂–CH₂–CH₂–OH"
+      },
+      {
+        "label_official": "2",
+        "text": "CH₃–CH₂–CH(OH)–CH₃"
+      },
+      {
+        "label_official": "3",
+        "text": "CH₃–CH(CH₃)–CH₂–OH"
+      },
+      {
+        "label_official": "4",
+        "text": "(CH₃)₃C–OH"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": "",
+      "source_urls": [
+        "/questions/dokugeki-tokyo/2026/33.webp"
+      ]
+    }
+  ],
+  "ask": {
+    "text": "2メチル1プロパノールの正しい構造式はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。アルコールの構造。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2メチル1プロパノールの化学式として、正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "選択肢の構造式は、炭素鎖の結合の順番と、途中から分かれる基を区別して読みます。",
+      "transform_codes": [
+        "formula",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、シーエイチ3、シーエイチ2、シーエイチ2、シーエイチ2、オーエイチの順に、一本の鎖で結合しています。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、シーエイチ3、シーエイチ2、シーエイチ、オーエイチの順に結合し、オーエイチの手前のシーエイチからシーエイチ3が枝分かれしています。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、シーエイチ3、シーエイチ、シーエイチ2、オーエイチの順に結合し、鎖の二番目のシーエイチからシーエイチ3が枝分かれしています。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、中央の炭素に、シーエイチ3が三つと、オーエイチが一つ結合しています。",
+      "transform_codes": [
+        "label",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2メチル1プロパノールの正しい構造式はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。オーエイチが端にあり、隣の炭素からメチル基が枝分かれする式です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "オーエイチの付いた端から主鎖を数えると、1番にオーエイチがあり、2番にメチル基が枝分かれしています。この配置が2メチル1プロパノールです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アルコールの構造では、オーエイチの付く位置と、炭素鎖が枝分かれする位置を見ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "CH₃–CH₂–CH₂–CH₂–OH",
+      "error_span": "CH₃–CH₂–CH₂–CH₂–OH",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "CH₃–CH₂–CH(OH)–CH₃",
+      "error_span": "CH₃–CH₂–CH(OH)–CH₃",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "CH₃–CH(CH₃)–CH₂–OH",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(CH₃)₃C–OH",
+      "error_span": "(CH₃)₃C–OH",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "–",
+      "meaning": "構造式の単結合",
+      "reading": "前後の基が結合する"
+    },
+    {
+      "literal": "（ ）",
+      "meaning": "側鎖の範囲",
+      "reading": "直前の炭素から枝分かれする"
+    }
+  ]
+}

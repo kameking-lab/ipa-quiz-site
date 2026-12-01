@@ -1,0 +1,247 @@
+{
+  "question_id": "dokugeki-tokyo-2026-nougyou-14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8nougyo",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "次のａ～ｄのうち、クロルスルホン酸を、車両１台を使用して、１回につき６０００キログラムを運搬する場合の運搬方法に関する記述について、正しいものの組合せはどれか。\n\nａ １人の運転者による運転時間が２日（始業時刻から起算して４８時間をいう。）を平均し、１日あたり９時間を超える場合、交替して運転する者を同乗させる必要がある。\n\nｂ 運搬する車両の前後の見やすい箇所に、０.３メートル平方の板に地を黒色、文字を白色として「劇」と表示した標識を掲げた。\n\nｃ 乗車人数が１人の場合、車両には法令で定められた保護具を１人分備える必要がある。\n\nｄ 車両には、運搬する劇物の名称、成分及びその含量並びに事故の際に講じなければならない応急の措置の内容を記載した書面を備えた。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｄ"
+      },
+      {
+        "label_official": "3",
+        "text": "ｂ、ｃ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｃ、ｄ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "クロルスルホン酸6000キログラムを車両1台で運ぶ方法で、正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。運搬の安全基準。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエーからディーのうち、クロルスルホン酸を、車両1台を使用して、1回につき6000キログラムを運搬する場合の運搬方法に関する記述について、正しいものの組合せはどれか。エー、1人の運転者による運転時間が2日、始業時刻から起算して48時間をいう。を平均し、1日あたり9時間を超える場合、交替して運転する者を同乗させる必要がある。ビー、運搬する車両の前後の見やすい箇所に、0点3メートル平方の板に地を黒色、文字を白色として劇と表示した標識を掲げた。シー、乗車人数が1人の場合、車両には法令で定められた保護具を1人分備える必要がある。ディー、車両には、運搬する劇物の名称、成分及びその含量並びに事故の際に講じなければならない応急の措置の内容を記載した書面を備えた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クロルスルホン酸6000キログラムを車両1台で運ぶ方法で、正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エー、ディーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エーは2日を平均して1日9時間を超える場合は交替運転者を同乗させる。ディーは物質名、成分、含量と事故時の応急措置を書面で備える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "所定の運転時間を超える場合は交替運転者が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ",
+      "error_span": "ａ、ｂ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ",
+      "error_span": "ｂ、ｃ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ",
+      "error_span": "ｃ、ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "a",
+      "meaning": "記述又は項目のラベル",
+      "reading": "エー、"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ビー、"
+    },
+    {
+      "literal": "c",
+      "meaning": "記述又は項目のラベル",
+      "reading": "シー、"
+    },
+    {
+      "literal": "d",
+      "meaning": "記述又は項目のラベル",
+      "reading": "ディー、"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算、前後関係又は範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "d",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "b",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "略語、元素記号又は項目の読み",
+      "reading": "シー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ａは2日を平均して1日9時間を超える場合は交替運転者を同乗させる。ｄは物質名・成分・含量と事故時の応急措置を書面で備える。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000303"
+    },
+    {
+      "claim": "ａは2日を平均して1日9時間を超える場合は交替運転者を同乗させる。ｄは物質名・成分・含量と事故時の応急措置を書面で備える。",
+      "source": "https://laws.e-gov.go.jp/law/330CO0000000261"
+    },
+    {
+      "claim": "ａは2日を平均して1日9時間を超える場合は交替運転者を同乗させる。ｄは物質名・成分・含量と事故時の応急措置を書面で備える。",
+      "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ]
+}

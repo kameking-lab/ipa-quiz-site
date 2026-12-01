@@ -1,0 +1,191 @@
+{
+  "question_id": "dokugeki-tokyo-2026-tokutei-27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8tokutei",
+    "answer_url": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/r8seito",
+    "law_reference_date": "2026-07-12"
+  },
+  "original": {
+    "prompt": "６０ ℃ の硝酸ナトリウムの飽和水溶液２８０ ｇ を２０ ℃ に冷却したとき、析出する硝酸ナトリウムの質量（ｇ）として、正しいものはどれか。ただし、水に対する硝酸ナトリウムの溶解度（水１００ ｇ に溶ける ｇ 数）は、２０ ℃ で８８、６０ ℃ で１２４とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２０ ｇ"
+      },
+      {
+        "label_official": "2",
+        "text": "４５ ｇ"
+      },
+      {
+        "label_official": "3",
+        "text": "１１０ ｇ"
+      },
+      {
+        "label_official": "4",
+        "text": "１５５ ｇ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "60度の飽和水溶液を20度まで冷却して析出する硝酸ナトリウムの質量はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。溶解度。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "60度の硝酸ナトリウムの飽和水溶液280グラムを20度に冷却したとき、析出する硝酸ナトリウムの質量は何グラムか。正しいものはどれか。ただし、水100グラムに対する硝酸ナトリウムの溶解度は、20度で88グラム、60度で124グラムとする。",
+      "transform_codes": [
+        "oral_reference",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、20グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、45グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、110グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、155グラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "60度の飽和水溶液を20度まで冷却して析出する硝酸ナトリウムの質量はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。45グラムです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "60度では水100グラムと溶質124グラムを合わせて224グラムです。280グラムの溶液には、この1点25倍の水125グラムが含まれます。水100グラム当たりの溶解量は124から88に減るので、差の36グラムに1点25を掛けた45グラムが析出します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "析出量を求めるときは、溶液全体の質量から水の質量を切り分けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "２０ ｇ",
+      "error_span": "２０ ｇ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "４５ ｇ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "１１０ ｇ",
+      "error_span": "１１０ ｇ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "１５５ ｇ",
+      "error_span": "１５５ ｇ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-8"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "計量単位",
+      "reading": "グラム"
+    }
+  ]
+}
