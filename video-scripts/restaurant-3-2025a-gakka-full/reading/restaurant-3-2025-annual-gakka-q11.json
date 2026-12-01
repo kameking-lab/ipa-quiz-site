@@ -1,0 +1,165 @@
+{
+  "question_id": "restaurant-3-2025-annual-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a3.pdf",
+    "answer_url": "https://hrs.or.jp/restaurant/docs/kentei2025/gakkaq&a3.pdf"
+  },
+  "title": "問11。サービス上での事故対処。",
+  "original": {
+    "prompt": "サービス上での事故対処において、事故が発生したら直ちになにが原因かを議論した後に、応急処置を施すことが重要である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "正",
+        "text": "正"
+      },
+      {
+        "label_official": "誤",
+        "text": "誤"
+      }
+    ],
+    "answer_official_label": "誤",
+    "question_official_label": "11"
+  },
+  "ask": {
+    "text": "サービス上での事故対処についての記述です。正しいか誤りか、1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.title1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。サービス上での事故対処。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.prompt1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービス上での事故対処において、事故が発生したら直ちになにが原因かを議論した後に、応急処置を施すことが重要である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.choice1",
+      "role": "choice",
+      "source_ref": "choices[正]",
+      "say": "正、記述は正しい。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "正"
+    },
+    {
+      "id": "q11.choice2",
+      "role": "choice",
+      "source_ref": "choices[誤]",
+      "say": "誤、記述は誤り。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q11.ask1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サービス上での事故対処についての記述です。正しいか誤りか、1つ選んでください。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.reveal1",
+      "role": "reveal",
+      "source_ref": "choices[誤]",
+      "say": "正解は、誤、記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q11.reason1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述は、サービス上での事故対処において、事故が発生したら直ちになにが原因かを議論した後に、応急処置を施すことが重要であるという内容でした。事故の原因を議論してから応急処置を行うという順序が誤り。まず人の安全と被害の拡大防止を優先し、責任者への報告を行う。原因の調査や再発防止は、その後に進める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "誤"
+    },
+    {
+      "id": "q11.summary1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "原因の調査や再発防止は、その後に進める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "正",
+      "verdict": "incorrect",
+      "judgement_span": "正",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    },
+    {
+      "choice_label": "誤",
+      "verdict": "correct",
+      "judgement_span": "誤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q11.reason1",
+        "q11.summary1"
+      ],
+      "kind": "table",
+      "title": "サービス上での事故対処",
+      "rows": [
+        [
+          "判定",
+          "誤り"
+        ],
+        [
+          "判断の根拠",
+          "事故の原因を議論してから応急処置を行うという順序が誤り"
+        ],
+        [
+          "補足",
+          "まず人の安全と被害の拡大防止を優先し、責任者への報告を行う"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ]
+}
