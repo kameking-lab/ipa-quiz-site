@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。レーヨンです。",
+      "say": "正解はニ。レーヨンが、合成繊維に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "レーヨンはセルロースを原料に再生した再生繊維です。",
+      "say": "ニは「レーヨン」でした。セルロースは植物に含まれる成分です。レーヨンは、セルロースをいったん溶かして繊維に作り直した再生繊維です。ナイロンやポリエステルのように原料から繊維の成分を合成する場合と区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "化学繊維には含まれますが、合成繊維とは分類が異なります。",
+      "say": "レーヨンは、植物などに含まれる成分を繊維へ作り直した再生繊維です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -169,9 +169,27 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "レーヨン",
-      "error_span": "レーヨン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "レーヨンと合成繊維",
+      "rows": [
+        [
+          "レーヨン",
+          "セルロースを繊維に再生"
+        ],
+        [
+          "合成繊維",
+          "繊維の成分を化学的に合成"
+        ]
+      ],
+      "caption": "元の成分を利用するかを考える"
     }
   ]
 }

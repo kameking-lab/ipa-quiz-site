@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。すべての織物に取扱表示を義務付けるという記述です。",
+      "say": "正解はロ。織物には取扱表示が必ず必要だという記述が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "織物という区分だけで、取扱表示がすべてに義務付けられるわけではありません。対象となる製品ごとに表示事項が決められています。",
+      "say": "ロは「織物には取扱表示をしなければならない」でした。取扱表示は、洗濯などの扱い方を記号で示すものです。表示が必要な項目は製品の種類ごとに決まります。織物というだけで、全てに取扱表示が要るわけではありません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。混用率は繊維ごとの質量割合です。繊維全体に対してどれだけを占めるかを表します。",
+      "say": "イは「混用率は全ての繊維の重さに対する割合」でした。特定の繊維の重さを、繊維全体の重さと比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。各繊維名と混用率を併記するのが組成表示の基本です。本問では適切な記述です。",
+      "say": "ハは「繊維名に、その繊維の混用率の数値を添える」でした。どの繊維がどれだけ入るかを表示する方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。本問で示されたジェイアイエスエル0001対2024の記号を用いる説明は、公式正答では適切とされています。",
+      "say": "ニは「取扱表示はジェイアイエス、エル、ゼロゼロゼロイチ、2024の3にある記号」でした。洗濯や乾燥などの方法を、規格で決めた記号で示します。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "繊維の組成の表示と、製品の取扱いを示す表示は、別の表示事項です。",
+      "say": "繊維の組成と取扱いは別の情報で、何を表示するかは製品の種類で確認します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -181,14 +181,14 @@
       "verdict": "incorrect",
       "judgement_span": "混用率は、その組成繊維の質量の全ての組成繊維の質量に対する割合をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "織物には、取扱表示を行わなければならない。",
-      "error_span": "織物には、取扱表示を行わなければならない。",
+      "judgement_span": "織物には、取扱表示を行わなければならない",
+      "error_span": "織物には、取扱表示を行わなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason-8"
     },
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "繊維の組成の表示は、組成繊維である全ての繊維の名称を示す用語にそれぞれの繊維の混用率を示す数値を併記する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "取扱表示は、日本産業規格(JIS)L0001：2024(繊維製品の取扱いに関する表示記号及びその表示方法)の3に規定する記号をいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
   ],
@@ -229,6 +229,30 @@
       "literal": "L0001：2024",
       "meaning": "日本産業規格の番号と版",
       "reading": "エル、ゼロゼロゼロイチ、2024年版"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "繊維製品の組成と取扱い",
+      "rows": [
+        [
+          "繊維の組成",
+          "繊維の名称と混用率"
+        ],
+        [
+          "取扱表示",
+          "洗濯や乾燥などの記号"
+        ]
+      ],
+      "caption": "必要な表示事項は品目ごとに決まる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "品目別の表示事項と取扱表示の記号",
+      "source": "https://www.caa.go.jp/policies/policy/representation/household_goods/law/law_04.html"
     }
   ]
 }

@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。左は下側の重なり、右は上から下までを縫い留める組合せです。",
+      "say": "正解はイ。折り返した布に短い針線と長い針線が通るイが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イでは、厚みが増えた二か所を、それぞれ正しい長さの針線が通ります。左は下の段で、右は上から下まで縫い留める位置に対応します。",
+      "say": "イは「左の縫い線が短く、右の縫い線が長い断面」でした。巻き伏せは、布の端を折り込んで隠す縫い方です。イでは左右から折り返して布の端を包み、左の短い針線は下の段を通ります。右の長い針線は上から下までを押さえます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。公式図イと比べ、折り返しの断面構成が異なります。針位置だけでなく重なる布の経路をたどります。",
+      "say": "ロは「上側の布の折り返しが目立つ断面」でした。布がどちらから折り返して重なるかをたどると、イのように左右の折り返しを組み合わせた形と違います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "巻き伏せの断面では、縫い代の折り返しを固定できる位置を確認します。",
+      "say": "針線の長さだけでなく、折り込んだ布のどこを各針線が通るかを確認します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -197,15 +197,15 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図のロ",
-      "error_span": "図のロ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "図のハ",
-      "error_span": "図のハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -213,9 +213,34 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図のニ",
-      "error_span": "図のニ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/nunohaku1/nunohaku1-2025-early-037.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "本縫い巻き伏せの断面",
+      "rows": [
+        [
+          "布の端",
+          "左右の折り返しで包む"
+        ],
+        [
+          "左の針線",
+          "下の段を縫う"
+        ],
+        [
+          "右の針線",
+          "上から下まで縫う"
+        ]
+      ],
+      "caption": "布が重なる位置と針線を対応させる"
     }
   ]
 }

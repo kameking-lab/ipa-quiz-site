@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。型入れには、生地幅と部品の点数、布目の確認が大切だという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "型入れでは、生地幅に配置が収まること、必要な部品がそろうこと、各部品の布目が適切なことを確認します。",
+      "say": "記述は「型入れ前に生地幅、部品点数、布目を確認する」でした。型入れは、どこから部品を切り出すかを生地の幅の中で決める作業です。部品がそろわなければ服を組み立てられません。布目は糸が通る向きで、部品ごとに正しい向きに合わせます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "いずれも裁断前の重要な検査項目です。",
+      "say": "型入れの前には、幅に収まるか、部品が足りるか、糸の向きが合うかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,7 +112,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "型入れ作業の前に重視する検査項目は、生地幅、部品点数及び布目である。",
+      "judgement_span": "生地幅、部品点数及び布目",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-6"
@@ -120,10 +120,32 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "型入れ作業の前に重視する検査項目は、生地幅、部品点数及び布目である。",
+      "judgement_span": "生地幅、部品点数及び布目",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "table",
+      "title": "型入れの前に見る条件",
+      "rows": [
+        [
+          "生地幅",
+          "型が生地の内側に収まるか"
+        ],
+        [
+          "部品点数",
+          "組み立てに必要な部品がそろうか"
+        ],
+        [
+          "布目",
+          "型の向きが糸の方向に合うか"
+        ]
+      ],
+      "caption": "切り出す場所と向きの両方を確認"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。押さえ金の圧力を強くするという記述です。",
+      "say": "正解はニ。押さえ金の圧力を強くする、という方法が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "押さえ圧を強くしすぎると布送りの差や生地の変形につながります。",
+      "say": "ニは「押さえ金の圧力を強くする」でした。押さえ金は、縫う布を上から押さえる部品です。強く押しすぎると、重ねた上下の布の進み方に差が出ることがあります。その結果、縫い目の近くが波打ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。過大な糸張力を抑えることで、縫い目の引きつれを減らせます。",
+      "say": "イは「糸調子を緩くする」でした。糸調子は糸を引く強さです。糸を引きすぎて布が縮んでいる場合は、その力を緩めると引きつれを減らせます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力を増すことを軽減要因とする記述は適切ではありません。",
+      "say": "縫い目の波打ちを減らすには、布を押す力や糸を引く力を強くしすぎないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "verdict": "incorrect",
       "judgement_span": "糸調子を緩くする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -178,10 +178,28 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "押さえ金の圧力を強くする。",
-      "error_span": "押さえ金の圧力を強くする。",
+      "judgement_span": "押さえ金の圧力を強くする",
+      "error_span": "押さえ金の圧力を強くする",
       "reason_mode": "detailed",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "縫い目の波打ちの原因",
+      "rows": [
+        [
+          "押さえ圧が強い",
+          "上下の布がずれやすくなる"
+        ],
+        [
+          "糸の張りが強い",
+          "布が引きつれやすくなる"
+        ]
+      ],
+      "caption": "布の送りと糸の引きつれを確認"
     }
   ]
 }

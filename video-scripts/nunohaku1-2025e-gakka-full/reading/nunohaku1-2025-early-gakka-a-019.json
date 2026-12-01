@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。合成繊維の割合が高い生地に高速の裁断機が向く、という記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "合成繊維を多く含む生地では、刃との摩擦熱による溶融や融着に注意が必要です。",
+      "say": "記述は「合成繊維を多く含む生地は高速で裁断するとよい」でした。刃と布がこすれると熱が出ます。熱で溶ける繊維を含む生地では、切り口が溶けたり、重ねた布がくっついたりするおそれがあります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高速を一律に勧めず、生地に合った裁断条件を選びます。",
+      "say": "合成繊維を多く含む生地を裁断するときは、速さだけでなく刃の摩擦熱を考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "合成繊維の高率混紡生地を裁断するには、高速の裁断機を使用するとよい。",
+      "judgement_span": "高速の裁断機を使用するとよい",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
@@ -121,10 +121,28 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "合成繊維の高率混紡生地を裁断するには、高速の裁断機を使用するとよい。",
-      "error_span": "合成繊維の高率混紡生地を裁断するには、高速の裁断機を使用するとよい。",
+      "judgement_span": "高速の裁断機を使用するとよい",
+      "error_span": "高速の裁断機を使用するとよい",
       "reason_mode": "detailed",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "steps",
+      "title": "裁断時に布の層がくっつく原因",
+      "rows": [
+        [
+          "裁断",
+          "刃と布がこすれて熱が出る"
+        ],
+        [
+          "熱の影響",
+          "繊維が溶けて布の層がくっつくことがある"
+        ]
+      ],
+      "caption": "刃と布の摩擦熱に注意"
     }
   ]
 }

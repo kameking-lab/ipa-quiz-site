@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。再生繊維です。",
+      "say": "正解はロ。再生繊維が、天然繊維に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "再生繊維は天然の高分子を原料として化学的な工程で繊維へ再生したもので、天然繊維の分類には入りません。",
+      "say": "ロは「再生繊維」でした。再生繊維は、天然にある成分を取り出し、加工して繊維の形に作り直したものです。植物や動物から取れた繊維をそのまま利用する天然繊維とは、作り方で分類が分かれます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "再生繊維は原料に天然由来の物質を使っていても、繊維として再生する工程がある分類です。",
+      "say": "原料が天然でも、加工で繊維を作り直したものは再生繊維です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -154,7 +154,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "再生繊維",
-      "error_span": "再生繊維",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-8"
     },
@@ -173,6 +173,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "天然繊維と再生繊維",
+      "rows": [
+        [
+          "天然繊維",
+          "自然にできた繊維を利用"
+        ],
+        [
+          "再生繊維",
+          "天然の成分を繊維に作り直す"
+        ]
+      ],
+      "caption": "原料だけでなく繊維の作り方を見る"
     }
   ]
 }

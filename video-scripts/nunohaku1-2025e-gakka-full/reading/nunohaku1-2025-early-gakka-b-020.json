@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ポロシャツです。",
+      "say": "正解はハ。ポロシャツは、一般には布はく縫製品に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ポロシャツは一般に編地を用いるため、織物を使う布はく縫製品と区別されます。",
+      "say": "ハは「ポロシャツ」でした。布はく縫製品は、縦糸と横糸を組み合わせた織物を縫って作ります。ポロシャツは一般に、糸を輪につなげる編み地を使います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "素材の繊維名ではなく、生地の構造で判断します。",
+      "say": "この選択肢では、一般に編み地を使うポロシャツが布はく縫製品から外れます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -162,7 +162,7 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "ポロシャツ",
-      "error_span": "ポロシャツ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-8"
     },
@@ -173,6 +173,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "織物と編み地",
+      "rows": [
+        [
+          "織物",
+          "縦糸と横糸を交差させる"
+        ],
+        [
+          "編み地",
+          "糸の輪をつなげる"
+        ]
+      ],
+      "caption": "服の名前だけでなく生地の作り方を見る"
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。デニールは数字が大きいほど太くなり、番手は数字が大きいほど細くなる組合せです。",
+      "say": "正解はロ。デニールは数字が大きいほど太く、番手は数字が大きいほど細くなる組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "デニールは一定の長さの糸の質量を示すので、数字が大きいほど糸は太くなります。番手は一定の質量の糸の長さを示す方式なので、数字が大きいほど糸は細くなります。",
+      "say": "ロは「デニールが大きいと太く、番手が大きいと細い」でした。デニールは、決まった長さの糸がどれだけ重いかを示します。同じ長さで重い糸ほど太いと考えます。ここでいう番手は、決まった重さの糸でどれだけ長さが取れるかです。同じ重さで長くなるほど細い糸です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -134,7 +134,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "デニールと番手は、固定するのが長さか質量かで、数字と太さの関係が逆になります。",
+      "say": "長さを先にそろえるデニールと、重さを先にそろえる番手では、数字と太さの関係が逆です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -147,7 +147,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "A：細くなり、B：太くなる",
-      "error_span": "A：細くなり、B：太くなる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -163,7 +163,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "A：細くなり、B：細くなる",
-      "error_span": "A：細くなり、B：細くなる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -171,9 +171,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "A：太くなり、B：太くなる",
-      "error_span": "A：太くなり、B：太くなる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "デニールと番手の数字",
+      "rows": [
+        [
+          "デニール",
+          "一定の長さで重さを見る。大きいほど太い"
+        ],
+        [
+          "番手",
+          "一定の重さで長さを見る。大きいほど細い"
+        ]
+      ],
+      "caption": "そろえるものが違う"
     }
   ]
 }

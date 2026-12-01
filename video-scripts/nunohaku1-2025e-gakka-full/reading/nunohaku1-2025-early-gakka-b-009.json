@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。コーデュロイです。",
+      "say": "正解はニ。コーデュロイは、型入れでパーツの差し込みを行ってはいけない生地です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "コーデュロイは毛並みの方向で見え方が変わります。",
+      "say": "ニは「コーデュロイ」でした。差し込みは、すき間に型紙が収まるよう部品の向きを変えて入れることです。コーデュロイは表面に毛があり、毛並みの向きを変えると明るさや色の見え方が変わります。服にしたときに面ごとに見え方が変わらないよう、向きをそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。本問では差し込みを一律に避ける対象ではありません。方向性が強いコーデュロイとの違いを見ます。",
+      "say": "イは「ブロード」でした。表面がなめらかな織物で、この設問ではコーデュロイのような毛並みをそろえる制限の対象ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。本問ではコーデュロイが正答です。型入れでは生地の方向や柄の条件を別途確認します。",
+      "say": "ロは「ツイル」でした。斜めの筋が出る綾織ですが、この設問の差し込み禁止は、毛並みで見え方が変わるコーデュロイを指します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "方向を逆にして部品を差し込むと色調差が出るため、同じ向きにそろえます。",
+      "say": "型入れで向きを変えられるかは、特に毛並みで見え方が変わるかに注意します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブロード",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "ツイル",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -189,9 +189,27 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "コーデュロイ",
-      "error_span": "コーデュロイ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "型入れで向きをそろえる理由",
+      "rows": [
+        [
+          "コーデュロイ",
+          "部品の毛並みを同じ向きにそろえる"
+        ],
+        [
+          "差し込み",
+          "部品の向きを変えて空きを埋める"
+        ]
+      ],
+      "caption": "毛並みが逆だと色や明るさが変わって見える"
     }
   ]
 }

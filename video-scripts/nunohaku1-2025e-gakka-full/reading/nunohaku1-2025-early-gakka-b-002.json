@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。加工をひし形で示した組合せです。",
+      "say": "正解はニ。加工をひし形で表したニの組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "加工の記号は円です。ニは、加工の名称とひし形を組み合わせているため誤りです。",
+      "say": "ニは「加工とひし形の組合せ」でした。加工は、材料に手を加えて形や状態を変える工程です。工程分析の図では、加工を円で表します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -165,7 +165,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。逆三角形は、工程分析で材料などの貯蔵を表します。",
+      "say": "イは「貯蔵と逆三角形」でした。材料などを保管している状態を表す組合せです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -176,7 +176,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ディーの形は工程の途中で待たされる滞留を表します。",
+      "say": "ロは「滞留と大文字のディーのような形」でした。次の作業まで材料が待っている状態を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。数量を確認する検査は、正方形で表します。",
+      "say": "ハは「数量検査と正方形」でした。そろった物の数を確かめる工程を表します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -197,7 +197,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工程の記号は、工程名と図形を一組で覚えます。",
+      "say": "加工は円、貯蔵は逆三角形、滞留はディー形、数量検査は正方形です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -233,10 +233,39 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "加工（図のニ）",
-      "error_span": "加工（図のニ）",
+      "judgement_span": "加工",
+      "error_span": "加工",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/nunohaku1/nunohaku1-2025-early-027.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "term_list",
+      "title": "工程分析の記号",
+      "rows": [
+        [
+          "貯蔵",
+          "逆三角形"
+        ],
+        [
+          "滞留",
+          "D形"
+        ],
+        [
+          "数量検査",
+          "正方形"
+        ],
+        [
+          "加工",
+          "円"
+        ]
+      ],
+      "caption": "加工の記号は円"
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。生地を往復させて重ねるのが折り返し延反、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "延反の進行方向を往復させ、端で折り返しながら生地を積み重ねる方法です。各層を裁断できるよう、張力や端の位置をそろえて重ねます。",
+      "say": "記述は「原反を往復させながら重ねる」でした。原反は、裁断前の長い生地です。延反は、その生地を広げて重ねる作業です。折り返し延反では、端に着くたびに反対の向きへ折り返し、次の層を重ねます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "折り返し延反では、生地の進行方向を変えながら、端をそろえて重ねます。",
+      "say": "折り返し延反は、同じ生地を端で折り返しながら何層も重ねる方法です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "折り返し延反とは、原反を往復させながら重ねることである。",
+      "judgement_span": "原反を往復させながら重ねる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-6"
@@ -121,10 +121,32 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "折り返し延反とは、原反を往復させながら重ねることである。",
+      "judgement_span": "原反を往復させながら重ねる",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-6",
+      "kind": "steps",
+      "title": "折り返し延反の進み方",
+      "rows": [
+        [
+          "往路",
+          "生地を広げる"
+        ],
+        [
+          "端",
+          "生地を折り返す"
+        ],
+        [
+          "復路",
+          "反対方向へ重ねる"
+        ]
+      ],
+      "caption": "端に着いたら反対へ折り返す"
     }
   ]
 }

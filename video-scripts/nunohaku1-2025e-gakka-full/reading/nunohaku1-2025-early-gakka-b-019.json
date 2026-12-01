@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。縮絨加工です。",
+      "say": "正解はハ。縮絨加工で、生地の寸法を安定させます。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "縮絨加工は裁断に先立って生地を収縮させ、後の寸法変化を抑えるために行う処理です。",
+      "say": "ハは「縮絨加工」でした。縮絨は、生地を先に縮ませる加工です。裁断する前に縮ませておくと、縫い上がってから寸法が変わるのを抑えられます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。バイオシル加工の目的は、抗菌や防臭です。",
+      "say": "イは「抗ピル加工」でした。ピルは生地の表面にできる毛玉で、この加工は毛玉をできにくくするためのものです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。エスアール加工は、付着した汚れを落としやすくします。",
+      "say": "ニは「エスアール加工」でした。付いた汚れを落としやすくする加工です。生地の寸法を安定させる加工とは目的が違います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本問の公式正答は縮絨加工です。",
+      "say": "裁断後の寸法変化を抑える目的なら、先に生地を縮ませる縮絨加工を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "抗ピル加工",
-      "error_span": "抗ピル加工",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "バイオシル加工",
-      "error_span": "バイオシル加工",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -191,7 +191,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "SR加工",
-      "error_span": "SR加工",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -201,6 +201,28 @@
       "literal": "SR",
       "meaning": "略語、元素記号又は項目の読み",
       "reading": "エスアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "term_list",
+      "title": "生地加工の目的",
+      "rows": [
+        [
+          "縮絨",
+          "裁断前に縮ませる"
+        ],
+        [
+          "抗ピル",
+          "毛玉をできにくくする"
+        ],
+        [
+          "SR",
+          "汚れを落としやすくする"
+        ]
+      ],
+      "caption": "寸法を安定させるのは縮絨加工"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ヨーク幅の修正です。",
+      "say": "正解はハ。ヨーク幅を修正するという選択肢が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "反身体と屈身体の補正は、前後の身丈や袖ぐりの位置などのバランスを整えます。",
+      "say": "ハは「ヨーク幅の修正」でした。ヨークは肩から背中の上部に渡る布の部品です。体が反ったり前にかがんだりすると、裾までに必要な前後の長さが変わります。設問では、前後の丈や腕を通す位置でその違いを直します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。姿勢による前後の長さの違いを補うため、前身丈の修正は関係します。",
+      "say": "イは「前身丈の修正」でした。前側で必要な長さが体の姿勢で変わるので、服の前の丈を直します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -144,7 +144,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。姿勢に合わせて身ごろの前後関係が変わるため、袖ぐりの位置の修正は関係します。",
+      "say": "ニは「アームホールの位置の修正」でした。アームホールは、腕を通す穴です。姿勢で腕の位置が変わるのに合わせて調整します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヨーク幅の変更を一般的な補正とする点が適切ではありません。",
+      "say": "体の反りやかがみには、前後の丈と袖ぐりの位置を合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "前身丈の修正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
@@ -192,8 +192,30 @@
       "verdict": "incorrect",
       "judgement_span": "アームホールの位置の修正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "姿勢に合わせる型紙の部分",
+      "rows": [
+        [
+          "前身丈と後ろ身丈",
+          "姿勢で必要な長さが変わる"
+        ],
+        [
+          "アームホール",
+          "腕に合わせて位置を変える"
+        ],
+        [
+          "ヨーク",
+          "肩から背の上部に渡る部品"
+        ]
+      ],
+      "caption": "着たときの前後の釣り合いを見る"
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。袖と身ごろを別に作り、縫い付ける方法という記述です。",
+      "say": "正解はロ。袖と身ごろを別に作ってから縫い付ける方法です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "袖と身ごろをそれぞれ筒状に作り、袖ぐりに袖を縫い付ける方法が本問のセットインスリーブです。",
+      "say": "ロは「袖と身ごろを別に作り、縫い付ける」でした。袖ぐりは、身ごろの腕が通る開口です。設問のセットインスリーブでは、別々に作った袖と身ごろを、その袖ぐりで縫い合わせます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。袖山の形状だけの説明で、袖と身ごろを別に作って縫い付ける方法を表していません。",
+      "say": "ニは「袖山が低く直線的で、イセ込みがない」でした。イセ込みは、生地の余りを少しずつ吸収して丸みに沿わせることです。ニは袖の形を述べていて、別に作って付ける工程を表していません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "セットインスリーブは、別に作った袖を身ごろの袖ぐりに付ける方法です。",
+      "say": "設問のセットインスリーブは、別々に作った袖と身ごろを袖ぐりで合わせる方法です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -157,7 +157,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "袖付けを先に行ってから、脇を続けて縫う方法。",
-      "error_span": "袖付けを先に行ってから、脇を続けて縫う方法。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -173,7 +173,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "肩と袖を一続きに袖布を縫い付けたもの。",
-      "error_span": "肩と袖を一続きに袖布を縫い付けたもの。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -181,9 +181,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "袖山が低く直線的で、イセ込みがないもの。",
-      "error_span": "袖山が低く直線的で、イセ込みがないもの。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "セットインスリーブの組み立て",
+      "rows": [
+        [
+          "準備",
+          "袖と身ごろを別に作る"
+        ],
+        [
+          "縫い付け",
+          "身ごろの袖ぐりに袖を合わせる"
+        ]
+      ],
+      "caption": "別々に作って袖ぐりで合わせる"
     }
   ]
 }
