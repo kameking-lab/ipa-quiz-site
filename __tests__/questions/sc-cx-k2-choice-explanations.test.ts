@@ -97,20 +97,17 @@ describe("SC cx-k2 choice explanations", () => {
     expect(question.explanation).not.toContain("SYNを2回送信");
   });
 
-  it("covers 2014–2018 except three absent figures and two inconsistent transcriptions", () => {
+  it("covers 2014–2018 except two inconsistent transcriptions", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2014 && q.year <= 2018 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(250);
+    expect(targets).toHaveLength(247);
     expect(targets.filter(q => q.id in overlay)).toHaveLength(245);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
       "sc-2014a-am2-q21", // Transcribed cycle is option ア, but the answer is イ.
       "sc-2016h-am2-q21", // SQL and input parameter quotations are incomplete.
-      "sc-2018a-am2-q10", // Missing responsibility allocation table.
-      "sc-2018a-am2-q18", // All four choices are figure placeholders.
-      "sc-2018a-am2-q25", // Missing table of the three assurance parties.
     ]);
   });
 
