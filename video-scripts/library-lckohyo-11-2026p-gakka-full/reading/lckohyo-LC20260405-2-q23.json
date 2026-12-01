@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。溶接棒の乾燥温度は、100から120度が一般的であるが、イルミナイト系溶接棒に関しては300から400度で行うです。",
+      "say": "正解は1番。イルミナイト系溶接棒を300度から400度で乾燥する、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "300から400度程度の高温で再乾燥するのは一般に低水素系溶接棒であり、イルミナイト系とする部分が誤り。イルミナイト系などは通常100から120度程度を目安とするが、実際の乾燥温度と時間は製品の指定に従う。吸湿した被覆剤は水素の増加、アークの不安定、ブローホールや割れにつながる。乾燥した棚などに保管し、現場では携帯保温容器から必要量ずつ出す。",
+      "say": "1番は、イルミナイト系に高い乾燥温度を当てています。一般にこの温度帯で再乾燥するのは低水素系です。実際は棒の種類と製品の指示に合わせます。2番の携帯式乾燥器は、作業場所で必要な分だけ取り出すためのものです。3番のブローホールは、水分などに由来するガスが冷えて固まる金属の中に残った穴です。4番は湿気を防ぐ保管法、5番は低水素系を取り出した後の再乾燥の扱いです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -142,7 +142,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "再乾燥を繰り返せば無制限に使用できるわけではなく、本問では低水素系の再乾燥回数を3回までとする管理が適切である。",
+      "say": "溶接棒の乾燥条件は、低水素系かどうかなど、被覆の種類で異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,8 +151,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "溶接棒の乾燥温度は、100～120℃が一般的であるが、イルミナイト系溶接棒に関しては300～400℃で行う",
-      "error_span": null,
+      "judgement_span": "イルミナイト系溶接棒に関しては300～400℃で行う",
+      "error_span": "イルミナイト系溶接棒に関しては300～400℃で行う",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -160,7 +160,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "屋外で溶接作業を行うときには、携帯式の乾燥器を用いて、必要量をその都度、取り出して使用するのが望ましい",
-      "error_span": "屋外で溶接作業を行うときには、携帯式の乾燥器を用いて、必要量をその都度、取り出して使用するのが望ましい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "溶接棒は、湿気により、アークの不安定、ブローホールの発生の原因となる",
-      "error_span": "溶接棒は、湿気により、アークの不安定、ブローホールの発生の原因となる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "溶接棒は、専用の貯蔵室のパレット又は棚上に保管し、常に内部を乾燥させておく",
-      "error_span": "溶接棒は、専用の貯蔵室のパレット又は棚上に保管し、常に内部を乾燥させておく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "低水素系溶接棒は、大気中に４時間以上放置したものは、再乾燥して使用することができるが、再乾燥の回数は３回までが望ましい",
-      "error_span": "低水素系溶接棒は、大気中に４時間以上放置したものは、再乾燥して使用することができるが、再乾燥の回数は３回までが望ましい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -199,6 +199,16 @@
       "literal": "~",
       "meaning": "単位・演算・記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "この高温帯は一般に低水素系の再乾燥に当たる",
+      "error_span": "イルミナイト系溶接棒に関しては300～400℃で行う"
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ガセットステーの鏡板への取付けは、主として両側すみ肉溶接とする、という記述です。",
+      "say": "正解は5番。ガセットステーを鏡板に主に両側すみ肉溶接で付ける、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ガセットステーの鏡板側は主に引張荷重を伝える重要な取付部で、単純に両側すみ肉溶接とするのではなく、十分な溶込みを得るケー形などの継手とする。胴板側はせん断荷重を伝えるため、設問のケー形、レ形又は両側すみ肉が認められる。管ステーでは溶接前の軽いころ広げ、管厚4ミリメートル以上、脚長4ミリメートル以上かつ管厚以上という条件が適切。",
+      "say": "5番は、板状の補強材を、胴の端をふさぐ鏡板に両側すみ肉溶接で付けるとしています。すみ肉溶接は部品が作る角を埋める溶接です。鏡板側には補強材から引っ張る力が伝わるので、金属が奥まで溶け込む形を用います。4番は、同じ補強材でも胴板側に付ける場合の説明です。1番は管の形の補強材を溶接前に軽く広げる話です。2番と3番は、角にできる溶接部分の寸法と管自体の厚さの条件です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -145,7 +145,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ステーを取り付ける相手が胴板か鏡板かで力の向きが異なるため、同じ板状の部材でも溶接の方式を一律にしない。",
+      "say": "ガセットステーの取付けは、胴板側と鏡板側で受ける力や溶接の形が違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "管ステーは、溶接前に軽くころ広げを行う",
-      "error_span": "管ステーは、溶接前に軽くころ広げを行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -163,7 +163,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "管ステーの溶接の脚長は４mm以上、かつ、管の厚さ以上とする",
-      "error_span": "管ステーの溶接の脚長は４mm以上、かつ、管の厚さ以上とする",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -171,7 +171,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "管ステーの厚さは、４mm以上とする",
-      "error_span": "管ステーの厚さは、４mm以上とする",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -179,15 +179,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ガセットステーの胴板への取付けは、Ｋ形溶接、レ形溶接又は両側すみ肉溶接とする",
-      "error_span": "ガセットステーの胴板への取付けは、Ｋ形溶接、レ形溶接又は両側すみ肉溶接とする",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ガセットステーの鏡板への取付けは、主として両側すみ肉溶接とする",
-      "error_span": null,
+      "judgement_span": "主として両側すみ肉溶接とする",
+      "error_span": "主として両側すみ肉溶接とする",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -202,6 +202,24 @@
       "literal": "K",
       "meaning": "変数・略語・ラベル",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "補強材を取り付ける相手",
+      "rows": [
+        [
+          "ガセットステーの胴板側",
+          "K形、レ形、両側すみ肉の例"
+        ],
+        [
+          "ガセットステーの鏡板側",
+          "十分に溶け込む継手を用いる"
+        ]
+      ],
+      "caption": "同じ補強材でも取り付ける相手で区別"
     }
   ]
 }

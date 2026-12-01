@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。炉筒煙管ボイラーの煙管の伝熱面積は、煙管の外径側で算定する、という記述です。",
+      "say": "正解は3番。煙管の外径側で伝熱面積を数える、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "炉筒煙管ボイラーの煙管は高温ガスが管の内側を通るため、伝熱面積は内径側で算定する。外径側とする説明が誤り。水管や横管式立てボイラーの横管では外側が火炎・燃焼ガスに触れるので外径側を使う。水管ボイラーのドラムと、貫流ボイラーの過熱管は本問の法令上の伝熱面積に算入しない。見た目の表面積をすべて足すのではなく、形式ごとの算定範囲と基準面が定められている。",
+      "say": "3番は、煙が通る管の外側で面積を数えるとしています。煙管では燃焼ガスが管の内側を通るので、熱が当たる内側の表面を数えます。1番の水管や5番の立てボイラーの横管では、管の外側に熱いガスが触れます。2番のドラムと、4番の貫流ボイラーの過熱管は、この問題の算定範囲に含めません。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "管の内側を通るものが水かガスかを図で思い浮かべると取り違えにくい。",
+      "say": "伝熱面積は燃焼ガスが触れる範囲から考え、煙管は内側、水管は外側と見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "水管ボイラーの水管の伝熱面積は、水管の外径側で算定する",
-      "error_span": "水管ボイラーの水管の伝熱面積は、水管の外径側で算定する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -158,15 +158,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "水管ボイラーのドラムの面積は、伝熱面積に算入しない",
-      "error_span": "水管ボイラーのドラムの面積は、伝熱面積に算入しない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "炉筒煙管ボイラーの煙管の伝熱面積は、煙管の外径側で算定する",
-      "error_span": null,
+      "judgement_span": "煙管の外径側で算定する",
+      "error_span": "煙管の外径側で算定する",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -174,7 +174,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "貫流ボイラーの過熱管の伝熱面は、伝熱面積に算入しない",
-      "error_span": "貫流ボイラーの過熱管の伝熱面は、伝熱面積に算入しない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -182,15 +182,33 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "立てボイラー(横管式)の横管の伝熱面積は、横管の外径側で算定する",
-      "error_span": "立てボイラー(横管式)の横管の伝熱面積は、横管の外径側で算定する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "炉筒煙管ボイラーの煙管は高温ガスが管の内側を通るため、伝熱面積は内径側で算定する。 外径側とする説明が誤り。 水管や横管式立てボイラーの横管では外側が火炎・燃焼ガスに触れるので外径側を使う。 水管ボイラーのドラムと、貫流ボイラーの過熱管は本問の法令上の伝熱面積に算入しない。 見た目の表面積をすべて足すのではなく、形式ごとの算定範囲と基準面が定められている。",
+      "claim": "ボイラー及び圧力容器安全規則第2条の算定方法。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "伝熱面積を数える面",
+      "rows": [
+        [
+          "煙管",
+          "燃焼ガスが通る内側"
+        ],
+        [
+          "水管・立てボイラーの横管",
+          "燃焼ガスに接する外側"
+        ]
+      ],
+      "caption": "管のどちら側をガスが通るかを見る"
     }
   ]
 }

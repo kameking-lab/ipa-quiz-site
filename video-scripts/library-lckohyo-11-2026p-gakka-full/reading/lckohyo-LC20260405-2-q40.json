@@ -189,7 +189,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。シー、ディーです。",
+      "say": "正解は5番。溶接継手の効率を決めるのは、放射線検査のシーと、継手の種類のディーです。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "本問の法令上、溶接継手効率を決定する要素はシーの放射線検査の有無とディーの継手の種類である。突合せ両側溶接、裏当てを用いた片側溶接、重ね継手などの構造と、内部きずをどの範囲で検査するかによって採用できる効率が異なる。溶接棒、超音波探傷、熱処理も品質には重要だが、設問の効率表の直接の区分ではない。良い材料を使ったので任意に効率を上げてよいわけではなく、設計計算では規定の区分に合う値を用いる。",
+      "say": "5番はシーとディーです。溶接継手の効率は、溶接したつなぎ目に許される引張りの強さを求めるための割合です。シーの放射線検査では、外からは見えない内側のきずを調べます。ディーの継手の種類には、板の端を突き合わせるものや、重ねてつなぐものがあります。エーの溶接棒、ビーの超音波での試験、イーの溶接後の熱処理も品質に関わりますが、この規格の効率表を選ぶ直接の条件ではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -210,7 +210,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "施工の良否と法令上の計算係数を区別する。",
+      "say": "規格の継手効率表は、つなぎ目の構造と放射線検査の区分から値を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -220,7 +220,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -228,7 +228,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -236,7 +236,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ａ",
-      "error_span": "Ａ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -244,7 +244,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -301,8 +301,26 @@
   ],
   "evidence": [
     {
-      "claim": "本問の法令上、溶接継手効率を決定する要素はCの放射線検査の有無とDの継手の種類である。 突合せ両側溶接、裏当てを用いた片側溶接、重ね継手などの構造と、内部きずをどの範囲で検査するかによって採用できる効率が異なる。 溶接棒、超音波探傷、熱処理も品質には重要だが、設問の効率表の直接の区分ではない。 良い材料を使ったので任意に効率を上げてよいわけではなく、設計計算では規定の区分に合う値を用いる。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+      "claim": "ボイラー構造規格第45条の溶接継手の効率。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74aa4863&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "継手効率表の区分",
+      "rows": [
+        [
+          "継手の種類",
+          "突合せ・重ねなどの構造"
+        ],
+        [
+          "放射線検査",
+          "規格で定める検査の区分"
+        ]
+      ],
+      "caption": "材料名だけでは継手効率を選べない"
     }
   ]
 }

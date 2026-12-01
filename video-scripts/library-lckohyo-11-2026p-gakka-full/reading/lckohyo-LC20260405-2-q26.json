@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。多層溶接で、下層の溶接ビード表面が平滑だったときです。",
+      "say": "正解は2番。下の層のビード表面が平滑だとスラグを巻き込みやすい、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "下層のビード表面が平滑であれば、スラグを除きやすく、次の層が融合しやすいため、スラグ巻込みを起こしにくい。巻込みが生じやすいのは、下層に凹凸や狭い溝が残る場合である。開先が狭い、前の層のスラグ除去が不十分、電流が小さく溶融池の流動性が悪い、運棒が不適切といった条件ではスラグが金属中に残りやすい。多層溶接では一層ごとに清掃と形状確認を行い、欠陥を次の層で覆わないことが重要。",
+      "say": "2番は、前に溶接した層が平らだと、スラグ巻込みが起こりやすいとしています。スラグは溶接で生じる金属以外のかすです。平らな面では取り除きやすく、むしろ巻き込みにくくなります。1番の溝の形が悪い場合には、かすが残る場所ができます。3番はかすを残したまま次の層を重ねる場合です。4番の電流不足や、5番の棒の動かし方が不適切な場合にも、かすが金属の中に取り残されやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "表面を平らにすることと清掃することの両方を確認する。",
+      "say": "前の層の表面を確かめ、スラグを取り除いてから次の層を重ねます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,15 +148,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "開先形状が不適当であるとき",
-      "error_span": "開先形状が不適当であるとき",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "多層溶接で、下層の溶接ビード表面が平滑だったとき",
-      "error_span": null,
+      "judgement_span": "溶接ビード表面が平滑だったとき",
+      "error_span": "溶接ビード表面が平滑だったとき",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "多層溶接で、下層にできたスラグの清掃が不十分であるとき",
-      "error_span": "多層溶接で、下層にできたスラグの清掃が不十分であるとき",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "溶接電流が小さすぎるとき",
-      "error_span": "溶接電流が小さすぎるとき",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "運棒が不適正であるとき",
-      "error_span": "運棒が不適正であるとき",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "平らならかすを取りやすく、巻き込みにくい",
+      "error_span": "溶接ビード表面が平滑だったとき"
     }
   ]
 }

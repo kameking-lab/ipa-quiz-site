@@ -145,7 +145,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ボンド部です。",
+      "say": "正解は2番。矢印が示す、溶けた金属と母材の境目は、ボンド部です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "原図のエーの矢印は、中央の溶融・凝固した金属と、その外側の溶けていない母材との境界を示しており、ボンド部である。中央の領域そのものは溶接金属、その外側で熱により組織が変わった帯状部分は熱影響部という。溶接部はそれらを含めた広い呼び方で、溶着金属は溶接棒などから供給された金属を指す。破線の開先形状と、実際に母材が溶けた境界を混同しない。",
+      "say": "2番のボンド部は、溶けて固まった金属と、溶けなかった元の材料との境目です。エーが指すのはその境界です。3番の熱影響部は境界のすぐ外側で、溶けてはいないものの熱で性質が変わった範囲です。4番の溶接金属は境界の内側で溶けて固まった部分です。5番の溶着金属は溶接棒などから加わった金属を指します。1番の溶接部は、つないだ周辺を含む広い呼び方です。",
       "transform_codes": [
         "label",
         "format"
@@ -166,7 +166,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "図で線を指しているのか領域を指しているのかを先に確認すると、ボンド部と熱影響部を区別できる。",
+      "say": "ボンド部は熱で変化した範囲全体ではなく、溶けた金属と溶けなかった母材の境目を指します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,7 +176,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "溶接部",
-      "error_span": "溶接部",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -192,7 +192,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "熱影響部",
-      "error_span": "熱影響部",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -200,7 +200,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "溶接金属",
-      "error_span": "溶接金属",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "溶着金属",
-      "error_span": "溶着金属",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -229,6 +229,28 @@
       "source_images": [
         "/exam-library/lckohyo-LC20260405-2/text-q24-p13-fig1.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "突合せ継手の断面の名前",
+      "rows": [
+        [
+          "中央",
+          "溶けて固まった溶接金属"
+        ],
+        [
+          "母材との境界",
+          "ボンド部"
+        ],
+        [
+          "境界の外側",
+          "溶けずに熱で性質が変化した熱影響部"
+        ]
+      ],
+      "caption": "境界そのものと周辺の範囲を区別"
     }
   ]
 }

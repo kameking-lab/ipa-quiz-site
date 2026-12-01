@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。溶接部からの拡散性水素の放出を防止する、という記述です。",
+      "say": "正解は2番。拡散性水素が外へ出るのを防ぐ、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "予熱・後熱は溶接部から拡散性水素が逃げるのを促し、低温割れを防ぐために行う。放出を防止するという説明は逆である。予熱は急冷を緩和して硬化を抑え、後熱は水素の拡散に必要な時間と温度を確保するなど、施工条件に応じて用いる。適切な熱処理は残留応力の低減やじん性の改善にも関係する。ただし単に温度を高くすればよいわけではなく、材質ごとの温度、時間、加熱範囲を守る。",
+      "say": "2番は、予熱や後熱によって、水素を溶接部にとどめるという内容です。拡散性水素とは、金属の中を移動できる水素です。溶接部に残ると冷えた後に割れる原因になります。そこで溶接の前後に熱を加え、急に冷えないようにし、水素が外へ逃げるのを助けます。1番のじん性は、衝撃を受けても割れにくい性質です。3番の割れ、4番の内部に残る力、5番の変形も、適切な加熱条件で抑えたい影響です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "低温割れの三要因である水素、硬い組織、拘束応力と対策を対応させる。",
+      "say": "予熱と後熱は、水素を閉じ込めるためでなく、外へ逃げやすくして割れを抑えるために行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,15 +148,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "溶接金属及び熱影響部の切欠きじん性を向上させる",
-      "error_span": "溶接金属及び熱影響部の切欠きじん性を向上させる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "溶接部からの拡散性水素の放出を防止する",
-      "error_span": null,
+      "judgement_span": "拡散性水素の放出を防止する",
+      "error_span": "拡散性水素の放出を防止する",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "溶接部に発生する割れを防止する",
-      "error_span": "溶接部に発生する割れを防止する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "溶接部の残留応力を低減させる",
-      "error_span": "溶接部の残留応力を低減させる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "溶接による変形を防止する",
-      "error_span": "溶接による変形を防止する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "拡散性水素が外へ出るのを促す",
+      "error_span": "拡散性水素の放出を防止する"
     }
   ]
 }

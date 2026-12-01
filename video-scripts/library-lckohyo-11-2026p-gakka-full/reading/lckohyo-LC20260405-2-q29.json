@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。表面は開口していないが、表面からごく浅い内部のきずも検出できる、という記述です。",
+      "say": "正解は5番。表面に開いていない浅いきずも浸透液で検出できる、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "浸透探傷は、表面に開口したきずへ液を浸透させ、現像によって吸い出して可視化する方法である。表面に開口していない内部のきずには液が入らないため、浅い位置にあっても検出できない。表面近傍の非開口きずを検出できる場合がある磁粉探傷との違いに注意する。浸透探傷は非磁性金属にも使え、染色法では通常赤色、蛍光法では紫外線の照射による蛍光で観察する。前処理で油や汚れを除き、きずの入口を塞がないことが重要。",
+      "say": "5番は、浅ければ表面に開いていないきずも見つけられるとしています。浸透探傷では、表面の割れなどに液をしみ込ませ、後から表面に浮き出させます。入口のないきずには液が入らないので、浅くてもこの方法では見つけられません。1番のように磁石につかない種類の金属にも使えます。2番は磁粉を使う別の方法との比較です。3番の蛍光法では紫外線で光らせ、4番の染色法では色を浮かび上がらせます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "きずが表面へ通じているかが適用の条件となる。",
+      "say": "浸透探傷で見つけられるのは、液が入れる、表面に開いたきずです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "操作が簡単であり、非磁性材を含むあらゆる金属に応用することができる",
-      "error_span": "操作が簡単であり、非磁性材を含むあらゆる金属に応用することができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "鋼溶接部の表面に開口している割れの検出性能は、一般に、磁粉探傷試験の方が優れている",
-      "error_span": "鋼溶接部の表面に開口している割れの検出性能は、一般に、磁粉探傷試験の方が優れている",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "蛍光物質を含む浸透液を用いたときは、紫外線を当てると、きず部は蛍光を発する",
-      "error_span": "蛍光物質を含む浸透液を用いたときは、紫外線を当てると、きず部は蛍光を発する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "染色した浸透液を用いたときは、現像液を塗布すると、きず部は、通常、赤色を呈する",
-      "error_span": "染色した浸透液を用いたときは、現像液を塗布すると、きず部は、通常、赤色を呈する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "表面は開口していないが、表面からごく浅い内部のきずも検出できる",
-      "error_span": null,
+      "error_span": "表面は開口していないが、表面からごく浅い内部のきずも検出できる",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "液が入る、表面に開いたきずの検出に使う",
+      "error_span": "表面は開口していないが、表面からごく浅い内部のきずも検出できる"
     }
   ]
 }

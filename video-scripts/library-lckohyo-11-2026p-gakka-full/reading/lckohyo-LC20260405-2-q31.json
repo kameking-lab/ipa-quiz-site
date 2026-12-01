@@ -142,7 +142,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。0.4オームです。",
+      "say": "正解は5番。長さ96メートルの電線の抵抗は、0点4オームです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "材質が同じ電線では、抵抗は長さに比例し、断面積に反比例します。長さは12メートルから96メートルで8倍です。断面積は4から8平方ミリメートルで2倍です。したがって、抵抗は0.1オームの4倍で、0.4オームです。",
+      "say": "5番の0点4オームを、長さと太さの比から求めます。条件は、もとの電線が長さ12メートル、断面積4平方ミリメートル、抵抗0点1オームです。新しい電線は長さ96メートル、断面積8平方ミリメートルです。材質と温度は同じです。断面積は、電線を輪切りにしたときの面の広さです。まず長さは96を12で割って8倍です。長いほど電気が流れにくく、抵抗は8倍になります。次に断面積は8を4で割って2倍です。流れる道が広いので抵抗は半分です。0点1に8をかけ、2で割ると、0点4オームになります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -160,7 +160,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "電線の抵抗は、長さの比を掛け、断面積の比で割って求めます。",
+      "say": "材質と温度が同じなら、抵抗に長さの倍率をかけ、断面積の倍率で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.05Ω",
-      "error_span": "0.05Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.1Ω",
-      "error_span": "0.1Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -186,7 +186,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.2Ω",
-      "error_span": "0.2Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -194,7 +194,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0.3Ω",
-      "error_span": "0.3Ω",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -222,6 +222,35 @@
       "literal": "Ω",
       "meaning": "単位・演算・記号",
       "reading": "オーム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "電線の長さと断面積から抵抗を求める",
+      "rows": [
+        [
+          "長さの倍率",
+          "96 ÷ 12 ＝ 8倍"
+        ],
+        [
+          "断面積の倍率",
+          "8 ÷ 4 ＝ 2倍"
+        ],
+        [
+          "新しい抵抗",
+          "0.1 × 8 ÷ 2 ＝ 0.4 Ω"
+        ]
+      ],
+      "caption": "長さには比例し、断面積には反比例",
+      "progressive": true,
+      "pinned_numbers": [
+        "元の抵抗 0.1 Ω",
+        "長さ 12 m → 96 m",
+        "断面積 4 mm² → 8 mm²",
+        "材質・温度は同じ"
+      ]
     }
   ]
 }

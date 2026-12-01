@@ -190,7 +190,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビー、イーです。",
+      "say": "正解は2番。単層のエー、多層のビー、対称法のイーが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "適切なのはエー、ビー、イー。単層法は薄板や小さいすみ肉に用い、溶込みの大きいサブマージアークでは比較的厚い板でも可能。多層法は後続層の再加熱による焼ならし効果を得られ、対称法は中央から両側へ施工して収縮を偏らせない。シーの後退法は前進法より終端付近のひずみ・残留応力を小さくする方向に働き、ディーの前進法は終わり側へ収縮が集中しやすいので、両方とも大小が逆である。",
+      "say": "2番はエー、ビー、イーです。エーの単層法は金属を一層だけ盛る方法です。ビーの多層法では層を重ね、上の層の熱で下の層がもう一度温まります。イーは中央から両側へ進め、冷えるときの縮みが片方だけに寄るのを避けます。シーの後退法では、全体を進む向きとは逆に、短い区間を溶接します。終端近くのひずみや、冷えた後も残る力は、前進法より小さくなります。ディーは前進法でこれらが小さくなるとしており、逆です。",
       "transform_codes": [
         "label",
         "format"
@@ -211,7 +211,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "溶接全体を進める向きと、一本のビードを置く向きを分けて考える。",
+      "say": "単層と多層は重ねる層の数、後退と前進は区間ごとに進む向きの違いです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -221,7 +221,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -245,7 +245,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｃ",
-      "error_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -253,7 +253,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｄ",
-      "error_span": "Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -308,6 +308,28 @@
       "literal": "D",
       "meaning": "変数・略語・ラベル",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "溶接の方法と違い",
+      "rows": [
+        [
+          "単層・多層",
+          "溶接する層が1層か2層以上か"
+        ],
+        [
+          "後退法",
+          "短い区間は全体の進行と逆向き"
+        ],
+        [
+          "対称法",
+          "中央から両端へ分けて進める"
+        ]
+      ],
+      "caption": "名前が示す施工の違いに注目"
     }
   ]
 }

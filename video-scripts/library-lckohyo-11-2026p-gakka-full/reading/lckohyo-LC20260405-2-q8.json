@@ -127,7 +127,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。板の厚さが14ミリメートルの胴の長手継手です。",
+      "say": "正解は1番。板厚14ミリメートルの胴の長手継手では、重ね溶接を行ってはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "胴の長手継手には重ね溶接を用いない。内圧による周方向の大きな引張りを受けるため、突合せ継手として荷重を適切に伝える必要がある。設問のドーム、強め材、裏当金の取付部や板厚14ミリメートルの周継手は、所定の条件に従って重ね溶接を用いることができる。板厚が同じ14ミリメートルでも長手継手と周継手では扱いが違う。薄肉円筒の周方向応力は軸方向応力の約2倍であることと結び付けると、継手の方向を確認する重要性を理解しやすい。厚さだけで適否を決めない。",
+      "say": "1番は、胴の長い向きに沿うつなぎ目です。重ね溶接とは、板の端を重ねてつなぐ方法です。長手継手には胴の周に沿って引っ張る力がかかるため、板の端を突き合わせて荷重を伝える方法を使います。5番も同じ14ミリメートルですが、胴を一周する向きの継手です。2番のドームと3番の強め材、4番の裏当金は、いずれも部材の取付部で、所定の条件で扱いが異なります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -148,7 +148,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "厚さだけで適否を決めない。",
+      "say": "同じ板厚でも、胴の長手継手と、周に沿った継手では重ね溶接の扱いが違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "板の厚さが12㎜のドームの取付部",
-      "error_span": "板の厚さが12㎜のドームの取付部",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "強め材の取付部",
-      "error_span": "強め材の取付部",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "板の厚さが12㎜の裏当金の取付部",
-      "error_span": "板の厚さが12㎜の裏当金の取付部",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -192,7 +192,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "板の厚さが14mmの胴の周継手",
-      "error_span": "板の厚さが14mmの胴の周継手",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -207,6 +207,30 @@
       "literal": "mm",
       "meaning": "単位・略語・記号",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "板厚14 mmの継手を比較",
+      "rows": [
+        [
+          "胴の長手継手",
+          "重ね溶接不可"
+        ],
+        [
+          "胴の周継手",
+          "所定の条件下で重ね溶接可"
+        ]
+      ],
+      "caption": "板厚と継手の向きを確かめる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "ボイラー構造規格の溶接継手の規定。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74aa4863&dataType=0&pageNo=1"
     }
   ]
 }

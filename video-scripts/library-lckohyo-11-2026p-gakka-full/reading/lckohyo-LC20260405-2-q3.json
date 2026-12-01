@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。過熱器は、ボイラー本体で発生した飽和水を更に加熱して飽和蒸気にする設備である、という記述です。",
+      "say": "正解は4番。過熱器で飽和水を飽和蒸気にする、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "過熱器は飽和蒸気をさらに加熱して過熱蒸気にする設備である。飽和水を蒸気へ変える説明は蒸発部の役割で、加熱する前後の状態が違う。空気予熱器は燃焼用空気を、エコノマイザはボイラー給水を予熱する。減圧装置は使用先に合う圧力を得るために使い、蒸気トラップは設備中のドレンを排出する。付属設備の問題では、どの流体を処理し、温度、圧力、水分のどれを変えるかで整理するとよい。",
+      "say": "4番は、過熱器が水を蒸気へ変える装置だとしています。水を沸かして蒸気にするのは蒸発部です。過熱器では、すでに蒸気になったものをさらに熱します。1番の空気予熱器は空気を温め、5番のエコノマイザは排ガスの熱で給水を温めます。2番の減圧装置は使う所に合う圧力に調整します。3番の蒸気トラップは、冷えた蒸気からできた水を自動で出します。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "熱を回収する設備同士でも、対象が空気・水・蒸気では目的が異なる。",
+      "say": "過熱器に入るのは飽和蒸気で、出るのはさらに温度が上がった過熱蒸気です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "空気予熱器は、熱源として蒸気又は煙道ガスを用いて燃焼用空気を予熱する装置である",
-      "error_span": "空気予熱器は、熱源として蒸気又は煙道ガスを用いて燃焼用空気を予熱する装置である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "減圧装置は、発生蒸気の圧力と使用箇所での蒸気圧力の差が大きいとき又は使用箇所での蒸気圧力を一定に保ちたいときに用いられる装置である",
-      "error_span": "減圧装置は、発生蒸気の圧力と使用箇所での蒸気圧力の差が大きいとき又は使用箇所での蒸気圧力を一定に保ちたいときに用いられる装置である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,15 +164,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "蒸気トラップは、蒸気使用設備中にたまったドレンを自動的に排出する装置である",
-      "error_span": "蒸気トラップは、蒸気使用設備中にたまったドレンを自動的に排出する装置である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "過熱器は、ボイラー本体で発生した飽和水を更に加熱して飽和蒸気にする設備である",
-      "error_span": null,
+      "judgement_span": "飽和水を更に加熱して飽和蒸気にする",
+      "error_span": "飽和水を更に加熱して飽和蒸気にする",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エコノマイザは、燃焼ガスの余熱を利用してボイラー給水を予熱する設備である",
-      "error_span": "エコノマイザは、燃焼ガスの余熱を利用してボイラー給水を予熱する設備である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "加熱する装置と対象",
+      "rows": [
+        [
+          "空気予熱器",
+          "燃焼用の空気"
+        ],
+        [
+          "エコノマイザ",
+          "ボイラーの給水"
+        ],
+        [
+          "過熱器",
+          "飽和蒸気"
+        ]
+      ],
+      "caption": "何を温める装置かで見分ける"
     }
   ]
 }

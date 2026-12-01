@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。磁気吹きとは、アークが発生して変圧器の二次巻線に電流が流れ始めると、漏えい磁束が大きくなる現象をいうです。",
+      "say": "正解は5番。変圧器の漏えい磁束が増えることを磁気吹きと呼ぶ、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "磁気吹きは、電流による磁界の偏りなどでアークが本来の方向から曲げられる現象である。変圧器の漏えい磁束が増えること自体を磁気吹きと呼ぶ説明が誤り。手溶接ではアーク長が変わっても電流を保ちやすい垂下特性、ワイヤ送給を伴う炭酸ガス・ミグ溶接では定電圧特性などを用いる。被覆アークでは短絡時の過大電流を抑え、アークを再発生させやすい電源が必要になる。",
+      "say": "5番は変圧器の磁気の変化を、磁気吹きとしています。磁気吹きとは、磁界に偏りがあり、溶接中の放電が横に曲がる現象です。1番の垂下特性は、負荷が変わったときに出力電流の変化を抑えやすい性質です。3番の定電圧特性は、電流が変わっても電圧の変化が小さい性質です。2番は短絡で電流が大きくなりすぎないようにすること、4番はミグ溶接に使う電源特性です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "電源内部で起こる磁束の作用と、溶接箇所でアークが偏る現象を区別して理解する。",
+      "say": "磁気吹きは、溶接している場所で磁界が偏り、放電の向きが曲がる現象です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "一般の交流アーク溶接機は、その電源の外部特性が垂下特性のものが用いられる",
-      "error_span": "一般の交流アーク溶接機は、その電源の外部特性が垂下特性のものが用いられる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "被覆アーク溶接では、低電圧、高電流で使用し、絶えず短絡のおそれがあるため、短絡電流の制限とともに再点弧が容易でなければならない",
-      "error_span": "被覆アーク溶接では、低電圧、高電流で使用し、絶えず短絡のおそれがあるため、短絡電流の制限とともに再点弧が容易でなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "電源の定電圧特性とは、出力電流が変化しても負荷電圧があまり変化しない特性をいい、炭酸ガスアーク溶接機などに用いられる",
-      "error_span": "電源の定電圧特性とは、出力電流が変化しても負荷電圧があまり変化しない特性をいい、炭酸ガスアーク溶接機などに用いられる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,17 +172,27 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ミグ溶接で使用する直流アーク溶接機は、その電源の外部特性が定電圧特性又は上昇特性のものが用いられる",
-      "error_span": "ミグ溶接で使用する直流アーク溶接機は、その電源の外部特性が定電圧特性又は上昇特性のものが用いられる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "磁気吹きとは、アークが発生して変圧器の二次巻線に電流が流れ始めると、漏えい磁束が大きくなる現象をいう",
-      "error_span": null,
+      "judgement_span": "漏えい磁束が大きくなる現象",
+      "error_span": "漏えい磁束が大きくなる現象",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "磁界の偏りなどで溶接アークが曲がる",
+      "error_span": "漏えい磁束が大きくなる現象"
     }
   ]
 }

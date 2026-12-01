@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。溶接の際に発生する赤外線は、眼の角膜を侵し、電光性眼炎を起こすおそれがあるです。",
+      "say": "正解は5番。赤外線で電光性眼炎が起こる、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "電光性眼炎は主にアークから出る紫外線によって角膜や結膜に炎症を起こすもので、赤外線とする説明が誤り。赤外線は熱作用などによる眼障害として区別する。溶接ヒュームは成分によって急性の体調不良や、長期間の吸入によるじん肺などを起こすおそれがある。亜鉛を含む材料のヒュームは金属熱、換気不足の炭酸ガスアーク溶接は一酸化炭素中毒にも注意が必要。",
+      "say": "5番は赤外線を原因としていますが、電光性眼炎は主に放電の紫外線で、目の表面に炎症が起きるものです。赤外線は熱の影響などに関係します。1番から3番のヒュームは、加熱された金属などから出て空気中で細かな粒になったものです。吸うと一時的な中毒症状や、長く吸った場合の肺の病気につながることがあります。4番は換気が悪いときの一酸化炭素の危険です。光と、空気を通して入るものを分けて考えます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "遮光保護具だけで吸入障害は防げないため、発生源対策、換気、適切な呼吸用保護具も組み合わせる。",
+      "say": "電光性眼炎の原因は主に紫外線で、ヒュームや一酸化炭素の危険には換気などで備えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "低水素系溶接棒から生じるヒュームは、頭痛、のどの痛み、悪寒などの中毒症状を起こすおそれがある",
-      "error_span": "低水素系溶接棒から生じるヒュームは、頭痛、のどの痛み、悪寒などの中毒症状を起こすおそれがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "溶接の際に発生するヒュームは、長年の吸引により、じん肺になるおそれがある",
-      "error_span": "溶接の際に発生するヒュームは、長年の吸引により、じん肺になるおそれがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "亜鉛メッキ鋼板や黄銅を溶接する際に発生するヒュームは、中毒症状を起こすおそれがある",
-      "error_span": "亜鉛メッキ鋼板や黄銅を溶接する際に発生するヒュームは、中毒症状を起こすおそれがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -172,17 +172,39 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "通風が不十分な場所における炭酸ガスアーク溶接作業は、一酸化炭素中毒を起こすおそれがある",
-      "error_span": "通風が不十分な場所における炭酸ガスアーク溶接作業は、一酸化炭素中毒を起こすおそれがある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "溶接の際に発生する赤外線は、眼の角膜を侵し、電光性眼炎を起こすおそれがある",
-      "error_span": null,
+      "judgement_span": "赤外線",
+      "error_span": "赤外線",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "溶接作業で注意するもの",
+      "rows": [
+        [
+          "紫外線",
+          "電光性眼炎など、目の表面の炎症"
+        ],
+        [
+          "ヒューム",
+          "細かな粒の吸入による健康障害"
+        ],
+        [
+          "一酸化炭素",
+          "換気が悪いと中毒のおそれ"
+        ]
+      ],
+      "caption": "何が体に影響するかを区別"
     }
   ]
 }

@@ -136,7 +136,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。溶接検査、次に、構造検査、次に、設置届、次に、落成検査です。",
+      "say": "正解は3番。溶接検査、構造検査、設置届、落成検査の順です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本問の制度では、溶接検査、構造検査、設置届、落成検査の順となる。製造中に溶接の品質を確認し、完成した本体の構造・耐圧性を検査したうえで、設置計画を届け出て据付後の状態を検査する。構造検査を先にしたり、落成検査の後に設置届を出したりする順序は適切でない。また本問は移動式を除くので、設置報告書の手続と混同しない。",
+      "say": "3番は、製造中の溶接を検査した後、完成したボイラーの本体の構造を調べる順です。その後に設置の届出をし、設置が終わってから落成検査で配管や基礎などを確認します。1番は二つの製造時の検査が逆で、対象が異なる設置報告書を挙げています。2番と5番は落成検査を早く置きすぎています。4番は製造時の検査の前に設置届を置いています。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "製造の品質確認、設置前の計画、設置後の確認という三段階で流れを理解し、この公表問題の時点の検査制度で判断する。",
+      "say": "製造時に溶接と本体を調べ、設置の届出を経てから、設置後の状態を落成検査で確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "構造検査→溶接検査→落成検査→設置報告書",
-      "error_span": "構造検査→溶接検査→落成検査→設置報告書",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -174,7 +174,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "構造検査→落成検査→設置届 →溶接検査",
-      "error_span": "構造検査→落成検査→設置届 →溶接検査",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -190,7 +190,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "設置届 →溶接検査→構造検査→落成検査",
-      "error_span": "設置届 →溶接検査→構造検査→落成検査",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "設置届 →落成検査→溶接検査→構造検査",
-      "error_span": "設置届 →落成検査→溶接検査→構造検査",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -212,8 +212,34 @@
   ],
   "evidence": [
     {
-      "claim": "本問の制度では、溶接検査、構造検査、設置届、落成検査の順となる。 製造中に溶接の品質を確認し、完成した本体の構造・耐圧性を検査したうえで、設置計画を届け出て据付後の状態を検査する。 構造検査を先にしたり、落成検査の後に設置届を出したりする順序は適切でない。 また本問は移動式を除くので、設置報告書の手続と混同しない。",
+      "claim": "ボイラー及び圧力容器安全規則の構造検査、溶接検査、設置届及び落成検査の規定。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "製造から使用までの順序",
+      "rows": [
+        [
+          "1｜溶接検査",
+          "溶接を調べる"
+        ],
+        [
+          "2｜構造検査",
+          "本体の構造を調べる"
+        ],
+        [
+          "3｜設置届",
+          "設置を届け出る"
+        ],
+        [
+          "4｜落成検査",
+          "配管や基礎など設置状態を調べる"
+        ]
+      ],
+      "caption": "製造時の検査と設置後の検査を区別"
     }
   ]
 }

@@ -189,7 +189,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、シー、ディーです。",
+      "say": "正解は3番。避難用具のエー、特別教育のシー、監視人のディーが適切です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切なのはエー、シー、ディー。避難用具の準備、特別教育を受けた作業者、監視人の配置は酸素欠乏災害の防止・早期対応に必要である。ビーの防毒マスクは空気中の有害ガスを吸着するもので、酸素を供給しないため酸素欠乏に使えない。イーの換気の基準は酸素濃度18パーセント以上であり、15パーセントでは不足する。作業前と作業中に濃度を測定し、換気と適切な給気式保護具等を条件に応じて用いる。",
+      "say": "3番はエー、シー、ディーです。タンクでは空気が入れ替わりにくく、酸素が足りないことがあります。エーの避難用具とディーの監視人は、異常にすぐ気付き、対応するために必要です。シーの特別教育では、作業者が危険と対処を学びます。ビーの防毒マスクは有害なガスを除くもので、足りない酸素を供給しません。イーは酸素濃度を15パーセント以上としますが、換気で保つ基準は18パーセント以上です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -211,7 +211,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "救助時に無防備に入ると救助者も倒れるため、監視と避難・救助体制をあらかじめ整える。",
+      "say": "酸素欠乏を防ぐには、必要な酸素濃度を保ち、監視人と避難用具を準備します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -221,7 +221,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -229,7 +229,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -245,7 +245,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｂ",
-      "error_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     },
@@ -253,7 +253,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｅ",
-      "error_span": "Ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-15"
     }
@@ -303,6 +303,34 @@
       "literal": "%",
       "meaning": "単位・演算・記号",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "タンク内で酸素欠乏を防ぐ",
+      "rows": [
+        [
+          "換気",
+          "酸素濃度18%以上"
+        ],
+        [
+          "防毒マスク",
+          "酸素の供給はできない"
+        ],
+        [
+          "作業前の準備",
+          "特別教育・監視人・避難用具"
+        ]
+      ],
+      "caption": "有害ガスを除くことと酸素を確保することを区別"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "酸素欠乏症等防止規則第5条等の換気と作業上の措置。",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000042"
     }
   ]
 }

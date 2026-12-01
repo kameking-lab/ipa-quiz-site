@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。じん性が低いです。",
+      "say": "正解は3番。じん性が低いことは、溶接性が良い材料の判断基準として適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "じん性は、衝撃やきずがある状態でも、変形しながら破壊に耐える性質であり、低いことは溶接性のよさを示さない。溶接しても十分なじん性が保たれることが望ましい。割れ感受性が低い、切欠きぜい性が小さい、溶接熱の後の急冷で硬化しにくい、伸びが大きく低下しないことは、良好な溶接性の判断に役立つ。引張強さや硬さが高い材料でも、熱影響部が著しく硬化したりもろくなったりすれば溶接には不利となる。",
+      "say": "3番のじん性は、力や衝撃がかかっても、ある程度変形しながら壊れずに耐える性質です。じん性が低いと割れやすくなるので、溶接性が良いという判断にはつながりません。1番は割れそのものが生じにくい、2番は小さな傷や切り欠きがあってももろくなりにくいという目安です。4番と5番は、溶接の熱で硬くなりすぎず、伸びる性質が保たれることです。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "強さだけでなく延性・じん性・割れやすさを合わせて評価する。",
+      "say": "溶接性の良い材料は、接合した後も、割れにくく変形に耐える性質を保ちます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "溶接割れ感受性が低い",
-      "error_span": "溶接割れ感受性が低い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "切欠きぜい性が小さい",
-      "error_span": "切欠きぜい性が小さい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "じん性が低い",
-      "error_span": null,
+      "error_span": "じん性が低い",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "溶接熱による焼きが入りにくい",
-      "error_span": "溶接熱による焼きが入りにくい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "溶接しても伸びが小さくならない",
-      "error_span": "溶接しても伸びが小さくならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "じん性が保たれる方が溶接性の面で望ましい",
+      "error_span": "じん性が低い"
     }
   ]
 }

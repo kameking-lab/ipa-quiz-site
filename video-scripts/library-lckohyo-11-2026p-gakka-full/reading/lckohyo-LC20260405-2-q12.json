@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。直流でアークの長さが一定で、数アンペアの小電流のときは、電流が増加するとともに電圧も増加する、という記述です。",
+      "say": "正解は2番。小電流の直流アークで電流と電圧が一緒に増す、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アーク長を一定とした小電流域の直流アークでは、電流が増えると電圧が下がる負特性を示す。電流と電圧がともに増えるとする説明が誤りである。交流では電流が1周期に2回ゼロを通るため、周波数の2倍に相当する明滅があり、再点弧を確実にしてアークを維持する必要がある。無負荷電圧や高周波の併用はそのための方法。アークは高温の電子・イオンの流れで、電極面には輝く電極点が生じる。",
+      "say": "2番は、火花の通り道の長さを一定にすると、小さい電流では電流が増すほど電圧も上がるとしています。この範囲では、電流を増やすと電圧は下がる負特性を示します。1番の電極点は、放電の両端が強く光る部分です。3番は鉄のアークが非常に高温になる話です。5番の交流では、電流の向きが変わるたびにいったんゼロになります。放電が消えやすいので、4番のように再び放電しやすくする工夫をします。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "アーク自身の性質と、安定させるための電源の特性を分けて理解する。",
+      "say": "小電流の直流アークの負特性では、電流が増えると電圧が下がります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,15 +151,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "電極間にアークを発生させた場合、両極面に電極点と呼ばれる輝く部分ができる",
-      "error_span": "電極間にアークを発生させた場合、両極面に電極点と呼ばれる輝く部分ができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "直流でアークの長さが一定で、数アンペアの小電流のときは、電流が増加するとともに電圧も増加する",
-      "error_span": null,
+      "judgement_span": "電流が増加するとともに電圧も増加する",
+      "error_span": "電流が増加するとともに電圧も増加する",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -167,7 +167,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "熱源が鉄アークの場合には、その温度は約6000℃に達する",
-      "error_span": "熱源が鉄アークの場合には、その温度は約6000℃に達する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "交流の場合は、無負荷電圧を直流の場合より高くしたり、高周波電流を併用したりして、アークの安定化を図る",
-      "error_span": "交流の場合は、無負荷電圧を直流の場合より高くしたり、高周波電流を併用したりして、アークの安定化を図る",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -183,7 +183,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "交流の場合は、アークが周波数の２倍分の明滅が生じるため、直流の場合より維持が困難である",
-      "error_span": "交流の場合は、アークが周波数の２倍分の明滅が生じるため、直流の場合より維持が困難である",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -193,6 +193,24 @@
       "literal": "℃",
       "meaning": "単位・演算・記号",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "アークの性質",
+      "rows": [
+        [
+          "直流・小電流で長さ一定",
+          "電流が増えると電圧が下がる"
+        ],
+        [
+          "交流",
+          "1周期に2回電流がゼロを通る"
+        ]
+      ],
+      "caption": "電流と電圧が同じ向きに変わるとは限らない"
     }
   ]
 }

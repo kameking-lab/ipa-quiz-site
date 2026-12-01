@@ -119,7 +119,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。裏はつりは、一般に、厚板に比べ第1層目に欠陥が生じやすい薄板の突合せ両側溶接時に行われるです。",
+      "say": "正解は1番。裏はつりを一般に薄板の両側溶接で行う、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "裏はつりは、一般に厚板の突合せ両側溶接などで、初層の不完全な溶込みや欠陥を裏側から除いて健全な金属を露出させるために行う。薄板の方が初層に欠陥が生じやすいことを一般的な理由とする説明が不適切。除去にはグラインダ、機械切削、エアアークガウジングなどを用いる。ガウジングはアークで溶かした金属を圧縮空気で飛ばす方法で、施工後は硬化層やノロを除いてから裏溶接する。",
+      "say": "1番は、薄い板の方が最初の層に欠陥ができやすいので裏はつりを行うとしています。裏はつりとは、最初の溶接の裏側から溶け込みの悪い部分を削り、健全な金属を出すことです。一般に厚い板を両側から溶接する場合などに行います。2番のグラインダは表面を削る工具です。4番のガウジングは放電で溶かした金属を空気で飛ばす方法です。5番のように残りかすを除き、3番の裏側の溶接を行います。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "表面を少し削るだけではなく、欠陥を残さず十分な融合を得ることが目的である。",
+      "say": "裏はつりは、裏側の不完全な部分を取り除いてから健全な金属に溶接するために行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,8 +148,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "裏はつりは、一般に、厚板に比べ第１層目に欠陥が生じやすい薄板の突合せ両側溶接時に行われる",
-      "error_span": null,
+      "judgement_span": "薄板の突合せ両側溶接時に行われる",
+      "error_span": "薄板の突合せ両側溶接時に行われる",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -157,7 +157,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "裏はつりの方法には、グラインダで削る方法、プレーナなどの機械で削る方法及びエアアークガウジング法がある",
-      "error_span": "裏はつりの方法には、グラインダで削る方法、プレーナなどの機械で削る方法及びエアアークガウジング法がある",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "裏溶接は、本溶接と同様な方法で行う",
-      "error_span": "裏溶接は、本溶接と同様な方法で行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "エアアークガウジング法では、アーク熱によって溶かした金属を、圧縮空気で吹き飛ばして溝を形成する",
-      "error_span": "エアアークガウジング法では、アーク熱によって溶かした金属を、圧縮空気で吹き飛ばして溝を形成する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,9 +181,31 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エアアークガウジング法では、ガウジング後にグラインダで表面の硬化部、ノロなどを除去してから裏溶接を行う",
-      "error_span": "エアアークガウジング法では、ガウジング後にグラインダで表面の硬化部、ノロなどを除去してから裏溶接を行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "両側で溶接する流れ",
+      "rows": [
+        [
+          "最初の溶接",
+          "板の片側から溶接"
+        ],
+        [
+          "裏はつり",
+          "裏側から不完全な部分を除去"
+        ],
+        [
+          "裏溶接",
+          "健全な金属を出した後で溶接"
+        ]
+      ],
+      "caption": "裏溶接の前に不完全な部分を除く"
     }
   ]
 }

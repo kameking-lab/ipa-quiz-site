@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。溶接検査を受けようとする者は、当該ボイラーの溶接作業が完了した後に、ボイラー溶接検査申請書を溶接検査を行う者に提出しなければならない、という記述です。",
+      "say": "正解は3番。溶接が完了してから溶接検査を申請する、という説明が法令上誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本問の制度では、溶接検査の申請は溶接作業が完了した後ではなく、検査に必要な段階を確認できるよう、あらかじめ行う。溶接後にすべて覆われてから申請するものではない。構造検査ではボイラーを検査しやすい位置に置き、水圧試験の準備をする。溶接検査では放射線検査などの準備を行い、申請者は検査に立ち会う。",
+      "say": "3番は溶接が終わってから申請書を出すとしています。溶接検査を申し込むのは溶接作業に着手する前です。溶接する内容を示した書類も添えます。1番と2番は、本体の構造検査を受けるとき、見やすい位置に置き、水圧試験を準備する話です。4番は溶接の内部を放射線で調べるための準備、5番は検査への立会いです。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "品質検査は完成後の外観を見るだけではなく、製作中の記録や試験の確認も含むため、申請時期と検査に必要な準備をそれぞれ管理する必要がある。",
+      "say": "溶接検査は着手前に申請し、構造検査で行う準備と区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "構造検査を受ける者は、ボイラーを検査しやすい位置に置かなければならない",
-      "error_span": "構造検査を受ける者は、ボイラーを検査しやすい位置に置かなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -159,14 +159,14 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "構造検査を受ける者は、水圧試験の準備をしなければならない",
-      "error_span": "構造検査を受ける者は、水圧試験の準備をしなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "溶接検査を受けようとする者は、当該ボイラーの溶接作業が完了した後に、ボイラー溶接検査申請書を溶接検査を行う者に提出しなければならない",
+      "judgement_span": "溶接作業が完了した後に",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -175,7 +175,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "溶接検査を受ける者は、放射線検査の準備をしなければならない",
-      "error_span": "溶接検査を受ける者は、放射線検査の準備をしなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -183,15 +183,25 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "溶接検査を受ける者は、検査に立ち会わなければならない",
-      "error_span": "溶接検査を受ける者は、検査に立ち会わなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "本問の制度では、溶接検査の申請は溶接作業が完了した後ではなく、検査に必要な段階を確認できるよう、あらかじめ行う。 溶接後にすべて覆われてから申請するものではない。 構造検査ではボイラーを検査しやすい位置に置き、水圧試験の準備をする。 溶接検査では放射線検査などの準備を行い、申請者は検査に立ち会う。",
+      "claim": "ボイラー及び圧力容器安全規則第7条第2項の溶接検査の申請時期。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "溶接作業に着手する前に申請する",
+      "error_span": "溶接作業が完了した後に"
     }
   ]
 }

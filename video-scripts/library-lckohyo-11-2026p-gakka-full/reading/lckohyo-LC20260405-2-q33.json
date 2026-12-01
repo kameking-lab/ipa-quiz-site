@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。遮光保護具は、遮光度番号の小さいものほど、高い溶接電流での溶接に適している、という記述です。",
+      "say": "正解は3番。高い溶接電流には遮光度番号が小さいものを使う、という説明が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "遮光度番号は大きいほど光を強く遮り、高い溶接電流には一般に大きい番号のものが必要になる。小さい番号ほど高電流に適するという説明が逆。実際は作業方法と電流に応じた基準で選び、過度に暗くして視認性を損なわないようにする。休止時は電源を切って棒を外し、ホルダを絶縁された場所へ置く。汗や水で皮膚・衣服がぬれると感電しやすくなるため、乾いた作業衣と手袋、接地、狭所での自動電撃防止装置も重要。",
+      "say": "3番は番号が小さいほど強い光に向くとしています。遮光度番号が大きいほど光を遮ります。電流が大きい作業では、光も強くなるため、一般に大きい番号を必要とします。1番は作業を止めるときに電源を切り、電気を通しにくい場所に器具を置く対策です。2番では、汗で感電しやすくなるので乾いた服と手袋を使います。4番の電撃防止装置と5番の接地も、感電を防ぐための対策です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "光と電気のそれぞれに合った対策を行う。",
+      "say": "強い光から目を守るには、溶接方法と電流に対応する遮光度番号を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "作業を一時中止するときは、溶接機の電源を切り、ホルダから溶接棒を外して木箱などの絶縁物の上に置くか、ホルダ掛けにかける",
-      "error_span": "作業を一時中止するときは、溶接機の電源を切り、ホルダから溶接棒を外して木箱などの絶縁物の上に置くか、ホルダ掛けにかける",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,15 +156,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アーク溶接作業では、発汗に伴って皮膚の抵抗が小さくなり電撃を受けやすくなるので、必ず乾いた作業衣と手袋を着用する",
-      "error_span": "アーク溶接作業では、発汗に伴って皮膚の抵抗が小さくなり電撃を受けやすくなるので、必ず乾いた作業衣と手袋を着用する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "遮光保護具は、遮光度番号の小さいものほど、高い溶接電流での溶接に適している",
-      "error_span": null,
+      "judgement_span": "遮光度番号の小さいものほど",
+      "error_span": "遮光度番号の小さいものほど",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ボイラーの胴の内部など狭い場所で交流アーク溶接機による手溶接作業を行うときは、交流アーク溶接機用自動電撃防止装置を使用する",
-      "error_span": "ボイラーの胴の内部など狭い場所で交流アーク溶接機による手溶接作業を行うときは、交流アーク溶接機用自動電撃防止装置を使用する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "溶接機外箱及び溶接する品物は、確実にアースをする",
-      "error_span": "溶接機外箱及び溶接する品物は、確実にアースをする",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "番号が大きいほど光を強く遮る",
+      "error_span": "遮光度番号の小さいものほど"
     }
   ]
 }
