@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、5番。クロマトグラムにおける単独成分ピークの最も幅の狭いピークであっても、 そのピークを構成する測定点が5点以上となるようにエスアイエムのサンプリングの周期を設定しなければならない、という選択肢です。",
+      "say": "正解は5番。最も狭いピークを5点以上で測ればよい、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ピークの形状と面積を捉えるには、幅が最も狭いピークでも7点以上の測定点が必要です。5点以上でよいという記述が誤りです。",
+      "say": "5番は、計器に出る最も細い山を、5回以上の測定で作るとしています。ピークは、ある成分が流れ出て信号が強くなった部分です。点が少なすぎると、細い山の形や面積をとらえられません。この規格では、最も狭いピークも7点以上で測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ジーシーで分離し、高分解能のエムエスで検出します。",
+      "say": "1番は、細い管で成分を分け、質量分析計で検出するという装置の組合せです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ロックマスで質量の基準を保ちながらエスアイエムを行います。",
+      "say": "2番は、物質の質量の目印を使って測定の基準を保ち、着目するイオンの信号を測るという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。保持時間だけでなくイオン強度比も同定に使います。",
+      "say": "3番は、成分が出てくる時間と、イオンの信号の強さの比から、何の物質かを確かめるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。内標準とのピーク面積比などから定量します。",
+      "say": "4番は、山の面積を、既知の量を加えた目印の面積と比べ、量を求めるという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "測定周期は、最も狭いピークを十分な点数で測れる長さに設定します。",
+      "say": "成分の特定には出てくる時間や信号の比を使い、量を求めるにはピークの面積を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "キャピラリーカラムを用いるガスクロマトグラフ（GC）と二重収束形質量分 析計（MS）を用いるガスクロマトグラフィー質量分析法によって行う。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "10000 以上の高分解能での測定を維持するため，校正用標準試料を用いた ロックマス方式による選択イオンモニタリング（SIM）で検出する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "保持時間及びイオン強度比からダイオキシン類であることを確認する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "クロマトグラム上のピーク面積から内標準法によって定量する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -272,6 +272,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "クロマトグラムのピークの使い方",
+      "rows": [
+        [
+          "同定",
+          "出てくる時間とイオンの信号の比"
+        ],
+        [
+          "定量",
+          "ピークの面積"
+        ],
+        [
+          "測定点",
+          "最も狭いピークでも7点以上"
+        ]
+      ]
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。ロータリーキルンとは、軸をわずかに傾斜させて回転する円筒形の炉、キルン、で、炉内滞留時間はキルンの全長だけで決まり、30分から数時間程度に設定することが多い、という選択肢です。",
+      "say": "正解は3番。ロータリーキルンの滞留時間が炉の長さだけで決まる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ロータリーキルンは傾斜した円筒を回し、原料を移動させる炉です。原料がとどまる時間は、炉の長さに加えて傾斜、回転速度、原料の性状にも左右されます。全長だけで決まるという記述が誤りです。",
+      "say": "3番は、回転する炉の中に原料が残る時間を、炉の全長だけで決められるとしています。ロータリーキルンは、少し傾いた筒が回転する炉です。同じ長さでも、傾きや回転の速さ、原料の性質によって、中を進む速さが変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。下からの空気で砂層を流動させて燃料と接触させます。",
+      "say": "1番の流動層は、空気を下から送って、砂の粒が沸く水のように動く状態を指します。そこに入れた燃料が、熱い砂や空気に触れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。燃料を微粒子として気相中で燃焼させる方式の説明です。",
+      "say": "2番は、燃料を細かな粒として空気中へ送り、燃やす噴霧燃焼の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。可動する火格子により燃料を送りながら燃焼させます。",
+      "say": "4番は、可動式の火格子で燃料を送るストーカー炉です。火格子とは、燃料を載せて下から空気を通す格子です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。燃焼段階に合わせて場所ごとの空気量を調整できます。",
+      "say": "5番は、ストーカー炉の場所ごとに空気の量を変えられるという説明です。乾燥や表面の燃焼など、燃料が進む段階に合わせられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "原料が炉内をどう移動するかが、滞留時間を左右します。",
+      "say": "炉に原料がとどまる長さは、移動する距離と、原料の移動速度の両方で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "流動層燃焼とは，高温の砂層に空気を下から吹き込んで沸騰に似た状態とし， そこに燃料を供給して燃焼させる方法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストーカー燃焼炉は，ストーカーと呼ばれる分割した可動式の火格子を用い， 燃料が供給側から排出側へ，順次移動する構造である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "ストーカー燃焼では，乾燥，熱分解，残渣の表面燃焼，揮発分の気相燃焼の 場所を分けて，それぞれへの空気供給量を変えるなどの細かい制御を行いやす い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -250,6 +250,36 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "燃料を炉の中で動かす仕組み",
+      "rows": [
+        [
+          "ロータリーキルン",
+          "傾いた筒を回す"
+        ],
+        [
+          "流動層",
+          "空気で砂の粒を動かす"
+        ],
+        [
+          "噴霧燃焼",
+          "細かな燃料を気体中に送る"
+        ],
+        [
+          "ストーカー",
+          "火格子で燃料を送る"
+        ]
+      ]
     }
   ]
 }

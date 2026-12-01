@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。熱分解しやすい成分を含まない燃料表面の炭素が、周囲空間から拡散してきた酸素や二酸化炭素と反応する、という選択肢です。",
+      "say": "正解は2番。分解しやすい成分のない燃料の表面が反応する、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "いぶり燃焼では、炎を伴わずに熱分解や固体表面の酸化が進みます。低温で進む表面酸化を、炭素が二酸化炭素と反応するガス化と一括した記述が誤りです。",
+      "say": "2番は、熱で分解しやすい成分を含まない燃料の表面の反応を説明しています。いぶり燃焼では、炎が立たないまま、熱で燃料が分解したり表面の一部が反応したりします。分解で出た気体に火が付かず、煙として出る点が特徴です。2番の説明は、この燃え方の説明として合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。揮発した分解生成物が炎にならず放出される状態です。",
+      "say": "1番は、加熱してできた分解物が、気体のまま火が付かずに出ていくという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。部分酸化の発熱が熱分解に必要な熱を補う場合があります。",
+      "say": "3番は、熱分解が周りから熱を受け取る反応だとしています。同時に燃料の一部が酸素と反応して熱を出すと、その熱が分解に使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。線香や着火直後のたき火は炎のない燃焼を考える例です。",
+      "say": "4番にある線香やたき火の着火直後は、煙が出ていても、気体に炎が付いていない状態の例です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。揮発分が着火しない条件では煙として放出されます。",
+      "say": "5番は、燃料が分解する温度が、出てきた気体に火が付く温度より低い、という説明です。そのため、分解物は燃えきらず煙になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "煙が生じる条件を、固体表面の反応と、発生したガスの着火に分けて考えます。",
+      "say": "いぶり燃焼では、固体が熱で変化することと、出てきた気体に火が付くことを別々に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱分解は吸熱反応であるが，部分的な酸化反応と共存する条件では連続的に 進行する場合がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱分解温度が気相での揮発分の着火温度より低いため，多量の煙が生成する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -250,6 +250,33 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "炎が立たず、煙が出るまで",
+      "rows": [
+        [
+          "熱分解",
+          "燃料から気体になる成分が出る"
+        ],
+        [
+          "気体の着火",
+          "着火に必要な温度に届かない"
+        ],
+        [
+          "放出",
+          "分解物が煙として出る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

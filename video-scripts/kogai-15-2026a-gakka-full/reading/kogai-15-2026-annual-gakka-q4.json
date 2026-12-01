@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、5番。使用するろ布の空隙率は、織布のほうが不織布より大きい、という選択肢です。",
+      "say": "正解は5番。織布の方が不織布よりすき間の割合が大きい、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "バグフィルターでは、ろ布と、その表面にたまったダストの層が粒子を捕集します。不織布は繊維間のすき間が多く、織布よりも空隙率が大きくなります。",
+      "say": "5番は、織った布の方が空隙率が高いとしています。空隙率は、材料全体のうち、空気が入るすき間が占める割合です。繊維を織らずに重ねる不織布には、繊維どうしの間に広くすき間があり、この比較では不織布の方が空隙率が高くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。堆積層が過大になる前に払い落として運転します。",
+      "say": "1番は、布で粒を集め、たまった粉を落とす、という運転の繰り返しを説明しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ダスト層は空隙をもつ多孔質の層です。",
+      "say": "2番は、布の上にたまったダスト層も、多くのすき間を含むという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。気体はろ布と堆積層の双方を通過するため損失が加わります。",
+      "say": "3番は、圧力損失が布とダスト層の分を合わせた値になるという説明です。空気は両方を通るので、その両方で圧力が減ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ろ過速度を小さくすると粒子捕集に有利になります。",
+      "say": "4番は、見掛けのろ過速度が小さいほど粒が取れやすいという説明です。見掛けの速度は、空気の量を布の面積で割った値です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "ろ布自体の空隙と、ろ布の上に形成されるダストの層を区別します。",
+      "say": "バグフィルターには、布そのものと、布の上にたまった粉の層があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "バグフィルターの圧力損失は，ろ布自身とダスト層の圧力損失の和である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -262,6 +262,30 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "空気が通り抜ける2つの層",
+      "rows": [
+        [
+          "ろ布",
+          "繊維の構造で空隙率が変わる"
+        ],
+        [
+          "ダスト層",
+          "布の表面に粉がたまってできる"
+        ],
+        [
+          "圧力損失",
+          "両方の層の分を足す"
+        ]
+      ]
     }
   ]
 }
