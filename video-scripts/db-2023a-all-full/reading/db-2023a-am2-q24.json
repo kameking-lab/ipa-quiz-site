@@ -1,0 +1,261 @@
+{
+  "question_id": "db-2023a-am2-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "データ中心アプローチの特徴はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "クラス概念,多態,継承の特徴を生かして抽象化し,実体の関連を表現する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "対象システムの要求を、システムがもっている機能間のデータの流れに着目して捉える。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "対象世界の実体を並列に動作するプロセスとみなし、プロセスはデータを通信し合うものとしてモデル化する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "対象とする世界をシステムが扱うデータに着目して捉え、扱うデータを実体関連モデルで整理する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "データ中心アプローチの特徴はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-24-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。データ中心の設計。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データ中心アプローチの特徴はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。クラス概念、多態、継承の特徴を生かして抽象化し、実体の関連を表現する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-24-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。対象システムの要求を、システムがもっている機能間のデータの流れに着目して捉える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-24-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。対象世界の実体を並列に動作するプロセスとみなし、プロセスはデータを通信し合うものとしてモデル化する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-24-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。対象とする世界をシステムが扱うデータに着目して捉え、扱うデータを実体関連モデルで整理する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-24-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データ中心アプローチの特徴はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「対象とする世界をシステムが扱うデータに着目して捉え、扱うデータを実体関連モデルで整理する」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-24-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "業務システムには、顧客や商品など、処理が変わっても使い続けるデータがあります。その項目と関係から設計を始めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-24-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「クラス概念、多態、継承の特徴を生かして抽象化し、実体の関連を表現する」という内容でした。誤りです。クラス、多態、継承を中心にモデル化するのはオブジェクト指向アプローチです。データ中心アプローチは、業務が扱うデータの構造や関係を中心に対象を捉えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-24-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「対象システムの要求を、システムがもっている機能間のデータの流れに着目して捉える」という内容でした。誤りです。機能間を流れるデータに着目するのは、機能分割やデータフロー中心の分析です。データ中心アプローチは処理の流れよりも、持続して管理する実体や属性の構造を中心にします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-24-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「対象世界の実体を並列に動作するプロセスとみなし、プロセスはデータを通信し合うものとしてモデル化する」という内容でした。誤りです。並行して動くプロセスと通信として捉えるのは、プロセスの動作や連携を中心にしたモデルです。実体と関連からデータの構造を整理するアプローチの説明ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-24-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「対象とする世界をシステムが扱うデータに着目して捉え、扱うデータを実体関連モデルで整理する」という内容でした。正しいです。業務で扱うデータに着目し、実体、属性、実体間の関連を整理します。処理手順の変化とは区別してデータ構造を捉えるため、実体関連モデルによる分析と対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-24-14-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "対象のデータに着目し、実体とその関係を図などに整理するのがデータ中心の考え方です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "クラス概念,多態,継承の特徴を生かして抽象化し,実体の関連を表現する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "対象システムの要求を、システムがもっている機能間のデータの流れに着目して捉える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "対象世界の実体を並列に動作するプロセスとみなし、プロセスはデータを通信し合うものとしてモデル化する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "対象とする世界をシステムが扱うデータに着目して捉え、扱うデータを実体関連モデルで整理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-24-13-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-24-09-reason",
+        "am2-24-10-reason",
+        "am2-24-11-reason",
+        "am2-24-12-reason",
+        "am2-24-13-reason",
+        "am2-24-14-summary"
+      ],
+      "kind": "steps",
+      "title": "データ中心の設計",
+      "rows": [
+        [
+          "実体",
+          "顧客・注文などの対象を整理"
+        ],
+        [
+          "関連",
+          "実体同士の関係を表す"
+        ]
+      ]
+    }
+  ]
+}

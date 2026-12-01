@@ -1,0 +1,255 @@
+{
+  "question_id": "dekyo-digital2-2025-round1-kiso-q3-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364923751aa.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364a0adc803.pdf"
+  },
+  "original": {
+    "prompt": "図1、図2及び図3に示すベン図において、A、B及びCが、それぞれの円の内部を表すとき、図1、図2及び図3の斜線部分を示すそれぞれの論理式の論理積は、(ア)と表すことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "¬A・B・C"
+      },
+      {
+        "label_official": "2",
+        "text": "A・B＋B・C"
+      },
+      {
+        "label_official": "3",
+        "text": "A・¬B・C＋¬A・B・C"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "3つの図で共通して斜線がある部分は、どの論理式ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ベン図の論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1、図2及び図3に示すベン図において、エー、ビー及びシーが、それぞれの円の内部を表すとき、図1、図2及び図3の斜線部分を示すそれぞれの論理式の論理積は、空欄アと表すことができる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1は3つの円のうち、2つ以上が重なるところです。図2は、エーだけ、ビーだけ、エーとシーだけ、ビーとシーだけの範囲です。図3は、エーだけ、シーだけ、エーとビーだけ、ビーとシーだけ、3つ全部の範囲です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。反転したエーと、ビーと、シーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとビーの論理積と、ビーとシーの論理積の論理和。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーと反転したビーとシーの論理積と、反転したエーとビーとシーの論理積を、論理和でつないだもの。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3つの図で共通して斜線がある部分は、どの論理式ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「反転したエーと、ビーと、シーの論理積」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「反転したエーと、ビーと、シーの論理積」という内容でした。論理積は、全部の条件を満たす範囲です。図1と図2に共通するのは、エーとシーだけの重なりと、ビーとシーだけの重なりです。そこに図3の条件も加えると、ビーとシーだけが残ります。これは、エーの外にあってビーとシーの内にある部分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10.11",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "3枚の斜線の、すべてに含まれる範囲を残します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "¬A・B・C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A・B＋B・C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A・¬B・C＋¬A・B・C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10.10",
+        "10.11"
+      ],
+      "kind": "steps",
+      "title": "ベン図の論理積",
+      "rows": [
+        [
+          "図1と図2の共通",
+          "AとCだけ、またはBとCだけ"
+        ],
+        [
+          "図3も共通",
+          "BとCだけ"
+        ],
+        [
+          "論理式",
+          "¬A・B・C"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q10-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

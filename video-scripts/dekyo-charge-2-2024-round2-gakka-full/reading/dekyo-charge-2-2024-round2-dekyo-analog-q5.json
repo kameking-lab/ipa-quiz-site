@@ -1,0 +1,194 @@
+{
+  "question_id": "dekyo-charge-2-2024-round2-dekyo-analog-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674654dcefe8f.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files248267465646c961f.pdf"
+  },
+  "original": {
+    "prompt": "真性半導体に不純物が加わると、結晶中において共有結合を行う電子に過不足が生じてキャリアが生成されることにより、［ア］が増大する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "導電率"
+      },
+      {
+        "label_official": "2",
+        "text": "抵抗率"
+      },
+      {
+        "label_official": "3",
+        "text": "禁制帯幅"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "真性半導体に不純物を加えると、何が増大しますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "05.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。半導体に加える不純物。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "真性半導体に不純物が加わると、結晶中において共有結合を行う電子に過不足が生じてキャリアが生成されることにより、空欄アが増大する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。導電率。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。抵抗率。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。禁制帯幅。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "05.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "真性半導体に不純物を加えると、何が増大しますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05.07",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「導電率」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05.08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「導電率」という内容でした。電荷を運ぶ電子や正孔をキャリアと呼びます。不純物を加えると、電子が余るか、正孔ができます。動けるキャリアが増えると電流が流れやすくなります。その流れやすさを示す量が導電率です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05.09",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "不純物を加えることで、電荷を運ぶ粒子が増えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "導電率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "05.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "抵抗率",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "05.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "禁制帯幅",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "05.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "05.08",
+        "05.09"
+      ],
+      "kind": "steps",
+      "title": "半導体に加える不純物",
+      "rows": [
+        [
+          "不純物を添加",
+          "電子や正孔を作る"
+        ],
+        [
+          "キャリアが増加",
+          "導電率が増大"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "question_id": "dekyo-charge-5-2024-round2-dekyo-general-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674655c45db55.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files24826746572bd74c3.pdf"
+  },
+  "original": {
+    "prompt": "SIPサーバの構成要素のうち、ユーザエージェントクライアント(UAC)からのメッセージを再転送する必要がある場合に、その転送先を通知する機能を持つものは［イ］サーバといわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "プロキシ"
+      },
+      {
+        "label_official": "2",
+        "text": "リダイレクト"
+      },
+      {
+        "label_official": "3",
+        "text": "ロケーション"
+      },
+      {
+        "label_official": "4",
+        "text": "DHCP"
+      },
+      {
+        "label_official": "5",
+        "text": "ファイル"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "呼制御での転送先について、空欄イに入るものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。呼制御での転送先。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "29.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスアイピーサーバの構成要素のうち、ユーザエージェントクライアント、ユーエーシー、からのメッセージを再転送する必要がある場合に、その転送先を通知する機能を持つものは空欄イサーバといわれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "29.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。プロキシ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "29.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。リダイレクト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "29.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ロケーション。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "29.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーエイチシーピー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "29.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ファイル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "29.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "呼制御での転送先について、空欄イに入るものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "29.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「リダイレクト」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "29.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「リダイレクト」という内容でした。リダイレクトサーバは次に送るべきユーアールアイをユーエーシーへ通知し、ユーエーシーがその宛先にメッセージを送る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "29.11",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "リダイレクトサーバは次に送るべきユーアールアイをユーエーシーへ通知し、ユーエーシーがその宛先にメッセージを送る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "プロキシ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "29.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "リダイレクト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "29.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ロケーション",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "29.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "DHCP",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "29.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ファイル",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "29.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "29.10",
+        "29.11"
+      ],
+      "kind": "term_list",
+      "title": "呼制御での転送先",
+      "rows": [
+        [
+          "判断する点",
+          "リダイレクトサーバは次に送るべきURIをUACへ通知し、UACがその宛先にメッセージを送る"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SIP",
+      "meaning": "記号、単位または略称",
+      "reading": "エスアイピー"
+    },
+    {
+      "literal": "UAC",
+      "meaning": "記号、単位または略称",
+      "reading": "ユーエーシー"
+    },
+    {
+      "literal": "DHCP",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエイチシーピー"
+    }
+  ]
+}

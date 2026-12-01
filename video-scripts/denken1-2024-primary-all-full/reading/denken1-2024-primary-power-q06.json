@@ -1,0 +1,1276 @@
+{
+  "question_id": "denken1-2024-primary-power-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_first_q02.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_first_a01.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は，電力系統の潮流計算に関する記述である。文中の□に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "電力系統の構成を，変圧器や送電線などの電力輸送設備を表す「ブランチ」と，発電機や負荷端子などの母線を表す「ノード」の組み合わせにより表すことを考える。図の電力系統において，全ての変数は共通の基準値による単位法表現とする。ノード i（i = 1，2，3）の電圧を V̇_i，ノード i-j（j = 1，2，3）間のブランチのアドミタンスを ẏ_ij = g_ij − j b_ij とし，ブランチの対地アドミタンスは無視できる場合，ノード i に注入される電流 İ_i は次式で表される。",
+      "[İ_1，İ_2，İ_3]ᵀ = Ẏ [V̇_1，V̇_2，V̇_3]ᵀ",
+      "Ẏ = [[Ẏ_11，Ẏ_12，Ẏ_13]， [Ẏ_21，Ẏ_22，Ẏ_23]， [Ẏ_31，Ẏ_32，Ẏ_33]]",
+      "ここで，アドミタンス行列 Ẏ は ẏ_ij を用いると 空欄1 により表される。",
+      "また，ノード i-j 間の電圧の位相差 δ_ij を δ_ij = δ_i − δ_j，アドミタンス Ẏ_ij = Y_ij ∠θ_ij を Ẏ の i 行目 j 列目の成分とすると，ノード i に注入される有効電力 P_i と無効電力 Q_i は，遅れの無効電力を正と定義すると 空欄2 と定式化でき，これを電力方程式と呼ぶ。ブランチの抵抗成分を無視できる場合，θ_12 = θ_23 = 空欄3 となる。さらに，sin δ_12 = δ_12，sin δ_23 = δ_23，V_1 = V_2 = V_3 = 1.0 の近似がそれぞれ成立する場合，P_2 の近似式は 空欄4 と表すことができる。",
+      "ノードの種別に応じた拘束条件の下で電力方程式を解くことを，一般に潮流計算と呼ぶ。(5) 機能を有する発電機が接続するノードでは，有効電力出力並びに 空欄6 の目標値を拘束条件として与える。負荷の接続するノードでは，負荷の有効電力と無効電力が拘束条件となる。また，スラックノードは解析対象の電力系統全体での 空欄7 を補償する役割を担う。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "[[ẏ_12，−ẏ_12，0]， [−ẏ_12，ẏ_12 + ẏ_23，−ẏ_23]， [0，−ẏ_23，ẏ_23]]"
+      },
+      {
+        "label_official": "ロ",
+        "text": "[[−ẏ_12，ẏ_12，0]， [ẏ_12，−ẏ_12 − ẏ_23，ẏ_23]， [0，ẏ_23，−ẏ_23]]"
+      },
+      {
+        "label_official": "ハ",
+        "text": "[[ẏ_12，ẏ_12，0]， [ẏ_12，ẏ_12 + ẏ_23，ẏ_23]， [0，ẏ_23，ẏ_23]]"
+      },
+      {
+        "label_official": "ニ",
+        "text": "P_i = ∑ Y_ij V_i V_j sin(δ_ij − θ_ij)，Q_i = ∑ Y_ij V_i V_j cos(δ_ij − θ_ij)（j = 1〜3）"
+      },
+      {
+        "label_official": "ホ",
+        "text": "P_i = ∑ Y_ij V_i V_j cos(δ_ij − θ_ij)，Q_i = ∑ Y_ij V_i V_j sin(δ_ij − θ_ij)（j = 1〜3）"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "P_i = ∑ Y_ij V_i V_j sin(δ_ij + θ_ij)，Q_i = ∑ Y_ij V_i V_j cos(δ_ij + θ_ij)（j = 1〜3）"
+      },
+      {
+        "label_official": "ト",
+        "text": "LFC"
+      },
+      {
+        "label_official": "チ",
+        "text": "0"
+      },
+      {
+        "label_official": "リ",
+        "text": "−b_12 δ_21 − b_23 δ_23"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "ノード電圧の位相"
+      },
+      {
+        "label_official": "ル",
+        "text": "π / 2"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "電圧降下"
+      },
+      {
+        "label_official": "ワ",
+        "text": "GOV"
+      },
+      {
+        "label_official": "カ",
+        "text": "b_12 δ_21 + b_23 δ_23"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "−π / 2"
+      },
+      {
+        "label_official": "タ",
+        "text": "送電損失"
+      },
+      {
+        "label_official": "レ",
+        "text": "無効電力出力"
+      },
+      {
+        "label_official": "ソ",
+        "text": "AVR"
+      },
+      {
+        "label_official": "ツ",
+        "text": "ノード電圧の大きさ"
+      }
+    ],
+    "answer_official_label": {
+      "1": "イ",
+      "2": "ホ",
+      "3": "ル",
+      "4": "カ",
+      "5": "ソ",
+      "6": "ツ",
+      "7": "タ"
+    }
+  },
+  "ask": {
+    "text": "電力系統のアドミタンス行列と潮流計算について、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。電力系統のアドミタンス行列と潮流計算。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ]
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、電力系統の潮流計算に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "電力系統の構成を、変圧器や送電線などの電力輸送設備を表す「ブランチ」と、発電機や負荷端子などの母線を表す「ノード」の組み合わせにより表すことを考える。図の電力系統において、全ての変数は共通の基準値による単位法表現とする。ノードアイ、かっこ、アイ、イコール、1、2、3、かっこ閉じ、の電圧をブイの上に点の添字アイ、ノードアイ、ひく、ジェー、かっこ、ジェー、イコール、1、2、3、かっこ閉じ、間のブランチのアドミタンスをワイの上に点の添字アイジェー、イコール、ジーの添字アイジェー、ひく、ジェービーの添字アイジェーとし、ブランチの対地アドミタンスは無視できる場合、ノードアイに注入される電流アイの上に点の添字アイは次式で表される。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "かっこ、アイの上に点の添字1、アイの上に点の添字2、アイの上に点の添字3、かっこ閉じᵀ、イコール、ワイの上に点、かっこ、ブイの上に点の添字1、ブイの上に点の添字2、ブイの上に点の添字3、かっこ閉じ、ᵀ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ワイの上に点、イコール、かっこ、かっこ、ワイの上に点の添字11、ワイの上に点の添字12、ワイの上に点の添字13、かっこ閉じ、かっこ、ワイの上に点の添字21、ワイの上に点の添字22、ワイの上に点の添字23、かっこ閉じ、かっこ、ワイの上に点の添字31、ワイの上に点の添字32、ワイの上に点の添字33、かっこ閉じ、かっこ閉じ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ここで、アドミタンス行列ワイの上に点はワイの上に点の添字アイジェーを用いると空欄1により表される。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "また、ノードアイ、ひく、ジェー間の電圧の位相差デルタの添字アイジェーをデルタの添字アイジェー、イコール、デルタの添字アイ、ひく、デルタの添字ジェー、アドミタンスワイの上に点の添字アイジェー、イコール、ワイの添字アイジェー、位相角、シータの添字アイジェーをワイの上に点のアイ行目ジェー列目の成分とすると、ノードアイに注入される有効電力ピーの添字アイと無効電力キューの添字アイは、遅れの無効電力を正と定義すると空欄2と定式化でき、これを電力方程式と呼ぶ。ブランチの抵抗成分を無視できる場合、シータの添字12、イコール、シータの添字23、イコール、空欄3となる。さらに、サインデルタの添字12、イコール、デルタの添字12、サインデルタの添字23、イコール、デルタの添字23、ブイの添字1、イコール、ブイの添字2、イコール、ブイの添字3、イコール、1.0の近似がそれぞれ成立する場合、ピーの添字2の近似式は空欄4と表すことができる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ノードの種別に応じた拘束条件の下で電力方程式を解くことを、一般に潮流計算と呼ぶ。かっこ、5、かっこ閉じ機能を有する発電機が接続するノードでは、有効電力出力並びに空欄6の目標値を拘束条件として与える。負荷の接続するノードでは、負荷の有効電力と無効電力が拘束条件となる。また、スラックノードは解析対象の電力系統全体での空欄7を補償する役割を担う。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_overview-10",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "三つのノードを1、2、3の順に接続する。ブランチは1、2と2、3の二つで、電流の正方向は各ノードへの注入方向。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ]
+    },
+    {
+      "id": "choice-11",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。かっこ、かっこ、ワイの上に点の添字12、ひく、ワイの上に点の添字12、0、かっこ閉じ、かっこ、マイナスワイの上に点の添字12、ワイの上に点の添字12、たす、ワイの上に点の添字23、ひく、ワイの上に点の添字23、かっこ閉じ、かっこ、0、ひく、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、かっこ閉じ。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-12",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。かっこ、かっこ、マイナスワイの上に点の添字12、ワイの上に点の添字12、0、かっこ閉じ、かっこ、ワイの上に点の添字12、ひく、ワイの上に点の添字12、ひく、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、かっこ、0、ワイの上に点の添字23、ひく、ワイの上に点の添字23、かっこ閉じ、かっこ閉じ。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。かっこ、かっこ、ワイの上に点の添字12、ワイの上に点の添字12、0、かっこ閉じ、かっこ、ワイの上に点の添字12、ワイの上に点の添字12、たす、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、かっこ、0、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、かっこ閉じ。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ピーの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、キューの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、かっこ、ジェー、イコール、1、かっこ閉じ、から3かっこ閉じ。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。ピーの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、キューの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、かっこ、ジェー、イコール、1、かっこ閉じ、から3かっこ閉じ。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。ピーの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、たす、シータの添字アイジェー、かっこ閉じ、キューの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、たす、シータの添字アイジェー、かっこ閉じ、かっこ、ジェー、イコール、1、かっこ閉じ、から3かっこ閉じ。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。エルエフシー。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。0。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。マイナスビーの添字12デルタの添字21、ひく、ビーの添字23デルタの添字23。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。ノード電圧の位相。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-21",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。分子が、パイ、分母が、2、の分数。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-22",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。電圧降下。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-23",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。ジーオーブイ。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-24",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。ビーの添字12デルタの添字21、たす、ビーの添字23デルタの添字23。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-25",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。分子が、マイナスパイ、分母が、2、の分数。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-26",
+      "role": "choice",
+      "source_ref": "choices[タ]",
+      "say": "タ。送電損失。",
+      "choice_label": "タ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-27",
+      "role": "choice",
+      "source_ref": "choices[レ]",
+      "say": "レ。無効電力出力。",
+      "choice_label": "レ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-28",
+      "role": "choice",
+      "source_ref": "choices[ソ]",
+      "say": "ソ。エーブイアール。",
+      "choice_label": "ソ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-29",
+      "role": "choice",
+      "source_ref": "choices[ツ]",
+      "say": "ツ。ノード電圧の大きさ。",
+      "choice_label": "ツ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-30",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電力系統のアドミタンス行列と潮流計算について、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-31",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "空欄1の正解はイです。かっこ、かっこ、ワイの上に点の添字12、ひく、ワイの上に点の添字12、0、かっこ閉じ、かっこ、マイナスワイの上に点の添字12、ワイの上に点の添字12、たす、ワイの上に点の添字23、ひく、ワイの上に点の添字23、かっこ閉じ、かっこ、0、ひく、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、かっこ閉じです。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-32",
+      "role": "reveal",
+      "source_ref": "choices[ホ]",
+      "say": "空欄2の正解はホです。ピーの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、キューの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、かっこ、ジェー、イコール、1、かっこ閉じ、から3かっこ閉じです。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-33",
+      "role": "reveal",
+      "source_ref": "choices[ル]",
+      "say": "空欄3の正解はルです。分子が、パイ、分母が、2、の分数です。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-34",
+      "role": "reveal",
+      "source_ref": "choices[カ]",
+      "say": "空欄4の正解はカです。ビーの添字12デルタの添字21、たす、ビーの添字23デルタの添字23です。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-35",
+      "role": "reveal",
+      "source_ref": "choices[ソ]",
+      "say": "空欄5の正解はソです。エーブイアールです。",
+      "choice_label": "ソ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reveal-36",
+      "role": "reveal",
+      "source_ref": "choices[ツ]",
+      "say": "空欄6の正解はツです。ノード電圧の大きさです。",
+      "choice_label": "ツ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 6
+    },
+    {
+      "id": "reveal-37",
+      "role": "reveal",
+      "source_ref": "choices[タ]",
+      "say": "空欄7の正解はタです。送電損失です。",
+      "choice_label": "タ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 7
+    },
+    {
+      "id": "reason-38",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "空欄1のイは、「かっこ、かっこ、ワイの上に点の添字12、ひく、ワイの上に点の添字12、0、かっこ閉じ、かっこ、マイナスワイの上に点の添字12、ワイの上に点の添字12、たす、ワイの上に点の添字23、ひく、ワイの上に点の添字23、かっこ閉じ、かっこ、0、ひく、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、かっこ閉じ」という内容でした。各ブランチの電流を、着目するノードと相手ノードとの電圧差に比例する量として足す。アイの上に点の添字2、イコール、ワイの上に点の添字12、かっこ、ブイの上に点の添字2、ひく、ブイの上に点の添字1、かっこ閉じ、たす、ワイの上に点の添字23、かっこ、ブイの上に点の添字2、ひく、ブイの上に点の添字3、かっこ閉じ。対角には接続するアドミタンスの和、非対角には接続するブランチのアドミタンスに負号を付けて置く。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-39",
+      "role": "reason",
+      "source_ref": "choices[ホ]",
+      "say": "空欄2のホは、「ピーの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、キューの添字アイ、イコール、∑ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、かっこ、ジェー、イコール、1、かっこ閉じ、から3かっこ閉じ」という内容でした。遅れ無効電力を正とする複素電力を、電圧と電流の複素共役の積で作る。エスの添字アイ、イコール、ブイの上に点の添字アイアイの上に点の添字アイ、かける。アイの上に点の添字アイ、イコール、∑ワイの上に点の添字アイジェーブイの上に点の添字ジェーを代入すると各項の位相はデルタの添字アイ、ひく、デルタの添字ジェー、ひく、シータの添字アイジェー。実部が有効電力、虚部が無効電力となる。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-40",
+      "role": "reason",
+      "source_ref": "choices[ル]",
+      "say": "空欄3のルは、「分子が、パイ、分母が、2、の分数」という内容でした。求める偏角は、ブランチのアドミタンス自体ではなく行列の非対角成分の偏角である。抵抗を無視するとワイの上に点の添字アイジェー、イコール、マイナスジェービーの添字アイジェー。非対角成分ワイの上に点の添字アイジェー、イコール、マイナスワイの上に点の添字アイジェー、イコール、プラスジェービーの添字アイジェーなので、誘導性ブランチでは偏角が分子が、パイ、分母が、2、の分数となる。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-41",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "空欄4のカは、「ビーの添字12デルタの添字21、たす、ビーの添字23デルタの添字23」という内容でした。ノード2の有効電力には、接続するノード1と3への枝の寄与が入る。対角項の実部は抵抗を無視するとゼロ。コサイン、かっこ、デルタの添字2ジェー、ひく、分子が、パイ、分母が、2、の分数、かっこ閉じ、イコール、サインデルタの添字2ジェーを使うと、ピーの添字2、およそ、ビーの添字12デルタの添字21、たす、ビーの添字23デルタの添字23。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-42",
+      "role": "reason",
+      "source_ref": "choices[ソ]",
+      "say": "空欄5のソは、「エーブイアール」という内容でした。発電機の励磁を自動調整し、端子電圧を目標に保つ機能を選ぶ。エーブイアールは自動電圧調整器。電圧の偏差に応じて界磁を調整するため、発電機ノードの電圧の大きさを指定できる。",
+      "choice_label": "ソ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-43",
+      "role": "reason",
+      "source_ref": "choices[ツ]",
+      "say": "空欄6のツは、「ノード電圧の大きさ」という内容でした。発電機ノードをピーブイノードとして扱うとき、指定するのはピーとブイである。有効電力ピーとノード電圧の大きさブイを与え、無効電力キューと電圧位相を計算する。ブイは電圧位相を指さない。",
+      "choice_label": "ツ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 6
+    },
+    {
+      "id": "reason-44",
+      "role": "reason",
+      "source_ref": "choices[タ]",
+      "say": "空欄7のタは、「送電損失」という内容でした。計算前には、系統でどれだけ有効電力が失われるかが確定していない。スラックノードに電圧の大きさと基準位相を与え、その有効電力を未知量にすることで、負荷と送電損失に対する発電電力の収支を合わせる。",
+      "choice_label": "タ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 7
+    },
+    {
+      "id": "summary-45",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計算前には、系統でどれだけ有効電力が失われるかが確定していない。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "[[ẏ_12，−ẏ_12，0]， [−ẏ_12，ẏ_12 + ẏ_23，−ẏ_23]， [0，−ẏ_23，ẏ_23]]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "[[−ẏ_12，ẏ_12，0]， [ẏ_12，−ẏ_12 − ẏ_23，ẏ_23]， [0，ẏ_23，−ẏ_23]]",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "[[ẏ_12，ẏ_12，0]， [ẏ_12，ẏ_12 + ẏ_23，ẏ_23]， [0，ẏ_23，ẏ_23]]",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "P_i = ∑ Y_ij V_i V_j sin(δ_ij − θ_ij)，Q_i = ∑ Y_ij V_i V_j cos(δ_ij − θ_ij)（j = 1〜3）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "correct",
+      "judgement_span": "P_i = ∑ Y_ij V_i V_j cos(δ_ij − θ_ij)，Q_i = ∑ Y_ij V_i V_j sin(δ_ij − θ_ij)（j = 1〜3）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-39"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "incorrect",
+      "judgement_span": "P_i = ∑ Y_ij V_i V_j sin(δ_ij + θ_ij)，Q_i = ∑ Y_ij V_i V_j cos(δ_ij + θ_ij)（j = 1〜3）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "incorrect",
+      "judgement_span": "LFC",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "incorrect",
+      "judgement_span": "−b_12 δ_21 − b_23 δ_23",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "ノード電圧の位相",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "correct",
+      "judgement_span": "π / 2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-40"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "incorrect",
+      "judgement_span": "電圧降下",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "incorrect",
+      "judgement_span": "GOV",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "correct",
+      "judgement_span": "b_12 δ_21 + b_23 δ_23",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-41"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "−π / 2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "タ",
+      "verdict": "correct",
+      "judgement_span": "送電損失",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-44"
+    },
+    {
+      "choice_label": "レ",
+      "verdict": "incorrect",
+      "judgement_span": "無効電力出力",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ソ",
+      "verdict": "correct",
+      "judgement_span": "AVR",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-42"
+    },
+    {
+      "choice_label": "ツ",
+      "verdict": "correct",
+      "judgement_span": "ノード電圧の大きさ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-43"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-38",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "9"
+      ],
+      "kind": "term_list",
+      "title": "電力系統のアドミタンス行列と潮流計算",
+      "rows": [
+        [
+          "答え",
+          "[[ẏ_12，−ẏ_12，0]， [−ẏ_12，ẏ_12 + ẏ_23，−ẏ_23]， [0，−ẏ_23，ẏ_23]]"
+        ],
+        [
+          "根拠",
+          "各ブランチの電流を、着目するノードと相手ノードとの電圧差に比例する量として足す"
+        ],
+        [
+          "答え",
+          "P_i = ∑ Y_ij V_i V_j cos(δ_ij − θ_ij)，Q_i = ∑ Y_ij V_i V_j sin(δ_ij − θ_ij)（j = 1〜3）"
+        ],
+        [
+          "根拠",
+          "遅れ無効電力を正とする複素電力を、電圧と電流の複素共役の積で作る"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-40",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "4",
+        "1"
+      ],
+      "kind": "term_list",
+      "title": "電力系統のアドミタンス行列と潮流計算",
+      "rows": [
+        [
+          "答え",
+          "π / 2"
+        ],
+        [
+          "根拠",
+          "求める偏角は、ブランチのアドミタンス自体ではなく行列の非対角成分の偏角である"
+        ],
+        [
+          "答え",
+          "b_12 δ_21 + b_23 δ_23"
+        ],
+        [
+          "根拠",
+          "ノード2の有効電力には、接続するノード1と3への枝の寄与が入る"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-42",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "4",
+        "3"
+      ],
+      "kind": "term_list",
+      "title": "電力系統のアドミタンス行列と潮流計算",
+      "rows": [
+        [
+          "答え",
+          "AVR"
+        ],
+        [
+          "根拠",
+          "発電機の励磁を自動調整し、端子電圧を目標に保つ機能を選ぶ"
+        ],
+        [
+          "答え",
+          "ノード電圧の大きさ"
+        ],
+        [
+          "根拠",
+          "発電機ノードを PV ノードとして扱うとき、指定するのは P と V である"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-44"
+      ],
+      "kind": "term_list",
+      "title": "空欄7の考え方",
+      "rows": [
+        [
+          "答え",
+          "送電損失"
+        ],
+        [
+          "根拠",
+          "計算前には、系統でどれだけ有効電力が失われるかが確定していない"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "i(i = 1,2,3)",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ、かっこ、アイ、イコール、1、2、3、かっこ閉じ、"
+    },
+    {
+      "literal": "V̇_i,",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの上に点の添字アイ、"
+    },
+    {
+      "literal": "i-j(j = 1,2,3)",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ、ひく、ジェー、かっこ、ジェー、イコール、1、2、3、かっこ閉じ、"
+    },
+    {
+      "literal": "ẏ_ij = g_ij − j b_ij",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点の添字アイジェー、イコール、ジーの添字アイジェー、ひく、ジェービーの添字アイジェー"
+    },
+    {
+      "literal": "i",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ"
+    },
+    {
+      "literal": "İ_i",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの上に点の添字アイ"
+    },
+    {
+      "literal": "[İ_1,İ_2,İ_3]",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、アイの上に点の添字1、アイの上に点の添字2、アイの上に点の添字3、かっこ閉じ"
+    },
+    {
+      "literal": "= Ẏ [V̇_1,V̇_2,V̇_3]",
+      "meaning": "数式、略語または変数",
+      "reading": "、イコール、ワイの上に点、かっこ、ブイの上に点の添字1、ブイの上に点の添字2、ブイの上に点の添字3、かっこ閉じ、"
+    },
+    {
+      "literal": "Ẏ = [[Ẏ_11,Ẏ_12,Ẏ_13], [Ẏ_21,Ẏ_22,Ẏ_23], [Ẏ_31,Ẏ_32,Ẏ_33]]",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点、イコール、かっこ、、かっこ、ワイの上に点の添字11、ワイの上に点の添字12、ワイの上に点の添字13、かっこ閉じ、、、かっこ、ワイの上に点の添字21、ワイの上に点の添字22、ワイの上に点の添字23、かっこ閉じ、、、かっこ、ワイの上に点の添字31、ワイの上に点の添字32、ワイの上に点の添字33、かっこ閉じ、、かっこ閉じ"
+    },
+    {
+      "literal": "Ẏ",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点"
+    },
+    {
+      "literal": "ẏ_ij",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点の添字アイジェー"
+    },
+    {
+      "literal": "i-j",
+      "meaning": "数式、略語または変数",
+      "reading": "アイ、ひく、ジェー"
+    },
+    {
+      "literal": "δ_ij",
+      "meaning": "数式、略語または変数",
+      "reading": "デルタの添字アイジェー"
+    },
+    {
+      "literal": "δ_ij = δ_i − δ_j,",
+      "meaning": "数式、略語または変数",
+      "reading": "デルタの添字アイジェー、イコール、デルタの添字アイ、ひく、デルタの添字ジェー、"
+    },
+    {
+      "literal": "Ẏ_ij = Y_ij ∠θ_ij",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点の添字アイジェー、イコール、ワイの添字アイジェー、位相角、シータの添字アイジェー"
+    },
+    {
+      "literal": "j",
+      "meaning": "数式、略語または変数",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "P_i",
+      "meaning": "数式、略語または変数",
+      "reading": "ピーの添字アイ"
+    },
+    {
+      "literal": "Q_i",
+      "meaning": "数式、略語または変数",
+      "reading": "キューの添字アイ"
+    },
+    {
+      "literal": ",θ_12 = θ_23 =",
+      "meaning": "数式、略語または変数",
+      "reading": "、シータの添字12、イコール、シータの添字23、イコール、"
+    },
+    {
+      "literal": ",sin δ_12 = δ_12,sin δ_23 = δ_23,V_1 = V_2 = V_3 = 1.0",
+      "meaning": "数式、略語または変数",
+      "reading": "、サインデルタの添字12、イコール、デルタの添字12、サインデルタの添字23、イコール、デルタの添字23、ブイの添字1、イコール、ブイの添字2、イコール、ブイの添字3、イコール、1.0"
+    },
+    {
+      "literal": ",P_2",
+      "meaning": "数式、略語または変数",
+      "reading": "、ピーの添字2"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、5、かっこ閉じ"
+    },
+    {
+      "literal": "[[ẏ_12,−ẏ_12,0], [−ẏ_12,ẏ_12 + ẏ_23,−ẏ_23], [0,−ẏ_23,ẏ_23]]",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、、かっこ、ワイの上に点の添字12、、ひく、ワイの上に点の添字12、0、かっこ閉じ、、、かっこ、マイナスワイの上に点の添字12、ワイの上に点の添字12、たす、ワイの上に点の添字23、、ひく、ワイの上に点の添字23、かっこ閉じ、、、かっこ、0、、ひく、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、、かっこ閉じ"
+    },
+    {
+      "literal": "[[−ẏ_12,ẏ_12,0], [ẏ_12,−ẏ_12 − ẏ_23,ẏ_23], [0,ẏ_23,−ẏ_23]]",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、、かっこ、マイナスワイの上に点の添字12、ワイの上に点の添字12、0、かっこ閉じ、、、かっこ、ワイの上に点の添字12、、ひく、ワイの上に点の添字12、ひく、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、、、かっこ、0、ワイの上に点の添字23、、ひく、ワイの上に点の添字23、かっこ閉じ、、かっこ閉じ"
+    },
+    {
+      "literal": "[[ẏ_12,ẏ_12,0], [ẏ_12,ẏ_12 + ẏ_23,ẏ_23], [0,ẏ_23,ẏ_23]]",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、、かっこ、ワイの上に点の添字12、ワイの上に点の添字12、0、かっこ閉じ、、、かっこ、ワイの上に点の添字12、ワイの上に点の添字12、たす、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、、、かっこ、0、ワイの上に点の添字23、ワイの上に点の添字23、かっこ閉じ、、かっこ閉じ"
+    },
+    {
+      "literal": "P_i =",
+      "meaning": "数式、略語または変数",
+      "reading": "ピーの添字アイ、イコール、"
+    },
+    {
+      "literal": "Y_ij V_i V_j sin(δ_ij − θ_ij),Q_i =",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、、キューの添字アイ、イコール、"
+    },
+    {
+      "literal": "Y_ij V_i V_j cos(δ_ij − θ_ij)(j = 1",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、、かっこ、ジェー、イコール、1、かっこ閉じ、"
+    },
+    {
+      "literal": "3)",
+      "meaning": "数式、略語または変数",
+      "reading": "3かっこ閉じ"
+    },
+    {
+      "literal": "Y_ij V_i V_j cos(δ_ij − θ_ij),Q_i =",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、、キューの添字アイ、イコール、"
+    },
+    {
+      "literal": "Y_ij V_i V_j sin(δ_ij − θ_ij)(j = 1",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、ひく、シータの添字アイジェー、かっこ閉じ、、かっこ、ジェー、イコール、1、かっこ閉じ、"
+    },
+    {
+      "literal": "Y_ij V_i V_j sin(δ_ij + θ_ij),Q_i =",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの添字アイジェーブイの添字アイブイの添字ジェーサイン、かっこ、デルタの添字アイジェー、たす、シータの添字アイジェー、かっこ閉じ、、キューの添字アイ、イコール、"
+    },
+    {
+      "literal": "Y_ij V_i V_j cos(δ_ij + θ_ij)(j = 1",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの添字アイジェーブイの添字アイブイの添字ジェーコサイン、かっこ、デルタの添字アイジェー、たす、シータの添字アイジェー、かっこ閉じ、、かっこ、ジェー、イコール、1、かっこ閉じ、"
+    },
+    {
+      "literal": "LFC",
+      "meaning": "数式、略語または変数",
+      "reading": "エルエフシー"
+    },
+    {
+      "literal": "−b_12 δ_21 − b_23 δ_23",
+      "meaning": "数式、略語または変数",
+      "reading": "マイナスビーの添字12デルタの添字21、ひく、ビーの添字23デルタの添字23"
+    },
+    {
+      "literal": "π / 2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、パイ、分母が、2、の分数"
+    },
+    {
+      "literal": "GOV",
+      "meaning": "数式、略語または変数",
+      "reading": "ジーオーブイ"
+    },
+    {
+      "literal": "b_12 δ_21 + b_23 δ_23",
+      "meaning": "数式、略語または変数",
+      "reading": "ビーの添字12デルタの添字21、たす、ビーの添字23デルタの添字23"
+    },
+    {
+      "literal": "−π / 2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、マイナスパイ、分母が、2、の分数"
+    },
+    {
+      "literal": "AVR",
+      "meaning": "数式、略語または変数",
+      "reading": "エーブイアール"
+    },
+    {
+      "literal": "İ_2 = ẏ_12(V̇_2 − V̇_1) + ẏ_23(V̇_2 − V̇_3)",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの上に点の添字2、イコール、ワイの上に点の添字12、かっこ、ブイの上に点の添字2、ひく、ブイの上に点の添字1、かっこ閉じ、、たす、ワイの上に点の添字23、かっこ、ブイの上に点の添字2、ひく、ブイの上に点の添字3、かっこ閉じ、"
+    },
+    {
+      "literal": "S_i = V̇_i İ_i*",
+      "meaning": "数式、略語または変数",
+      "reading": "エスの添字アイ、イコール、ブイの上に点の添字アイアイの上に点の添字アイ、かける、"
+    },
+    {
+      "literal": "İ_i =",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの上に点の添字アイ、イコール、"
+    },
+    {
+      "literal": "Ẏ_ij V̇_j",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点の添字アイジェーブイの上に点の添字ジェー"
+    },
+    {
+      "literal": "δ_i − δ_j − θ_ij",
+      "meaning": "数式、略語または変数",
+      "reading": "デルタの添字アイ、ひく、デルタの添字ジェー、ひく、シータの添字アイジェー"
+    },
+    {
+      "literal": "ẏ_ij = −j b_ij",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点の添字アイジェー、イコール、マイナスジェービーの添字アイジェー"
+    },
+    {
+      "literal": "Ẏ_ij = −ẏ_ij = +j b_ij",
+      "meaning": "数式、略語または変数",
+      "reading": "ワイの上に点の添字アイジェー、イコール、マイナスワイの上に点の添字アイジェー、イコール、プラスジェービーの添字アイジェー"
+    },
+    {
+      "literal": "π/2",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、パイ、分母が、2、の分数"
+    },
+    {
+      "literal": "cos(δ_2j − π/2) = sin δ_2j",
+      "meaning": "数式、略語または変数",
+      "reading": "コサイン、かっこ、デルタの添字2ジェー、ひく、分子が、パイ、分母が、2、の分数、かっこ閉じ、、イコール、サインデルタの添字2ジェー"
+    },
+    {
+      "literal": "P_2 ≈ b_12 δ_21 + b_23 δ_23",
+      "meaning": "数式、略語または変数",
+      "reading": "ピーの添字2、およそ、ビーの添字12デルタの添字21、たす、ビーの添字23デルタの添字23"
+    },
+    {
+      "literal": "PV",
+      "meaning": "数式、略語または変数",
+      "reading": "ピーブイ"
+    },
+    {
+      "literal": "P",
+      "meaning": "数式、略語または変数",
+      "reading": "ピー"
+    },
+    {
+      "literal": "V",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "Q",
+      "meaning": "数式、略語または変数",
+      "reading": "キュー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/power-q06-1.png"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/power-q06-2.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "搬送波として連続する方形パルスを使用し、方形パルスの幅を入力信号の振幅に対応して変化させる変調方式は、(ア)といわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "PAM"
+      },
+      {
+        "label_official": "2",
+        "text": "PWM"
+      },
+      {
+        "label_official": "3",
+        "text": "PFM"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "入力の振幅によってパルスの幅を変える方式は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。方形パルスの変調。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "搬送波として連続する方形パルスを使用し、方形パルスの幅を入力信号の振幅に対応して変化させる変調方式は、空欄アといわれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "18.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピーエーエム。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "18.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ピーダブリューエム。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "18.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーエフエム。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "18.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "入力の振幅によってパルスの幅を変える方式は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "18.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「ピーダブリューエム」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "18.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「ピーダブリューエム」という内容でした。方形パルスは、短い間だけ高い値になる波です。元の信号の大きさに応じて、高い値を保つ時間を長くしたり短くしたりします。この方式をパルス幅変調、ピーダブリューエムと呼びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "18.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "信号の大きさを、パルスが続く時間に置き換えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "PAM",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "18.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "PWM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "18.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "PFM",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "18.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "18.08",
+        "18.09"
+      ],
+      "kind": "compare",
+      "title": "方形パルスの変調",
+      "rows": [
+        [
+          "PWMで変わる量",
+          "パルスの幅"
+        ],
+        [
+          "幅を決める量",
+          "入力信号の振幅"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "PAM",
+      "meaning": "記号、単位または略称",
+      "reading": "ピーエーエム"
+    },
+    {
+      "literal": "PWM",
+      "meaning": "記号、単位または略称",
+      "reading": "ピーダブリューエム"
+    },
+    {
+      "literal": "PFM",
+      "meaning": "記号、単位または略称",
+      "reading": "ピーエフエム"
+    }
+  ]
+}

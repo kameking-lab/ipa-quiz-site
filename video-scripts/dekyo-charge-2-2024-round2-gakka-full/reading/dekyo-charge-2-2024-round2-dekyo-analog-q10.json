@@ -1,0 +1,283 @@
+{
+  "question_id": "dekyo-charge-2-2024-round2-dekyo-analog-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674654dcefe8f.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files248267465646c961f.pdf"
+  },
+  "original": {
+    "prompt": "図1、図2及び図3に示すベン図において、A、B及びCが、それぞれの円の内部を表すとき、斜線部分を示す論理式がA・¬B＋B・¬C＋¬B・Cと表すことができるベン図は、［ア］である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1"
+      },
+      {
+        "label_official": "2",
+        "text": "図2"
+      },
+      {
+        "label_official": "3",
+        "text": "図3"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この論理式が示す範囲に斜線があるベン図はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。論理式とベン図。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1、図2、図3のベン図では、エー、ビー、シーが円の内部を表します。次の3つの論理積を、論理和でつないだ範囲に斜線がある図が、空欄アです。エーと反転したビーの論理積。ビーと反転したシーの論理積。反転したビーとシーの論理積。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "どの図も、円エーを上、円ビーを左下、円シーを右下に置きます。斜線の部分を候補ごとに読みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。図1。3つの円の、それぞれ単独の部分だけが斜線。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。図2。3つの円それぞれの単独部分と、エーとビーだけの重なり、エーとシーだけの重なりが斜線。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。図3。3つの円の内側すべてのうち、3つが共通する部分を除いた範囲が斜線。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この論理式が示す範囲に斜線があるベン図はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「3つの円の単独部分、エーとビーだけ、エーとシーだけの重なりを示す図2」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「3つの円の単独部分、エーとビーだけ、エーとシーだけの重なりを示す図2」という内容でした。エーと反転ビーは、エーの内側でビーの外側です。ビーと反転シーは、ビーの内側でシーの外側です。反転ビーとシーは、シーの内側でビーの外側です。この3つを集めます。それぞれの円の単独の部分に加え、エーとビーだけ、エーとシーだけが重なる部分も含みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "10.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「3つの円の単独部分だけを塗る図1」という内容でした。エーとビーだけ、エーとシーだけの重なりも、式に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "10.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「2つの円だけが重なる部分を全て塗る図3」という内容でした。ビーとシーが同時に含まれる部分は、3つの項のどれにも当てはまりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10.13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "3つの論理積の範囲を、それぞれ確かめて合わせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "10.10",
+        "10.11",
+        "10.12",
+        "10.13"
+      ],
+      "kind": "steps",
+      "title": "論理式とベン図",
+      "rows": [
+        [
+          "A・¬B",
+          "AのうちBの外側"
+        ],
+        [
+          "B・¬C",
+          "BのうちCの外側"
+        ],
+        [
+          "¬B・C",
+          "CのうちBの外側"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "¬",
+      "meaning": "論理否定",
+      "reading": "反転した"
+    },
+    {
+      "literal": "・",
+      "meaning": "どちらも成り立つ",
+      "reading": "論理積"
+    },
+    {
+      "literal": "＋",
+      "meaning": "いずれかが成り立つ",
+      "reading": "論理和"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q10-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

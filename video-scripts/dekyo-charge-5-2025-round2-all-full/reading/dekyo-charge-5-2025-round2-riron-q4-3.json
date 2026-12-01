@@ -1,0 +1,266 @@
+{
+  "question_id": "dekyo-charge-5-2025-round2-riron-q4-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692638fe67579.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files252769263ae8a61e0.pdf"
+  },
+  "original": {
+    "prompt": "IPv6の機能の一つであるプラグアンドプレイを実現するためのステートレスアドレス自動設定では、IPv6ホストは、ルータから提供されるプレフィックス情報と、ホスト自身のMACアドレスなどから生成した(ウ)を組み合わせてIPv6アドレスを生成する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "プライベートアドレス"
+      },
+      {
+        "label_official": "2",
+        "text": "フラグメントヘッダ"
+      },
+      {
+        "label_official": "3",
+        "text": "グローバルID"
+      },
+      {
+        "label_official": "4",
+        "text": "インタフェースID"
+      },
+      {
+        "label_official": "5",
+        "text": "サブネットID"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "プレフィックスと組み合わせてアドレスを作る情報は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "40.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。アイピーブイ6の自動設定。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "40.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイ6の機能の一つであるプラグアンドプレイを実現するためのステートレスアドレス自動設定では、アイピーブイ6ホストは、ルータから提供されるプレフィックス情報と、ホスト自身のマックアドレスなどから生成した空欄ウを組み合わせてアイピーブイ6アドレスを生成する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "40.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。プライベートアドレス。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "40.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フラグメントヘッダ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "40.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。グローバルアイディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "40.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。インタフェースアイディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "40.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。サブネットアイディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "40.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プレフィックスと組み合わせてアドレスを作る情報は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "40.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。「インタフェースアイディー」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "40.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「インタフェースアイディー」という内容でした。プレフィックスは接続するネットワーク側の番号です。インタフェースアイディーは、そのネットワークの中で端末側を区別する部分です。端末はルータから受け取った前半と、自分の識別情報を組み合わせてアドレスを作ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "40.11",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "アドレスはネットワーク側の部分と機器側の部分を組み合わせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "プライベートアドレス",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "40.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "フラグメントヘッダ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "40.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "グローバルID",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "40.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "インタフェースID",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "40.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "サブネットID",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "40.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "40.10",
+        "40.11"
+      ],
+      "kind": "steps",
+      "title": "アイピーブイ6の自動設定",
+      "rows": [
+        [
+          "ルータから",
+          "プレフィックス"
+        ],
+        [
+          "端末が用意",
+          "インタフェースID"
+        ],
+        [
+          "組合せ",
+          "IPv6アドレス"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPv6",
+      "meaning": "記号、単位または略称",
+      "reading": "アイピーブイ6"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "記号、単位または略称",
+      "reading": "マック"
+    },
+    {
+      "literal": "ID",
+      "meaning": "記号、単位または略称",
+      "reading": "アイディー"
+    }
+  ]
+}

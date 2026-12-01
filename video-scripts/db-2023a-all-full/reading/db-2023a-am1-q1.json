@@ -1,0 +1,291 @@
+{
+  "question_id": "db-2023a-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "逆ポーランド表記法(後置記法)で表現されている式 ABCD-×+において、A=16, B=8, C=4, D=2 のときの演算結果はどれか。逆ポーランド表記法による式AB+は,中置記法による式A+Bと同一である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "32"
+      },
+      {
+        "label_official": "イ",
+        "text": "46"
+      },
+      {
+        "label_official": "ウ",
+        "text": "48"
+      },
+      {
+        "label_official": "エ",
+        "text": "94"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "逆ポーランド表記で、指定された値を入れた演算結果はいくつですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-01-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。逆ポーランド表記の計算。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "逆ポーランド表記法、かっこ、後置記法、かっこ閉じ、で表現されている式エー、ビー、シー、ディー、マイナス、掛け算、プラスにおいて、エーイコール16、ビーイコール8、シーイコール4、ディーイコール2のときの演算結果はどれか。逆ポーランド表記法による式エー、ビー、プラスは、中置記法による式エーたすビーと同一である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。32。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-01-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。46。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-01-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。48。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-01-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。94。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-01-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "逆ポーランド表記で、指定された値を入れた演算結果はいくつですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「32」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-01-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件はエーが16、ビーが8、シーが4、ディーが2です。後置記法では、計算する2つの数の後ろに演算記号が来ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-01-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「32」という内容でした。数を順に置き、演算が現れたら直前の2つを使います。最初に4から2を引いて2です。次はその2に8を掛けて16です。最後にエーの16を足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-01-11-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "4から2を引き、8を掛け、最後に16を足すので32です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "32",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-01-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "46",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-01-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "48",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-01-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "94",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-01-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ABCD-×+",
+      "meaning": "記号、単位または略称",
+      "reading": "エー、ビー、シー、ディー、マイナス、掛け算、プラス"
+    },
+    {
+      "literal": "AB+",
+      "meaning": "記号、単位または略称",
+      "reading": "エー、ビー、プラス"
+    },
+    {
+      "literal": "A+B",
+      "meaning": "記号、単位または略称",
+      "reading": "エーたすビー"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-01-09-reason",
+        "am1-01-10-reason",
+        "am1-01-11-summary"
+      ],
+      "kind": "calc",
+      "title": "逆ポーランド表記の計算",
+      "rows": [
+        [
+          "先に引く",
+          "C − D = 4 − 2 = 2"
+        ],
+        [
+          "8を掛ける",
+          "B × 2 = 16"
+        ],
+        [
+          "16を足す",
+          "A + 16 = 32"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "A",
+          "16"
+        ],
+        [
+          "B",
+          "8"
+        ],
+        [
+          "C",
+          "4"
+        ],
+        [
+          "D",
+          "2"
+        ]
+      ]
+    }
+  ]
+}

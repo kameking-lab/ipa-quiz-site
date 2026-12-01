@@ -1,0 +1,331 @@
+{
+  "question_id": "dekyo-chief-system-2025-second-gakka-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2543/files254369794678102bc.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2543/files25436979477583245.pdf"
+  },
+  "original": {
+    "prompt": "データ伝送における同期方式には、特定のビットパターンとして01111110を送信データの前後に付加することによって、送信側と受信側の間で伝送ブロックの開始と終了の同期をとる［　］同期がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "フラグ"
+      },
+      {
+        "label_official": "2",
+        "text": "クロック"
+      },
+      {
+        "label_official": "3",
+        "text": "スタッフ"
+      },
+      {
+        "label_official": "4",
+        "text": "調歩"
+      },
+      {
+        "label_official": "5",
+        "text": "SYN"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "指定されたビット列をデータの前後に置くのは、何同期ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "05-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。伝送ブロックの同期。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データ伝送における同期方式には、特定のビットパターンとしてゼロ、いち、いち、いち、いち、いち、いち、ゼロを送信データの前後に付加することによって、送信側と受信側の間で伝送ブロックの開始と終了の同期をとる空欄同期がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。フラグ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。クロック。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。スタッフ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "05-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。調歩。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "05-07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エスワイエヌ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "05-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定されたビット列をデータの前後に置くのは、何同期ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。「フラグ同期」です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同期は、送り手と受け手で読み取る時点や境目をそろえることです。ここでは、データのひとかたまりの境目を識別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「フラグ」でした。ゼロ、いち、いち、いち、いち、いち、いち、ゼロはブロックの境界を示すフラグのビット列であり、その前後の目印で同期を取る方式をフラグ同期という。クロック同期はビットのタイミングを合わせるもの、調歩同期はスタート、ストップビットで文字単位の同期を取るものなので、設問のブロック境界とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "05-12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「クロック」でした。クロック同期はビットのタイミングを合わせるもので、ブロックの前後を示す目印の名称ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05-13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「スタッフ」でした。設問で境界として使っているゼロ、いち、いち、いち、いち、いち、いち、ゼロのビット列はフラグである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "05-14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「調歩」でした。調歩同期はスタート、ストップビットを用いる方式で、設問のブロック境界とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "05-15-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「エスワイエヌ」でした。ここで使う境界のビット列はエスワイエヌではなく、ゼロ、いち、いち、いち、いち、いち、いち、ゼロのフラグである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "05-16-summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "フラグ同期は、決まったビット列をデータの前後に置いて境目を知らせます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "フラグ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "05-11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "クロック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "05-12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "スタッフ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "05-13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "調歩",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "05-14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "SYN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "05-15-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "01111110",
+      "meaning": "式と演算の範囲",
+      "reading": "ゼロ、いち、いち、いち、いち、いち、いち、ゼロ"
+    },
+    {
+      "literal": "SYN",
+      "meaning": "記号または略称",
+      "reading": "エスワイエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "05-10-reason",
+        "05-11-reason",
+        "05-12-reason",
+        "05-13-reason",
+        "05-14-reason",
+        "05-15-reason",
+        "05-16-summary"
+      ],
+      "kind": "steps",
+      "title": "伝送ブロックの同期",
+      "rows": [
+        [
+          "開始のフラグ",
+          "01111110"
+        ],
+        [
+          "データ部分",
+          "伝送ブロックの中身"
+        ],
+        [
+          "終了のフラグ",
+          "01111110"
+        ]
+      ]
+    }
+  ]
+}

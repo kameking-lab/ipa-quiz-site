@@ -1,0 +1,1171 @@
+{
+  "question_id": "denken2-2024-primary-theory-q06",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/chief/upload/20240818_ch_second_a01.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は，交流ブリッジと浮遊容量に関する記述である。文中の □ に当てはまる最も適切なものを解答群の中から選べ。",
+    "conditions": [
+      "図1は，インピーダンス Z_x を校正するための交流ブリッジで，既知の標準インピーダンス Z₁，Z₂，Z₃，検出器 D 及び電源で構成される。なお，I_x，I₁，I₂，I₃ は4辺を流れる電流，I_a，I_b，I_c は浮遊容量を通じてグランドへ流れる漏れ電流である。",
+      "まず，図1から浮遊容量を除去した回路を考える。Z₂ を調整して D が零を指したとき，電流は I_x = I₁，I₂ = I₃ のように均衡し，校正値は Z_x = Z₁Z₃/Z₂ で得られる。",
+      "次に，図1のとおりに浮遊容量を有する回路で，D が零を指した場合を考える。このとき，c とグランドは等電位なので I_c = 0 である。一方，a 及び b は，グランドに対して電位差を持つため，I_a 及び I_b（ただし，I_a + I_b ≠ 0）が流れる。よって，4辺の電流の均衡は 空欄1 のように崩れ，その結果，校正誤差が生じる。ゆえに，漏れ電流起因の校正誤差を減ずるための仕組みが必要になる。",
+      "一例を図2に示す。この回路は，インダクタ（抵抗 R_x とインダクタンス L_x の直列）を校正するのに用いられる 空欄2 ブリッジに，増幅率が −A の増幅器を図のように付加したものである。なお，d は接地されておらず，容量性リアクタンス X_d を通じて漏れ電流 I_d が流れる。また，D は零を指している。",
+      "R₂ と C₂ の合成インピーダンスを Z₂，b 及び d の電位を，それぞれ，V_b 及び V_d とすれば，V_b = −AV_d，V_d = X_d I_d，V_d − V_b = Z₂I₂ であるから，次式が求められる。",
+      "I_d/I₂ = 空欄3",
+      "上式において，A が十分に大きい場合，I_d ≒ 0 と見なせるので，I₂ = I₃ が成立する。さらに，V_d ≒ 0 と見なせるので，c 及び d はグランドと等電位になる。よって，I_c = 0 となるから，I_x = I₁ が成立する。",
+      "このように，図2の校正回路は，漏れ電流の影響を受けずに4辺の電流が均衡する。そして，インダクタの校正値である R_x = (4)，L_x = 空欄5 が得られる。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "シェーリング"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ケルビンダブル"
+      },
+      {
+        "label_official": "ハ",
+        "text": "マクスウェル"
+      },
+      {
+        "label_official": "ニ",
+        "text": "I_x ≠ I₁，I₂ ≠ I₃"
+      },
+      {
+        "label_official": "ホ",
+        "text": "I_x ≠ I₁，I₂ = I₃"
+      },
+      {
+        "label_official": "ヘ",
+        "text": "I_x = I₁，I₂ ≠ I₃"
+      },
+      {
+        "label_official": "ト",
+        "text": "R₂R₃/R₁"
+      },
+      {
+        "label_official": "チ",
+        "text": "R₁R₃/R₂"
+      },
+      {
+        "label_official": "リ",
+        "text": "C₂R₁R₂R₃"
+      },
+      {
+        "label_official": "ヌ",
+        "text": "R₁R₂/R₃"
+      },
+      {
+        "label_official": "ル",
+        "text": "Z₂/(AX_d)"
+      },
+      {
+        "label_official": "ヲ",
+        "text": "C₂R₁R₃"
+      },
+      {
+        "label_official": "ワ",
+        "text": "Z₂/[(A + 1)X_d]"
+      },
+      {
+        "label_official": "カ",
+        "text": "AZ₂/X_d"
+      },
+      {
+        "label_official": "ヨ",
+        "text": "C₂R₂R₃"
+      }
+    ],
+    "answer_official_label": {
+      "1": "ヘ",
+      "2": "ハ",
+      "3": "ワ",
+      "4": "チ",
+      "5": "ヲ"
+    }
+  },
+  "ask": {
+    "text": "交流ブリッジと漏れ電流について、各空欄に最も適したものを1つずつ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。交流ブリッジと漏れ電流。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ]
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、交流ブリッジと浮遊容量に関する記述である。文中の空欄に当てはまる最も適切なものを解答群の中から選べ。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ]
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "図1は、インピーダンスゼットの添字エックスを校正するための交流ブリッジで、既知の標準インピーダンスゼットの添字1、ゼットの添字2、ゼットの添字3、検出器ディー及び電源で構成される。なお、アイの添字エックス、アイの添字1、アイの添字2、アイの添字3は4辺を流れる電流、アイの添字エー、アイの添字ビー、アイの添字シーは浮遊容量を通じてグランドへ流れる漏れ電流である。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "まず、図1から浮遊容量を除去した回路を考える。ゼットの添字2を調整してディーが零を指したとき、電流はアイの添字エックス、イコール、アイの添字1、アイの添字2、イコール、アイの添字3のように均衡し、校正値はゼットの添字エックス、イコール、分子が、ゼットの添字1ゼットの添字3、分母が、ゼットの添字2、の分数で得られる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "次に、図1のとおりに浮遊容量を有する回路で、ディーが零を指した場合を考える。このとき、シーとグランドは等電位なのでアイの添字シー、イコール、0である。一方、エー及びビーは、グランドに対して電位差を持つため、アイの添字エー及びアイの添字ビー、かっこ、かっこ閉じ、ただし、アイの添字エー、たす、アイの添字ビー、等しくない、0かっこ閉じが流れる。よって、4辺の電流の均衡は空欄1のように崩れ、その結果、校正誤差が生じる。ゆえに、漏れ電流起因の校正誤差を減ずるための仕組みが必要になる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "一例を図2に示す。この回路は、インダクタ、かっこ、かっこ閉じ、抵抗アールの添字エックスとインダクタンスエルの添字エックスの直列かっこ閉じを校正するのに用いられる空欄2ブリッジに、増幅率がマイナスエーの増幅器を図のように付加したものである。なお、ディーは接地されておらず、容量性リアクタンスエックスの添字ディーを通じて漏れ電流アイの添字ディーが流れる。また、ディーは零を指している。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "アールの添字2とシーの添字2の合成インピーダンスをゼットの添字2、ビー及びディーの電位を、それぞれ、ブイの添字ビー及びブイの添字ディーとすれば、ブイの添字ビー、イコール、マイナスエーブイの添字ディー、ブイの添字ディー、イコール、エックスの添字ディーアイの添字ディー、ブイの添字ディー、ひく、ブイの添字ビー、イコール、ゼットの添字2アイの添字2であるから、次式が求められる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "分子が、アイの添字ディー、分母が、アイの添字2、の分数、イコール、空欄3。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "上式において、エーが十分に大きい場合、アイの添字ディー、およそ、0と見なせるので、アイの添字2、イコール、アイの添字3が成立する。さらに、ブイの添字ディー、およそ、0と見なせるので、シー及びディーはグランドと等電位になる。よって、アイの添字シー、イコール、0となるから、アイの添字エックス、イコール、アイの添字1が成立する。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "このように、図2の校正回路は、漏れ電流の影響を受けずに4辺の電流が均衡する。そして、インダクタの校正値であるアールの添字エックス、イコール、かっこ、4、かっこ閉じ、エルの添字エックス、イコール、空欄5が得られる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "figure_overview-12",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1では検出器ディーがシーからディー間にあり、ディーは接地されている。図2ではディーを接地から切り離し、増幅率マイナスエーの増幅器を追加する。ブリッジのゼットの添字2はアールの添字2とシーの添字2の並列。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ]
+    },
+    {
+      "id": "choice-13",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。シェーリング。",
+      "choice_label": "イ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-14",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ケルビンダブル。",
+      "choice_label": "ロ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-15",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。マクスウェル。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-16",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。アイの添字エックス、等しくない、アイの添字1、アイの添字2、等しくない、アイの添字3。",
+      "choice_label": "ニ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-17",
+      "role": "choice",
+      "source_ref": "choices[ホ]",
+      "say": "ホ。アイの添字エックス、等しくない、アイの添字1、アイの添字2、イコール、アイの添字3。",
+      "choice_label": "ホ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-18",
+      "role": "choice",
+      "source_ref": "choices[ヘ]",
+      "say": "ヘ。アイの添字エックス、イコール、アイの添字1、アイの添字2、等しくない、アイの添字3。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-19",
+      "role": "choice",
+      "source_ref": "choices[ト]",
+      "say": "ト。分子が、アールの添字2アールの添字3、分母が、アールの添字1、の分数。",
+      "choice_label": "ト",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-20",
+      "role": "choice",
+      "source_ref": "choices[チ]",
+      "say": "チ。分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-21",
+      "role": "choice",
+      "source_ref": "choices[リ]",
+      "say": "リ。シーの添字2アールの添字1アールの添字2アールの添字3。",
+      "choice_label": "リ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-22",
+      "role": "choice",
+      "source_ref": "choices[ヌ]",
+      "say": "ヌ。分子が、アールの添字1アールの添字2、分母が、アールの添字3、の分数。",
+      "choice_label": "ヌ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-23",
+      "role": "choice",
+      "source_ref": "choices[ル]",
+      "say": "ル。分子が、ゼットの添字2、分母が、かっこ、エーエックスの添字ディー、かっこ閉じ、の分数。",
+      "choice_label": "ル",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-24",
+      "role": "choice",
+      "source_ref": "choices[ヲ]",
+      "say": "ヲ。シーの添字2アールの添字1アールの添字3。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-25",
+      "role": "choice",
+      "source_ref": "choices[ワ]",
+      "say": "ワ。分子が、ゼットの添字2、分母が、かっこ、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディー、かっこ閉じ、の分数。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-26",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。分子が、エーゼットの添字2、分母が、エックスの添字ディー、の分数。",
+      "choice_label": "カ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "choice-27",
+      "role": "choice",
+      "source_ref": "choices[ヨ]",
+      "say": "ヨ。シーの添字2アールの添字2アールの添字3。",
+      "choice_label": "ヨ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ]
+    },
+    {
+      "id": "ask-28",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "交流ブリッジと漏れ電流について、各空欄に最も適したものを1つずつ選んでください。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "reveal-29",
+      "role": "reveal",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄1の正解はヘです。アイの添字エックス、イコール、アイの添字1、アイの添字2、等しくない、アイの添字3です。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reveal-30",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "空欄2の正解はハです。マクスウェルです。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reveal-31",
+      "role": "reveal",
+      "source_ref": "choices[ワ]",
+      "say": "空欄3の正解はワです。分子が、ゼットの添字2、分母が、かっこ、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディー、かっこ閉じ、の分数です。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reveal-32",
+      "role": "reveal",
+      "source_ref": "choices[チ]",
+      "say": "空欄4の正解はチです。分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数です。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reveal-33",
+      "role": "reveal",
+      "source_ref": "choices[ヲ]",
+      "say": "空欄5の正解はヲです。シーの添字2アールの添字1アールの添字3です。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "reason-34",
+      "role": "reason",
+      "source_ref": "choices[ヘ]",
+      "say": "空欄1のヘは、「アイの添字エックス、イコール、アイの添字1、アイの添字2、等しくない、アイの添字3」という内容でした。検出器の電流が0で、点シーからも漏れ電流が流れないため、シー側の2辺は均衡する。シーではアイの添字エックス、イコール、アイの添字1。ディーにはグランド側からアイの添字エー、たす、アイの添字ビーが戻るので、図の向きではアイの添字2、イコール、アイの添字3、たす、アイの添字エー、たす、アイの添字ビーとなり、アイの添字2、等しくない、アイの添字3。",
+      "choice_label": "ヘ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 1
+    },
+    {
+      "id": "reason-35",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "空欄2のハは、「マクスウェル」という内容でした。未知のインダクタを、既知の抵抗とコンデンサの並列枝を使って求める構成はマクスウェルブリッジである。図2では未知枝がアールの添字エックス、たす、ジェーオメガエルの添字エックス、向かい側の標準枝はアールの添字2とシーの添字2の並列。この組合せに平衡条件を適用する。",
+      "choice_label": "ハ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 2
+    },
+    {
+      "id": "reason-36",
+      "role": "reason",
+      "source_ref": "choices[ワ]",
+      "say": "空欄3のワは、「分子が、ゼットの添字2、分母が、かっこ、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディー、かっこ閉じ、の分数」という内容でした。反転増幅器により、ディーとビーの電位差はブイの添字ディーのかっこ、エー、たす、1、かっこ閉じ倍になる。ゼットの添字2アイの添字2、イコール、ブイの添字ディー、ひく、ブイの添字ビー、イコール、かっこ、エー、たす、1、かっこ閉じ、ブイの添字ディー、イコール、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディーアイの添字ディー。両辺を、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディーアイの添字2で割る。",
+      "choice_label": "ワ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 3
+    },
+    {
+      "id": "reason-37",
+      "role": "reason",
+      "source_ref": "choices[チ]",
+      "say": "空欄4のチは、「分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数」という内容でした。平衡式に並列枝のアドミタンスを入れ、実部を比較する。ゼットの添字エックス、イコール、分子が、アールの添字1アールの添字3、分母が、ゼットの添字2、の分数、イコール、アールの添字1アールの添字3、かっこ、分子が、1、分母が、アールの添字2、の分数、たす、ジェーオメガシーの添字2、かっこ閉じ。実部よりアールの添字エックス、イコール、分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数。",
+      "choice_label": "チ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 4
+    },
+    {
+      "id": "reason-38",
+      "role": "reason",
+      "source_ref": "choices[ヲ]",
+      "say": "空欄5のヲは、「シーの添字2アールの添字1アールの添字3」という内容でした。同じ平衡式の虚部を比較すると、未知インダクタンスが得られる。アールの添字エックス、たす、ジェーオメガエルの添字エックス、イコール、分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数、たす、ジェーオメガシーの添字2アールの添字1アールの添字3。虚部のオメガを消去してエルの添字エックス、イコール、シーの添字2アールの添字1アールの添字3。",
+      "choice_label": "ヲ",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "slot": 5
+    },
+    {
+      "id": "summary-39",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ平衡式の虚部を比較すると、未知インダクタンスが得られる。",
+      "choice_label": null,
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "シェーリング",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "ケルビンダブル",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "マクスウェル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-35"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "I_x ≠ I₁，I₂ ≠ I₃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ホ",
+      "verdict": "incorrect",
+      "judgement_span": "I_x ≠ I₁，I₂ = I₃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ヘ",
+      "verdict": "correct",
+      "judgement_span": "I_x = I₁，I₂ ≠ I₃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ト",
+      "verdict": "incorrect",
+      "judgement_span": "R₂R₃/R₁",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "チ",
+      "verdict": "correct",
+      "judgement_span": "R₁R₃/R₂",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-37"
+    },
+    {
+      "choice_label": "リ",
+      "verdict": "incorrect",
+      "judgement_span": "C₂R₁R₂R₃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ヌ",
+      "verdict": "incorrect",
+      "judgement_span": "R₁R₂/R₃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ル",
+      "verdict": "incorrect",
+      "judgement_span": "Z₂/(AX_d)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ヲ",
+      "verdict": "correct",
+      "judgement_span": "C₂R₁R₃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-38"
+    },
+    {
+      "choice_label": "ワ",
+      "verdict": "correct",
+      "judgement_span": "Z₂/[(A + 1)X_d]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-36"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "AZ₂/X_d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    },
+    {
+      "choice_label": "ヨ",
+      "verdict": "incorrect",
+      "judgement_span": "C₂R₂R₃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-34"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-34",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "5"
+      ],
+      "kind": "term_list",
+      "title": "交流ブリッジと漏れ電流",
+      "rows": [
+        [
+          "答え",
+          "I_x = I₁，I₂ ≠ I₃"
+        ],
+        [
+          "根拠",
+          "検出器の電流が 0 で、点 c からも漏れ電流が流れないため、c 側の2辺は均衡する"
+        ],
+        [
+          "答え",
+          "マクスウェル"
+        ],
+        [
+          "根拠",
+          "未知のインダクタを、既知の抵抗とコンデンサの並列枝を使って求める構成はマクスウェルブリッジである"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-36",
+        "r",
+        "e",
+        "a",
+        "s",
+        "o",
+        "n",
+        "-",
+        "3",
+        "7"
+      ],
+      "kind": "term_list",
+      "title": "交流ブリッジと漏れ電流",
+      "rows": [
+        [
+          "答え",
+          "Z₂/[(A + 1)X_d]"
+        ],
+        [
+          "根拠",
+          "反転増幅器により、d と b の電位差は V_d の (A + 1) 倍になる"
+        ],
+        [
+          "答え",
+          "R₁R₃/R₂"
+        ],
+        [
+          "根拠",
+          "平衡式に並列枝のアドミタンスを入れ、実部を比較する"
+        ]
+      ]
+    },
+    {
+      "after_segment": [
+        "reason-38"
+      ],
+      "kind": "term_list",
+      "title": "空欄5の考え方",
+      "rows": [
+        [
+          "答え",
+          "C₂R₁R₃"
+        ],
+        [
+          "根拠",
+          "同じ平衡式の虚部を比較すると、未知インダクタンスが得られる"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ",",
+      "meaning": "数式、略語または変数",
+      "reading": "、"
+    },
+    {
+      "literal": "Z_x",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字エックス"
+    },
+    {
+      "literal": "Z₁,Z₂,Z₃,",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字1、ゼットの添字2、ゼットの添字3、"
+    },
+    {
+      "literal": "D",
+      "meaning": "数式、略語または変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": ",I_x,I₁,I₂,I₃",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字エックス、アイの添字1、アイの添字2、アイの添字3"
+    },
+    {
+      "literal": ",I_a,I_b,I_c",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字エー、アイの添字ビー、アイの添字シー"
+    },
+    {
+      "literal": "Z₂",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字2"
+    },
+    {
+      "literal": "I_x = I₁,I₂ = I₃",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エックス、イコール、アイの添字1、アイの添字2、イコール、アイの添字3"
+    },
+    {
+      "literal": "Z_x = Z₁Z₃/Z₂",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字エックス、イコール、分子が、ゼットの添字1ゼットの添字3、分母が、ゼットの添字2、の分数"
+    },
+    {
+      "literal": ",D",
+      "meaning": "数式、略語または変数",
+      "reading": "、ディー"
+    },
+    {
+      "literal": ",c",
+      "meaning": "数式、略語または変数",
+      "reading": "、シー"
+    },
+    {
+      "literal": "I_c = 0",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字シー、イコール、0"
+    },
+    {
+      "literal": ",a",
+      "meaning": "数式、略語または変数",
+      "reading": "、エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "数式、略語または変数",
+      "reading": "ビー"
+    },
+    {
+      "literal": ",I_a",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字エー"
+    },
+    {
+      "literal": "I_b(",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字ビー、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": ",I_a + I_b ≠ 0)",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字エー、たす、アイの添字ビー、等しくない、0かっこ閉じ"
+    },
+    {
+      "literal": ",4",
+      "meaning": "数式、略語または変数",
+      "reading": "、4"
+    },
+    {
+      "literal": "(",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、、かっこ閉じ、"
+    },
+    {
+      "literal": "R_x",
+      "meaning": "数式、略語または変数",
+      "reading": "アールの添字エックス"
+    },
+    {
+      "literal": "L_x",
+      "meaning": "数式、略語または変数",
+      "reading": "エルの添字エックス"
+    },
+    {
+      "literal": ")",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ閉じ"
+    },
+    {
+      "literal": "−A",
+      "meaning": "数式、略語または変数",
+      "reading": "マイナスエー"
+    },
+    {
+      "literal": ",d",
+      "meaning": "数式、略語または変数",
+      "reading": "、ディー"
+    },
+    {
+      "literal": "X_d",
+      "meaning": "数式、略語または変数",
+      "reading": "エックスの添字ディー"
+    },
+    {
+      "literal": "I_d",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字ディー"
+    },
+    {
+      "literal": "R₂",
+      "meaning": "数式、略語または変数",
+      "reading": "アールの添字2"
+    },
+    {
+      "literal": "C₂",
+      "meaning": "数式、略語または変数",
+      "reading": "シーの添字2"
+    },
+    {
+      "literal": "Z₂,b",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字2、ビー"
+    },
+    {
+      "literal": "d",
+      "meaning": "数式、略語または変数",
+      "reading": "ディー"
+    },
+    {
+      "literal": ",V_b",
+      "meaning": "数式、略語または変数",
+      "reading": "、ブイの添字ビー"
+    },
+    {
+      "literal": "V_d",
+      "meaning": "数式、略語または変数",
+      "reading": "ブイの添字ディー"
+    },
+    {
+      "literal": ",V_b = −AV_d,V_d = X_d I_d,V_d − V_b = Z₂I₂",
+      "meaning": "数式、略語または変数",
+      "reading": "、ブイの添字ビー、イコール、マイナスエーブイの添字ディー、ブイの添字ディー、イコール、エックスの添字ディーアイの添字ディー、ブイの添字ディー、ひく、ブイの添字ビー、イコール、ゼットの添字2アイの添字2"
+    },
+    {
+      "literal": "I_d/I₂ =",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、アイの添字ディー、分母が、アイの添字2、の分数、イコール、"
+    },
+    {
+      "literal": ",A",
+      "meaning": "数式、略語または変数",
+      "reading": "、エー"
+    },
+    {
+      "literal": ",I_d ≒ 0",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字ディー、およそ、0"
+    },
+    {
+      "literal": ",I₂ = I₃",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字2、イコール、アイの添字3"
+    },
+    {
+      "literal": ",V_d ≒ 0",
+      "meaning": "数式、略語または変数",
+      "reading": "、ブイの添字ディー、およそ、0"
+    },
+    {
+      "literal": ",I_c = 0",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字シー、イコール、0"
+    },
+    {
+      "literal": ",I_x = I₁",
+      "meaning": "数式、略語または変数",
+      "reading": "、アイの添字エックス、イコール、アイの添字1"
+    },
+    {
+      "literal": "R_x = (4),L_x =",
+      "meaning": "数式、略語または変数",
+      "reading": "アールの添字エックス、イコール、、かっこ、4、かっこ閉じ、、エルの添字エックス、イコール、"
+    },
+    {
+      "literal": "c",
+      "meaning": "数式、略語または変数",
+      "reading": "シー"
+    },
+    {
+      "literal": "I_x ≠ I₁,I₂ ≠ I₃",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エックス、等しくない、アイの添字1、アイの添字2、等しくない、アイの添字3"
+    },
+    {
+      "literal": "I_x ≠ I₁,I₂ = I₃",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エックス、等しくない、アイの添字1、アイの添字2、イコール、アイの添字3"
+    },
+    {
+      "literal": "I_x = I₁,I₂ ≠ I₃",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エックス、イコール、アイの添字1、アイの添字2、等しくない、アイの添字3"
+    },
+    {
+      "literal": "R₂R₃/R₁",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、アールの添字2アールの添字3、分母が、アールの添字1、の分数"
+    },
+    {
+      "literal": "R₁R₃/R₂",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数"
+    },
+    {
+      "literal": "C₂R₁R₂R₃",
+      "meaning": "数式、略語または変数",
+      "reading": "シーの添字2アールの添字1アールの添字2アールの添字3"
+    },
+    {
+      "literal": "R₁R₂/R₃",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、アールの添字1アールの添字2、分母が、アールの添字3、の分数"
+    },
+    {
+      "literal": "Z₂/(AX_d)",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ゼットの添字2、分母が、かっこ、エーエックスの添字ディー、かっこ閉じ、の分数"
+    },
+    {
+      "literal": "C₂R₁R₃",
+      "meaning": "数式、略語または変数",
+      "reading": "シーの添字2アールの添字1アールの添字3"
+    },
+    {
+      "literal": "Z₂/[(A + 1)X_d]",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、ゼットの添字2、分母が、かっこ、、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディー、かっこ閉じ、の分数"
+    },
+    {
+      "literal": "AZ₂/X_d",
+      "meaning": "数式、略語または変数",
+      "reading": "分子が、エーゼットの添字2、分母が、エックスの添字ディー、の分数"
+    },
+    {
+      "literal": "C₂R₂R₃",
+      "meaning": "数式、略語または変数",
+      "reading": "シーの添字2アールの添字2アールの添字3"
+    },
+    {
+      "literal": "I_x = I₁",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エックス、イコール、アイの添字1"
+    },
+    {
+      "literal": "I_a + I_b",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字エー、たす、アイの添字ビー"
+    },
+    {
+      "literal": "I₂ = I₃ + I_a + I_b",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字2、イコール、アイの添字3、たす、アイの添字エー、たす、アイの添字ビー"
+    },
+    {
+      "literal": "I₂ ≠ I₃",
+      "meaning": "数式、略語または変数",
+      "reading": "アイの添字2、等しくない、アイの添字3"
+    },
+    {
+      "literal": "R_x + jωL_x",
+      "meaning": "数式、略語または変数",
+      "reading": "アールの添字エックス、たす、ジェーオメガエルの添字エックス"
+    },
+    {
+      "literal": "(A + 1)",
+      "meaning": "数式、略語または変数",
+      "reading": "かっこ、エー、たす、1、かっこ閉じ"
+    },
+    {
+      "literal": "Z₂I₂ = V_d − V_b = (A + 1)V_d = (A + 1)X_d I_d",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字2アイの添字2、イコール、ブイの添字ディー、ひく、ブイの添字ビー、イコール、、かっこ、エー、たす、1、かっこ閉じ、ブイの添字ディー、イコール、、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディーアイの添字ディー"
+    },
+    {
+      "literal": "(A + 1)X_d I₂",
+      "meaning": "数式、略語または変数",
+      "reading": "、かっこ、エー、たす、1、かっこ閉じ、エックスの添字ディーアイの添字2"
+    },
+    {
+      "literal": "Z_x = R₁R₃/Z₂ = R₁R₃(1/R₂ + jωC₂)",
+      "meaning": "数式、略語または変数",
+      "reading": "ゼットの添字エックス、イコール、分子が、アールの添字1アールの添字3、分母が、ゼットの添字2、の分数、イコール、アールの添字1アールの添字3、かっこ、分子が、1、分母が、アールの添字2、の分数、たす、ジェーオメガシーの添字2、かっこ閉じ、"
+    },
+    {
+      "literal": "R_x = R₁R₃/R₂",
+      "meaning": "数式、略語または変数",
+      "reading": "アールの添字エックス、イコール、分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数"
+    },
+    {
+      "literal": "R_x + jωL_x = R₁R₃/R₂ + jωC₂R₁R₃",
+      "meaning": "数式、略語または変数",
+      "reading": "アールの添字エックス、たす、ジェーオメガエルの添字エックス、イコール、分子が、アールの添字1アールの添字3、分母が、アールの添字2、の分数、たす、ジェーオメガシーの添字2アールの添字1アールの添字3"
+    },
+    {
+      "literal": "ω",
+      "meaning": "数式、略語または変数",
+      "reading": "オメガ"
+    },
+    {
+      "literal": "L_x = C₂R₁R₃",
+      "meaning": "数式、略語または変数",
+      "reading": "エルの添字エックス、イコール、シーの添字2アールの添字1アールの添字3"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/theory-q06-1.jpg"
+    },
+    {
+      "kind": "figure",
+      "path": "figures/theory-q06-2.jpg"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

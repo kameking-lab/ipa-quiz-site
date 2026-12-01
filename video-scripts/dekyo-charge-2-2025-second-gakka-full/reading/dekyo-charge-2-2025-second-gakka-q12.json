@@ -1,0 +1,280 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "図4に示す論理回路において、Mの論理素子が(ウ)であるとき、入力a及びbと出力cとの関係は、図5で示される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "NORゲートの図"
+      },
+      {
+        "label_official": "2",
+        "text": "ORゲートの図"
+      },
+      {
+        "label_official": "3",
+        "text": "NANDゲートの図"
+      },
+      {
+        "label_official": "4",
+        "text": "ANDゲートの図"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "図の出力になるには、エムにどの論理素子が入りますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。論理回路の出力波形。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図4に示す論理回路において、エムの論理素子が空欄ウであるとき、入力エー及びビーと出力シーとの関係は、図5で示される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "入力エーとビーをそのまま上段のアンドに入れます。下段では、エーと反転したビーをナンドに入れます。上下の出力を素子エムの入力にします。図5は8区間です。エーは0、0、1、1、0、0、1、1。ビーは0、1、0、1、0、1、0、1。出力シーは1、1、0、1、1、1、0、1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ノア。両方0のときだけ出力1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。オア。少なくとも片方が1なら出力1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ナンド。両方1のときだけ出力0。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アンド。両方1のときだけ出力1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図の出力になるには、エムにどの論理素子が入りますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「片方でも1のときに1を出す、オア」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「片方でも1のときに1を出す、オア」という内容でした。上の段はエーとビーが両方1なら出力1です。下の段のナンドは、エーが1でビーが0のときだけ出力0です。このとき上の段も0です。上下が両方とも0のときだけ最終出力を0にするには、オアが必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12.12",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "エーが1、ビーが0の区間だけ、出力が0です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "NORゲートの図",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ORゲートの図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "NANDゲートの図",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ANDゲートの図",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12.11",
+        "12.12"
+      ],
+      "kind": "table",
+      "title": "論理回路の出力波形",
+      "rows": [
+        [
+          "Aが1、Bが0",
+          "上下0・出力0"
+        ],
+        [
+          "その他の組合せ",
+          "片方以上が1・出力1"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "記号、単位または略称",
+      "reading": "エム"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q12-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

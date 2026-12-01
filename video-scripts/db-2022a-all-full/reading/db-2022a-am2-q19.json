@@ -1,0 +1,303 @@
+{
+  "question_id": "db-2022a-am2-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "NIST が制定した、AES における鍵長の条件はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "128ビット, 192ビット,256ビットから選択する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "256 ビット未満で任意に指定する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "暗号化処理単位のブロック長よりも32ビット長くする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "暗号化処理単位のブロック長よりも32ビット短くする。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ニストが定めたエーイーエスで使用できる鍵長の条件はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-19-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。暗号の鍵長。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ニストが制定した、エーイーエスにおける鍵長の条件はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。128ビット、192ビット、256ビットから選択する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-19-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。256ビット未満で任意に指定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-19-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。暗号化処理単位のブロック長よりも32ビット長くする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-19-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。暗号化処理単位のブロック長よりも32ビット短くする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-19-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ニストが定めたエーイーエスで使用できる鍵長の条件はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「128ビット、192ビット、256ビットから選択する」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-19-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "鍵長は、暗号化と復号に使う鍵の大きさです。エーイーエスには規格で決められた鍵長があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-19-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「128ビット、192ビット、256ビットから選択する」という内容でした。正しいです。エーイーエスの鍵長は128、192、256ビットの三つから選びます。ブロック長は128ビットで固定されており、鍵長とブロック長を別に扱うことが要点です。出題当時のエフアイピーエス197に基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-19-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「256ビット未満で任意に指定する」という内容でした。誤りです。エーイーエスの鍵長を任意のビット数で指定することはできません。128、192、256ビットから選ぶため、256ビット未満なら自由という条件は誤りです。出題当時のエフアイピーエス197に基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-19-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「暗号化処理単位のブロック長よりも32ビット長くする」という内容でした。誤りです。エーイーエスのブロック長は128ビットなので、32ビット長い鍵は160ビットとなり、定められた三つの鍵長に含まれません。出題当時のエフアイピーエス197に基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-19-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「暗号化処理単位のブロック長よりも32ビット短くする」という内容でした。誤りです。エーイーエスのブロック長128ビットより32ビット短い鍵は96ビットですが、エーイーエスの鍵長にはありません。鍵長はブロック長との差で決めるものではありません。出題当時のエフアイピーエス197に基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-19-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "エーイーエスでは128、192、256ビットから鍵長を選びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "128ビット, 192ビット,256ビットから選択する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "256 ビット未満で任意に指定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "暗号化処理単位のブロック長よりも32ビット長くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "暗号化処理単位のブロック長よりも32ビット短くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-19-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NIST",
+      "meaning": "記号、単位または略称",
+      "reading": "ニスト"
+    },
+    {
+      "literal": "AES",
+      "meaning": "記号、単位または略称",
+      "reading": "エーイーエス"
+    },
+    {
+      "literal": "F",
+      "meaning": "記号、単位または略称",
+      "reading": "エフ"
+    },
+    {
+      "literal": "I",
+      "meaning": "記号、単位または略称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "P",
+      "meaning": "記号、単位または略称",
+      "reading": "ピー"
+    },
+    {
+      "literal": "S",
+      "meaning": "記号、単位または略称",
+      "reading": "エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-19-09-reason",
+        "am2-19-10-reason",
+        "am2-19-11-reason",
+        "am2-19-12-reason",
+        "am2-19-13-reason",
+        "am2-19-14-summary"
+      ],
+      "kind": "table",
+      "title": "暗号の鍵長",
+      "rows": [
+        [
+          "鍵長の選択肢",
+          "128ビット・192ビット・256ビット"
+        ],
+        [
+          "暗号化する処理単位",
+          "128ビット"
+        ]
+      ]
+    }
+  ]
+}

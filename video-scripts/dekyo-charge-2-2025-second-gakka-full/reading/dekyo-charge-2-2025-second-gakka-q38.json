@@ -1,0 +1,194 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "電気通信回線工事などにおける接地工事では、接地抵抗の値は規定の値を満足させる必要がある。接地抵抗の値は、一般に、土の(ア)ほど小さくなる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "温度が低い"
+      },
+      {
+        "label_official": "2",
+        "text": "電解質の量が少ない"
+      },
+      {
+        "label_official": "3",
+        "text": "水分含有率が大きい"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "接地抵抗が小さくなりやすい土壌の条件はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "38.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。土壌の条件と接地抵抗。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "38.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気通信回線工事などにおける接地工事では、接地抵抗の値は規定の値を満足させる必要がある。接地抵抗の値は、一般に、土の空欄アほど小さくなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "38.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。温度が低い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "38.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電解質の量が少ない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "38.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。水分含有率が大きい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "38.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "接地抵抗が小さくなりやすい土壌の条件はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "38.07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「水分含有率が大きい」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "38.08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「水分含有率が大きい」という内容でした。地面の水分には、電荷を運ぶ粒子が含まれます。土壌の水分が多ければ、電気が地面に流れやすくなります。そのため、一般に接地抵抗が下がります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "38.09",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "土に水分が多いと、地面を通じて電流が流れやすくなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "温度が低い",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "38.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "電解質の量が少ない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "38.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "水分含有率が大きい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "38.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "38.08",
+        "38.09"
+      ],
+      "kind": "steps",
+      "title": "土壌の条件と接地抵抗",
+      "rows": [
+        [
+          "水分が多い",
+          "土壌の導電性が上がる"
+        ],
+        [
+          "結果",
+          "接地抵抗が下がる"
+        ]
+      ]
+    }
+  ]
+}

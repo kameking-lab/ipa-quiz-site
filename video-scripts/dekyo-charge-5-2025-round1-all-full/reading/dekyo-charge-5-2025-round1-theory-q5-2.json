@@ -1,0 +1,249 @@
+{
+  "question_id": "dekyo-charge-5-2025-round1-theory-q5-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649516eeab.pdf#page=11",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files249368364a44e1cf7.pdf"
+  },
+  "original": {
+    "prompt": "ある回線群が運んだ1時間当たりの(イ)は、運ばれた呼の平均回線保留時間中における平均呼数の値に等しい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "最大呼数"
+      },
+      {
+        "label_official": "2",
+        "text": "待ち呼数"
+      },
+      {
+        "label_official": "3",
+        "text": "トラヒック量"
+      },
+      {
+        "label_official": "4",
+        "text": "呼数"
+      },
+      {
+        "label_official": "5",
+        "text": "呼数密度"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "平均回線保留時間中の平均呼数に当たる量は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "44.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。回線群の交通量。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "44.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある回線群が運んだ1時間当たりの空欄イは、運ばれた呼の平均回線保留時間中における平均呼数の値に等しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "44.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。最大呼数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "44.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。待ち呼数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "44.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。トラヒック量。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "44.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。呼数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "44.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。呼数密度。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "44.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平均回線保留時間中の平均呼数に当たる量は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "44.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「トラヒック量」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "44.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「トラヒック量」という内容でした。保留時間は1件の呼が回線を占有する時間です。同じ件数でも、長い通話が多いと回線はより多く使われます。呼数と平均の占有時間を合わせて表すトラヒック量は、平均で何回線使われているかに相当します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "44.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "トラヒック量は件数だけでなく、回線を使う時間も反映します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "最大呼数",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "44.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "待ち呼数",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "44.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "トラヒック量",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "44.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "呼数",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "44.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "呼数密度",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "44.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "44.10",
+        "44.11"
+      ],
+      "kind": "steps",
+      "title": "回線群の交通量",
+      "rows": [
+        [
+          "呼数",
+          "通信の件数"
+        ],
+        [
+          "保留時間",
+          "1件の占有時間"
+        ],
+        [
+          "トラヒック量",
+          "平均で使われる回線数"
+        ]
+      ]
+    }
+  ]
+}

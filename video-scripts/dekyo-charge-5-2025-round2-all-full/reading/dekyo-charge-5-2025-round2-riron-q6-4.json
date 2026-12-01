@@ -1,0 +1,265 @@
+{
+  "question_id": "dekyo-charge-5-2025-round2-riron-q6-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692638fe67579.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files252769263ae8a61e0.pdf"
+  },
+  "original": {
+    "prompt": "侵入検知システム(IDS)について述べた次の二つの記述は、(エ)。",
+    "conditions": [
+      "A：IDSの検知アルゴリズムには、過去の統計やユーザが行う通常の行動の傾向を記録しておき、その記録データから大きく外れた行動を検出することにより、未知の攻撃を検知するアノマリ検知といわれるものがある。",
+      "B：監視対象のネットワークに流れるパケットを捕らえて解析することにより、ネットワークに接続されている機器に対する攻撃の有無を判断するIDSは、一般に、ホスト型IDSといわれる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aのみ正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "Bのみ正しい"
+      },
+      {
+        "label_official": "3",
+        "text": "AもBも正しい"
+      },
+      {
+        "label_official": "4",
+        "text": "AもBも正しくない"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "侵入検知システムについて、どの記述が正しいですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "51.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問51。侵入検知の監視対象。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "51.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "侵入検知システム、アイディーエス、について述べた次の二つの記述は、空欄エ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "51.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述エー。アイディーエスの検知アルゴリズムには、過去の統計やユーザが行う通常の行動の傾向を記録しておき、その記録データから大きく外れた行動を検出することにより、未知の攻撃を検知するアノマリ検知といわれるものがある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "51.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述ビー。監視対象のネットワークに流れるパケットを捕らえて解析することにより、ネットワークに接続されている機器に対する攻撃の有無を判断するアイディーエスは、一般に、ホスト型アイディーエスといわれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "51.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "51.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーのみ正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "51.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーもビーも正しい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "51.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーもビーも正しくない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "51.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "侵入検知システムについて、どの記述が正しいですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "51.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「エーのみ正しい」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "51.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「エーのみ正しい」という内容でした。エーのアノマリ検知は、普段の使われ方を基準とし、大きく外れる行動を見つけます。以前の攻撃と同じ形でない場合も警告できます。ビーは網を流れるパケットを調べる方式をホスト型と呼んでいました。この方式はネットワーク型です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "51.12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "ネットワーク型は通信を、ホスト型は対象の機器上の出来事を調べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aのみ正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "51.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bのみ正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "51.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "AもBも正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "51.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "AもBも正しくない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "51.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "51.11",
+        "51.12"
+      ],
+      "kind": "compare",
+      "title": "侵入検知の監視対象",
+      "rows": [
+        [
+          "アノマリ検知",
+          "普段との差"
+        ],
+        [
+          "ネットワーク型",
+          "通過パケット"
+        ],
+        [
+          "ホスト型",
+          "機器の動き"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IDS",
+      "meaning": "記号、単位または略称",
+      "reading": "アイディーエス"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ]
+}

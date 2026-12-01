@@ -1,0 +1,528 @@
+{
+  "question_id": "db-2022a-am2-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "“社員”表に対して、SQL 文を実行して得られる結果はどれか。ここで、実線の下線は主キーを表し、表中の NULL は値が存在しないことを表す。",
+    "conditions": [
+      "社員",
+      "社員コード | 上司 | 社員名",
+      "S001 | NULL | A",
+      "S002 | S001 | B",
+      "S003 | S001 | C",
+      "S004 | S003 | D",
+      "S005 | NULL | E",
+      "S006 | S005 | F",
+      "S007 | S006 | G",
+      "[SQL文〕",
+      "SELECT 社員コード FROM 社員 X",
+      "WHERE NOT EXISTS",
+      "(SELECT * FROM 社員 Y WHERE X. 社員コード = Y. 上司)"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "社員コード\nS001\nS003\nS005\nS006"
+      },
+      {
+        "label_official": "イ",
+        "text": "社員コード\nS001\nS005"
+      },
+      {
+        "label_official": "ウ",
+        "text": "社員コード\nS002\nS004\nS007"
+      },
+      {
+        "label_official": "エ",
+        "text": "社員コード\nS003\nS006"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "示された社員表に対してエスキューエル文を実行して得られる結果はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-08-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。社員表での上司の検索。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「社員」表に対して、エスキューエル文を実行して得られる結果はどれか。ここで、実線の下線は主キーを表し、表中のヌルは値が存在しないことを表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-04-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "社員。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "社員コード、上司、社員名。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エスゼロゼロいち、ヌル、エー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エスゼロゼロに、エスゼロゼロいち、ビー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-08-condition",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エスゼロゼロさん、エスゼロゼロいち、シー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-09-condition",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "エスゼロゼロよん、エスゼロゼロさん、ディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-10-condition",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "エスゼロゼロご、ヌル、イー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-11-condition",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "エスゼロゼロろく、エスゼロゼロご、エフ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-12-condition",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "エスゼロゼロなな、エスゼロゼロろく、ジー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-13-condition",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "エスキューエル文。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-14-condition",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "セレクト社員コードフロム社員エックス。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-15-condition",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "ウェアノット、イグジスツ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-16-condition",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "かっこ、セレクト全てフロム社員ワイウェアエックスドット社員コードイコールワイドット上司、かっこ閉じ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-17-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "社員表には7人の社員と、それぞれの上司欄があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-18-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。社員コード。エスゼロゼロいち。エスゼロゼロさん。エスゼロゼロご。エスゼロゼロろく。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-08-19-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。社員コード。エスゼロゼロいち。エスゼロゼロご。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-08-20-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。社員コード。エスゼロゼロに。エスゼロゼロよん。エスゼロゼロなな。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-08-21-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。社員コード。エスゼロゼロさん。エスゼロゼロろく。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-08-22-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "示された社員表に対してエスキューエル文を実行して得られる結果はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-23-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「社員コードがエスゼロゼロに、エスゼロゼロよん、エスゼロゼロなな」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-08-24-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "同じ社員表を2つの名前で使うと、ある社員の番号が、別の社員の上司欄にあるかを調べられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-08-25-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「社員コード、エスゼロゼロに、エスゼロゼロよん、エスゼロゼロなな」という内容でした。一致する行が存在しないときに、ノット、イグジスツが成立します。社員コードを1つずつ上司の列で探します。エスゼロゼロに、エスゼロゼロよん、エスゼロゼロななは、どの社員の上司欄にも書かれていません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-08-26-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "ノット・イグジスツは、一致する行が存在しないときに成立します。この場合は誰の上司にもなっていない社員を取り出します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "社員コード\nS001\nS003\nS005\nS006",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-08-25-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "社員コード\nS001\nS005",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-08-25-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "社員コード\nS002\nS004\nS007",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-08-25-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "社員コード\nS003\nS006",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-08-25-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NULL",
+      "meaning": "記号、単位または略称",
+      "reading": "ヌル"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "記号、単位または略称",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "記号、単位または略称",
+      "reading": "エフ"
+    },
+    {
+      "literal": "G",
+      "meaning": "記号、単位または略称",
+      "reading": "ジー"
+    },
+    {
+      "literal": "SELECT",
+      "meaning": "記号、単位または略称",
+      "reading": "セレクト"
+    },
+    {
+      "literal": "FROM",
+      "meaning": "記号、単位または略称",
+      "reading": "フロム"
+    },
+    {
+      "literal": "X",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "NOT EXISTS",
+      "meaning": "記号、単位または略称",
+      "reading": "ノット・イグジスツ"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "記号、単位または略称",
+      "reading": "ウェア"
+    },
+    {
+      "literal": "Y",
+      "meaning": "記号、単位または略称",
+      "reading": "ワイ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am2-q08.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-08-24-reason",
+        "am2-08-25-reason",
+        "am2-08-26-summary"
+      ],
+      "kind": "steps",
+      "title": "社員表での上司の検索",
+      "rows": [
+        [
+          "社員コードごと",
+          "上司欄に同じ値があるか確認"
+        ],
+        [
+          "同じ値がない",
+          "社員コードを出力"
+        ]
+      ]
+    }
+  ]
+}

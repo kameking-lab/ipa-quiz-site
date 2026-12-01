@@ -1,0 +1,206 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースにおいて使用されるDSUは、物理的及び電気的に網を終端する機能を持ち、一般に、加入者線区間の伝送方式に対応した(イ)終端回路などで構成されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "バス"
+      },
+      {
+        "label_official": "2",
+        "text": "レイヤ3"
+      },
+      {
+        "label_official": "3",
+        "text": "線路"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "加入者線の伝送方式に対応して網を終端する回路は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "34.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。ディーエスユーの網側の終端。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "34.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースにおいて使用されるディーエスユーは、物理的及び電気的に網を終端する機能を持ち、一般に、加入者線区間の伝送方式に対応した空欄イ終端回路などで構成されている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "34.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。バス。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "34.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。レイヤ3。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "34.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。線路。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "34.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "加入者線の伝送方式に対応して網を終端する回路は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "34.07",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「線路」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "34.08",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「線路」という内容でした。ディーエスユーは加入者線と宅内機器の間にあります。網側で信号を受ける部分は、線路の方式に合わせた電気的条件が必要です。この部分が線路終端回路です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "34.09",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "網につながる側の線路を終端します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "バス",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "34.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "レイヤ3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "34.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "線路",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "34.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "34.08",
+        "34.09"
+      ],
+      "kind": "compare",
+      "title": "DSUの網側の終端",
+      "rows": [
+        [
+          "網側",
+          "加入者線に対応した線路終端回路"
+        ],
+        [
+          "宅内側",
+          "端末接続に対応"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DSU",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエスユー"
+    },
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    }
+  ]
+}

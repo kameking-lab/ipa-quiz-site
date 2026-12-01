@@ -1,0 +1,206 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "トランジスタ回路において、ベース電流が120マイクロアンペア、コレクタ電流が2ミリアンペアのとき、エミッタ電流は(オ)ミリアンペアである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.88"
+      },
+      {
+        "label_official": "2",
+        "text": "2.12"
+      },
+      {
+        "label_official": "3",
+        "text": "3.20"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エミッタ電流は何ミリアンペアですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "09.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。トランジスタの電流の和。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トランジスタ回路において、ベース電流が120マイクロアンペア、コレクタ電流が2ミリアンペアのとき、エミッタ電流は空欄オミリアンペアである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.88ミリアンペア。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "09.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2.12ミリアンペア。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.20ミリアンペア。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エミッタ電流は何ミリアンペアですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "09.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「2.12ミリアンペア」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「2.12ミリアンペア」という内容でした。ベース電流は120マイクロアンペアなので、1000で割ると0.12ミリアンペアです。ベースとコレクタの電流は、合わせてエミッタに流れます。2ミリアンペアと0.12ミリアンペアを足し、2.12ミリアンペアです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "09.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "単位をそろえてから、ベースとコレクタの電流を足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.88",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2.12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.20",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09.08",
+        "09.09"
+      ],
+      "kind": "calc",
+      "title": "トランジスタの電流の和",
+      "rows": [
+        [
+          "単位を統一",
+          "120 μA = 0.12 mA"
+        ],
+        [
+          "エミッタ電流",
+          "2＋0.12 = 2.12 mA"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "ベース電流",
+          "120 μA"
+        ],
+        [
+          "コレクタ電流",
+          "2 mA"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

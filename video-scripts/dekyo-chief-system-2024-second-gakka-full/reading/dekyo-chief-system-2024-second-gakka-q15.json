@@ -1,0 +1,314 @@
+{
+  "question_id": "dekyo-chief-system-2024-second-gakka-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2485/files2485679964230fbc7.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2485/files24856799656758cbe.pdf"
+  },
+  "original": {
+    "prompt": "携帯事業者間番号ポータビリティを実現するための接続方式として、発信元事業者からのルーティングに際し、移転元事業者から移転先を示す情報の通知を受けて、発信元事業者から移転先事業者に直接ルーティングを行う方式は［　］方式といわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ステップバイステップ"
+      },
+      {
+        "label_official": "2",
+        "text": "コールバック"
+      },
+      {
+        "label_official": "3",
+        "text": "転送"
+      },
+      {
+        "label_official": "4",
+        "text": "リダイレクション"
+      },
+      {
+        "label_official": "5",
+        "text": "ダイレクト"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "移転元から移転先の通知を受け、発信元が移転先につなぐのは何方式ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "15-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。番号を移したときの接続。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "15-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "携帯事業者間番号ポータビリティを実現するための接続方式として、発信元事業者からのルーティングに際し、移転元事業者から移転先を示す情報の通知を受けて、発信元事業者から移転先事業者に直接ルーティングを行う方式は空欄方式といわれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "15-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ステップバイステップ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "15-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。コールバック。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "15-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。転送。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "15-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。リダイレクション。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ダイレクト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "移転元から移転先の通知を受け、発信元が移転先につなぐのは何方式ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "15-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。「リダイレクション方式」です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "番号ポータビリティとは、携帯会社を変えても電話番号を使い続けられる仕組みです。ここでは、誰が移転先に接続し直すかを見ます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "15-11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「ステップバイステップ」でした。接続過程を段階的に進めるという一般的な表現で、移転元が宛先情報を返すこの方式の名称ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "15-12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「コールバック」でした。コールバックは通信相手に折り返すことを指します。この方式では受け取った宛先情報を使って発信元が経路を設定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "15-13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「転送」でした。転送方式では移転元側を経由して接続します。設問では発信元が移転元から情報だけを受け、移転先へ直接接続します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "15-14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「リダイレクション」でした。移転元が移転先を知らせ、発信元がその通知に従い移転先へ接続し直すので、リダイレクション方式です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "15-15-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「ダイレクト」でした。ダイレクト方式は発信元が番号移転情報のデータベースを参照して経路を設定します。設問では移転元事業者から通知を受ける点が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "15-16-summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "移転元が行き先を知らせ、発信元がその行き先につなぐのがリダイレクション方式です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ステップバイステップ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コールバック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "転送",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "リダイレクション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ダイレクト",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "15-15-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "15-10-reason",
+        "15-11-reason",
+        "15-12-reason",
+        "15-13-reason",
+        "15-14-reason",
+        "15-15-reason",
+        "15-16-summary"
+      ],
+      "kind": "steps",
+      "title": "番号を移したときの接続",
+      "rows": [
+        [
+          "発信元",
+          "移転元へ問い合わせる"
+        ],
+        [
+          "移転元",
+          "移転先を発信元へ知らせる"
+        ],
+        [
+          "発信元",
+          "移転先へ直接つなぐ"
+        ]
+      ]
+    }
+  ]
+}

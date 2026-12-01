@@ -1,0 +1,282 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q32",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "図は、ISDN基本ユーザ・網インタフェースの回線交換呼における呼設定からデータ転送までの一般的な呼制御シーケンスを示したものである。Xの部分のシーケンスでは、(オ)チャネルを使用して通信が行われる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16キロビット/秒のD"
+      },
+      {
+        "label_official": "2",
+        "text": "64キロビット/秒のD"
+      },
+      {
+        "label_official": "3",
+        "text": "16キロビット/秒のB"
+      },
+      {
+        "label_official": "4",
+        "text": "64キロビット/秒のB"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "空欄エックスの呼制御に使うチャネルはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "32.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。呼設定のチャネル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、アイエスディーエヌ基本ユーザ、網インタフェースの回線交換呼における呼設定からデータ転送までの一般的な呼制御シーケンスを示したものである。エックスの部分のシーケンスでは、空欄オチャネルを使用して通信が行われる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "発信端末が網に呼設定を送り、網から呼設定受付が返ります。網から着信端末へ呼設定を送ります。着信端末から網に呼出、応答を送り、網が発信端末へ中継します。網が着信端末へ応答確認を送ります。ここまでがエックスです。その後、端末間でデータを転送します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。16キロビット毎秒のディーチャネル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "32.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。64キロビット毎秒のディーチャネル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "32.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16キロビット毎秒のビーチャネル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "32.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。64キロビット毎秒のビーチャネル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "32.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄エックスの呼制御に使うチャネルはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "32.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「16キロビット毎秒のディーチャネル」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "32.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「16キロビット毎秒のディーチャネル」という内容でした。呼設定から応答確認までは、端末どうしのデータのやりとりを始める準備です。この準備に使うのは制御用のディーチャネルで、速度は毎秒16キロビットです。確立した後のデータ転送ではビーチャネルを使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "32.12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "エックスはデータ転送の前なので、制御用のディーチャネルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "16キロビット/秒のD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "32.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "64キロビット/秒のD",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "16キロビット/秒のB",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "64キロビット/秒のB",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "32.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "32.11",
+        "32.12"
+      ],
+      "kind": "compare",
+      "title": "呼設定のチャネル",
+      "rows": [
+        [
+          "呼制御",
+          "Dチャネル・16 kbit/s"
+        ],
+        [
+          "転送",
+          "Bチャネル・64 kbit/s"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "X",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "キロビット/秒",
+      "meaning": "記号、単位または略称",
+      "reading": "キロビット毎秒"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q32-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

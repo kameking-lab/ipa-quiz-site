@@ -1,0 +1,259 @@
+{
+  "question_id": "db-2022a-am2-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係R(A, B, C, D, E) において、関数従属性 A → B, A → C, {C, D} → Eが成立する。最初に属性集合{A, B} に対して、これらの関数従属性によって関数的に決定される属性をこの属性集合に加える。この操作を繰り返して得られる属性集合(属性集合の閉包)はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "{A, B, C}"
+      },
+      {
+        "label_official": "イ",
+        "text": "{A, B, C, D}"
+      },
+      {
+        "label_official": "ウ",
+        "text": "{A, B, C, D, E}"
+      },
+      {
+        "label_official": "エ",
+        "text": "{A, B, E}"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "条件の関数従属性を繰り返し適用して、得られる属性集合はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-03-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。属性集合から決まる項目。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係アール、かっこ、エー、ビー、シー、ディー、イー、かっこ閉じ、において、関数従属性エーから決まる、ビー、エーから決まる、シー、集合、シー、ディー、から決まる、イーが成立する。最初に属性集合、集合、エー、ビー、に対して、これらの関数従属性によって関数的に決定される属性をこの属性集合に加える。この操作を繰り返して得られる属性集合、かっこ、属性集合の閉包、かっこ閉じ、はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。集合、エー、ビー、シー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-03-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。集合、エー、ビー、シー、ディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-03-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。集合、エー、ビー、シー、ディー、イー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-03-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。集合、エー、ビー、イー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-03-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "条件の関数従属性を繰り返し適用して、得られる属性集合はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「集合、エー、ビー、シー」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-03-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "属性は表の列に当たります。関数従属性は、一方の列の値が決まるともう一方の値も決まる関係です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-03-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「集合、エー、ビー、シー」という内容でした。最初の集合の中にエーとビーがあります。エーが決まるとシーも決まるので、シーを追加します。イーの値を決めるには、シーとディーの両方が必要です。ディーを追加できる条件がないので、ここで止まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-03-11-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "エーによってシーを追加できます。ディーが集合にないので、イーを追加できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "{A, B, C}",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-03-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "{A, B, C, D}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-03-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "{A, B, C, D, E}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-03-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "{A, B, E}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am2-03-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-03-09-reason",
+        "am2-03-10-reason",
+        "am2-03-11-summary"
+      ],
+      "kind": "steps",
+      "title": "属性集合から決まる項目",
+      "rows": [
+        [
+          "最初",
+          "A、B"
+        ],
+        [
+          "Aから決まるものを追加",
+          "A、B、C"
+        ],
+        [
+          "Dがない",
+          "CとDの組でEを決める条件は使えない"
+        ]
+      ]
+    }
+  ]
+}

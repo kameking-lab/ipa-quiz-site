@@ -1,0 +1,304 @@
+{
+  "question_id": "db-2024a-am2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "トランザクション T₁と T₂の並行実行における不整合検索異状(inconsistent retrieval anomaly) の説明はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "T1がxを更新した後コミットする前に、T2もxを更新すること"
+      },
+      {
+        "label_official": "イ",
+        "text": "T1とT2が同時にデータxを読み、T1はxを更新する。T2は更新前のxの値に基づいてデータyを更新することによって、yの値がxの値に基づかなくなること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "先行するT1が更新したデータxを、後続のT2が読んで処理を行うとき、T1がロールバックすると、T2もロールバックしなければならなくなること"
+      },
+      {
+        "label_official": "エ",
+        "text": "先行するT1が更新したデータxを、後続のT2が読んで処理を行った後に、T1がロールバックすることによって、T2は結果的に誤った処理になること"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "不整合検索異状の説明はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-15-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。不整合検索異状。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "トランザクションティー1とティー2の並行実行における不整合検索異状、かっこ、インコンシステント、リトリーバル、アノマリー、かっこ閉じ、の説明はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ティーいちがエックスを更新した後コミットする前に、ティーにもエックスを更新すること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-15-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ティーいちとティー2が同時にデータエックスを読み、ティーいちはエックスを更新する。ティーには更新前のエックスの値に基づいてデータワイを更新することによって、ワイの値がエックスの値に基づかなくなること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。先行するティー1が更新したデータエックスを、後続のティー2が読んで処理を行うとき、ティーいちがロールバックすると、ティーにもロールバックしなければならなくなること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-15-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。先行するティー1が更新したデータエックスを、後続のティー2が読んで処理を行った後に、ティーいちがロールバックすることによって、ティーには結果的に誤った処理になること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-15-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不整合検索異状の説明はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「ティーいちとティー2が同時にデータエックスを読み、ティーいちはエックスを更新する」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "関連する二つの値の間で、古い値と新しい値が混ざることに注目します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ティーいちがエックスを更新した後コミットする前に、ティーにもエックスを更新すること」という内容でした。誤りです。未コミットの更新に対して別の処理がさらに更新する、書込み同士の競合です。本問が問う、古い参照値に基づいて別のデータを更新し関連が崩れる不整合検索とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-15-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ティーいちとティー2が同時にデータエックスを読み、ティーいちはエックスを更新する」という内容でした。ティー2は、データエックスの古い値を基にデータワイを書き換えます。その間にティー1がエックスを書き換えるため、新しいエックスとワイの間で、本来の関係が崩れます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「先行するティー1が更新したデータエックスを、後続のティー2が読んで処理を行うとき、ティーいちがロールバックすると、ティーにもロールバックしなければならなくなること」という内容でした。誤りです。先行処理が取り消されたため、それを読んだ後続処理も取り消すのは連鎖的なロールバックです。確定前データへの依存が問題であり、古い参照値からの不整合検索とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-15-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「先行するティー1が更新したデータエックスを、後続のティー2が読んで処理を行った後に、ティーいちがロールバックすることによって、ティーには結果的に誤った処理になること」という内容でした。誤りです。未確定の更新を読んだ後で先行処理が取り消されるのは、ダーティリードによる問題です。本問の不整合検索異状は、先に読んだ古い値を使ってデータ間の関連を崩す状況を指します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-15-14-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "エックスが新しくなっても、ワイはエックスの古い値を基に更新されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "T1がxを更新した後コミットする前に、T2もxを更新すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "T1とT2が同時にデータxを読み、T1はxを更新する。T2は更新前のxの値に基づいてデータyを更新することによって、yの値がxの値に基づかなくなること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "先行するT1が更新したデータxを、後続のT2が読んで処理を行うとき、T1がロールバックすると、T2もロールバックしなければならなくなること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "先行するT1が更新したデータxを、後続のT2が読んで処理を行った後に、T1がロールバックすることによって、T2は結果的に誤った処理になること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "inconsistent retrieval anomaly",
+      "meaning": "記号、単位または略称",
+      "reading": "インコンシステント・リトリーバル・アノマリー"
+    },
+    {
+      "literal": "T₁",
+      "meaning": "記号、単位または略称",
+      "reading": "ティー1"
+    },
+    {
+      "literal": "T₂",
+      "meaning": "記号、単位または略称",
+      "reading": "ティー2"
+    },
+    {
+      "literal": "x",
+      "meaning": "記号、単位または略称",
+      "reading": "エックス"
+    },
+    {
+      "literal": "T",
+      "meaning": "記号、単位または略称",
+      "reading": "ティー"
+    },
+    {
+      "literal": "y",
+      "meaning": "記号、単位または略称",
+      "reading": "ワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-15-09-reason",
+        "am2-15-10-reason",
+        "am2-15-11-reason",
+        "am2-15-12-reason",
+        "am2-15-13-reason",
+        "am2-15-14-summary"
+      ],
+      "kind": "timeline",
+      "title": "不整合検索異状",
+      "rows": [
+        [
+          "T1・T2",
+          "xを読む"
+        ],
+        [
+          "T1",
+          "xを更新"
+        ],
+        [
+          "T2",
+          "更新前のxでyを更新"
+        ]
+      ]
+    }
+  ]
+}

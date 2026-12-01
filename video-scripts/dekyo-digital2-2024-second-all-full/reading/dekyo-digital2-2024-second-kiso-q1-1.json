@@ -1,0 +1,261 @@
+{
+  "question_id": "dekyo-digital2-2024-second-kiso-q1-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674655697142a.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674656d805321.pdf"
+  },
+  "original": {
+    "prompt": "図1に示す回路において、抵抗R1に流れる電流が4アンペアのとき、この回路に接続されている電池Eの電圧は、［ア］ボルトである。ただし、電池の内部抵抗は無視するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12"
+      },
+      {
+        "label_official": "2",
+        "text": "16"
+      },
+      {
+        "label_official": "3",
+        "text": "20"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "アール1に4アンペアが流れるとき、電池の電圧は何ボルトですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。2組の並列抵抗。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1に示す回路において、抵抗アール1に流れる電流が4アンペアのとき、この回路に接続されている電池イーの電圧は、空欄アボルトである。ただし、電池の内部抵抗は無視するものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左側の並列は、2オームのアール1と8オームのアール2です。右側の並列は、4オームのアール3と6オームのアール4です。左右を直列につなぎ、電池イーに接続します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12ボルト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "01.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。16ボルト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "01.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20ボルト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "01.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アール1に4アンペアが流れるとき、電池の電圧は何ボルトですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "01.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「20ボルト」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "01.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「20ボルト」という内容でした。条件は左の抵抗が2と8オーム、右が4と6オームです。2オームに4アンペアなので、左に8ボルトかかります。左のもう1本には、8を8で割った1アンペアです。右に進む電流は合計5アンペアです。右の合成抵抗は、4かける6を4たす6で割った2.4オームです。右には12ボルトなので、左の8ボルトを足して20ボルトです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "01.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "直列に並ぶ2組の並列部分で電圧を求め、足します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "01.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "01.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "01.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "01.10",
+        "01.11"
+      ],
+      "kind": "calc",
+      "title": "2組の並列抵抗",
+      "rows": [
+        [
+          "左側",
+          "4 × 2 = 8 V"
+        ],
+        [
+          "右へ流れる電流",
+          "4 + 8 ÷ 8 = 5 A"
+        ],
+        [
+          "右側",
+          "5 × 2.4 = 12 V"
+        ],
+        [
+          "電池の電圧",
+          "8 + 12 = 20 V"
+        ]
+      ],
+      "pinned_numbers": [
+        "R₁ 2 Ω・4 A",
+        "R₂ 8 Ω",
+        "R₃ 4 Ω",
+        "R₄ 6 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "記号、単位または略称",
+      "reading": "アール"
+    },
+    {
+      "literal": "E",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q01-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

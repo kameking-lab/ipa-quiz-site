@@ -1,0 +1,220 @@
+{
+  "question_id": "dekyo-digital2-2024-second-houki-q4-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674655697142a.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2482/files2482674656d805321.pdf",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "インターネットプロトコル移動電話端末の「送信タイミング」又は「発信の機能」について述べた次の文章のうち、誤っているものは、［オ］である。",
+    "conditions": [
+      "「端末設備等規則」の規定に基づいて答えなさい。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "インターネットプロトコル移動電話端末は、総務大臣が別に告示する条件に適合する送信タイミングで送信する機能を備えなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "発信に際して相手の端末設備からの応答を自動的に確認する場合にあっては、電気通信回線からの応答が確認できない場合呼の設定を行うためのメッセージ送出終了後128秒以内に通信終了メッセージを送出するものであること。"
+      },
+      {
+        "label_official": "3",
+        "text": "自動再発信を行う場合にあっては、その回数は2回以内であること。ただし、最初の発信から3分を超えた場合にあっては、別の発信とみなす。なお、この規定は、火災、盗難その他の非常の場合にあっては、適用しない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "端末設備等規則のアイピー移動電話端末について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "62.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問62。アイピー移動電話端末の発信。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "62.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インターネットプロトコル移動電話端末の「送信タイミング」又は「発信の機能」について述べた次の文章のうち、誤っているものは、空欄オである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "62.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "「端末設備等規則」の規定に基づいて答えなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "62.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。インターネットプロトコル移動電話端末は、総務大臣が別に告示する条件に適合する送信タイミングで送信する機能を備えなければならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "62.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。発信に際して相手の端末設備からの応答を自動的に確認する場合にあっては、電気通信回線からの応答が確認できない場合呼の設定を行うためのメッセージ送出終了後128秒以内に通信終了メッセージを送出するものであること。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "62.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。自動再発信を行う場合にあっては、その回数は2回以内であること。ただし、最初の発信から3分を超えた場合にあっては、別の発信とみなす。なお、この規定は、火災、盗難その他の非常の場合にあっては、適用しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "62.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端末設備等規則のアイピー移動電話端末について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "62.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「自動で発信し直す回数を2回以内とする」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "62.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「自動で発信し直す回数を2回以内とする」という内容でした。端末が自動で発信し直す回数は、規則上3回以内です。最初の発信から3分を超えたら別の発信とみなし、火災などの非常時にはこの制限を適用しません。2回以内とした箇所が誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "62.10",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "通常の自動再発信の上限は3回で、非常時には例外があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "インターネットプロトコル移動電話端末は、総務大臣が別に告示する条件に適合する送信タイミングで送信する機能を備えなければならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "62.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "発信に際して相手の端末設備からの応答を自動的に確認する場合にあっては、電気通信回線からの応答が確認できない場合呼の設定を行うためのメッセージ送出終了後128秒以内に通信終了メッセージを送出するものであること。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "62.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "自動再発信を行う場合にあっては、その回数は2回以内であること。ただし、最初の発信から3分を超えた場合にあっては、別の発信とみなす。なお、この規定は、火災、盗難その他の非常の場合にあっては、適用しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "62.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "62.09",
+        "62.10"
+      ],
+      "kind": "table",
+      "title": "アイピー移動電話端末の発信",
+      "rows": [
+        [
+          "自動再発信",
+          "3回以内"
+        ],
+        [
+          "別の発信とみなす",
+          "最初の発信から3分を超える場合"
+        ],
+        [
+          "例外",
+          "火災・盗難など"
+        ]
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "端末設備等規則の定義・技術基準",
+      "source": "https://laws.e-gov.go.jp/law/360M50001000031"
+    }
+  ]
+}

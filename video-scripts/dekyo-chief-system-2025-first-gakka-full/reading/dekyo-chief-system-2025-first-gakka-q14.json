@@ -1,0 +1,338 @@
+{
+  "question_id": "dekyo-chief-system-2025-first-gakka-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2512/files25126876e0f3af980.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2512/files25126876e1ef07b3e.pdf"
+  },
+  "original": {
+    "prompt": "IPv6ヘッダには、IPv4ヘッダのTTLに相当する［　］フィールドが設けられており、その値はパケットがルータなどを通過するたびに一つずつ減らされ、値がゼロになるとそのパケットは破棄されるため、ネットワークでの無限ループの発生などを防ぐことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "トラヒッククラス"
+      },
+      {
+        "label_official": "2",
+        "text": "バージョン"
+      },
+      {
+        "label_official": "3",
+        "text": "ホップリミット"
+      },
+      {
+        "label_official": "4",
+        "text": "ペイロード長"
+      },
+      {
+        "label_official": "5",
+        "text": "ネクストヘッダ"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "アイピーブイ6で、ルータを通るたびに1減るフィールドは何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "14-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。パケットの転送回数。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "14-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイピーブイ6ヘッダには、アイピーブイ4ヘッダのティーティーエルに相当する空欄フィールドが設けられており、その値はパケットがルータなどを通過するたびに一つずつ減らされ、値がゼロになるとそのパケットは破棄されるため、ネットワークでの無限ループの発生などを防ぐことができる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "14-03-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。トラヒッククラス。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "14-04-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。バージョン。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "14-05-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ホップリミット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-06-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ペイロード長。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-07-choice",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ネクストヘッダ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "14-08-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイピーブイ6で、ルータを通るたびに1減るフィールドは何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "14-09-reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「ホップリミット」です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-10-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "パケットは、小分けにされた通信データです。ルータは、パケットを次の経路へ送る装置です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "14-11-reason",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「トラヒッククラス」でした。トラヒッククラスは通信の扱いを区別するフィールドで、通過回数の制限値ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "14-12-reason",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「バージョン」でした。バージョンはアイピーの版を示し、ルータごとに減らす値ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "14-13-reason",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「ホップリミット」でした。アイピーブイ6ではホップリミットがアイピーブイ4のティーティーエルに相当する。ルータを通るごとに値を減らし、転送を続けられる回数を制限して、誤った経路による無限の循環を防ぐ。ペイロード長はデータの長さ、ネクストヘッダは後続ヘッダの種類を表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "14-14-reason",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「ペイロード長」でした。ペイロード長は後続のデータ長であり、ループを抑えるために1ずつ減らす値ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "14-15-reason",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「ネクストヘッダ」でした。ネクストヘッダは後続ヘッダの種類を表し、ホップ回数の上限とは異なる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "14-16-summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "転送できる残り回数を表すホップリミットがゼロになると、パケットを捨てます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "トラヒッククラス",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-11-reason"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "バージョン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-12-reason"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ホップリミット",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-13-reason"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ペイロード長",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-14-reason"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ネクストヘッダ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "14-15-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IPv6",
+      "meaning": "記号または略称",
+      "reading": "アイピーブイ6"
+    },
+    {
+      "literal": "IPv4",
+      "meaning": "記号または略称",
+      "reading": "アイピーブイ4"
+    },
+    {
+      "literal": "TTL",
+      "meaning": "記号または略称",
+      "reading": "ティーティーエル"
+    },
+    {
+      "literal": "IP",
+      "meaning": "記号または略称",
+      "reading": "アイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "14-10-reason",
+        "14-11-reason",
+        "14-12-reason",
+        "14-13-reason",
+        "14-14-reason",
+        "14-15-reason",
+        "14-16-summary"
+      ],
+      "kind": "steps",
+      "title": "パケットの転送回数",
+      "rows": [
+        [
+          "ルータに到着",
+          "ホップリミットを確認"
+        ],
+        [
+          "転送時",
+          "値を1減らす"
+        ],
+        [
+          "値が0",
+          "パケットを破棄"
+        ]
+      ]
+    }
+  ]
+}

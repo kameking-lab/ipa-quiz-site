@@ -1,0 +1,273 @@
+{
+  "question_id": "db-2022a-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "DLP (Data Loss Prevention) の機能はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "特定の重要情報が漏えいしたことを想定して、重要情報の機密性の高さに基づいて被害額を事前に算出する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "特定の重要情報を監視して、利用者によるコピー、送信などの挙動を検知し、ブロックする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "特定の重要情報を利用者が誤って削除したときのために、バックアップデータを取得し、外部記憶媒体などに保管する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "特定の重要情報を利用者が削除したときに、重要情報が完全に削除されたことを示す消去証明書を発行する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ディーエルピー、データ損失防止の機能はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-20-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。重要データの漏えい防止。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーエルピー、かっこ、データ、ロス、プリベンション、かっこ閉じ、の機能はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。特定の重要情報が漏えいしたことを想定して、重要情報の機密性の高さに基づいて被害額を事前に算出する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-20-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。特定の重要情報を監視して、利用者によるコピー、送信などの挙動を検知し、ブロックする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-20-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。特定の重要情報を利用者が誤って削除したときのために、バックアップデータを取得し、外部記憶媒体などに保管する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-20-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。特定の重要情報を利用者が削除したときに、重要情報が完全に削除されたことを示す消去証明書を発行する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-20-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーエルピー、データ損失防止の機能はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「特定の重要情報を監視して、利用者によるコピー、送信などの挙動を検知し、ブロックする」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-20-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "人がファイルを送ったりコピーしたりするとき、内容に重要な情報が入っているかを調べる仕組みがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「特定の重要情報が漏えいしたことを想定して、重要情報の機密性の高さに基づいて被害額を事前に算出する」という内容でした。誤りです。漏えい時の被害額を見積もるのはリスク分析や影響評価です。ディーエルピーは実際の利用時に機密情報の移動や持出しを監視し、検知又は遮断して漏えいを防ぐ機能を指します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-20-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「特定の重要情報を監視して、利用者によるコピー、送信などの挙動を検知し、ブロックする」という内容でした。正しいです。ディーエルピーは保護対象の重要情報を識別し、コピー、外部送信、持出しなどの操作を監視します。規則に違反する操作を検知したり遮断したりして、情報の流出を防ぐ機能です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-20-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「特定の重要情報を利用者が誤って削除したときのために、バックアップデータを取得し、外部記憶媒体などに保管する」という内容でした。誤りです。誤削除に備えてデータの複製を保管するのはバックアップです。ディーエルピーの主目的は機密データの不適切な移動や外部流出を防ぐことであり、消えたデータの復旧とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-20-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「特定の重要情報を利用者が削除したときに、重要情報が完全に削除されたことを示す消去証明書を発行する」という内容でした。誤りです。消去を実施した証明書の発行は、安全な廃棄や消去管理に関する機能です。ディーエルピーはデータを利用する過程での流出を監視、防止する仕組みなので、消去の証明とは役割が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-20-14-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "ディーエルピーは、重要な情報のコピーや送信を検知し、決まりに反する操作を止めます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "特定の重要情報が漏えいしたことを想定して、重要情報の機密性の高さに基づいて被害額を事前に算出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "特定の重要情報を監視して、利用者によるコピー、送信などの挙動を検知し、ブロックする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "特定の重要情報を利用者が誤って削除したときのために、バックアップデータを取得し、外部記憶媒体などに保管する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "特定の重要情報を利用者が削除したときに、重要情報が完全に削除されたことを示す消去証明書を発行する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Data Loss Prevention",
+      "meaning": "記号、単位または略称",
+      "reading": "データ・ロス・プリベンション"
+    },
+    {
+      "literal": "DLP",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエルピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-20-09-reason",
+        "am2-20-10-reason",
+        "am2-20-11-reason",
+        "am2-20-12-reason",
+        "am2-20-13-reason",
+        "am2-20-14-summary"
+      ],
+      "kind": "steps",
+      "title": "重要データの漏えい防止",
+      "rows": [
+        [
+          "監視",
+          "重要情報のコピー・送信"
+        ],
+        [
+          "検知後",
+          "方針に反する操作を止める"
+        ]
+      ]
+    }
+  ]
+}

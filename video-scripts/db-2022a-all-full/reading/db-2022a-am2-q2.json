@@ -1,0 +1,384 @@
+{
+  "question_id": "db-2022a-am2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "社員と年との対応関係を UML のクラス図で記述する。二つのクラス間の関連が次の条件を満たす場合, a, b に入れる多重度の適切な組合せはどれか。ここで、“年”クラスのインスタンスは毎年存在する。",
+    "conditions": [
+      "[条件]",
+      "(1) 全ての社員は入社年を特定できる。",
+      "(2)年によっては社員が入社しないこともある。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a: 0..*, b: 0..1"
+      },
+      {
+        "label_official": "イ",
+        "text": "a: 0..*, b: 1"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a: 1..*, b: 0..1"
+      },
+      {
+        "label_official": "エ",
+        "text": "a: 1..*, b: 1"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "社員と年のクラス図で、条件を満たす多重度の組合せはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-02-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。クラス図の多重度。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "社員と年との対応関係をユーエムエルのクラス図で記述する。二つのクラス間の関連が次の条件を満たす場合、エー、ビーに入れる多重度の適切な組合せはどれか。ここで、「年」クラスのインスタンスは毎年存在する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "社員と年を、入社年という対応でつなぎます。社員の側に空欄エーがあり、年の側に空欄ビーがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "かっこ、1、かっこ閉じ、全ての社員は入社年を特定できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "かっこ、2、かっこ閉じ、年によっては社員が入社しないこともある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エーは0以上で上限なし、空欄ビーは0または1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-02-09-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エーは0以上で上限なし、空欄ビーは1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-02-10-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エーは1以上で上限なし、空欄ビーは0または1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-02-11-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エーは1以上で上限なし、空欄ビーは1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-02-12-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "社員と年のクラス図で、条件を満たす多重度の組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-13-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「空欄エーは0以上で上限なし、空欄ビーは1」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-02-14-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "多重度とは、片方のデータ1件に対して反対側の何件が対応できるかです。両方向で考えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-02-15-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「空欄エーは0以上で上限なし、空欄ビーは0または1」という内容でした。エーの0ドット.全ては入社者のいない年も表せます。ただし、ビーの0ドット.1は入社年が決まらない社員を許すため条件に合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-02-16-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「空欄エーは0以上で上限なし、空欄ビーは1」という内容でした。年から見た入社者数エーは0人以上、社員から見た入社年ビーは必ず一つです。よってエーは0ドット.全て、ビーは1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-02-17-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「空欄エーは1以上で上限なし、空欄ビーは0または1」という内容でした。エーを1ドット.全てにすると毎年少なくとも一人が入社し、ビーを0ドット.1にすると入社年のない社員を許します。どちらも条件に合いません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-02-18-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「空欄エーは1以上で上限なし、空欄ビーは1」という内容でした。ビーの1は社員の入社年が必ず一つであることを表します。エーの1ドット.全てでは、誰も入社しなかった年を表せません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-02-19-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "社員から入社年を見ると必ず1つです。入社年から社員を見ると0人から複数人です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a: 0..*, b: 0..1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-02-15-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a: 0..*, b: 1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-02-16-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a: 1..*, b: 0..1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-02-17-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a: 1..*, b: 1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-02-18-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "UML",
+      "meaning": "記号、単位または略称",
+      "reading": "ユーエムエル"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a: 0..*, b: 0..1",
+      "meaning": "記号、単位または略称",
+      "reading": "空欄エーは0以上で上限なし、空欄ビーは0または1"
+    },
+    {
+      "literal": "a: 0..*, b: 1",
+      "meaning": "記号、単位または略称",
+      "reading": "空欄エーは0以上で上限なし、空欄ビーは1"
+    },
+    {
+      "literal": "a: 1..*, b: 0..1",
+      "meaning": "記号、単位または略称",
+      "reading": "空欄エーは1以上で上限なし、空欄ビーは0または1"
+    },
+    {
+      "literal": "a: 1..*, b: 1",
+      "meaning": "記号、単位または略称",
+      "reading": "空欄エーは1以上で上限なし、空欄ビーは1"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am2-q02.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-02-14-reason",
+        "am2-02-15-reason",
+        "am2-02-16-reason",
+        "am2-02-17-reason",
+        "am2-02-18-reason",
+        "am2-02-19-summary"
+      ],
+      "kind": "table",
+      "title": "クラス図の多重度",
+      "rows": [
+        [
+          "社員1人から見た年",
+          "1年"
+        ],
+        [
+          "ある年から見た社員",
+          "0人以上"
+        ]
+      ]
+    }
+  ]
+}

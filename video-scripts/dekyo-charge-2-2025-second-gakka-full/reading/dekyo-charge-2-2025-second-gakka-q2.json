@@ -1,0 +1,255 @@
+{
+  "question_id": "dekyo-charge-2-2025-second-gakka-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692637b9c235e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2527/files2527692639ddb0052.pdf"
+  },
+  "original": {
+    "prompt": "図2に示す回路において、回路に3アンペアの交流電流が流れているとき、端子a-b間に現れる電圧は、(イ)ボルトである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "39"
+      },
+      {
+        "label_official": "2",
+        "text": "42"
+      },
+      {
+        "label_official": "3",
+        "text": "45"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "3アンペアが流れるとき、端子間は何ボルトですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "02.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。直列交流回路の電圧。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図2に示す回路において、回路に3アンペアの交流電流が流れているとき、端子エーとビー間に現れる電圧は、空欄イボルトである。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "端子エーからビーへ、12オームの抵抗と、容量性リアクタンス9オームのコンデンサが直列につながります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。39ボルト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "02.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。42ボルト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "02.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。45ボルト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "02.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3アンペアが流れるとき、端子間は何ボルトですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。「45ボルト」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "02.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「45ボルト」という内容でした。抵抗は12オーム、コンデンサのリアクタンスは9オームです。直列回路では、抵抗とコンデンサの電圧が時間的に直角にずれます。そのため、交流の流れにくさの大きさは12の2乗と9の2乗の和の平方根です。15オームになるので、3アンペアを掛けて45ボルトです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "02.11",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "抵抗分とコンデンサ分は、直角三角形の辺のように合成します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "39",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "02.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "42",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "02.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "45",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "02.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "02.10",
+        "02.11"
+      ],
+      "kind": "calc",
+      "title": "直列交流回路の電圧",
+      "rows": [
+        [
+          "インピーダンス",
+          "√(12²＋9²) = 15 Ω"
+        ],
+        [
+          "電圧",
+          "3×15 = 45 V"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "電流",
+          "3 A"
+        ],
+        [
+          "抵抗",
+          "12 Ω"
+        ],
+        [
+          "容量性リアクタンス",
+          "9 Ω"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a-b",
+      "meaning": "記号、単位または略称",
+      "reading": "エーとビー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q02-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

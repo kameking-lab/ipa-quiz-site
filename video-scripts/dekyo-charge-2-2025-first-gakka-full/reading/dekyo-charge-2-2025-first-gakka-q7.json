@@ -1,0 +1,234 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "図に示すトランジスタ回路の接地方式は、(ウ)接地である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "コレクタ"
+      },
+      {
+        "label_official": "2",
+        "text": "エミッタ"
+      },
+      {
+        "label_official": "3",
+        "text": "ベース"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "このトランジスタ回路は何接地ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "07.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。トランジスタの接地方式。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すトランジスタ回路の接地方式は、空欄ウ接地である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "入力はベースにつながり、出力はエミッタにつながる抵抗アールの両端から取ります。コレクタは電源につながります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。コレクタ接地。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "07.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エミッタ接地。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "07.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ベース接地。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "07.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このトランジスタ回路は何接地ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "07.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「コレクタ接地」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "07.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「コレクタ接地」という内容でした。トランジスタの端子はベース、コレクタ、エミッタの3つです。入力の信号はベースに入り、出力はエミッタ側から取ります。コレクタは電源側につながっていて、交流の信号から見ると入出力に共通です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "07.11",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "接地方式の名前は、入出力に共通の端子で決まります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "コレクタ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "エミッタ",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ベース",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "07.10",
+        "07.11"
+      ],
+      "kind": "table",
+      "title": "トランジスタの接地方式",
+      "rows": [
+        [
+          "入力",
+          "ベース"
+        ],
+        [
+          "出力",
+          "エミッタ"
+        ],
+        [
+          "入出力の共通側",
+          "コレクタ"
+        ]
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q07-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

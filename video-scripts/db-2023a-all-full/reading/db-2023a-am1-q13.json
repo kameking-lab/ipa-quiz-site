@@ -1,0 +1,271 @@
+{
+  "question_id": "db-2023a-am1-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "自社の中継用メールサーバで、接続元 IP アドレス、電子メールの送信者のメールアドレスのドメイン名,及び電子メールの受信者のメールアドレスのドメイン名から成るログを取得するとき、外部ネットワークからの第三者中継と判断できるログはどれか。ここで、AAA.168.1.5とAAA.168.1.10は自社のグローバルIPアドレスとし、BBB.45.67.89とBBB.45.67.90は社外のグローバルIPアドレスとする。a.b.cは自社のドメイン名とし、a.b.dとa.b.eは他社のドメイン名とする。また、IP アドレスとドメイン名は詐称されていないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "接続元 IPアドレス AAA.168.1.5, 電子メールの送信者のメールアドレスのドメイン名 a.b.c, 電子メールの受信者のメールアドレスのドメイン名 a.b.d"
+      },
+      {
+        "label_official": "イ",
+        "text": "接続元 IPアドレス AAA.168.1.10, 電子メールの送信者のメールアドレスのドメイン名 a.b.c, 電子メールの受信者のメールアドレスのドメイン名 a.b.c"
+      },
+      {
+        "label_official": "ウ",
+        "text": "接続元 IPアドレス BBB.45.67.89, 電子メールの送信者のメールアドレスのドメイン名 a.b.d, 電子メールの受信者のメールアドレスのドメイン名 a.b.e"
+      },
+      {
+        "label_official": "エ",
+        "text": "接続元 IPアドレス BBB.45.67.90, 電子メールの送信者のメールアドレスのドメイン名 a.b.d, 電子メールの受信者のメールアドレスのドメイン名 a.b.c"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "外部ネットワークからの第三者中継と判断できるログはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-13-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。メールサーバの中継ログ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-13-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自社の中継用メールサーバで、接続元アイピーアドレス、電子メールの送信者のメールアドレスのドメイン名、及び電子メールの受信者のメールアドレスのドメイン名から成るログを取得するとき、外部ネットワークからの第三者中継と判断できるログはどれか。ここで、エーエーエー、ドット、168、ドット、1、ドット、5とエーエーエー、ドット、168、ドット、1、ドット、10は自社のグローバルアイピーアドレスとし、ビービービー、ドット、45、ドット、67、ドット、89とビービービー、ドット、45、ドット、67、ドット、90は社外のグローバルアイピーアドレスとする。エードットビードットシーは自社のドメイン名とし、エードットビードットディーとエードットビードットイーは他社のドメイン名とする。また、アイピーアドレスとドメイン名は詐称されていないものとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-13-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。接続元アイピーアドレスエーエーエー、ドット、168、ドット、1、ドット、5、電子メールの送信者のメールアドレスのドメイン名エードットビードットシー、電子メールの受信者のメールアドレスのドメイン名エードットビードットディー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-13-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。接続元アイピーアドレスエーエーエー、ドット、168、ドット、1、ドット、10、電子メールの送信者のメールアドレスのドメイン名エードットビードットシー、電子メールの受信者のメールアドレスのドメイン名エードットビードットシー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-13-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。接続元アイピーアドレスビービービー、ドット、45、ドット、67、ドット、89、電子メールの送信者のメールアドレスのドメイン名エードットビードットディー、電子メールの受信者のメールアドレスのドメイン名エードットビードットイー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-13-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。接続元アイピーアドレスビービービー、ドット、45、ドット、67、ドット、90、電子メールの送信者のメールアドレスのドメイン名エードットビードットディー、電子メールの受信者のメールアドレスのドメイン名エードットビードットシー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-13-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外部ネットワークからの第三者中継と判断できるログはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-13-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「接続元アイピーアドレスビービービー、ドット、45、ドット、67、ドット、89」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-13-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "第三者中継は、外部の送信者から外部の相手へのメールを、自社サーバが中継することです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-13-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「接続元アイピーアドレスビービービー、ドット、45、ドット、67、ドット、89、電子メールの送信者のメールアドレスのドメイン名エードットビードットディー、電子メールの受信者のメールアドレスのドメイン名エードットビードットイー」という内容でした。第三者中継とは、自社のメールサーバが、外部ネットワークの送信者から外部ネットワークの受信者へ宛てられた電子メールを中継することです。選択肢ウでは、接続元アイピーアドレスが社外であり、送信者ドメインも受信者ドメインも自社とは異なる他社のドメインであるため、第三者中継と判断できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-13-11-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "接続元の住所と、メールの送信元と宛先の両方が社外かを確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "接続元 IPアドレス AAA.168.1.5, 電子メールの送信者のメールアドレスのドメイン名 a.b.c, 電子メールの受信者のメールアドレスのドメイン名 a.b.d",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-13-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "接続元 IPアドレス AAA.168.1.10, 電子メールの送信者のメールアドレスのドメイン名 a.b.c, 電子メールの受信者のメールアドレスのドメイン名 a.b.c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-13-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "接続元 IPアドレス BBB.45.67.89, 電子メールの送信者のメールアドレスのドメイン名 a.b.d, 電子メールの受信者のメールアドレスのドメイン名 a.b.e",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-13-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "接続元 IPアドレス BBB.45.67.90, 電子メールの送信者のメールアドレスのドメイン名 a.b.d, 電子メールの受信者のメールアドレスのドメイン名 a.b.c",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-13-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IP",
+      "meaning": "記号、単位または略称",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "記号、単位または略称",
+      "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-13-09-reason",
+        "am1-13-10-reason",
+        "am1-13-11-summary"
+      ],
+      "kind": "table",
+      "title": "メールサーバの中継ログ",
+      "rows": [
+        [
+          "接続元",
+          "社外のIPアドレス"
+        ],
+        [
+          "送信者・受信者",
+          "両方が社外のドメイン"
+        ]
+      ]
+    }
+  ]
+}

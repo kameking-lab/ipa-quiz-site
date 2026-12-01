@@ -1,0 +1,241 @@
+{
+  "question_id": "db-2024a-am1-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "DNSキャッシュポイズニング攻撃に対して有効な対策はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNSサーバにおいて、侵入したマルウェアをリアルタイムに隔離する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS問合せに使用するDNSヘッダー内のIDを固定せずにランダムに変更する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "DNS問合せに使用する送信元ポート番号を53番に固定する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "外部からのDNS問合せに対しては、宛先ポート番号53のものだけに応答する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ディーエヌエスキャッシュポイズニングに有効な対策はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-15-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。名前解決キャッシュの保護。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-15-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスキャッシュポイズニング攻撃に対して有効な対策はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-15-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエヌエスサーバにおいて、侵入したマルウェアをリアルタイムに隔離する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-15-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディーエヌエス問合せに使用するディーエヌエスヘッダー内のアイディーを固定せずにランダムに変更する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-15-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ディーエヌエス問合せに使用する送信元ポート番号を53番に固定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-15-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。外部からのディーエヌエス問合せに対しては、宛先ポート番号53のものだけに応答する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-15-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスキャッシュポイズニングに有効な対策はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-15-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「ディーエヌエス問合せに使用するディーエヌエスヘッダー内のアイディーを固定せずにランダムに変更する」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-15-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスの問い合わせと応答を結びつける情報に注目します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-15-10-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ディーエヌエス問合せに使用するディーエヌエスヘッダー内のアイディーを固定せずにランダムに変更する」という内容でした。問い合わせの識別子を都度変えると、問い合わせに合う応答を第三者が予測しにくくなります。受け取った応答が、その問い合わせと対応しているか確かめるための対策です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-15-11-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "問い合わせの識別子をランダムに変えるのが、この設問の対策です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNSサーバにおいて、侵入したマルウェアをリアルタイムに隔離する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-15-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "DNS問合せに使用するDNSヘッダー内のIDを固定せずにランダムに変更する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-15-10-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "DNS問合せに使用する送信元ポート番号を53番に固定する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-15-10-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "外部からのDNS問合せに対しては、宛先ポート番号53のものだけに応答する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-15-10-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "I",
+      "meaning": "記号、単位または略称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-15-09-reason",
+        "am1-15-10-reason",
+        "am1-15-11-summary"
+      ],
+      "kind": "compare",
+      "title": "名前解決キャッシュの保護",
+      "rows": [
+        [
+          "識別子",
+          "問い合わせと応答の照合"
+        ],
+        [
+          "対策",
+          "問い合わせIDをランダム化"
+        ]
+      ]
+    }
+  ]
+}

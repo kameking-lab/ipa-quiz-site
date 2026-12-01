@@ -1,0 +1,311 @@
+{
+  "question_id": "db-2022a-am1-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "投資効果を正味現在価値法で評価するとき、最も投資効果が大きい(又は最も損失が小さい) シナリオはどれか。ここで、期間は3年間,割引率は5%とし、各シナリオのキャッシュフローは表のとおりとする。",
+    "conditions": [
+      "〔キャッシュフロー：万円〕列は初期投資額、1年目回収額、2年目回収額、3年目回収額。A：220、40、80、120。B：220、120、80、40。C：220、80、80、80。投資をしない：0、0、0、0。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A"
+      },
+      {
+        "label_official": "イ",
+        "text": "B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "C"
+      },
+      {
+        "label_official": "エ",
+        "text": "投資をしない"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "正味現在価値法で、最も投資効果が大きいか、最も損失が小さいのはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-24-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。投資の現在価値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "投資効果を正味現在価値法で評価するとき、最も投資効果が大きい、かっこ、又は最も損失が小さい、かっこ閉じ、シナリオはどれか。ここで、期間は3年間、割引率は5パーセントとし、各シナリオのキャッシュフローは表のとおりとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-04-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "キャッシュフロー、万円。列は初期投資額、1年目回収額、2年目回収額、3年目回収額。エー、220、40、80、120。ビー、220、120、80、40。シー、220、80、80、80。投資をしない、0、0、0、0。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-05-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3通りの投資案と、投資しない場合の、投資額と年ごとの回収額を並べた表です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-24-07-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ビー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-24-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。シー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-24-09-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。投資をしない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-24-10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正味現在価値法で、最も投資効果が大きいか、最も損失が小さいのはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「ビー」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-24-12-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は3年間、割引率が5パーセントです。エー、ビー、シーの初期投資は各220万円です。後で受け取るお金は、今の価値に直して比べます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-24-13-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ビー」という内容でした。1年後の額は1.05で、2年後は1.05の2乗で、3年後は1.05の3乗で割ります。ビーの額は、120、80、40万円です。この3つをそれぞれ現在価値に直し、足し合わせた結果から220万円を引くと約1.40万円です。エーとシーは負になり、投資しない場合は0万円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-24-14-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "大きな回収額を早く受け取るシナリオビーの正味現在価値が最も高くなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-24-13-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "B",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-24-13-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-24-13-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "投資をしない",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-24-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q24.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-24-12-reason",
+        "am1-24-13-reason",
+        "am1-24-14-summary"
+      ],
+      "kind": "calc",
+      "title": "投資の現在価値",
+      "rows": [
+        [
+          "Bの回収を現在価値に直す",
+          "120/1.05 + 80/1.05² + 40/1.05³"
+        ],
+        [
+          "初期投資を引く",
+          "約1.40万円"
+        ],
+        [
+          "投資なし",
+          "0万円"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "割引率",
+          "5%"
+        ],
+        [
+          "期間",
+          "3年間"
+        ],
+        [
+          "投資する場合の初期投資",
+          "220万円"
+        ]
+      ]
+    }
+  ]
+}
