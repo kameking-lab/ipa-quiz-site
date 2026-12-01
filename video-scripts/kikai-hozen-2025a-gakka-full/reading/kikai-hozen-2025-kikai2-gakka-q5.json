@@ -87,7 +87,7 @@
       "id": "6",
       "role": "reveal",
       "source_ref": "choices[〇]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。前の制御装置の出力を、後の装置の目標値にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -98,7 +98,7 @@
       "id": "7",
       "role": "reason",
       "source_ref": "choices[〇]",
-      "say": "カスケード制御は、フィードバック制御系において一次調節計の出力を二次調節計の目標値とする制御方式です。",
+      "say": "一つの制御装置の出力で、もう一つの目標を決める、という記述でした。フィードバック制御は、測った結果を目標に近づける仕組みです。カスケード制御では、前の装置が出した指示を、次の装置が目指す値として受け取ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -109,7 +109,7 @@
       "id": "8",
       "role": "summary",
       "source_ref": "choices[〇]",
-      "say": "カスケード制御では、外側の調節計の出力が内側の制御系の目標値になります。",
+      "say": "カスケード制御は、二つの制御をつなぎ、前の出力を次の目標にする方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -120,7 +120,7 @@
     {
       "choice_label": "〇",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "カスケード制御とは、フィードバック制御系において、1つの制御装置の出力信号によって他の制御系の目標値を決定する制御である。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "7"
@@ -129,7 +129,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "カスケード制御とは、フィードバック制御系において、1つの制御装置の出力信号によって他の制御系の目標値を決定する制御である。",
-      "error_span": "カスケード制御とは、フィードバック制御系において、1つの制御装置の出力信号によって他の制御系の目標値を決定する制御である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "7"
     }
@@ -144,6 +144,25 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "カスケード制御の信号の流れ",
+      "rows": [
+        [
+          "前の制御装置",
+          "現在の状態から次の指示を出す"
+        ],
+        [
+          "後の制御装置",
+          "受け取った値を目標に調整する"
+        ]
+      ],
+      "caption": "前の出力が次の目標になる",
+      "progressive": true,
+      "after_segment": "7"
     }
   ]
 }

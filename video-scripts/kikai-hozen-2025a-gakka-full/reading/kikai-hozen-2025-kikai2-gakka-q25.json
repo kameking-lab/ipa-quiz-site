@@ -88,7 +88,7 @@
       "id": "6",
       "role": "reveal",
       "source_ref": "choices[〇]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。直径が公称径より七パーセントを超えて減ったロープは使えません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "7",
       "role": "reason",
       "source_ref": "choices[〇]",
-      "say": "クレーン等安全規則では、玉掛け用ワイヤロープのうち、直径の減少が公称径の七パーセントを超えるものの使用を禁止しています。",
+      "say": "玉掛けのワイヤロープで、直径が公称径の七パーセントを超えて減ったら使用できない、という記述でした。玉掛けは、荷物にロープなどを掛けてつる準備をする作業です。公称径はもとの規格の太さです。そこからどれだけ細くなったかを比べます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -110,7 +110,7 @@
       "id": "8",
       "role": "summary",
       "source_ref": "choices[〇]",
-      "say": "直径の減少が公称径の七パーセントを超えるワイヤロープは、玉掛けに使用できません。",
+      "say": "使用禁止を判断する境目の語は、七パーセントを超える、です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -121,7 +121,7 @@
     {
       "choice_label": "〇",
       "verdict": "correct",
-      "judgement_span": "正しい",
+      "judgement_span": "クレーン等安全規則によると、玉掛け作業において、ワイヤロープの直径の減少が公称径の7%を超えるものは使用不可である。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "7"
@@ -130,7 +130,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "クレーン等安全規則によると、玉掛け作業において、ワイヤロープの直径の減少が公称径の7%を超えるものは使用不可である。",
-      "error_span": "クレーン等安全規則によると、玉掛け作業において、ワイヤロープの直径の減少が公称径の7%を超えるものは使用不可である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "7"
     }
@@ -156,6 +156,24 @@
     {
       "claim": "直径の減少が公称径の7パーセントを超える玉掛け用ワイヤロープの使用禁止。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000034"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "玉掛け用ワイヤロープの使用基準",
+      "rows": [
+        [
+          "公称径",
+          "規格で示す直径"
+        ],
+        [
+          "直径の減少",
+          "公称径の7%を超えると使用不可"
+        ]
+      ],
+      "caption": "減少分を公称径と比べる",
+      "after_segment": "7"
     }
   ]
 }

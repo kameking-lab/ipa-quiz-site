@@ -152,7 +152,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "穴の直径は四十・〇二から四十・〇三ミリメートルです。軸は四十・〇〇から四十・〇一ミリメートルです。最も小さい穴と最も大きい軸を組み合わせても、すきまが〇・〇一ミリメートル残ります。",
+      "say": "アのすきまばめは、軸を穴に入れたとき、必ずすき間が残ることです。条件は基準が四十ミリで、穴の直径は四十点ゼロ二から四十点ゼロ三です。軸は四十点ゼロゼロから四十点ゼロ一です。一番狭くなるように小さい穴と大きい軸を選んでも、四十点ゼロ二から四十点ゼロ一を引いて、ゼロ点ゼロ一ミリのすき間が残ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "穴の最小寸法が軸の最大寸法を上回るなら、常にすきまができます。",
+      "say": "最も小さい穴から最も大きい軸の直径を引いて正なら、どの組でもすき間が残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "しまりばめ",
-      "error_span": "しまりばめ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -191,7 +191,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "中間ばめ",
-      "error_span": "中間ばめ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "しめしろばめ",
-      "error_span": "しめしろばめ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     }
@@ -210,5 +210,36 @@
       "kind": "diagram",
       "audio_mode": "overview"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "穴と軸の最も小さいすき間",
+      "rows": [
+        [
+          "最小の穴",
+          "40.02 mm"
+        ],
+        [
+          "最大の軸",
+          "40.01 mm"
+        ],
+        [
+          "最小すき間",
+          "40.02 − 40.01 ＝ 0.01 mm"
+        ]
+      ],
+      "caption": "最小の穴と最大の軸を組み合わせる",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "基準径 40 mm",
+        "穴 40.02～40.03 mm",
+        "軸 40.00～40.01 mm"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kikai-hozen/2025-q50.webp"
   ]
 }

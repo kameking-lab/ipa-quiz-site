@@ -130,7 +130,7 @@
       "id": "9",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "規定の条件で円すいをグリースに入れ、その深さを測ります。深く入るほど、グリースが軟らかいということです。",
+      "say": "エは、ちょう度が大きければ軟らかい、でした。ちょう度は、決まった条件で円すいを入れて、どれだけ深く入るかを示す値です。軟らかいほど円すいは深く入ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "放熱は油の粘度だけで決まらず、循環して熱を運べるかが重要です。",
+      "say": "アは、粘りが少ない油ほど放熱しにくい、でした。放熱には、油が流れて熱を運べるかなども関係します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "粘度指数が高い油ほど、温度による粘度変化は小さくなります。",
+      "say": "イは、温度で粘りが大きく変わるほど粘度指数が高い、でした。粘度指数が高い油は、温度で粘りが変わりにくくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "圧送では流動抵抗が小さく、配管を流れやすいグリースが必要です。",
+      "say": "ウは、配管で送るグリースには粘りが大きいものを使う、でした。送りやすいように、配管内を流れやすいものを選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "ちょう度は円すいの貫入深さで表します。",
+      "say": "ちょう度は軟らかさ、粘度指数は温度で粘りが変わりにくい程度を示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,24 +186,24 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "粘度が低い潤滑油ほど、放熱力は小さい。",
-      "error_span": "粘度が低い潤滑油ほど、放熱力は小さい。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "10"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "粘度変化の大きい潤滑油ほど、粘度指数は高い。",
-      "error_span": "粘度変化の大きい潤滑油ほど、粘度指数は高い。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "11"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "配管内を圧送するグリースは、見かけ粘度の高いものが使用される。",
-      "error_span": "配管内を圧送するグリースは、見かけ粘度の高いものが使用される。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "12"
     },
     {
@@ -213,6 +213,24 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "9"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ちょう度と粘度指数",
+      "rows": [
+        [
+          "ちょう度",
+          "大きいほど軟らかい"
+        ],
+        [
+          "粘度指数",
+          "高いほど温度で粘度が変わりにくい"
+        ]
+      ],
+      "caption": "何を比べる値かを見分ける",
+      "after_segment": "9"
     }
   ]
 }

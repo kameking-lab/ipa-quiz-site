@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。支点エーの反力イコール二百十ニュートン、支点ビーの反力イコール九十ニュートンです。",
+      "say": "正解はエ。エーが二百十ニュートン、ビーが九十ニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "支点ビーを中心に力のモーメントを考えます。支点エーの反力に腕の長さ百センチメートルを掛けた値と、荷重三百ニュートンに七十センチメートルを掛けた値が等しくなります。支点エーの反力は二百十ニュートンです。支点ビーの反力は、荷重三百ニュートンから二百十ニュートンを引いて九十ニュートンです。",
+      "say": "エは、左のエーが二百十、右のビーが九十ニュートンでした。条件は、下向きに三百ニュートンが、エーから三十センチ、ビーから七十センチの所にかかることです。ビーを支点にして、反対向きに回す二つの力を比べます。荷重の三百に七十を掛けた値と、エーが支える力に支点間の百を掛けた値が等しくなります。だからエーは三百掛ける七十を百で割って二百十です。全体を三百で支えるので、ビーは残りの九十です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -163,7 +163,7 @@
       "id": "12",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "反力は、力のつり合いとモーメントのつり合いで求めます。",
+      "say": "片方を回転の基準にして一方の反力を出し、その反力を全荷重から引いてもう一方を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "RA＝90N　RB＝210N",
-      "error_span": "RA＝90N　RB＝210N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -183,7 +183,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "RA=120N　RB＝180N",
-      "error_span": "RA=120N　RB＝180N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -191,7 +191,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "RA=180N　RB＝120N",
-      "error_span": "RA=180N　RB＝120N",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "11"
     },
@@ -232,5 +232,36 @@
       "meaning": "演算子、量または記号",
       "reading": "イコール"
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "両端支持はりに働く反力",
+      "rows": [
+        [
+          "支点間の距離",
+          "30 ＋ 70 ＝ 100 cm"
+        ],
+        [
+          "左Aの反力",
+          "300 × 70 ÷ 100 ＝ 210 N"
+        ],
+        [
+          "右Bの反力",
+          "300 − 210 ＝ 90 N"
+        ]
+      ],
+      "caption": "Bを基準に回す力がつり合う",
+      "progressive": true,
+      "after_segment": "11",
+      "pinned_numbers": [
+        "荷重 300 N",
+        "Aから30 cm",
+        "Bから70 cm"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kikai-hozen/2025-q47.webp"
   ]
 }
