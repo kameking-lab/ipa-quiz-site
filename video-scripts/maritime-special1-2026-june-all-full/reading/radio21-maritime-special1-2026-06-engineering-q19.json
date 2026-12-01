@@ -143,7 +143,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q19-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。40ボルトです。",
+      "say": "正解は4番。最大の幅エーは40ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q19-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "変調度は包絡線の最大幅と最小幅の差を、両者の和で割った値です。エーから10を引いた値を、エーに10を足した値で割ると0.6です。整理すると、エーの0.4倍が16になり、エーは40ボルトです。",
+      "say": "4番は40ボルトでした。条件は、波形の最小幅が10ボルトで、変調度が60パーセントです。変調度は幅の差を幅の合計で割った割合です。エーから10を引いた値を、エーに10を足した値で割ると0.6です。両辺にエーと10の和を掛けます。すると、エーの0.4倍が16です。16を0.4で割ると、エーは40ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q19-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "変調度は最大幅と最小幅の差を、両者の和で割って表します。",
+      "say": "変調度は波形の最大幅と最小幅の差を、2つの幅の合計で割った値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,6 +258,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime-special1-2026-06-engineering-q19-11",
+      "kind": "calc",
+      "title": "波形の最大幅を求める",
+      "rows": [
+        [
+          "差を合計で割る",
+          "(A − 10) ÷ (A ＋ 10) ＝ 0.6"
+        ],
+        [
+          "両辺を整理する",
+          "0.4 × A ＝ 16"
+        ],
+        [
+          "最大幅を出す",
+          "16 ÷ 0.4 ＝ 40 V"
+        ]
+      ],
+      "caption": "変調度60％は割合にすると0.6",
+      "pinned_numbers": [
+        "最小幅 10 V",
+        "変調度 60％"
+      ],
+      "progressive": true
     }
   ]
 }

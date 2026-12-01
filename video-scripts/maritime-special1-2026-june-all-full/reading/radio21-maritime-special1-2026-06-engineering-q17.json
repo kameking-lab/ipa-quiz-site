@@ -123,7 +123,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q17-08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。10時間です。",
+      "say": "正解は2番。計算上、通常は10時間まで連続使用できます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -135,7 +135,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q17-09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "容量30アンペア時を、負荷電流3アンペアで割ると、10時間になります。10時間率の条件に対応する電流なので、ここでは表示容量をそのまま使えます。",
+      "say": "2番は10時間でした。条件は、端子電圧6ボルト、容量30アンペア時、電流3アンペアです。容量は10時間率で示されています。アンペア時は、電流と流した時間を掛けた単位です。30アンペア時を3アンペアで割ると10時間になります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -148,7 +148,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q17-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。30エーエイチを3エーで使う理想計算は5時間ではなく10時間。",
+      "say": "1番は5時間でした。3アンペアを5時間流すと15アンペア時で、示された容量の半分です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -161,7 +161,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q17-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。15時間なら3アンペアかける15時間イコール45エーエイチを要し、定格30エーエイチを超える。",
+      "say": "3番は15時間でした。3アンペアを15時間流すには45アンペア時が必要なので、この電池の30アンペア時を超えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q17-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。20時間なら60エーエイチを要し、定格30エーエイチを超える。",
+      "say": "4番は20時間でした。3アンペアを20時間流すには60アンペア時が必要です。示された容量では届きません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q17-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "アンペア時をアンペアで割ると、使用時間の時間が求まります。",
+      "say": "容量を、1時間あたりに使う電気の量で割ると使用時間が求まります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "15 時間",
       "error_span": "15 時間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q17-11"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "20 時間",
       "error_span": "20 時間",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q17-12"
     }
   ],
@@ -271,6 +271,35 @@
       "literal": "=",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "radio21-maritime-special1-2026-06-engineering-q17-09",
+      "kind": "calc",
+      "title": "鉛蓄電池の連続使用時間",
+      "rows": [
+        [
+          "容量",
+          "30 Ah"
+        ],
+        [
+          "流れる電流",
+          "3 A"
+        ],
+        [
+          "時間",
+          "30 Ah ÷ 3 A ＝ 10時間"
+        ]
+      ],
+      "caption": "容量を電流で割る",
+      "pinned_numbers": [
+        "端子電圧 6 V",
+        "容量 30 Ah",
+        "電流 3 A",
+        "10時間率"
+      ],
+      "progressive": true
     }
   ]
 }

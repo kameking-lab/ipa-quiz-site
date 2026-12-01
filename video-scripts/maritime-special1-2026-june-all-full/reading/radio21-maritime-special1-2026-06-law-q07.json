@@ -121,7 +121,7 @@
       "id": "radio21-maritime-special1-2026-06-law-q07-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。免許記録に記録されているものの範囲内で通信を行うため必要最小のものです。",
+      "say": "正解は3番。免許記録の範囲内で、通信に必要な最小の空中線電力です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "radio21-maritime-special1-2026-06-law-q07-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "空中線電力は、免許記録に記録されているものの範囲内で、通信に必要な最小のものを使います。",
+      "say": "3番は免許記録の範囲内で必要最小の電力でした。空中線とはアンテナです。通信できるなら、アンテナに必要以上の電力をかけないほうが、他局への混信を防げます。遭難通信は問題に明記された例外です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "radio21-maritime-special1-2026-06-law-q07-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。相手局の要求電力ではなく、免許記録内で必要最小限とします。",
+      "say": "1番は相手の局が求める電力でした。相手の希望よりも、免許記録の範囲と通信に必要な最小限という条件が優先されます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime-special1-2026-06-law-q07-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。申請書の記載だけでは足りず、免許記録に記録された範囲が基準。",
+      "say": "2番は申請書に記載した電力でした。申請書には希望を書きます。実際の運用で基準にするのは、免許を受けた際の記録です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -168,7 +168,7 @@
       "id": "radio21-maritime-special1-2026-06-law-q07-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。必要最大ではなく必要最小。",
+      "say": "4番は免許記録の範囲内で必要最大の電力でした。免許記録を基準にする点は合っています。大きいほうを選ぶと必要以上の電波を出すことになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -180,7 +180,7 @@
       "id": "radio21-maritime-special1-2026-06-law-q07-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "免許記録の範囲と、通信に必要な最小の電力の両方が条件です。",
+      "say": "遭難通信を除き、免許記録の範囲内で、通信が成立するために必要な分だけ電力を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "無線局の免許の申請書に記載したもの",
       "error_span": "無線局の免許の申請書に記載したもの",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime-special1-2026-06-law-q07-11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "免許記録に記録されているものの範囲内で通信\nを行うため必要最大のもの",
       "error_span": "免許記録に記録されているものの範囲内で通信\nを行うため必要最大のもの",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime-special1-2026-06-law-q07-12"
     }
   ],
@@ -226,6 +226,28 @@
     {
       "claim": "空中線電力は、免許記録に記録されているものの範囲内で、通信に必要な最小のものを使います。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000131/20260527_507AC0000000046"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-special1-2026-06-law-q07-09",
+        "radio21-maritime-special1-2026-06-law-q07-11",
+        "radio21-maritime-special1-2026-06-law-q07-12"
+      ],
+      "kind": "steps",
+      "title": "通常の通信で使う電力",
+      "rows": [
+        [
+          "免許記録を確認",
+          "許されている範囲を把握"
+        ],
+        [
+          "必要最小に調整",
+          "通信ができる分だけ使う"
+        ]
+      ],
+      "caption": "遭難通信は例外"
     }
   ]
 }

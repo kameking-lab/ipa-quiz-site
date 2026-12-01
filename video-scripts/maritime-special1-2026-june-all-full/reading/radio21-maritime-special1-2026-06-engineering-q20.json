@@ -121,7 +121,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q20-08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄エー、狭い。空欄ビー、小さいです。",
+      "say": "正解は1番。周波数帯幅は狭く、選択性フェージングの影響は小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q20-09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ディーエスビー方式は上下両方の側波帯を使います。エスエスビー方式は片側の側波帯だけを使うため、占有周波数帯幅が狭く、周波数ごとに減衰の程度が異なる選択性フェージングの影響も小さくなります。",
+      "say": "1番は、周波数の幅が狭く、選択性フェージングの影響が小さいでした。側波帯は、音声を元の波に載せたときにできる周波数の帯です。エスエスビーは片側だけ、ディーエスビーは両側を使います。片側だけなら、周波数により弱まり方が違う影響を受けにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q20-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。帯域は狭いが、フェージングの影響が大きいという組合せが逆。",
+      "say": "2番は幅が狭く、影響は大きいでした。幅が狭い点は合っています。広い周波数範囲を使う場合より、範囲内で弱まり方がばらつく影響は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -156,7 +156,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q20-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エスエスビーの占有帯域はディーエスビーより広くない。",
+      "say": "3番は幅が広く、影響は小さいでした。影響の大小は合っています。使う帯が片側だけなので、両側を使う場合よりも幅は狭くなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q20-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。帯域が広いという前半が逆で、フェージングも大きくなるという後半も逆。",
+      "say": "4番は幅が広く、影響は大きいでした。側波帯を片側に絞るので、幅も影響も、両側を使う場合より小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -181,7 +181,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q20-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "使う側波帯の数が、占有周波数帯幅の違いにつながります。",
+      "say": "側波帯を1つだけ使う方式は、両側を使う方式より必要な周波数の範囲が狭くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "狭い     大きい",
       "error_span": "狭い     大きい",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q20-10"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "広い     小さい",
       "error_span": "広い     小さい",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q20-11"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "広い     大きい",
       "error_span": "広い     大きい",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q20-12"
     }
   ],
@@ -233,6 +233,31 @@
       "literal": "DSB",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "ディーエスビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-special1-2026-06-engineering-q20-09",
+        "radio21-maritime-special1-2026-06-engineering-q20-10"
+      ],
+      "kind": "compare",
+      "title": "SSBとDSBの違い",
+      "rows": [
+        [
+          "SSB",
+          "側波帯を片側だけ使う"
+        ],
+        [
+          "DSB",
+          "側波帯を両側使う"
+        ],
+        [
+          "選択性フェージング",
+          "周波数によって信号の弱まり方が異なる"
+        ]
+      ],
+      "caption": "狭い帯域ほど周波数ごとの弱まりの差が出にくい"
     }
   ]
 }

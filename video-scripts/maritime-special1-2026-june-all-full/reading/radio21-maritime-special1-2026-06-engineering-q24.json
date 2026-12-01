@@ -121,7 +121,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q24-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。雨や雪による反射波のため、物標の識別が困難なとき、という記述です。",
+      "say": "正解は3番。雨や雪の反射で目標が見分けにくいときです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -133,7 +133,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q24-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "雨や雪からの反射は、レーダーの映像で広がって見えることがあります。エフティーシーを調整すると、このような反射を抑えて物標を識別しやすくできます。",
+      "say": "3番は雨や雪で物標を見分けにくい場合でした。物標とは見つけたい船などの目標です。広い範囲に雨や雪があると、反射が距離方向に長く続きます。エフティーシーは、長く続く戻りを弱めて、目標の短い反射を目立たせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q24-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。映像の明るさ自体の調整は、エフティーシーによる雨雪反射の抑制とは異なります。",
+      "say": "1番は映像が暗い場合でした。表示全体の明るさの問題なら、表示の輝度を調整する場面です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -157,7 +157,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q24-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。近距離の波などによる中心付近の強い反射を抑えるには、エスティーシーを用います。",
+      "say": "2番は中心付近だけ明るすぎる場合でした。近くの海面の反射なら、送信直後の受信感度を下げるエスティーシーで抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -169,7 +169,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q24-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。掃引線の表示不良はエフティーシーの雨雪反射抑制とは別の問題。",
+      "say": "4番は掃引線が見えない場合でした。掃引線は中心から外へ伸びる表示の基準になる線です。この線が見えない問題は、雨や雪の反射を抑えても直りません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -182,7 +182,7 @@
       "id": "radio21-maritime-special1-2026-06-engineering-q24-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "雨や雪の反射と、近距離の海面反射では、用いる調整が異なります。",
+      "say": "エフティーシーは、雨や雪から長く続いて返る反射を抑えて、短く返る目標の反射を見やすくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "映像が暗いため、物標の識別が困難なとき。",
       "error_span": "映像が暗いため、物標の識別が困難なとき。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q24-10"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "指示器の中心付近が明るすぎて、物標の識別が\n困難なとき。",
       "error_span": "指示器の中心付近が明るすぎて、物標の識別が\n困難なとき。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q24-11"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "掃引線が見えないため、物標の識別が困難なと\nき。",
       "error_span": "掃引線が見えないため、物標の識別が困難なと\nき。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "radio21-maritime-special1-2026-06-engineering-q24-12"
     }
   ],
@@ -229,6 +229,33 @@
       "literal": "FTC",
       "meaning": "単位、略語、または原文の変数・ラベル",
       "reading": "エフティーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "radio21-maritime-special1-2026-06-engineering-q24-09",
+        "radio21-maritime-special1-2026-06-engineering-q24-10",
+        "radio21-maritime-special1-2026-06-engineering-q24-11",
+        "radio21-maritime-special1-2026-06-engineering-q24-12"
+      ],
+      "kind": "compare",
+      "title": "レーダー映像の見づらさ",
+      "rows": [
+        [
+          "雨・雪の反射",
+          "FTCで抑える"
+        ],
+        [
+          "近距離の海面反射",
+          "STCで抑える"
+        ],
+        [
+          "映像全体が暗い",
+          "表示の明るさを調整"
+        ]
+      ],
+      "caption": "FTCは広い範囲の雨や雪の反射に使う"
     }
   ]
 }
