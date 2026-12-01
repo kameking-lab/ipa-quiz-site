@@ -1,0 +1,274 @@
+{
+  "question_id": "kogai-large-water-2026-annual-gakka-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R08_10.pdf",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf",
+    "law_reference_date": "2026-04-01"
+  },
+  "original": {
+    "prompt": "エスチャリーの流動解析モデルに関する記述として，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "海面における境界条件として，日射量，風向・風速，気温，湿度，気圧などの気象要素の情報が必要である。"
+      },
+      {
+        "label_official": "2",
+        "text": "鉛直方向の運動については静水圧近似を導入している。"
+      },
+      {
+        "label_official": "3",
+        "text": "流動解析モデルの検証では，水温や塩分の分布及びそれらの時間変化と，現場観測値との比較が必要である。"
+      },
+      {
+        "label_official": "4",
+        "text": "流動解析モデルでの潮流の検証では，潮流楕円の比較が必要である。"
+      },
+      {
+        "label_official": "5",
+        "text": "三次元的マルチレベルモデルは，エスチャリーの解析に用いられるが，湖沼の流動場解析には適用できない。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "エスチャリーの流動解析モデルに関する記述として、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問二。エスチャリーの流動解析。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスチャリーの流動解析モデルに関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。海面における境界条件として、日射量、風向、風速、気温、湿度、気圧などの気象要素の情報が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。鉛直方向の運動については静水圧近似を導入している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。流動解析モデルの検証では、水温や塩分の分布及びそれらの時間変化と、現場観測値との比較が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。流動解析モデルでの潮流の検証では、潮流楕円の比較が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "五番。三次元的マルチレベルモデルは、エスチャリーの解析に用いられるが、湖沼の流動場解析には適用できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスチャリーの流動解析モデルに関する記述として、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は五番。三次元的マルチレベルモデルは、エスチャリーの解析に用いられるが、湖沼の流動場解析には適用できない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "三次元マルチレベルモデルは水域を水平、鉛直に区分して流れを計算するもので、湖沼にも適用できる。エスチャリーで使える一方、湖沼には適用できないと断定した五番が誤り。境界条件としての気象情報や、観測した水温、塩分、潮流との比較は、モデルの設定、検証で確認する要素です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番。水面の熱収支や風による流動などの境界条件に気象要素を与える記述です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "二番。鉛直方向に静水圧近似を導入する流動解析の扱いを述べている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番。計算した水温、塩分の空間分布や時間変化を、現場観測と比較して検証する記述です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番。潮流の向き、大きさの周期的な変化を潮流楕円で比較する検証の記述です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "三次元マルチレベルモデルは、沿岸域だけでなく湖沼の流れにも使えます。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "海面における境界条件として，日射量，風向・風速，気温，湿度，気圧などの気象要素の情報が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "鉛直方向の運動については静水圧近似を導入している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "流動解析モデルの検証では，水温や塩分の分布及びそれらの時間変化と，現場観測値との比較が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "流動解析モデルでの潮流の検証では，潮流楕円の比較が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "三次元的マルチレベルモデルは，エスチャリーの解析に用いられるが，湖沼の流動場解析には適用できない。",
+      "error_span": "三次元的マルチレベルモデルは，エスチャリーの解析に用いられるが，湖沼の流動場解析には適用できない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ]
+}
