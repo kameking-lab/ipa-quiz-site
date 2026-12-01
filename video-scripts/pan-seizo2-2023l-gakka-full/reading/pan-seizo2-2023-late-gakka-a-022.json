@@ -1,0 +1,163 @@
+{
+  "question_id": "pan-seizo2-2023-late-gakka-a-022",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B39-%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%EF%BC%88%E3%83%91%E3%83%B3%E8%A3%BD%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "ショ糖脂肪酸エステルは、乳化剤である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "ショ糖脂肪酸エステルについて、記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。ショ糖脂肪酸エステル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ショ糖脂肪酸エステルは、乳化剤である。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ショ糖脂肪酸エステルについて、記述は正しいか、誤りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q22.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "乳化とは、水と油を混ざった状態にすることです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述では、ショ糖脂肪酸エステルは、乳化剤である。この記述は正しいです。水と油のように混ざりにくい成分をなじませるための乳化剤です。砂糖そのものの甘味料としての役割との違いを押さえます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q22.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水と油のように混ざりにくい成分をなじませるための乳化剤です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "ショ糖脂肪酸エステルは、乳化剤である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "ショ糖脂肪酸エステルは、乳化剤である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q22.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.08"
+      ],
+      "kind": "term_list",
+      "title": "ショ糖脂肪酸エステル",
+      "rows": [
+        [
+          "まる",
+          "水と油のように混ざりにくい成分をなじませるための乳化剤です"
+        ]
+      ],
+      "active": {
+        "q22.08": 0
+      }
+    }
+  ]
+}
