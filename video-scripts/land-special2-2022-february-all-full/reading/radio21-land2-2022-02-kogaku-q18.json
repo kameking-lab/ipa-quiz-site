@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、熱電対形電流計です。",
+      "say": "正解は3番。高周波の電流には熱電対形電流計です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "熱電対形は高周波電流による発熱を測るため周波数に依存しにくい。",
+      "say": "3番は熱電対形電流計でした。熱電対は、温度差を電圧に変える部品です。測る電流で細い部分を温め、その熱を電圧に変えて読みます。電流の向きが短い間に何度も変わる高周波に向いています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。可動鉄片形は高周波で周波数特性や損失の制約を受けやすい。",
+      "say": "1番は可動鉄片形電流計でした。鉄片が磁力で動く量を読みます。高周波の測定に最も適する方式ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。電流力計形は高周波電流の直接測定に最適とはいえない。",
+      "say": "2番は電流力計形電流計でした。コイル同士に働く力で示す方式で、高周波の測定では熱を使う方式が適しています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。整流形は整流器の高周波特性による制約を受ける。",
+      "say": "4番は整流形電流計でした。電流の向きをそろえて測る方式です。この設問では、高い周波数で測りやすい熱電対形を選びます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "この電流計は、高周波電流の大きさを発熱から読み取ります。",
+      "say": "熱電対形電流計は、電流が向きを変える速さより、流れる電流が作る熱を利用します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "可動鉄片形電流計",
       "error_span": "可動鉄片形電流計",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -184,8 +184,39 @@
       "verdict": "incorrect",
       "judgement_span": "整流形電流計",
       "error_span": "整流形電流計",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "電流を測る4つの方式",
+      "rows": [
+        [
+          "熱電対形",
+          "電流で生じる熱を利用する"
+        ],
+        [
+          "可動鉄片形",
+          "鉄片に働く力で測る"
+        ],
+        [
+          "電流力計形",
+          "コイル同士に働く力で測る"
+        ],
+        [
+          "整流形",
+          "測る電流の向きをそろえる"
+        ]
+      ],
+      "caption": "高周波の測定に適するのは熱電対形"
     }
   ]
 }

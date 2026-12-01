@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、標本化回路です。",
+      "say": "正解は3番。量子化の前に、標本化回路を通ります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アナログ入力を標本化し、次に量子化、符号化する。",
+      "say": "3番は標本化回路でした。標本化とは、なめらかに変わる波の高さを一定の間隔で取り出すことです。それから、取り出した値を決まった段階に丸める量子化をします。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。高域フィルタは低周波を除くが、ピーシーエム送信の最初の標本化ではない。",
+      "say": "1番は高域フィルタでした。高い周波数を通し、低い周波数を弱める回路で、決まった間隔で高さを抜き取る回路ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。識別回路は量子化前のアナログ信号を周期的に標本化する回路ではない。",
+      "say": "2番は識別回路でした。信号を識別する回路で、送信側でまず波の高さを取る働きとは異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エーエフシーは周波数を自動制御する回路でピーシーエムの標本化段ではない。",
+      "say": "4番はエーエフシー回路でした。周波数のずれを自動で直すための回路で、標本化をする回路ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "送信側の処理は、標本化、量子化、符号化の順です。",
+      "say": "標本化で一定間隔の値を取り、量子化で決まった値に丸め、符号化で数字の列に直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "高域フィルタ(H P F)",
       "error_span": "高域フィルタ(H P F)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "識別回路",
       "error_span": "識別回路",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -236,6 +236,32 @@
       "literal": "AFC",
       "meaning": "原文の記号または識別子",
       "reading": "エーエフシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "PCM送信で音を数字にする順番",
+      "rows": [
+        [
+          "標本化",
+          "一定間隔で波の高さを取る"
+        ],
+        [
+          "量子化",
+          "決まった段階の数値に丸める"
+        ],
+        [
+          "符号化",
+          "数値を送れる符号に直す"
+        ]
+      ],
+      "caption": "量子化の前に波の高さを取り出す"
     }
   ]
 }

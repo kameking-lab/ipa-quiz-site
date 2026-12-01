@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、無線局を廃止したときです。",
+      "say": "正解は1番。この試験当時の規定では、無線局を廃止したときです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "無線局を廃止すると免許は効力を失い、1箇月以内に免許状を返納する。",
+      "say": "1番は無線局を廃止したときでした。廃止は、無線局を今後使わないよう取りやめることです。試験当時の規定では、無線局を廃止したら、免許状を1か月以内に総務大臣へ返します。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。6箇月以上の休止だけでは直ちに返納事由とはならない。",
+      "say": "2番は6か月以上運用を休止するときでした。休止は一時的に使わないことです。局を廃止する場合と区別します。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。汚損はこの設問の免許失効、返納事由ではない。",
+      "say": "3番は免許状を破損したり汚したりしたときでした。書類が傷んでも、無線局を廃止したわけではありません。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。発射停止命令だけでは免許失効、返納事由とならない。",
+      "say": "4番は発射停止を命じられたときでした。その命令は電波を出すのを止めるものです。局自体を廃止する手続とは別です。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "局の廃止で免許が効力を失うことが、免許状返納の判断の軸です。",
+      "say": "2022年2月の出題では、無線局を廃止したときの免許状の返納期限が1か月以内です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "６箇月以上無線局の運用を休止するとき。",
       "error_span": "６箇月以上無線局の運用を休止するとき。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -194,8 +194,34 @@
       "verdict": "incorrect",
       "judgement_span": "電波の発射の停止を命じられたとき。",
       "error_span": "電波の発射の停止を命じられたとき。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "廃止・休止・発射停止",
+      "rows": [
+        [
+          "廃止",
+          "局を取りやめ、免許状を1か月以内に返納"
+        ],
+        [
+          "休止",
+          "局の運用を一時的にやめる"
+        ],
+        [
+          "発射停止",
+          "命令により電波を止める"
+        ]
+      ],
+      "caption": "2022年2月の出題時点の扱い"
     }
   ]
 }

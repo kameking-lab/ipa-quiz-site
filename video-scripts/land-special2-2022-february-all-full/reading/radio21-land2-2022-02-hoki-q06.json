@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、6箇月です。",
+      "say": "正解は2番。主任無線従事者を選任した日から6か月以内です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "選任の日から6箇月以内に監督講習を受けさせる。",
+      "say": "2番は6か月でした。主任無線従事者は、無線設備の操作を監督する責任者です。省令が除く局を除き、免許人は選んだその日から6か月以内に、監督に関する講習を受けさせます。",
       "transform_codes": [
         "format"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。5年は再講習周期に関する数字で、初回期限ではない。",
+      "say": "4番は5年でした。5年は講習を受け直す間隔に関わる数字です。ここでは、新しく選任した後の最初の期限を聞いています。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "講習の期限を数える起点は、主任無線従事者を選任した日です。",
+      "say": "初めての監督講習について問われたら、選任の日から6か月以内と押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,8 +177,29 @@
       "verdict": "incorrect",
       "judgement_span": "５年",
       "error_span": "５年",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "主任無線従事者の監督講習",
+      "rows": [
+        [
+          "選任後の初回",
+          "6か月以内"
+        ],
+        [
+          "再講習",
+          "5年という別の期間が関わる"
+        ]
+      ],
+      "caption": "初回の期限を選任の日から数える"
     }
   ]
 }

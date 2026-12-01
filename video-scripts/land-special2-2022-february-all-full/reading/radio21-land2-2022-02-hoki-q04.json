@@ -116,7 +116,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、25010キロヘルツから960メガヘルツまでです。",
+      "say": "正解は1番。25010キロヘルツから960メガヘルツまでです。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "第二級陸特は第三級陸特の操作範囲も扱え、この50ワット、25010キロヘルツから960メガヘルツ帯が該当する。",
+      "say": "1番は25010キロヘルツから960メガヘルツまででした。外部の転換装置は、無線機の外で動作を切り替える装置です。陸上局、50ワット以下、レーダーを除く、電波の質に影響しないという条件をそろえて、この周波数範囲を選びます。",
       "transform_codes": [
         "format",
         "label",
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。960メガヘルツ以上という全域指定ではない。1215メガヘルツ以上の別条件とも区別する。",
+      "say": "2番は960メガヘルツ以上でした。960メガヘルツは、この条件では範囲の上端です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。4000から25010キロヘルツでは、この50ワット条件の所定帯域と異なる。",
+      "say": "3番は4000キロヘルツから25010キロヘルツまででした。25010キロヘルツは、この条件での下端です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。1606点5から4000キロヘルツは別の10ワット等の条件であり、この50ワット条件ではない。",
+      "say": "4番は1606.5キロヘルツから4000キロヘルツまででした。今回の下端である25010キロヘルツより低い範囲です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "操作範囲を判断するときは、資格、空中線電力、周波数帯の条件を一緒に確認しましょう。",
+      "say": "この周波数範囲は、50ワット以下で、電波の質に影響しない外部の転換装置を扱うという条件に対応します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "９６０ＭＨｚ以上",
       "error_span": "９６０ＭＨｚ以上",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "４,０００ｋＨｚから２５,０１０ｋＨｚまで",
       "error_span": "４,０００ｋＨｚから２５,０１０ｋＨｚまで",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "１,６０６.５ｋＨｚから４,０００ｋＨｚまで",
       "error_span": "１,６０６.５ｋＨｚから４,０００ｋＨｚまで",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -239,6 +239,32 @@
       "literal": "~",
       "meaning": "数値または単位",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "外部転換装置を操作できる範囲",
+      "rows": [
+        [
+          "陸上の無線局",
+          "アンテナに送る電力が50 W以下"
+        ],
+        [
+          "設備",
+          "レーダーを除く"
+        ],
+        [
+          "周波数",
+          "25,010 kHz～960 MHz"
+        ]
+      ],
+      "caption": "電波の質に影響しない操作が対象"
     }
   ]
 }
