@@ -1,0 +1,289 @@
+{
+  "question_id": "shokuhin-eisei-kanshiin-2024-annual-kiso-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007518.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000007518.pdf"
+  },
+  "original": {
+    "prompt": "表は、我が国における2008年、2014年及び2020年の三つの調査年における年齢階級別の医師及び薬剤師の人数を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "29歳以下について、医師の人数が薬剤師の人数の70％を下回るのは、調査年では2008年のみである。"
+      },
+      {
+        "label_official": "2",
+        "text": "薬剤師について、全体の人数に占める30～39歳の人数の割合が30％を上回っている調査年がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "2020年について、全体の人数に占める60～69歳の人数の割合は、医師と薬剤師のいずれも20％を下回っている。"
+      },
+      {
+        "label_official": "4",
+        "text": "医師の人数について、2014年に対する2020年の増加率が30％を上回っている年齢階級は、60～69歳及び70歳以上のみである。"
+      },
+      {
+        "label_official": "5",
+        "text": "薬剤師の人数について、全ての年齢階級で、2020年は2008年と比較して増加している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "医師と薬剤師の人数の表から、確実にいえることとして最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。医師と薬剤師の年齢構成。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、我が国における2008年、2014年及び2020年の三つの調査年における年齢階級別の医師及び薬剤師の人数を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "単位は人です。2008年、2014年、2020年の順に読みます。医師。全体は、286699、311205、339623。29歳以下は、26261、26548、31855。30歳から39歳は、66993、66780、68329。40歳から49歳は、71179、70388、69793。50歳から59歳は、60894、71276、70747。60歳から69歳は、30178、45648、60462。70歳以上は、31194、30565、38437。薬剤師。全体は、267751、288151、321982。29歳以下は、50214、38763、39980。30歳から39歳は、68068、73470、82378。40歳から49歳は、61662、68511、73305。50歳から59歳は、51277、59849、63575。60歳から69歳は、23424、33998、44162。70歳以上は、13106、13560、18582。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。29歳以下について、医師の人数が薬剤師の人数の70パーセントを下回るのは、調査年では2008年のみである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。薬剤師について、全体の人数に占める30歳から39歳の人数の割合が30パーセントを上回っている調査年がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2020年について、全体の人数に占める60歳から69歳の人数の割合は、医師と薬剤師のいずれも20パーセントを下回っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医師の人数について、2014年に対する2020年の増加率が30パーセントを上回っている年齢階級は、60歳から69歳及び70歳以上のみである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。薬剤師の人数について、全ての年齢階級で、2020年は2008年と比較して増加している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "医師と薬剤師の人数の表から、確実にいえることとして最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2020年について、全体の人数に占める60歳から69歳の人数の割合は、医師と薬剤師のいずれも20パーセントを下回っているという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "2020年の60歳から69歳が全体に占める割合を計算します。医師は60462人を339623人で割って約17点8パーセント。薬剤師は44162人を321982人で割って約13点7パーセントです。どちらも20パーセント未満です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。2014年も26548割る38763≒68点5パーセントで、医師は薬剤師の70パーセントを下回ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。30歳から39歳の割合は、2008年約25点4パーセント、2014年約25点5パーセント、2020年約25点6パーセントであり、全て30パーセント以下です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。60歳から69歳は約32点5パーセント増だが、70歳以上は、38437引く30565、割る30565≒25点8パーセント増です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。29歳以下は2008年の50214人から2020年の39980人へと減少している。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "年齢階級の人数は、比較する年の同じ職種の全体人数で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "29歳以下について、医師の人数が薬剤師の人数の70％を下回るのは、調査年では2008年のみである。",
+      "error_span": "29歳以下について、医師の人数が薬剤師の人数の70％を下回るのは、調査年では2008年のみである。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "薬剤師について、全体の人数に占める30～39歳の人数の割合が30％を上回っている調査年がある。",
+      "error_span": "薬剤師について、全体の人数に占める30～39歳の人数の割合が30％を上回っている調査年がある。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2020年について、全体の人数に占める60～69歳の人数の割合は、医師と薬剤師のいずれも20％を下回っている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医師の人数について、2014年に対する2020年の増加率が30％を上回っている年齢階級は、60～69歳及び70歳以上のみである。",
+      "error_span": "医師の人数について、2014年に対する2020年の増加率が30％を上回っている年齢階級は、60～69歳及び70歳以上のみである。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "薬剤師の人数について、全ての年齢階級で、2020年は2008年と比較して増加している。",
+      "error_span": "薬剤師の人数について、全ての年齢階級で、2020年は2008年と比較して増加している。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ]
+}

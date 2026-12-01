@@ -1,0 +1,322 @@
+{
+  "question_id": "shokuhin-eisei-kanshiin-2024-annual-kiso-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007518.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000007518.pdf"
+  },
+  "original": {
+    "prompt": "ある学校の生徒数25人のクラスについて、A、B、Cの三つの係への参加状況を調べたところ、次のことが分かった。このとき、確実にいえるのはどれか。",
+    "conditions": [
+      "ただし、この三つの係にはこのクラス以外の生徒は参加していないものとする。\n\n・このクラスの生徒は、必ずA、B、Cのうち一つ以上の係に参加しているが、A、B、C全ての係に参加している者はいない。\n・A係とB係の両方に参加している生徒の人数、B係とC係の両方に参加している生徒の人数、C係とA係の両方に参加している生徒の人数は、いずれも同じである。\n・B係の人数はC係の人数より7人多く、C係の人数はA係の人数より3人多い。\n・A係、B係、C係の合計人数は、34人である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A係だけに参加している生徒はいない。"
+      },
+      {
+        "label_official": "2",
+        "text": "A係とC係の合計人数は、B係の人数よりも多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "A係とB係の両方に参加している生徒の人数は、C係だけに参加している生徒の人数よりも多い。"
+      },
+      {
+        "label_official": "4",
+        "text": "B係だけに参加している生徒の人数は、B係に参加していない生徒の人数よりも多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "C係に参加している生徒のうち8人が、A係かB係のいずれかに参加している。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "三つの係への参加について、確実にいえるのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。係への参加状況。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある学校の生徒数25人のクラスについて、エー、ビー、シーの三つの係への参加状況を調べたところ、次のことが分かった。このとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、この三つの係にはこのクラス以外の生徒は参加していないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "このクラスの生徒は、必ずエー、ビー、シーのうち一つ以上の係に参加しているが、エー、ビー、シー全ての係に参加している者はいない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー係とビー係の両方に参加している生徒の人数、ビー係とシー係の両方に参加している生徒の人数、シー係とエー係の両方に参加している生徒の人数は、いずれも同じである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ビー係の人数はシー係の人数より7人多く、シー係の人数はエー係の人数より3人多い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー係、ビー係、シー係の合計人数は、34人である。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー係だけに参加している生徒はいない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー係とシー係の合計人数は、ビー係の人数よりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー係とビー係の両方に参加している生徒の人数は、シー係だけに参加している生徒の人数よりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビー係だけに参加している生徒の人数は、ビー係に参加していない生徒の人数よりも多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シー係に参加している生徒のうち8人が、エー係かビー係のいずれかに参加している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三つの係への参加について、確実にいえるのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s14",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ビー係だけに参加している生徒の人数は、ビー係に参加していない生徒の人数よりも多いという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ビー係の17人のうち、ビー係だけに入るのは17引く6イコール11人です。ビー係に入らないのは25引く17イコール8人なので、11人の方が多いです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。二つの係に参加する人数は34引く25イコール9人なので、一組当たり3人です。エー係は7人で、エー係だけの生徒は7引く6イコール1人いる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。三係をエーイコールエックス、ビーイコールエックス足す10、シーイコールエックス足す3とすると3エックス足す13イコール34です。エーとシーの合計は7足す10イコール17人で、ビーの人数と同じです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。エーとビーの両方に参加するのは3人です。シーだけに参加するのは10引く3引く3イコール4人なので、後者が多いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。シー係とエー係の重複は3人、シー係とビー係の重複は3人で、三係全てに入る生徒はいないため合計6人です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビー係に入らないのは25引く17イコール8人なので、11人の方が多いです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A係だけに参加している生徒はいない。",
+      "error_span": "A係だけに参加している生徒はいない。",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A係とC係の合計人数は、B係の人数よりも多い。",
+      "error_span": "A係とC係の合計人数は、B係の人数よりも多い。",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A係とB係の両方に参加している生徒の人数は、C係だけに参加している生徒の人数よりも多い。",
+      "error_span": "A係とB係の両方に参加している生徒の人数は、C係だけに参加している生徒の人数よりも多い。",
+      "reason_mode": "detailed",
+      "covered_by": "s18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "B係だけに参加している生徒の人数は、B係に参加していない生徒の人数よりも多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s18"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "C係に参加している生徒のうち8人が、A係かB係のいずれかに参加している。",
+      "error_span": "C係に参加している生徒のうち8人が、A係かB係のいずれかに参加している。",
+      "reason_mode": "detailed",
+      "covered_by": "s19"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ]
+}

@@ -1,0 +1,321 @@
+{
+  "question_id": "shokuhin-eisei-kanshiin-2024-annual-kiso-q30",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007518.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000007518.pdf"
+  },
+  "original": {
+    "prompt": "ある店は、新商品のアイスクリームを開発し、事前に販売数を予測した上で、1～6月まで販売した。表計算ソフトウェアを使って表Ⅰのシートを作成し、セル範囲B2～G2に月ごとの実際の販売数を、セル範囲B3～G3に月ごとの予測販売数を入力した。\n\nここで、各月の実際の販売数と予測販売数の差を調べることとしたが、その差は正と負の両方の数字があることから、差の絶対値の最大値を求めるため、最大値を求める関数（MAX関数）と最小値を求める関数（MIN関数）を使うこととし、次の①、②、③の作業を行い、表ⅠのセルB6に差の絶対値の最大値を表示させた。このとき、セルB6に入力した計算式として最も妥当なのは、次のうちではどれか。",
+    "conditions": [
+      "ただし、使用する表計算ソフトウェアの説明は表Ⅱのとおりである。\n\n① セルB4に計算式（B2－B3）を入力する。\n② セルB4をセル範囲C4～G4に複写する。\n③ セルB6に計算式を入力する。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "−MAX(MAX(B4～G4), MIN(B4～G4))"
+      },
+      {
+        "label_official": "2",
+        "text": "MAX(MAX(B4～G4), −MIN(B4～G4))"
+      },
+      {
+        "label_official": "3",
+        "text": "MAX(MAX(B4～G4), MIN(B4～G4))"
+      },
+      {
+        "label_official": "4",
+        "text": "−MIN(MAX(B4～G4), −MIN(B4～G4))"
+      },
+      {
+        "label_official": "5",
+        "text": "MIN(MAX(B4～G4), MIN(B4～G4))"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "販売数の差の絶対値の最大値を、セルビー6に求める計算式として最も妥当なのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。表計算と販売数の差。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある店は、新商品のアイスクリームを開発し、事前に販売数を予測した上で、1月から6月まで販売した。表計算ソフトウェアを使って表1のシートを作成し、セル範囲ビー2からジー2に月ごとの実際の販売数を、セル範囲ビー3からジー3に月ごとの予測販売数を入力した。ここで、各月の実際の販売数と予測販売数の差を調べることとしたが、その差は正と負の両方の数字があることから、差の絶対値の最大値を求めるため、最大値を求める関数、マックス関数、と最小値を求める関数、ミン関数、を使うこととし、次の1番、2番、3番の作業を行い、表1のセルビー6に差の絶対値の最大値を表示させた。このとき、セルビー6に入力した計算式として最も妥当なのは、次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、使用する表計算ソフトウェアの説明は表2のとおりである。1番、セルビー4に計算式、ビー2からビー3を引く、を入力する。2番、セルビー4をセル範囲シー4からジー4に複写する。3番、セルビー6に計算式を入力する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "表1は1月から6月の販売数です。実際の販売数は60、90、140、170、180、250。予測販売数は71、88、120、198、203、225。実際から予測を引いた差は、マイナス11、2、20、マイナス28、マイナス23、25です。行5は空欄で、差の絶対値の最大値を行6のセルビー6に表示します。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "table-2",
+      "say": "表2は表計算の用語です。セルは値や計算式を入れるマス目で、式を入れると結果を表示します。セル番地は列名の後に行番号を付けます。例えばビー5はビー列の5行目です。セル範囲は開始と終了のセル番地で指定します。ビー2からジー2は2行目のビー列からジー列です。セル参照を含む式を複写すると、相対的な位置関係を保つよう参照先が変わります。マックス関数に範囲を渡すと範囲の最大値、二つの数値を渡すと大きい方を返します。ミン関数に範囲を渡すと範囲の最小値、二つの数値を渡すと小さい方を返します。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。セルビー4からジー4までについて、その範囲のマックス関数の値とその範囲のミン関数の値の大きい方をマックス関数で求め、その値の符号を反転します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。セルビー4からジー4までについて、その範囲のマックス関数の値と、その範囲のミン関数の値の符号を反転した値との、大きい方をマックス関数で求めます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。セルビー4からジー4までについて、その範囲のマックス関数の値とその範囲のミン関数の値の大きい方をマックス関数で求めます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。セルビー4からジー4までについて、その範囲のマックス関数の値と、その範囲のミン関数の値の符号を反転した値との、小さい方をミン関数で求め、結果の符号を反転します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。セルビー4からジー4までについて、その範囲のマックス関数の値とその範囲のミン関数の値の小さい方をミン関数で求めます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "販売数の差の絶対値の最大値を、セルビー6に求める計算式として最も妥当なのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。セルビー4からジー4までについて、その範囲のマックス関数の値と、その範囲のミン関数の値の符号を反転した値との、大きい方をマックス関数で求めます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "差の中で正側の最大値は25、負側の最小値はマイナス28です。最小値の符号を反転して28にし、25と28の大きい方を取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。差の最大値は25、最小値はマイナス28なので、この式は大きい方の25を負にしたマイナス25を返す。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。符号を変えずに二つの極値を比べると25が選ばれるが、絶対値が最大になる差はマイナス28です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。25と28の小さい方を選んで符号を変えるため、結果がマイナス25になる。必要なのは25と28の大きい方です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。最大値25と最小値マイナス28のうち小さい方を選び、マイナス28をそのまま返す。絶対値の28を返す式が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "絶対値の最大を求めるには、元の最大値と最小値の符号を反転した値を比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "−MAX(MAX(B4～G4), MIN(B4～G4))",
+      "error_span": "−MAX(MAX(B4～G4), MIN(B4～G4))",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "MAX(MAX(B4～G4), −MIN(B4～G4))",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "MAX(MAX(B4～G4), MIN(B4～G4))",
+      "error_span": "MAX(MAX(B4～G4), MIN(B4～G4))",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "−MIN(MAX(B4～G4), −MIN(B4～G4))",
+      "error_span": "−MIN(MAX(B4～G4), −MIN(B4～G4))",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "MIN(MAX(B4～G4), MIN(B4～G4))",
+      "error_span": "MIN(MAX(B4～G4), MIN(B4～G4))",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "table-2",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算",
+      "reading": "引く"
+    }
+  ]
+}
