@@ -1,0 +1,148 @@
+{
+  "task": "moreb06",
+  "sourceRevision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "excludedBranchRevisions": {
+    "cx/old29-20261201": "f5d2f5e693bc600da0125a46b75e15e349bcd5b1",
+    "cx/more06-20261201": "48d11e43fd995c40751babab77296fb9c7ee7406"
+  },
+  "unavailableExclusionBranches": [
+    "cx/old26-20261201",
+    "cx/old27-20261201",
+    "cx/old28-20261201",
+    "cx/old30-20261201"
+  ],
+  "examsChecked": 60,
+  "units": [
+    {
+      "unitId": "kyusui-2025a-gakka-full",
+      "examCode": "kyusui",
+      "year": 2025,
+      "periodCode": "annual",
+      "sessionCodes": [
+        "gakka"
+      ],
+      "channel": "@kakomon-ai-anzen",
+      "sourcePdfUrl": "https://www.kyuukou.or.jp/shiken/file-r07/file-r07_gakka-01.pdf",
+      "questionCount": 60,
+      "writtenCount": 59,
+      "heldCount": 1
+    },
+    {
+      "unitId": "kyusui-2021a-gakka-full",
+      "examCode": "kyusui",
+      "year": 2021,
+      "periodCode": "annual",
+      "sessionCodes": [
+        "gakka"
+      ],
+      "channel": "@kakomon-ai-anzen",
+      "sourcePdfUrl": "https://www.kyuukou.or.jp/shiken/file-r03/file-r03_gakka-01.pdf",
+      "questionCount": 60,
+      "writtenCount": 60,
+      "heldCount": 0
+    },
+    {
+      "unitId": "nw-2024s-all-full",
+      "examCode": "nw",
+      "year": 2024,
+      "periodCode": "spring",
+      "sessionCodes": [
+        "am1",
+        "am2",
+        "pm2",
+        "pm1"
+      ],
+      "channel": "@kakomon-ai",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+      "questionCount": 60,
+      "writtenCount": 59,
+      "heldCount": 1,
+      "officialInvalidSubquestionCount": 3
+    },
+    {
+      "unitId": "nw-2023s-all-full",
+      "examCode": "nw",
+      "year": 2023,
+      "periodCode": "spring",
+      "sessionCodes": [
+        "am1",
+        "am2",
+        "pm1",
+        "pm2"
+      ],
+      "channel": "@kakomon-ai",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+      "questionCount": 60,
+      "writtenCount": 60,
+      "heldCount": 0
+    },
+    {
+      "unitId": "nw-2022s-all-full",
+      "examCode": "nw",
+      "year": 2022,
+      "periodCode": "spring",
+      "sessionCodes": [
+        "pm1",
+        "pm2",
+        "am1",
+        "am2"
+      ],
+      "channel": "@kakomon-ai",
+      "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_nw_pm1_qs.pdf",
+      "questionCount": 60,
+      "writtenCount": 60,
+      "heldCount": 0
+    }
+  ],
+  "skipped": [
+    {
+      "examCode": "mankan",
+      "year": 2024,
+      "periodCode": "annual",
+      "expectedQuestionCount": 50,
+      "dataQuestionCount": 49,
+      "missingQuestionNumbers": [
+        40
+      ],
+      "sourcePdfUrl": "https://www.mankan.org/kakomondai.html",
+      "reason": "問40は公式正答と解説の判断が食い違うため、問題データへの収録が保留されている。"
+    },
+    {
+      "examCode": "maritime1",
+      "year": 2022,
+      "periodCode": "september",
+      "expectedQuestionCount": 95,
+      "dataQuestionCount": 45,
+      "sourcePdfUrl": "https://www.nichimu.or.jp/kshiken/siken/index.html",
+      "reason": "法規・無線工学Aのみ。無線工学の基礎・無線工学Bの計50問が不足。"
+    },
+    {
+      "examCode": "maritime2",
+      "year": 2022,
+      "periodCode": "september",
+      "expectedQuestionCount": 95,
+      "dataQuestionCount": 75,
+      "sourcePdfUrl": "https://www.nichimu.or.jp/kshiken/siken/index.html",
+      "reason": "4科目のA問題のみ。B問題の計20問が不足。"
+    },
+    {
+      "examCode": "mental-health-management",
+      "years": [
+        2019,
+        2020,
+        2021,
+        2022
+      ],
+      "periodCode": "autumn",
+      "dataQuestionCountPerYear": 3,
+      "sourcePdfUrl": "https://www.mental-health.ne.jp/procedure/pdf/mentalhealth2026_A4.pdf#page=3",
+      "reason": "各年3問の抜粋例。公式資料では過去問題の抜粋と明記されているため、全問を収録する方針に従い対象外。"
+    }
+  ],
+  "scopeNotes": [
+    "対象はcodex-cloud-tasks.jsonのold26〜old30の60試験。existingUnitsと一覧のunitsにある作成済みunitを除外した。",
+    "給水装置工事主任技術者の2025年度は、通常採点の59問に加え、全員正解となった問題18の原文がdata/questions/batch1/excluded.jsonにある。問題18は公式訂正に従い保留。2021年度はdata/questions/kyusuiにある学科試験1・2の計60問を使った。",
+    "ネットワークスペシャリストの2024・2023・2022年度は、午前I・IIと午後I・IIの全60問。more06の一覧で保留中だった3回分を、新しい順に対象とした。2021年度は試験ごとの上限3回に達したため対象外。",
+    "ネットワークスペシャリストの2024年度は午前I・問7を公式正答の内容との不一致で保留。午後II・問2の設問5(1)〜(3)は、公式の設問不成立を明示して原文だけ収録した。"
+  ]
+}
