@@ -1,0 +1,262 @@
+{
+  "question_id": "ip-2020a-am-q94",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IoT デバイス群とそれらを管理する IoT サーバで構成される IoT システムがある。このシステムの情報セキュリティにおける ①~③のインシデントと、それによって損なわれる、機密性、完全性及び可用性との組合せとして、適切なものはどれか。\n\n〔インシデント〕\n① IoT デバイスが、電池切れによって動作しなくなった。\n② IoT デバイスと IoT サーバ間の通信を暗号化していなかったので、情報が漏えいした。\n③ システムの不具合によって、誤ったデータが記録された。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①: 可用性, ②: 完全性, ③: 機密性"
+      },
+      {
+        "label_official": "イ",
+        "text": "①: 可用性, ②: 機密性, ③: 完全性"
+      },
+      {
+        "label_official": "ウ",
+        "text": "①: 完全性, ②: 可用性, ③: 機密性"
+      },
+      {
+        "label_official": "エ",
+        "text": "①: 機密性, ②: 可用性, ③: 完全性"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "IoT デバイス群とそれらについて、当てはまる組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問94。IoT デバイス群とそれら。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "IoT デバイス群とそれらを管理する IoT サーバで構成される IoT システムがある。このシステムの情報セキュリティにおける 番号1、から番号3、のインシデントと、それによって損なわれる、機密性、完全性及び可用性との組合せとして、適切なものはどれか。インシデント。番号1、 IoT デバイスが、電池切れによって動作しなくなった。番号2、 IoT デバイスと IoT サーバ間の通信を暗号化していなかったので、情報が漏えいした。番号3、 システムの不具合によって、誤ったデータが記録された。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。番号1、可用性、 番号2、完全性、 番号3、機密性。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。番号1、可用性、 番号2、機密性、 番号3、完全性。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。番号1、完全性、 番号2、可用性、 番号3、機密性。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。番号1、機密性、 番号2、可用性、 番号3、完全性。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "IoT デバイス群とそれらについて、当てはまる組合せはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、番号1、可用性、 番号2、機密性、 番号3、完全性。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "暗号化とは、許可のない相手には内容が読めない形に変えることです。イは「番号1、可用性、 番号2、機密性、 番号3、完全性」という内容でした。番号1、 電池切れによるデバイスの動作停止は、必要な時にシステムが利用できない「可用性」の損害です。番号2、 通信の暗号化不足による情報漏えいは、許可されていない者への情報開示であり「機密性」の損害です。番号3、 システムの不具合による誤ったデータの記録は、情報の正確性や完全性が失われる「完全性」の損害です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「番号1、可用性、 番号2、完全性、 番号3、機密性」という内容でした。番号1、の可用性は合っていますが、番号2、は内容が外に漏れた機密性の問題です。番号3、は誤った値が記録されたので、完全性が失われています。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「番号1、完全性、 番号2、可用性、 番号3、機密性」という内容でした。番号3、の問題は記録の誤りなので完全性です。番号1、は機器が停止して利用できない可用性、番号2、は許可されていない相手に知られた機密性の問題です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「番号1、機密性、 番号2、可用性、 番号3、完全性」という内容でした。番号3、の完全性は合っていますが、番号1、は電池切れで利用できなくなった可用性の問題です。番号2、は通信内容が知られた機密性の問題です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "①: 可用性, ②: 機密性, ③: 完全性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "①: 可用性, ②: 完全性, ③: 機密性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "①: 完全性, ②: 可用性, ③: 機密性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "①: 機密性, ②: 可用性, ③: 完全性",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "IoT デバイス群とそれら",
+      "rows": [
+        [
+          "①: 可用性, ②: 機密性, ③: 完全性",
+          "① 電池切れによるデバイスの動作停止は"
+        ],
+        [
+          "①: 可用性, ②: 完全性, ③: 機密性",
+          "①の可用性は合っていますが、②は内容が外に漏れた機密性の問題です"
+        ],
+        [
+          "①: 完全性, ②: 可用性, ③: 機密性",
+          "③の問題は記録の誤りなので完全性です"
+        ],
+        [
+          "①: 機密性, ②: 可用性, ③: 完全性",
+          "③の完全性は合っていますが"
+        ]
+      ]
+    }
+  ]
+}

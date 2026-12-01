@@ -1,0 +1,262 @@
+{
+  "question_id": "ip-2020a-am-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "企業が社会の信頼に応えていくために、法令を遵守することはもちろん、社会的規範などの基本的なルールに従って活動する、いわゆるコンプライアンスが求められている。a~dのうち、コンプライアンスとして考慮しなければならないものだけを全て挙げたものはどれか。\n\na 交通ルールの遵守\nc 自社の就業規則の遵守\nb 公務員接待の禁止\nd 他者の知的財産権の尊重",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b, c"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b, c, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, c, d"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, c, d"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "企業について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。企業。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "企業が社会の信頼に応えていくために、法令を遵守することはもちろん、社会的規範などの基本的なルールに従って活動する、いわゆるコンプライアンスが求められている。エーからディーのうち、コンプライアンスとして考慮しなければならないものだけを全て挙げたものはどれか。エー 交通ルールの遵守。シー 自社の就業規則の遵守。ビー 公務員接待の禁止。ディー 他者の知的財産権の尊重。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、 ビー、 シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、 ビー、 シー、 ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、 シー、 ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビー、 シー、 ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "企業について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、エー、 ビー、 シー、 ディーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー、 ビー、 シー、 ディー」という内容でした。コンプライアンスとは、法令遵守だけでなく、社内規定や企業倫理、社会規範なども含めた広範な概念です。したがって、交通ルールの遵守、法令、公務員接待の禁止、法令、社会規範、自社の就業規則の遵守、社内規定、他者の知的財産権の尊重、法令、の全てが、企業活動におけるコンプライアンスとして考慮されるべき事項です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー、 ビー、 シー」という内容でした。法令や就業規則を守ることに加え、ディーのように他者の著作物や特許などの権利を尊重することも、企業が守るべき事項です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エー、 シー、 ディー」という内容でした。ビーのように公務員への接待を制限する規範も、企業が守るべきルールです。私的な関係づくりとして扱わず、贈答や接待の制約を確認する必要があります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ビー、 シー、 ディー」という内容でした。エーの交通ルールは、企業が業務で車を使う場合などに守るべき法令上のルールです。社内規則や他者の権利への配慮と同様に対象となります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, b, c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "企業",
+      "rows": [
+        [
+          "a, b, c, d",
+          "コンプライアンスとは"
+        ],
+        [
+          "a, b, c",
+          "法令や就業規則を守ることに加え"
+        ],
+        [
+          "a, c, d",
+          "bのように公務員への接待を制限する規範も、企業が守るべきルールです"
+        ],
+        [
+          "b, c, d",
+          "aの交通ルールは"
+        ]
+      ]
+    }
+  ]
+}

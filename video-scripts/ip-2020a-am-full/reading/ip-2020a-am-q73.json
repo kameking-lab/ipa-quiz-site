@@ -1,0 +1,232 @@
+{
+  "question_id": "ip-2020a-am-q73",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係データベースにおいて、表Aと表Bの積集合演算を実行した結果はどれか。\n\n表A\n| 品名 | 価格 |\n|:---:|:---:|\n| ガム | 100 |\n| せんべい | 250 |\n| チョコレート | 150 |\n\n表B\n| 品名 | 価格 |\n|:---:|:---:|\n| せんべい | 250 |\n| チョコレート | 150 |\n| どら焼き | 100 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "品名: ガム, 価格: 100\n品名: せんべい, 価格: 250\n品名: チョコレート, 価格: 150\n品名: どら焼き, 価格: 100"
+      },
+      {
+        "label_official": "イ",
+        "text": "品名: ガム, 価格: 100\n品名: せんべい, 価格: 500\n品名: チョコレート, 価格: 300\n品名: どら焼き, 価格: 100"
+      },
+      {
+        "label_official": "ウ",
+        "text": "品名: せんべい, 価格: 500\n品名: チョコレート, 価格: 300"
+      },
+      {
+        "label_official": "エ",
+        "text": "品名: せんべい, 価格: 250\n品名: チョコレート, 価格: 150"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "関係データベースにおいて、表Aと表Bの積集合演算を実行した結果はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問73。関係データベースにおいて。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係データベースにおいて、表エーと表ビーの積集合演算を実行した結果はどれか。表エー。品名 、 価格 。ガム 、 100 。せんべい 、 250 。チョコレート 、 150 。表ビー。品名 、 価格 。せんべい 、 250 。チョコレート 、 150 。どら焼き 、 100。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。品名、 ガム、 価格、 100。品名、 せんべい、 価格、 250。品名、 チョコレート、 価格、 150。品名、 どら焼き、 価格、 100。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。品名、 ガム、 価格、 100。品名、 せんべい、 価格、 500。品名、 チョコレート、 価格、 300。品名、 どら焼き、 価格、 100。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。品名、 せんべい、 価格、 500。品名、 チョコレート、 価格、 300。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。品名、 せんべい、 価格、 250。品名、 チョコレート、 価格、 150。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係データベースにおいて、表エーと表ビーの積集合演算を実行した結果はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、品名、 せんべい、 価格、 250 品名、 チョコレート、 価格、 150。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "データベースとは、情報を探しやすく整理した集まりです。エは「品名、 せんべい、 価格、 250 品名、 チョコレート、 価格、 150」という内容でした。関係データベースにおける積集合、INTERSECT、演算は、複数の表に共通して存在するすべての列が同一の行、レコード、を抽出する操作です。表エーと表ビーを比較すると、「せんべい、 250」と「チョコレート、 150」の2行が両方の表に共通して存在します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「品名、 ガム、 価格、 100 品名、 せんべい、 価格、 250 品名、 チョコレート、 価格、 150 品名、 どら焼き、 価格、 100」という内容でした。この表にはエーにしかないガムとビーにしかないどら焼きも含まれています。両方の表に共通する行だけを残す積集合には、その二つは入りません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「品名、 ガム、 価格、 100 品名、 せんべい、 価格、 500 品名、 チョコレート、 価格、 300 品名、 どら焼き、 価格、 100」という内容でした。どちらか一方にしかない行を含め、共通する商品の価格を合計しています。積集合では元の行を比較し、値を加算することはありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「品名、 せんべい、 価格、 500 品名、 チョコレート、 価格、 300」という内容でした。せんべいとチョコレートが両表に共通する点は合っています。ただし価格は元の行の値のままで、表エーと表ビーの価格を合計しません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "品名: せんべい, 価格: 250\n品名: チョコレート, 価格: 150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "品名: ガム, 価格: 100\n品名: せんべい, 価格: 250\n品名: チョコレート, 価格: 150\n品名: どら焼き, 価格: 100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "品名: ガム, 価格: 100\n品名: せんべい, 価格: 500\n品名: チョコレート, 価格: 300\n品名: どら焼き, 価格: 100",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "品名: せんべい, 価格: 500\n品名: チョコレート, 価格: 300",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ]
+}

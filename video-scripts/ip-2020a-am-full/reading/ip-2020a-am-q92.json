@@ -1,0 +1,254 @@
+{
+  "question_id": "ip-2020a-am-q92",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "AさんがXさん宛ての電子メールを送るときに、参考までにYさんとZさんにも送ることにした。ただし、Zさんに送ったことは、XさんとYさんには知られたくない。このときに指定する宛先として、適切な組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "To: X, Cc: Y, Bcc: Z"
+      },
+      {
+        "label_official": "イ",
+        "text": "To: X, Cc: Y, Z, Bcc: Z"
+      },
+      {
+        "label_official": "ウ",
+        "text": "To: X, Cc: Z, Bcc: Y"
+      },
+      {
+        "label_official": "エ",
+        "text": "To: X, Y, Z, Cc: Y, Bcc: Z"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "Aさんについて、当てはまる組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問92。Aさん。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんがエックスさん宛ての電子メールを送るときに、参考までにワイさんとゼットさんにも送ることにした。ただし、ゼットさんに送ったことは、エックスさんとワイさんには知られたくない。このときに指定する宛先として、適切な組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。To、 エックス、 Cc、 ワイ、 Bcc、 ゼット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。To、 エックス、 Cc、 ワイ、 ゼット、 Bcc、 ゼット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。To、 エックス、 Cc、 ゼット、 Bcc、 ワイ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。To、 エックス、 ワイ、 ゼット、 Cc、 ワイ、 Bcc、 ゼット。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんについて、当てはまる組合せはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア、To、 エックス、 Cc、 ワイ、 Bcc、 ゼット。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「To、 エックス、 Cc、 ワイ、 Bcc、 ゼット」という内容でした。電子メールでBcc、Blind Carbon Copy、に指定された宛先は、ToやCcに指定された受信者からは見えない仕組みになっています。エックスさんをTo、ワイさんをCc、ゼットさんをBccに指定することで、ゼットさんに送ったことをエックスさんとワイさんに知られずにメールを送信できます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「To、 エックス、 Cc、 ワイ、 ゼット、 Bcc、 ゼット」という内容でした。ゼットをBccで指定しても、同時にCc欄に載せると、Ccのアドレスとしてエックスやワイに見えます。ゼットはBccだけで指定します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「To、 エックス、 Cc、 ゼット、 Bcc、 ワイ」という内容でした。Ccのアドレスは他の受信者に見えます。内緒にしたい相手はワイではなくゼットなので、ゼットをCcに置いた時点で条件を満たしません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「To、 エックス、 ワイ、 ゼット、 Cc、 ワイ、 Bcc、 ゼット」という内容でした。To欄にゼットを載せると、Bccで重ねて指定しても、To欄からゼットの宛先が見えます。非表示にしたいアドレスはToやCcに置きません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "To: X, Cc: Y, Bcc: Z",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "To: X, Cc: Y, Z, Bcc: Z",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "To: X, Cc: Z, Bcc: Y",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "To: X, Y, Z, Cc: Y, Bcc: Z",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "Aさん",
+      "rows": [
+        [
+          "To: X, Cc: Y, Z, Bcc: Z",
+          "ZをBccで指定しても"
+        ],
+        [
+          "To: X, Cc: Z, Bcc: Y",
+          "Ccのアドレスは他の受信者に見えます"
+        ]
+      ]
+    }
+  ]
+}

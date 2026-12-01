@@ -1,0 +1,262 @@
+{
+  "question_id": "ip-2020a-am-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "情報の取扱いに関する不適切な行為 a~c のうち、不正アクセス禁止法で定められている禁止行為に該当するものだけを全て挙げたものはどれか。\n\na オフィス内で拾った手帳に記載されていた他人の ID とパスワードを無断で使い、ネットワークを介して自社のサーバにログインし、サーバに格納されていた人事評価情報を閲覧した。\nb 自分には閲覧権限のない人事評価情報を盗み見するために、他人のネットワークIDとパスワードを無断で入手し、自分の手帳に記録した。\nc 部門の保管庫に保管されていた人事評価情報が入ったUSBメモリを上司に無断で持ち出し、自分のPCに直接接続してその人事評価情報をコピーした。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, c"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "情報の取扱いについて、不適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。情報の取扱い。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報の取扱いに関する不適切な行為 エーからシー のうち、不正アクセス禁止法で定められている禁止行為に該当するものだけを全て挙げたものはどれか。エー オフィス内で拾った手帳に記載されていた他人の アイ、ディー とパスワードを無断で使い、ネットワークを介して自社のサーバにログインし、サーバに格納されていた人事評価情報を閲覧した。ビー 自分には閲覧権限のない人事評価情報を盗み見するために、他人のネットワークIDとパスワードを無断で入手し、自分の手帳に記録した。シー 部門の保管庫に保管されていた人事評価情報が入ったユー、エス、ビーメモリを上司に無断で持ち出し、自分のピー、シーに直接接続してその人事評価情報をコピーした。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、 ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、 ビー、 シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ビー、 シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "情報の取扱いについて、不適切なものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、エー、 ビーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー、 ビー」という内容でした。不正アクセス禁止法は、他人のアイ、ディーやパスワードを不正に利用してコンピュータにアクセスする行為や、それらの識別符号を不正に取得、保管する行為を禁止しています。エーは他人のアイ、ディーとパスワードを不正に利用してサーバにアクセスする行為、ビーは他人のアイ、ディーとパスワードを不正に入手し保管する行為であり、いずれも不正アクセス禁止法に該当します。シーは物理的なデータの持ち出しであり、ネットワークを介した不正アクセスには該当しません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー」という内容でした。エーは他人の識別符号でネットワーク経由のアクセスをした例です。ビーも、不正アクセスに使う目的で他人の識別符号を取得しているため該当します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エー、 ビー、 シー」という内容でした。エー、ビーは同法の規制対象です。シーも不適切な持出しですが、端末に直接つないだ媒体の複製で、回線を経由する不正アクセスなどとは異なります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ビー、 シー」という内容でした。ビーは不正アクセスを目的にした他人の識別符号の取得なので該当します。シーの無断複製ではなく、他人の符号でネットワーク経由のアクセスをしたエーを含めます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "情報の取扱い",
+      "rows": [
+        [
+          "a, b",
+          "不正アクセス禁止法は"
+        ],
+        [
+          "a",
+          "aは他人の識別符号でネットワーク経由のアクセスをした例です"
+        ],
+        [
+          "a, b, c",
+          "a、bは同法の規制対象です"
+        ],
+        [
+          "b, c",
+          "bは不正アクセスを目的にした他人の識別符号の取得なので該当します"
+        ]
+      ]
+    }
+  ]
+}

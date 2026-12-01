@@ -1,0 +1,262 @@
+{
+  "question_id": "ip-2020a-am-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "A社では、設計までをA社で行ったプログラムの開発を、請負契約に基づき B社に委託して行う形態と、B社から派遣契約に基づき派遣された C氏が行う形態を比較検討している。開発されたプログラムの著作権の帰属に関する規定が会社間の契約で定められていないとき、著作権の帰属先はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "請負契約ではA社に帰属し、派遣契約ではA社に帰属する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "請負契約ではA社に帰属し、派遣契約ではC氏に帰属する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "請負契約ではB社に帰属し、派遣契約ではA社に帰属する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "請負契約ではB社に帰属し、派遣契約ではC氏に帰属する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "A社でについて、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。A社で。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー社では、設計までをエー社で行ったプログラムの開発を、請負契約に基づき ビー社に委託して行う形態と、ビー社から派遣契約に基づき派遣された シー氏が行う形態を比較検討している。開発されたプログラムの著作権の帰属に関する規定が会社間の契約で定められていないとき、著作権の帰属先はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。請負契約ではエー社に帰属し、派遣契約ではエー社に帰属する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。請負契約ではエー社に帰属し、派遣契約ではシー氏に帰属する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。請負契約ではビー社に帰属し、派遣契約ではエー社に帰属する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。請負契約ではビー社に帰属し、派遣契約ではシー氏に帰属する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー社でについて、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、請負契約ではビー社に帰属し、派遣契約ではエー社に帰属する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「請負契約ではビー社に帰属し、派遣契約ではエー社に帰属する」という内容でした。設問では、請負はビー社が開発を請け負い、契約による権利の移転もないため、著作権はビー社に帰属します。派遣では、シー氏がエー社の発意と指揮の下でエー社の業務として開発するため、エー社の職務著作と考えます。プログラムの職務著作は、法人の発意、業務としての作成、別段の定めの有無などで判断します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「請負契約ではエー社に帰属し、派遣契約ではエー社に帰属する」という内容でした。請負では、発注側が設計を行ったことだけで、受託側が作ったプログラムの著作権は移りません。設問では制作業務を請け負ったビー社に帰属します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「請負契約ではエー社に帰属し、派遣契約ではシー氏に帰属する」という内容でした。設問の請負では制作を担当したビー社に帰属します。派遣の場合、エー社の発意に基づいてその業務として作成するプログラムを、シー氏個人の著作物とは扱いません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「請負契約ではビー社に帰属し、派遣契約ではシー氏に帰属する」という内容でした。請負でビー社に帰属する点は合っています。派遣契約では、設問のようにエー社の発意でその職務として作成したプログラムは、エー社の職務著作として扱います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "請負契約ではB社に帰属し、派遣契約ではA社に帰属する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "請負契約ではA社に帰属し、派遣契約ではA社に帰属する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "請負契約ではA社に帰属し、派遣契約ではC氏に帰属する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "請負契約ではB社に帰属し、派遣契約ではC氏に帰属する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "A社で",
+      "rows": [
+        [
+          "請負契約ではB社に帰属し",
+          "設問では、請負はB社が開発を請け負い、契約による権利の移転もない"
+        ],
+        [
+          "請負契約ではA社に帰属し",
+          "請負では、発注側が設計を行ったことだけ"
+        ],
+        [
+          "請負契約ではA社に帰属し",
+          "設問の請負では制作を担当したB社に帰属します"
+        ],
+        [
+          "請負契約ではB社に帰属し",
+          "請負でB社に帰属する点は合っています"
+        ]
+      ]
+    }
+  ]
+}

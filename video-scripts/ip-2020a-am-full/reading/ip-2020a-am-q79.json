@@ -1,0 +1,262 @@
+{
+  "question_id": "ip-2020a-am-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の①~④のうち、電源供給が途絶えると記憶内容が消える揮発性のメモリだけを全て挙げたものはどれか。\n\n① DRAM\n② ROM\n③ SRAM\n④ SSD",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①, ②"
+      },
+      {
+        "label_official": "イ",
+        "text": "①, ③"
+      },
+      {
+        "label_official": "ウ",
+        "text": "②, ④"
+      },
+      {
+        "label_official": "エ",
+        "text": "③, ④"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "次の①~④のうち、電源供給が途絶えると記憶内容が消える揮発性のメモリだけを全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。①④のうち。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の番号1、から番号4、のうち、電源供給が途絶えると記憶内容が消える揮発性のメモリだけを全て挙げたものはどれか。番号1、 ディー、アール、エー、エム。番号2、 アール、オー、エム。番号3、 エス、アール、エー、エム。番号4、 エス、エス、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。番号1、番号2。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。番号1、番号3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。番号2、番号4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。番号3、番号4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の番号1、から番号4、のうち、電源供給が途絶えると記憶内容が消える揮発性のメモリだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、番号1、番号3、です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「番号1、番号3、」という内容でした。揮発性メモリとは、電源供給が途絶えると記憶内容が消えてしまうメモリのことです。ディー、アール、エー、エム、Dynamic Random Access Memory、とエス、アール、エー、エム、Static Random Access Memory、は、どちらも電源が切れるとデータが失われる揮発性のメモリです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「番号1、番号2、」という内容でした。番号1、のディー、アール、エー、エムは電源が切れると内容を失いますが、番号2、のアール、オー、エムは通電しなくても記録を保持します。揮発性に当たるもう一つは番号3、です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「番号2、番号4、」という内容でした。アール、オー、エムは通電しなくても記録を読み出せる状態を保ちます。エス、エス、ディーも電源を切ってデータを保持するため、どちらも揮発性ではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「番号3、番号4、」という内容でした。番号3、のエス、アール、エー、エムは揮発性です。一方、番号4、のエス、エス、ディーに保存したデータは電源を切っても保持されるので、組み合わせるのは番号1、のディー、アール、エー、エムです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "①, ③",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "①, ②",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "②, ④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "③, ④",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "①④のうち",
+      "rows": [
+        [
+          "①, ③",
+          "揮発性メモリとは"
+        ],
+        [
+          "①, ②",
+          "①のDRAMは電源が切れると内容を失いますが"
+        ],
+        [
+          "②, ④",
+          "ROMは通電しなくても記録を読み出せる状態を保ちます"
+        ],
+        [
+          "③, ④",
+          "③のSRAMは揮発性です"
+        ]
+      ]
+    }
+  ]
+}

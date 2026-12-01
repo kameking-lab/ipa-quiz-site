@@ -1,0 +1,262 @@
+{
+  "question_id": "ip-2020a-am-q63",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "記述 a~d のうち、クライアントサーバシステムの応答時間を短縮するための施策として、適切なものだけを全て挙げたものはどれか。\n\na クライアントとサーバ間の回線を高速化し、データの送受信時間を短くする。\nb クライアントの台数を増やして、クライアントの利用待ち時間を短くする。\nc クライアントの入力画面で、利用者がデータを入力する時間を短くする。\nd サーバを高性能化して、サーバの処理時間を短くする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b, c"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c, d"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "記述 ad のうちについて、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。記述 ad のうち。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述 エーからディー のうち、クライアントサーバシステムの応答時間を短縮するための施策として、適切なものだけを全て挙げたものはどれか。エー クライアントとサーバ間の回線を高速化し、データの送受信時間を短くする。ビー クライアントの台数を増やして、クライアントの利用待ち時間を短くする。シー クライアントの入力画面で、利用者がデータを入力する時間を短くする。ディー サーバを高性能化して、サーバの処理時間を短くする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、 ビー、 シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、 ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ビー、 シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。シー、 ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述 ad のうちについて、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ、エー、 ディーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー、 ディー」という内容でした。クライアントサーバシステムの応答時間は、クライアントとサーバ間の通信時間や、サーバでの処理時間によって決まります。そのため、回線を高速化して通信時間を短縮すること、エー、や、サーバを高性能化して処理時間を短縮すること、ディー、が応答時間短縮に直接的に貢献します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー、 ビー、 シー」という内容でした。エーの高速な回線は応答時間を縮めます。ビーの端末の空きを待つ時間やシーの操作入力の時間は、要求を送ってから応答が返るまでの時間には含めません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ビー、 シー」という内容でした。ビーとシーは利用者が要求を送る前の待ち時間や手間を減らします。送信後の応答時間には、通信やサーバでの処理が関係します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「シー、 ディー」という内容でした。ディーの高性能化は応答を短くできます。シーは利用者が要求を送る前の入力時間に対する対策で、代わりに送受信を速めるエーが該当します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "記述 ad のうち",
+      "rows": [
+        [
+          "a, d",
+          "クライアントサーバシステムの応答時間は"
+        ],
+        [
+          "a, b, c",
+          "aの高速な回線は応答時間を縮めます"
+        ],
+        [
+          "b, c",
+          "bとcは利用者が要求を送る前の待ち時間や手間を減らします"
+        ],
+        [
+          "c, d",
+          "dの高性能化は応答を短くできます"
+        ]
+      ]
+    }
+  ]
+}

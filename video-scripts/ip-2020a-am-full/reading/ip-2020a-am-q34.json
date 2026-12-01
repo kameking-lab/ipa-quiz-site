@@ -1,0 +1,262 @@
+{
+  "question_id": "ip-2020a-am-q34",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "営業利益を求める計算式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(売上総利益) - (販売費及び一般管理費)"
+      },
+      {
+        "label_official": "イ",
+        "text": "(売上高)-(売上原価)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(経常利益)+(特別利益)-(特別損失)"
+      },
+      {
+        "label_official": "エ",
+        "text": "(税引前当期純利益)-(法人税、住民税及び事業税)"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "営業利益を求める計算式はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。営業利益。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "営業利益を求める計算式はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。売上総利益、販売費及び一般管理費。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。売上高、ひく、売上原価。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。経常利益、たす、特別利益、ひく、特別損失。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。税引前当期純利益、ひく、法人税、住民税及び事業税。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "営業利益を求める計算式はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア、売上総利益、販売費及び一般管理費。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「、売上総利益、販売費及び一般管理費、」という内容でした。営業利益は、企業が本業でどれだけ稼いだかを示す利益であり、売上総利益から販売活動にかかる費用、販売費、と会社の管理にかかる費用、一般管理費、を差し引くことで計算されます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「、売上高、ひく、売上原価、」という内容でした。売上高から商品の仕入れや製造にかかった売上原価を引くと、売上総利益になります。営業利益を求めるには、そこから販管費も引きます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「、経常利益、たす、特別利益、ひく、特別損失、」という内容でした。経常利益に特別な収益と損失を反映して、税引前当期純利益を求める計算です。営業利益はそれらを含める前の段階で求めます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「、税引前当期純利益、ひく、法人税、住民税及び事業税、」という内容でした。税引前当期純利益から法人税などを引くのは、税引後の利益を求める段階です。営業利益は、売上総利益から販管費を引いて求めます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "(売上総利益) - (販売費及び一般管理費)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "(売上高)-(売上原価)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(経常利益)+(特別利益)-(特別損失)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(税引前当期純利益)-(法人税、住民税及び事業税)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "営業利益",
+      "rows": [
+        [
+          "(売上総利益) - (販売費及び一般管理費)",
+          "営業利益は、企業が本業でどれだけ稼いだかを示す利益"
+        ],
+        [
+          "(売上高)-(売上原価)",
+          "売上高から商品の仕入れや製造にかかった売上原価を引くと"
+        ],
+        [
+          "(経常利益)+(特別利益)-(特別損失)",
+          "経常利益に特別な収益と損失を反映して"
+        ],
+        [
+          "(税引前当期純利益)-(法人税",
+          "税引前当期純利益から法人税などを引くのは"
+        ]
+      ]
+    }
+  ]
+}

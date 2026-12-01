@@ -1,0 +1,258 @@
+{
+  "question_id": "ip-2020a-am-q52",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2020r02o_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "情報システム部門が受注システム及び会計システムの開発・運用業務を実施している。受注システムの利用者は営業部門であり、会計システムの利用者は経理部門である。財務報告に係る内部統制に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "内部統制は会計システムに係る事項なので、営業部門は関与せず、経理部門と情報システム部門が関与する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "内部統制は経理業務に係る事項なので、経理部門だけが関与する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "内部統制は財務諸表などの外部報告に影響を与える業務に係る事項なので、営業部門,経理部門,情報システム部門が関与する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "内部統制は手作業の業務に係る事項なので、情報システム部門は関与せず,営業部門と経理部門が関与する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "財務報告に係る内部統制について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問52。財務報告に係る内部統制。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報システム部門が受注システム及び会計システムの開発、運用業務を実施している。受注システムの利用者は営業部門であり、会計システムの利用者は経理部門である。財務報告に係る内部統制に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。内部統制は会計システムに係る事項なので、営業部門は関与せず、経理部門と情報システム部門が関与する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。内部統制は経理業務に係る事項なので、経理部門だけが関与する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。内部統制は財務諸表などの外部報告に影響を与える業務に係る事項なので、営業部門、経理部門、情報システム部門が関与する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。内部統制は手作業の業務に係る事項なので、情報システム部門は関与せず、営業部門と経理部門が関与する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "財務報告に係る内部統制について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "内部統制とは、組織の間違いや不正を減らすための仕組みです。ウは「内部統制は財務諸表などの外部報告に影響を与える業務に係る事項なので、営業部門、経理部門、情報システム部門が関与する」という内容でした。財務報告に係る内部統制は、企業の財務報告の信頼性を確保するために、財務諸表などに影響を与える全ての業務プロセスが対象となります。受注システムや会計システムに関わる営業部門、経理部門、情報システム部門の全てが、その統制に関与する必要があります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「内部統制は会計システムに係る事項なので、営業部門は関与せず、経理部門と情報システム部門が関与する」という内容でした。売上の元となる取引を営業部門が受注システムで処理します。受注の記録が財務報告に影響するため、営業部門も内部統制に関与します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「内部統制は経理業務に係る事項なので、経理部門だけが関与する」という内容でした。経理部門の記録は、営業部門の受注などの業務や、情報システムによる処理に基づきます。財務報告の信頼性を保つには関係部門も関与します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「内部統制は手作業の業務に係る事項なので、情報システム部門は関与せず、営業部門と経理部門が関与する」という内容でした。財務報告に使うデータは、システムでも処理されます。その処理が正しく行われるようにする管理も対象なので、情報システム部門が関与します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "内部統制は財務諸表などの外部報告に影響を与える業務に係る事項なので、営業部門,経理部門,情報システム部門が関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "内部統制は会計システムに係る事項なので、営業部門は関与せず、経理部門と情報システム部門が関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "内部統制は経理業務に係る事項なので、経理部門だけが関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "内部統制は手作業の業務に係る事項なので、情報システム部門は関与せず,営業部門と経理部門が関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "財務報告に係る内部統制",
+      "rows": [
+        [
+          "内部統制は会計システムに係る事項なので",
+          "売上の元となる取引を営業部門が受注システムで処理します"
+        ],
+        [
+          "内部統制は経理業務に係る事項なので",
+          "経理部門の記録は"
+        ],
+        [
+          "内部統制は手作業の業務に係る事項なので",
+          "財務報告に使うデータは、システムでも処理されます"
+        ]
+      ]
+    }
+  ]
+}
