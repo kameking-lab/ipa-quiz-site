@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。酸化マグネシウムです。",
+      "say": "正解は1番。便秘には酸化マグネシウムです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。アセトアミノフェンです。",
+      "say": "5番も正解です。痛みにはアセトアミノフェンが候補です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "便秘には、妊娠、授乳期にも比較的安心して使える浸透圧性下剤の酸化マグネシウムが適切です。頭痛と生理痛には、妊娠から授乳期まで使用しやすい解熱鎮痛薬のアセトアミノフェンが適切です。ロペラミドは止瀉薬で便秘には不適切です。",
+      "say": "1番の酸化マグネシウムは便秘に、5番のアセトアミノフェンは頭痛などの痛みに用います。この設問では妊娠から授乳期にも使いやすい薬を選びます。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "浸透圧性下剤で、便秘に対して適切です。",
+      "say": "1番の酸化マグネシウムは腸に水を引き込み、便をやわらかくします。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、止瀉薬であり、便秘の相談者には適しません。",
+      "say": "2番のロペラミドは下痢を止める薬です。便秘には逆の働きです。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、エヌエスエーアイディーエスです。妊娠中の使用に注意が必要で、妊娠から授乳期まで安心して使える薬という希望に合いません。",
+      "say": "3番のロキソプロフェンは痛み止めですが、妊娠の時期により使えない場合があります。",
       "transform_codes": [
         "format",
         "label"
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、エヌエスエーアイディーエスです。ロキソプロフェンと同様の理由で、本相談者の希望に合いません。",
+      "say": "4番のイブプロフェンも同じ種類の痛み止めです。妊娠から授乳期までを考える希望に対し、この設問ではアセトアミノフェンを選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ロキソプロフェンとイブプロフェンはエヌエスエーアイディーエスで、妊娠を希望し妊娠、授乳期も安心して使える薬を望む本相談者には勧めにくい薬です。",
+      "say": "妊娠や授乳を考えているという希望を踏まえ、便秘と痛みに対応する薬を選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -215,7 +215,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロペラミド",
-      "error_span": "ロペラミド",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロキソプロフェン",
-      "error_span": "ロキソプロフェン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -231,7 +231,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イブプロフェン",
-      "error_span": "イブプロフェン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -249,6 +249,33 @@
       "literal": "NSAIDs",
       "meaning": "文字、略号または型番",
       "reading": "エヌエスエーアイディーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "相談の症状と選択肢",
+      "rows": [
+        [
+          "便秘",
+          "酸化マグネシウム"
+        ],
+        [
+          "痛み",
+          "アセトアミノフェン"
+        ],
+        [
+          "確認",
+          "妊娠・授乳を考えていること"
+        ]
+      ]
     }
   ]
 }

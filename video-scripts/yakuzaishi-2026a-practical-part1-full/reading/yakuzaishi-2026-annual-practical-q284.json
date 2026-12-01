@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。カプセル剤と生物学的に同等である、という選択肢です。",
+      "say": "正解は1番。体に届く薬の量などが、カプセルと同等です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。コーティングと甘味剤によって苦味がマスキングされているです。",
+      "say": "4番も正解です。粒のコーティングと甘味剤で苦味を抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "生物学的同等性試験では、エーユーシーとシーエムエーエックスが絶食時、食後のいずれも判定基準ログ、0.80、からログ、1.25の範囲内でした。よって細粒剤はカプセル剤と生物学的に同等です。添加物にはエチルセルロースとクエン酸トリエチル、コーティング、およびディー、マンニトール、アスパルテーム、アセスルファムカリウム、甘味、が含まれます。",
+      "say": "血の中に入った薬の総量の目安と、最も高い濃度を比較します。細粒とカプセルで、決められた範囲に収まっています。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "絶食時、食後のどちらでもエーユーシーとシーエムエーエックスが判定基準の範囲内であり、カプセル剤と生物学的に同等です。",
+      "say": "1番では、絶食時も食後も、細粒とカプセルの差が生物学的同等性の判定範囲内です。",
       "transform_codes": [
         "format",
         "label"
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エチルセルロースなどによるコーティングと、アスパルテームなどの甘味剤で、有効成分の苦味がマスキングされています。",
+      "say": "4番では粒の表面を覆って、苦い薬が口に直接触れにくくします。甘味も加えて苦味を感じにくくします。",
       "transform_codes": [
         "format"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、絶食時と食後のどちらでも生物学的同等性が示されており、カプセル剤と比べて食事の影響を特に受けやすいとはいえません。",
+      "say": "2番のように細粒だけが食事の影響を受けやすいとは、食前と食後の比較からは判断できません。",
       "transform_codes": [
         "format"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、原末と比べ、カプセル剤はティーエムエーエックスが3.0エイチと遅く、シーエムエーエックスが低く、ティー2分の1も長くなっています。この細粒剤はカプセル剤と同等で、速放性ではなく徐放性の性質を持つ製剤です。",
+      "say": "3番のカプセルは、薬の粉だけより最高濃度に達する時間が長くなります。同等と示された細粒も、すぐ薬を出す型とは異なります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -226,7 +226,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、微粉砕するとコーティングが壊れ、苦味のマスキングや放出制御の性質が損なわれます。飲みにくい場合も、微粉砕を前提にする必要はありません。",
+      "say": "5番の細かく砕く操作は、粒の膜を壊して苦味や放出の性質を変えるおそれがあります。",
       "transform_codes": [
         "format"
       ],
@@ -236,7 +236,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "これらにより苦味がマスキングされています。",
+      "say": "細粒を評価するときは、体に届く薬と、飲むときに感じる味を分けて見ます。",
       "transform_codes": []
     }
   ],
@@ -253,15 +253,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "カプセル剤と比較して食事の影響を受けやすいので注意が必要である。",
-      "error_span": "カプセル剤と比較して食事の影響を受けやすいので注意が必要である。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "速放性の製剤である。",
-      "error_span": "速放性の製剤である。",
+      "judgement_span": "速放性",
+      "error_span": "速放性",
       "reason_mode": "detailed",
       "covered_by": "s18"
     },
@@ -276,8 +276,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "飲みにくい場合は、微粉砕する必要がある。",
-      "error_span": "飲みにくい場合は、微粉砕する必要がある。",
+      "judgement_span": "微粉砕",
+      "error_span": "微粉砕",
       "reason_mode": "detailed",
       "covered_by": "s19"
     }
@@ -357,5 +357,37 @@
       "audio_mode": "full",
       "image_url": "/images/questions/yakuzaishi/pharmacy-111-practical-q284-practical-foundation-original-2.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "table",
+      "title": "細粒剤をカプセル剤と比べる",
+      "rows": [
+        [
+          "血中の変化",
+          "AUCと最高濃度で同等性を判定"
+        ],
+        [
+          "味",
+          "コーティングと甘味剤で苦味を抑える"
+        ],
+        [
+          "取扱い",
+          "粒を砕くと膜が壊れる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-practical-q284-practical-foundation-original-1.png",
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/pharmacy-111-practical-q284-practical-foundation-original-2.png"
   ]
 }

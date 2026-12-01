@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。消化管におけるピー、糖タンパク質の阻害です。",
+      "say": "正解は4番。消化管のピー糖タンパク質を抑えることです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "公式解答は4です。ダビガトランエテキシラートはピー、糖タンパク質の基質で、消化管でピー、糖タンパク質により排出されます。",
+      "say": "ピー糖タンパク質は、腸の細胞に入った薬を腸の中へ戻します。イトラコナゾールがこの働きを抑えると、ダビガトランになるもとの薬が吸収されやすくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、オーエーティーピー1ビー1阻害は主にスタチンなどの肝取り込みに関わる機序です。本件の提案理由の中心ではありません。",
+      "say": "1番のオーエーティーピーワンビーワンは肝臓へ薬を入れる仕組みです。今回の中心は腸での移動です。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ユージーティー1エー1阻害はグルクロン酸抱合に関わる機序です。ダビガトランの血中濃度上昇の主な理由ではありません。",
+      "say": "2番のユージーティーワンエーワンは、肝臓で薬に糖の仲間を付ける酵素です。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、イトラコナゾールはシーワイピー3アンペアを阻害しますが、ダビガトランの相互作用で最も深く関わるのはピー、糖タンパク質です。",
+      "say": "3番のシーワイピースリーエーへの作用はありますが、この薬の相互作用の中心は輸送体です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、胃内ペーハーの上昇で溶解性が低下するのは、イトラコナゾールカプセルの吸収低下に関する機序です。ダビガトランの血中濃度上昇とは逆の方向で、提案理由ではありません。",
+      "say": "5番の胃の酸性度で溶けにくくなるのは、イトラコナゾールのカプセルの吸収などに関わる話です。",
       "transform_codes": [
         "format",
         "label"
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イトラコナゾールが消化管のピー、糖タンパク質を阻害すると、吸収が増えて血中濃度が上昇します。",
+      "say": "薬を腸の中へ戻す仕組みを止めると、血液側に届く薬が増えます。",
       "transform_codes": [
         "format",
         "label"
@@ -208,7 +208,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "肝臓における有機アニオントランスポーター OATP1B1 の阻害",
-      "error_span": "肝臓における有機アニオントランスポーター OATP1B1 の阻害",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "肝臓における UDP-グルクロン酸転移酵素 UGT1A1 の阻害",
-      "error_span": "肝臓における UDP-グルクロン酸転移酵素 UGT1A1 の阻害",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -224,7 +224,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "消化管における CYP3A の阻害",
-      "error_span": "消化管における CYP3A の阻害",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -240,7 +240,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "消化管内 pH の変動による溶解性低下",
-      "error_span": "消化管内 pH の変動による溶解性低下",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -375,6 +375,33 @@
       "literal": "pH",
       "meaning": "用語または略号",
       "reading": "ペーハー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "ダビガトランの濃度が上がる仕組み",
+      "rows": [
+        [
+          "部位",
+          "消化管"
+        ],
+        [
+          "標的",
+          "P糖タンパク質"
+        ],
+        [
+          "結果",
+          "腸内へ戻す作用が減る"
+        ]
+      ]
     }
   ]
 }

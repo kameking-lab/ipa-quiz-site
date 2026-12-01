@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。トファシチニブ服用により出血傾向になる、という選択肢です。",
+      "say": "適切でないのは2番。トファシチニブで出血傾向になるという説明です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "トファシチニブはジェーエーケー阻害薬であり、服用中は感染症、帯状疱疹を含む、に注意が必要です。しかし、出血傾向になることは主な注意点ではない。",
+      "say": "トファシチニブは免疫細胞に伝わる信号を抑えます。共有すべき代表的な注意は感染です。出血傾向を主な作用として説明しません。",
       "transform_codes": [
         "format",
         "label"
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、メトトレキサートは免疫抑制作用や骨髄抑制作用があり、感染リスクが高まる。",
+      "say": "1番のメトトレキサートは免疫の働きや血球を作る働きに影響するため、感染に注意します。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、ジェーエーケー阻害薬では帯状疱疹の発現リスクが高まる。",
+      "say": "3番の帯状疱疹は、免疫を抑える薬を使うと発症しやすくなる感染症の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、トファシチニブは妊娠可能な女性に対し、投与中と投与終了後一定期間の適切な避妊が必要です。",
+      "say": "4番では、妊娠の可能性がある場合、投与中と終了後少なくとも一月経周期の避妊を伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、トファシチニブは主にシーワイピー3エー4で代謝されるため、シーワイピー3エー4を阻害、誘導する薬剤との併用に注意する。",
+      "say": "5番は薬の分解に関わる酵素への注意です。併用薬が酵素に働くと、薬の濃度が変わる場合があります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "よって適切でないのは2です。",
+      "say": "この薬では感染症や妊娠についての注意と、薬の飲み合わせを共有します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -200,15 +200,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "メトトレキサート服用により感染リスクが高まる。",
-      "error_span": "メトトレキサート服用により感染リスクが高まる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "トファシチニブ服用により出血傾向になる。",
-      "error_span": null,
+      "judgement_span": "出血傾向",
+      "error_span": "出血傾向",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -216,7 +216,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "トファシチニブ服用により帯状疱疹が発生しやすくなる。",
-      "error_span": "トファシチニブ服用により帯状疱疹が発生しやすくなる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -224,7 +224,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "トファシチニブ投与中及び終了後少なくとも1 月経周期は適切な避妊を行う。",
-      "error_span": "トファシチニブ投与中及び終了後少なくとも1 月経周期は適切な避妊を行う。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -232,7 +232,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "トファシチニブはシトクロム P450 で代謝されるため、他の薬剤との併用に注意する。",
-      "error_span": "トファシチニブはシトクロム P450 で代謝されるため、他の薬剤との併用に注意する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -297,6 +297,33 @@
       "literal": "CYP3A4",
       "meaning": "文字、略号または型番",
       "reading": "シーワイピー3エー4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "トファシチニブ使用時の情報共有",
+      "rows": [
+        [
+          "感染",
+          "帯状疱疹など"
+        ],
+        [
+          "避妊",
+          "投与中と終了後少なくとも1月経周期"
+        ],
+        [
+          "併用",
+          "代謝酵素に影響する薬を確認"
+        ]
+      ]
     }
   ]
 }

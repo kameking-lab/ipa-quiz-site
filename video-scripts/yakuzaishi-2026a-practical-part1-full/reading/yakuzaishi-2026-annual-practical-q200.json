@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。テオフィリンです。",
+      "say": "正解は3番。テオフィリンを避けます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ジピリダモールです。",
+      "say": "5番のジピリダモールも、検査で使うアデノシンの作用を変えます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アデノシン負荷は、アデノシン受容体を介する冠血管拡張を利用します。テオフィリンなどのキサンチン誘導体はアデノシン受容体を遮断して作用を弱めます、3。ジピリダモールはアデノシンの細胞内への取り込みを阻害し、作用を増強します、5。",
+      "say": "運動が難しいため、薬で心臓の血流を変え、その広がりを画像で見ます。アデノシンの作用が薬で変わると、検査条件に影響します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "テオフィリンはアデノシン受容体拮抗作用をもち、アデノシン負荷の効果を減弱させます。",
+      "say": "3番のテオフィリンは、アデノシンを受け取る場所を塞ぎます。血管を広げる作用が弱くなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ジピリダモールはアデノシンの取り込みを阻害して作用を増強させ、負荷の強さを変えてしまいます。",
+      "say": "5番のジピリダモールは、アデノシンが細胞に取り込まれるのを抑えます。細胞の外に残る量が増え、作用が強まります。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、ワルファリンはビタミンケー依存性の凝固因子合成を阻害する薬で、アデノシンの作用に影響しません。",
+      "say": "1番のワルファリンは血液を固まりにくくする薬です。アデノシンを介する検査の作用を変える薬ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、チザニジンは中枢性の筋弛緩薬、アルファ2作動薬、です。アデノシンの作用への影響が問題になる薬ではありません。",
+      "say": "2番のチザニジンは脊髄などに働く筋弛緩薬です。アデノシンの受容体を遮る薬ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、プレガバリンはシーエーチャネルのアルファ2デルタサブユニットに結合する薬で、アデノシンの作用に影響しません。",
+      "say": "4番のプレガバリンは神経のカルシウムの通り道に作用します。この検査で問うアデノシンへの作用とは異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そのため、この2つは検査前に服用を避けます。",
+      "say": "アデノシンで心臓の血管を広げる検査では、その作用を弱める薬も強める薬も確認します。",
       "transform_codes": []
     }
   ],
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ワルファリン",
-      "error_span": "ワルファリン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -223,7 +223,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "チザニジン",
-      "error_span": "チザニジン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -239,7 +239,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "プレガバリン",
-      "error_span": "プレガバリン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -292,6 +292,30 @@
       "literal": "Ca",
       "meaning": "文字、略号または型番",
       "reading": "シーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "アデノシン負荷に影響する薬",
+      "rows": [
+        [
+          "テオフィリン",
+          "受容体を遮って作用を弱める"
+        ],
+        [
+          "ジピリダモール",
+          "取り込みを抑えて作用を強める"
+        ]
+      ]
     }
   ]
 }

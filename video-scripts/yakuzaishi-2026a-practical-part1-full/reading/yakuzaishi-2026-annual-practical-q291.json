@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。出産の経験がないことが、発症のリスク因子である、という選択肢です。",
+      "say": "正解は1番。出産経験がないことは、発症に関係する要因の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。疼痛の悪化には、月経を重ねたことが関係している、という選択肢です。",
+      "say": "4番も正解です。月経を重ねると痛みが悪化し得ます。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "子宮内膜症では、未産、出産経験なしがリスク因子の1つです。また、月経の回数を重ねるほど病変が進行し、疼痛が増悪しやすくなります。",
+      "say": "子宮内膜症では、卵巣やその周りなどで、子宮の内側に似た組織が増えます。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出産経験がないことは、リスク因子の1つです。正しい記述です。",
+      "say": "1番の出産経験がないことは、子宮内膜症のリスク因子の一つです。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "月経を重ねることで病変が進行し、疼痛が悪化することと関係します。正しい記述です。",
+      "say": "4番では、月経に合わせて病変でも出血や炎症が繰り返され、痛みが強まる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、子宮内膜症はエストロゲン依存性の疾患で、黄体ホルモンの作用で発生するわけではありません。",
+      "say": "2番の黄体ホルモンではなく、エストロゲンの影響を受けて病変が育ちます。",
       "transform_codes": [
         "format"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、子宮内膜様組織は卵巣や骨盤腹膜など子宮内腔以外に発生します。",
+      "say": "3番の子宮内腔の外にも、卵巣や骨盤を覆う腹膜などに病変ができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、子宮内膜症で上昇が知られているのは主に卵巣がんで、子宮体がんの合併リスクが高いとはいえません。",
+      "say": "5番の子宮体がんより、合併の危険が高まる病気として一部の卵巣がんが知られています。",
       "transform_codes": [
         "format"
       ],
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "病変はエストロゲン依存性で、子宮内腔以外、卵巣や骨盤内など、にも生じます。",
+      "say": "子宮の外にできた内膜に似た組織が、月経の周期に合わせて変化し、痛みにつながります。",
       "transform_codes": [
         "format"
       ]
@@ -226,16 +226,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "黄体ホルモンの作用により、病変組織が発生した。",
-      "error_span": "黄体ホルモンの作用により、病変組織が発生した。",
+      "judgement_span": "黄体ホルモン",
+      "error_span": "黄体ホルモン",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "子宮内腔以外に病変は発生しない。",
-      "error_span": "子宮内腔以外に病変は発生しない。",
+      "judgement_span": "子宮内腔以外に病変は発生しない",
+      "error_span": "子宮内腔以外に病変は発生しない",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "子宮体がんを合併するリスクが高い。",
-      "error_span": "子宮体がんを合併するリスクが高い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -266,6 +266,34 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "子宮内膜症の病態",
+      "rows": [
+        [
+          "場所",
+          "卵巣や骨盤腹膜など"
+        ],
+        [
+          "月経を重ねる",
+          "出血・炎症を繰り返す"
+        ],
+        [
+          "症状",
+          "月経時の痛みが悪化しうる"
+        ]
+      ]
     }
   ]
 }

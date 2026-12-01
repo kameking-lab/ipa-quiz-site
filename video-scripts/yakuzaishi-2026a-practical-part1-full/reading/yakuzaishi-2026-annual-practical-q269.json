@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。弱酸性薬物であるため、という選択肢です。",
+      "say": "正解は1番。ワルファリンは弱い酸です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。血漿タンパク結合率が高い薬物であるため、という選択肢です。",
+      "say": "5番も正解です。血液のタンパク質に強く結び付きます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "公式解答は1と5です。提案薬のワルファリンは弱酸性薬物で、血漿タンパク結合率も高いです。",
+      "say": "薬が血液から母乳へ移る量は、酸か塩基か、タンパク質にどれほど付くかで変わります。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ワルファリンは弱酸性で、血漿より酸性の乳汁側では非イオン形の割合が増えますが、弱塩基のような乳汁側でのイオントラッピングは起こりにくく、乳汁への移行が少ない薬です。",
+      "say": "1番の弱酸性のワルファリンは、血液より少し酸性の母乳の中で、弱塩基性薬のように捕まりにくい性質です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "血漿タンパク結合率が高いので、遊離形の薬物が少なく、乳汁へ移行する量が少なくなります。",
+      "say": "5番の血漿タンパク質に付く割合が高いと、母乳へ移れる、結合していない薬が少なくなります。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ワルファリンは弱塩基性ではなく弱酸性です。弱塩基性薬物はイオントラッピングで乳汁に移行しやすくなります。",
+      "say": "2番の弱塩基性の薬は、母乳の中で電荷を持つと戻りにくくなる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、ワルファリンは低分子薬物です。分子量が大きい薬物は移行しにくくなりますが、この理由は当てはまりません。",
+      "say": "3番では分子が大きいとしていますが、ワルファリンは低分子の薬です。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、水溶性が高いことは、乳汁移行性が低い理由としてここでは当てはまりません。ワルファリンの特徴は脂溶性とタンパク結合率の高さです。",
+      "say": "4番の水に溶けやすいことは、この薬の母乳への移行が少ない主な理由ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乳汁のペーハーは血漿よりやや低いため、弱酸性薬物は乳汁へ移行しにくく、血漿タンパクに結合した薬物は乳汁へ移行しません。",
+      "say": "母乳にたまりやすい性質かと、血液中で自由に動ける薬がどれほどあるかを確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -231,7 +231,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "弱塩基性薬物であるため。",
-      "error_span": "弱塩基性薬物であるため。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -239,7 +239,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "高分子薬物であるため。",
-      "error_span": "高分子薬物であるため。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -247,7 +247,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水溶性が高い薬物であるため。",
-      "error_span": "水溶性が高い薬物であるため。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -365,6 +365,30 @@
       "literal": "pH",
       "meaning": "用語または略号",
       "reading": "ペーハー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "ワルファリンが母乳に移りにくい理由",
+      "rows": [
+        [
+          "弱酸性",
+          "乳汁に捕まりにくい"
+        ],
+        [
+          "たんぱく結合率が高い",
+          "遊離している薬が少ない"
+        ]
+      ]
     }
   ]
 }

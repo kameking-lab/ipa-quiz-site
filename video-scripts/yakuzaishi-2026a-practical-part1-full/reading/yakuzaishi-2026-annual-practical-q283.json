@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。胃の局所のペーハーが上昇することにより、有効成分の急速な酵素的分解を防ぐことができる、という選択肢です。",
+      "say": "正解は3番。胃の一部の酸性が弱まると、薬が急に分解されるのを防げます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エスエヌエーシーが胃内容物と相互作用するとその吸収促進効果が減弱する、という選択肢です。",
+      "say": "5番も正解です。胃の中に食べ物があると、吸収を助ける働きが弱まります。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本製剤の剤形は素錠で、主に胃で吸収されます。エスエヌエーシーは錠剤周囲の胃内ペーハーを局所的に上昇させます。これによりペプシンなどによる有効成分の分解が抑えられます。また、エスエヌエーシーは胃粘膜を通した有効成分の吸収を促進します。",
+      "say": "セマグルチドはタンパク質に似た薬で、胃で分解されやすい性質があります。錠剤に吸収を助けるスナックが入っています。",
       "transform_codes": [
         "format",
         "label"
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エスエヌエーシーが胃のペーハーを局所的に上げるため、有効成分のペプシンなどによる急速な酵素的分解を防げます。",
+      "say": "3番のスナックは錠剤の周りのペーハーを上げます。酸性の場所で働く酵素が薬を分解するのを抑えます。",
       "transform_codes": [
         "format",
         "label"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "胃内容物があるとエスエヌエーシーの局所作用や吸収促進効果が弱まります。そのため、空腹状態での服用が必要です。",
+      "say": "5番では胃の中に食べ物などがあると、添加物がそこで働きにくくなります。空腹時に服用する理由です。",
       "transform_codes": [
         "format",
         "label"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、剤形は素錠で、腸溶性コーティングはありません。主に胃で吸収される設計であり、腸溶化の記載もありません。",
+      "say": "1番の腸まで溶けないコーティングはありません。この錠剤は主に胃で吸収されるようにできています。",
       "transform_codes": [
         "format"
       ],
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ステアリン酸マグネシウムは滑沢剤で、乳化剤ではありません。胃内で微細なエマルションを形成して拡散性を高める働きはありません。",
+      "say": "2番のステアリン酸マグネシウムは、錠剤の製造時に滑りをよくする成分です。",
       "transform_codes": [
         "format"
       ],
@@ -220,7 +220,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、ポビドンは結合剤などとして用いられる添加物で、胆汁分泌を促進するものではありません。また、本剤は主に胃で吸収されるため、腸管内での溶解性改善を前提にした記述も適切ではありません。",
+      "say": "4番のポビドンは粉をまとめる材料などに使います。胆汁を出させる成分ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -230,7 +230,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この作用は胃内容物と相互作用すると弱まるため、空腹時に少量の水で服用します。",
+      "say": "錠剤の周りだけに働く添加物が、胃で薬を守り、吸収されやすくします。",
       "transform_codes": []
     }
   ],
@@ -238,8 +238,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "腸溶性コーティングにより、有効成分の胃酸による変性を回避することができる。",
-      "error_span": "腸溶性コーティングにより、有効成分の胃酸による変性を回避することができる。",
+      "judgement_span": "腸溶性コーティング",
+      "error_span": "腸溶性コーティング",
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -247,7 +247,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ステアリン酸マグネシウムによって、胃内で微細なエマルションを形成することにより、有効成分の粘液層内における拡散性が向上する。",
-      "error_span": "ステアリン酸マグネシウムによって、胃内で微細なエマルションを形成することにより、有効成分の粘液層内における拡散性が向上する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s17"
     },
@@ -262,8 +262,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ポビドンによって胆汁分泌が促進され、有効成分の腸管内での溶解性が向上する。",
-      "error_span": "ポビドンによって胆汁分泌が促進され、有効成分の腸管内での溶解性が向上する。",
+      "judgement_span": "胆汁分泌が促進",
+      "error_span": "胆汁分泌が促進",
       "reason_mode": "detailed",
       "covered_by": "s18"
     },
@@ -455,5 +455,36 @@
       "audio_mode": "overview",
       "image_url": "/images/questions/yakuzaishi/official-question-page-02540d913d52cc8faf5d.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "steps",
+      "title": "経口セマグルチドの吸収を助ける仕組み",
+      "rows": [
+        [
+          "SNAC",
+          "錠剤周辺のpHを上げる"
+        ],
+        [
+          "分解",
+          "胃の酵素が働きにくくなる"
+        ],
+        [
+          "空腹時服用",
+          "局所の作用を保つ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/yakuzaishi/official-question-page-02540d913d52cc8faf5d.png"
   ]
 }

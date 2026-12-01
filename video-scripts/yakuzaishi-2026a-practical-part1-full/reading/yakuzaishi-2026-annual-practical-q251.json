@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ヤヌスキナーゼ、ジェーエーケーを阻害することで、リンパ球の活性化を阻害する、という選択肢です。",
+      "say": "正解は3番。トファシチニブはジャックを阻害します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ジヒドロ葉酸還元酵素を阻害することで、チミジル酸の合成を抑制する、という選択肢です。",
+      "say": "5番も正解です。メトトレキサートは葉酸に関わる還元酵素を阻害します。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "処方4のトファシチニブはジェーエーケー阻害薬であり、サイトカインシグナルを遮断してリンパ球の活性化を抑える。",
+      "say": "関節リウマチの薬には、免疫に伝わる信号を弱めるものや、細胞が増える過程を抑えるものがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "トファシチニブ、処方4の機序です。",
+      "say": "3番のトファシチニブは、細胞内で信号を渡すヤヌスキナーゼを阻害し、リンパ球が働きすぎるのを防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "メトトレキサート、処方1はジヒドロ葉酸還元酵素を阻害する。",
+      "say": "5番のメトトレキサートは、ジヒドロ葉酸還元酵素を阻害します。核酸の材料のチミジル酸を作りにくくします。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、アイエル、6受容体に結合する薬剤、トシリズマブ、サリルマブなどの機序です。処方1から4には含まれない。",
+      "say": "1番のアイエルシックス受容体への結合は、トシリズマブなどの作用で、この処方には含まれません。",
       "transform_codes": [
         "format",
         "label"
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、シーディー80、シーディー86に結合してシーディー28を介した共刺激を抑制するのはアバタセプトの機序で、処方1から4には含まれない。",
+      "say": "2番のシーディー八十などを介した刺激の抑制は、アバタセプトの作用です。",
       "transform_codes": [
         "format",
         "label"
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、カルシニューリン阻害はタクロリムスなどの機序で、処方1から4には含まれない。",
+      "say": "4番のカルシニューリンを抑えるのは、タクロリムスなどの別の薬です。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "処方1のメトトレキサートはジヒドロ葉酸還元酵素を阻害し、チミジル酸合成を抑制する。",
+      "say": "処方に入っている薬が、免疫細胞の信号や核酸を作る過程のどこに働くかを見ます。",
       "transform_codes": []
     }
   ],
@@ -221,7 +221,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "IL-6 受容体に結合することで、IL-6 により誘導される炎症反応を抑制する。",
-      "error_span": "IL-6 受容体に結合することで、IL-6 により誘導される炎症反応を抑制する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -229,7 +229,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "抗原提示細胞表面の CD80/CD86 に結合することで、CD28 を介した共刺激シグナルを抑制する。",
-      "error_span": "抗原提示細胞表面の CD80/CD86 に結合することで、CD28 を介した共刺激シグナルを抑制する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -245,7 +245,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "カルシニューリンを阻害することで、ヘルパー T 細胞における IL-2 産生を抑制する。",
-      "error_span": "カルシニューリンを阻害することで、ヘルパー T 細胞における IL-2 産生を抑制する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -343,6 +343,34 @@
       "literal": "~",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "関節リウマチの薬の標的",
+      "rows": [
+        [
+          "トファシチニブ",
+          "JAK"
+        ],
+        [
+          "メトトレキサート",
+          "ジヒドロ葉酸還元酵素"
+        ],
+        [
+          "別の薬の例",
+          "IL-6受容体など"
+        ]
+      ]
     }
   ]
 }

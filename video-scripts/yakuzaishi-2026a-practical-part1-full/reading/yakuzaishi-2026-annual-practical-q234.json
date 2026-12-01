@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エヌ、アセチルシステインです。",
+      "say": "正解は2番。エヌアセチルシステインを提案します。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アセトアミノフェンの過量投与による肝障害では、解毒薬としてエヌ、アセチルシステイン、エヌエーシー、を用いる。本症例では、血漿中濃度が解毒薬の投与推奨域とされている。エヌエーシーはグルタチオンの前駆体として働く。",
+      "say": "術後に使ったアセトアミノフェンの濃度が、解毒薬を使う範囲です。エヌアセチルシステインは、肝臓が有害な代謝物を処理するグルタチオンの材料を補います。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、ジメルカプロール、ビーエーエル、は、ヒ素や水銀などの重金属中毒の解毒薬。",
+      "say": "1番のジメルカプロールは、一部の重金属による中毒に使う薬です。",
       "transform_codes": [
         "format",
         "label"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、亜硝酸ナトリウムは、シアン中毒の解毒に用いる。",
+      "say": "3番の亜硝酸ナトリウムは、シアン中毒の解毒に使われる薬です。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、プラリドキシムヨウ化物、ピーエーエム、は、有機リン中毒の解毒薬。",
+      "say": "4番のプラリドキシムは、有機リン系の物質による中毒で使います。",
       "transform_codes": [
         "format",
         "label"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、フルマゼニルは、ベンゾジアゼピン系薬の拮抗薬。",
+      "say": "5番のフルマゼニルは、ベンゾジアゼピン系の薬の作用を弱めます。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正答は2。",
+      "say": "肝臓を傷つける代謝物が増えたとき、解毒に使う物質を作れるようにします。",
       "transform_codes": []
     }
   ],
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ジメルカプロール",
-      "error_span": "ジメルカプロール",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -209,7 +209,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "亜硝酸ナトリウム",
-      "error_span": "亜硝酸ナトリウム",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "プラリドキシムヨウ化物",
-      "error_span": "プラリドキシムヨウ化物",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -225,7 +225,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "フルマゼニル",
-      "error_span": "フルマゼニル",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -315,6 +315,33 @@
       "literal": "PAM",
       "meaning": "文字、略号または型番",
       "reading": "ピーエーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "アセトアミノフェン中毒への対応",
+      "rows": [
+        [
+          "所見",
+          "血中濃度が解毒薬の推奨域"
+        ],
+        [
+          "解毒薬",
+          "N-アセチルシステイン"
+        ],
+        [
+          "目的",
+          "グルタチオンの材料を補う"
+        ]
+      ]
     }
   ]
 }

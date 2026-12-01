@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アデノシンエー2アンペア受容体を遮断する、という選択肢です。",
+      "say": "正解は2番。アデノシンのエーツーエー受容体を遮ります。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。カテコール、オー、メチルトランスフェラーゼ、シーオーエムティーを阻害する、という選択肢です。",
+      "say": "5番も正解です。レボドパの代謝に関わるコムトを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ウェアリングオフ現象はレボドパの効果持続時間が短縮する現象です。",
+      "say": "ウェアリングオフは、次の薬を飲む前に、効き目が切れて動きにくさが戻る現象です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アデノシンエー2アンペア受容体を遮断すると、線条体の間接路の過活動が抑えられ、運動症状が改善する。",
+      "say": "2番のアデノシン受容体を遮ると、脳で運動を妨げる回路の働きが弱まり、症状が出る時間を減らせます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "シーオーエムティーを阻害するとレボドパの末梢での代謝が抑えられ、血中半減期が延長して効果持続時間が延びる。",
+      "say": "5番のコムトはレボドパを別の物質に変える酵素です。これを抑えると、レボドパの作用が長く続きます。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、ドパミンディー2受容体の遮断は、パーキンソン病の症状を悪化させる方向に働く。ウェアリングオフの改善にはならない。",
+      "say": "1番のドパミンディーツー受容体を遮ると、ドパミンの働きは弱まり、運動症状が悪化する方向です。",
       "transform_codes": [
         "format",
         "label"
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、セロトニン5、エイチティー1受容体の刺激は、ウェアリングオフの改善機序として該当しない。",
+      "say": "3番のセロトニンのワン型受容体を働かせる方法は、この現象を改善する薬の標的に当たりません。",
       "transform_codes": [
         "format",
         "label"
@@ -205,7 +205,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、セロトニントランスポーターの阻害、エスエスアールアイなど、は、ウェアリングオフの改善機序として該当しない。",
+      "say": "4番のセロトニンの取り込み口を抑える薬は、主にうつの治療などに用います。",
       "transform_codes": [
         "format",
         "label"
@@ -216,7 +216,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "改善には、アデノシンエー2アンペア受容体遮断薬、イストラデフィリン、や、レボドパの代謝を抑えて作用時間を延ばすシーオーエムティー阻害薬、エンタカポンなど、が用いられる。",
+      "say": "服用の間に動きにくさが戻るときは、運動に関わる回路やレボドパの作用時間に働きかけます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -229,7 +229,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ドパミン D2 受容体を遮断する。",
-      "error_span": "ドパミン D2 受容体を遮断する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -245,7 +245,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "セロトニン 5-HT1 受容体を刺激する。",
-      "error_span": "セロトニン 5-HT1 受容体を刺激する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -253,7 +253,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "セロトニントランスポーターを阻害する。",
-      "error_span": "セロトニントランスポーターを阻害する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -351,6 +351,30 @@
       "literal": "SSRI",
       "meaning": "文字、略号または型番",
       "reading": "エスエスアールアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "ウェアリングオフへの薬",
+      "rows": [
+        [
+          "A2A受容体遮断",
+          "運動に関わる回路を調節"
+        ],
+        [
+          "COMT阻害",
+          "レボドパが長く効くようにする"
+        ]
+      ]
     }
   ]
 }

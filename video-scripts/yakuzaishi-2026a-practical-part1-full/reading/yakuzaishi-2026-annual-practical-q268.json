@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ワルファリンカリウムです。",
+      "say": "正解は5番。授乳中の抗凝固薬としてワルファリンを提案します。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "公式解答は5です。深部静脈血栓症の抗凝固療法として、授乳中でも使用しやすいのはワルファリンです。",
+      "say": "ワルファリンは血液を固める因子の働きを抑えます。母乳へ移る量が少ないため、授乳中のこの症例で選びます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、アスピリンは抗血小板薬で、深部静脈血栓症の抗凝固療法として作用機序が適しません。",
+      "say": "1番のアスピリンは血小板が集まるのを抑えます。深い静脈の血栓を治す抗凝固薬とは作用が違います。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、エドキサバンは抗凝固薬ですが、授乳中の乳汁移行性を考慮すると、ここで提案すべき薬物として最も適切とはいえません。",
+      "say": "2番のエドキサバンは抗凝固薬ですが、授乳中の使用経験などを考えると、ここではワルファリンを選びます。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、シロスタゾールは抗血小板薬で、深部静脈血栓症の抗凝固療法として作用機序が適しません。",
+      "say": "3番のシロスタゾールも、主に血小板が集まるのを抑える薬です。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、アピキサバンは抗凝固薬ですが、乳汁移行性を考慮した本問では最適とはいえません。",
+      "say": "4番のアピキサバンは抗凝固薬ですが、母乳への移行を考えるこの症例では優先しません。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ワルファリンは血漿タンパク結合率が高く、弱酸性のため乳汁への移行が少なくなります。",
+      "say": "脚の深い静脈の血栓には、凝固を抑えることと、母乳に移りにくいことの両方を考えます。",
       "transform_codes": []
     }
   ],
@@ -192,7 +192,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アスピリン",
-      "error_span": "アスピリン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "エドキサバントシル酸塩水和物",
-      "error_span": "エドキサバントシル酸塩水和物",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "シロスタゾール",
-      "error_span": "シロスタゾール",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -216,7 +216,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "アピキサバン",
-      "error_span": "アピキサバン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -329,6 +329,33 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "授乳中の深部静脈血栓症",
+      "rows": [
+        [
+          "治療の目的",
+          "凝固を抑える"
+        ],
+        [
+          "提案薬",
+          "ワルファリン"
+        ],
+        [
+          "理由",
+          "母乳への移行が少ない"
+        ]
+      ]
     }
   ]
 }

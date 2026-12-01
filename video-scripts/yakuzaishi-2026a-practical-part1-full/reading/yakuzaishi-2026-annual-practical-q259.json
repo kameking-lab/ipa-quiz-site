@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。尿酸トランスポーターユーアールエーティー1を阻害する、という選択肢です。",
+      "say": "正解は2番。尿酸を運ぶユーアールエーティーワンを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。近位尿細管における尿酸の再吸収を阻害する、という選択肢です。",
+      "say": "4番も正解です。近位尿細管で尿酸が体へ戻るのを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "前問で提案する薬物はドチヌラドです。ドチヌラドは近位尿細管の管腔側に発現する尿酸トランスポーターユーアールエーティー1を選択的に阻害します。これにより尿酸の再吸収を抑え、尿中への尿酸排泄を促進して血清尿酸値を低下させます。",
+      "say": "腎臓がろ過した尿酸の一部は尿細管から血液に戻ります。前問のドチヌラドは、この戻す過程に働きます。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ドチヌラドは尿酸トランスポーターユーアールエーティー1を選択的に阻害します。正しい記述です。",
+      "say": "2番のユーアールエーティーワンは尿酸を運ぶタンパク質です。ドチヌラドがその働きを阻害します。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ドチヌラドは近位尿細管での尿酸再吸収を阻害します。正しい記述です。",
+      "say": "4番では近位尿細管で戻る尿酸が減り、より多く尿へ出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、キサンチンオキシダーゼ阻害はアロプリノール、フェブキソスタット、トピロキソスタットの作用機序です。ドチヌラドの作用ではありません。",
+      "say": "1番のキサンチンオキシダーゼは尿酸を作る酵素で、アロプリノールなどが阻害します。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、微小管の形成を阻害するのはコルヒチンの作用です。ドチヌラドの作用機序ではありません。",
+      "say": "3番の微小管ができるのを妨げるのは、痛風発作に使うコルヒチンです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、尿酸の分泌を阻害すると血清尿酸値は上昇します。",
+      "say": "5番の尿への分泌を抑えると、血液から尿酸が出にくくなります。ドチヌラドの目的とは反対です。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって2と4が正しい選択肢です。",
+      "say": "再吸収を止めると、尿酸は血液へ戻らず、そのまま尿に出やすくなります。",
       "transform_codes": []
     }
   ],
@@ -220,7 +220,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "キサンチンオキシダーゼを阻害する。",
-      "error_span": "キサンチンオキシダーゼを阻害する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -236,7 +236,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "微小管の形成を阻害する。",
-      "error_span": "微小管の形成を阻害する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -252,7 +252,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "遠位尿細管における尿酸の分泌を阻害する。",
-      "error_span": "遠位尿細管における尿酸の分泌を阻害する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -367,6 +367,34 @@
       "literal": "URAT1",
       "meaning": "文字、略号または型番",
       "reading": "ユーアールエーティー1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "ドチヌラドで尿酸が減る流れ",
+      "rows": [
+        [
+          "標的",
+          "近位尿細管のURAT1"
+        ],
+        [
+          "作用",
+          "尿酸の再吸収を抑える"
+        ],
+        [
+          "結果",
+          "排泄が増え、血中尿酸が下がる"
+        ]
+      ]
     }
   ]
 }

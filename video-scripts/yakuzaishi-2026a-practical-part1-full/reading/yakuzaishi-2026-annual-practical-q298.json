@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。膀胱からの求心路障害はない、という選択肢です。",
+      "say": "正解は2番。膀胱からの尿意は伝わっています。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。大脳から排尿中枢への抑制が弱くなっているです。",
+      "say": "4番も正解です。大脳からの排尿のブレーキが弱まっています。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "この女性には尿意切迫感と頻尿があり、過活動膀胱に合う蓄尿症状です。尿意を知覚している本症例から求心路の断絶は示されず、大脳から排尿中枢への抑制低下が選択肢の説明として適切です。過活動膀胱全般で求心性の機序を否定するものではありません。",
+      "say": "この人はトイレが近いうえに、突然、我慢しにくい尿意を感じます。尿をためておくときに出る症状で、過活動膀胱を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "この症例では尿意切迫感を知覚しており、求心路の断絶を示す所見はありません。過活動膀胱全般で求心性知覚異常が関与しないという意味ではありません。",
+      "say": "2番の求心路は、膀胱から脳や脊髄へ情報を伝える経路です。この人は強い尿意を感じていて、この経路の障害を示す情報はありません。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "大脳による排尿中枢の抑制が弱まり、排尿筋が過活動になる。",
+      "say": "4番では、大脳が排尿中枢にかけるブレーキが弱まり、自分で排尿を抑えにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、感染性炎症、膀胱炎など、があるとは、問題文の条件からは言えない。医師の診察は受けておらず、感染を示す情報もない。",
+      "say": "1番の感染は、頻尿と尿意だけでは判断できません。感染を示す検査結果などは書かれていません。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、残尿は排尿困難や排出障害でみられる所見です。この症例は蓄尿症状が中心で、残尿があるとは述べられていない。",
+      "say": "3番の残尿は、排尿の後も膀胱に残った尿です。この症例に残尿を示す情報はありません。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、腹圧の上昇で漏れるのは腹圧性尿失禁です。この症例は我慢できない尿意、切迫感が主訴で、腹圧による症状ではない。",
+      "say": "5番の腹圧が関わる尿もれは、せきやくしゃみなどがきっかけです。この人が訴えているのは、急に我慢しにくくなる尿意です。",
       "transform_codes": [
         "format"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって2と4を選びます。",
+      "say": "尿意が急に強くなるのが手がかりです。この症例では尿意を伝える経路と、排尿を抑える働きを分けて考えます。",
       "transform_codes": []
     }
   ],
@@ -218,7 +218,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "膀胱に感染性炎症がある。",
-      "error_span": "膀胱に感染性炎症がある。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -234,7 +234,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "残尿がある。",
-      "error_span": "残尿がある。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "腹圧の上昇で起こる。",
-      "error_span": "腹圧の上昇で起こる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -280,6 +280,30 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "膀胱の感覚と排尿の抑制",
+      "rows": [
+        [
+          "求心路",
+          "膀胱から尿意を伝える"
+        ],
+        [
+          "大脳からの抑制",
+          "排尿にブレーキをかける"
+        ]
+      ]
     }
   ]
 }

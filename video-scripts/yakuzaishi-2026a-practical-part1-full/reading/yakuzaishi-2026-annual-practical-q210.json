@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。使用後の針は、そのまま中身の見えるビニール袋に入れ、自治体の決まりに従って廃棄すること、という選択肢です。",
+      "say": "誤っているのは1番。使用済みの針を、そのままビニール袋に入れる指導です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "使用済みの注射針をそのままビニール袋に入れると、針が袋を突き破って他者が針刺し事故を起こすおそれがある。針は針を外して専用の容器、又は硬い容器、に入れて廃棄するよう指導する必要がある。",
+      "say": "1番のビニール袋は、針が突き抜けるおそれがあります。針刺しを防ぐ丈夫な容器を使い、渡された回収や廃棄の案内に従います。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、血糖自己測定の値を記録することは、インスリン量の調節や受診時の評価に役立つ。",
+      "say": "2番の血糖の記録は、薬を調整したときや、診察で変化を見るときに役立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、インスリン使用中は低血糖が起こりうるため、ブドウ糖などを常に携帯しておく。",
+      "say": "3番の手元のブドウ糖は、インスリンで血糖が下がり過ぎたときに使います。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、良好な血糖コントロールは、網膜症、腎症、神経障害などの合併症予防に重要です。",
+      "say": "4番の高血糖を抑える理由には、目の網膜や腎臓などの合併症の予防があります。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、感染症などのシックデイでは、血糖コントロールが不良となることがある。その旨を伝えておくのは適切です。",
+      "say": "5番の風邪などの感染症で、血糖が普段のように管理できなくなることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって1が誤りです。",
+      "say": "血糖も低血糖への備えも大切です。使った針は、他の人が刺さらない形で処分します。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -196,8 +196,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "使用後の針は、そのまま中身の見えるビニール袋に入れ、自治体の決まりに従って廃棄すること。",
-      "error_span": null,
+      "judgement_span": "そのまま中身の見えるビニール袋",
+      "error_span": "そのまま中身の見えるビニール袋",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -205,7 +205,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "血糖測定の数値は、自ら記録すること。",
-      "error_span": "血糖測定の数値は、自ら記録すること。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "低血糖症状の発現に備えて、ブドウ糖などを手元におくこと。",
-      "error_span": "低血糖症状の発現に備えて、ブドウ糖などを手元におくこと。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -221,7 +221,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "血糖コントロールが網膜症などの合併症予防に重要であること。",
-      "error_span": "血糖コントロールが網膜症などの合併症予防に重要であること。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -229,7 +229,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "風邪その他感染症などが原因で、血糖コントロールが不良となる可能性があること。",
-      "error_span": "風邪その他感染症などが原因で、血糖コントロールが不良となる可能性があること。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -279,6 +279,33 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "インスリンを使う人の退院時指導",
+      "rows": [
+        [
+          "使用済みの針",
+          "針刺しを防ぐ容器へ"
+        ],
+        [
+          "血糖",
+          "自己測定して記録"
+        ],
+        [
+          "低血糖",
+          "ブドウ糖を用意"
+        ]
+      ]
     }
   ]
 }

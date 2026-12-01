@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。27です。",
+      "say": "正解は3番。暑さ指数は約二十七度です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "屋内、日射のない場所のダブリュービージーティーは、ダブリュービージーティーイコール0.7ばつ湿球温度プラス0.3ばつ黒球温度で求めます。手順。1、0.7かける25.0イコール17.5。2、0.3かける32.0イコール9.6。3、17.5足す9.6イコール27.1度。最も近い値は27で、正解は3です。",
+      "say": "条件は乾球二十八度、湿球二十五度、黒球三十二度です。屋内の式では、湿球に零点七を掛けて十七点五、黒球に零点三を掛けて九点六です。足すと二十七点一度です。",
       "transform_codes": [
         "format",
         "formula",
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、25は湿球温度そのものの値です。黒球温度の寄与、0.3かける32.0イコール9.6、を加えていないため誤りです。",
+      "say": "1番の二十五度は湿球の測定値だけで、黒球温度の影響を加えていません。",
       "transform_codes": [
         "format",
         "formula",
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、26になる計算式は屋内の式からは得られません。",
+      "say": "2番の二十六度は、湿球と黒球を七対三で合わせた値より低くなります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、28は乾球温度の値に近いものですが、屋内の式に乾球温度は使いません。計算結果は27.1度なので誤りです。",
+      "say": "4番の二十八度は乾球温度です。この屋内の式には乾球温度は入りません。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、29は、屋外の式、0.7ばつ湿球プラス0.2ばつ黒球プラス0.1ばつ乾球、などを使っても得られず、屋内の式の結果27.1度とも合わないため誤りです。",
+      "say": "5番の二十九度では、湿球と黒球から求めた二十七点一度を上回ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乾球温度は屋内の式には含まれません。",
+      "say": "屋内で日射がない場合は、蒸発に関わる湿球温度と、周りから受ける熱に関わる黒球温度を使います。",
       "transform_codes": []
     }
   ],
@@ -201,7 +201,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "25",
-      "error_span": "25",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -209,7 +209,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "26",
-      "error_span": "26",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -225,7 +225,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "28",
-      "error_span": "28",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -233,7 +233,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "29",
-      "error_span": "29",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -303,6 +303,38 @@
       "literal": "+",
       "meaning": "付加または電荷",
       "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "calc",
+      "title": "屋内の暑さ指数WBGT",
+      "rows": [
+        [
+          "湿球",
+          "0.7 × 25.0 = 17.5"
+        ],
+        [
+          "黒球",
+          "0.3 × 32.0 = 9.6"
+        ],
+        [
+          "合計",
+          "17.5 + 9.6 = 27.1 ℃"
+        ]
+      ],
+      "pinned_numbers": [
+        "湿球25.0 ℃",
+        "黒球32.0 ℃",
+        "WBGT 約27 ℃"
+      ]
     }
   ]
 }

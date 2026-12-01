@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。体力が充実している、という選択肢です。",
+      "say": "正解は2番。体力が充実していることです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。便秘がちである、という選択肢です。",
+      "say": "3番も正解です。便秘がちなことを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "防風通聖散は、体力が充実し、腹部に皮下脂肪が多く便秘がちな人の肥満症などに用いる漢方薬です。したがって、体力が充実している、便秘がちである、と確認できれば、販売が適切と判断できます。",
+      "say": "この人がおなかの脂肪を気にしているだけでは決めません。漢方薬では、体力や便通なども尋ねます。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "体力が充実した人向けの処方で、この男性に販売する根拠になります。",
+      "say": "2番の十分な体力は、防風通聖散の対象に合う手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "便秘傾向は防風通聖散の使用目標に合致します。",
+      "say": "3番の便秘傾向も、この薬の使い方に合います。便通を促す生薬が入っています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、ダイオウなどを含み下痢や腹痛を起こしやすいため、胃腸が弱い人には不向きで、販売の根拠になりません。",
+      "say": "1番の胃腸の弱さがある場合は、便通を促す成分で腹痛や下痢が出やすいため注意します。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、低血圧は使用目標ではなく、販売の根拠になりません。",
+      "say": "4番の血圧が低いことは、この薬が向くという判断の根拠になりません。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、発汗傾向の人はマオウなどの影響があり、使用目標とは逆の状態です。",
+      "say": "5番の汗をかきやすいことは、この薬を積極的に選ぶ条件にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ダイオウなどの瀉下成分やマオウを含むため、胃腸が弱い人や発汗傾向の人には向きません。",
+      "say": "防風通聖散は、おなかに脂肪が多く、便秘がちな、体力のある人に用います。",
       "transform_codes": []
     }
   ],
@@ -218,7 +218,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "胃腸が弱い。",
-      "error_span": "胃腸が弱い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -242,7 +242,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "低血圧である。",
-      "error_span": "低血圧である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "発汗傾向である。",
-      "error_span": "発汗傾向である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -290,6 +290,34 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "防風通聖散を選ぶときに確認",
+      "rows": [
+        [
+          "体力",
+          "充実している"
+        ],
+        [
+          "便通",
+          "便秘がち"
+        ],
+        [
+          "体の状態",
+          "腹部に皮下脂肪が多い"
+        ]
+      ]
     }
   ]
 }

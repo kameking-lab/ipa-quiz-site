@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。0.375グラムです。",
+      "say": "正解は4番。一日分の細粒は零点三七五グラムです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "25キログラムは30キログラム未満なので、1回の有効成分は37.5ミリグラムです。1日2回で75ミリグラムになります。製剤1グラムには200ミリグラムの有効成分が入っているため、75を200で割ります。",
+      "say": "患児は二十五キログラムで、三十未満です。一回三十七点五ミリグラムを一日二回なので、有効成分は七十五ミリグラムです。二十パーセントの細粒一グラムには二百ミリグラム入ります。七十五を二百で割り、零点三七五グラムです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有効成分75ミリグラムに相当する細粒剤は、1日0.375グラムです。",
+      "say": "有効成分の一日量を出してから、細粒に含まれる割合を使って製剤の重さに直します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -164,7 +164,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.030 g",
-      "error_span": "0.030 g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.075 g",
-      "error_span": "0.075 g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.150 g",
-      "error_span": "0.150 g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -196,7 +196,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "0.500 g",
-      "error_span": "0.500 g",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -241,6 +241,35 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "細粒20%の1日量",
+      "rows": [
+        [
+          "25 kgで30 kg未満",
+          "1回37.5 mg"
+        ],
+        [
+          "有効成分",
+          "37.5 × 2 = 75 mg/日"
+        ],
+        [
+          "細粒",
+          "75 ÷ 200 = 0.375 g/日"
+        ]
+      ],
+      "pinned_numbers": [
+        "体重25 kg",
+        "37.5 mg/回",
+        "1日2回",
+        "200 mg/g"
+      ]
     }
   ]
 }

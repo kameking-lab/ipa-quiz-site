@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。レンボレキサントです。",
+      "say": "正解は3番。レンボレキサントを提案します。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "せん妄リスクの低い睡眠薬として、オレキシン受容体拮抗薬のレンボレキサントが適切です。ラメルテオンもせん妄予防に用いられますが、フルボキサミン、強力なシーワイピー1エー2阻害薬、との併用は禁忌です。ベンゾジアゼピン系やその類似薬はせん妄を誘発、悪化させるおそれがあります。",
+      "say": "レンボレキサントは、目を覚ましておく信号であるオレキシンの受容体を遮ります。薬歴も踏まえ、この候補の中で選びます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、フルボキサミンの併用により血中濃度が著しく上昇するため併用禁忌です。",
+      "say": "1番のラメルテオンは、フルボキサミンで分解されにくくなります。濃度が大きく上がるため併用禁忌です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、ベンゾジアゼピン系睡眠薬で、せん妄を誘発、悪化させるおそれがあり、せん妄リスクの高い本患者には不適切です。",
+      "say": "2番のフルニトラゼパムはベンゾジアゼピン系です。高齢でせん妄の危険がある人では、発症や悪化に注意します。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、非ベンゾジアゼピン系のジーエービーエーエー受容体作動薬で、せん妄のリスクとなるため不適切です。",
+      "say": "4番のゾルピデムも、似た神経の仕組みで眠りを促す薬で、せん妄の危険を考えると選びません。",
       "transform_codes": [
         "format",
         "label"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、本患者はシタグリプチンを服用中で、血糖の記録、ヘモグロビン、エーワンシー6.7パーセント、から糖尿病であることが読み取れます。クエチアピンは糖尿病患者に禁忌のため不適切です。",
+      "say": "5番のクエチアピンは、この人の糖尿病を考えると禁忌に当たります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クエチアピンは糖尿病患者には禁忌です。",
+      "say": "高齢でせん妄の危険がある人には、眠りに作用する仕組みと飲み合わせを確認します。",
       "transform_codes": []
     }
   ],
@@ -195,7 +195,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ラメルテオン",
-      "error_span": "ラメルテオン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "フルニトラゼパム",
-      "error_span": "フルニトラゼパム",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -219,7 +219,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ゾルピデム酒石酸塩",
-      "error_span": "ゾルピデム酒石酸塩",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "クエチアピンフマル酸塩",
-      "error_span": "クエチアピンフマル酸塩",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -367,6 +367,33 @@
       "literal": "GABAA",
       "meaning": "文字、略号または型番",
       "reading": "ジーエービーエーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "不眠に対する薬の選択",
+      "rows": [
+        [
+          "提案",
+          "レンボレキサント"
+        ],
+        [
+          "避ける組み合わせ",
+          "ラメルテオンとフルボキサミン"
+        ],
+        [
+          "患者背景",
+          "せん妄リスク・糖尿病"
+        ]
+      ]
     }
   ]
 }

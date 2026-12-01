@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。慢性炎症がある、という選択肢です。",
+      "say": "正解は1番。腸に慢性の炎症があります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。現治療が無効な場合は、プレドニゾロンを内服する、という選択肢です。",
+      "say": "4番も正解です。今の治療で落ち着かなければ、プレドニゾロンの内服を検討します。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "クローン病は消化管に慢性の炎症を起こす疾患で、シーアールピー1.5ミリグラム毎デシリットルと炎症所見もある。",
+      "say": "繰り返す下痢や腹痛に加えて、体重が減っています。クローン病では、腸などに長く続く炎症が起きます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "クローン病は慢性炎症性疾患であり、シーアールピーも上昇している。",
+      "say": "1番の手がかりは、炎症の目安となるシーアールピーです。1.5ミリグラム毎デシリットルに上がっています。",
       "transform_codes": [
         "format",
         "label"
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ブデソニドやメサラジンなどで効果不十分な場合には、プレドニゾロンの内服を考える。",
+      "say": "4番です。ブデソニドなどで炎症を抑えきれない場合、医師が全身に作用するプレドニゾロンの内服を検討します。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、エイチビー14.1グラム毎デシリットルで貧血を示す値ではなく、貧血症状があるとは言えない。",
+      "say": "2番について、ヘモグロビンは14.1グラム毎デシリットルです。この値は貧血を示しません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、腸閉塞を示す記載は問題文にない。腹痛や下痢の症状だけでは腸閉塞があるとは言えない。",
+      "say": "3番の腸閉塞は、腸の中身が通れなくなる状態です。腹痛や下痢の記載だけで、この人に閉塞があるとは言えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、クローン病は寛解と再燃を繰り返す疾患で、薬物療法で完治は期待できない。",
+      "say": "5番について、炎症が落ち着くことを寛解と呼びます。寛解の後に再燃することもあり、症状がなくなっても管理を続けます。",
       "transform_codes": [
         "format"
       ],
@@ -216,7 +216,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "軽症から中等症で現治療が無効な場合は、副腎皮質ステロイド、プレドニゾロンの内服が選択肢となります。",
+      "say": "クローン病は症状が落ち着いても再び悪くなることがあり、炎症の強さに応じて治療を選びます。",
       "transform_codes": [
         "format"
       ]
@@ -235,7 +235,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "貧血症状がみられる。",
-      "error_span": "貧血症状がみられる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -243,7 +243,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "明らかな腸閉塞が認められる。",
-      "error_span": "明らかな腸閉塞が認められる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -258,8 +258,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "薬物療法を完遂することで、完治が期待できる。",
-      "error_span": "薬物療法を完遂することで、完治が期待できる。",
+      "judgement_span": "完治が期待できる",
+      "error_span": "完治が期待できる",
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -384,6 +384,34 @@
       "literal": "CRP",
       "meaning": "文字、略号または型番",
       "reading": "シーアールピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "クローン病の状態と対応",
+      "rows": [
+        [
+          "CRP",
+          "1.5 mg/dL、炎症の手がかり"
+        ],
+        [
+          "Hb",
+          "14.1 g/dL、貧血を示さない"
+        ],
+        [
+          "現治療で効果不十分",
+          "プレドニゾロン内服を検討"
+        ]
+      ]
     }
   ]
 }

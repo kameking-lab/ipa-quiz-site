@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。年齢です。",
+      "say": "正解は2番。高齢であることです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。精神疾患です。",
+      "say": "3番も正解です。処方から精神疾患の背景を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "患者は76歳で、高齢はせん妄の代表的な準備因子です。また、他院内科の処方にフルボキサミンが含まれており、公式解答は精神疾患をリスク因子としています、問題文に診断名の記載はないため、処方薬からの推定と位置づけます。飲酒は月1回程度の機会飲酒で、アルコール依存の記載はありません。",
+      "say": "せん妄は、急に注意を保てなくなり、意識の状態が揺れることです。不眠だけでなく、もともとの状態も見ます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "76歳の高齢で、せん妄のリスク因子です。適切です。",
+      "say": "2番の年齢は七十六歳です。高齢は、入院や手術に伴うせん妄に関わる要因です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "フルボキサミンが処方されており、公式の正答となる選択肢です。リスク因子として考えられます。",
+      "say": "3番は、精神症状などに使うフルボキサミンが処方されている点が手がかりです。この情報で病名までは決められません。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、月に1回程度の機会飲酒で、アルコール依存を示す記載はありません。",
+      "say": "1番の飲酒は月に一度程度で、依存を示す経過は提示されていません。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、イージーエフアール76.7ミリリットル毎分、体表面積1.73平方メートル当たり、血清クレアチニン0.75ミリグラム毎デシリットルで、腎機能障害とはいえません。",
+      "say": "4番の腎臓の検査値は、この設問でリスクとするような機能の低下を示していません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、エーエスティー21、エーエルティー20、ガンマ、ジーティーピー22国際単位毎リットルで、肝機能障害を示す所見はありません。",
+      "say": "5番の肝臓の検査値も、肝機能が障害されていることを示していません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "イージーエフアール76.7、エーエスティー、エーエルティー、ガンマ、ジーティーピーは正常範囲で、腎、肝機能障害の根拠はありません。",
+      "say": "せん妄では、急に注意や意識が乱れやすくなる背景を確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -220,7 +220,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アルコール依存",
-      "error_span": "アルコール依存",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -244,7 +244,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "腎機能障害",
-      "error_span": "腎機能障害",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -252,7 +252,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "肝機能障害",
-      "error_span": "肝機能障害",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -387,6 +387,34 @@
       "literal": "/",
       "meaning": "併記の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "せん妄の背景を確認",
+      "rows": [
+        [
+          "年齢",
+          "76歳"
+        ],
+        [
+          "薬歴",
+          "フルボキサミンから精神疾患の背景を考える"
+        ],
+        [
+          "検査",
+          "明らかな肝・腎障害の所見なし"
+        ]
+      ]
     }
   ]
 }

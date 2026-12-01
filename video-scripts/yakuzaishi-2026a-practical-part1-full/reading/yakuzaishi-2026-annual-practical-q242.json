@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。一酸化炭素です。",
+      "say": "正解は3番。一酸化炭素を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。二酸化窒素です。",
+      "say": "5番の二酸化窒素も測定します。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "石油ファンヒーターなどの開放型燃焼器具を使う教室では、燃焼により一酸化炭素と二酸化窒素が発生します。学校環境衛生基準では、これらは、燃焼器具を使用する教室等、で検査する項目です。",
+      "say": "石油ファンヒーターのように室内で燃料を燃やす器具では、燃焼でできるガスが室内へ出ます。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "燃焼器具の不完全燃焼で発生する一酸化炭素は、燃焼器具使用教室で検査します。正しいです。",
+      "say": "3番の一酸化炭素は、燃料が十分に燃えなかったときに出るため、燃焼器具を使う教室で測ります。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "燃焼により発生する二酸化窒素は、燃焼器具使用教室で検査します、基準0.06ピーピーエム以下。正しいです。",
+      "say": "5番の二酸化窒素も、燃焼で発生し得るので測ります。この基準は零点零六ピーピーエム以下です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、二酸化硫黄は、この教室の環境に係る学校環境衛生基準の検査項目として該当しません。",
+      "say": "1番の二酸化硫黄は大気の汚染物質ですが、この教室の追加検査には指定されていません。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、オゾンは、この教室の環境に係る学校環境衛生基準の検査項目として該当しません。",
+      "say": "2番のオゾンは、学校のこの燃焼器具の追加検査項目とは異なります。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、一酸化窒素は、学校環境衛生基準の教室等の検査項目に設定されていません。",
+      "say": "4番の一酸化窒素と、基準にある二酸化窒素は別の物質です。",
       "transform_codes": [
         "format"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "よって3と5が適切です。",
+      "say": "教室の中で燃料を燃やす暖房を使うときは、通常の二酸化炭素に加え、燃焼で出る物質を確認します。",
       "transform_codes": []
     }
   ],
@@ -213,7 +213,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "二酸化硫黄",
-      "error_span": "二酸化硫黄",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -221,7 +221,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "オゾン",
-      "error_span": "オゾン",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "一酸化窒素",
-      "error_span": "一酸化窒素",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -275,6 +275,34 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "燃焼式暖房を使う教室",
+      "rows": [
+        [
+          "追加の測定",
+          "一酸化炭素"
+        ],
+        [
+          "追加の測定",
+          "二酸化窒素"
+        ],
+        [
+          "二酸化窒素の基準",
+          "0.06 ppm以下"
+        ]
+      ]
     }
   ]
 }

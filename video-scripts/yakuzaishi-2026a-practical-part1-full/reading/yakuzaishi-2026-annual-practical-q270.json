@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。グルクロン酸抱合体の加水分解能の低下です。",
+      "say": "正解は3番。グルクロン酸が付いた形から、元のバルプロ酸に戻りにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "バルプロ酸は主にグルクロン酸抱合を受けて排泄される。一部の抱合体は腸管や肝臓などで加水分解され、バルプロ酸に戻って再吸収される。カルバペネム系のメロペネムは、この加水分解を担う酵素、アシルペプチドヒドロラーゼを阻害すると考えられている。その結果、グルクロン酸抱合体の加水分解能が低下し、バルプロ酸の血中濃度が急激に低下する。",
+      "say": "バルプロ酸は体の中でグルクロン酸が付きます。その一部は元に戻り、再び使われます。メロペネムは戻す働きを妨げ、バルプロ酸の濃度を下げます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、メロペネム併用で消化管吸収が低下することは知られていない。主な機序は吸収ではなく、抱合体の加水分解の阻害です。",
+      "say": "1番の消化管での吸収が低下するのが主な理由ではなく、元のバルプロ酸への変換が減ります。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、血漿タンパク結合率の低下は、遊離形濃度の変化を起こしうる別の機序です。メロペネムとの相互作用の主因ではない。",
+      "say": "2番のタンパク質への結合の変化は、自由に動ける薬の量に関わる別の仕組みです。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、水酸化体の生成能が低下すれば、むしろバルプロ酸濃度は上がる方向に働く。メロペネムによる濃度低下の機序とは合わない。",
+      "say": "4番の水酸化体が作られにくくなるなら、元の薬は残りやすくなり、濃度が下がる説明に合いません。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、抱合体の尿細管再吸収が低下しても、その影響は限定的です。メロペネムによる相互作用の機序として知られているのは加水分解阻害であり、誤り。",
+      "say": "5番の尿細管での再吸収より、グルクロン酸を外す反応が阻害されることが主な理由です。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入院後に発作はみられていないが、体内動態の変化としては3が最も適切です。",
+      "say": "抗菌薬の追加で、薬を再利用する過程が妨げられ、血液中の濃度が下がります。",
       "transform_codes": [
         "format"
       ]
@@ -193,7 +193,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "消化管吸収の低下",
-      "error_span": "消化管吸収の低下",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "血漿タンパク結合率の低下",
-      "error_span": "血漿タンパク結合率の低下",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水酸化体の生成能の低下",
-      "error_span": "水酸化体の生成能の低下",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -225,7 +225,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "グルクロン酸抱合体の尿細管再吸収の低下",
-      "error_span": "グルクロン酸抱合体の尿細管再吸収の低下",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -285,6 +285,29 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "メロペネムとバルプロ酸",
+      "rows": [
+        [
+          "抱合体",
+          "元の薬に戻りにくくなる"
+        ],
+        [
+          "結果",
+          "バルプロ酸の血中濃度が低下"
+        ]
+      ]
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アトピー型の気管支ぜん息と考えられるです。",
+      "say": "正解は1番。アトピー型のぜん息です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。胸部聴診では、発作時に呼吸に伴って笛音が聴取される、という選択肢です。",
+      "say": "3番も正解です。発作時は笛のような呼吸音がします。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ハウスダストに対するアイジーイー抗体が陽性であり、アトピー型の気管支ぜん息と考えられます。また夜間に、ヒューヒュー、ゼーゼー、という呼吸音があり、気道狭窄のため発作時に笛音、ダブリューエイチイーイーゼットイーが聴取されます。以上から1と3が適切です。",
+      "say": "1番はハウスダストへのアイジーイー抗体が陽性で、アレルギーの背景があります。3番は、発作で狭くなった気道を空気が流れ、ヒューヒューという音が出ます。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について、エフイーブイ1とエフイーブイ1パーセントが低下し、パーセントブイシーは基準範囲内です。これは閉塞性換気障害のパターンで、拘束性換気障害、パーセントブイシーの低下、ではありません。",
+      "say": "2番の肺活量は保たれていますが、勢いよく吐いた最初の一秒の割合が低いので、気道が狭い閉塞性です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、ケーエル、6は間質性肺炎で上昇するマーカーで、気管支ぜん息の病態とは合いません。",
+      "say": "4番のケーエルシックスは、肺胞の周りの組織が傷む間質性肺炎などで高くなる指標です。",
       "transform_codes": [
         "format",
         "label"
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について、アトピー型の気管支ぜん息では、喀痰中は好酸球の増加が特徴的です。好中球の増加は適切ではありません。",
+      "say": "5番では好中球としています。アトピー型では、痰に好酸球という別の白血球が増えやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "呼吸機能検査では1秒量と1秒率が低下し、パーセントブイシーは基準範囲内なので、閉塞性換気障害です。",
+      "say": "アレルギーの検査と、狭くなった気道を空気が通る音が手がかりです。",
       "transform_codes": [
         "format",
         "label"
@@ -213,8 +213,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "呼吸機能検査の結果から、拘束性換気障害が疑われる。",
-      "error_span": "呼吸機能検査の結果から、拘束性換気障害が疑われる。",
+      "judgement_span": "拘束性換気障害",
+      "error_span": "拘束性換気障害",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -230,15 +230,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "血中のシアル化糖鎖抗原（KL-6）が高値を示す。",
-      "error_span": "血中のシアル化糖鎖抗原（KL-6）が高値を示す。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "喀痰中の好中球が増加している。",
-      "error_span": "喀痰中の好中球が増加している。",
+      "judgement_span": "好中球",
+      "error_span": "好中球",
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -343,6 +343,32 @@
       "literal": "wheeze",
       "meaning": "文字、略号または型番",
       "reading": "ダブリューエイチイーイーゼットイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "アトピー型ぜん息の手がかり",
+      "rows": [
+        [
+          "検査",
+          "ハウスダストに対するIgEが陽性"
+        ],
+        [
+          "発作",
+          "笛音"
+        ],
+        [
+          "呼吸機能",
+          "閉塞性換気障害"
+        ]
+      ]
     }
   ]
 }

@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。梗塞部位は左半球にある、という選択肢です。",
+      "say": "正解は2番。梗塞は左の大脳半球にあると考えます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。一過性脳虚血発作があった、という選択肢です。",
+      "say": "5番も正解です。昨夜の症状は一過性脳虚血発作に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "右上肢の痺れ、脱力とろれつが回らない症状、構音障害、から、症状の対側にあたる左大脳半球の障害が考えられます。また、昨夜右手に力が入りにくくなり、しばらくして回復したエピソードは、一過性脳虚血発作、ティーアイエー、に当たります。",
+      "say": "2番の右腕を動かしにくい症状は、反対の左の脳の障害に合います。5番の昨夜の右手の脱力は短い時間で回復しており、血流が一時的に悪くなったと考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について、不整脈の既往はなく、脈拍は90拍毎分で整です。心原性脳塞栓症を示す所見は問題文にないため、可能性が高いとはいえません。",
+      "say": "1番の心臓から血栓が飛んだことを示す所見は乏しく、脈拍も規則的です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について、動脈瘤破裂はくも膜下出血の機序です。本例は脳梗塞と診断され、頭蓋内出血は認められていません。",
+      "say": "3番の脳動脈瘤の破裂では主に出血が起こります。ここで示されるのは血流が途絶えた梗塞です。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について、脳梗塞の病巣には、出血性梗塞のように後から出血が起こり得ます。再灌流療法ではさらに注意が必要です。",
+      "say": "4番は今後の出血がないとしています。梗塞した部分で、後から出血することがあります。",
       "transform_codes": [
         "format"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって2と5が適切です。",
+      "say": "症状が出た側と、症状が一度治まった経過を合わせて判断します。",
       "transform_codes": []
     }
   ],
@@ -200,7 +200,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "心原性の可能性が高い。",
-      "error_span": "心原性の可能性が高い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -216,15 +216,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "脳動脈瘤が破裂した。",
-      "error_span": "脳動脈瘤が破裂した。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "今後、病巣で出血することはない。",
-      "error_span": "今後、病巣で出血することはない。",
+      "judgement_span": "出血することはない",
+      "error_span": "出血することはない",
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -342,6 +342,32 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "右の症状と時間経過",
+      "rows": [
+        [
+          "現在",
+          "右腕の脱力・左の脳の梗塞"
+        ],
+        [
+          "昨夜",
+          "一時的に脱力して回復"
+        ],
+        [
+          "考える発作",
+          "一過性脳虚血発作"
+        ]
+      ]
     }
   ]
 }
