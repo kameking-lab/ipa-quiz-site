@@ -1,0 +1,285 @@
+{
+  "question_id": "kyoin-gunma-2022-annual-kyotsu-13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/life/168914_172623_misc.pdf",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/life/168914_172623_misc.pdf#page=16"
+  },
+  "original": {
+    "prompt": "x＝√3＋2、y＝√3－2のとき、x²＋y²の値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "－1"
+      },
+      {
+        "label_official": "2",
+        "text": "5"
+      },
+      {
+        "label_official": "3",
+        "text": "6"
+      },
+      {
+        "label_official": "4",
+        "text": "－7"
+      },
+      {
+        "label_official": "5",
+        "text": "14"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "エックスの2乗とワイの2乗の和を求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。根号を含む式の2乗。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスイコールルート3足す2、ワイイコールルート3引く2のとき、エックスの2乗足すワイの2乗の値はどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。マイナス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。6。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。マイナス7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。14。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q13.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エックスの2乗とワイの2乗の和を求めてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。14。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、14です。条件は、エックスがルート3足す2、ワイがルート3引く2です。2乗は同じものを二つ掛けます。エックスの2乗には7とプラス4ルート3ができます。ワイの2乗には7とマイナス4ルート3ができます。足すと、ルートの項が打ち消し合います。残るのは7足す7で14です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "残るのは7足す7で14です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "－1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "－7",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q13.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "√3",
+      "meaning": "平方根",
+      "reading": "ルート3"
+    },
+    {
+      "literal": "x²",
+      "meaning": "累乗",
+      "reading": "エックスの2乗"
+    },
+    {
+      "literal": "y²",
+      "meaning": "累乗",
+      "reading": "ワイの2乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・移動",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・関係・移動",
+      "reading": "足す"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "x",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "y",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の数",
+      "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q13.10",
+      "kind": "calc",
+      "title": "根号を含む式の2乗",
+      "rows": [
+        [
+          "x²",
+          "7 ＋ 4√3"
+        ],
+        [
+          "y²",
+          "7 − 4√3"
+        ],
+        [
+          "和",
+          "7 ＋ 7 ＝ 14"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "x",
+          "√3 ＋ 2"
+        ],
+        [
+          "y",
+          "√3 − 2"
+        ]
+      ]
+    }
+  ]
+}
