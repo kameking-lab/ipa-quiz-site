@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。製品検査においては、対角線長さ及び反りについては、全数検査を実施する。",
+      "say": "正解はハ。対角線の長さと反りを全数検査するとした点が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "対角線長さと反りを全数検査とする指定が不適切です。検査項目ごとに確認の方法を区別します。",
+      "say": "ハは、角から反対の角までの長さと、板の曲がりを全品で測るとしています。石の製品検査は、何を確認するかによって方法を使い分けます。この設問では、対角線と反りに一律の全数検査を指定した点が誤りです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。加工前に仕上げ見本の承認を得るのは適切です。",
+      "say": "イは、加工前に仕上げの見本を作るという記述です。完成後に比べられるよう、先に仕上げの基準を決めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。承認見本との差異を確認するのは適切です。",
+      "say": "ロは、加工した石の仕上げが、先に承認を受けた見本と一致するかを確かめます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。色調を限度見本と比較するのは適切です。",
+      "say": "ニの限度見本は、どこまでの色の違いなら受け入れられるかを示す見本です。製品の色を比べて、違いが許容範囲かを判定します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "対角線長さや反りを調べる検査と、限度見本で色調を調べる検査があります。",
+      "say": "石の検査では、寸法や反りを測る検査と、見本で仕上げや色を比べる検査を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,15 +161,15 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "ひき板加工に先立ち、表面仕上げを施した見本品を作成し承認を得る。",
+      "judgement_span": "見本品を作成し承認を得る",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "加工後の製品検査では、承認見本と差異が無いことを確認する。",
+      "judgement_span": "承認見本と差異が無いことを確認",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "11-reason"
@@ -177,8 +177,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "製品検査においては、対角線長さ及び反りについては、全数検査を実施する。",
-      "error_span": "製品検査においては、対角線長さ及び反りについては、全数検査を実施する。",
+      "judgement_span": "対角線長さ及び反りについては、全数検査",
+      "error_span": "対角線長さ及び反りについては、全数検査",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "色調は、限度見本と比較し検査する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "12-reason"
     }
   ],
@@ -211,6 +211,28 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "張石で確認する項目",
+      "rows": [
+        [
+          "対角線長さ・反り",
+          "設問の一律全数検査は誤り"
+        ],
+        [
+          "表面仕上げ",
+          "承認見本と比較"
+        ],
+        [
+          "色調",
+          "限度見本と比較"
+        ]
+      ],
+      "caption": "検査項目ごとに方法を確かめる"
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。本磨きした大理石を、浴室の床に適するとした説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "本磨きした大理石を浴室の床に適するとする記述は誤りです。",
+      "say": "大理石の本磨き材を浴室に使うとよい、とあります。本磨きは表面をなめらかにしてつやを出します。床がぬれると、この平らな面は滑りやすくなります。浴室の床では、ぬれたときの滑りにくさを考えます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "濡れる床では、磨きによる見栄えに加えて滑りやすさを考慮します。",
+      "say": "水がかかる床には、光沢よりも滑りにくい仕上がりが大切です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "大理石の本磨き材は、浴室の床に適している。",
-      "error_span": "大理石の本磨き材は、浴室の床に適している。",
+      "judgement_span": "本磨き材は、浴室の床に適している",
+      "error_span": "本磨き材は、浴室の床に適している",
       "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "ぬれる床と石の仕上げ",
+      "rows": [
+        [
+          "本磨き面",
+          "なめらかで光沢が出る"
+        ],
+        [
+          "浴室の床",
+          "ぬれたときの滑りにくさが重要"
+        ]
+      ],
+      "caption": "本磨きはぬれると滑りやすい"
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。石材に別の材料の色が付いたものを、しみといいます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "部分的な色調の不ぞろいをしみとする用語の対応が誤りです。",
+      "say": "表面の部分的な色の不ぞろいを、しみとする点が誤りです。日本産業規格のしみは、石の表面に他の材料の色が付いたものを指します。石自体の色が部分によって違うことと、外から色が付くことを区別します。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "石材の欠点は、色の違い、異質部分、割れなどを分けて判断します。",
+      "say": "石材のしみは、別の材料から表面に移った色です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格（JIS）によれば、しみとは、石材表面の部分的な色調の不ぞろいとされている。",
-      "error_span": "日本産業規格（JIS）によれば、しみとは、石材表面の部分的な色調の不ぞろいとされている。",
+      "judgement_span": "石材表面の部分的な色調の不ぞろい",
+      "error_span": "石材表面の部分的な色調の不ぞろい",
       "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
@@ -151,6 +151,30 @@
       "literal": "・",
       "meaning": "列挙",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "compare",
+      "title": "石材表面の色を確認",
+      "rows": [
+        [
+          "色調の不ぞろい",
+          "部分によって色合いが異なる"
+        ],
+        [
+          "しみ",
+          "別の材料の色が付く"
+        ]
+      ],
+      "caption": "しみでは色が外から付いたかを見る"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "JIS A 5003のしみの定義",
+      "source": "https://kikakurui.com/a5/A5003-1995-01.html"
     }
   ]
 }

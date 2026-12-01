@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。脚立と脚立の間隔は、2点ゼロメートル以下とする。",
+      "say": "正解はロ。脚立足場の脚立間隔を2メートル以下とする点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "脚立間隔を2点ゼロメートル以下とする記述が誤りです。",
+      "say": "ロは、足場板を支える脚立同士の間を2メートル以下としています。板の支点を離しすぎると、板が曲がりやすくなります。安全の指針で示される、脚立と脚立の間隔は1点8メートル以内です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "10-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "角度、間隔、板の重なりは別々の条件として覚えます。",
+      "say": "脚立足場は、板を支える脚立同士の間を1点8メートル以内に取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -145,8 +145,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "脚立と脚立の間隔は、2.0m以下とする。",
-      "error_span": "脚立と脚立の間隔は、2.0m以下とする。",
+      "judgement_span": "間隔は、2.0m以下",
+      "error_span": "間隔は、2.0m以下",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     },
@@ -202,6 +202,34 @@
       "literal": "cm",
       "meaning": "単位",
       "reading": "センチメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "脚立足場の寸法",
+      "rows": [
+        [
+          "脚の角度",
+          "水平面に対し75度以下"
+        ],
+        [
+          "脚立間隔",
+          "1.8 m以内"
+        ],
+        [
+          "板の重ね",
+          "20 cm以上"
+        ]
+      ],
+      "caption": "間隔は板を支える脚立同士で測る"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "脚立足場の脚立間隔",
+      "source": "https://daiku-sodateru.mlit.go.jp/data/e4f21995da514e05f9004ac077547783.pdf#page=11"
     }
   ]
 }

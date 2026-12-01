@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。吸水率5パーセント以上15パーセント未満は、準硬石の参考値です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "5パーセント以上15パーセント未満という吸水率を硬石の区分とする点が誤りです。",
+      "say": "硬石の吸水率を5パーセント以上15パーセント未満とする記述が誤りです。吸水率は、乾いた石に入った水の重さの割合です。日本産業規格の分類は、押される力への強さで決まります。その分類に対する吸水率の参考値は、硬石で5パーセント未満です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "圧縮強さの区分と、吸水率の区分をそれぞれ整理します。",
+      "say": "吸水率の参考値で、5パーセントの境界は準硬石に入ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格（JIS）によれば、石材の物理的性質による分類において、硬石の吸水率は、5%以上15%未満とされている。",
-      "error_span": "日本産業規格（JIS）によれば、石材の物理的性質による分類において、硬石の吸水率は、5%以上15%未満とされている。",
+      "judgement_span": "硬石の吸水率は、5%以上15%未満",
+      "error_span": "硬石の吸水率は、5%以上15%未満",
       "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
@@ -146,6 +146,34 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "table",
+      "title": "吸水率の参考値",
+      "rows": [
+        [
+          "硬石",
+          "5%未満"
+        ],
+        [
+          "準硬石",
+          "5%以上15%未満"
+        ],
+        [
+          "軟石",
+          "15%以上"
+        ]
+      ],
+      "caption": "石の区分そのものは圧縮強さで決める"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "硬石、準硬石、軟石の吸水率の参考値",
+      "source": "https://www.pref.tottori.lg.jp/secure/1349659/3-03_sekoukanri_hinsitu.pdf#page=54"
     }
   ]
 }

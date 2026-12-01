@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。下地コンクリート打設後に施工できる利点がある。",
+      "say": "正解はニ。コンクリートを打った後の取付けは、あと施工アンカーの特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "打設後に施工できるのはあと施工アンカーの特徴です。",
+      "say": "ニは、打設後に下地へ取り付けられるとしています。打設とは、型にコンクリートを入れて固める工事です。先付けアンカーは、打設する前に置いて埋め込みます。打設後に取り付ける方法を、あと施工と呼びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。コンクリート打設前に位置を決めるため、事前の石割り図が必要です。",
+      "say": "ロは型枠の工事前に石割り図を決めるという記述です。石割り図には、石の大きさや並びを示します。先にこれが決まれば、埋め込むアンカーの位置を合わせられます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。先付けでは取付け位置の精度確保が課題になります。",
+      "say": "ハは位置の誤差を抑えにくいという記述で、コンクリートを打つ前に固定する先付け工法の課題です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "先付けとの施工時期が逆です。",
+      "say": "先付けかあと施工かは、コンクリートを打つ前後のどちらで留めるかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "型枠工事前に石割り図を決める必要がある。",
+      "judgement_span": "型枠工事前に石割り図を決める",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "10-reason"
@@ -177,8 +177,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "下地コンクリート打設後に施工できる利点がある。",
-      "error_span": "下地コンクリート打設後に施工できる利点がある。",
+      "judgement_span": "下地コンクリート打設後に施工できる",
+      "error_span": "下地コンクリート打設後に施工できる",
       "reason_mode": "detailed",
       "covered_by": "09-reason"
     }
@@ -203,6 +203,24 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "timeline",
+      "title": "アンカーの取付け時期",
+      "rows": [
+        [
+          "先付け",
+          "コンクリートを打つ前に設置"
+        ],
+        [
+          "あと施工",
+          "固まったコンクリートに取り付け"
+        ]
+      ],
+      "caption": "先付けは石割り図を早く決める"
     }
   ]
 }

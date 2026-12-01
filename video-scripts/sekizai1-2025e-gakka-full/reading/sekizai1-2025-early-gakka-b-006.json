@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。あらみがき、次に、水磨き、次に、本磨き。",
+      "say": "正解はニ。粗磨きから水磨き、その後に本磨きです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "粗磨きから水磨きへ進め、最後に本磨きで仕上げます。",
+      "say": "ニは粗磨き、水磨き、本磨きの順です。まず大きな凹凸を粗磨きで整えます。次に水磨きで表面をさらに細かく整えます。最後の本磨きでつやを出します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。最終の本磨きから始める順序が誤りです。",
+      "say": "イはつやを出す本磨きから始め、その後に粗磨きを置くので工程が逆です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。本磨きから始めて最後に粗磨きとする順序が誤りです。",
+      "say": "ロは水磨きの後で粗磨きをするため、細かく整えた面を再び粗くします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。水磨きと本磨きの順序が逆です。",
+      "say": "ハは粗磨きから始めますが、最後の本磨きより後に水磨きを置いています。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "石材の磨き順序の問いでは、ニを選びます。",
+      "say": "石の磨きは粗い加工から細かい加工へ進み、最後につやを出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,24 +161,24 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "本磨き→粗（荒）磨き→水磨き",
-      "error_span": "本磨き→粗（荒）磨き→水磨き",
+      "judgement_span": "本磨き→粗（荒）磨き",
+      "error_span": "本磨き→粗（荒）磨き",
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "本磨き→水磨き→粗（荒）磨き",
-      "error_span": "本磨き→水磨き→粗（荒）磨き",
+      "judgement_span": "水磨き→粗（荒）磨き",
+      "error_span": "水磨き→粗（荒）磨き",
       "reason_mode": "brief",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "粗（荒）磨き→本磨き→水磨き",
-      "error_span": "粗（荒）磨き→本磨き→水磨き",
+      "judgement_span": "本磨き→水磨き",
+      "error_span": "本磨き→水磨き",
       "reason_mode": "brief",
       "covered_by": "12-reason"
     },
@@ -221,6 +221,28 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "timeline",
+      "title": "石の磨き仕上げの順",
+      "rows": [
+        [
+          "1 粗磨き",
+          "大きな凹凸を整える"
+        ],
+        [
+          "2 水磨き",
+          "表面を細かく整える"
+        ],
+        [
+          "3 本磨き",
+          "つやを出す"
+        ]
+      ],
+      "caption": "粗い工程から仕上げへ"
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤り。",
+      "say": "正解はばつ。ひさしは建築基準法の主要構造部から除かれます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ひさしを主要構造部に含める記述が誤りです。",
+      "say": "ひさしを主要構造部とする点が誤りです。ひさしは窓や出入口の上などに突き出した屋根です。建築基準法では、壁、柱、床、はり、屋根、階段を主要構造部として挙げます。そこから、ひさしなどの構造上重要でない部分を除きます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "建物に取り付けられている部材が、すべて主要構造部になるわけではありません。",
+      "say": "壁や柱などを含む法令上の主要構造部と、除かれるひさしを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -115,8 +115,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "建築基準法関係法令によれば、ひさしは、建築物の主要構造部とされている。",
-      "error_span": "建築基準法関係法令によれば、ひさしは、建築物の主要構造部とされている。",
+      "judgement_span": "ひさしは、建築物の主要構造部",
+      "error_span": "ひさしは、建築物の主要構造部",
       "reason_mode": "detailed",
       "covered_by": "07-reason"
     }
@@ -137,6 +137,28 @@
     {
       "claim": "ひさしを主要構造部に含める記述が誤りです。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    },
+    {
+      "claim": "主要構造部の定義",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201#Mp-At_2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "table",
+      "title": "主要構造部の法令上の区分",
+      "rows": [
+        [
+          "含む主な部分",
+          "壁・柱・床・はり・屋根・階段"
+        ],
+        [
+          "除く例",
+          "ひさし"
+        ]
+      ],
+      "caption": "建築基準法第2条第5号"
     }
   ]
 }

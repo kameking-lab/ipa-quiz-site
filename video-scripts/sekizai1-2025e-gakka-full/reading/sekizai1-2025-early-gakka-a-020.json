@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。あと施工アンカーは、コンクリートを施工した後に取り付けられます。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "あと施工アンカーはコンクリート施工後に所定位置へ取り付けます。",
+      "say": "コンクリートの施工後に位置を決めて取り付けられる、という点が合っています。アンカーは金物を下地に固定する部品です。先付けではコンクリートを打つ前に位置を決めます。あと施工では、固まった下地の所定の位置に付けます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "先付けとの違いは、アンカーを設置する時期にあります。",
+      "say": "先付けとあと施工は、アンカーをコンクリートの施工前後のどちらで取り付けるかで区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "乾式工法のためのあと施工アンカーは、先付けアンカーに比べ、コンクリートの施工後に、所定の位置に取り付けられる簡便性がある。",
+      "judgement_span": "コンクリートの施工後に、所定の位置に取り付けられる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -131,6 +131,24 @@
       "literal": "×",
       "meaning": "公式選択肢のラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "timeline",
+      "title": "アンカーを取り付ける時期",
+      "rows": [
+        [
+          "先付け",
+          "コンクリート施工前に位置を決める"
+        ],
+        [
+          "あと施工",
+          "固まった後に所定位置へ取り付ける"
+        ]
+      ],
+      "caption": "あと施工は固まった下地を使う"
     }
   ]
 }

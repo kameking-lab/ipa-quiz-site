@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。にじり墨。",
+      "say": "正解はニ。打ち直した正しい墨を示すのは、にじり墨です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "にじり墨は、墨付けをやり直した際に正しい墨を示すために使います。",
+      "say": "ニのにじり墨は、墨付けをやり直したときに正しい位置を示します。墨付けは、工事する位置を線で記すことです。前の線と直した線が残る場合、どちらを基準にするか分かるようにします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。陸墨は高さの基準に関する墨で、やり直しを示すものではありません。",
+      "say": "イの陸墨は、高さをそろえるために付ける水平な基準線です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。返り墨は基準線から一定の距離をずらして打つ墨で、施工後も基準位置を確認できるようにするためのものです。",
+      "say": "ハの返り墨は、基準線から一定の距離をずらした位置に打ちます。その位置とずらした寸法から、基準線が隠れても元の位置を求められます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。芯墨は中心の位置を示す墨です。",
+      "say": "ロの芯墨は、柱や部材の中心が来る位置を示します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -152,7 +152,7 @@
       "id": "13-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "墨付けの修正の問いでは、ニを選びます。",
+      "say": "墨の呼び方は、打ち直し、高さ、中心、基準からの距離など、何を示すかで区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "陸墨",
       "error_span": "陸墨",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
@@ -211,6 +211,43 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason",
+        "12-reason"
+      ],
+      "kind": "table",
+      "title": "墨の役割",
+      "rows": [
+        [
+          "にじり墨",
+          "打ち直した正しい位置"
+        ],
+        [
+          "陸墨",
+          "水平の高さ"
+        ],
+        [
+          "返り墨",
+          "基準から一定の距離"
+        ],
+        [
+          "芯墨",
+          "部材の中心"
+        ]
+      ],
+      "caption": "線が何を示すかで名前が変わる",
+      "active": {
+        "09-reason": 0,
+        "10-reason": 1,
+        "11-reason": 2,
+        "12-reason": 3
+      }
     }
   ]
 }

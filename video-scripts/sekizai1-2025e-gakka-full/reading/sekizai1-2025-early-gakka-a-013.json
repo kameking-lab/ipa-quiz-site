@@ -80,7 +80,7 @@
       "id": "06-reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい。",
+      "say": "正解はまる。研削といしは、作業開始前に1分間以上の試運転が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "07-reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "出題時の規定では、その日の作業開始前に1分間以上の試運転を行います。",
+      "say": "その日の作業前に1分間以上という記述が合っています。研削といしは、回転して材料を削る円盤です。安全に使えるか確認するため、労働安全衛生規則は作業開始前の試運転時間を定めています。交換したときは、交換後の試運転の基準が別にあります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -98,7 +98,7 @@
       "id": "08-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "といしを取り替えたときの試運転とは条件を分けて覚えます。",
+      "say": "研削といしをその日初めて使う前に、1分間以上の試運転を行います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によれば、事業者は、研削といしについては、その日の作業を開始する前には1分間以上、試運転をしなければならないとされている。",
+      "judgement_span": "作業を開始する前には1分間以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "07-reason"
@@ -137,6 +137,28 @@
     {
       "claim": "出題時の規定では、その日の作業開始前に1分間以上の試運転を行います。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    },
+    {
+      "claim": "研削といしの作業前の試運転時間",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_118"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "07-reason",
+      "kind": "table",
+      "title": "研削といしの試運転",
+      "rows": [
+        [
+          "対象",
+          "その日の作業開始前"
+        ],
+        [
+          "試運転",
+          "1分間以上"
+        ]
+      ],
+      "caption": "労働安全衛生規則第118条"
     }
   ]
 }

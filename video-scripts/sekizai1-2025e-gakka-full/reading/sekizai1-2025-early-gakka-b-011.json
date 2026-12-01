@@ -110,7 +110,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。下地を水洗いした直後に使用する。",
+      "say": "正解はニ。下地を水洗いした直後に1液型の接着剤を使うのは不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "水洗い直後の下地にそのまま使用することは不適切です。",
+      "say": "ニは、水洗いした直後の下地に使うとしています。下地は、石を貼り付ける面です。水が残ると、接着剤が下地にしっかり触れられません。十分に乾いた状態を確かめてから使います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。主剤と硬化剤を混合する2液型と比べ、作業を簡略化できます。",
+      "say": "ロは2液型より作業が簡単になるという記述です。1液型は、別の硬化剤を量って混ぜる工程が不要です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。使用後の接着剤を密閉保管するのは適切です。",
+      "say": "ハの密閉保管は、使い残しが空気や湿気の影響を受けにくくするために適切です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": null,
-      "say": "接着する下地の状態を整える必要があります。",
+      "say": "1液型は混ぜる手間を減らせますが、貼る面を乾かしておくことは必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,9 +161,9 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "2液型に比べて、作業の簡略化が図れる。",
+      "judgement_span": "2液型に比べて、作業の簡略化",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -208,6 +208,28 @@
       "literal": "ニ",
       "meaning": "公式選択肢のラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "弾性接着剤を使う前の下地",
+      "rows": [
+        [
+          "水洗い",
+          "汚れを落とす"
+        ],
+        [
+          "乾燥",
+          "水分が残っていないか確認"
+        ],
+        [
+          "塗布",
+          "接着剤を下地に密着させる"
+        ]
+      ],
+      "caption": "水洗い直後の状態で塗らない"
     }
   ]
 }
