@@ -1,0 +1,254 @@
+{
+  "question_id": "ip-2019a-am-q64",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "データベース管理システムにおける排他制御の目的として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "誤ってデータを修正したり、データを故意に改ざんされたりしないようにする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "データとプログラムを相互に独立させることによって、システムの維持管理を容易にする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "データの機密のレベルに応じて、特定の人しかアクセスできないようにする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数のプログラムが同一のデータを同時にアクセスしたときに、データの不整合が生じないようにする。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "データベース管理システムにおける排他制御の目的として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問64。データベース管理システム。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "データベース管理システムにおける排他制御の目的として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。誤ってデータを修正したり、データを故意に改ざんされたりしないようにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。データとプログラムを相互に独立させることによって、システムの維持管理を容易にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。データの機密のレベルに応じて、特定の人しかアクセスできないようにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。複数のプログラムが同一のデータを同時にアクセスしたときに、データの不整合が生じないようにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "データベース管理システムにおける排他制御の目的として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "データベースとは、情報を探しやすく整理した集まりです。エは「複数のプログラムが同一のデータを同時にアクセスしたときに、データの不整合が生じないようにする」という内容でした。排他制御は、複数のプログラムやユーザーが同時に同じデータベースのデータにアクセスしようとした際に、データの一貫性や整合性が損なわれないようにするための仕組みです。これにより、データが意図せず上書きされたり、矛盾した状態になったりすることを防ぎます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「誤ってデータを修正したり、データを故意に改ざんされたりしないようにする」という内容でした。ミスや権限外の改変を抑えるには入力チェックや権限管理などが必要です。排他制御が扱うのは処理同士の競合です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「データとプログラムを相互に独立させることによって、システムの維持管理を容易にする」という内容でした。データの表現や格納方法の変更がプログラムへ及ぼす影響を抑えるのはデータ独立性です。処理の競合とは別の問題です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「データの機密のレベルに応じて、特定の人しかアクセスできないようにする」という内容でした。利用者が閲覧や更新を行えるかはアクセス権で決めます。排他制御は処理が互いの更新を損なわないように調整します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "複数のプログラムが同一のデータを同時にアクセスしたときに、データの不整合が生じないようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "誤ってデータを修正したり、データを故意に改ざんされたりしないようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "データとプログラムを相互に独立させることによって、システムの維持管理を容易にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "データの機密のレベルに応じて、特定の人しかアクセスできないようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "データベース管理システム",
+      "rows": [
+        [
+          "誤ってデータを修正したり",
+          "ミスや権限外の改変を抑えるには入力チェックや権限管理などが必要です"
+        ],
+        [
+          "データの機密のレベルに応じて",
+          "利用者が閲覧や更新を行えるかはアクセス権で決めます"
+        ]
+      ]
+    }
+  ]
+}

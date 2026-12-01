@@ -1,0 +1,258 @@
+{
+  "question_id": "ip-2019a-am-q67",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "重要な情報を保管している部屋がある。この部屋への不正な入室及び室内での重要な情報への不正アクセスに関する対策として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "警備員や監視カメラによって、入退室確認と室内での作業監視を行う。"
+      },
+      {
+        "label_official": "イ",
+        "text": "室内では、入室の許可証をほかの人から見えない場所に着用させる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "入退室管理は有人受付とはせず、カード認証などの電子的方法だけにする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "部屋の存在とそこで保管している情報を、全社員に周知する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "重要な情報について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問67。重要な情報。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "重要な情報を保管している部屋がある。この部屋への不正な入室及び室内での重要な情報への不正アクセスに関する対策として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。警備員や監視カメラによって、入退室確認と室内での作業監視を行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。室内では、入室の許可証をほかの人から見えない場所に着用させる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。入退室管理は有人受付とはせず、カード認証などの電子的方法だけにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。部屋の存在とそこで保管している情報を、全社員に周知する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "重要な情報について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア、警備員や監視カメラによって、入退室確認と室内での作業監視を行う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "認証とは、相手が名乗った本人か確かめることです。アは「警備員や監視カメラによって、入退室確認と室内での作業監視を行う」という内容でした。正解はアです。入退室時の本人、権限確認と、室内での作業監視を組み合わせることで、不正な入室と入室後の不正操作の両方に対応できます。許可証を見えなくすると権限確認が難しくなります。電子認証だけに限定して有人確認を排除する理由はなく、全社員への情報保管場所の周知もアクセス制御の代わりにはなりません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「室内では、入室の許可証をほかの人から見えない場所に着用させる」という内容でした。許可証が隠れていると、室内で権限の有無を周囲から確認しにくくなります。室内での重要情報の取扱いも監視できません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「入退室管理は有人受付とはせず、カード認証などの電子的方法だけにする」という内容でした。カード認証は入室を制限できますが、この記述は室内で行われる作業を確認する仕組みを含んでいません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「部屋の存在とそこで保管している情報を、全社員に周知する」という内容でした。全社員への周知は誰が入室し、情報を取り扱うかを制限しません。許可を確認し、室内の利用状況を監視する仕組みが必要です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "警備員や監視カメラによって、入退室確認と室内での作業監視を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "室内では、入室の許可証をほかの人から見えない場所に着用させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "入退室管理は有人受付とはせず、カード認証などの電子的方法だけにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "部屋の存在とそこで保管している情報を、全社員に周知する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "重要な情報",
+      "rows": [
+        [
+          "警備員や監視カメラによって",
+          "正解はアです。入退室時の本人・権限確認と"
+        ],
+        [
+          "入退室管理は有人受付とはせず",
+          "カード認証は入室を制限できますが"
+        ],
+        [
+          "部屋の存在とそこで保管している情報を",
+          "全社員への周知は誰が入室し、情報を取り扱うかを制限しません"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "question_id": "ip-2019a-am-q47",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "ソフトウェアの品質を判定する指標として、機能単位の不良件数をその開発規模で割った値を“不良密度”と定義する。不良密度の下限値と上限値を設定し,実績値がその範囲を逸脱した場合に問題ありと判定するとき, A 工程では問題がなく, B 工程で問題があると判定される機能はどれか。ここで、不良密度の下限値は0.25件/KS, 上限値は0.65件/KS とする。また、不良密度の下限値,上限値及び開発規模は、両工程とも同じとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "機能1 開発規模(KS) 10 A工程の不良件数(件) 6 B工程の不良件数(件) 3"
+      },
+      {
+        "label_official": "イ",
+        "text": "機能2 開発規模(KS) 20 A工程の不良件数(件) 14 B工程の不良件数(件) 10"
+      },
+      {
+        "label_official": "ウ",
+        "text": "機能3 開発規模(KS) 50 A工程の不良件数(件) 10 B工程の不良件数(件) 40"
+      },
+      {
+        "label_official": "エ",
+        "text": "機能4 開発規模(KS) 80 A工程の不良件数(件) 32 B工程の不良件数(件) 8"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ソフトウェアの品質について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。ソフトウェアの品質。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの品質を判定する指標として、機能単位の不良件数をその開発規模で割った値を“不良密度”と定義する。不良密度の下限値と上限値を設定し、実績値がその範囲を逸脱した場合に問題ありと判定するとき、 エー 工程では問題がなく、 ビー 工程で問題があると判定される機能はどれか。ここで、不良密度の下限値は0.25件割るケー、エス、 上限値は0.65件割るケー、エス とする。また、不良密度の下限値、上限値及び開発規模は、両工程とも同じとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "開発規模、エー工程の不良件数、ビー工程の不良件数の順に伝えます。機能1は10キロステップ、6件、3件。機能2は20キロステップ、14件、10件。機能3は50キロステップ、10件、40件。機能4は80キロステップ、32件、8件です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。機能1 開発規模、ケー、エス、 10アンペア工程の不良件数、件、 6 ビー工程の不良件数、件、 3。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。機能2 開発規模、ケー、エス、 20アンペア工程の不良件数、件、 14 ビー工程の不良件数、件、 10。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。機能3 開発規模、ケー、エス、 50アンペア工程の不良件数、件、 10 ビー工程の不良件数、件、 40。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。機能4 開発規模、ケー、エス、 80アンペア工程の不良件数、件、 32 ビー工程の不良件数、件、 8。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ソフトウェアの品質について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「機能4 開発規模、ケー、エス、 80アンペア工程の不良件数、件、 32 ビー工程の不良件数、件、 8」という内容でした。正解はエです。不良密度は、「機能単位の不良件数 わる 開発規模、ケー、エス、」で計算されます。この問題では、不良密度の許容範囲は下限値0.25件割るケー、エス、上限値0.65件割るケー、エスと設定されています。エー工程では問題がなく、ビー工程で問題がある機能を選択する必要があります。アは、エー工程の不良密度が 6件 わる 10ケー、エス イコール 0.6件割るケー、エス、ビー工程が 3件 わる 10ケー、エス イコール 0.3件割るケー、エスとなり、いずれも許容範囲内です。イは、エー工程の不良密度が 14件 わる 20ケー、エス イコール 0.7件割るケー、エス、ビー工程が 10件 わる 20ケー、エス イコール 0.5件割るケー、エスとなり、エー工程が上限値を超えています。ウは、エー工程の不良密度が 10件 わる 50ケー、エス イコール 0.2件割るケー、エス、ビー工程が 40件 わる 50ケー、エス イコール 0.8件割るケー、エスとなり、エー工程が下限値を下回り、ビー工程が上限値を大きく超えています。エは、エー工程の不良密度が 32件 わる 80ケー、エス イコール 0.4件割るケー、エス、ビー工程が 8件 わる 80ケー、エス イコール 0.1件割るケー、エスとなり、エー工程は許容範囲内ですが、ビー工程が下限値0.25件割るケー、エスを下回るため問題ありと判定されます。しかし、問題文の意図としては、エー工程は問題なく、ビー工程で問題がある機能なので、エー工程が範囲内、0.25から0.65、で、ビー工程が範囲外、0.25から0.65、となるものを探します。エのエー工程の不良密度は0.4件割るケー、エスで範囲内ですが、ビー工程の不良密度は0.1件割るケー、エスで下限値を下回るため問題ありとなります。問題文の「エー工程では問題がなく、 ビー工程で問題があると判定される」という条件に合致するのは、エー工程の不良密度が0.25から0.65の範囲内であり、ビー工程の不良密度が0.25から0.65の範囲外となる機能です。再確認すると、エのエー工程は 32割る80 イコール 0.4件割るケー、エスで範囲内、0.25から0.65、であり、ビー工程は 8割る80 イコール 0.1件割るケー、エスで下限値0.25件割るケー、エスを下回るため問題ありと判定されます。したがって、エが正解となります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「機能1 開発規模、ケー、エス、 10アンペア工程の不良件数、件、 6 ビー工程の不良件数、件、 3」という内容でした。件数を10ケー、エスで割ると、エー工程は0.60、ビー工程は0.30件割るケー、エスです。どちらも下限と上限の間に入ります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「機能2 開発規模、ケー、エス、 20アンペア工程の不良件数、件、 14 ビー工程の不良件数、件、 10」という内容でした。エー工程は14わる20イコール0.70件割るケー、エスで上限超過です。ビー工程は10わる20イコール0.50件割るケー、エスで許容範囲内です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「機能3 開発規模、ケー、エス、 50アンペア工程の不良件数、件、 10 ビー工程の不良件数、件、 40」という内容でした。ビー工程は40わる50イコール0.80件割るケー、エスで上限を超えますが、エー工程も10わる50イコール0.20件割るケー、エスで下限未満です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "機能4 開発規模(KS) 80 A工程の不良件数(件) 32 B工程の不良件数(件) 8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "機能1 開発規模(KS) 10 A工程の不良件数(件) 6 B工程の不良件数(件) 3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "機能2 開発規模(KS) 20 A工程の不良件数(件) 14 B工程の不良件数(件) 10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "機能3 開発規模(KS) 50 A工程の不良件数(件) 10 B工程の不良件数(件) 40",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "開発規模、エー工程の不良件数、ビー工程の不良件数の順に伝えます。機能1は10キロステップ、6件、3件。機能2は20キロステップ、14件、10件。機能3は50キロステップ、10件、40件。機能4は80キロステップ、32件、8件です。",
+      "imageUrls": [
+        "https://saycon.co.jp/test/miraimon-it/assets/kakomon-r01a/q47.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://saycon.co.jp/test/miraimon-it/assets/kakomon-r01a/q47.png"
+  ]
+}

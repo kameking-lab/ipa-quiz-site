@@ -1,0 +1,254 @@
+{
+  "question_id": "ip-2019a-am-q92",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "外部と通信するメールサーバを DMZ に設置する理由として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "機密ファイルが添付された電子メールが、外部に送信されるのを防ぐため"
+      },
+      {
+        "label_official": "イ",
+        "text": "社員が外部の取引先へ送信する際に電子メールの暗号化を行うため"
+      },
+      {
+        "label_official": "ウ",
+        "text": "メーリングリストのメンバのメールアドレスが外部に漏れないようにするため"
+      },
+      {
+        "label_official": "エ",
+        "text": "メールサーバを踏み台にして、外部から社内ネットワークに侵入させないため"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "外部と通信するメールサーバを DMZ に設置する理由として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問92。外部と通信するメールサーバ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "外部と通信するメールサーバを ディー、エム、ゼット に設置する理由として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。機密ファイルが添付された電子メールが、外部に送信されるのを防ぐため。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。社員が外部の取引先へ送信する際に電子メールの暗号化を行うため。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。メーリングリストのメンバのメールアドレスが外部に漏れないようにするため。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。メールサーバを踏み台にして、外部から社内ネットワークに侵入させないため。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "外部と通信するメールサーバを ディー、エム、ゼット に設置する理由として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、メールサーバを踏み台にして、外部から社内ネットワークに侵入させないため。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「メールサーバを踏み台にして、外部から社内ネットワークに侵入させないため」という内容でした。ディー、エム、ゼット、DeMilitarized Zone、は、外部からのアクセスを受けるサーバを内部ネットワークから隔離するために設けられる領域です。これにより、メールサーバが外部からの攻撃を受けて不正アクセスされた場合でも、そのサーバを足がかりとして社内ネットワーク全体への侵入を防ぎ、内部ネットワークのセキュリティを保護することが可能になります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「機密ファイルが添付された電子メールが、外部に送信されるのを防ぐため」という内容でした。外へ送る添付ファイルの内容を検査する対策が別に必要です。ディー、エム、ゼットは公開サーバと機密情報を扱う社内ネットワークを隔離する構成です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「社員が外部の取引先へ送信する際に電子メールの暗号化を行うため」という内容でした。メールの暗号化では通信路やメッセージの保護を設定します。サーバの置き場所を分けるだけで暗号化されるわけではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「メーリングリストのメンバのメールアドレスが外部に漏れないようにするため」という内容でした。受信者にメンバのアドレスを見せるかどうかは配信の設定によります。ディー、エム、ゼットではネットワーク間の通信を制限します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "メールサーバを踏み台にして、外部から社内ネットワークに侵入させないため",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "機密ファイルが添付された電子メールが、外部に送信されるのを防ぐため",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "社員が外部の取引先へ送信する際に電子メールの暗号化を行うため",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "メーリングリストのメンバのメールアドレスが外部に漏れないようにするため",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "外部と通信するメールサーバ",
+      "rows": [
+        [
+          "メールサーバを踏み台にして",
+          "DMZ（DeMilitarized Zone）は"
+        ],
+        [
+          "機密ファイルが添付された電子メールが",
+          "外へ送る添付ファイルの内容を検査する対策が別に必要です"
+        ]
+      ]
+    }
+  ]
+}

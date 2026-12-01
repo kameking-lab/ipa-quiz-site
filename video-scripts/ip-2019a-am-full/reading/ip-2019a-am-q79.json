@@ -1,0 +1,258 @@
+{
+  "question_id": "ip-2019a-am-q79",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "Aさんが、Pさん、Qさん及びRさんの3人に電子メールを送信した。Toの欄にはPさんのメールアドレスを、CCの欄にはQさんのメールアドレスを、Bccの欄にはRさんのメールアドレスをそれぞれ指定した。電子メールを受け取ったPさん、Qさん及びRさんのうち、同じ内容の電子メールがPさん、Qさん及びRさんの3人に送られていることを知ることができる人だけを全て挙げたものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Pさん、Qさん、Rさん"
+      },
+      {
+        "label_official": "イ",
+        "text": "Pさん, Rさん"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Qさん, Rさん"
+      },
+      {
+        "label_official": "エ",
+        "text": "Rさん"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "Qさん及びRさんについて、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問79。Qさん及びRさん。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんが、ピーさん、キューさん及びアールさんの3人に電子メールを送信した。Toの欄にはピーさんのメールアドレスを、シー、シーの欄にはキューさんのメールアドレスを、Bccの欄にはアールさんのメールアドレスをそれぞれ指定した。電子メールを受け取ったピーさん、キューさん及びアールさんのうち、同じ内容の電子メールがピーさん、キューさん及びアールさんの3人に送られていることを知ることができる人だけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ピーさん、キューさん、アールさん。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ピーさん、 アールさん。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。キューさん、 アールさん。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。アールさん。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "キューさん及びアールさんについて、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ、アールさんです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「アールさん」という内容でした。電子メールのBcc、Blind Carbon Copy、で指定された宛先は、Toやシー、シーで指定された受信者には表示されません。しかし、Bccで受信したアールさん自身は、To欄にピーさん、シー、シー欄にキューさんが指定されていることを確認できます。アールさん自身もメールを受信しているため、このメールがピーさん、キューさん、そしてアールさんの3人に送られていることを知ることができます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ピーさん、キューさん、アールさん」という内容でした。Toとシー、シーの宛先は表示されますが、ピーさんとキューさんにはBccの宛先が分かりません。全員が3人を確認できるわけではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ピーさん、 アールさん」という内容でした。Toのピーさんはシー、シーのキューさんを確認できますが、Bccのアールさんは表示されません。ピーさんを含めるのは誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「キューさん、 アールさん」という内容でした。シー、シーのキューさんはToのピーさんを確認できますが、Bccのアールさんが受け取ったことは表示から分かりません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "Rさん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "Pさん、Qさん、Rさん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Pさん, Rさん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Qさん, Rさん",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "Qさん及びRさん",
+      "rows": [
+        [
+          "Pさん、Qさん、Rさん",
+          "ToとCCの宛先は表示されますが"
+        ],
+        [
+          "Pさん, Rさん",
+          "ToのPさんはCCのQさんを確認できますが"
+        ],
+        [
+          "Qさん, Rさん",
+          "CCのQさんはToのPさんを確認できますが"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "question_id": "ip-2019a-am-q60",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "コンピュータの記憶階層におけるキャッシュメモリ、主記憶及び補助記憶と,それぞれに用いられる記憶装置の組合せとして、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "キャッシュメモリ DRAM 主記憶 HDD 補助記憶 DVD"
+      },
+      {
+        "label_official": "イ",
+        "text": "キャッシュメモリ DRAM 主記憶 SSD 補助記憶 SRAM"
+      },
+      {
+        "label_official": "ウ",
+        "text": "キャッシュメモリ SRAM 主記憶 DRAM 補助記憶 SSD"
+      },
+      {
+        "label_official": "エ",
+        "text": "キャッシュメモリ SRAM 主記憶 HDD 補助記憶 DRAM"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "コンピュータの記憶階層について、当てはまる組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。コンピュータの記憶階層。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンピュータの記憶階層におけるキャッシュメモリ、主記憶及び補助記憶と、それぞれに用いられる記憶装置の組合せとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。キャッシュメモリ ディー、アール、エー、エム 主記憶 エイチ、ディー、ディー 補助記憶 ディー、ブイ、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。キャッシュメモリ ディー、アール、エー、エム 主記憶 エス、エス、ディー 補助記憶 エス、アール、エー、エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。キャッシュメモリ エス、アール、エー、エム 主記憶 ディー、アール、エー、エム 補助記憶 エス、エス、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。キャッシュメモリ エス、アール、エー、エム 主記憶 エイチ、ディー、ディー 補助記憶 ディー、アール、エー、エム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンピュータの記憶階層について、当てはまる組合せはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ、キャッシュメモリ エス、アール、エー、エム 主記憶 ディー、アール、エー、エム 補助記憶 エス、エス、ディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "キャッシュとは、取り出しを速くするための一時的な保存場所です。ウは「キャッシュメモリ エス、アール、エー、エム 主記憶 ディー、アール、エー、エム 補助記憶 エス、エス、ディー」という内容でした。キャッシュには速度を優先してエス、アール、エー、エムを、主記憶には容量を確保しやすいディー、アール、エー、エムを使う構成が一般的です。補助記憶には、電源を切っても内容を保持できるエス、エス、ディーやエイチ、ディー、ディー、ディー、ブイ、ディーなどを使用できます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「キャッシュメモリ ディー、アール、エー、エム 主記憶 エイチ、ディー、ディー 補助記憶 ディー、ブイ、ディー」という内容でした。主記憶としてシー、ピー、ユーの処理中のデータを置く場所には通常ディー、アール、エー、エムを使います。エイチ、ディー、ディーもディー、ブイ、ディーも補助記憶に使われます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「キャッシュメモリ ディー、アール、エー、エム 主記憶 エス、エス、ディー 補助記憶 エス、アール、エー、エム」という内容でした。キャッシュには高速なエス、アール、エー、エムを使います。エス、エス、ディーは電源を切ってもデータを保存できるので、通常は補助記憶に使います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「キャッシュメモリ エス、アール、エー、エム 主記憶 エイチ、ディー、ディー 補助記憶 ディー、アール、エー、エム」という内容でした。エス、アール、エー、エムをキャッシュに使うのは適切です。主記憶には通常ディー、アール、エー、エムを使い、エイチ、ディー、ディーは電源を切っても保持できる補助記憶に使います。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "キャッシュメモリ SRAM 主記憶 DRAM 補助記憶 SSD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "キャッシュメモリ DRAM 主記憶 HDD 補助記憶 DVD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "キャッシュメモリ DRAM 主記憶 SSD 補助記憶 SRAM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "キャッシュメモリ SRAM 主記憶 HDD 補助記憶 DRAM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ]
+}

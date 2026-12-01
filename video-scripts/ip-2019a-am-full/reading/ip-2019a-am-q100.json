@@ -1,0 +1,258 @@
+{
+  "question_id": "ip-2019a-am-q100",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2019r01a_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "脆弱性のある IoT 機器が幾つかの企業に多数設置されていた。その機器の1台にマルウェアが感染し、他の多数の IoT 機器にマルウェア感染が拡大した。ある日のある時刻に、マルウェアに感染した多数の IoT 機器が特定の Web サイトヘ一斉に大量のアクセスを行い, Web サイトのサービスを停止に追い込んだ。この Web サイトが受けた攻撃はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DDoS 攻撃"
+      },
+      {
+        "label_official": "イ",
+        "text": "クロスサイトスクリプティング"
+      },
+      {
+        "label_official": "ウ",
+        "text": "辞書攻撃"
+      },
+      {
+        "label_official": "エ",
+        "text": "ソーシャルエンジニアリング"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "脆弱性のある IoT 機器について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問100。脆弱性のある IoT 機器。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "脆弱性のある IoT 機器が幾つかの企業に多数設置されていた。その機器の1台にマルウェアが感染し、他の多数の IoT 機器にマルウェア感染が拡大した。ある日のある時刻に、マルウェアに感染した多数の IoT 機器が特定の Web サイトヘ一斉に大量のアクセスを行い、 Web サイトのサービスを停止に追い込んだ。この Web サイトが受けた攻撃はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。DDoS 攻撃。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。クロスサイトスクリプティング。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。辞書攻撃。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ソーシャルエンジニアリング。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "脆弱性のある IoT 機器について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア、DDoS 攻撃です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「DDoS 攻撃」という内容でした。DDoS攻撃、Distributed Denial of Service attack、は、複数のコンピュータを連携させて、標的となるサーバやネットワークに大量のアクセスやデータを集中させることで、サービスの正常な提供を妨害する攻撃です。問題文の「多数のIoT機器が一斉に大量のアクセスを行い、Webサイトのサービスを停止させた」という記述は、DDoS攻撃の典型的な特徴と完全に一致しています。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「クロスサイトスクリプティング」という内容でした。利用者のブラウザ内で望ましくない処理が動くようにする攻撃です。設問では多数の端末からの通信がサービスを妨げています。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「辞書攻撃」という内容でした。よく使われる語などを候補として認証情報を推測する攻撃です。多数の端末で公開サービスを利用不能にする攻撃とは目的が異なります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ソーシャルエンジニアリング」という内容でした。人の判断や心理につけ込んで情報を渡させるなどの手口です。この事例では端末からの大量通信がサービス停止の原因です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "DDoS 攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "クロスサイトスクリプティング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "辞書攻撃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ソーシャルエンジニアリング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "脆弱性のある IoT 機器",
+      "rows": [
+        [
+          "クロスサイトスクリプティング",
+          "利用者のブラウザ内で望ましくない処理が動くようにする攻撃です"
+        ],
+        [
+          "辞書攻撃",
+          "よく使われる語などを候補として認証情報を推測する攻撃です"
+        ],
+        [
+          "ソーシャルエンジニアリング",
+          "人の判断や心理につけ込んで情報を渡させるなどの手口です"
+        ]
+      ]
+    }
+  ]
+}
