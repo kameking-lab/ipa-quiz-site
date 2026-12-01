@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。10ミリメートルです。",
+      "say": "正解はロです。毎秒10ミリメートル以下です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "規定の低閉じ速度の上限は毎秒10ミリメートルです。光線遮断の検出後などにスライドを引き続き作動させる場合の速度と、通常の閉じ行程の速度を区別します。",
+      "say": "ロは、毎秒10ミリメートルです。プレスブレーキのスライドは、板を押す型が上下する部分です。この設問は、レーザー式安全装置に関する規定の低い閉じ速度の上限を聞いています。その上限は毎秒10ミリメートルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。本問の規定値は毎秒10ミリメートル以下です。5ミリメートルは問われた数値ではありません。",
+      "say": "イは毎秒5ミリメートルです。これ自体は10以下ですが、問われている法令の上限値は5ではありません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。本問の毎秒10ミリメートル以下という規定値を超えます。",
+      "say": "ハの毎秒15ミリメートルは、規定の上限の毎秒10ミリメートルを超えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。本問の毎秒10ミリメートル以下という規定値を超えます。",
+      "say": "ニの毎秒20ミリメートルは、この規定で認める上限の2倍です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "光線遮断の検出後などにスライドを引き続き作動させる場合の速度と、通常の閉じ行程の速度を区別します。",
+      "say": "空欄には、上限として定められた毎秒10ミリメートルを入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "5mm",
       "error_span": "5mm",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -211,6 +211,23 @@
       "literal": "mm",
       "meaning": "数値の単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "安全装置の速度条件",
+      "rows": [
+        [
+          "測る部分",
+          "スライドの閉じ速度"
+        ],
+        [
+          "この設問の上限",
+          "10 mm/s 以下"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。リベット差し込み、次に、当て盤ささえ、次に、呼び出し当て、次に、ハンマ打ち、次に、スナップ成形です。",
+      "say": "正解はイです。リベットを差し込み、下で支え、板を密着させてから頭を成形する手順です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "差し込んだリベットを当て盤で支え、呼び出し当てで板を密着させ、ハンマ打ちの後にスナップで頭を成形します。",
+      "say": "イの順番は、差し込み、当て盤での支え、呼び出し当て、ハンマ打ち、スナップ成形です。リベットは穴を通して板を留める部品です。当て盤で下の頭を支え、呼び出し当てで板を密着させます。次に突き出した端をハンマで広げ、スナップという型で頭を丸く整えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。当て盤で支える段階と、ハンマ打ち、スナップ成形の順序が不適切です。",
+      "say": "ロは、支えを入れる前に板を密着させようとしています。また、最後にハンマを使っています。支えてから板を寄せ、打って広げてから型で整えます。",
       "transform_codes": [
         "label",
         "format"
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。呼び出し当てはリベットの差し込みと当て盤による支持の後に行います。",
+      "say": "ハは、リベットを差し込む前に板を寄せる呼び出し当てを行います。先にリベットを差し込み、下の頭を支えてから板を寄せます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。呼び出し当てを最初にする点と、スナップ成形をハンマ打ちより先にする点が不適切です。",
+      "say": "ニは、呼び出し当てを最初に行い、ハンマで打つ前に頭を成形します。リベットを支えて板を寄せ、打って広げてから整える順です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "差し込んだリベットを当て盤で支え、呼び出し当てで板を密着させ、ハンマ打ちの後にスナップで頭を成形します。",
+      "say": "板を密着させてから突き出した端を打ち、最後に型で頭を仕上げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "リベット差し込み→当て盤ささえ→呼び出し当て→ハンマ打ち→スナップ成形",
+      "judgement_span": "当て盤ささえ→呼び出し当て",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
@@ -174,25 +174,25 @@
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "リベット差し込み→呼び出し当て→当て盤ささえ→スナップ成形→ハンマ打ち",
-      "error_span": "リベット差し込み→呼び出し当て→当て盤ささえ→スナップ成形→ハンマ打ち",
-      "reason_mode": "brief",
+      "judgement_span": "スナップ成形→ハンマ打ち",
+      "error_span": "スナップ成形→ハンマ打ち",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "呼び出し当て→リベット差し込み→当て盤ささえ→ハンマ打ち→スナップ成形",
-      "error_span": "呼び出し当て→リベット差し込み→当て盤ささえ→ハンマ打ち→スナップ成形",
-      "reason_mode": "brief",
+      "judgement_span": "呼び出し当て→リベット差し込み",
+      "error_span": "呼び出し当て→リベット差し込み",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "呼び出し当て→リベット差し込み→当て盤ささえ→スナップ成形→ハンマ打ち",
-      "error_span": "呼び出し当て→リベット差し込み→当て盤ささえ→スナップ成形→ハンマ打ち",
-      "reason_mode": "brief",
+      "judgement_span": "呼び出し当て→リベット差し込み",
+      "error_span": "呼び出し当て→リベット差し込み",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -201,6 +201,31 @@
       "literal": "→",
       "meaning": "順序",
       "reading": "、次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "手打ちのリベット締め",
+      "rows": [
+        [
+          "差し込む・支える",
+          "穴に通し、当て盤で下の頭を支える"
+        ],
+        [
+          "板を密着させる",
+          "呼び出し当てを使う"
+        ],
+        [
+          "打ち広げる",
+          "ハンマで突き出した端を広げる"
+        ],
+        [
+          "仕上げる",
+          "スナップで頭の形を整える"
+        ]
+      ]
     }
   ]
 }

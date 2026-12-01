@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。リベットの間隔を狭くするほど強くなるとはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "ピッチを小さくし過ぎると穴と穴の間に残る板の断面が小さくなります。ピッチを小さくするほど継手強度が高くなる、とはいえません。",
+      "say": "リベットのピッチを小さくすれば継手が強くなる、という記述です。ピッチは隣り合うリベットの中心どうしの距離です。間隔を詰めすぎると、穴と穴の間に残る板が細くなります。そこが破れやすくなるため、間隔を小さくし続けても強度は増しません。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -96,7 +96,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ピッチを小さくするほど継手強度が高くなる、とはいえません。",
+      "say": "リベットの間隔では、留める数だけでなく、穴の間に残る板の強さも考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -106,17 +106,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "リベット締めにおいて、リベットのピッチを小さくするほど、継手の強度は高くなる",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "ピッチを小さくするほど、継手の強度は高くなる",
+      "error_span": "ピッチを小さくするほど、継手の強度は高くなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "リベット締めにおいて、リベットのピッチを小さくするほど、継手の強度は高くなる",
-      "error_span": "リベット締めにおいて、リベットのピッチを小さくするほど、継手の強度は高くなる",
+      "verdict": "correct",
+      "judgement_span": "ピッチを小さくするほど、継手の強度は高くなる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -131,6 +131,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "リベットの間隔と板の強さ",
+      "rows": [
+        [
+          "ピッチを詰める",
+          "穴同士が近づく"
+        ],
+        [
+          "狭すぎる場合",
+          "穴の間の板が細くなり弱くなる"
+        ]
+      ]
     }
   ]
 }

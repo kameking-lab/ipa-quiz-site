@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。左端のエーから右端のエフまで、順に曲げる手順は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "先に曲げた部分が工具や当て盤に当たると、後の曲げができなくなります。この断面では、端からエー、ビー、シー、ディー、イー、エフの順に進める記述は誤りです。",
+      "say": "この製品は、中央に台形の山があり、左右の外側も折り上がっています。エーから順に曲げると、外側の立ち上がりを先につくります。すると、内側を曲げるときに折り上げた板が工具や支えに当たり、作業を妨げます。曲げ順は、後の曲げで工具が入る余地を残すように考えます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -116,7 +116,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "曲げ順は、後で工具が入る余地を残すように決めます。",
+      "say": "曲げる場所を左から並べるだけでは足りず、先に曲げた板が次の工具に当たるか確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,17 +126,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "下図のような製品を、かげたがねを用いて曲げる場合、曲げ順序はA→B→C→D→E→Fの順である",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "A→B→C→D→E→F",
+      "error_span": "A→B→C→D→E→F",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "下図のような製品を、かげたがねを用いて曲げる場合、曲げ順序はA→B→C→D→E→Fの順である",
-      "error_span": "下図のような製品を、かげたがねを用いて曲げる場合、曲げ順序はA→B→C→D→E→Fの順である",
+      "verdict": "correct",
+      "judgement_span": "A→B→C→D→E→F",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
     }
@@ -160,5 +160,25 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "外側と内側の曲げ順を考える",
+      "rows": [
+        [
+          "両端の立ち上がり",
+          "先に曲げると内側の作業を妨げ得る"
+        ],
+        [
+          "中央の山",
+          "工具を入れる余地を確保する"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kojo-bankin2/2025-early-a17.webp"
   ]
 }

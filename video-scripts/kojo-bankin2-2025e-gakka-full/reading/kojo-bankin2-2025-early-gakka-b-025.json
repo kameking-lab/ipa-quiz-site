@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。木うすを使用して球面状に加工するときは、板の中央から打出す。",
+      "say": "正解はロです。木うすで球面を作るときに中央から打つ、という手順が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "木うすで球面を作る際に中央から打ち出す手順は適切ではありません。周辺から進める手順と区別します。",
+      "say": "ロは、木うすを使い、板の中央から打ち出す手順です。木うすは、板を受けるくぼみのある台です。球面をこの方法でつくるときは、周りから少しずつ形を作り、打ち進めます。最初に中央だけを打ち出す記述は、その順番と合いません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。端部の傷や角を除く面取りは、割れの起点を減らす対策です。",
+      "say": "イは、素材の縁を面取りするという説明です。面取りとは角を削ってならすことです。縁の角や傷を減らすと、そこを起点とする割れを抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。絞り率が大きいほどブランクに対するパンチ径が大きく、変形の程度が小さくなるため加工は容易です。",
+      "say": "ハは、絞り率が大きいほど加工しやすいという説明です。この定義では加工後の直径が元の板に近く、押し変える程度が小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。板厚変化などを無視した基本的な算定では、ブランクと製品の表面積を等しいものとして求めます。",
+      "say": "ニは、素材の表面積を製品の表面積と同じとして計算するという説明です。厚さの変化などを無視して、元の材料の大きさを求める考え方です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "周辺から進める手順と区別します。",
+      "say": "打出しでは手順と縁の状態を確かめ、絞りでは加工前後の寸法を比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,34 +165,59 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "端部の割れ防止として、ブランクの周囲に面取りを施す",
+      "judgement_span": "周囲に面取り",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "木うすを使用して球面状に加工するときは、板の中央から打出す",
-      "error_span": "木うすを使用して球面状に加工するときは、板の中央から打出す",
+      "judgement_span": "板の中央から打出す",
+      "error_span": "板の中央から打出す",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "絞り加工においては、絞り率の数値が大きいほど加工が容易である",
+      "judgement_span": "絞り率の数値が大きいほど",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "絞り加工のブランクの表面積は、一般に、製品の表面積と等しいとして計算又は展開法による作図で求める",
+      "judgement_span": "製品の表面積と等しい",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "打出しと絞りで確認すること",
+      "rows": [
+        [
+          "素材の縁",
+          "面取りで割れの起点を減らす"
+        ],
+        [
+          "木うすでの球面加工",
+          "周辺から打ち進める"
+        ],
+        [
+          "絞り率",
+          "大きいと変形の程度が小さい"
+        ],
+        [
+          "材料の見積もり",
+          "基本計算では加工前後の面積を等しいとする"
+        ]
+      ]
     }
   ]
 }

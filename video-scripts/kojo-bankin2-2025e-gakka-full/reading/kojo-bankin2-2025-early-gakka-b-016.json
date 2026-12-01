@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はハ。けがき線が外側にくるように曲げる。",
+      "say": "正解はハです。けがき線が板の外側にくるように曲げる、という方法が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "曲げの外側は引張りを受けます。けがき傷を外側にすると割れの起点になり、防止策として不適切です。",
+      "say": "ハは、けがき線を曲げの外側に置く方法です。けがき線は、加工位置を記すために板に付けた線です。曲げの外側は引き伸ばされます。そこに線の傷があると、その部分に力が集まり、割れが始まることがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。同じ曲げ半径なら、薄い材料は外側表面の伸びを小さくでき、割れの防止につながります。",
+      "say": "イは薄い板を使う方法です。同じ半径で曲げるなら、薄い板は外側が引き伸ばされる量を抑えられます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。焼なましで材料の変形しやすさを回復させ、割れを防ぎます。",
+      "say": "ロは焼なましを行う方法です。加熱して加工で硬くなった金属を軟らかくし、曲げるときに伸びやすくします。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。大きい曲げ半径は外側の伸びを緩和し、割れを防ぎます。",
+      "say": "ニは半径の大きい型を使う方法です。急に折らずに緩く曲げると、外側の伸びを小さくできます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "けがき傷を外側にすると割れの起点になり、防止策として不適切です。",
+      "say": "板の外側に力が集中する傷を残さず、外側が伸ばされすぎない条件を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,34 +165,59 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "板厚の薄い材料を用いる",
+      "judgement_span": "板厚の薄い",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "材料に焼なましを行う",
+      "judgement_span": "焼なまし",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
-      "judgement_span": "けがき線が外側にくるように曲げる",
-      "error_span": "けがき線が外側にくるように曲げる",
+      "judgement_span": "けがき線が外側",
+      "error_span": "けがき線が外側",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "曲げ半径の大きな金型で曲げる",
+      "judgement_span": "曲げ半径の大きな",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "曲げ加工で割れを抑える",
+      "rows": [
+        [
+          "板厚",
+          "薄い板を使う"
+        ],
+        [
+          "材料",
+          "焼なましで伸びやすくする"
+        ],
+        [
+          "半径",
+          "大きくして緩く曲げる"
+        ],
+        [
+          "けがき線",
+          "外側の傷に力が集中しないようにする"
+        ]
+      ]
     }
   ]
 }

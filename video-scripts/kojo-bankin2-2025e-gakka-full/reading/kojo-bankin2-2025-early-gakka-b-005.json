@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。なるべくゆっくり加熱する方が効果的である。",
+      "say": "正解はイです。ゆっくり加熱する方が効果的だという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "局部を素早く加熱して収縮を利用します。ゆっくり加熱すると熱が周囲へ広がり、局部の収縮を得にくくなります。",
+      "say": "イは、なるべくゆっくり加熱する方法です。きゅうすえ法では、板の伸びすぎた場所だけを短時間で熱します。冷えるとその場所が縮み、板のゆがみが減ります。ゆっくり熱すると周りに熱が広がるため、狙った部分だけを縮めにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。熱が伝わりやすい銅板やアルミニウム板には適しません。",
+      "say": "ロは、銅板やアルミニウム板には適さないという説明です。熱が早く広がる材料では、熱を狭い場所にとどめにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。周囲が固定された薄板の、伸びた部分を収縮させる用途に有効です。",
+      "say": "ハは、周囲が固定された薄板を直す用途です。周囲を動かさず、内側で伸びた部分を縮めて形を整えます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。本問のきゅうすえ法では、局部加熱の直後に急冷する手順を取ります。",
+      "say": "ニは、加熱の直後に急冷する手順です。この方法では狙った場所を素早く冷やし、その場所の収縮を利用します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "ゆっくり加熱すると熱が周囲へ広がり、局部の収縮を得にくくなります。",
+      "say": "きゅうすえ法では、熱を狭い範囲に集めてから冷やし、伸びた部分を縮めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,8 +165,8 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "なるべくゆっくり加熱する方が効果的である",
-      "error_span": "なるべくゆっくり加熱する方が効果的である",
+      "judgement_span": "なるべくゆっくり加熱",
+      "error_span": "なるべくゆっくり加熱",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -175,24 +175,45 @@
       "verdict": "correct",
       "judgement_span": "銅板やアルミニウム板には適さない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "周囲が固定されている薄板のひずみ取りに有効である",
+      "judgement_span": "周囲が固定されている薄板",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "加熱直後に急冷しなければならない",
+      "judgement_span": "加熱直後に急冷",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "伸びた箇所を縮める流れ",
+      "rows": [
+        [
+          "範囲",
+          "伸びた箇所を選ぶ"
+        ],
+        [
+          "加熱",
+          "短時間で局部に熱を入れる"
+        ],
+        [
+          "冷却",
+          "その箇所の収縮を利用する"
+        ]
+      ]
     }
   ]
 }

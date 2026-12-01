@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はニ。材料の硬さのばらつきです。",
+      "say": "正解はニです。材料の硬さのばらつきです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "本問では、材料の硬さのばらつきが板取りの留意事項に該当しない選択肢です。配置、圧延方向、傷の防止と区別します。",
+      "say": "ニは、材料の硬さのばらつきです。板取りは、1枚の材料から部品をどの位置や向きで取るかを決める作業です。この問いでは、その配置に直接関わる項目を比べています。硬さのばらつきは材料の状態を確認する項目です。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。後の曲げなどに影響するので、圧延方向に留意します。",
+      "say": "イの圧延方向は、板をロールで薄く延ばした向きです。向きにより曲げやすさなどが変わるので、板のどちらを部品の辺にするかを考えます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ブランク形状を考えて配置し、材料の利用率を高めます。",
+      "say": "ロのブランクは切り出して加工する前の素材です。部品ごとの形を先に考え、材料に無駄なく並べます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。傷は製品の品質に影響するため、板取り時にも留意します。",
+      "say": "ハは、材料を傷付けないことです。取る場所や扱いに気を付け、製品の表面に傷を残さないようにします。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "配置、圧延方向、傷の防止と区別します。",
+      "say": "板取りでは、形をどう並べるか、材料の向きや表面をどう扱うかを考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -170,7 +170,7 @@
       "verdict": "correct",
       "judgement_span": "圧延の方向",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -178,15 +178,15 @@
       "verdict": "correct",
       "judgement_span": "ブランクの形状",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "材料を傷付けないこと",
+      "judgement_span": "材料を傷付けない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -196,6 +196,27 @@
       "error_span": "材料の硬さのばらつき",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "板取りの確認点",
+      "rows": [
+        [
+          "向き",
+          "圧延方向を確かめる"
+        ],
+        [
+          "形",
+          "切り出す素材を配置する"
+        ],
+        [
+          "表面",
+          "切り出すときに傷を付けない"
+        ]
+      ]
     }
   ]
 }

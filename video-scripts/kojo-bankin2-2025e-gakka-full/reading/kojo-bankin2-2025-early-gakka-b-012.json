@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。軟鋼において、応力が比例限度内にある場合、永久ひずみが残留する。",
+      "say": "正解はイです。比例限度内でも永久ひずみが残る、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "比例限度内では荷重を除くと元に戻り、永久ひずみは残りません。残留する、が誤りです。",
+      "say": "イは、比例限度内で材料に永久ひずみが残るという説明です。ひずみは、元の長さに対してどれだけ形が変わったかを表します。ここでいう比例限度内では、引く強さと伸び方が比例します。力を抜けば元に戻るので、残った変形を意味する永久ひずみは生じません。",
       "transform_codes": [
         "format"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。引張ひずみは、伸びた量を元の長さで割って求めます。",
+      "say": "ロは、引張ひずみを伸びた長さを元の長さで割って求めるという説明です。同じ1ミリ伸びても、短い材料ほど割合は大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。弾性域での応力とひずみの比例関係を表す係数が弾性係数です。",
+      "say": "ハは、応力とひずみの比例定数を弾性係数としています。応力は面積当たりの力で、弾性係数は同じひずみに対して必要な応力の目安です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。引張強さは、引張試験の最大荷重を試験前の断面積で割った値です。",
+      "say": "ニは、引張強さを最大荷重を元の断面積で割って求めるという説明です。材料が耐えた最大の力を、試験を始める前の断面積で比べます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "比例限度内では荷重を除くと元に戻り、永久ひずみは残りません。",
+      "say": "比例限度内では力を抜くと元に戻り、永久ひずみは残りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,34 +167,55 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "軟鋼において、応力が比例限度内にある場合、永久ひずみが残留する",
-      "error_span": "軟鋼において、応力が比例限度内にある場合、永久ひずみが残留する",
+      "judgement_span": "永久ひずみが残留する",
+      "error_span": "永久ひずみが残留する",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "引張ひずみは、試験片が伸びた長さを元の長さで除した値で表す",
+      "judgement_span": "伸びた長さを元の長さで除した値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "フックの法則におけるひずみと応力の比例定数を弾性係数という",
+      "judgement_span": "比例定数を弾性係数",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "引張強さは、最大荷重を元の断面積で除したものである",
+      "judgement_span": "最大荷重を元の断面積で除した",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "term_list",
+      "title": "変形を調べる3つの量",
+      "rows": [
+        [
+          "引張ひずみ",
+          "伸びた長さ ÷ 元の長さ"
+        ],
+        [
+          "弾性係数",
+          "比例範囲での応力とひずみの比例定数"
+        ],
+        [
+          "引張強さ",
+          "最大荷重 ÷ 元の断面積"
+        ]
+      ]
     }
   ]
 }

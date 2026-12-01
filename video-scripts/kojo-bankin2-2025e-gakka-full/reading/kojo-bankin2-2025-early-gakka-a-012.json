@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。ノギスで読んだ寸法は、21.20ミリメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "測定値の整数部は、副尺のゼロが指す本尺の21ミリメートルです。目盛が一致する位置から0.20ミリメートルを加えると、21.20ミリメートルです。",
+      "say": "最小読取り値は0.05ミリメートルです。本尺は固定された目盛で、副尺は動く目盛です。まず副尺のゼロを見ます。本尺の21と22の間なので、整数部分は21ミリメートルです。次に本尺と重なる副尺の線を探します。印が示す副尺の2は、0.20ミリメートルを表します。21と0.20を足して、21.20ミリメートルです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -116,7 +116,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "一致位置の本尺の値を、そのまま整数部にしないようにします。",
+      "say": "副尺のゼロで整数部分を読み、目盛が一致する線で小数部分を足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,17 +126,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が※印のところで一致した",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "29.2mmである",
+      "error_span": "29.2mmである",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が※印のところで一致した",
-      "error_span": "最小読取り値が0.05mmのノギスで製品の寸法を測定したところ、下図のように本尺と副尺が※印のところで一致した",
+      "verdict": "correct",
+      "judgement_span": "29.2mmである",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
     }
@@ -160,5 +160,35 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "ノギスを読む2つの場所",
+      "rows": [
+        [
+          "本尺",
+          "副尺の0が21と22の間。21 mmを読む"
+        ],
+        [
+          "副尺",
+          "本尺と合う「2」は0.20 mm"
+        ],
+        [
+          "寸法",
+          "21 mm ＋ 0.20 mm ＝ 21.20 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "最小読取り値 0.05 mm",
+        "本尺 21 mm",
+        "副尺 0.20 mm"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kojo-bankin2/2025-early-a12.webp"
   ]
 }

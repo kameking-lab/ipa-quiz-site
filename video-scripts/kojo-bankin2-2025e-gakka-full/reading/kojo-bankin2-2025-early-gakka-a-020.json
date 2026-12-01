@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつです。板厚が同じなら、ダイの溝が狭いほど曲げる力は大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "同じ板厚ではダイ溝幅が狭くなるほど必要な曲げ力は大きくなります。小さくなる、が逆です。",
+      "say": "溝が狭くなると曲げる力が小さくなるという記述です。ダイは板を下から受ける型です。溝が狭いと、板を支える位置が押す場所の近くに来ます。長い棒と短い棒を曲げるときの違いと同じで、支点までの距離が短いほど強い力が要ります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "小さくなる、が逆です。",
+      "say": "ダイの溝を狭くすると板を支える間隔が短くなり、より大きな曲げ力が必要です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -110,17 +110,17 @@
   "explanations": [
     {
       "choice_label": "○",
-      "verdict": "correct",
-      "judgement_span": "加工物の板厚が同一の場合、プレスブレーキに使用されるV曲げ型のダイ溝幅が狭いほど、曲げに要する力は小さくなる",
-      "error_span": null,
+      "verdict": "incorrect",
+      "judgement_span": "曲げに要する力は小さくなる",
+      "error_span": "曲げに要する力は小さくなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
-      "verdict": "incorrect",
-      "judgement_span": "加工物の板厚が同一の場合、プレスブレーキに使用されるV曲げ型のダイ溝幅が狭いほど、曲げに要する力は小さくなる",
-      "error_span": "加工物の板厚が同一の場合、プレスブレーキに使用されるV曲げ型のダイ溝幅が狭いほど、曲げに要する力は小さくなる",
+      "verdict": "correct",
+      "judgement_span": "曲げに要する力は小さくなる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -140,6 +140,23 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "溝の幅と曲げる力",
+      "rows": [
+        [
+          "溝が狭い",
+          "支えが近く、力が大きくなる"
+        ],
+        [
+          "溝が広い",
+          "支えが遠く、力が小さくなる"
+        ]
+      ]
     }
   ]
 }
