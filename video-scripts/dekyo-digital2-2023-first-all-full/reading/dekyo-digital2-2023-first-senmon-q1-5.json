@@ -1,0 +1,222 @@
+{
+  "question_id": "dekyo-digital2-2023-first-senmon-q1-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4a66a7407.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2385/files2385646d4c410babd.pdf",
+    "official_question_label": "問5",
+    "attribution": "出典：日本データ通信協会 2023年度第1回 第二級デジタル通信 端末設備の接続のための技術及び理論 第1問（5）"
+  },
+  "original": {
+    "prompt": "IEEE 802.3at Type 1で定められたPoEで、100BASE-TXの信号対又は予備対の何対・何心を使ってIP電話機などに給電できるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① 1対2心"
+      },
+      {
+        "label_official": "2",
+        "text": "② 2対4心"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 4対8心"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "イーサネット給電について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。イーサネット給電。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイ、イー、イー、イー802.3エー、ティーType1で定められたPoEで、100ビー、エー、エス、イー-ティー、エックスの信号対又は予備対の何対、何心を使ってアイ、ピー電話機などに給電できるか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1対2心。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2対4心。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4対8心。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "イーサネット給電について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2対4心。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2対4心、という内容でした。Type1の給電は、信号に使う2対又は未使用の予備2対のどちらかを使う。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、1対2心、という内容でした。給電の往路と帰路にそれぞれ対を用いるため、1対だけで給電する方式ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、4対8心、という内容でした。4対すべてを使う給電は、設問のType1の方式ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "Type1の給電は、信号に使う2対又は未使用の予備2対のどちらかを使う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① 1対2心",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "② 2対4心",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 4対8心",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q27.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "イーサネット給電",
+      "after_segment": [
+        "q27.reason2",
+        "q27.reason1",
+        "q27.reason3"
+      ],
+      "rows": [
+        [
+          "2番",
+          "Type 1の給電は、信号に使う2対又は未使用の予備2対のどちらかを使う"
+        ],
+        [
+          "1番",
+          "給電の往路と帰路にそれぞれ対を用いるため、1対だけで給電する方式ではない"
+        ],
+        [
+          "3番",
+          "4対すべてを使う給電は、設問のType 1の方式ではない"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
