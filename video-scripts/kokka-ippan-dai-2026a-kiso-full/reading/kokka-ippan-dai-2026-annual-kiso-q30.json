@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄エーは、9日。空欄ビーは、11日です。",
+      "say": "正解は5番。通常は9日、3つの作業が遅れた後は11日です。",
       "transform_codes": [
         "label",
         "format"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "状態4までの最も遅い経路を比較します。通常はア、ウが5日、イ、エが6日なので4は6日後。5は4からカを経由する7日後で、キの2日を足して9日となります。遅延後はア、ウが8日、イ、エが7日、イ、オが8日。",
+      "say": "5番は、通常9日、遅れが出ると11日という組合せでした。パート図では、合流点に向かう全部の作業が終わってから、次の作業に進みます。通常は、状態4までがアとウで5日、イとエで6日です。遅い方の6日を使い、次のカの1日を足すと7日です。別の経路のイとオは4日で終わっています。最後のキは2日なので計9日です。条件の遅れは、ウが3日、エが1日、オが4日です。状態4までの2経路は8日と7日なので、遅い方の8日にカの1日を足して9日です。イとオの経路は8日です。合流は9日後で、キの2日を足して11日になります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。通常も遅延後も、合流点で待つ時間を十分に反映していない。",
+      "say": "1番は、通常7日、遅れた後9日でした。どちらの値も状態5までの時間です。状態6までは最後のキにあと2日かかります。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。通常の最短日数は8日ではなく9日。",
+      "say": "2番は、通常8日、遅れた後9日でした。通常でも、状態5に着く7日に最後の2日が加わります。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。通常9日、遅延後11日となるので両方一致しない。",
+      "say": "3番は、通常8日、遅れた後10日でした。合流の遅い方を待つため、通常は9日、遅れた後は11日です。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。通常の9日は正しいが、遅延後は11日かかる。",
+      "say": "4番は、通常9日、遅れた後10日でした。通常は合っています。遅れた後の状態5には9日かかるので、キの2日で11日です。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "5はカを経由する9日後となり、最後に2日を足して11日。",
+      "say": "作業が合流するたび、各経路の合計日数を比べて遅い方を使います。",
       "transform_codes": [
         "format"
       ],
@@ -233,15 +233,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａ：7日　Ｂ：9日",
-      "error_span": "Ａ：7日　Ｂ：9日",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ：8日　Ｂ：9日",
-      "error_span": "Ａ：8日　Ｂ：9日",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -249,7 +249,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ａ：8日　Ｂ：10日",
-      "error_span": "Ａ：8日　Ｂ：10日",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -257,8 +257,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ａ：9日　Ｂ：10日",
-      "error_span": "Ａ：9日　Ｂ：10日",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -344,6 +344,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "合流する作業の終了日",
+      "rows": [
+        [
+          "通常の状態4",
+          "5日と6日のうち6日"
+        ],
+        [
+          "通常の状態6",
+          "最大(6日 ＋ 1日, 4日) ＋ 2日 ＝ 9日"
+        ],
+        [
+          "遅延後の状態4",
+          "8日と7日のうち8日"
+        ],
+        [
+          "遅延後の状態6",
+          "最大(8日 ＋ 1日, 8日) ＋ 2日 ＝ 11日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "追加日数 ウ＋3日・エ＋1日・オ＋4日",
+        "カ1日",
+        "キ2日"
+      ]
     }
   ]
 }

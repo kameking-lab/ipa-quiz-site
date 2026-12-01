@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。180平方センチメートル。",
+      "say": "正解は4番。台形の面積は180平方センチメートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エフジェーの長さは4.8センチメートルです。シー、ジェー、アイを結ぶ直線上で相似を使うと、ビーアイは4.8に50をかけて30で割り、8センチメートル。ジーケーは4.8に10をかけて30で割り、1.6センチメートルです。イーはエーエイチの中点なので、エフエルは20と1.6の平均で10.8センチメートルです。台形の平行な辺は12センチメートルと6センチメートル、その間の距離は20センチメートルです。",
+      "say": "4番は、台形が180平方センチメートルという答えです。条件は、長方形の横が50センチ、縦が20センチで、エフからジェーが4.8センチです。左からエフまで横20センチなので、エフから右端まで30センチです。相似は、形が同じで大きさだけが違うことです。直線シーアイの上では、右端からの横の距離と、底辺からの高さが同じ比で増えます。左端のアイの高さは4.8かける50割る30で8です。ジーからケーの高さは4.8かける10割る30で1.6です。エフは左端とジーの中間です。直線エーケー上のエルの高さは、20と1.6の平均で10.8です。台形の左辺は20引く8で12、右辺は10.8引く4.8で6、その間は20です。12と6を足して20を掛け、2で割ると180です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。平行な2辺の長さは12センチメートルと6センチメートルであり、150平方センチメートルにはならない。",
+      "say": "1番は150平方センチメートルでした。台形の平行な2辺は12センチと6センチなので、150にはなりません。",
       "transform_codes": [
         "label",
         "format"
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。相似から求めるビーアイは8センチメートル、エーアイは12センチメートルなので、160平方センチメートルにはならない。",
+      "say": "2番は160平方センチメートルでした。左端でアイの高さが8センチなので、左側の平行な辺は縦20センチから引いた12センチです。",
       "transform_codes": [
         "label",
         "format",
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ジェーエルは10.8ひく、4.8は、6センチメートルとなり、170平方センチメートルにはならない。",
+      "say": "3番は170平方センチメートルでした。右辺は、ジェーとエルの高さの差を取るので6センチです。",
       "transform_codes": [
         "label",
         "format",
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。正しく求めた2辺と高さを使うと180平方センチメートルとなり、190平方センチメートルではありません。",
+      "say": "5番は190平方センチメートルでした。12センチと6センチを平均すると9センチです。間隔20センチを掛けると180です。",
       "transform_codes": [
         "label",
         "format"
@@ -213,7 +213,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "12と6の和に20をかけて2で割ると、面積は180平方センチメートルです。",
+      "say": "斜めの直線は横の距離と高さが比例するので、その関係で台形の平行な2辺を出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -223,7 +223,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "150cm²",
-      "error_span": "150cm²",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -231,7 +231,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "160cm²",
-      "error_span": "160cm²",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -239,7 +239,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "170cm²",
-      "error_span": "170cm²",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -255,8 +255,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "190cm²",
-      "error_span": "190cm²",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -383,6 +383,39 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "台形の2辺と面積",
+      "rows": [
+        [
+          "IとKの高さ",
+          "4.8 × 50/30 ＝ 8 cm ／ 4.8 × 10/30 ＝ 1.6 cm"
+        ],
+        [
+          "Lの高さ",
+          "(20 ＋ 1.6) ÷ 2 ＝ 10.8 cm"
+        ],
+        [
+          "平行な2辺",
+          "20 − 8 ＝ 12 cm ／ 10.8 − 4.8 ＝ 6 cm"
+        ],
+        [
+          "台形の面積",
+          "(12 ＋ 6) × 20 ÷ 2 ＝ 180 cm²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "横50 cm",
+        "縦20 cm",
+        "FJ 4.8 cm",
+        "AからEまで20 cm",
+        "DからHまで10 cm"
+      ]
     }
   ]
 }

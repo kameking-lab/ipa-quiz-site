@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3通りです。",
+      "say": "正解は3番。駄菓子の買い方は3通りです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "110円、90円、40円の個数をエックス、ワイ、ゼットとすると、エックスたす、ワイたす、ゼットは、25、110エックスたす、90ワイたす、40ゼットは、2160。消去して7エックスたす、5ワイは、116となります。",
+      "say": "3番は、買い方が3通りという答えでした。条件は110円、90円、40円のお菓子を合わせて25個、2160円です。全部を40円で買うと千円です。目標には1160円足りません。110円のお菓子に替えると1個当たり70円、90円に替えると50円増えます。70円と50円を足して1160円にするので、10円を単位にすると、7の倍数と5の倍数を足して116にする問題です。110円のお菓子の個数は3、8、13個。5個増やすと90円のお菓子は7個減ります。次の18個では、110円の差額だけで1160円を超えます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。条件を満たす組合せは三つ存在するので、1通りでは足りない。",
+      "say": "1番は1通りでした。110円、90円、40円の順で3個、19個、3個に加え、8個、12個、5個の買い方もあります。",
       "transform_codes": [
         "label",
         "format"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。条件を満たす三つの組合せのうち一つを数え落としている。",
+      "say": "2番は2通りでした。110円、90円、40円の順で13個、5個、7個の買い方も、25個で2160円です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。7エックスたす、5ワイは、116を満たす非負整数解は三つであり、4通りはない。",
+      "say": "4番は4通りでした。110円を18個に増やすと、40円との差額だけで1260円になり、4つ目の買い方は作れません。",
       "transform_codes": [
         "label",
         "format"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。個数、合計金額をともに満たす組合せは三つであり、5通りはない。",
+      "say": "5番は5通りでした。110円のお菓子をさらに増やしても、使える差額1160円を超えます。",
       "transform_codes": [
         "label",
         "format"
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "非負の整数解は、エックス、ワイ、ゼット、は、3、19、3、8、12、5、13、5、7、の3通りです。",
+      "say": "すべてを最安の商品と仮定してから、差額を作る組合せを数えます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -199,7 +199,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1通り",
-      "error_span": "1通り",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2通り",
-      "error_span": "2通り",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -223,7 +223,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4通り",
-      "error_span": "4通り",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -231,7 +231,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5通り",
-      "error_span": "5通り",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -266,6 +266,37 @@
       "literal": "x,y,z",
       "meaning": "記述ラベルの列挙",
       "reading": "エックス、ワイ、ゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "差額1,160円を作る買い方",
+      "rows": [
+        [
+          "最安の組合せ",
+          "40円 × 25個 ＝ 1,000円"
+        ],
+        [
+          "必要な差額",
+          "2,160円 − 1,000円 ＝ 1,160円"
+        ],
+        [
+          "110円と90円の差額",
+          "70円と50円"
+        ],
+        [
+          "110円・90円・40円の個数",
+          "3・19・3 ／ 8・12・5 ／ 13・5・7"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "110円・90円・40円",
+        "合計25個",
+        "代金2,160円"
+      ]
     }
   ]
 }

@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エックス県、ワイ県、ゼット県のうち、面積が最も広いのはゼット県である。",
+      "say": "正解は3番。3つの県で最も面積が広いのはゼット県です。",
       "transform_codes": [
         "label",
         "format"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "面積は人口を人口密度で割って求めます。エックス県は300万3千人を4831で割って、約622平方キロメートル。ワイ県は約665平方キロメートル、ゼット県は約919平方キロメートルです。",
+      "say": "3番は、ゼット県の面積が3県の中で最も広いという話でした。人口密度は、1平方キロメートル当たりに住む人数です。人口を人口密度で割ると、平方キロメートルで面積が出ます。エックス県は300万3千人を4831で割り、約622です。ワイ県は159万5千人を2399で割り、約665です。ゼット県は110万1千人を1198で割り、約919です。ゼット県は人口が最少でも、人口密度が低く、面積では最も広いと分かります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "人口の多さと面積の広さは、人口密度を介して区別します。",
+      "say": "人口の大小だけで判断せず、1平方キロメートル当たりの人数で割って面積を比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "X県、Y県、Z県の面積の合計は、この国の総面積の30％以上を占めている。",
-      "error_span": "X県、Y県、Z県の面積の合計は、この国の総面積の30％以上を占めている。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -196,7 +196,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "X県、Y県、Z県の人口の合計は、この国の総人口の50％以上を占めている。",
-      "error_span": "X県、Y県、Z県の人口の合計は、この国の総人口の50％以上を占めている。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "X県の人口は、この国の総人口の30％以上を占めている。",
-      "error_span": "X県の人口は、この国の総人口の30％以上を占めている。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "X県、Y県、Z県以外の地域の人口密度は、400人/km²以上である。",
-      "error_span": "X県、Y県、Z県以外の地域の人口密度は、400人/km²以上である。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -269,6 +269,32 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "人口密度から県の面積を比較",
+      "rows": [
+        [
+          "X県",
+          "3,003,000 ÷ 4,831 ≈ 622 km²"
+        ],
+        [
+          "Y県",
+          "1,595,000 ÷ 2,399 ≈ 665 km²"
+        ],
+        [
+          "Z県",
+          "1,101,000 ÷ 1,198 ≈ 919 km²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "人口 X 300.3万人・Y 159.5万人・Z 110.1万人",
+        "人口密度 X 4,831・Y 2,399・Z 1,198人/km²"
+      ]
     }
   ]
 }

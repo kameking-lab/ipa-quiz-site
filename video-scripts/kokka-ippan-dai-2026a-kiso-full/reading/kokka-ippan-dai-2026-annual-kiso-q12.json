@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄アは、4人、空欄イは、18人です。",
+      "say": "正解は2番。3か所で働く人は最少4人。飲食店とコンビニだけの人は最多18人です。",
       "transform_codes": [
         "label",
         "format"
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "働いている人は52人で、延べ人数は48たす、34たす、26は、108人。全員が二つまでなら延べ104人までなので、三つで働く人は最低4人必要となります。また学習塾で働かない人は52ひく、34は、18人なので、飲食店とコンビニだけの人数は最大18人。",
+      "say": "2番は、空欄アが4人、イが18人でした。条件は、全員60人のうち8人が働いていません。働く人は52人です。店ごとの48人、34人、26人を足すと108人です。この数え方では、同じ人も職場ごとに数えます。全員が2か所以下なら、52かける2で104人分までです。超えた4人分には、3か所目で働く人が最低4人必要です。次に、塾で働かない人は52人から34人を引いて18人です。飲食店とコンビニだけの人は18人を超えません。実際、3か所が4人、飲食店と塾が26人、飲食店とコンビニが18人、塾とコンビニが4人なら、両方の限界に届きます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。延べ108人を52人の二つ以下の勤務先で賄うことはできず、三つ勤務0人は不可能。",
+      "say": "1番は、3か所が0人で、飲食店とコンビニだけが26人でした。3か所が0人では、108人分の勤務先を埋められません。",
       "transform_codes": [
         "label",
         "format"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。三つ勤務を4人にできるため、8人は最少ではありません。",
+      "say": "3番は、3か所が8人で、飲食店とコンビニだけが14人でした。3か所を4人にし、残りを2か所ずつに分けられるので、8人が最少にはなりません。",
       "transform_codes": [
         "label",
         "format"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。三つ勤務14人は最少ではなく、飲食店とコンビニだけの人数も18人まで可能。",
+      "say": "4番は、3か所が14人で、飲食店とコンビニだけが12人でした。塾で働かない18人全員を、飲食店とコンビニの両方に割り当てられます。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。三つ勤務22人は最少ではなく、二つだけの人数4人も最大ではありません。",
+      "say": "5番は、3か所が22人で、飲食店とコンビニだけが4人でした。限界に届く割り振りがあるので、22人も4人も求める値ではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "いずれも条件を満たす割当を作れる。",
+      "say": "人数の下限や上限を出したら、その値を実際につくれる割り振りも確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア：０、イ：26",
-      "error_span": "ア：０、イ：26",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -218,7 +218,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア：８、イ：14",
-      "error_span": "ア：８、イ：14",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -226,7 +226,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア：14、イ：12",
-      "error_span": "ア：14、イ：12",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -234,7 +234,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア：22、イ：４",
-      "error_span": "ア：22、イ：４",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -254,6 +254,39 @@
       "literal": "+",
       "meaning": "式・単位・順序などの記号",
       "reading": "たす、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "掛け持ちする人数の限界",
+      "rows": [
+        [
+          "働く実人数",
+          "60 − 8 ＝ 52人"
+        ],
+        [
+          "勤務先ごとの合計",
+          "48 ＋ 34 ＋ 26 ＝ 108人分"
+        ],
+        [
+          "3か所勤務の下限",
+          "108 − 52 × 2 ＝ 4人"
+        ],
+        [
+          "塾で働かない人数",
+          "52 − 34 ＝ 18人"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "全体60人",
+        "働かない8人",
+        "飲食店48人",
+        "塾34人",
+        "コンビニ26人"
+      ]
     }
   ]
 }

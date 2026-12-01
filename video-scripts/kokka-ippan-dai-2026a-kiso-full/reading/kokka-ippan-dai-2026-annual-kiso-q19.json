@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。25メートル。",
+      "say": "正解は2番。点アールが進んだ距離は25メートルです。",
       "transform_codes": [
         "label",
         "format"
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "面積が5平方メートルになるには、両端のピーとアールが同じ端、中央のキューが反対側の端になければなりません。同じ距離に10分、15分、18分を要するので、速さの比は9対6対5です。アールが25メートル進んだとき、ピーは45メートル、キューは30メートル進みます。5メートルごとに折り返すので、ピーとアールは上端、キューは下端です。これより前には条件を満たしません。",
+      "say": "2番は、アールが25メートル進むと初めて最大面積になるという答えです。移動する線分は、どれも長さ5メートルです。左右のピーとアールが同じ端、中央のキューが反対側の端にあると、高さ5メートル、底辺2メートルの三角形になります。条件では、同じ距離にピーが10分、キューが15分、アールが18分です。速さは時間の逆の比なので、9対6対5です。アールが5メートル進む間にピーは9メートル、キューは6メートル進みます。端に着くには3点とも距離が5の倍数です。9、6、5を同時に5の倍数にする最初の正の回数は5回です。距離は45、30、25メートルです。45と25は5で割ると奇数、30は偶数です。左右は反対の端に着き、中央は出発側に戻るので、面積は最大です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "三点が同時に線分の端に達する距離を、速さの比と折り返しから絞ります。",
+      "say": "端に着く回数が奇数か偶数かを見れば、どちら側の端にいるかが分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "20m",
-      "error_span": "20m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -197,7 +197,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "30m",
-      "error_span": "30m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -205,7 +205,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "35m",
-      "error_span": "35m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -213,7 +213,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "40m",
-      "error_span": "40m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -311,6 +311,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "3点が端にそろう最初の距離",
+      "rows": [
+        [
+          "速さの比",
+          "9：6：5"
+        ],
+        [
+          "最初の到着距離",
+          "P 45 m・Q 30 m・R 25 m"
+        ],
+        [
+          "5 mごとの到着回数",
+          "P 9回・Q 6回・R 5回"
+        ],
+        [
+          "位置",
+          "P・Rは反対の端、Qは出発側"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "線分5 m",
+        "所要時間 P 10分・Q 15分・R 18分",
+        "最大面積5 m²"
+      ]
     }
   ]
 }

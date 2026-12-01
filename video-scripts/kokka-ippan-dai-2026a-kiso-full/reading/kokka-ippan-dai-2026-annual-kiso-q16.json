@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーは、荷物を持っていないときがあったです。",
+      "say": "正解は3番。ビーは荷物をひとつも持っていないときがありました。",
       "transform_codes": [
         "label",
         "format"
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "同じ地点で受取りと手渡しを兼ねないこと、所持数が3個以下であること、シーと他の二人の受渡しが各1回だけであることを合わせて追う。成立する受渡しでは、二つ目の地点でビーが2個を渡した直後に0個になります。",
+      "say": "3番は、ビーの荷物が0個になるという話でした。各人は最初と最後に2個ずつ持ち、途中で持てるのは3個までです。最初の地点ではエーからシーへ1個渡すと、エー1個、ビー2個、シー3個です。ビーが次に2個渡すには、3個に達したシーでなくエーに渡します。するとエー3個、ビー0個、シー3個です。最後はエーとシーからビーへ1個ずつ戻します。最初にエーがビーへ渡す場合は、残りの2地点でシーとエー、シーとビーの受渡しを各1回にしながら全員2個に戻せません。条件を満たすのは、ビーが途中で0個になる渡し方です。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーが受け取ったのはビーからの2個であり、シーからの1個ではありません。",
+      "say": "1番は、エーがシーから1個受け取るという話でした。2地点目でエーが2個受け取る相手はビーです。",
       "transform_codes": [
         "label",
         "format"
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。成立する受渡しには、エーの所持数が3個になる地点がある。",
+      "say": "2番は、エーが3個を持つときはなかったという話でした。1個に減ったエーがビーから2個受け取ると、3個になります。",
       "transform_codes": [
         "label",
         "format"
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーが渡す相手はエーだけであり、エーとシーの両方へ渡したわけではありません。",
+      "say": "4番は、ビーがエーとシーの両方に渡すという話でした。シーはすでに3個持っているので、ビーの2個を受け取るのはエーです。",
       "transform_codes": [
         "label",
         "format"
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。成立する受渡しでは、シーの所持数は1個にはならない。",
+      "say": "5番は、シーが1個だけ持つときがあったという話でした。シーは2個で出発し、1つ目で3個になり、最後に1個渡して2個に戻ります。",
       "transform_codes": [
         "label",
         "format"
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "最後の地点でビーが2個を受け取り、全員2個に戻る。",
+      "say": "荷物を追うときは、各人の残りと、受取りと手渡しを同時に行えない条件を照らします。",
       "transform_codes": [
         "format"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａは、Ｃから荷物を1個受け取った。",
-      "error_span": "Ａは、Ｃから荷物を1個受け取った。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａは、荷物を3個持っているときはなかった。",
-      "error_span": "Ａは、荷物を3個持っているときはなかった。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ｂは、ＡとＣの二人に荷物を渡した。",
-      "error_span": "Ｂは、ＡとＣの二人に荷物を渡した。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Ｃは、荷物を1個しか持っていないときがあった。",
-      "error_span": "Ｃは、荷物を1個しか持っていないときがあった。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -262,6 +262,31 @@
       "literal": "○",
       "meaning": "式・単位・順序などの記号",
       "reading": "まる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "地点ごとの所持数",
+      "rows": [
+        [
+          "出発",
+          "A 2個・B 2個・C 2個"
+        ],
+        [
+          "地点1",
+          "A 1個・B 2個・C 3個"
+        ],
+        [
+          "地点2",
+          "A 3個・B 0個・C 3個"
+        ],
+        [
+          "地点3",
+          "A 2個・B 2個・C 2個"
+        ]
+      ]
     }
   ]
 }

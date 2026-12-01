@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。カバンを持っている人は、帽子をかぶっているです。",
+      "say": "正解は1番。カバンを持つ人は、帽子をかぶっています。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "カバンを持つの次に、座っている、と、座っているの次に、帽子をかぶる、をつなげると、カバンを持つ人は帽子をかぶると分かります。",
+      "say": "1番は、カバンを持つ人は帽子をかぶるという話でした。カバンを持つ人は、条件により座っています。そして、座っている人は帽子をかぶっています。この2つを同じ向きにつなげると、カバンを持つ人は必ず帽子をかぶると分かります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。条件の逆であり、本を読む着席者が全員カバンを持つとは限らない。",
+      "say": "2番は、本を読んで座っている人はカバンを持つという話でした。条件で分かるのは、カバンを持つ人が本を読んで座っていることです。逆向きでは、例えば手ぶらで本を読んで座る人もあり得ます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。着席の次に、帽子の逆は使えないので、読書と帽子だけから着席は導けない。",
+      "say": "3番は、本を読んで帽子をかぶる人は座っているという話でした。立っている人が帽子をかぶって本を読むことも、条件では禁じていません。",
       "transform_codes": [
         "label",
         "format"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。眼鏡の次に、読書の裏であり、眼鏡がなくても読書する人はあり得る。",
+      "say": "4番は、眼鏡がない人は本を読まないという話でした。本を読むのに眼鏡が必要とは書いていません。眼鏡なしで読んでも条件を満たします。",
       "transform_codes": [
         "label",
         "format"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。眼鏡をかける人が座っているという条件はなく、そのような人の存在も保証されない。",
+      "say": "5番は、眼鏡をかける人の中に座っている人がいるという話でした。眼鏡の条件から分かるのは、その人が本を読んでいることまでです。座席にいるとは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "条件の矢印は一方向なので、本を読んでいることからカバンや眼鏡の有無を逆算することはできません。",
+      "say": "条件は書かれた向きにつなぎ、逆向きの主張には反例がないかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -204,15 +204,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "本を読んでおり、かつ、座っている人は、カバンを持っている。",
-      "error_span": "本を読んでおり、かつ、座っている人は、カバンを持っている。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "本を読んでおり、かつ、帽子をかぶっている人は、座っている。",
-      "error_span": "本を読んでおり、かつ、帽子をかぶっている人は、座っている。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -220,16 +220,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "眼鏡をかけていない人は、本を読んでいない。",
-      "error_span": "眼鏡をかけていない人は、本を読んでいない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "眼鏡をかけている人の中には、座っている人がいる。",
-      "error_span": "眼鏡をかけている人の中には、座っている人がいる。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -243,6 +243,28 @@
       "literal": "→",
       "meaning": "式・単位・順序などの記号",
       "reading": "の次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "カバンから帽子まで",
+      "rows": [
+        [
+          "出発点",
+          "カバンを持つ"
+        ],
+        [
+          "条件1",
+          "座っている"
+        ],
+        [
+          "条件2",
+          "帽子をかぶる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

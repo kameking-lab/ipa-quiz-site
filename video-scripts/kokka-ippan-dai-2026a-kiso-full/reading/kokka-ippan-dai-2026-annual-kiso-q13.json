@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。係長はともに木曜日に出席可能であったです。",
+      "say": "正解は4番。係長の2人とも、木曜日に出席できます。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "金曜は全員、月曜はエーだけで、人数が各曜日で異なることから水曜3人、火曜2人、木曜4人になります。出席日数はエー5日、ビー3日、イー4日、シーとディーが1日、2日のいずれか。課長はイーと1日の人、係長はビーと2日の人となります。",
+      "say": "4番は、係長2人とも木曜に出席できるという話でした。ビーは金曜まで3日続けて出られるので、水曜から金曜です。シーがビーと一緒に出られないのは月曜と火曜です。火曜はビーとシーが不在なので、最多でも3人です。月曜1人、水曜3人、金曜5人が決まっています。残る火曜は2人、木曜は4人です。全員金曜に出るので、各人の日数は1日から5日まで異なります。エーが5日、イーが4日、ビーが3日です。課長は4日と1日の組です。係長は3日のビーと、2日の人です。2日の人は金曜と木曜に出ます。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは5日出席できる部長となり、課長ではありません。",
+      "say": "1番は、エーが課長という話でした。5日出られるエーを課長にすると、相手は2日の人です。そうすると係長の1日差を作るには、係長ではないイーを入れる必要が出ます。エーが部長です。",
       "transform_codes": [
         "label",
         "format"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーは1日または2日で、1日とは確定しない。",
+      "say": "2番は、シーの出席可能日が1日という話でした。シーは金曜だけのことも、木曜と金曜の両方に出られることもあります。",
       "transform_codes": [
         "label",
         "format"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シーが2日ならディーとイーはいずれも課長となるため、確定しない。",
+      "say": "3番は、ディーとイーの役職が異なるという話でした。ディーが1日、イーが4日なら、2人とも課長です。",
       "transform_codes": [
         "label",
         "format"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。火曜2人、木曜4人となり、火曜4人ではありません。",
+      "say": "5番は、火曜の出席可能者が4人という話でした。ビーとシーが出られないので火曜は4人にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "どちらの配置でも係長の二人は木曜に出席できます。",
+      "say": "曜日ごとの人数を先に絞り、次に人ごとの日数と役職を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,15 +212,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "Ａは課長である。",
-      "error_span": "Ａは課長である。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ｃの出席可能な日数は1日であった。",
-      "error_span": "Ｃの出席可能な日数は1日であった。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -228,7 +228,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＤとＥは役職が異なる。",
-      "error_span": "ＤとＥは役職が異なる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -244,7 +244,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "火曜日に出席可能な人数は4人であった。",
-      "error_span": "火曜日に出席可能な人数は4人であった。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     }
@@ -292,6 +292,32 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "steps",
+      "title": "出席日数と係長",
+      "rows": [
+        [
+          "火曜と木曜の人数",
+          "火曜2人・木曜4人"
+        ],
+        [
+          "課長2人の出席日数",
+          "4日と1日"
+        ],
+        [
+          "係長2人の出席日数",
+          "3日と2日"
+        ],
+        [
+          "係長がそろう日",
+          "木曜・金曜"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
