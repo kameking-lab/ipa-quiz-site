@@ -1,0 +1,251 @@
+{
+  "question_id": "koku-toku-2026-june-kogaku-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku-kaito.pdf",
+    "attribution": "出典：日本無線協会 航空特殊無線技士 2026年6月 無線工学 問22（問題・正答）。解説と図の切出しは過去問AIによる学習用の改変。"
+  },
+  "original": {
+    "prompt": "図に示すATC トランスポンダにおいて、高度情報を送信できる状態に設定するときのファンクション・セレクタの切替つまみの位置はどれか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「ALT」の位置"
+      },
+      {
+        "label_official": "2",
+        "text": "「STBY」の位置"
+      },
+      {
+        "label_official": "3",
+        "text": "「ON」の位置"
+      },
+      {
+        "label_official": "4",
+        "text": "「TEST」の位置"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "高度情報を送信できるファンクションセレクタの位置はどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。トランスポンダの操作位置。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "トランスポンダの操作盤には、テスト、エーエルティー、オン、スタンバイ、オフの位置を持つ切替つまみがあります。モニタライト、アイデントボタン、コードセレクタも付いています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すエーティーシートランスポンダにおいて、高度情報を送信できる状態に設定するときのファンクション、セレクタの切替つまみの位置はどれか。次のうちから選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーエルティーの位置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。スタンバイの位置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オンの位置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。テストの位置。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高度情報を送信できるファンクションセレクタの位置はどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、エーエルティーの位置です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エーエルティーの位置では、高度情報を含む応答を送ることができます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。エスティービーワイは待機状態であり、通常の質問信号に対して高度情報を送信する運用位置ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。オーエヌではトランスポンダの通常応答は行えるが、高度情報を送信する設定として図が求める位置はエーエルティーである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。ティーイーエスティーは装置の試験に用いる位置であり、高度情報を運用送信する位置ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "高度情報を含む応答を送るには、高度の送信を選ぶ位置に合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "「ALT」の位置",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「STBY」の位置",
+      "error_span": "「STBY」の位置",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「ON」の位置",
+      "error_span": "「ON」の位置",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「TEST」の位置",
+      "error_span": "「TEST」の位置",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ATC",
+      "meaning": "原文の記号または識別子",
+      "reading": "エーティーシー"
+    },
+    {
+      "literal": "STBY",
+      "meaning": "原文の記号または識別子",
+      "reading": "エスティービーワイ"
+    },
+    {
+      "literal": "ON",
+      "meaning": "原文の記号または識別子",
+      "reading": "オーエヌ"
+    },
+    {
+      "literal": "ALT",
+      "meaning": "原文の記号または識別子",
+      "reading": "エーエルティー"
+    },
+    {
+      "literal": "TEST",
+      "meaning": "原文の記号または識別子",
+      "reading": "ティーイーエスティー"
+    }
+  ]
+}

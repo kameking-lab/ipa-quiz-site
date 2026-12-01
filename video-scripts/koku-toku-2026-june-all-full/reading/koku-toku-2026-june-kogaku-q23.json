@@ -1,0 +1,257 @@
+{
+  "question_id": "koku-toku-2026-june-kogaku-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-06/koku-toku-kogaku-kaito.pdf",
+    "attribution": "出典：日本無線協会 航空特殊無線技士 2026年6月 無線工学 問23（問題・正答）。解説と図の切出しは過去問AIによる学習用の改変。"
+  },
+  "original": {
+    "prompt": "図に示すAM(A3E)用スーパヘテロダイン受信機の構成には誤った部分がある。これを正すにはどうすればよいか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(A)と(C)を入れ替える。"
+      },
+      {
+        "label_official": "2",
+        "text": "(B)と(D)を入れ替える。"
+      },
+      {
+        "label_official": "3",
+        "text": "(C)と(D)を入れ替える。"
+      },
+      {
+        "label_official": "4",
+        "text": "(D)と(E)を入れ替える。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "エーエム受信機の構成を正すため入れ替える回路の組合せはどれですか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。受信機の回路構成。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "アンテナから、高周波増幅器エー、周波数混合器ビー、検波器ディー、中間周波増幅器イー、低周波増幅器エフ、スピーカの順につながっています。局部発振器シーは混合器ビーにつながります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アンテナからスピーカまでの振幅変調用、型式エー3イーのスーパヘテロダイン受信機の構成には誤った部分がある。説明した回路の配置を正すにはどうすればよいか。次のうちから選べ。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、と、シー、を入れ替える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー、と、ディー、を入れ替える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー、と、ディー、を入れ替える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディー、と、イー、を入れ替える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーエム受信機の構成を正すため入れ替える回路の組合せはどれですか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、ディー、と、イー、を入れ替えるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "混合器の後で、先に中間周波増幅器を通して信号を増幅し、その後に検波して低周波信号を取り出します。並びが逆になっている検波器ディーと中間周波増幅器イーを入れ替えます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。高周波増幅器、エー、はアンテナ入力側、局部発振器、シー、は混合器に局部発振信号を供給する位置にあり、この二つを入れ替えると正しい構成にならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。混合器、ビー、は受信信号と局部発振信号から中間周波信号を得る段であり、検波器、ディー、と入れ替えても、中間周波増幅より前に検波器が置かれる誤りは解消しない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。局部発振器、シー、は混合器へ接続される必要があり、検波器、ディー、との入替えでは正しい周波数変換部を構成できない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "信号は周波数の混合、中間周波の増幅、検波の順に流れます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(A)と(C)を入れ替える。",
+      "error_span": "(A)と(C)を入れ替える。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(B)と(D)を入れ替える。",
+      "error_span": "(B)と(D)を入れ替える。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(C)と(D)を入れ替える。",
+      "error_span": "(C)と(D)を入れ替える。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "(D)と(E)を入れ替える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "原文の記号または識別子",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の記号または識別子",
+      "reading": "シー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の記号または識別子",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "原文の記号または識別子",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "原文の記号または識別子",
+      "reading": "イー"
+    }
+  ]
+}
