@@ -111,7 +111,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。要旨変更補正に該当するためです。",
+      "say": "正解はア。特殊な書体から標準文字への補正は、商標の要旨を変える補正です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "特殊書体から標準文字への変更は商標の要旨を変更するため、認められない。",
+      "say": "アは、要旨変更補正に当たるという理由です。特殊な書体を使った事例のエービーシーでは、見た目も出願した商標の特徴です。標準文字欄を加えて、特定の書体にこだわらない標準文字として扱うと、出願の中心となる商標が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。同じエー、ビー、シーという文字列でも、出願した商標の表現の変更がないとはいえない。",
+      "say": "イは、要旨を変えない補正だとしています。同じ文字列でも、特殊な書体での表示から標準文字にすると、審査を求める商標の表現が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。欠陥のある書式を補正命令で整える場合ではなく、商標自体の要旨変更が問題。",
+      "say": "ウは、補正命令の対象になるという理由です。手続の不備を直すよう求められた場面ではなく、商標そのものを変えたい場面です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問7で不適切と判断する理由は要旨変更補正に当たるため。",
+      "say": "出願後に直せる手続上の記載と、審査する商標そのものを変更する補正は、別に扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "choice_label": "ア",
       "verdict": "correct",
       "judgement_span": "要旨変更補正に該当するため",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -216,6 +216,28 @@
     {
       "claim": "商標法16条の2",
       "source": "https://laws.e-gov.go.jp/law/334AC0000000127"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "何を補正するかで判断",
+      "rows": [
+        [
+          "書式上の不備",
+          "補正命令で直す場合がある"
+        ],
+        [
+          "特殊な書体のABCを標準文字へ",
+          "審査する商標を変える要旨変更"
+        ],
+        [
+          "要旨変更補正",
+          "適法な補正として認められない"
+        ]
+      ],
+      "caption": "文字列よりも出願時に示した商標の表現を見る"
     }
   ]
 }

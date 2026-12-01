@@ -111,7 +111,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。契約や就業規則に予め職務著作の対価に関する規定を定めておくことです。",
+      "say": "正解はイ。職務著作になる条件に、会社が支払う対価を前もって決めることは含まれません。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "職務著作の成立に対価規定は要求されない。職務発明の利益付与に関する制度と区別する。",
+      "say": "イは、職務著作の対価を契約や就業規則にあらかじめ書くことを条件としています。ここで決めるのは、作品を作った人と会社のうち、誰が法律上の著作者になるかです。対価について前もって規定を置くことは、その判定には使いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アについて。職務上の作成は成立要件の一つ。私的に作成した作品まで法人著作になるわけではありません。",
+      "say": "アは、会社の業務に従事する人が仕事として作るという条件です。私生活で趣味として作った作品は、この条件を満たしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウについて。非プログラム著作物では法人等の著作名義での公表が要件となります。",
+      "say": "ウは、公表する場合に会社などの著作名義を使うという条件です。問題が対象とするプログラム以外の作品では、この条件も確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エについて。作成時の契約や勤務規則等に著作者について別段の定めがあれば、その定めを考慮する。",
+      "say": "エは、作成した時点で別の取り決めがないことです。たとえば、作った社員を著作者とする規則があれば、その取り決めに従います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "プログラム以外の職務著作では、法人等の発意、業務従事者による職務上の作成、法人等の著作名義による公表、別段の定めがないことが問題になる。",
+      "say": "プログラム以外では、会社側が企画し、働く人が仕事として作り、公表するなら会社名を使い、作成時に著作者について別の取り決めがないことを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,14 +174,14 @@
       "verdict": "incorrect",
       "judgement_span": "法人等の業務に従事する者が職務上作成すること",
       "error_span": "法人等の業務に従事する者が職務上作成すること",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "契約や就業規則に予め職務著作の対価に関する規定を定めておくこと",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -206,6 +206,28 @@
     {
       "claim": "著作権法15条1項",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "プログラム以外の職務著作",
+      "rows": [
+        [
+          "企画と制作",
+          "会社の発意で、業務従事者が職務上作成"
+        ],
+        [
+          "公表名義",
+          "会社などの名義"
+        ],
+        [
+          "作成時の約束",
+          "著作者に関する別段の定めがない"
+        ]
+      ],
+      "caption": "対価を決める規定は成立要件に含まれない"
     }
   ]
 }
