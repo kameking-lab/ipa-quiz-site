@@ -1,0 +1,215 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "ISDN基本ユーザ・網インタフェースにおける二つのBチャネルを利用したTAの独自機能のうち、通話中に新たな着信があった場合、(ウ)などにより通話中の相手を保留して新たな着信に応答できる機能は、一般に、疑似キャッチホンといわれる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "フッキング"
+      },
+      {
+        "label_official": "2",
+        "text": "極性反転"
+      },
+      {
+        "label_official": "3",
+        "text": "特番ダイヤル"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "通話中の相手を保留して、新たな着信に応じる操作は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "35.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。通話中に別の着信を受ける操作。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "35.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイエスディーエヌ基本ユーザ、網インタフェースにおける二つのビーチャネルを利用したティーエーの独自機能のうち、通話中に新たな着信があった場合、空欄ウなどにより通話中の相手を保留して新たな着信に応答できる機能は、一般に、疑似キャッチホンといわれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "35.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。フッキング。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "35.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。極性反転。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "35.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。特番ダイヤル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "35.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "通話中の相手を保留して、新たな着信に応じる操作は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "35.07",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番です。「フッキング」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "35.08",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「フッキング」という内容でした。電話機のフックを短く操作すると、端末アダプタが通常の切断とは区別して信号を受け取ります。通話中の相手を保留にし、別の着信への応答に切り替えます。この操作はフッキングです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "35.09",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "端末アダプタが短いフック操作を検出して通話を切り替えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "フッキング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "35.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "極性反転",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "35.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "特番ダイヤル",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "35.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "35.08",
+        "35.09"
+      ],
+      "kind": "timeline",
+      "title": "通話中に別の着信を受ける操作",
+      "rows": [
+        [
+          "通話中に別の着信",
+          "フックを短く操作"
+        ],
+        [
+          "切替え",
+          "元の相手を保留"
+        ],
+        [
+          "新たな着信",
+          "応答"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ISDN",
+      "meaning": "記号、単位または略称",
+      "reading": "アイエスディーエヌ"
+    },
+    {
+      "literal": "TA",
+      "meaning": "記号、単位または略称",
+      "reading": "ティーエー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    }
+  ]
+}

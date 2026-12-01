@@ -1,0 +1,314 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "図4に示す論理回路において、Mの論理素子が(ウ)であるとき、入力a及びbと出力cとの関係は、図5で示される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ANDゲートの図"
+      },
+      {
+        "label_official": "2",
+        "text": "NANDゲートの図"
+      },
+      {
+        "label_official": "3",
+        "text": "ORゲートの図"
+      },
+      {
+        "label_official": "4",
+        "text": "NORゲートの図"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "指定の出力になるのは、エムがどの論理素子のときですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。論理素子と入出力波形。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図4に示す論理回路において、エムの論理素子が空欄ウであるとき、入力エー及びビーと出力シーとの関係は、図5で示される。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上段のノアは、入力エーと反転したビーを受け取ります。下段のアンドは、反転したエーと反転したビーを受け取ります。上下の結果をエムに入れ、出力シーを取ります。波形は8区間です。エーは0、0、1、1、0、0、1、1。ビーは0、1、0、1、0、1、0、1。シーは0、0、1、1、0、0、1、1です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アンド。両方1のときだけ出力は1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ナンド。両方1のときだけ出力は0。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。オア。片方でも1なら出力は1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ノア。両方0のときだけ出力は1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の出力になるのは、エムがどの論理素子のときですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "12.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。「両方0のときだけ1を出すノア」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「両方0のときだけ1を出すノア」という内容でした。上側が1になるのは、エーが0でビーが1のときです。下側が1になるのは、エーが0でビーも0のときです。エーが0なら、必ず片方が1になります。エーが1なら両方とも0です。両方0のときだけ1にするノアを使うと、出力はエーと同じになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "12.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「両方1のときだけ出力1になるアンド」という内容でした。上下の入力が同時に1になる組合せがなく、常に0になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "12.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「一方でも1なら出力1になるオア」という内容でした。エーが0のときに出力1となり、求める波形と反対です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "12.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "エーが1の区間で上下がともに0になることを使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ANDゲートの図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "NANDゲートの図",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "12.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ORゲートの図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "NORゲートの図",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "12.11",
+        "12.12",
+        "12.13",
+        "12.14"
+      ],
+      "kind": "table",
+      "title": "論理素子と入出力波形",
+      "rows": [
+        [
+          "Aが0",
+          "上下の片方が1"
+        ],
+        [
+          "Aが1",
+          "上下が両方0"
+        ],
+        [
+          "M",
+          "NORで両方0のとき1"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "記号、単位または略称",
+      "reading": "エム"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/q12-1.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ]
+}

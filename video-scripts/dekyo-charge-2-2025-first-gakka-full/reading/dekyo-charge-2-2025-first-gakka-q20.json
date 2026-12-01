@@ -1,0 +1,202 @@
+{
+  "question_id": "dekyo-charge-2-2025-first-gakka-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683648b93cd2e.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2493/files2493683649aeee990.pdf"
+  },
+  "original": {
+    "prompt": "デジタル伝送に用いられる伝送路符号には、伝送路の帯域を変えずに情報の伝送速度を上げることを目的とした(ウ)符号がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ハミング"
+      },
+      {
+        "label_official": "2",
+        "text": "多値"
+      },
+      {
+        "label_official": "3",
+        "text": "CRC"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "帯域を変えずに情報速度を上げるための符号は何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。伝送路符号と情報速度。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "デジタル伝送に用いられる伝送路符号には、伝送路の帯域を変えずに情報の伝送速度を上げることを目的とした空欄ウ符号がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "20.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ハミング。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "20.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。多値。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "20.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シーアールシー。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "20.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "帯域を変えずに情報速度を上げるための符号は何ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "20.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番です。「多値」という内容です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "20.08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「多値」という内容でした。信号の状態が2つなら、1回で0か1を伝えられます。例えば状態を4つにすると、1回の信号で2ビットの組合せを区別できます。このように、1つの信号で表す情報を増やすのが多値符号です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "20.09",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "信号の種類を増やし、1回で運べる情報を増やします。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ハミング",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "20.08"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "多値",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "20.08"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "CRC",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "20.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "20.08",
+        "20.09"
+      ],
+      "kind": "compare",
+      "title": "伝送路符号と情報速度",
+      "rows": [
+        [
+          "2値",
+          "1信号で1ビット"
+        ],
+        [
+          "4値",
+          "1信号で2ビット"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CRC",
+      "meaning": "記号、単位または略称",
+      "reading": "シーアールシー"
+    }
+  ]
+}
