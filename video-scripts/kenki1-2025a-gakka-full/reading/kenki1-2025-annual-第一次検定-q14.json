@@ -1,0 +1,276 @@
+{
+  "question_id": "kenki1-2025-annual-第一次検定-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/①１級第一次検定（択一式）試験問題.pdf#page=6",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2025/06/⑰１級第一次検定（択一式）正解.pdf"
+  },
+  "original": {
+    "prompt": "施工計画に関する記述として次のうち、適切でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "施工速度は、標準的な作業条件、環境状態における機械の1時間当たり施工量に作業効率を乗じて求める。"
+      },
+      {
+        "label_official": "2",
+        "text": "実行予算は、費用面から施工計画を裏付けるもので、最終利益の目標値（目標利益）を設定したうえで、これに工事請負金額を加えた金額とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "工事の完成のための所要作業日数は、全工事量を1日当たり平均施工量で除した日数で、工期から休日や休止日等を除く作業可能日数以下とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "建設機械の最大施工速度は、好条件下において期待できる1時間当たりの最大施工量で、建設機械メーカから示される公称能力がこれに相当する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "施工計画について、適切でないものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。施工計画。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "施工計画に関する記述として次のうち、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。施工速度は、標準的な作業条件、環境状態における機械の1時間当たり施工量に作業効率を乗じて求める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。実行予算は、費用面から施工計画を裏付けるもので、最終利益の目標値、目標利益、を設定したうえで、これに工事請負金額を加えた金額とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。工事の完成のための所要作業日数は、全工事量を1日当たり平均施工量で除した日数で、工期から休日や休止日等を除く作業可能日数以下とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建設機械の最大施工速度は、好条件下において期待できる1時間当たりの最大施工量で、建設機械メーカから示される公称能力がこれに相当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "施工計画について、適切でないものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。実行予算は、費用面から施工計画を裏付けるもので、最終利益の目標値、目標利益、を設定したうえで、これに工事請負金額を加えた金額とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-basics",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "実行予算は原則として工事請負金額から目標利益を差し引いた額です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。実行予算は、費用面から施工計画を裏付けるもので、最終利益の目標値、目標利益、を設定したうえで、これに工事請負金額を加えた金額とします。実行予算は原則として工事請負金額から目標利益を差し引いた額です。加えるという演算が逆。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。施工速度は、標準的な作業条件、環境状態における機械の1時間当たり施工量に作業効率を乗じて求めます。標準能力に現場の作業効率を反映し、実施工速度を見積もる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。工事の完成のための所要作業日数は、全工事量を1日当たり平均施工量で除した日数で、工期から休日や休止日等を除く作業可能日数以下とします。必要な実作業日数が作業可能日数内に収まる機械・施工体制を選ぶ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。建設機械の最大施工速度は、好条件下において期待できる1時間当たりの最大施工量で、建設機械メーカから示される公称能力がこれに相当する。公称能力は好条件での最大能力であり、実施工では効率等を考慮する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実行予算は原則として工事請負金額から目標利益を差し引いた額です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "施工速度は、標準的な作業条件、環境状態における機械の1時間当たり施工量に作業効率を乗じて求める",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "実行予算は、費用面から施工計画を裏付けるもので、最終利益の目標値（目標利益）を設定したうえで、これに工事請負金額を加えた金額とする",
+      "error_span": "実行予算は、費用面から施工計画を裏付けるもので、最終利益の目標値（目標利益）を設定したうえで、これに工事請負金額を加えた金額とする",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "工事の完成のための所要作業日数は、全工事量を1日当たり平均施工量で除した日数で、工期から休日や休止日等を除く作業可能日数以下とする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "建設機械の最大施工速度は、好条件下において期待できる1時間当たりの最大施工量で、建設機械メーカから示される公称能力がこれに相当する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-2",
+      "kind": "compare",
+      "title": "施工計画",
+      "rows": [
+        [
+          "1番の着目点",
+          "標準能力に現場の作業効率を反映し、実施工速度を見積もる"
+        ],
+        [
+          "2番の着目点",
+          "実行予算は原則として工事請負金額から目標利益を差し引いた額である"
+        ],
+        [
+          "3番の着目点",
+          "必要な実作業日数が作業可能日数内に収まる機械・施工体制を選ぶ"
+        ],
+        [
+          "4番の着目点",
+          "公称能力は好条件での最大能力であり、実施工では効率等を考慮する"
+        ]
+      ],
+      "progressive": false,
+      "caption": "1番の着目点の確認"
+    }
+  ]
+}
