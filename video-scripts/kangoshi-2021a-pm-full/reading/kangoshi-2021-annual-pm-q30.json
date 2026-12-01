@@ -1,0 +1,263 @@
+{
+  "question_id": "kangoshi-2021-annual-pm-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-05c_01.pdf#page=15",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-05seitou.pdf#page=1",
+    "law_reference_date": "2022-02-13"
+  },
+  "original": {
+    "prompt": "診療報酬制度について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "診療報酬の点数は3年に1回改定される。"
+      },
+      {
+        "label_official": "2",
+        "text": "診療報酬は都道府県が医療機関に支払う。"
+      },
+      {
+        "label_official": "3",
+        "text": "医療機関への支払いは出来高払いのみである。"
+      },
+      {
+        "label_official": "4",
+        "text": "厚生労働大臣の指定を受けた医療機関で利用できる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "診療報酬制度について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。診療報酬制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "診療報酬制度について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。診療報酬の点数は3年に1回改定される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。診療報酬は都道府県が医療機関に支払う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。医療機関への支払いは出来高払いのみである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。厚生労働大臣の指定を受けた医療機関で利用できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "診療報酬制度について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、厚生労働大臣の指定を受けた医療機関で利用できる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「厚生労働大臣の指定を受けた医療機関で利用できる」という内容でした。保険診療を担当する医療機関は厚生労働大臣の指定を受けます。診療報酬の仕組みと対応させます。診療報酬本体の改定周期は原則2年で、3年ではありません。都道府県がすべての診療報酬を医療機関へ支払う仕組みではありません。出来高払いだけでなく包括払いもあり、「のみ」が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「診療報酬の点数は3年に1回改定される」という内容でした。診療報酬本体の改定周期は原則2年で、3年ではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「診療報酬は都道府県が医療機関に支払う」という内容でした。都道府県がすべての診療報酬を医療機関へ支払う仕組みではありません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「医療機関への支払いは出来高払いのみである」という内容でした。出来高払いだけでなく包括払いもあり、「のみ」が誤りです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "厚生労働大臣の指定を受けた医療機関で利用できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "診療報酬の点数は3年に1回改定される。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "診療報酬は都道府県が医療機関に支払う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "医療機関への支払いは出来高払いのみである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "診療報酬制度",
+      "rows": [
+        [
+          "厚生労働大臣の指定を受けた医療機関で利用できる",
+          "保険診療を担当する医療機関は厚生労働大臣の指定を受けます"
+        ],
+        [
+          "診療報酬の点数は3年に1回改定される",
+          "診療報酬本体の改定周期は原則2年で、3年ではありません"
+        ],
+        [
+          "診療報酬は都道府県が医療機関に支払う",
+          "都道府県がすべての診療報酬を医療機関へ支払う仕組みではありません"
+        ],
+        [
+          "医療機関への支払いは出来高払いのみである",
+          "出来高払いだけでなく包括払いもあり、「のみ」が誤りです"
+        ]
+      ]
+    }
+  ]
+}

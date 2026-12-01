@@ -1,0 +1,125 @@
+{
+  "question_id": "kangoshi-2021-annual-pm-q90",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-05c_01.pdf#page=33",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-05seitou.pdf#page=2"
+  },
+  "original": {
+    "prompt": "出生体重3,100 g の新生児。日齢3の体重は3,000 g である。このときの体重減少率を求めよ。ただし、小数点以下第2位を四捨五入すること。\n解答：①．②％",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "3.2"
+  },
+  "ask": {
+    "text": "出生体重3,100 g の新生児。日齢3の体重は3,000 g である。このときの体重減少率を求めよ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問90。新生児。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "出生体重3100グラム の新生児。日齢3の体重は3000グラム である。このときの体重減少率を求めよ。ただし、小数点以下第2位を四捨五入すること。解答、番号1、．番号2、パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出生体重3100グラム の新生児。日齢3の体重は3000グラム である。このときの体重減少率を求めよ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は3.2パーセントです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3.2"
+    },
+    {
+      "id": "reason-value",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。3100グラム。3000グラム。減少量は3100ひく3000イコール100グラムです。出生体重を分母として100わる3100かける100イコール3.2258、パーセントとなり、小数点以下第2位を四捨五入すると3.2パーセントです。公式正答値「32」は、番号1、イコール3、番号2、イコール2という記入欄の値を表します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3.2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3.2",
+      "verdict": "correct",
+      "judgement_span": "3.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-value"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-value"
+      ],
+      "kind": "calc",
+      "title": "新生児",
+      "rows": [
+        [
+          "手順1",
+          "3,100－3,000＝100g"
+        ],
+        [
+          "手順2",
+          "100÷3,100×100＝3.2258"
+        ],
+        [
+          "手順3",
+          "公式正答値「32」は、①＝3、②＝2という記入欄の値を表します"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "3,100 g"
+        },
+        {
+          "label": "条件2",
+          "value": "3,000 g"
+        }
+      ]
+    }
+  ]
+}
