@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。気泡膜は、丸目の形でスポンジ状のようなものがよいです。",
+      "say": "正解は、ハ。気泡膜は、丸目の形でスポンジ状のようなものがよいです。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この設問の良い内相では、気泡の膜が薄く伸び、気泡には方向性が出ます。まるいスポンジ状を良いとする説明が適切ではありません。",
+      "say": "ハの「丸いスポンジ状の気泡膜がよい」が不適切です。内相はパンの切り口の中身です。この設問で評価する膜は、薄く伸びて方向がそろっています。丸い形より、楕円や縦長の形が目安です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -128,7 +128,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "気泡は、形、膜の厚さ、分布のそろい方で見ます。",
+      "say": "内相では、気泡の大きさと並び方に加えて、膜の伸び方を見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -138,7 +138,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "気泡膜は、薄く伸展していること。",
-      "error_span": "気泡膜は、薄く伸展していること。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -146,7 +146,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "角形食パンでは、気泡の大きさが細かく、均一に分散していること。",
-      "error_span": "角形食パンでは、気泡の大きさが細かく、均一に分散していること。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -155,16 +155,34 @@
       "verdict": "correct",
       "judgement_span": "気泡膜は、丸目の形でスポンジ状のようなものがよい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "気泡膜は、すべて方向性をもっており、楕円又は縦長の形がよい。",
-      "error_span": "気泡膜は、すべて方向性をもっており、楕円又は縦長の形がよい。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "パンの気泡膜",
+      "rows": [
+        [
+          "評価する形",
+          "薄く伸びた楕円・縦長"
+        ],
+        [
+          "設問で不適切な特徴",
+          "丸いスポンジ状"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

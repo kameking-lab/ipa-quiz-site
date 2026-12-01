@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "焼く前の生地では、グルテンの網目が形を支えます。加熱するとでん粉が水を吸って糊化し、焼いたパンの骨格を作る働きを担います。",
+      "say": "「焼成後は糊化したでん粉が骨格を作る」が正しいです。焼く前は、グルテンというたんぱく質の網が形を支えます。加熱するとでん粉が水を吸って膨らみ、焼いたパンの形を支えます。これをでん粉の糊化と呼びます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "焼成を境に、パンの構造を支える材料の役割が変わります。",
+      "say": "焼く前はグルテンの網が支え、焼くと水を吸ったでん粉が骨格を作ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,15 +107,15 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "生地段階ではグルテンが骨格を形成しているが、焼成の工程を経て、糊化したでん粉が骨格を形成する。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "生地段階ではグルテンが骨格を形成しているが、焼成の工程を経て、糊化したでん粉が骨格を形成する。",
-      "error_span": "誤り",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "パンの骨格を支えるもの",
+      "rows": [
+        [
+          "焼く前",
+          "グルテンの網"
+        ],
+        [
+          "焼成後",
+          "糊化したでん粉"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

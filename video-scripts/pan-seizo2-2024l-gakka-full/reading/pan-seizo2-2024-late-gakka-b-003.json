@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ロゼッタは、エジプトの代表的な小型のソフトロールである。",
+      "say": "正解は、ニ。ロゼッタは、エジプトの代表的な小型のソフトロールである。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ロゼッタはイタリアの小型パンです。エジプトを代表するソフトロールとしている点が適切ではありません。",
+      "say": "ニの「ロゼッタはエジプトの小型パン」が不適切です。ロゼッタはイタリアの小型パンです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "プンパーニッケルはライ麦を使う色の濃いパンです。",
+      "say": "ロは「プンパーニッケルはライ麦の黒っぽいパン」です。ライ麦を使った色の濃いパンなので、この説明は当てはまります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "パネトーネはバターやドライフルーツ類を使う、リッチな配合のパンです。",
+      "say": "ハは「パネトーネにバターやドライフルーツを使う」です。バターなどを使う、材料の豊かな菓子パンです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "地域の名前と、パンを特徴づける配合や形を組み合わせて覚えます。",
+      "say": "ロゼッタはイタリアの小型パンとして覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "デンマークでは、デニッシュペストリーのことを、ヴィエナブロートという。",
-      "error_span": "デンマークでは、デニッシュペストリーのことを、ヴィエナブロートという。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -159,16 +159,16 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "プンパーニッケルは、ライ麦粉で作られた黒っぽいパンである。",
-      "error_span": "プンパーニッケルは、ライ麦粉で作られた黒っぽいパンである。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "パネトーネは、バターやドライフルーツ類を用いたリッチな菓子パンである。",
-      "error_span": "パネトーネは、バターやドライフルーツ類を用いたリッチな菓子パンである。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -178,6 +178,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "パンの名前と特徴",
+      "rows": [
+        [
+          "ロゼッタ",
+          "イタリアの小型パン"
+        ],
+        [
+          "プンパーニッケル",
+          "色の濃いライ麦パン"
+        ],
+        [
+          "パネトーネ",
+          "バターやドライフルーツの入った菓子パン"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

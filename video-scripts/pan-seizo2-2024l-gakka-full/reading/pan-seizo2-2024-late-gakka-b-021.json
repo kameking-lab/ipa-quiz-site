@@ -119,7 +119,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ダブリューダブリュー。アメリカ産ウェスタンホワイトです。",
+      "say": "正解は、イ。ダブリューダブリュー。アメリカ産ウェスタンホワイトです。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ウェスタンホワイトは軟質で、強力粉の原料に用いる小麦として一般的ではありません。",
+      "say": "イは「ウェスタン・ホワイト」です。強力粉はたんぱく質の多い小麦粉です。ウェスタン・ホワイトは軟質小麦で、強力粉の原料としては一般的ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ダークノーザンスプリングは硬質の春まき小麦で、強力粉の原料に使われます。",
+      "say": "ロは「ダーク・ノーザン・スプリング」です。春にまく硬質小麦で、強力粉に使われます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "カナダ産ウェスタンレッドスプリングの一号も、製パンに使われる硬質小麦です。",
+      "say": "ハは「カナダ産のウェスタン・レッド・スプリング1号」です。製パンに向く硬質小麦です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ハードレッドウィンターは、アメリカ産の硬質冬小麦です。",
+      "say": "ニは「ハード・レッド・ウィンター」です。名前のハードが示すとおり、アメリカ産の硬質冬小麦です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -161,7 +161,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "強力粉には、一般にたんぱく質の多い硬質小麦を用います。",
+      "say": "強力粉に用いる銘柄は、小麦が硬質か軟質かで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,31 +172,31 @@
       "verdict": "correct",
       "judgement_span": "WW（アメリカ産ウェスタン・ホワイト）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "DNS（アメリカ産ダーク・ノーザン・スプリング）",
-      "error_span": "DNS（アメリカ産ダーク・ノーザン・スプリング）",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "1CW（カナダ産ウェスタン・レッド・スプリング No.1）",
-      "error_span": "1CW（カナダ産ウェスタン・レッド・スプリング No.1）",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "HRW（アメリカ産ハード・レッド・ウィンター）",
-      "error_span": "HRW（アメリカ産ハード・レッド・ウィンター）",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -236,6 +236,29 @@
     {
       "claim": "代表的な輸入小麦の銘柄と主な用途",
       "source": "https://www.maff.go.jp/j/seisan/boueki/mugi_zyukyuu/pdf/meguji23_1011.pdf#page=3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "小麦の銘柄と硬さ",
+      "rows": [
+        [
+          "軟質",
+          "WW"
+        ],
+        [
+          "硬質",
+          "DNS・1CW・HRW"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

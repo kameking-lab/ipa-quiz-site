@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。カルシウムです。",
+      "say": "正解は、ニ。カルシウムです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "炭素、水素、酸素は、人体の有機物を構成する主な元素です。カルシウムは人体に必要ですが、骨などの無機成分の主成分として挙げられます。",
+      "say": "ニは「カルシウム」です。有機物は、炭素を骨組みに持つ物質です。イの酸素、ロの炭素、ハの水素は人体の有機物の主な材料です。カルシウムは骨などの無機成分として多く見られます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -129,7 +129,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "人体に必要な元素と、有機物を組み立てる主な元素を分けて考えます。",
+      "say": "人体の有機物の主な材料と、骨などを作る無機成分を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -139,7 +139,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "酸素",
-      "error_span": "酸素",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -147,7 +147,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "炭素",
-      "error_span": "炭素",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -155,7 +155,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "水素",
-      "error_span": "水素",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -164,8 +164,26 @@
       "verdict": "correct",
       "judgement_span": "カルシウム",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "人体を作る元素",
+      "rows": [
+        [
+          "有機物の主な元素",
+          "炭素・水素・酸素"
+        ],
+        [
+          "骨などの無機成分",
+          "カルシウム"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

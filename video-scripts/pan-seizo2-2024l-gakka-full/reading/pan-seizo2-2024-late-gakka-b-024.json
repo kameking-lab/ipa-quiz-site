@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。消費者庁の食品添加物の表示においては、原則として、すべて表示することになっているが、増粘剤は、表示が免除されているです。",
+      "say": "正解は、ハ。消費者庁の食品添加物の表示においては、原則として、すべて表示することになっているが、増粘剤は、表示が免除されているです。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "食品表示基準では、増粘剤を用途として使う添加物は、原則として用途名と物質名を表示します。増粘剤だから表示が免除されるという記述が誤りです。",
+      "say": "ハの「増粘剤は表示が免除」が誤りです。増粘剤とは食品にとろみを付ける添加物です。食品表示基準では、原則として用途名と物質名を表示します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "商取引で使うはかりは、計量法に基づく定期検査の対象です。",
+      "say": "イは「商取引に使うはかりは定期検査を受ける」です。取引に使う重さを正しく量るため、計量法で検査が求められます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "パンの製造は、営業許可の区分では菓子製造業に含まれます。",
+      "say": "ロは「パン製造は菓子製造業の許可を取得する」です。パンの製造は、営業許可の区分では菓子製造業に含まれます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "食品リサイクル法は、食品廃棄物を減らし、食品循環資源の再生利用等を促す法律です。",
+      "say": "ニは「食品リサイクル法は廃棄を減らし、再利用を促す」です。食品の捨てる量を抑え、出たものを資源として生かすことが目的です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "増粘剤という用途の併記と、添加物の表示免除は別の扱いです。",
+      "say": "増粘剤は、食品表示で用途を示す添加物の1つです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,16 +161,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "製パン工場における商取引で使用するはかりは、計量法によって定期的に検査を受けることが義務付けられている。",
-      "error_span": "製パン工場における商取引で使用するはかりは、計量法によって定期的に検査を受けることが義務付けられている。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "パン製造を営む事業所は、食品衛生法関係法令における「菓子製造業」の許可を取得しなければならない。",
-      "error_span": "パン製造を営む事業所は、食品衛生法関係法令における「菓子製造業」の許可を取得しなければならない。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -178,15 +178,15 @@
       "verdict": "correct",
       "judgement_span": "消費者庁の食品添加物の表示においては、原則として、すべて表示することになっているが、増粘剤は、表示が免除されている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "食品リサイクル法は、食品廃棄物の発生抑制・減量化や食品循環資源の再生利用等を促進することを目的とするものである。",
-      "error_span": "食品リサイクル法は、食品廃棄物の発生抑制・減量化や食品循環資源の再生利用等を促進することを目的とするものである。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -206,6 +206,37 @@
     {
       "claim": "食品循環資源の再生利用等の促進に関する法律第一条の目的",
       "source": "https://laws.e-gov.go.jp/law/412AC0000000116"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "各制度が扱うもの",
+      "rows": [
+        [
+          "計量法",
+          "取引用に使うはかり"
+        ],
+        [
+          "菓子製造業の許可",
+          "パンを含む"
+        ],
+        [
+          "食品表示基準",
+          "増粘剤は原則表示"
+        ],
+        [
+          "食品リサイクル法",
+          "廃棄を抑え再利用を促す"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

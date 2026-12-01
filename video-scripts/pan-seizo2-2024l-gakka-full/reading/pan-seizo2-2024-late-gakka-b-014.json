@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。二百四十グラムです。",
+      "say": "正解は、ハ。二百四十グラムです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "型の容積四千八百ミリリットルを比容積の四で割ると、生地の総重量は千二百グラムです。これを五個に等分するので、一個は二百四十グラムになります。",
+      "say": "ハは「240グラム」です。条件は、型が4800ミリリットル、比容積が4、詰める生地が5個です。比容積は生地1グラム当たりの型の容積です。4800を4で割ると、生地全体は1200グラムです。1200を5で割ると、1個当たり240グラムになります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "型の容積からまず総重量を求め、それから詰める個数で割ります。",
+      "say": "型の容積から全体の重さを出し、最後に生地の個数で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "correct",
       "judgement_span": "240g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -181,6 +181,29 @@
       "literal": "g",
       "meaning": "質量の単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "生地1個の重さ",
+      "rows": [
+        [
+          "全体の重さ",
+          "4,800 mL ÷ 4 mL/g ＝ 1,200 g"
+        ],
+        [
+          "1個の重さ",
+          "1,200 g ÷ 5 ＝ 240 g"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "型 4,800 mL",
+        "型生地比容積 4 mL/g",
+        "生地 5個"
+      ]
     }
   ]
 }

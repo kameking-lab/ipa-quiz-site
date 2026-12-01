@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。塩をミキシングの後半に投入すると、ミキシング時間は長くなる。",
+      "say": "正解は、ロ。塩をミキシングの後半に投入すると、ミキシング時間は長くなる。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "塩はグルテンを引き締めるため、投入が後半なら、先に粉の吸水やグルテンの形成が進みます。混ぜる時間が長くなるという記述が不適切です。",
+      "say": "ロの「塩を後から入れると、混ぜる時間が長くなる」が不適切です。塩は生地の網を引き締めます。後から入れれば、それまでの間に粉への吸水や網の形成が進みます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "低速で混ぜる段階では、材料を均一に散らして水をなじませます。",
+      "say": "イは「低速で材料を均一にし、水和させる」です。水和は、粉に水をなじませることです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "縦型ミキサーのフックは、生地を引き伸ばしたり叩きつけたりして、グルテンの形成を助けます。",
+      "say": "ハは「縦型のフックでグルテンを形成する」です。グルテンは生地を支える網です。フックで引き伸ばし、叩き付けると網の形成が進みます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "塩を入れる時点で、ミキシング中の生地の状態は変わります。",
+      "say": "ミキシングでは、水がなじむ段階と生地の網が育つ段階を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,8 +151,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "低速ミキシングは、材料の均一分散化と水和を図っている。",
-      "error_span": "低速ミキシングは、材料の均一分散化と水和を図っている。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -160,14 +160,14 @@
       "verdict": "correct",
       "judgement_span": "塩をミキシングの後半に投入すると、ミキシング時間は長くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "竪型ミキサーの場合、フックで生地の引き伸ばしや叩きつけを行い、グルテン組織を形成する。",
-      "error_span": "竪型ミキサーの場合、フックで生地の引き伸ばしや叩きつけを行い、グルテン組織を形成する。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -175,9 +175,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "小麦粉のたんぱく質の量が多いと、ミキシング時間は長くなる。",
-      "error_span": "小麦粉のたんぱく質の量が多いと、ミキシング時間は長くなる。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "ミキシングで起きること",
+      "rows": [
+        [
+          "低速",
+          "材料を散らして水をなじませる"
+        ],
+        [
+          "フックで伸ばす",
+          "グルテンの網を作る"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

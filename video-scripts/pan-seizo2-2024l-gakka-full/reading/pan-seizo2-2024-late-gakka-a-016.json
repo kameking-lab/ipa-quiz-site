@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "型の側面を波形にすると、平らな場合より生地と接する面積が増え、熱を伝えやすくなります。",
+      "say": "「波形の側面で接触面積を増やし、熱を伝えやすくする」が正しいです。横幅が同じでも、波をたどる面は平らな面より広くなります。生地に触れる面が増えると、熱を渡しやすくなります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "同じ型でも、側面の形が伝熱に関わります。",
+      "say": "波形の型は、生地と広い面で触れて熱を届けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,15 +107,15 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "パン型の側面を波形にする目的の一つは、接触面積を広くして、効率良く伝熱を行うためである。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "パン型の側面を波形にする目的の一つは、接触面積を広くして、効率良く伝熱を行うためである。",
-      "error_span": "誤り",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "パン型の側面と熱",
+      "rows": [
+        [
+          "平らな面",
+          "接触面積が小さい"
+        ],
+        [
+          "波形の面",
+          "接触面積が大きい"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

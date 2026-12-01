@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。焼床が動かないので、固定窯ともいうです。",
+      "say": "正解は、ハ。焼床が動かないので、固定窯ともいうです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ピールオーブンは、パンを載せる焼床が移動しないため、固定窯とも呼ばれます。",
+      "say": "ハは「焼床が動かず固定窯とも呼ぶ」です。焼床は、生地を置いて焼く面です。ピールオーブンでは、その面を動かさずに生地を焼きます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ピールは生地などを窯に出し入れするための、柄のついたへらのことです。",
+      "say": "イは「ピールは展板」です。ピールは板そのものを指すのではなく、生地を窯に出し入れする柄付きのへらです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "菓子パンに用途が限られるという記述は誤りです。",
+      "say": "ニは「菓子パンだけを焼く窯」です。ピールオーブンの用途は菓子パンに限られません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "窯の分類では、焼床が固定されているかに着目します。",
+      "say": "ピールは出し入れの道具で、固定窯では焼床が動きません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピールオーブンのピールとは、展板のことである。",
       "error_span": "ピールオーブンのピールとは、展板のことである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "correct",
       "judgement_span": "焼床が動かないので、固定窯ともいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -178,6 +178,28 @@
       "error_span": "菓子パンの焼成のみで、食パンは焼成できない。",
       "reason_mode": "brief",
       "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "ピールオーブンの道具と床",
+      "rows": [
+        [
+          "ピール",
+          "出し入れする柄付きのへら"
+        ],
+        [
+          "焼床",
+          "固定された焼く面"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

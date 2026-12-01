@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "中種を多く使い、発酵時間も長いと、本ごねの前に生地の形成や熟成が進みます。そのため、本ごねを一律に長くするという説明は誤りです。",
+      "say": "「中種が多く、発酵時間が長いほど本ごねも長い」が誤りです。中種は、材料の一部を先に混ぜて発酵させた生地です。中種を多く使い、熟成が進んでいれば、本ごねで長く混ぜる必要は薄れます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "本ごねで必要な作業時間は、中種の状態を見て調整します。",
+      "say": "本ごねの時間は、先に発酵させた生地がどこまで育っているかで調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,7 +109,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "中種の比率が高く、中種発酵時間が長いほど、本捏ミキシング時間は長くなる。",
-      "error_span": "本捏ミキシング時間は長くなる",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -117,8 +117,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "中種の比率が高く、中種発酵時間が長いほど、本捏ミキシング時間は長くなる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -132,6 +132,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "timeline",
+      "title": "中種法で生地をこねる順番",
+      "rows": [
+        [
+          "前半",
+          "中種を作り先に発酵"
+        ],
+        [
+          "後半",
+          "残りの材料を入れて本ごね"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。デリッダーです。",
+      "say": "正解は、ハ。デリッダーです。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "デリッダーは、ふたのあるパン型からふたを外す装置です。この設問が想定する菓子パンのラインでは必要としません。",
+      "say": "ハは「デリッダー」です。ふた付きの型のふたを外す装置を指します。設問の菓子パンのラインには、その作業が要りません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "デバイダーは生地を所定の重さに分割する装置です。",
+      "say": "イは「デバイダー」です。大きな生地から、決めた重さの小さな生地に分けます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "モルダーは分割した生地の形を整える装置です。",
+      "say": "ロは「モルダー」です。分割した生地を、焼く前に決まった形に整えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "デパンナーは焼き上がった製品を型から取り出す装置です。ふただけを外すデリッダーとは役割が異なります。",
+      "say": "ニは「デパンナー」です。焼いたパンを型から取り出します。ふただけを外すデリッダーとは役割が異なります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "何をする装置かを、製造工程と結び付けて覚えます。",
+      "say": "ふたを外す機械と、焼いたパンを型から出す機械は役割が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,16 +163,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "デバイダー",
-      "error_span": "デバイダー",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "モルダー",
-      "error_span": "モルダー",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -180,16 +180,47 @@
       "verdict": "correct",
       "judgement_span": "デリッダー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "デパンナー",
-      "error_span": "デパンナー",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "自動化ラインの4つの装置",
+      "rows": [
+        [
+          "デバイダー",
+          "生地を分ける"
+        ],
+        [
+          "モルダー",
+          "形を整える"
+        ],
+        [
+          "デパンナー",
+          "パンを型から出す"
+        ],
+        [
+          "デリッダー",
+          "型のふたを外す"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

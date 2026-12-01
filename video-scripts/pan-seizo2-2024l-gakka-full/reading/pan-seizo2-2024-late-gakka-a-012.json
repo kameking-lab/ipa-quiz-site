@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解は、まる。記述は正しいです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "フロアタイムは、こね上げた生地を分割する前に置き、発酵や生地の熟成の状態を整える時間です。",
+      "say": "「フロアタイムは中種法で生地の熟成を調整する工程」が正しいです。本ごね後、すぐには分けずに生地を置きます。発酵や生地の変化を見て、分割しやすい状態に整えます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "中種生地法でも、こね上げた後に生地を整える工程を取ります。",
+      "say": "フロアタイムは、こねた生地を分割する前に状態を整える時間です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,15 +107,15 @@
       "choice_label": "○",
       "verdict": "correct",
       "judgement_span": "中種生地法において、フロアタイムは、生地の熟成を調整する工程の一つである。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "中種生地法において、フロアタイムは、生地の熟成を調整する工程の一つである。",
-      "error_span": "誤り",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -130,6 +130,28 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "timeline",
+      "title": "フロアタイムの位置",
+      "rows": [
+        [
+          "最初",
+          "本ごね"
+        ],
+        [
+          "間",
+          "置いて発酵と生地の状態を調整"
+        ],
+        [
+          "次",
+          "分割"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。時間が長すぎると、表皮の焼き色が濃くなる。",
+      "say": "正解は、ハ。時間が長すぎると、表皮の焼き色が濃くなる。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ホイロが長すぎると、発酵で糖が消費され、かえって焼き色が薄くなることがあります。濃くなるという記述が不適切です。",
+      "say": "ハの「ホイロが長過ぎると焼き色が濃い」が不適切です。ホイロは成形後の最後の発酵です。長引くと酵母が糖を使い、焼き色がむしろ薄くなることがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "温度が低すぎると、酵母の発酵が進むのに時間がかかります。",
+      "say": "ロは「温度が低過ぎると発酵が長引く」です。温度が低いと酵母の活動が遅くなり、発酵に時間がかかります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "湿度が低すぎると表面が乾き、硬くなりやすくなります。",
+      "say": "ニは「湿度が低過ぎると表皮が硬い」です。空気が乾くと、生地の表面の水分が抜けて硬くなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ホイロは、温度、湿度、時間の三つを見ます。",
+      "say": "ホイロでは、温度、湿度、時間がそれぞれ別の形でパンに影響します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,15 +151,15 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "湿度が高すぎると、火膨れを起こしやすくなる。",
-      "error_span": "湿度が高すぎると、火膨れを起こしやすくなる。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "温度が低すぎると、発酵時間が長くなる。",
-      "error_span": "温度が低すぎると、発酵時間が長くなる。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -168,16 +168,42 @@
       "verdict": "correct",
       "judgement_span": "時間が長すぎると、表皮の焼き色が濃くなる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "湿度が低すぎると、表皮が硬くなる。",
-      "error_span": "湿度が低すぎると、表皮が硬くなる。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "ホイロの条件と影響",
+      "rows": [
+        [
+          "時間が過剰",
+          "糖が消費され焼き色が薄くなることがある"
+        ],
+        [
+          "温度が低い",
+          "発酵に時間がかかる"
+        ],
+        [
+          "湿度が低い",
+          "表面が乾く"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。グルコースイソメラーゼです。",
+      "say": "正解は、ロ。グルコースイソメラーゼです。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "グルコースイソメラーゼは、ブドウ糖を果糖に変える反応などに使われます。通常の食パン生地の発酵に関与する酵素としては扱いません。",
+      "say": "ロは「グルコースイソメラーゼ」です。酵素は、物質の変化を助けるものです。この酵素はブドウ糖を果糖に変える用途に使われ、通常の食パンの発酵には数えません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アルファアミラーゼはでん粉に作用し、酵母が利用できる糖の供給に関わります。",
+      "say": "イは「アルファアミラーゼ」です。でん粉を分け、酵母が利用できる糖の供給に関わります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "プロテアーゼは、たんぱく質を分解し、発酵工程でも生地の性質に影響します。",
+      "say": "ハは「プロテアーゼ」です。たんぱく質を分解し、生地の性質を変えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "インベルターゼはショ糖をブドウ糖と果糖に分け、酵母が糖を利用するのを助けます。",
+      "say": "ニは「インベルターゼ」です。砂糖の主成分であるショ糖を、ブドウ糖と果糖に分けます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "酵素は、どの材料に作用して何を変えるかで区別できます。",
+      "say": "名前が似た酵素も、生地の中で何を変えるかで区別できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,8 +164,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "α－アミラーゼ",
-      "error_span": "α－アミラーゼ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -173,23 +173,23 @@
       "verdict": "correct",
       "judgement_span": "グルコースイソメラーゼ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "プロテアーゼ",
-      "error_span": "プロテアーゼ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "インベルターゼ",
-      "error_span": "インベルターゼ",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -203,6 +203,37 @@
       "literal": "－",
       "meaning": "酵素名の接頭語と本体の区切り",
       "reading": "続けて読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "酵素と変化させる材料",
+      "rows": [
+        [
+          "アミラーゼ",
+          "でん粉"
+        ],
+        [
+          "プロテアーゼ",
+          "たんぱく質"
+        ],
+        [
+          "インベルターゼ",
+          "ショ糖"
+        ],
+        [
+          "グルコースイソメラーゼ",
+          "ブドウ糖・通常の食パン発酵には数えない"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

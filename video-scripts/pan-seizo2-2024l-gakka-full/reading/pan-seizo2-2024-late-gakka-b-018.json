@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。二百八十グラムです。",
+      "say": "正解は、ロ。二百八十グラムです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "公式正答の二百八十グラムは、分割した三百五十グラムから七十グラム減った値です。七十を三百五十で割ると、焼減率は二十パーセントになります。",
+      "say": "ロは「280グラム」です。条件では生地を350グラムで分けます。焼くと水分などが抜けて軽くなります。280グラムなら350から280を引き、70グラム減っています。70を350で割ると0.2、つまり20パーセント減った値です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -131,7 +131,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "焼減率は、焼成前の重さに対する減少量の割合です。",
+      "say": "焼き上がりの候補は、元の重さに対して何パーセント減ったかで比べられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "verdict": "correct",
       "judgement_span": "280g",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -175,6 +175,28 @@
       "literal": "g",
       "meaning": "質量の単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "バゲットの焼き減り",
+      "rows": [
+        [
+          "減った重さ",
+          "350 g − 280 g ＝ 70 g"
+        ],
+        [
+          "減った割合",
+          "70 g ÷ 350 g ＝ 20％"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "分割時 350 g",
+        "正答の焼上重量 280 g"
+      ]
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。九キロカロリーです。",
+      "say": "正解は、ハ。九キロカロリーです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "栄養表示の一般的な換算では、脂質一グラムから九キロカロリーを得られると扱います。",
+      "say": "ハは「9キロカロリー」です。栄養表示では、脂質1グラムを一般に9キロカロリーとして換算します。問題の脂質は1グラムなので、1に9を掛けて9キロカロリーです。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "四キロカロリーは、たんぱく質や一般的な炭水化物一グラムの換算に用いる値です。",
+      "say": "イは「4キロカロリー」です。これは、たんぱく質や一般的な炭水化物1グラムを換算する値です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "脂質のエネルギーの計算では、重さに九を掛けます。",
+      "say": "脂質のエネルギーは、9キロカロリーにグラム数を掛けて見積もれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -150,7 +150,7 @@
       "verdict": "incorrect",
       "judgement_span": "4kcal",
       "error_span": "4kcal",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "9kcal",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -194,6 +194,31 @@
     {
       "claim": "脂質一グラム当たり九キロカロリーの換算",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/eiyou/syokuji_kijyun.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "脂質のエネルギー換算",
+      "rows": [
+        [
+          "脂質1 gの換算",
+          "9 kcal"
+        ],
+        [
+          "計算",
+          "1 g × 9 kcal/g ＝ 9 kcal"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "脂質 1 g",
+        "換算係数 9 kcal/g"
+      ]
     }
   ]
 }

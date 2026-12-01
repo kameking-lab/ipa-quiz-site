@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。成形時は、生地を引っ張りながら強く巻くです。",
+      "say": "正解は、ニ。成形時は、生地を引っ張りながら強く巻くです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "強く引っ張って巻くと、生地を張りすぎて、折り込んだ層や形を損ねることがあります。強く巻くという説明が適切ではありません。",
+      "say": "ニの「引っ張りながら強く巻く」が不適切です。成形は、生地を焼く前に形を作ることです。強く引くと、折り込んだ層や形が崩れやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "リバースシーターは、生地を往復させながら均等に延ばすための機械です。",
+      "say": "ロは「リバースシーターで延ばす」です。生地を往復させながら、厚さをそろえて延ばす機械です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "切れ目は巻き始めの形を作りやすくするために入れる場合があります。",
+      "say": "ハは「巻き始めに切れ目を入れることがある」です。巻き始めの部分を開きやすくし、形を整えるためのやり方です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "クロワッサンの成形では、生地の層を保つように扱います。",
+      "say": "クロワッサンは折り込んだ層を傷めないよう、強く引っ張らずに巻きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "三角にカットした後に成形する。",
-      "error_span": "三角にカットした後に成形する。",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -159,15 +159,15 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "成形時にリバースシーターを用いると、生地を延ばしやすい。",
-      "error_span": "成形時にリバースシーターを用いると、生地を延ばしやすい。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "成形時に生地を巻き始めるときは、あらかじめ切れ目を入れることがある。",
-      "error_span": "成形時に生地を巻き始めるときは、あらかじめ切れ目を入れることがある。",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -176,8 +176,34 @@
       "verdict": "correct",
       "judgement_span": "成形時は、生地を引っ張りながら強く巻く。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "クロワッサンの成形",
+      "rows": [
+        [
+          "延ばす",
+          "厚さをそろえる"
+        ],
+        [
+          "巻き始める",
+          "切れ目を入れる場合もある"
+        ],
+        [
+          "巻く",
+          "層を傷めない程度の力"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

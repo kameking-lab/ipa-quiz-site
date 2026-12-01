@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解は、ばつ。記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "保存中に水分や炭酸ガスが殻を通じて失われるため、古くなるにしたがって比重は軽くなる方向に変化します。",
+      "say": "「卵は古くなるほど比重が重くなる」が誤りです。比重は、同じ体積の水と比べた重さです。保存中に殻を通じて水分や炭酸ガスが抜け、比重は小さくなります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "古い卵ほど比重が増える、という記述は逆です。",
+      "say": "古い卵では、中から水分などが抜けて比重が下がります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "卵は、古くなるにしたがって、比重が重くなる。",
-      "error_span": "比重が重くなる",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -115,8 +115,8 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "卵は、古くなるにしたがって、比重が重くなる。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
   ],
@@ -130,6 +130,24 @@
       "literal": "×",
       "meaning": "記述が誤っていると判定するラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "保存した卵の変化",
+      "rows": [
+        [
+          "殻を通って出るもの",
+          "水分・炭酸ガス"
+        ],
+        [
+          "比重",
+          "下がる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

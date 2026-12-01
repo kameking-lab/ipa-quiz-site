@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。生クリームのホイップを開始するときの適温は、五から七度である。",
+      "say": "正解は、ニ。生クリームのホイップを開始するときの適温は、五から七度である。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この設問で生クリームを泡立て始める適温は、五度から七度です。低温に保つと、泡を支える乳脂肪の状態を保ちやすくなります。",
+      "say": "ニは「生クリームは5度から7度で泡立て始める」です。この温度なら、泡を支える乳脂肪の状態を保ちやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -129,7 +129,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コーティングチョコを六十度以上まで加熱するのは、この設問の融解条件として高すぎます。",
+      "say": "イは「コーティングチョコを60度以上にする」です。設問の融かし方としては温度が高過ぎます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "食パンを切る際の中心温度は、十分に冷ましてから判断します。",
+      "say": "ロは「食パンを中心が50度前後で切る」です。食パンは十分に冷えてから切ります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "この設問では、グレーズがけの前に二十度程度まで冷やすとする記述が不適切です。",
+      "say": "ハは「ドーナツを20度程度まで冷やしてグレーズをかける」です。設問の糖衣をかける条件としては適切ではありません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "温度は、材料を溶かす工程と泡立てる工程で異なります。",
+      "say": "作業にちょうどよい温度は、クリーム、チョコ、パンなどの材料ごとに違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "コーティングチョコを融解する場合、60℃以上に加熱する。",
       "error_span": "コーティングチョコを融解する場合、60℃以上に加熱する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -202,6 +202,33 @@
       "literal": "～",
       "meaning": "範囲の両端",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "作業ごとに見る温度",
+      "rows": [
+        [
+          "生クリーム",
+          "泡立て開始は5〜7 ℃"
+        ],
+        [
+          "コーティングチョコ",
+          "60 ℃以上は高過ぎる"
+        ],
+        [
+          "食パンのスライス",
+          "中心まで十分に冷ます"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

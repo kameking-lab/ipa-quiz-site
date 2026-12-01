@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。クロワッサンでの使用量は、小麦粉に対して一パーセントが標準である。",
+      "say": "正解は、ロ。クロワッサンでの使用量は、小麦粉に対して一パーセントが標準である。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "この設問では、クロワッサンの食塩を小麦粉に対して一パーセントとする記述が適切ではありません。",
+      "say": "ロの「クロワッサンでは小麦粉の1パーセントが標準」が不適切です。塩の割合は粉の重さを基準にしますが、設問でいうクロワッサンの標準は1パーセントではありません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この設問では、食パンの食塩の標準量は小麦粉に対して二パーセントです。",
+      "say": "イは「食パンでは2パーセントが標準」です。この値は設問が示す食パンの標準に合います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "日本式の菓子パンでは、糖の量を増やすにしたがって食塩を減らす配合があります。",
+      "say": "ハは「日本式菓子パンは糖が多いほど食塩を減らす」です。この配合では糖と塩の量を調整します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "バゲットでも、この設問の標準量は小麦粉に対して二パーセントです。",
+      "say": "ニは「バゲットでは2パーセントが標準」です。この値も、設問が示す標準に合います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "食塩の配合率は、小麦粉の重量を基準とし、製品ごとに確認します。",
+      "say": "パンの配合でいう食塩の割合は、小麦粉の重さに対する比率です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "食パンでの使用量は、小麦粉に対して2%が標準である。",
-      "error_span": "食パンでの使用量は、小麦粉に対して2%が標準である。",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -178,15 +178,15 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "日本式の菓子パンでは、糖の量が増えるにしたがって使用量を減らす。",
-      "error_span": "日本式の菓子パンでは、糖の量が増えるにしたがって使用量を減らす。",
-      "reason_mode": "detailed",
+      "error_span": "",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "バゲットでの使用量は、小麦粉に対して2%が標準である。",
-      "error_span": "バゲットでの使用量は、小麦粉に対して2%が標準である。",
+      "error_span": "",
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -196,6 +196,33 @@
       "literal": "%",
       "meaning": "百分率",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "食塩の割合は小麦粉が基準",
+      "rows": [
+        [
+          "食パン・バゲット",
+          "2％が標準"
+        ],
+        [
+          "クロワッサン",
+          "1％を標準とする記述は不適切"
+        ],
+        [
+          "日本式菓子パン",
+          "糖が増える配合では塩を減らす"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
