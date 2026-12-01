@@ -1,0 +1,205 @@
+{
+  "question_id": "sogo-ryoko-2024-yakkan-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2024_eqqbis02bis.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2024_examsogo_correctan.pdf",
+    "law_reference_date": "2024-08-01"
+  },
+  "original": {
+    "prompt": "ホテル（旅館）は、宿泊客が、特定感染症の患者等であるときは、契約の締結に応じないことがあるが、契約締結後に判明したときは、違約金相当額の補償料を支払わなければ当該宿泊客との契約を解除することができない。",
+    "conditions": [
+      "モデル宿泊約款に関する記述。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "正しい"
+      },
+      {
+        "label_official": "b",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "モデル宿泊約款について、該当する選択肢はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。モデル宿泊約款。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "モデル宿泊約款に関する記述。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ホテル、旅館、は、宿泊客が、特定感染症の患者等であるときは、契約の締結に応じないことがあるが、契約締結後に判明したときは、違約金相当額の補償料を支払わなければ当該宿泊客との契約を解除することができない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "選択肢エー。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビー。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "モデル宿泊約款について、該当する選択肢はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.07",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解は選択肢ビー。「誤っている」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q30.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "約款は、同じ種類の契約に共通して使う取り決めです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.09",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビーは、「誤っている」という内容でした。この解除には、宿泊施設が違約金相当額の補償料を支払う条件はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "選択肢エーは、「正しい」という内容でした。特定感染症の患者等である場合は、契約締結後も約款に基づき解除でき、違約金相当額の補償は要件ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q30.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この解除には、宿泊施設が違約金相当額の補償料を支払う条件はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.09",
+        "q30.10"
+      ],
+      "kind": "compare",
+      "title": "モデル宿泊約款",
+      "rows": [
+        [
+          "b",
+          "この解除には、宿泊施設が違約金相当額の補償料を支払う条件はありません"
+        ],
+        [
+          "a",
+          "特定感染症の患者等である場合は、契約締結後も約款に基づき解除でき、違約金相当額の補償は要件ではありません"
+        ]
+      ],
+      "active": {
+        "q30.09": 0,
+        "q30.10": 1
+      }
+    }
+  ]
+}
