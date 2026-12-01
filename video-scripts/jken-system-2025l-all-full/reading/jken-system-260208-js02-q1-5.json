@@ -1,0 +1,287 @@
+{
+  "question_id": "jken-system-260208-js02-q1-5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260208_mondaijs02.pdf#page=3",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260208_kaitojs02.pdf"
+  },
+  "original": {
+    "prompt": "問題1の解答欄5に当てはまる選択肢を選べ。",
+    "conditions": [
+      "問題１    次のデータ構造に関する記述を読み，各設問に答えよ。\n\n      二分木とはデータ構造の一つであり，木構造を利用したデータの管理を行う。\n\n      二分木では各ノードの子は最大で２つまでであることから，左の子と右の子が明確\n  に区別される。図１中の「○」をノード，ノード間を結ぶ線を枝という。枝で結ばれ\n  ている２つのノードには上が親，下が子という親子関係が存在する。一番上位にある\n  ノードを根，子を持たないノードを葉という。\n\n                                           ノード\n                            枝\n\n                       図１ 二分木構造の例\n\n ＜設問１＞    次の二分木に関する記述中の                    □        に入れるべき適切な字句を解答群\n  から選べ。\n\n      図２の二分木を探索することを考える。\n\n                                      50\n\n                           30                    70\n\n                      20         40        60         80\n\n                            図２ 二分木\n\n      この木に対して，さまざまな探索方法でノードを探索する順序を調べる。まず，幅\n  優先探索の場合，根から順に，左から右へノードを探索する。このとき幅優先探索の\n  順序は    (1)   となる。\n      次に，深さ優先探索について順序を調べる。深さ優先探索については，左から右ま\n  で外周をたどりながら，ノードを縦方向（深さ）に探索を行うが，さらに中間順と後\n  行順の 2 種類を検討する。深さ優先探索（中間順）の場合，左部分木→根→右部分木\n  の順に探索するため，順序は            (2)        となる。深さ優先探索（後行順）の場合，左部\n  分木→右部分木→根の順に探索するため，順序は                              (3)   となる。\n\n              (1) の解答群\n               ア．50 → 30 → 20 → 40 → 70 → 60 → 80\n               イ．50 → 30 → 70 → 20 → 40 → 60 → 80\n               ウ．50 → 70 → 30 → 20 → 40 → 60 → 80\n               エ．50 → 70 → 80 → 60 → 30 → 40 → 20\n\n              (2) ，(3) の解答群\n               ア．20 → 30 → 40 → 50 → 60 → 70 → 80\n               イ．20 → 40 → 30 → 60 → 80 → 70 → 50\n               ウ．50 → 30 → 20 → 40 → 70 → 60 → 80\n               エ．50 → 70 → 80 → 60 → 30 → 40 → 20\n\n             ＜設問２＞    次の二分探索木のデータ追加，削除に関する記述中の                        □   に入れる\n              べき適切な字句を解答群から選べ。\n\n               図２の二分木を初期状態としてノードの追加と削除を考える。ここでノードの値は\n              node.value，ノードの左の子の値は node.left，ノードの右の子の値は node.right と\n              し，追加または削除したい値を value と表現する。また，二分探索木のノードと子ノー\n              ドの関係は node.left＜node.value＜node.right とする。\n\n              [追加の説明]\n               根から順番に追加する場所の探索を始めるため，最初は根が node となり，value <\n              node.value で比較をする。この条件が成り立つ場合，                 (4)   が存在しなければ新\n              しい node を追加して，値に value を設定する。この条件が成り立たない場合，\n                (5)   が存在しなければ新しい node を追加して，値に value を設定する。もし，\n              子が存在して条件が成り立つ場合は node ← node.left を，子が存在して条件が成り\n              立たない場合は node ← node.right を設定して繰り返す。\n\n              [削除の説明]\n               根から削除対象のノード探索を始める。                   (6)   になった場合，削除処理を実行\n              するが，次の場合が考えられる。\n               1. 子がない場合は node を削除する。\n               2. node.left が存在する場合，node ← node.left をして削除する。\n               3. node.right が存在する場合，node ← node.right をして削除する。\n\n              (4) ，(5) の解答群\n               ア．node.left           イ．node.right           ウ．node.value\n\n              (6) の解答群\n               ア．value < node.left   イ．value < node.right   ウ．value = node.value"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "node.left"
+      },
+      {
+        "label_official": "イ",
+        "text": "node.right"
+      },
+      {
+        "label_official": "ウ",
+        "text": "node.value"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "問題1の解答欄5に当てはまる選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。データ構造。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題1の解答欄5に当てはまる選択肢を選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題1、次のデータ構造に関する記述を読み、各設問に答えよ。二分木とはデータ構造の一つであり、木構造を利用したデータの管理を行う。二分木では各ノードの子は最大で2つまでであることから、左の子と右の子が明確に区別される。図1中のまるをノード、ノード間を結ぶ線を枝という。枝で結ばれている2つのノードには上が親、下が子という親子関係が存在する。一番上位にあるノードを根、子を持たないノードを葉という。ノード枝。図1二分木構造の例。設問2。次の二分探索木のデータ追加、削除に関する記述中の、空欄、に入れるべき適切な字句を解答群から選べ。図2の二分木を初期状態としてノードの追加と削除を考える。ここでノードの値は。node。value、ノードの左の子の値はnode。left、ノードの右の子の値はnode。rightとし、追加または削除したい値をvalueと表現する。また、二分探索木のノードと子ノードの関係はnode。leftより小さいnode。valueより小さいnode。rightとする。追加の説明。根から順番に追加する場所の探索を始めるため、最初は根がnodeとなり、valueより小さい。node。valueで比較をする。この条件が成り立つ場合、解答欄4、が存在しなければ新しいnodeを追加して、値にvalueを設定する。この条件が成り立たない場合。解答欄5、が存在しなければ新しいnodeを追加して、値にvalueを設定する。もし。子が存在して条件が成り立つ場合はnodeに入れるnode。leftを、子が存在して条件が成り立たない場合はnodeに入れるnode。rightを設定して繰り返す。削除の説明。根から削除対象のノード探索を始める。解答欄6、になった場合、削除処理を実行するが、次の場合が考えられる。1。子がない場合はnodeを削除する。2。node。leftが存在する場合、nodeに入れるnode。leftをして削除する。3。node。rightが存在する場合、nodeに入れるnode。rightをして削除する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "データ構造の図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。node。left。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。node。right。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。node。value。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題1の解答欄5に当てはまる選択肢を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。node。rightです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、node。right、という内容でした。小さくない値は右の子node。right側へ進めるという問題の規則です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "小さくない値は右の子node。right側へ進めるという問題の規則です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "node.left",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "node.right",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "node.value",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(4)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄4"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄5"
+    },
+    {
+      "literal": "(6)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄6"
+    },
+    {
+      "literal": "←",
+      "meaning": "代入または進行方向",
+      "reading": "に入れる"
+    },
+    {
+      "literal": "<",
+      "meaning": "不等号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択欄の記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "□",
+      "meaning": "空欄記号",
+      "reading": "空欄"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "データ構造の図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jken-system/260208_mondaijs02-p3-fig1.png",
+    "/questions/jken-system/260208_mondaijs02-p3.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "データ構造",
+      "rows": [
+        [
+          "該当する選択肢",
+          "node.right"
+        ],
+        [
+          "判断の根拠",
+          "小さくない値は右の子node.right側へ進めるという問題の規則である。"
+        ]
+      ]
+    }
+  ]
+}

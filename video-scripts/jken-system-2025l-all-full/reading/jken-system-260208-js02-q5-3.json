@@ -1,0 +1,505 @@
+{
+  "question_id": "jken-system-260208-js02-q5-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260208_mondaijs02.pdf#page=17",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/260208_kaitojs02.pdf"
+  },
+  "original": {
+    "prompt": "問題5の解答欄3に当てはまる選択肢を選べ。",
+    "conditions": [
+      "問題４，問題５で使用する擬似言語の仕様は以下のとおりである。\n\n［擬似言語の記述形式の説明］\n          記述形式                   説明\n○ 手続名又は関数名           手続又は関数を宣言する。\n型名 : 変数名             変数を宣言する。\n/* 注釈 */\n                     注釈を記述する。\n// 注釈\n変数名 ← 式              変数に 式 の値を代入する。\n手続名又は関数名 ( 引数 , …)   手続又は関数を呼び出し， 引数 を受け渡す。\nif ( 条件式1 )          選択処理を示す。\n 処理1                  条件式 を上から評価し，最初に真になった 条件式\nelseif ( 条件式2 )       に対応する 処理 を実行する。以降の 条件式 は評価\n 処理2                  せず，対応する 処理 も実行しない。どの 条件式 も\nelseif ( 条件式n )       真にならないときは， 処理n＋1 を実行する。\n 処理n                  各 処理 は，0 以上の文の集まりである。\nelse                  elseif と 処理 の組みは，複数記述することがあ\n 処理n＋1                り，省略することもある。\nendif                 else と 処理n＋1 の組みは一つだけ記述し，省略\n                      することもある。\nwhile ( 条件式 )        前判定繰返し処理を示す。\n     処理               条件式 が真の間， 処理 を繰返し実行する。\nendwhile              処理 は，0 以上の文の集まりである。\ndo                   後判定繰返し処理を示す。\n 処理                   処理 を実行し，条件式 が真の間，処理 を繰返し実行\nwhile ( 条件式 )         する。\n                      処理 は，0 以上の文の集まりである。\nfor ( 制御記述 )         繰返し処理を示す。\n 処理                   制御記述 の内容に基づいて， 処理 を繰返し実行す\nendfor                る。\n                      処理 は，0 以上の文の集まりである。\n\n             〔演算子と優先順位〕\n                    演算子の種類               演算子    優先度\n               式                  () .          高\n               単項演算子              not ＋ －\n               二項演算子        乗除    mod × ÷\n                            加減    ＋ －\n                            関係    ≠ ≦ ≧ ＜ ＝ ＞\n                            論理積   and\n                            論理和   or             低\n               注記 演算子 . は，メンバ変数又はメソッドのアクセスを表す。\n                    演算子 mod は，剰余算を表す。\n\n             〔論理型の定数〕\n               true，false\n\n             〔配列〕\n               配列の要素は，“[”と“]”の間にアクセス対象要素の要素番号を指定することでア\n              クセスする。なお，二次元配列の要素番号は，行番号，列番号の順に“,”で区切って\n              指定する。\n               “{”は配列の内容の始まりを，“}”は配列の内容の終わりを表す。ただし，二次元\n              配列において，内側の“{”と“}”に囲まれた部分は，１行分の内容を表す。\n\n             〔未定義，未定義の値〕\n               変数に値が格納されていない状態を，“未定義”という。変数に“未定義の値”を代\n              入すると，その変数は未定義になる。\n\n問題５       次の二分探索法に関する記述を読み，各設問に答えよ。なお，擬似言語の仕様は\n  問題４と同様である。\n\n      二分探索法(Binary Search)は，昇順または降順に並んだ一次元配列からデータを 2\n  分（Binary）しながら探索する方法である。単純に１つずつデータを比較する方法と\n  比べ，探索範囲を２分の１に狭めながら比較できるため，高速な検索が期待できる。\n\n ［二分探索法によるプログラムの説明］\n      binarySearch()は，二分探索法により一次元配列中から任意の数値データを検索す\n  る 関 数 で あ る 。 昇 順 に 整 列 さ れ た 各 数 値 デ ー タ を 格 納 す る 一 次 元 配 列 data[0] ～\n  data[n－1]，配列 data の大きさ n，探したいデータ（探索値）x，を順に引数として\n  受け取り，探索値の見つかった添字（見つからない場合は－1）を返却する。なお，本\n  問題における配列の要素番号は 0 から始める。\n\n      流れ図および binarySearch()の処理は次のとおりとする。\n      ①    探索範囲の先頭要素の添字を low，末尾要素の添字を high，終了条件の管理フ\n          ラグを sw とする。なお，初期値は，low＝0，high＝n－1，sw＝－1 である。\n\n      ②    探索範囲の中央要素となる data[m]を x と比較する。なお，m＝(low＋high)÷\n          2 とし，小数点以下は切り捨てる。次の手順を繰り返し，探索する。\n          Ⅰ data[m]＝x なら，探索値が見つかったので指定の処理を実行し終了する。\n          Ⅱ data[m]＜x なら，より大きな位値に探索値が存在するため low＝m＋1 とし，\n           次の探索範囲を，配列の要素位置が m より大きい方とする。\n             x    30\n                 low                m                      high\n          data    5     ………         25        ………           50\n                                         ← 次 の 探 索 範 囲 →\n                              図１   比較例１\n\n          Ⅲ data[m]＞x なら，より小さな位値に探索値が存在するため high＝m－1 とし，\n           次の探索範囲を，配列の要素位置が m より小さい方とする。\n             X    10\n                 low                m                      high\n          data    5     ………         25        ………           50\n                 ← 次 の 探 索 範 囲 →\n                              図２   比較例２\n\n      ③    low＞high または data[m]＝x となるまで，②を繰り返す。low＞high の場合は，\n          データ x が配列 data に存在しないことになる。\n\n             ＜設問１＞   二分探索法による以下の流れ図およびプログラム中の                     □    に入れる\n              べき適切な字句を解答群から選べ。なお，以下の流れ図およびプログラムは同じ処理\n              を表しており，除算は小数点以下を切り捨てる。\n\n             ［流れ図］\n\n                                       開始\n\n                                 high ←   n － 1\n                                 low ←    0\n                                 sw   ←   －1\n\n                                       ループ\n                                   sw = －1 かつ\n                                        (1)\n                                    の間繰り返す\n\n                                m ← (low＋high) ÷ 2\n\n                 x ＞ data[m]                             x ＜ data[m]\n                                    x : data[m]\n\n                                                  x ＝ data[m]\n\n                 (2)                  sw ← m                       (3)\n\n                                      ループ\n\n                                       終了\n\n                         図３    二分探索法によるプログラムの流れ図\n\n［プログラム］\n○整数型: binarySearch( 整数型の配列:data, 整数型:n, 整数型:x )\n\n 整数型: high, low, sw\n high ← n - 1\n low    ← 0\n sw     ← -1\n\n while( sw が -1 と等しい and                (1)     )\n\n       整数型:m\n       m ← (low + high) ÷ 2\n\n       if (        (4)         )\n          sw ← m\n       elseif (          (5)       )\n               (2)\n       else\n               (3)\n       endif\n\n endwhile\n\n return sw\n\n (1) の解答群\n  ア．low が high より小さい                   イ．low が high より大きい\n  ウ．low が high 以下                      エ．low が high 以上\n\n (2)，(3)の解答群\n  ア．high       ←     m - 1             イ．high   ←   m + 1\n  ウ．low        ←     m - 1             エ．low    ←   m + 1\n\n (4)，(5)の解答群\n  ア．data[m] が x でない                    イ．data[m] が x と等しい\n  ウ．data[m] が x より小さい                  エ．data[m] が x より大きい\n\n             ＜設問２＞    次の二分探索法に関する記述を読み，記述中の                  □   に入れるべき適\n              切な字句を解答群から選べ。\n\n               二分探索法では一度の比較で次の探索範囲がほぼ半分になる。このことから，一般\n              的にデータ数がｎの場合，最大比較回数は，\n                                 「log₂(n) を超える最小の整数」となる。例\n              えばデータ数が 10 の場合，log₂(10)＜log₂(16)＝log₂(2⁴)＝4log₂(2)＝4×１＝４（回）である\n              （log₂(2) は１）。同様にデータ数が 60 の場合は log₂(60)＜log₂((6))   から最大比較回\n              数は６回となる。\n               また，最大比較回数が p 回であった配列がある場合，この配列の大きさを２倍にし\n              た場合の最大比較回数は         (7)   回になる。\n\n              (6) の解答群\n               ア．64          イ．128       ウ．256       エ．512\n\n              (7) の解答群\n               ア．p           イ．p ＋ 1     ウ．2p － 1    エ．2p"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "high ← m - 1"
+      },
+      {
+        "label_official": "イ",
+        "text": "high ← m + 1"
+      },
+      {
+        "label_official": "ウ",
+        "text": "low ← m - 1"
+      },
+      {
+        "label_official": "エ",
+        "text": "low ← m + 1"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "問題5の解答欄3に当てはまる選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問68。2分探索法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題5の解答欄3に当てはまる選択肢を選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題4、問題5で使用する擬似言語の仕様は以下のとおりである。擬似言語の記述形式の説明。記述形式、説明。まる手続名又は関数名、手続又は関数を宣言する。型名、変数名、変数を宣言する。アスタリスク注釈アスタリスク。注釈を記述する。注釈。変数名に入れる式、変数に式の値を代入する。手続名又は関数名、引数、手続又は関数を呼び出し、引数を受け渡す。if、条件式1、選択処理を示す。処理1、条件式を上から評価し、最初に真になった条件式。elseif、条件式2、に対応する処理を実行する。以降の条件式は評価処理2、せず、対応する処理も実行しない。どの条件式も。elseif、条件式n、真にならないときは、処理nプラス1を実行する。処理n、各処理は、0以上の文の集まりである。else、elseifと処理の組みは、複数記述することがあ処理nプラス1、り、省略することもある。endif、elseと処理nプラス1の組みは一つだけ記述し、省略することもある。while、条件式、前判定繰返し処理を示す。処理、条件式が真の間、処理を繰返し実行する。endwhile、処理は、0以上の文の集まりである。do、後判定繰返し処理を示す。処理、処理を実行し、条件式が真の間、処理を繰返し実行。while、条件式、する。処理は、0以上の文の集まりである。for、制御記述、繰返し処理を示す。処理、制御記述の内容に基づいて、処理を繰返し実行す。endfor、る。処理は、0以上の文の集まりである。演算子と優先順位。演算子の種類、演算子、優先度式、空欄。高単項演算子、notプラス。二項演算子、乗除、modばつ割る。加減、プラス。関係、と異なる以下以上より小さいに等しいより大きい。論理積、and。論理和、or、低注記演算子。は、メンバ変数又はメソッドのアクセスを表す。演算子modは、剰余算を表す。論理型の定数。true、false。配列。配列の要素は、と、の間にアクセス対象要素の要素番号を指定することでアクセスする。なお、二次元配列の要素番号は、行番号、列番号の順に、で区切って指定する。は配列の内容の始まりを、は配列の内容の終わりを表す。ただし、二次元配列において、内側の、と、に囲まれた部分は、1行分の内容を表す。未定義、未定義の値。変数に値が格納されていない状態を、未定義という。変数に未定義の値を代入すると、その変数は未定義になる。問題5、次の二分探索法に関する記述を読み、各設問に答えよ。なお、擬似言語の仕様は問題4と同様である。二分探索法、BinarySearch、は、昇順または降順に並んだ一次元配列からデータを2。分、Binary、しながら探索する方法である。単純に1つずつデータを比較する方法と比べ、探索範囲を2分の1に狭めながら比較できるため、高速な検索が期待できる。二分探索法によるプログラムの説明。binarySearch、は、二分探索法により一次元配列中から任意の数値データを検索する関数である。昇順に整列された各数値データを格納する一次元配列data、0、から。data、n、1、配列dataの大きさn、探したいデータ、探索値、x、を順に引数として受け取り、探索値の見つかった添字、見つからない場合は、1、を返却する。なお、本問題における配列の要素番号は0から始める。流れ図およびbinarySearch、の処理は次のとおりとする。項目1、探索範囲の先頭要素の添字をlow、末尾要素の添字をhigh、終了条件の管理フラグをswとする。なお、初期値は、lowに等しい0、highに等しいn、1、swに等しいマイナス1である。項目2、探索範囲の中央要素となるdata、m、をxと比較する。なお、mに等しい、lowプラスhigh、割る。2とし、小数点以下は切り捨てる。次の手順を繰り返し、探索する。1data、m、に等しいxなら、探索値が見つかったので指定の処理を実行し終了する。2data、m、より小さいxなら、より大きな位値に探索値が存在するためlowに等しいmプラス1とし。次の探索範囲を、配列の要素位置がmより大きい方とする。x、30。low、m、high。data、5、25、50。に入れる次の探索範囲、次に。図1、比較例1。3data、m、より大きいxなら、より小さな位値に探索値が存在するためhighに等しいm、1とし。次の探索範囲を、配列の要素位置がmより小さい方とする。エックス、10。low、m、high。data、5、25、50。に入れる次の探索範囲、次に。図2、比較例2。項目3、lowより大きいhighまたはdata、m、に等しいxとなるまで、項目2、を繰り返す。lowより大きいhighの場合は。データxが配列dataに存在しないことになる。設問1。二分探索法による以下の流れ図およびプログラム中の、空欄、に入れるべき適切な字句を解答群から選べ。なお、以下の流れ図およびプログラムは同じ処理を表しており、除算は小数点以下を切り捨てる。流れ図。開始。highに入れる、n、1。lowに入れる、0。sw、に入れる、マイナス1。ループ。swに等しいマイナス1かつ。解答欄1。の間繰り返す。mに入れる、lowプラスhigh、割る2。xより大きいdata、m、xより小さいdata、m。x、data、m。xに等しいdata、m。解答欄2、swに入れるm、解答欄3。ループ。終了。図3、二分探索法によるプログラムの流れ図。プログラム。まる整数型、binarySearch、整数型の配列、data、整数型、n、整数型、x。整数型、high、low、sw。highに入れるn、1。low、に入れる0。sw、に入れるマイナス1。while、swがマイナス1と等しいand、解答欄1。整数型、m。mに入れる、lowプラスhigh、割る2。if、解答欄4。swに入れるm。elseif、解答欄5。解答欄2。else。解答欄3。endif。endwhile。returnsw。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "2分探索法の図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。highに入れるm、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。highに入れるmプラス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。lowに入れるm、1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。lowに入れるmプラス1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題5の解答欄3に当てはまる選択肢を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。highに入れるm、1です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、highに入れるm、1、という内容でした。xが中央要素より小さければ上限を中央の前へ動かすのでhighに入れるm、1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、highに入れるmプラス1、という内容でした。highへmプラス1を代入する処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、lowに入れるm、1、という内容でした。lowへm、1を代入する処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、lowに入れるmプラス1、という内容でした。lowへmプラス1を代入する処理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "xが中央要素より小さければ上限を中央の前へ動かすのでhighに入れるm、1です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "high ← m - 1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "high ← m + 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "low ← m - 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "low ← m + 1",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "()",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄1"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄2"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄3"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄4"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄5"
+    },
+    {
+      "literal": "①",
+      "meaning": "番号付きの項目",
+      "reading": "項目1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "番号付きの項目",
+      "reading": "項目2、"
+    },
+    {
+      "literal": "③",
+      "meaning": "番号付きの項目",
+      "reading": "項目3、"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の数",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "≦",
+      "meaning": "比較演算",
+      "reading": "以下"
+    },
+    {
+      "literal": "≧",
+      "meaning": "比較演算",
+      "reading": "以上"
+    },
+    {
+      "literal": "≠",
+      "meaning": "比較演算",
+      "reading": "と異なる"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択欄の記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "→",
+      "meaning": "順番または進行方向",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "←",
+      "meaning": "代入または進行方向",
+      "reading": "に入れる"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または端子の極性",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "<",
+      "meaning": "不等号",
+      "reading": "より小さい"
+    },
+    {
+      "literal": ">",
+      "meaning": "不等号",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択欄の記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "□",
+      "meaning": "空欄記号",
+      "reading": "空欄"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ":",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "…",
+      "meaning": "省略または項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "*",
+      "meaning": "アスタリスク",
+      "reading": "アスタリスク"
+    },
+    {
+      "literal": "Ⅲ",
+      "meaning": "ローマ数字",
+      "reading": "3"
+    },
+    {
+      "literal": "Ⅱ",
+      "meaning": "ローマ数字",
+      "reading": "2"
+    },
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "1"
+    },
+    {
+      "literal": "〔",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "〕",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "{",
+      "meaning": "まとまりの区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "}",
+      "meaning": "まとまりの区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "“",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "”",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "-",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字または略語",
+      "reading": "エックス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2分探索法の図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/jken-system/260208_mondaijs02-p18.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "2分探索法",
+      "rows": [
+        [
+          "該当する選択肢",
+          "high ← m - 1"
+        ],
+        [
+          "判断の根拠",
+          "xが中央要素より小さければ上限を中央の前へ動かすのでhigh←m-1である。"
+        ]
+      ]
+    }
+  ]
+}
