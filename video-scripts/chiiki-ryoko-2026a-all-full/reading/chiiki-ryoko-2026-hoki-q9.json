@@ -120,7 +120,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ、法第6条の4第3項の規定による登録事項の変更の届出に関する事項です。",
+      "say": "正解はイです。登録事項の変更を届けることは、旅行業務取扱管理者の職務に列挙されていません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "職務に含まれない。登録事項の変更届は事業者の行政手続であり、管理者の法定職務の列挙にはない。",
+      "say": "イは登録事項の変更届でした。これは事業者が行政に対して行う手続きです。管理者の法定職務には並んでいません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。職務に含まれる。旅行に関する苦情の処理は、管理者が管理・監督する事項に列挙されている。",
+      "say": "アは旅行の苦情の処理でした。旅行者との取引を適正にするため、管理者が管理する事項です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。職務に含まれる。旅行業約款の掲示及び備置きは、管理者の管理・監督事項です。",
+      "say": "ウは約款を掲示したり店で読めるように置いたりすることでした。約款は契約の共通のルールで、この扱いも管理者が監督します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。職務に含まれる。広告の記載事項や誇大広告の禁止についての管理・監督は、管理者の職務です。",
+      "say": "エは広告に関する事項でした。必要な項目を書き、誇大な表示をしないように管理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "職務として列挙されているかを、一般の旅行業務と区別して確認します。",
+      "say": "管理者は苦情、約款、広告などを監督し、登録事項の変更届は事業者が行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "旅行に関する苦情の処理に関する事項",
-      "error_span": "旅行に関する苦情の処理に関する事項",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -190,15 +190,15 @@
       "choice_label": "イ",
       "verdict": "correct",
       "judgement_span": "法第６条の４第３項の規定による登録事項の変更の届出に関する事項",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "法第12 条の２第３項の規定による旅行業約款の掲示及び備置きに関する事項",
-      "error_span": "法第12 条の２第３項の規定による旅行業約款の掲示及び備置きに関する事項",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "法第12 条の７及び法第12 条の８の規定による広告に関する事項",
-      "error_span": "法第12 条の７及び法第12 条の８の規定による広告に関する事項",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -215,6 +215,29 @@
     {
       "claim": "旅行業務取扱管理者の職務の判断根拠",
       "source": "https://laws.e-gov.go.jp/law/346M50000800061"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "管理者の職務と事業者の手続き",
+      "rows": [
+        [
+          "管理者",
+          "苦情・約款・広告を管理"
+        ],
+        [
+          "事業者",
+          "登録事項の変更を行政に届ける"
+        ]
+      ],
+      "caption": "登録事項の変更届はイ"
     }
   ]
 }

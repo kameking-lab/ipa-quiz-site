@@ -120,7 +120,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ、書面を交付して取引条件の説明を行う旨です。",
+      "say": "正解はエです。契約前の取引条件の説明は、契約を結んだ後の書面の記載事項ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "契約書面の記載事項ではありません。取引条件を記載した書面を交付して説明するのは契約前の段階の手続です。",
+      "say": "エは取引条件を書いた書面を交付して説明する内容でした。これは結ぶ前に条件を知ってもらう手続きです。成立した契約を示す書面に書く項目とは別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。契約書面の記載事項です。企画者を代理して契約した場合は、その旨と代理人の名称・住所・登録番号を記載する。",
+      "say": "アは企画旅行を作る業者を代理した場合でした。代理したことと、代理人の名前、住所、登録番号などを契約書面に記載します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。契約書面の記載事項です。旅行者が契約上の権利義務を把握できるよう、変更・解除に関する事項が必要です。",
+      "say": "イは変更や解除の条件でした。成立後に契約を変えたりやめたりできる条件を記載します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。契約書面の記載事項です。全国通訳案内士又は地域通訳案内士の同行の有無は記載対象となります。",
+      "say": "ウは通訳案内士が同行するかでした。全国通訳案内士や地域通訳案内士が同行するかは、契約書面の記載事項です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "契約を結ぶ前の説明書面と、結んだときの契約書面を分けて考えます。",
+      "say": "契約前は条件を説明し、契約後の書面には相手や変更・解除などの契約内容を残します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "企画者以外の者が企画者を代理して契約を締結した場合にあっては、その旨並びに当該代理人の氏\n名又は名称及び住所並びに登録番号",
-      "error_span": "企画者以外の者が企画者を代理して契約を締結した場合にあっては、その旨並びに当該代理人の氏\n名又は名称及び住所並びに登録番号",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -190,7 +190,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "契約の変更及び解除に関する事項",
-      "error_span": "契約の変更及び解除に関する事項",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "全国通訳案内士又は地域通訳案内士の同行の有無",
-      "error_span": "全国通訳案内士又は地域通訳案内士の同行の有無",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -206,7 +206,7 @@
       "choice_label": "エ",
       "verdict": "correct",
       "judgement_span": "書面を交付して取引条件の説明を行う旨",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s09"
     }
@@ -215,6 +215,29 @@
     {
       "claim": "企画旅行契約の書面の判断根拠",
       "source": "https://laws.e-gov.go.jp/law/346M50000800061"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "timeline",
+      "title": "契約前と契約後の書面",
+      "rows": [
+        [
+          "契約前",
+          "取引条件の書面を交付して説明"
+        ],
+        [
+          "契約後",
+          "代理人・変更や解除・案内士の同行などを記載"
+        ]
+      ],
+      "caption": "説明と成立した契約の記録を分ける"
     }
   ]
 }

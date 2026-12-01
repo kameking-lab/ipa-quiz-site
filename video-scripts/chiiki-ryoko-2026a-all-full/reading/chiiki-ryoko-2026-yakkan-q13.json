@@ -120,7 +120,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ、「契約責任者は、旅行業者が定める日までに、その団体・グループを構成する旅行者の名簿を旅行業者に提出しなければならない」です。",
+      "say": "正解はイです。団体の契約責任者は、旅行業者が定める日までに参加者の名簿を出します。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "契約責任者には、旅行業者が指定する日までに構成者名簿を提出する義務があります。",
+      "say": "イは団体の名簿を出す内容でした。契約責任者は、団体を代表して契約を進める人です。構成する旅行者の名簿を指定日までに提出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。期日までに支払いがない場合は、その期日の翌日に旅行者が契約を解除したものとする。肢の当該期日にという時点が誤っている。",
+      "say": "アは支払期日に払わなければ、その日が解除日という内容でした。期日を過ぎた翌日に旅行者が解除したものとみなします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。旅行業者は、契約責任者が団体構成者に負う債務又は義務について責任を負わない。",
+      "say": "ウは代表者がメンバーに負う義務も業者が負うという内容でした。代表者とメンバーの間の義務について旅行業者は責任を負いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。団体・グループ契約では書面による特約により、申込金を受けず契約締結を承諾することがあります。",
+      "say": "エは申込金なしでは承諾しないという内容でした。団体契約では、書面で特約を結び、申込金なしで承諾することがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "受注型企画旅行では、契約責任者と各構成者の役割を切り分けます。",
+      "say": "団体の契約責任者がすることと、旅行業者が引き受ける責任を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,8 +181,8 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "旅行業者は、旅行者が、旅行開始日までの契約書面に記載する期日までに旅行代金を支払わないとき\nは、当該期日において旅行者が旅行契約を解除したものとする。",
-      "error_span": "旅行業者は、旅行者が、旅行開始日までの契約書面に記載する期日までに旅行代金を支払わないとき\nは、当該期日において旅行者が旅行契約を解除したものとする。",
+      "judgement_span": "当該期日において",
+      "error_span": "当該期日において",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -191,23 +191,23 @@
       "verdict": "correct",
       "judgement_span": "契約責任者は、旅行業者が定める日までに、その団体・グループを構成する旅行者の名簿を旅行業者\nに提出しなければならない。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "旅行業者は、契約責任者がその団体・グループを構成する旅行者に対して現に負い、又は将来負うこ\nとが予測される債務又は義務についても責任を負う。",
-      "error_span": "旅行業者は、契約責任者がその団体・グループを構成する旅行者に対して現に負い、又は将来負うこ\nとが予測される債務又は義務についても責任を負う。",
-      "reason_mode": "brief",
+      "judgement_span": "責任を負う",
+      "error_span": "責任を負う",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "旅行業者は、契約責任者と契約を締結する場合において、申込金の支払いを受けることなく契約の締\n結を承諾することはない。",
-      "error_span": "旅行業者は、契約責任者と契約を締結する場合において、申込金の支払いを受けることなく契約の締\n結を承諾することはない。",
-      "reason_mode": "brief",
+      "judgement_span": "を承諾することはない",
+      "error_span": "を承諾することはない",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -215,6 +215,33 @@
     {
       "claim": "受注型企画旅行の取扱いの判断根拠",
       "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/ryokogyoho/ho_shorei.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "団体旅行の契約手続き",
+      "rows": [
+        [
+          "名簿",
+          "指定日までに責任者が提出"
+        ],
+        [
+          "代金未払い",
+          "支払期日の翌日が解除扱い"
+        ],
+        [
+          "申込金",
+          "書面の特約で受け取らないこともある"
+        ]
+      ],
+      "caption": "契約責任者は代表として名簿を出す"
     }
   ]
 }

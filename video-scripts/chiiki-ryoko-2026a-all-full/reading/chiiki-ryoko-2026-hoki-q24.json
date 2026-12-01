@@ -120,7 +120,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ、旅行者及び旅行に関するサービスを提供する者からの旅行業者等又は旅行サービス手配業者の取り扱った旅行業務又は旅行サービス手配業務に対する苦情の解決です。",
+      "say": "正解はイです。旅行業協会は、旅行者やサービスを提供する人から寄せられた苦情を解決します。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "該当する。旅行者やサービス提供者からの、旅行業務等に関する苦情の解決は旅行業協会の法定業務です。",
+      "say": "イは旅行業務などに関する苦情の解決でした。旅行業協会は、旅行者やサービス提供者から苦情があれば、解決に向けて取り扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。該当しない。監査・聴聞という行政監督手続を、旅行業協会の法定業務として定めてはいない。",
+      "say": "アは業者への監査や聴聞でした。聴聞は行政の処分前に意見を聞く手続きで、協会の法定業務には含まれません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。該当しない。法定業務は旅行業務等の適切な運営を確保する研修等であり、社員の取扱拡大の経営指導ではありません。",
+      "say": "ウは会員の取引拡大に向けた経営指導でした。協会には適正な業務のための研修などの役割がありますが、売上を伸ばす指導がここでの役割ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。該当しない。営業所等への立入検査は行政庁の権限であり、旅行業協会の法定業務ではありません。",
+      "say": "エは営業所に立ち入り、帳簿などを調べる内容でした。この検査は行政の権限です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "協会の法定業務を、行政庁や個々の旅行業者の業務と分けます。",
+      "say": "旅行業協会の苦情解決や研修と、行政の監督や立入検査を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,9 +181,9 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "旅行業務又は旅行サービス手配業務の適切な運営を確保するための旅行業者等又は旅行サービス手配\n業者に対する監査及び聴聞",
-      "error_span": "旅行業務又は旅行サービス手配業務の適切な運営を確保するための旅行業者等又は旅行サービス手配\n業者に対する監査及び聴聞",
-      "reason_mode": "brief",
+      "judgement_span": "監査及び聴聞",
+      "error_span": "監査及び聴聞",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -191,23 +191,23 @@
       "verdict": "correct",
       "judgement_span": "旅行者及び旅行に関するサービスを提供する者からの旅行業者等又は旅行サービス手配業者の取り扱\nった旅行業務又は旅行サービス手配業務に対する苦情の解決",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "社員である旅行業者に対し、旅行業務に関する取扱い拡大のための経営指導",
-      "error_span": "社員である旅行業者に対し、旅行業務に関する取扱い拡大のための経営指導",
+      "judgement_span": "取扱い拡大",
+      "error_span": "取扱い拡大",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
-      "judgement_span": "旅行業務に関する取引の公正を確保するために、旅行業者等の営業所若しくは事務所に立ち入り、業\n務の状況又は設備、帳簿、書類その他の物件の検査の実施",
-      "error_span": "旅行業務に関する取引の公正を確保するために、旅行業者等の営業所若しくは事務所に立ち入り、業\n務の状況又は設備、帳簿、書類その他の物件の検査の実施",
-      "reason_mode": "brief",
+      "judgement_span": "立ち入り",
+      "error_span": "立ち入り",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -215,6 +215,29 @@
     {
       "claim": "旅行業協会の業務の判断根拠",
       "source": "https://laws.e-gov.go.jp/law/327AC0100000239"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "旅行業協会と行政の役割",
+      "rows": [
+        [
+          "旅行業協会",
+          "苦情の解決、業務を適正にする研修"
+        ],
+        [
+          "行政",
+          "立入検査や行政処分の手続き"
+        ]
+      ],
+      "caption": "苦情の解決は旅行業協会"
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ、「旅行相談契約は、旅行業者が契約の締結を承諾し、申込金を受理した時に成立する」です。",
+      "say": "正解はイです。旅行相談契約は、旅行業者が承諾した時に成立します。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "旅行相談契約は旅行業者が締結を承諾した時に成立し、申込金の受理を成立要件としない。",
+      "say": "イは承諾と申込金の受け取りを両方必要とする内容でした。旅行相談は、相談や計画作成を頼む契約です。旅行業者が承諾した時に成立し、申込金の受取りは要件ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。法令に反せず旅行者に不利でない書面特約は、標準旅行業約款に優先する。",
+      "say": "アは法令に反せず旅行者に不利でない書面の特約でした。その約束を約款より先に適用します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。旅行業者が相談業務を行った場合、旅行者は所定期日までに相談料金を支払う。",
+      "say": "ウは相談業務を行った後の料金でした。旅行者は指定の期日までに相談料金を支払います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。相談契約は計画作成等を内容とするもので、記載した施設の手配可能性を保証する契約ではありません。",
+      "say": "エは計画に載せた宿や交通機関を手配できるかでした。旅行相談契約は、実際に予約できることを保証しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相談契約の成立時点と、相談料金の支払い時点を区別します。",
+      "say": "相談契約の成立は承諾の時で、相談料や実際の手配とは分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,23 +182,23 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "旅行業者が法令に反せず、かつ、旅行者の不利にならない範囲で書面により特約を結んだときは、そ\nの特約が約款に優先する。",
-      "error_span": "旅行業者が法令に反せず、かつ、旅行者の不利にならない範囲で書面により特約を結んだときは、そ\nの特約が約款に優先する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "旅行相談契約は、旅行業者が契約の締結を承諾し、申込金を受理した時に成立する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "申込金を受理した時",
+      "error_span": "申込金を受理した時",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "旅行業者が契約に基づく業務を行ったときは、旅行者は、旅行業者に対し、旅行業者が定める期日ま\nでに、旅行業者所定の相談料金を支払わなければならない。",
-      "error_span": "旅行業者が契約に基づく業務を行ったときは、旅行者は、旅行業者に対し、旅行業者が定める期日ま\nでに、旅行業者所定の相談料金を支払わなければならない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "旅行業者は、旅行業者が作成した旅行の計画に記載した運送・宿泊機関等について、実際に手配が可\n能であることを保証するものでなく、満員等の事由により、運送・宿泊機関等との間で当該機関が提供\nする運送、宿泊その他の旅行に関するサービスの提供をする契約を締結できなかったとしても、その責\n任を負うものではない。",
-      "error_span": "旅行業者は、旅行業者が作成した旅行の計画に記載した運送・宿泊機関等について、実際に手配が可\n能であることを保証するものでなく、満員等の事由により、運送・宿泊機関等との間で当該機関が提供\nする運送、宿泊その他の旅行に関するサービスの提供をする契約を締結できなかったとしても、その責\n任を負うものではない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -216,5 +216,6 @@
       "claim": "旅行相談契約の判断根拠",
       "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/ryokogyoho/ho_shorei.html"
     }
-  ]
+  ],
+  "visuals": []
 }

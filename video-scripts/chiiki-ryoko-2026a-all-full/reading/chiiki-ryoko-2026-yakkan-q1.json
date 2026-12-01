@@ -120,7 +120,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ、旅行業者が旅行者との間で締結する契約においてです。",
+      "say": "正解はエです。約款に定めのない事項には、旅行業法等以外の法令も適用されます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "約款に定めのない事項に適用する法令は旅行業法等だけではなく、民法など他の法令も含まれる。",
+      "say": "エは、約款にない事項を旅行業法等だけで扱う内容でした。約款は契約に共通するルールです。そこになければ、契約全般を定める民法なども関係します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。国内旅行は本邦内のみの旅行であり、それ以外を海外旅行と定義する。",
+      "say": "アは国内旅行と海外旅行の定義でした。国内だけで行う旅行が国内旅行で、それ以外は海外旅行です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。カード利用日は、契約に基づく旅行代金等の支払又は払戻債務を履行すべき日です。",
+      "say": "イはカード利用日の定義でした。旅行代金を払い、または払い戻す義務を果たすべき日を指します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。募集に先立ち日程・サービス内容・旅行代金等を定めて実施する旅行が募集型企画旅行です。",
+      "say": "ウは募集型企画旅行でした。業者が日程やサービス、代金を先に決め、その内容で参加者を募る旅行です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "約款に定めのない事項に適用される法令の範囲を押さえます。",
+      "say": "約款の定義を確認し、約款に書かれていないことはほかの関係法令も見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "「国内旅行」とは、本邦内のみの旅行をいい、「海外旅行」とは、国内旅行以外の旅行をいう。",
-      "error_span": "「国内旅行」とは、本邦内のみの旅行をいい、「海外旅行」とは、国内旅行以外の旅行をいう。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -190,7 +190,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "「カード利用日」とは、旅行者又は旅行業者が契約に基づく旅行代金等の支払又は払戻債務を履行す\nべき日をいう。",
-      "error_span": "「カード利用日」とは、旅行者又は旅行業者が契約に基づく旅行代金等の支払又は払戻債務を履行す\nべき日をいう。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "「募集型企画旅行」とは、旅行業者が、旅行者の募集のためにあらかじめ、旅行の目的地及び日程、\n旅行者が提供を受けることができる運送又は宿泊のサービスの内容並びに旅行者が旅行業者に支払う\nべき旅行代金の額を定めた旅行に関する計画を作成し、これにより実施する旅行をいう。",
-      "error_span": "「募集型企画旅行」とは、旅行業者が、旅行者の募集のためにあらかじめ、旅行の目的地及び日程、\n旅行者が提供を受けることができる運送又は宿泊のサービスの内容並びに旅行者が旅行業者に支払う\nべき旅行代金の額を定めた旅行に関する計画を作成し、これにより実施する旅行をいう。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -206,8 +206,8 @@
       "choice_label": "エ",
       "verdict": "correct",
       "judgement_span": "旅行業者が旅行者との間で締結する契約において、約款に定めのない事項については、法令又は一般\nに確立された慣習によるが、ここでいう法令とは、旅行業法及び国土交通省令・内閣府令に限られる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s09"
     }
   ],
@@ -216,5 +216,6 @@
       "claim": "募集型企画旅行の定義の判断根拠",
       "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/ryokogyoho/ho_shorei.html"
     }
-  ]
+  ],
+  "visuals": []
 }

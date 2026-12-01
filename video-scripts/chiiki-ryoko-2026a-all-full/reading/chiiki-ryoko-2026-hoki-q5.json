@@ -120,7 +120,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア、法第19条の規定により旅行業者代理業の登録を取り消され、その取消しの日から7年を経過した者です。",
+      "say": "正解はアです。登録を取り消されて七年経っている人は、この拒否事由には当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "拒否事由に該当しない。登録取消しに係る拒否期間は5年であり、取消しから7年を経過している。",
+      "say": "アは取り消しから七年経った人でした。取り消しが理由で登録を拒否される期間は五年です。七年はその期間を過ぎています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。拒否事由に該当する。暴力団員でなくなってから5年を経過していない者も排除の対象です。",
+      "say": "イは暴力団員でなくなって五年経っていない人でした。この期間内は拒否事由に当たります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。拒否事由に該当する。営業所に必要な旅行業務取扱管理者を確実に選任できることが必要です。",
+      "say": "ウは営業所ごとに管理者を確実に選べない人でした。適正な営業を監督する人を確保できないので、登録を拒否されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。拒否事由に該当する。旅行業法違反による罰金の執行終了後5年未満の役員がいる法人です。",
+      "say": "エは旅行業法違反の罰金の執行が終わって三年未満の役員がいる法人でした。五年経っていないので拒否事由です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "登録の拒否事由は、法律で定められた要件に当てはめます。",
+      "say": "取り消しや罰金などは経過年数を見て、管理者は営業所ごとに確保できるかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,15 +182,15 @@
       "choice_label": "ア",
       "verdict": "correct",
       "judgement_span": "法第19 条の規定により旅行業者代理業の登録を取り消され、その取消しの日から７年を経過した者",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "暴力団員による不当な行為の防止等に関する法律第２条第６号に規定する暴力団員でなくなった日か\nら５年を経過していない者",
-      "error_span": "暴力団員による不当な行為の防止等に関する法律第２条第６号に規定する暴力団員でなくなった日か\nら５年を経過していない者",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -198,7 +198,7 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "営業所ごとに法第11 条の２の規定による旅行業務取扱管理者を確実に選任すると認められない者",
-      "error_span": "営業所ごとに法第11 条の２の規定による旅行業務取扱管理者を確実に選任すると認められない者",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "法人であって、その役員のうちに旅行業法に違反して罰金の刑に処せられ、その執行が終わった日か\nら３年を経過していない者があるもの",
-      "error_span": "法人であって、その役員のうちに旅行業法に違反して罰金の刑に処せられ、その執行が終わった日か\nら３年を経過していない者があるもの",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     }
@@ -215,6 +215,37 @@
     {
       "claim": "登録の拒否事由の判断根拠",
       "source": "https://laws.e-gov.go.jp/law/327AC0100000239"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "登録を拒む条件",
+      "rows": [
+        [
+          "登録取消し",
+          "取消しから5年未満"
+        ],
+        [
+          "暴力団の元構成員",
+          "離脱から5年未満"
+        ],
+        [
+          "営業所",
+          "管理者を確実に選任できない"
+        ],
+        [
+          "法人の役員",
+          "旅行業法違反の罰金執行終了から5年未満"
+        ]
+      ],
+      "caption": "取消しから7年は5年の期間を過ぎている"
     }
   ]
 }
