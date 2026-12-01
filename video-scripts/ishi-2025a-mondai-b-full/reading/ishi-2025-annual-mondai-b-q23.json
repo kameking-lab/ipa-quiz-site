@@ -1,0 +1,303 @@
+{
+  "question_id": "ishi-2025-annual-mondai-b-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "乳児で緊急処置を要するバイタルサインはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "体　温 38.0 ℃"
+      },
+      {
+        "label_official": "b",
+        "text": "脈　拍 52/分"
+      },
+      {
+        "label_official": "c",
+        "text": "血　圧 76/52　mmHg"
+      },
+      {
+        "label_official": "d",
+        "text": "呼吸数 36/分"
+      },
+      {
+        "label_official": "e",
+        "text": "SpO2 96 %（room air）"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "乳児で緊急処置を要するバイタルサインはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。乳児。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "乳児で緊急処置を要するバイタルサインはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。体 温 38.0度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。脈 拍 52割る分。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。血 圧 76割る52ミリメートル水銀柱。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。呼吸数 36割る分。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。SpO2 96パーセント、room air。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "乳児で緊急処置を要するバイタルサインはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー、脈 拍 52割る分です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは「脈 拍 52割る分」という内容でした。脈拍52割る分は乳児として著明な徐脈です。提示されたバイタルサインの中では、この脈拍の低さに緊急性がある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは「体 温 38.0度」という内容でした。発熱は評価が必要だが、提示された中で最優先の異常は徐脈です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは「血 圧 76割る52ミリメートル水銀柱」という内容でした。提示された血圧より脈拍52割る分の異常が際立つ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは「呼吸数 36割る分」という内容でした。呼吸数36割る分はこの選択肢中で緊急性の高い所見ではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは「SpO2 96パーセント、room air、」という内容でした。室内気でのSpO2 96パーセントは高度の酸素化障害を示さない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "e"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "脈　拍 52/分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "体　温 38.0 ℃",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "血　圧 76/52　mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "呼吸数 36/分",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "SpO2 96 %（room air）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "乳児",
+      "rows": [
+        [
+          "脈 拍 52/分",
+          "脈拍52/分は乳児として著明な徐脈である"
+        ],
+        [
+          "体 温 38.0 ℃",
+          "発熱は評価が必要だが、提示された中で最優先の異常は徐脈である"
+        ],
+        [
+          "血 圧 76/52 mmHg",
+          "提示された血圧より脈拍52/分の異常が際立つ"
+        ],
+        [
+          "呼吸数 36/分",
+          "呼吸数36/分はこの選択肢中で緊急性の高い所見ではない"
+        ]
+      ]
+    }
+  ]
+}
