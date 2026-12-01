@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。鉄工やすりには、荒目、中目、細目、油目があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "日本産業規格の鉄工やすりの分類では、荒目、中目、細目、油目があります。問題の列挙には細目がありません。",
+      "say": "問題では、鉄工やすりの目を荒目、中目、油目の3種類としています。目は、材料を削るためにやすりに並ぶ細かな刃です。日本産業規格では、挙がっている3つに加えて、細目もあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "目の粗さでは、中目と油目の間に細目があります。",
+      "say": "やすりの目は粗いものから細かなものまであり、設問では細目が抜けています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -116,7 +116,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "日本産業規格（JIS）によれば、鉄工やすりの目の種類は、荒目、中目及び油目の3種類であるとされている。",
-      "error_span": "正しい",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason_correct"
     },
@@ -134,6 +134,23 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "鉄工やすりの目の種類",
+      "rows": [
+        [
+          "粗い側から細かい側",
+          "荒目 → 中目 → 細目 → 油目"
+        ]
+      ],
+      "caption": "設問には細目が抜けている"
     }
   ]
 }

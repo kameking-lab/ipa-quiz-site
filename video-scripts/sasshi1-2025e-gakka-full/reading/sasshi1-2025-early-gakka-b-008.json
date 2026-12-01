@@ -110,7 +110,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。アクリル系です。",
+      "say": "正解はニ。1成分形で乾燥によって固まるものは、アクリル系です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -121,17 +121,47 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この問のアクリル系は、乾燥して硬化する1成分形のシーリング材です。",
+      "say": "ニのアクリル系は、乾燥して固まる1成分形です。1成分形とは、別の硬化剤を混ぜずに使うものです。このアクリル系は、水分が抜けると固まります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのシリコーン系の1成分形には、空気中の湿気と反応して固まるものがあります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロのポリサルファイド系は、設問でいう乾燥硬化型のアクリル系とは固まり方が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reveal.r3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハのポリウレタン系の1成分形は、湿気との反応を利用する型があり、乾燥で固まるという説明に合いません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "材料の成分の数と、硬化が進む仕組みは別の分類です。",
+      "say": "シーリング材は、成分数と、乾燥か反応かという固まり方の両方で区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,24 +174,24 @@
       "verdict": "incorrect",
       "judgement_span": "シリコーン系",
       "error_span": "シリコーン系",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ポリサルファイド系",
       "error_span": "ポリサルファイド系",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ポリウレタン系",
       "error_span": "ポリウレタン系",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r3"
     },
     {
       "choice_label": "ニ",
@@ -170,6 +200,34 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_correct"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reveal.r2",
+        "reveal.r3",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "1成分形シーリング材の硬化",
+      "rows": [
+        [
+          "乾燥硬化",
+          "水分が抜けて固まる"
+        ],
+        [
+          "湿気硬化",
+          "空気中の湿気と反応して固まる"
+        ],
+        [
+          "設問の乾燥硬化形",
+          "アクリル系"
+        ]
+      ],
+      "caption": "成分数が同じでも固まり方が異なる"
     }
   ]
 }

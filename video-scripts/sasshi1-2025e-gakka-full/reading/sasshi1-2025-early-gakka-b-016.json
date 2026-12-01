@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。戸先かまち強さです。",
+      "say": "正解はニ。戸先かまち強さは、設問のスイングドアセットの必須性能ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この規格で問われるスイングドアセットの必須性能に、戸先かまち強さは含まれません。",
+      "say": "ニは、戸先かまちの強さです。戸先かまちは、蝶番から遠い、扉の閉まる側の縁です。この設問のスイングドアセットには、必須の性能として含まれません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。ねじり強さは、戸にねじりが加わるときの変形に関する性能です。",
+      "say": "イのねじり強さは、扉がねじられたときに変形しにくいかを表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。鉛直荷重強さは、戸に加わる上下方向の荷重に対する強さです。",
+      "say": "ロの鉛直荷重強さは、上下方向から力を受けたときの強さです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。耐衝撃性は、戸が衝撃を受けたときの性能です。",
+      "say": "ハの耐衝撃性は、物が当たるなどの衝撃に対する性能です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規格上の必須性能は、ドアセットの開閉形式ごとに確認します。",
+      "say": "製品に求められる性能は、設問にあるドアの開き方に応じて確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,24 +174,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ねじり強さ",
-      "error_span": "ねじり強さ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "鉛直荷重強さ",
-      "error_span": "鉛直荷重強さ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "耐衝撃性",
-      "error_span": "耐衝撃性",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -208,6 +208,34 @@
       "literal": "JIS",
       "meaning": "問題文・選択肢の表記",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reason_1",
+        "reason_2",
+        "reason_3",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "スイングドアセットの必須性能",
+      "rows": [
+        [
+          "ねじり強さ",
+          "ねじれへの強さ"
+        ],
+        [
+          "鉛直荷重強さ",
+          "上下方向の力への強さ"
+        ],
+        [
+          "耐衝撃性",
+          "衝撃への強さ"
+        ]
+      ],
+      "caption": "戸先かまち強さはこの必須性能に含まれない"
     }
   ]
 }

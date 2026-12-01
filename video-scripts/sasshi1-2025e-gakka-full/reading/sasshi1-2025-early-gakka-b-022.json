@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空欄1、空欄2ともに内側、つまり室内側です。",
+      "say": "正解はハ。特記のない場合、縦断面図の右と横断面図の手前が、どちらも室内側です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "特記がない場合、縦断面図は右側を、横断面図は手前側を、それぞれ内側、つまり室内側とします。",
+      "say": "ハは、2つの空欄がどちらも内側という組み合わせです。断面図は、物を切ったと考えて、切り口を描く図です。この建具の図では、特記がなければ縦に切った図の右が室内側、横に切った図の手前が室内側です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "縦断面は右が室内側、横断面は手前が室内側です。",
+      "say": "建具の断面図は、縦なら右、横なら手前を室内側として読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,6 +190,27 @@
       "literal": "( )",
       "meaning": "解答欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "金属製建具の断面図",
+      "rows": [
+        [
+          "縦断面図",
+          "右側"
+        ],
+        [
+          "横断面図",
+          "手前側"
+        ]
+      ],
+      "caption": "特記がない場合の室内側"
     }
   ]
 }

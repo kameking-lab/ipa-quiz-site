@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。幅75センチメートル以上、高さ1.2メートル以上です。",
+      "say": "正解はハ。非常用の進入口は、幅75センチメートル以上、高さ1.2メートル以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "建築基準法施行令では、非常用の進入口は幅75センチメートル以上、高さ1.2メートル以上です。",
+      "say": "ハの組み合わせは、幅75センチメートル、高さ1.2メートルを下限とします。非常用の進入口は、火災などのとき、外から消防隊が入るための開口部です。設問の建築基準法施行令では、幅も高さも以上という条件です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "幅と高さは別の下限で、設問ではそれぞれ単位も異なります。",
+      "say": "非常用進入口の寸法は、幅と高さの下限を一緒に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,6 +206,27 @@
     {
       "claim": "非常用の進入口の幅と高さの下限",
       "source": "https://laws.e-gov.go.jp/law/325CO0000000338#Mp-At_126_7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "非常用進入口の最小寸法",
+      "rows": [
+        [
+          "幅",
+          "75 cm 以上"
+        ],
+        [
+          "高さ",
+          "1.2 m 以上"
+        ]
+      ],
+      "caption": "幅と高さは下限ちょうどを含む"
     }
   ]
 }

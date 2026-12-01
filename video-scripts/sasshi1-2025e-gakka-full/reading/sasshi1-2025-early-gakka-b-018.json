@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。約660度です。",
+      "say": "正解はロ。1気圧でのアルミニウムの融点は、約660度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "1気圧でアルミニウムが固体から液体になる温度は、約660度です。",
+      "say": "ロの約660度が、1気圧のアルミニウムの融点です。融点とは、固体が液体に変わる温度です。設問では気圧を1気圧と決めているので、その条件の値を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この問題では、金属の種類と1気圧という条件を組にして考えます。",
+      "say": "金属を加熱するとき、固体が液体になる境目の温度が融点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,6 +183,27 @@
       "literal": "°C",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "アルミニウムの融点",
+      "rows": [
+        [
+          "圧力",
+          "1気圧"
+        ],
+        [
+          "温度",
+          "約 660 ℃"
+        ]
+      ],
+      "caption": "融点は固体から液体に変わる温度"
     }
   ]
 }

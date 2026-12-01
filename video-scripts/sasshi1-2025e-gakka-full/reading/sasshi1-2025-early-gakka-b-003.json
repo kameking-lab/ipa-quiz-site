@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。アンカープレートを取り付けたサッシ又はドアを工場で型枠に固定し、コンクリートを打ち込んで一体とするという記述です。",
+      "say": "正解はニ。工場の型枠に建具を固定し、コンクリートと一体にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,17 +125,47 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "アンカープレートを付けたサッシ又はドアを工場の型枠に固定して、コンクリートを打ち込みます。すると、工場で作る部材と建具が一体になります。",
+      "say": "ニは、アンカープレート付きの建具を工場の型枠に固定してから、コンクリートを入れる方法です。アンカープレートは枠を固定する金物です。コンクリートが固まると、部材と枠が一体になります。",
       "transform_codes": [
         "oral_syntax"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの鉄骨鉄筋コンクリートの作業と同時に打ち込む記述は、工場で製作する手順を示していません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reveal.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、現場の型枠へ打込み前に付ける方法です。設問のピーシー打込みは工場で行います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "reveal.r3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、出来上がったピーシーに現場で取り付ける方法です。打込みと一体にする手順ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピーシー打込み工法では、工場でコンクリート部材を作る段階で建具を組み込みます。",
+      "say": "ピーシー打込み工法では、工場で部材を作るときに枠を組み込みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,24 +178,24 @@
       "verdict": "incorrect",
       "judgement_span": "サッシ又はドアを鉄骨鉄筋コンクリートの作業と同時に打込み、取り付ける。",
       "error_span": "サッシ又はドアを鉄骨鉄筋コンクリートの作業と同時に打込み、取り付ける。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "brief",
+      "covered_by": "reveal.r1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "建築現場で、コンクリート打込み前に、型枠にサッシ又はドアを取り付ける。",
       "error_span": "建築現場で、コンクリート打込み前に、型枠にサッシ又はドアを取り付ける。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "PC（プレキャストコンクリート）に直接、サッシ又はドアを現場で取り付ける。",
       "error_span": "PC（プレキャストコンクリート）に直接、サッシ又はドアを現場で取り付ける。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason_correct"
+      "reason_mode": "detailed",
+      "covered_by": "reveal.r3"
     },
     {
       "choice_label": "ニ",
@@ -181,6 +211,34 @@
       "literal": "PC",
       "meaning": "英字の読み",
       "reading": "ピーシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "reveal.r1",
+        "reveal.r2",
+        "reveal.r3",
+        "summary"
+      ],
+      "kind": "steps",
+      "title": "PC部材へのサッシ打込み",
+      "rows": [
+        [
+          "建具",
+          "アンカープレートを付ける"
+        ],
+        [
+          "型枠",
+          "工場で建具を固定"
+        ],
+        [
+          "打込み",
+          "コンクリートを打って一体化"
+        ]
+      ],
+      "caption": "工場でコンクリートと建具を一体にする"
     }
   ]
 }

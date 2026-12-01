@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。40センチメートルです。",
+      "say": "正解はハ。つり足場の作業床は、幅40センチメートル以上で、すき間をなくします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason_correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "労働安全衛生規則では、つり足場の作業床の幅は40センチメートル以上で、隙間がないようにします。",
+      "say": "ハの40センチメートルが、つり足場の作業床の最低幅です。作業床は人が立って作業する場所です。労働安全衛生規則では、40センチメートル以上の幅に加え、床のすき間をなくすよう定めています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -132,7 +132,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業床には、幅と隙間の両方の条件があります。",
+      "say": "つり足場の床は、幅の下限とすき間がないことを両方確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,6 +189,27 @@
     {
       "claim": "つり足場の作業床の幅と隙間の要件",
       "source": "https://laws.e-gov.go.jp/law/347M50002000032#Mp-At_574"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason_correct",
+        "summary"
+      ],
+      "kind": "table",
+      "title": "つり足場の作業床",
+      "rows": [
+        [
+          "幅",
+          "40 cm 以上"
+        ],
+        [
+          "床",
+          "すき間がないようにする"
+        ]
+      ],
+      "caption": "幅とすき間の条件を満たす"
     }
   ]
 }
