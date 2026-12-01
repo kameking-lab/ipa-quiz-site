@@ -1,0 +1,180 @@
+{
+  "question_id": "shiho-tanto-2025-annual-constitution-q17-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001443620.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001444424.pdf",
+    "law_reference_date": "2025-07-20"
+  },
+  "original": {
+    "prompt": "違憲審査に関する次のアからウまでの各記述について、ｂの見解がａの見解の根拠となっている場合には１を、そうでない場合には２を選びなさい。",
+    "conditions": [
+      "ア．ａ．裁判所の違憲審査権は、具体的な争訟事件を前提としてその手続の中で行使されるべきである。\nｂ．判例となり得るのは、結論に至る上で決定的な理由付け部分に限られる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "根拠となっている"
+      },
+      {
+        "label_official": "2",
+        "text": "根拠となっていない"
+      }
+    ],
+    "answer_official_label": "2",
+    "answer_field": "1"
+  },
+  "ask": {
+    "text": "違憲審査について、当てはまるものはどれか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。違憲審査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "違憲審査に関する次のアからウまでの各記述について、ビーの見解がエーの見解の根拠となっている場合には1を、そうでない場合には2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア、エー、裁判所の違憲審査権は、具体的な争訟事件を前提としてその手続の中で行使されるべきである。 ビー、判例となり得るのは、結論に至る上で決定的な理由付け部分に限られる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。根拠となっている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。根拠となっていない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q17.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "違憲審査について、当てはまるものはどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、根拠となっていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "判例。以前の裁判で示された判断です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、根拠となっていないという内容でした。根拠となっていない。エーは違憲審査権を具体的争訟の解決に付随して行使されるものとする付随的違憲審査制の考え方です。ビーは判例として拘束力を持つ部分を判決理由中の決定的部分、レイシオ・デシデンダイ、に限るという判例の範囲に関する議論であり、付随的審査制から導かれる帰結の一つとはいえても、エーを根拠付けるものではない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各準則の正当化根拠、司法の謙抑、民主政の過程の尊重、法秩序の統一性、との対応関係を押さえる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "根拠となっている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q17.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "根拠となっていない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.09"
+      ],
+      "kind": "term_list",
+      "title": "違憲審査",
+      "rows": [
+        [
+          "2番",
+          "根拠となっていない"
+        ]
+      ]
+    }
+  ]
+}

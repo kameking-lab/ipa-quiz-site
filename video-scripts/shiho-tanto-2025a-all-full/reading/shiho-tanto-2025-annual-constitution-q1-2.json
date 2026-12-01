@@ -1,0 +1,180 @@
+{
+  "question_id": "shiho-tanto-2025-annual-constitution-q1-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001443620.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001444424.pdf",
+    "law_reference_date": "2025-07-20"
+  },
+  "original": {
+    "prompt": "「公共の福祉」に関する次のアからウまでの各記述について、ｂの見解がａの見解の批判となっている場合には１を、そうでない場合には２を選びなさい。",
+    "conditions": [
+      "イ．ａ．憲法第２２条・第２９条の「公共の福祉」は経済的・社会的な政策的人権制約の根拠となるが、憲法第１２条・第１３条の「公共の福祉」はそのような制約の根拠とはならず、人権の内在的制約のみを意味する。\nｂ．憲法第１２条・第１３条を倫理的・訓示的規定として解釈すると、新しい人権を基礎付ける包括的な人権条項として憲法第１３条を活用することができなくなる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "批判となっている"
+      },
+      {
+        "label_official": "2",
+        "text": "批判となっていない"
+      }
+    ],
+    "answer_official_label": "2",
+    "answer_field": "2"
+  },
+  "ask": {
+    "text": "見解ビーは、見解エーの批判となっているか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。公共の福祉。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「公共の福祉」に関する次のアからウまでの各記述について、ビーの見解がエーの見解の批判となっている場合には1を、そうでない場合には2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "イ、エー、憲法第22条・第29条の「公共の福祉」は経済的・社会的な政策的人権制約の根拠となるが、憲法第12条・第13条の「公共の福祉」はそのような制約の根拠とはならず、人権の内在的制約のみを意味する。 ビー、憲法第12条・第13条を倫理的・訓示的規定として解釈すると、新しい人権を基礎付ける包括的な人権条項として憲法第13条を活用することができなくなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。批判となっている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。批判となっていない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "見解ビーは、見解エーの批判となっているか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、批判となっていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "公共の福祉。ほかの人の権利などとの調整を考える憲法上の言葉です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、批判となっていないという内容でした。ビーは、憲法12条・13条を倫理的・訓示的規定にとどまると解する内在・外在二元的制約説に向けられた批判、13条を新しい人権の根拠となる包括的人権条項として使えなくなる、です。ところがエーは、12条・13条の「公共の福祉」に人権の内在的制約という法的意味を認めており、これらを訓示的規定と解しているわけではないから、ビーはエーに対する批判として噛み合わない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーが批判している学説の前提が、エーの見解の内容と一致しているかを確認することがポイントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "批判となっている",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q1.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "批判となっていない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.09"
+      ],
+      "kind": "term_list",
+      "title": "公共の福祉",
+      "rows": [
+        [
+          "2番",
+          "bはaに対する批判として噛み合わない"
+        ]
+      ]
+    }
+  ]
+}

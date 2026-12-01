@@ -1,0 +1,307 @@
+{
+  "question_id": "shino-kunrenshi-2024-annual-am-q67",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-10a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "80歳の女性。白内障で矯正視力が0.4〈小数視力〉であった。白内障手術によって矯正視力はlogMARで4段階上昇した。\n術後矯正視力〈小数視力〉はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.1"
+      },
+      {
+        "label_official": "2",
+        "text": "0.4"
+      },
+      {
+        "label_official": "3",
+        "text": "0.8"
+      },
+      {
+        "label_official": "4",
+        "text": "1.0"
+      },
+      {
+        "label_official": "5",
+        "text": "1.5"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "術後矯正視力、小数視力、はどれか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q67.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問67。術後矯正視力〈小数視力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "80歳の女性。白内障で矯正視力が0.4、小数視力、であった。白内障手術によって矯正視力はlogMARで4段階上昇した。 術後矯正視力、小数視力、はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.4。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q67.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "術後矯正視力、小数視力、はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は、4番、1.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q67.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "視力。物の細かい違いを見分ける力です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q67.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、1.0という内容でした。ログマー 0.4から0.4下がって0となり、小数視力1.0に一致します。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q67.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0.1という内容でした。0.1はlogMAR 1.0にあたります。これは術前よりかなり悪い視力で、上昇ではなく低下です。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q67.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、0.4という内容でした。0.4は術前の視力そのもので、変化がありません。4段階上昇という条件に合いません。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q67.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、0.8という内容でした。0.8はlogMAR約0.1で、約3段階の上昇にとどまります、0.4、次に、0.5、次に、0.6、次に、0.8。4段階には1段階足りません。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q67.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、1.5という内容でした。1.5はlogMAR約引く0.18で、約6段階の上昇にあたります。4段階を超えています。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q67.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "logMAR視力は小数視力の逆数の常用対数で表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.8",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q67.15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q67.11",
+        "q67.12",
+        "q67.13",
+        "q67.14"
+      ],
+      "kind": "compare",
+      "title": "術後矯正視力〈小数視力",
+      "rows": [
+        [
+          "4番",
+          "logMAR 0.4から0.4下がって0となり、小数視力1.0に一致します"
+        ],
+        [
+          "1番",
+          "0.1はlogMAR 1.0にあたります"
+        ],
+        [
+          "2番",
+          "0.4は術前の視力そのもので、変化がありません"
+        ],
+        [
+          "3番",
+          "0.8はlogMAR約0.1で、約3段階の上昇にとどまります(0.4→0.5→0.6→0.8)"
+        ]
+      ],
+      "active": {
+        "q67.11": 0,
+        "q67.12": 1,
+        "q67.13": 2,
+        "q67.14": 3
+      }
+    }
+  ]
+}

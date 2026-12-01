@@ -1,0 +1,180 @@
+{
+  "question_id": "shiho-tanto-2025-annual-constitution-q20-2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001443620.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001444424.pdf",
+    "law_reference_date": "2025-07-20"
+  },
+  "original": {
+    "prompt": "条約に関する次のアからウまでの各記述について、それぞれ正しい場合には１を、誤っている場合には２を選びなさい。",
+    "conditions": [
+      "イ．憲法第９８条第２項にいう「条約」は、その名称を問わず、日本国と外国との間の文書による合意を広く含むところ、同項にいう「日本国が締結した条約」は、全て国会の承認を経て成立したものである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "2",
+    "answer_field": "2"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤っているか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。条約。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "条約に関する次のアからウまでの各記述について、それぞれ正しい場合には1を、誤っている場合には2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "イ、憲法第98条第2項にいう「条約」は、その名称を問わず、日本国と外国との間の文書による合意を広く含むところ、同項にいう「日本国が締結した条約」は、全て国会の承認を経て成立したものである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q20.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤っているか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番、誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "違憲。憲法に反することです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、誤っているという内容でした。憲法98条2項の「日本国が締結した条約」には、国会の承認を経た条約、73条3号、のほか、既存の条約や法律の範囲内で実施される行政取極など、内閣の外交関係処理権限、73条2号、に基づき国会の承認を経ずに締結された国際約束も含まれる。全てが国会の承認を経たものとはいえない。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q20.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全てが国会の承認を経たものとはいえない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q20.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.09"
+      ],
+      "kind": "term_list",
+      "title": "条約",
+      "rows": [
+        [
+          "2番",
+          "全てが国会の承認を経たものとはいえない"
+        ]
+      ]
+    }
+  ]
+}
