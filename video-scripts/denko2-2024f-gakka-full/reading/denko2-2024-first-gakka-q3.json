@@ -1,0 +1,266 @@
+{
+  "question_id": "denko2-2024-first-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.shiken.or.jp/construction/upload/20240526_co_second_q01.pdf",
+    "answer_url": "https://www.shiken.or.jp/construction/upload/20240526_co_second_a01.pdf",
+    "official_question_label": "問3",
+    "attribution": "出典：令和6年度上期第二種電気工事士学科試験 問3（電気技術者試験センター）。原本のイ・ロ・ハ・ニをア・イ・ウ・エに置換。"
+  },
+  "original": {
+    "prompt": "電線の接続不良により,接続点の接触抵抗が0.2Ωとなった。この電線に15Aの電流が流れると,接続点から1時間に発生する熱量[kJ]は。ただし,接触抵抗の値は変化しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "11"
+      },
+      {
+        "label_official": "ロ",
+        "text": "45"
+      },
+      {
+        "label_official": "ハ",
+        "text": "72"
+      },
+      {
+        "label_official": "ニ",
+        "text": "162"
+      }
+    ],
+    "answer_official_label": "ニ"
+  },
+  "ask": {
+    "text": "電線の接続不良について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。電線の接続不良。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電線の接続不良により、接続点の接触抵抗が0.2オームとなった。この電線に15アンペアの電流が流れると、接続点から1時間に発生する熱量、単位はキロジュール、は。ただし、接触抵抗の値は変化しないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice1",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。11。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.choice2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。45。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q3.choice3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。72。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3.choice4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。162。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q3.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電線の接続不良について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal",
+      "role": "reveal",
+      "source_ref": "choices[ニ]",
+      "say": "正解はニ。162。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q3.reason4",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、162、という内容でした。条件を読み直します。0.2オーム。15アンペア。1時。ジュール熱の式キューイコールアイの2乗アール、ティー、かっこ、ティー、秒、を用いる。電流アイイコール15アンペア、接触抵抗アールイコール0.2オーム、時間ティーイコール1時間イコール3600秒。キューイコール15の2乗かける0.2かける3600イコール225かける0.2かける3600イコール45かける3600イコール162000ジュールイコール162キロジュール。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q3.reason1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、11、という内容でした。11キロジュールは、電流を2乗する式キューイコールアイの2乗アール、ティーを用いるべきところを誤って2乗せずキューイコールIRt、かっこ、15かける0.2かける3600イコール10800ジュールおよそ10.8キロジュール、として計算してしまった場合に生じ得る値と考えられる。四捨五入すると11に近い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.reason2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、45、という内容でした。45キロジュールは、消費電力、瞬時値、ピーイコールアイの2乗アールイコール15の2乗かける0.2イコール45、単位はワット、までは正しく求めたものの、これに時間、1時間イコール3600秒、を掛けて熱量に変換することを忘れ、45ワットの数値をそのままケー、ジェーとして扱ってしまった場合に生じ得る値と考えられる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q3.reason3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、72、という内容でした。72キロジュールは、電流を15アンペアではなく10アンペアとして代入すると10の2乗かける0.2かける3600イコール72、ゼロ、ゼロ、ゼロジュールとなる値。問題文の電流15アンペアなら162キロジュールなので一致しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q3.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "キューイコール15の2乗かける0.2かける3600イコール225かける0.2かける3600イコール45かける3600イコール162000ジュールイコール162キロジュール。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason1"
+      ]
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "45",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason2"
+      ]
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "72",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason3"
+      ]
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "correct",
+      "judgement_span": "162",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason4"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "電線の接続不良",
+      "after_segment": "q3.reason4",
+      "rows": [
+        [
+          "式1",
+          "ジュール熱の式Q=I²Rt(t:秒)を用いる"
+        ],
+        [
+          "式2",
+          "電流I=15A,接触抵抗R=0.2Ω,時間t=1時間=3600秒"
+        ],
+        [
+          "式3",
+          "Q=15²×0.2×3600=225×0.2×3600=45×3600=162000J=162kJ"
+        ],
+        [
+          "求めた値",
+          "162"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "0.2Ω",
+        "15A",
+        "1時"
+      ]
+    }
+  ]
+}
