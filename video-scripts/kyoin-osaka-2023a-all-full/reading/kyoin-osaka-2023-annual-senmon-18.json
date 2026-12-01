@@ -1,0 +1,340 @@
+{
+  "question_id": "kyoin-osaka-2023-annual-senmon-18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_shougakkou_takuitsu_modai-2132kb.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/00_syougakkou_takuitsu_seitou-139kb.pdf"
+  },
+  "original": {
+    "prompt": "次の図のような高さが 18 cm の円錐の容器に 240 cm³の水を入れた。このとき，水面と容器の上の面が平行になるようにして深さを測ったところ，12 cm になった。水はあと何 cm³入るか。\n次の１～５から一つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "120 cm³"
+      },
+      {
+        "label_official": "2",
+        "text": "300 cm³"
+      },
+      {
+        "label_official": "3",
+        "text": "360 cm³"
+      },
+      {
+        "label_official": "4",
+        "text": "540 cm³"
+      },
+      {
+        "label_official": "5",
+        "text": "570 cm³"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "円錐の容器を満たすには、あと何立方センチメートル必要ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。円錐容器の水量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の図のような高さが 18センチメートル の円錐の容器に 240立方センチメートルの水を入れた。このとき,水面と容器の上の面が平行になるようにして深さを測ったところ,12センチメートル になった。水はあと何 シーエムの3乗入るか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q18.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "次の1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "先端を下にした円錐の高さは18センチメートル、水面から先端までの深さは12センチメートル。",
+      "transform_codes": [
+        "figure",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.06",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "水面は容器の口に平行である。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。120立方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。300立方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。360立方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。540立方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。570立方センチメートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "円錐の容器を満たすには、あと何立方センチメートル必要ですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.13",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。570立方センチメートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、570立方センチメートルです。条件は全体が18センチメートル、水の深さが12センチメートル、入っている水が240立方センチメートルです。水面は口と平行なので、水の部分と全体は同じ形です。全体は高さが水の部分の1.5倍です。横の2方向と高さがそれぞれ1.5倍なので、体積は1.5を3回掛けた分です。満水で810立方センチメートル。すでに240入っているので、残り570です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q18.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "すでに240入っているので、残り570です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "120 cm³",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "300 cm³",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "360 cm³",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "540 cm³",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "570 cm³",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " cm",
+      "meaning": "数値の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": " cm³",
+      "meaning": "数値の単位",
+      "reading": "立方センチメートル"
+    },
+    {
+      "literal": "m³",
+      "meaning": "累乗",
+      "reading": "エムの3乗"
+    },
+    {
+      "literal": "c",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "先端を下にした円錐の高さは18 cm、水面から先端までの深さは12 cm。水面は容器の口に平行である",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-osaka/2023/senmon-18.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-osaka/2023/senmon-18.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q18.14",
+      "kind": "calc",
+      "title": "円錐容器の水量",
+      "rows": [
+        [
+          "深さの比",
+          "水入り部分 : 全体 ＝ 2 : 3"
+        ],
+        [
+          "満水量",
+          "240 × (3/2)³ ＝ 810 cm³"
+        ],
+        [
+          "残り",
+          "810 − 240 ＝ 570 cm³"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "容器の高さ",
+          "18 cm"
+        ],
+        [
+          "水の深さ",
+          "12 cm"
+        ],
+        [
+          "入っている水",
+          "240 cm³"
+        ]
+      ]
+    }
+  ]
+}

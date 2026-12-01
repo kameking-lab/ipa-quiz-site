@@ -1,0 +1,368 @@
+{
+  "question_id": "kyoin-osaka-2023-annual-kyotsu-22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r06_1jimondai0712.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r06_1jiseitou.pdf"
+  },
+  "original": {
+    "prompt": "Ａさん、Ｂさんの２人は、それぞれカードを４枚ずつ所持している。所持しているカードにはそれぞれ○、●、△、▲の４種類の記号が書かれている。お互い丸の記号（○、●）から１枚と、三角の記号（△、▲）から１枚の計２枚を場に出す。この時、それぞれが２枚ずつ出すので、場には計４枚（２枚は丸の記号、２枚は三角の記号）のカードが出ている。場にある４枚のカードのうち、○と△の両方が場にある確率として最も近い数値はどれか。１～５から一つ選べ。\nなお、カードを場に出すときの確率は、どのカードも同様に確からしいものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "６％"
+      },
+      {
+        "label_official": "2",
+        "text": "24％"
+      },
+      {
+        "label_official": "3",
+        "text": "36％"
+      },
+      {
+        "label_official": "4",
+        "text": "56％"
+      },
+      {
+        "label_official": "5",
+        "text": "72％"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "白い丸と白い三角が両方とも出る確率に最も近いものを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。記号カードの確率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、ビーさんの2人は、それぞれカードを4枚ずつ所持している。所持しているカードにはそれぞれまる、黒いまる、三角、黒い三角の4種類の記号が書かれている。お互い丸の記号、まる、黒いまる、から1枚と、三角の記号、三角、黒い三角、から1枚の計2枚を場に出す。この時、それぞれが2枚ずつ出すので、場には計4枚、2枚は丸の記号、2枚は三角の記号、のカードが出ている。場にある4枚のカードのうち、まると三角の両方が場にある確率として最も近い数値はどれか。1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q22.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "なお、カードを場に出すときの確率は、どのカードも同様に確からしいものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。24パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。36パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。56パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。72パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q22.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "白い丸と白い三角が両方とも出る確率に最も近いものを選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。56パーセント。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、56パーセントです。条件は2人がそれぞれ、丸と三角から1枚ずつ選びます。丸の白が出ないのは、2人とも黒い丸を選ぶときだけです。4通りに1つが両方黒なので、白が出るのは4分の3です。三角の白も4分の3です。この2つは独立に選ぶので、両方出る確率は16分の9、56.25パーセントです。最も近いのは56パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、6パーセントです。丸カード二枚の両方が黒丸である確率は4分の1なので、白丸が少なくとも一枚ある確率は4分の3です。白三角についても同じで、両方を満たす確率は6パーセントを超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、24パーセントです。選び方は両者の丸と三角が各二通りなので16通りある。丸二枚の組と三角二枚の組で、それぞれ四通りのうち三通りが白を含み、9通りが条件を満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、36パーセントです。白丸が場に出る確率は4分の3、白三角が出る確率も4分の3です。積は16分の9となり、36パーセントにはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、72パーセントです。約75パーセントは白丸または白三角の一方だけに着目したときの出現確率です。白丸と白三角の両方が出るには二つの確率を掛け、約56パーセントとなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最も近いのは56パーセントです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "６％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "24％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "36％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "56％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "72％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q22.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "○",
+      "meaning": "図の形・マーク",
+      "reading": "まる"
+    },
+    {
+      "literal": "●",
+      "meaning": "図の形・マーク",
+      "reading": "黒いまる"
+    },
+    {
+      "literal": "△",
+      "meaning": "図の形・マーク",
+      "reading": "三角"
+    },
+    {
+      "literal": "▲",
+      "meaning": "図の形・マーク",
+      "reading": "黒い三角"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "1/4",
+      "meaning": "分数",
+      "reading": "4分の1"
+    },
+    {
+      "literal": "3/4",
+      "meaning": "分数",
+      "reading": "4分の3"
+    },
+    {
+      "literal": "9/16",
+      "meaning": "分数",
+      "reading": "16分の9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q22.11",
+      "kind": "calc",
+      "title": "記号カードの確率",
+      "rows": [
+        [
+          "白い丸が出る確率",
+          "1 − 1/4 ＝ 3/4"
+        ],
+        [
+          "白い三角が出る確率",
+          "1 − 1/4 ＝ 3/4"
+        ],
+        [
+          "両方が出る確率",
+          "3/4 × 3/4 ＝ 56.25%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "人数",
+          "2人"
+        ],
+        [
+          "各人のカード",
+          "白い丸、黒い丸、白い三角、黒い三角"
+        ],
+        [
+          "選び方",
+          "丸と三角から各1枚"
+        ]
+      ]
+    }
+  ]
+}

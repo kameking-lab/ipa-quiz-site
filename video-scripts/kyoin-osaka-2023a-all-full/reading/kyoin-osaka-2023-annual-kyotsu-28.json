@@ -1,0 +1,459 @@
+{
+  "question_id": "kyoin-osaka-2023-annual-kyotsu-28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r06_1jimondai0712.pdf",
+    "answer_url": "https://kyoin-pref-osaka.com/wp/wp-content/uploads/2025/02/r06_1jiseitou.pdf"
+  },
+  "original": {
+    "prompt": "次の案内文に書かれている内容として最も適切なものはどれか。１～５から一つ選べ。\nCityPass Usage Guide\n\nVisit sightseeing spots with the CityPass! You can enter many facilities for free when you present the CityPass at the entry counter. CityPass has two types explained below;\n\nAmazing-CityPass ：　A special ticket that includes access to not only over 40 popular facilities, but also public transportation. Major railways and buses are available to be used at no extra cost. Entry into facilities is only permitted through the use of this magnetic card.\n\ne-CityPass ：　A virtual ticket that grants access by simply showing the QR code on your smartphone at the counter of the facility. Purchase the ticket online in advance and you can save the time of waiting in long lines to purchase admission tickets. You can easily go where you want.\n\nThe differences between the Amazing-CityPass and the e-CityPass\n• Price (1-day Pass): Amazing-CityPass $49.99 + Tax / e-CityPass $29.99 + Tax\n• Price (3-day Pass): Amazing-CityPass $66.00 + Tax / e-CityPass $45.00 + Tax\n• Public Transportation Fee: Included / Not included\n• How to use: Using the magnetic card / Showing the QR-code\n• Sales Locations: Tourist Information Centers, Stations, etc. / Online Travel Sites\n• Facilities available for Free: Over 40 facilities including the Great Palace / More than 30 facilities including SkyTower\n\n* The validity period of 3-day Pass is 3 consecutive days starting with and including the first day you visit a facility.\n* Admission to each facility is limited to only once.\n* Due to weather conditions, some facilities may change their business hours.\n* If service has been canceled, we cannot give a refund.",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "２種類の CityPass は、それぞれ有効期限内であっても同じ施設に再度入場することができない。"
+      },
+      {
+        "label_official": "2",
+        "text": "Amazing-CityPass を使用して施設に入場するときは QR コードを提示する。"
+      },
+      {
+        "label_official": "3",
+        "text": "e-CityPass は観光情報センターや、駅などで購入することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "３-day Pass は、必ずしも連続した３日間に使用しなくてもよい。"
+      },
+      {
+        "label_official": "5",
+        "text": "e-CityPass があれば、追加料金なしで主要公共交通機関を利用することができる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "1番から5番の中から一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。英文の案内。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の案内文に書かれている内容として最も適切なものはどれか。1番から5番の中から一つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "CityPass Usage Guide。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Visit sightseeing spots with the CityPass! You can enter many facilities for free when you present the CityPass at the entry counter. CityPass has two types explained below。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.05",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Amazing-CityPass、 A special ticket that includes access to not only over 40 popular facilities, but also public transportation. Major railways and buses are available to be used at no extra cost. Entry into facilities is only permitted through the use of this magnetic card.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.06",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "e-CityPass、 A virtual ticket that grants access by simply showing the QR code on your smartphone at the counter of the facility. Purchase the ticket online in advance and you can save the time of waiting in long lines to purchase admission tickets. You can easily go where you want.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.07",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "The differences between the Amazing-CityPass and the e-CityPass。",
+      "transform_codes": [],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.08",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Price かっこ、1-day Pass、Amazing-CityPass $49.99 足す Tax、e-CityPass $29.99 足す Tax。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.09",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Price かっこ、3-day Pass、Amazing-CityPass $66.00 足す Tax、e-CityPass $45.00 足す Tax。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.10",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Public Transportation Fee、 Included、Not included。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.11",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "How to use、 Using the magnetic card、Showing the QR-code。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.12",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Sales Locations、 Tourist Information Centers, Stations, etc.、Online Travel Sites。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.13",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Facilities available for Free、 Over 40 facilities including the Great Palace、More than 30 facilities including SkyTower。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.14",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "The validity period of 3-day Pass is 3 consecutive days starting with and including the first day you visit a facility.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.15",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Admission to each facility is limited to only once.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.16",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "Due to weather conditions, some facilities may change their business hours.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.17",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "If service has been canceled, we cannot give a refund.。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.18",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2種類の CityPass は、それぞれ有効期限内であっても同じ施設に再度入場することができない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.19",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Amazing引くCityPass を使用して施設に入場するときは キュー、アール コードを提示する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.20",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イー引くCityPass は観光情報センターや、駅などで購入することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.21",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3-day Pass は、必ずしも連続した3日間に使用しなくてもよい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.22",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イー引くCityPass があれば、追加料金なしで主要公共交通機関を利用することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.23",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "1番から5番の中から一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.24",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。2種類の CityPass は、それぞれ有効期限内であっても同じ施設に再度入場することができない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.25",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の文を振り返ります。2種類の CityPass は、それぞれ有効期限内であっても同じ施設に再度入場することができない。注意書きに、Admission to each facility is limited to only once、とある。券の種類によらず、同じ施設に入れるのは一度だけです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.26",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の文を振り返ります。Amazing-CityPass を使用して施設に入場するときは QR コードを提示する。Amazing-CityPassは磁気カードを使う。スマートフォンのQRコードを示すのはe-CityPassです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.27",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の文を振り返ります。e-CityPass は観光情報センターや、駅などで購入することができる。e-CityPassの購入先はオンラインの旅行サイトです。観光情報センターや駅で買えるのはAmazing-CityPassです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.28",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の文を振り返ります。3-day Pass は、必ずしも連続した3日間に使用しなくてもよい。3日券は初めて施設を訪れた日を含めた連続3日間が有効期間です。飛び石で3日を選ぶことはできない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.29",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の文を振り返ります。e-CityPass があれば、追加料金なしで主要公共交通機関を利用することができる。公共交通機関の料金が含まれるのはAmazing-CityPassです。e-CityPassでは別料金になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.30",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "券の種類によらず、同じ施設に入れるのは一度だけです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "２種類の CityPass は、それぞれ有効期限内であっても同じ施設に再度入場することができない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.25"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Amazing-CityPass を使用して施設に入場するときは QR コードを提示する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.26"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "e-CityPass は観光情報センターや、駅などで購入することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.27"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "３-day Pass は、必ずしも連続した３日間に使用しなくてもよい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.28"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "e-CityPass があれば、追加料金なしで主要公共交通機関を利用することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.29"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・関係・移動",
+      "reading": "足す"
+    },
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": "QR",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "キュー、アール"
+    },
+    {
+      "literal": "e",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.25",
+        "q28.30"
+      ],
+      "kind": "compare",
+      "title": "英文の案内",
+      "rows": [
+        [
+          "対象の選択肢",
+          "1番 2種類の CityPass は、それぞれ有効期限内であっても同じ施設に再度入場することができない"
+        ],
+        [
+          "判断のポイント",
+          "注意書きに「Admission to each facility is limited to only once」とある"
+        ]
+      ]
+    }
+  ]
+}
