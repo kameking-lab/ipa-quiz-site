@@ -11,6 +11,22 @@ const access = { kind: "trial", remaining: 9, freeDaily: 10, resetAt: "2026-10-3
 beforeEach(() => { window.history.replaceState({}, "", "/quiz?mode=year"); window.sessionStorage.clear(); });
 afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 describe("QuizClient authorization boundary", () => {
+  it("starts non-consuming prefetch only after the active question has loaded", async () => {
+    let finish!: (response: Response) => void;
+    const fetcher = vi.fn((url: string) => url.includes("id=q1")
+      ? new Promise<Response>(resolve => { finish = resolve; })
+      : Promise.resolve(Response.json({ id: "q2" })));
+    vi.stubGlobal("fetch", fetcher);
+    render(<QuizClient poolIds={["q1", "q2"]} mode="year" backHref="/" />);
+    await waitFor(() => expect(fetcher).toHaveBeenCalledTimes(1));
+    expect(fetcher.mock.calls[0][0]).toContain("id=q1");
+    await act(async () => finish(Response.json({ id: "q1" })));
+    await screen.findByText("q1");
+    await waitFor(() => expect(fetcher.mock.calls.filter(([url]) => url.includes("id=q2"))).toHaveLength(1));
+    expect(fetcher.mock.calls.some(([url]) => url === "/api/billing/question")).toBe(false);
+    fireEvent.click(screen.getByText("next")); await screen.findByText("q2");
+    expect(fetcher.mock.calls.filter(([url]) => url.includes("id=q2"))).toHaveLength(1);
+  });
   it("rechecks the current question after entitlement changes even while the limit screen replaces the player", async () => {
     let paid = false;
     const fetcher = vi.fn(async (url: string) => url === "/api/questions/related" ? Response.json({questions:[]}) : paid

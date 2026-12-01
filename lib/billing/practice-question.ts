@@ -11,7 +11,6 @@ import { cookieHeader, guestClaim, guestCookie, guestGrant, guestRealm, readGues
 import type { PracticeAccess } from "@/lib/billing/practice-contract";
 import { studyMembership } from "@/lib/billing/study-membership";
 import { aiQuotaEnabled } from "@/lib/ai/access-config";
-import { loadExamPaper } from "@/lib/exam-library-papers";
 import { createHash } from "node:crypto";
 import { feedbackStore, unlockIdentity, readFeedbackBrowser, feedbackBrowserHeader } from "@/lib/feedback/unlock-runtime";
 import { strictContentGateEnabled } from "@/lib/billing/content-policy";
@@ -20,10 +19,11 @@ import { conversionChannel, recordConversion } from "@/lib/billing/conversion";
 export async function practiceQuestion(request: Request, retryIds?: Set<string>) {
   const now = Date.now();
   let access: PracticeAccess = { kind: "unavailable", remaining: null, freeDaily: 10, resetAt: resetAt(now), retryAfter: null };
+  let sessionOwner: string | null | undefined;
   try {
     const { id, shuffle } = z.object({ id: z.string().min(1).max(160), shuffle: z.boolean().default(false) }).strict().parse(await request.json());
     const paper = request.headers.get("X-Kakomon-Paper");
-    const libraryQuestion = paper ? loadExamPaper(paper)?.find(q=>q.id === id) : undefined;
+    const libraryQuestion = paper ? (await import("@/lib/exam-library-papers")).loadExamPaper(paper)?.find(q=>q.id === id) : undefined;
     const ordinaryQuestion = paper || request.headers.get("X-Kakomon-Material") === "1" ? undefined : await findQuestionById(id);
     const material = !paper && !ordinaryQuestion ? (await import("@/mobile/shared/material-source")).findMaterial(id) : undefined;
     const question = libraryQuestion ?? ordinaryQuestion ?? material;
@@ -43,16 +43,23 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
       else {
         const session = await optionalBillingSession();
         const userId = session?.user?.id;
+        sessionOwner = userId ?? null;
         // A reinstall or cookie deletion cannot issue a new free identity.
         if (strict && !userId) throw new BillingError("sign_in_required", 401);
-        let bonusClaimAvailable = true;
-        if (userId && process.env.FEEDBACK_UNLOCK_ENABLED === "true") {
-          try {
-            if (readFeedbackBrowser(request)) await feedbackStore().claim(unlockIdentity(request, userId));
-          } catch { bonusClaimAvailable = false; /* Existing paid and ordinary free rights stay independent. */ }
-        }
         const quotaEnabled = aiQuotaEnabled();
-        const membership = userId ? await studyMembership(userId, quotaEnabled, native && session?.mobileSession ? "app" : "web") : null;
+        // Feedback handover uses its own lock and does not determine paid/free
+        // membership. Drain both operations even on failure before responding.
+        const [membershipResult, bonusClaimResult] = await Promise.allSettled([
+          userId ? studyMembership(userId, quotaEnabled, native && session?.mobileSession ? "app" : "web") : Promise.resolve(null),
+          (async () => {
+            if (userId && process.env.FEEDBACK_UNLOCK_ENABLED === "true" && readFeedbackBrowser(request)) {
+              await feedbackStore().claim(unlockIdentity(request, userId));
+            }
+          })(),
+        ]);
+        const bonusClaimAvailable = bonusClaimResult.status === "fulfilled";
+        if (membershipResult.status === "rejected") throw membershipResult.reason;
+        const membership = membershipResult.value;
         // Existing paid/grace rights do not depend on anonymous cookie or KV.
         if (!quotaEnabled && userId && membership?.source === "web") {
           const grant = await membership.service.grant(userId, question.id, [], false, jstDay(new Date(now)));
@@ -109,7 +116,7 @@ export async function practiceQuestion(request: Request, retryIds?: Set<string>)
       }
     }
     const cached = native && !libraryQuestion && !material && request.headers.get("X-Kakomon-Question-Hash") === createHash("sha256").update(JSON.stringify(question)).digest("hex");
-    const reviewOwner = libraryQuestion ? await optionalBillingIdentity() : null;
+    const reviewOwner = libraryQuestion ? sessionOwner === undefined ? await optionalBillingIdentity() : sessionOwner : null;
     const response = json({ question: cached ? {id:question.id} : libraryQuestion ? {...libraryQuestion, reviewProof: reviewOwner ? paperReviewProof(reviewOwner, paper!, id) : undefined} : material ?? (shuffle ? shuffleChoices(question as import("@/lib/questions/types").Question) : question), access,...(cached?{cached:true}:{}) });
     if (process.env.FEEDBACK_UNLOCK_ENABLED === "true") {
       try {

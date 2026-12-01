@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { readOwnership, readSyncAccount, type SyncAccount, type OwnershipState } from "./ownership";
-import { SYNC_SESSION_CHANGED, useObservedSyncAccount } from "./session-observation";
+import { affectsSyncIdentity, SYNC_SESSION_CHANGED, useObservedSyncAccount } from "./session-observation";
 
 export function useSyncIdentity(enabled = true) {
   const readObservedAccount = useObservedSyncAccount();
@@ -44,15 +44,16 @@ export function useSyncIdentity(enabled = true) {
     }
     void check();
     const recheck = () => { void check(); };
+    const storage = (event: StorageEvent) => { if (affectsSyncIdentity(event)) recheck(); };
     window.addEventListener("focus", recheck);
-    window.addEventListener("storage", recheck);
+    window.addEventListener("storage", storage);
     window.addEventListener("mobile:entitlement-changed", recheck);
     window.addEventListener("online", recheck);
     window.addEventListener(SYNC_SESSION_CHANGED, recheck);
     return () => {
       cancelled = true;
       window.removeEventListener("focus", recheck);
-      window.removeEventListener("storage", recheck);
+      window.removeEventListener("storage", storage);
       window.removeEventListener("mobile:entitlement-changed", recheck);
       window.removeEventListener("online", recheck);
       window.removeEventListener(SYNC_SESSION_CHANGED, recheck);
