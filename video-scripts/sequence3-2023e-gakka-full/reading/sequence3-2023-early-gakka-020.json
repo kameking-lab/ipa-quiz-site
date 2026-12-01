@@ -1,0 +1,199 @@
+{
+  "question_id": "sequence3-2023-early-gakka-020",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D18-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-D18-%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%EF%BC%88%E3%82%B7%E3%83%BC%E3%82%B1%E3%83%B3%E3%82%B9%E5%88%B6%E5%BE%A1%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図の変圧器特性曲線で、①は銅損を示す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "変圧器について、記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。変圧器。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下図の変圧器特性曲線で、番号1、は銅損を示す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.04",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "横軸が負荷電流で、縦方向に3本の特性曲線を示しています。1は途中からわずかに下がり、2は上に伸び、3は水平です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q20.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変圧器について、記述は正しいか、誤りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.08",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ、誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "問題の記述は、下図の変圧器特性曲線で、番号1、は銅損を示すという内容でした。番号1、は負荷電流に対して上昇後に緩やかに低下する効率の曲線です。銅損は負荷電流の2乗に比例して増える 番号2、の曲線に対応します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "番号1、は負荷電流に対して上昇後に緩やかに低下する効率の曲線です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "下図の変圧器特性曲線で、①は銅損を示す",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q20.09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "下図の変圧器特性曲線で、①は銅損を示す",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q20.09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "記述または空欄の番号",
+      "reading": "番号1、"
+    },
+    {
+      "literal": "②",
+      "meaning": "記述または空欄の番号",
+      "reading": "番号2、"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/sequence3/sequence3-2023-early-020.png"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/sequence3/sequence3-2023-early-020.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.09",
+        "q20.10"
+      ],
+      "kind": "compare",
+      "title": "変圧器",
+      "rows": [
+        [
+          "正答",
+          "記述は誤り"
+        ],
+        [
+          "判断の根拠",
+          "①は負荷電流に対して上昇後に緩やかに低下する効率の曲線です"
+        ]
+      ]
+    }
+  ]
+}
