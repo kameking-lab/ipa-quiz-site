@@ -1,0 +1,190 @@
+{
+  "question_id": "hokenshi-2018-annual-am-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-03a_01.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "平成28年（2016年）1月から12月の感染症発生動向調査報告において、国内で発生が報告されているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "エボラ出血熱"
+      },
+      {
+        "label_official": "2",
+        "text": "腸管出血性大腸菌感染症"
+      },
+      {
+        "label_official": "3",
+        "text": "中東呼吸器症候群（MERS）"
+      },
+      {
+        "label_official": "4",
+        "text": "重症急性呼吸器症候群（SARS）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "平成28年（2016年）1月から12月の感染症発生動向調査報告において、国内で発生が報告されているのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。平成28年（2016年）1月。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平成28年、2016年、1月から12月の感染症発生動向調査報告において、国内で発生が報告されているのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エボラ出血熱。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。腸管出血性大腸菌感染症。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中東呼吸器症候群、エム、イー、アール、エス。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。重症急性呼吸器症候群、エス、エー、アール、エス。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平成28年、2016年、1月から12月の感染症発生動向調査報告において、国内で発生が報告されているのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、腸管出血性大腸菌感染症です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「腸管出血性大腸菌感染症」という内容でした。設問が指定する調査期間と国内の集計区分を確認する。他の年の患者数や分類と混同しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "腸管出血性大腸菌感染症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "エボラ出血熱",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中東呼吸器症候群（MERS）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "重症急性呼吸器症候群（SARS）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-2"
+    }
+  ]
+}

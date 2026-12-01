@@ -1,0 +1,241 @@
+{
+  "question_id": "hokenshi-2018-annual-am-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-03a_01.pdf#page=8",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "Aちゃん（生後5か月、男児）。定期予防接種であるBCG 接種を受けた。接種7日後に、母親が保健センターに来所し、地区担当保健師に「接種したところが腫れているが大丈夫か」と相談があった。接種部位の写真（別冊No. 1）を別に示す。\n母親に対する地区担当保健師の対応で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「入浴は控えましょう」"
+      },
+      {
+        "label_official": "2",
+        "text": "「免疫がついた証拠です」"
+      },
+      {
+        "label_official": "3",
+        "text": "「すぐに小児科を受診してください」"
+      },
+      {
+        "label_official": "4",
+        "text": "「接種後3か月程度で自然に治ります」"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "Aちゃん（生後5か月について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。Aちゃん（生後5か月。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーちゃん、生後5か月、男児。定期予防接種であるビー、シー、ジー 接種を受けた。接種7日後に、母親が保健センターに来所し、地区担当保健師に「接種したところが腫れているが大丈夫か」と相談があった。接種部位の写真、別冊No。 1、を別に示す。母親に対する地区担当保健師の対応で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "別冊No。 1。ビー、シー、ジー接種部位の写真。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。「入浴は控えましょう」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「免疫がついた証拠です」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「すぐに小児科を受診してください」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。「接種後3か月程度で自然に治ります」。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーちゃん、生後5か月について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、「すぐに小児科を受診してください」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「「すぐに小児科を受診してください」」という内容でした。別冊の写真で接種部位を確認する。接種からの経過と局所所見から、母親への説明や対応を選ぶ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "「すぐに小児科を受診してください」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「入浴は控えましょう」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「免疫がついた証拠です」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「接種後3か月程度で自然に治ります」",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "Aちゃん（生後5か月",
+      "rows": [
+        [
+          "「すぐに小児科を受診してください」",
+          "別冊の写真で接種部位を確認する"
+        ]
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "別冊No. 1。BCG接種部位の写真",
+      "imageUrls": [
+        "/questions/hokenshi/2018-annual-am/supplement-1.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/hokenshi/2018-annual-am/supplement-1.webp"
+  ]
+}

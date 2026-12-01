@@ -1,0 +1,129 @@
+{
+  "question_id": "hokenshi-2018-annual-am-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-03a_01.pdf#page=25",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp190415-03seitou.pdf"
+  },
+  "original": {
+    "prompt": "次の文を読み44～46の問いに答えよ。\n人口10 万人のA市では、脳血管疾患の死亡割合が全国と比較して大きいことが明らかになった。そこで、脳血管疾患の予防対策の一環として血圧に注目し、一部の市民を対象とした塩分摂取量の把握のための聞き取りによる食事調査を行うこととした。\n\n調査の結果、全国と比較して塩分摂取量が多く、さらに塩分摂取量が多い対象者の血圧は、塩分摂取量が少ない対象者と比較して高いことが分かった。調査結果を表に示す。\n\n塩分摂取量（g/日）\n\n| 高血圧 | 塩分摂取量が多い（人） | 塩分摂取量が少ない（人） |\n| --- | --- | --- |\n| あり | 80 | 20 |\n| なし | 70 | 30 |\n\n高血圧に関して「塩分摂取量が多い」の「塩分摂取量が少ない」に対するオッズ比を求めよ。\nただし、小数点以下第2位を四捨五入すること。\n解答：①.②",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1.7"
+  },
+  "ask": {
+    "text": "塩分摂取量が多い群の、少ない群に対する高血圧のオッズ比を求めてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。塩分摂取量と高血圧。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文を読み44から46の問いに答えよ。人口10 万人のエー市では、脳血管疾患の死亡割合が全国と比較して大きいことが明らかになった。そこで、脳血管疾患の予防対策の一環として血圧に注目し、一部の市民を対象とした塩分摂取量の把握のための聞き取りによる食事調査を行うこととした。調査の結果、全国と比較して塩分摂取量が多く、さらに塩分摂取量が多い対象者の血圧は、塩分摂取量が少ない対象者と比較して高いことが分かった。調査結果を表に示す。塩分摂取量、ジー割る日。塩分が多い群は高血圧あり80人、なし70人。少ない群は高血圧あり20人、なし30人です。高血圧に関して「塩分摂取量が多い」の「塩分摂取量が少ない」に対するオッズ比を求めよ。ただし、小数点以下第2位を四捨五入すること。解答、番号1。番号2。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "塩分摂取量が多い群の、少ない群に対する高血圧のオッズ比を求めてください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は1.7です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1.7"
+    },
+    {
+      "id": "reason-value",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。塩分が多い群は高血圧あり80人、なし70人。塩分が少ない群は高血圧あり20人、なし30人。丸めは小数点以下第2位を四捨五入。オッズとは、起きた数を起きなかった数で割った値です。塩分が多い群では80割る70です。少ない群では20割る30です。多い群の値を少ない群の値で割ると、約1.714です。小数点以下第2位を四捨五入すると、1.7です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1.7"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1.7",
+      "verdict": "correct",
+      "judgement_span": "1.7",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-value"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-value"
+      ],
+      "kind": "calc",
+      "title": "塩分摂取量と高血圧",
+      "rows": [
+        [
+          "多い群のオッズ",
+          "80 ÷ 70"
+        ],
+        [
+          "少ない群のオッズ",
+          "20 ÷ 30"
+        ],
+        [
+          "オッズ比",
+          "(80 ÷ 70) ÷ (20 ÷ 30) ≒ 1.714 → 1.7"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "塩分が多い群",
+          "value": "高血圧あり80人、なし70人"
+        },
+        {
+          "label": "塩分が少ない群",
+          "value": "高血圧あり20人、なし30人"
+        },
+        {
+          "label": "丸め",
+          "value": "小数点以下第2位を四捨五入"
+        }
+      ]
+    }
+  ]
+}
