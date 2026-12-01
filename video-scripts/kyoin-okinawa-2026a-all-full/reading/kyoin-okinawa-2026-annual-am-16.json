@@ -141,7 +141,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。学校教育法です。",
+      "say": "正解は2番。懲戒と体罰の禁止を第11条に置くのは、学校教育法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "学校教育法第11条は教育上必要な懲戒を認め、同じ条文で体罰を禁じている。",
+      "say": "2番の学校教育法は、教育上必要と認めるときに、校長や教員が懲戒を行えるとします。懲戒は学校での指導のための措置です。同じ条文で、体罰を加えることはできないと明記します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、施行規則には懲戒の手続などの規定があるが、設問の根拠条文は法律本体に置かれている。",
+      "say": "3番の施行規則は、懲戒の処分や配慮などを具体的に示します。体罰禁止を含む第11条は、学校教育法本体です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、同法にも加害児童等への懲戒を扱う規定があるが、設問の一般的な懲戒と体罰禁止は学校教育法第11条です。",
+      "say": "4番のいじめ防止対策推進法は、いじめへの対応として懲戒にも触れます。ここで示す一般的な決まりは学校教育法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "教育法規の問題では、問いが求める条件を確かめましょう。",
+      "say": "懲戒を行える条件と体罰を禁じる決まりは、同じ第11条にあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "教育基本法",
-      "error_span": "教育基本法",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -210,7 +210,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "学校教育法施行規則",
-      "error_span": "学校教育法施行規則",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -218,7 +218,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "いじめ防止対策推進法",
-      "error_span": "いじめ防止対策推進法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
@@ -226,9 +226,27 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "学校教育法施行令",
-      "error_span": "学校教育法施行令",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "table",
+      "title": "学校教育法11条",
+      "rows": [
+        [
+          "懲戒",
+          "教育上必要と認める場合に行える"
+        ],
+        [
+          "体罰",
+          "禁止"
+        ]
+      ],
+      "caption": "教育上の措置と禁止される行為"
     }
   ]
 }

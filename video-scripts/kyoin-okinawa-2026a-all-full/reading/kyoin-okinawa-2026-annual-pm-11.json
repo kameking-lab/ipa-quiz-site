@@ -151,7 +151,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[6]",
-      "say": "正解は6番。2点0エス、19点6メートルです。",
+      "say": "正解は6番。最高点までは2秒で、投げた位置からの高さは19点6メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -163,7 +163,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[6]",
-      "say": "最高点で速度がゼロになるので、時間は19点6割る9点8イコール2点0エス。高さは平均速度9点8メートル毎秒に2点0エスを掛けた19点6メートルです。",
+      "say": "6番の2秒と19点6メートルを確かめます。最初の上向きの速さは毎秒19点6メートル。重力で1秒ごとに毎秒9点8メートルずつ遅くなります。19点6を9点8で割ると2秒です。速さは一定の割合で下がるので、2秒間の平均は、19点6とゼロの中間の9点8です。その速さに2秒をかけると19点6メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -174,7 +174,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高さは平均速度9点8メートル毎秒に2点0エスを掛けた19点6メートルです。",
+      "say": "最高点で上向きの速さがゼロになります。高さはそこまでの平均の速さに時間をかけます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -187,7 +187,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1.0 s、4.9 m",
-      "error_span": "1.0 s、4.9 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -195,7 +195,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.0 s、9.8 m",
-      "error_span": "1.0 s、9.8 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1.0 s、19.6 m",
-      "error_span": "1.0 s、19.6 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -211,7 +211,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2.0 s、4.9 m",
-      "error_span": "2.0 s、4.9 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -219,7 +219,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2.0 s、9.8 m",
-      "error_span": "2.0 s、9.8 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -272,6 +272,33 @@
       "literal": "=",
       "meaning": "イコール",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "投げ上げた球の最高点",
+      "rows": [
+        [
+          "最高点まで",
+          "19.6 ÷ 9.8 ＝ 2.0 s"
+        ],
+        [
+          "平均の速さ",
+          "(19.6＋0) ÷ 2 ＝ 9.8 m/s"
+        ],
+        [
+          "高さ",
+          "9.8 × 2.0 ＝ 19.6 m"
+        ]
+      ],
+      "caption": "上向きの速さが0になるときを求める",
+      "progressive": true,
+      "pinned_numbers": [
+        "初速度 19.6 m/s",
+        "重力加速度 9.8 m/s²"
+      ]
     }
   ]
 }

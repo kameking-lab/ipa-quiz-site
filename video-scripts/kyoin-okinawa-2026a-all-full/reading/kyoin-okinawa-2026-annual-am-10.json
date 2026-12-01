@@ -131,7 +131,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。30です。",
+      "say": "正解は5番。凸レンズの後方30センチメートルに実像ができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "薄いレンズの式から像距離の逆数は10分の1マイナス15分の1イコール30分の1なので、後方30センチメートルに実像ができる。",
+      "say": "5番の30センチメートルを求めます。焦点距離は10センチメートル、物体はレンズの手前15センチメートルです。薄い凸レンズの式では、像までの距離の逆数は、焦点距離の逆数から物体までの距離の逆数を引いた値です。10分の1と15分の1を30分の3と30分の2に直します。その差は30分の1なので、像までの距離は30センチメートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "理科の問題では、問いが求める条件を確かめましょう。",
+      "say": "焦点距離と物体までの距離の逆数の差を取り、その逆数で像の位置を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "5.0",
-      "error_span": "5.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "15",
-      "error_span": "15",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "20",
-      "error_span": "20",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -242,6 +242,33 @@
       "literal": "−",
       "meaning": "マイナス",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "凸レンズが作る実像の位置",
+      "rows": [
+        [
+          "像距離の逆数",
+          "1/10 − 1/15"
+        ],
+        [
+          "通分",
+          "3/30 − 2/30 ＝ 1/30"
+        ],
+        [
+          "像距離",
+          "30 cm"
+        ]
+      ],
+      "caption": "逆数の差を求め、距離に戻す",
+      "progressive": true,
+      "pinned_numbers": [
+        "凸レンズの焦点距離 10 cm",
+        "物体までの距離 15 cm"
+      ]
     }
   ]
 }

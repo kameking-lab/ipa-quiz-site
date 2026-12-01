@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。日本の夏が冷夏になりやすいです。",
+      "say": "正解は3番。エルニーニョが起きると、日本の夏は気温が平年より低くなる傾向があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エルニーニョ現象の期間中、日本では夏の気温が平年より低い傾向が見られる地域があります。",
+      "say": "3番は、日本の夏が冷夏になりやすいという説明です。エルニーニョでは赤道付近の太平洋の海面水温の分布が変わります。雨雲ができやすい場所も変わり、日本の夏は気温が平年より低くなる地域があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エルニーニョ時はオーストラリアで乾燥傾向などが見られ、気温の著しい低下は代表的な影響ではありません。",
+      "say": "1番はオーストラリアで気温が大きく下がるとします。代表的な影響としては、雨が少なく乾燥する傾向が挙がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、対流活動が平年より東に移り、東南アジア付近では降水量が少なくなる傾向があります。",
+      "say": "2番は東南アジアで雨が増えるとします。太平洋の雨雲がよく発達する場所が東へ移り、東南アジアでは雨が少なくなる傾向です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、赤道付近の東太平洋では冷水の湧昇が弱まり、海面水温が上昇する。",
+      "say": "4番は下の冷たい水が東太平洋で多く湧き上がるとしています。エルニーニョではその動きが弱まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エルニーニョでは太平洋赤道域の東風である貿易風が平年より弱まる。",
+      "say": "5番は東から吹く貿易風が強まるとしています。エルニーニョ時には平年よりも弱くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エルニーニョ現象時の影響の問題では、問いが求める条件を確かめましょう。",
+      "say": "エルニーニョでは、赤道付近の東風と冷たい水の湧き上がりが弱まり、東側の海面が暖まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,15 +202,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "オーストラリアでは気温が著しく低下する。",
-      "error_span": "オーストラリアでは気温が著しく低下する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "東南アジアで降水量が増加する。",
-      "error_span": "東南アジアで降水量が増加する。",
+      "judgement_span": "降水量が増加",
+      "error_span": "降水量が増加",
       "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
@@ -225,18 +225,44 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "東太平洋の赤道付近での冷水湧昇が強まる。",
-      "error_span": "東太平洋の赤道付近での冷水湧昇が強まる。",
-      "reason_mode": "brief",
+      "judgement_span": "冷水湧昇が強まる",
+      "error_span": "冷水湧昇が強まる",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "東太平洋の貿易風が強まる。",
-      "error_span": "東太平洋の貿易風が強まる。",
-      "reason_mode": "brief",
+      "judgement_span": "貿易風が強まる",
+      "error_span": "貿易風が強まる",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "エルニーニョの影響",
+      "rows": [
+        [
+          "赤道付近の東風",
+          "弱まる"
+        ],
+        [
+          "東太平洋の冷水湧昇",
+          "弱まる"
+        ],
+        [
+          "東南アジア",
+          "雨が少ない傾向"
+        ],
+        [
+          "日本の夏",
+          "気温が低くなる傾向"
+        ]
+      ],
+      "caption": "赤道付近の変化が各地の気候に及ぶ"
     }
   ]
 }

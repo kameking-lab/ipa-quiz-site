@@ -131,7 +131,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。生物は生きていくために無機物から有機物をつくり、栄養分としている。という記述です。",
+      "say": "正解は5番。無機物から有機物をつくって栄養を得るのは、一部の生物です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "無機物を材料として有機物をつくるのは独立栄養生物です。動物などの従属栄養生物は栄養となる有機物を外部から得る。",
+      "say": "5番は、生物がみな無機物から有機物をつくって栄養にするとしています。植物などは光を使い、二酸化炭素などから糖をつくります。動物は食べ物の中の有機物を栄養にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、生物の構造と機能の基本単位は細胞であり、生物には単細胞生物と多細胞生物があります。",
+      "say": "1番の細胞は、生物の体の基本単位です。細胞1つで生きるものも、多くの細胞からできるものもいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エーティーピーは分解に伴って得られるエネルギーを生命活動に利用できる形で受け渡す。",
+      "say": "2番のエーティーピーは、細胞の中で必要な反応にエネルギーを受け渡す物質です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ディーエヌエーは細胞内にあって遺伝情報を保持し、子孫への情報の伝達を担う。",
+      "say": "3番のディーエヌエーには、細胞がはたらいたり親から子へ特徴が受け継がれたりするのに必要な情報が記録されます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、外部の変化に対し内部環境を一定の範囲に維持する働きは恒常性と呼ばれる。",
+      "say": "4番のように、外の気温などが変わっても体内の状態を一定の範囲に保つ仕組みを恒常性といいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動物などの従属栄養生物は栄養となる有機物を外部から得る。",
+      "say": "植物などは無機物から有機物をつくり、動物などは食べ物から有機物を得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "生物はATPのエネルギーを使って生命活動を営んでいる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "生物は細胞の中に遺伝情報を担うDNAをもっている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -231,14 +231,14 @@
       "verdict": "incorrect",
       "judgement_span": "生物は、体外環境が変化しても、体内の状態を一定に保つよう調節する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "生物は生きていくために無機物から有機物をつくり、栄養分としている。",
-      "error_span": "生物は生きていくために無機物から有機物をつくり、栄養分としている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
@@ -253,6 +253,24 @@
       "literal": "DNA",
       "meaning": "文字の読み",
       "reading": "ディーエヌエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "生物が栄養を得る方法",
+      "rows": [
+        [
+          "独立栄養生物",
+          "無機物から有機物をつくる。植物など"
+        ],
+        [
+          "従属栄養生物",
+          "外から有機物を得る。動物など"
+        ]
+      ],
+      "caption": "有機物を自分でつくるか外から得るか"
     }
   ]
 }

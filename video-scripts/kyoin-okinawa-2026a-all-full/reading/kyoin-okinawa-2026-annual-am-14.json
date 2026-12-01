@@ -130,7 +130,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。90です。",
+      "say": "正解は3番。辺の中点をつないだ六角形の面積は90です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正六角形は中心と各頂点を結ぶと面積20の正三角形6個に分けられる。外側の各頂点で切り落とす三角形は隣接辺の半分を2辺とするため面積5で、残りは120マイナス6かける5イコール90です。",
+      "say": "3番の90を求めます。元の面積は120で、内側の六角形は辺の中点をつなぎます。まず元の中心と頂点を結ぶと、正三角形6つに分かれ、1つの面積は20です。角で切れる三角形は、両側の辺が元の半分です。間の角は120度で、底辺からの高さは60度の場合と同じです。底辺も高さも正三角形の半分なので、面積は4分の1で5です。6つで30を引くと、90です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外側の各頂点で切り落とす三角形は隣接辺の半分を2辺とするため面積5で、残りは120マイナス6かける5イコール90です。",
+      "say": "外側の角で切り取られる三角形6つを、正六角形の面積から引きます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -165,7 +165,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "80",
-      "error_span": "80",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "85",
-      "error_span": "85",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "95",
-      "error_span": "95",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -197,7 +197,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -287,6 +287,34 @@
       "literal": "−",
       "meaning": "マイナス",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "辺の中点をつないだ六角形の面積",
+      "rows": [
+        [
+          "中心で6等分",
+          "120 ÷ 6 ＝ 20"
+        ],
+        [
+          "角の三角形1つ",
+          "20 × 1/2 × 1/2 ＝ 5"
+        ],
+        [
+          "内側の六角形",
+          "120 − 6 × 5 ＝ 90"
+        ]
+      ],
+      "caption": "外側に残る6つの三角形を引く",
+      "progressive": true,
+      "pinned_numbers": [
+        "元の面積 120",
+        "頂点 6個",
+        "中点までの長さ 1/2"
+      ]
     }
   ]
 }
