@@ -1,0 +1,324 @@
+{
+  "question_id": "ishi-2024-annual-mondai-e-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-01e_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/general/sikaku/successlist/2025/siken01/dl/seitou.pdf"
+  },
+  "original": {
+    "prompt": "72 歳の男性。右眼の視力低下を主訴に来院した。2 年前に左眼が同様の症状となり、手術を受けたという。視力は右0.5（矯正不能）、左1.0（矯正不能）。眼圧は右15 mmHg、左14 mmHg。右眼の細隙灯顕微鏡写真（別冊No. 4）を別に示す。両眼とも眼底に異常を認めない。 右眼の疾患はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "内反症"
+      },
+      {
+        "label_official": "b",
+        "text": "白内障"
+      },
+      {
+        "label_official": "c",
+        "text": "円錐角膜"
+      },
+      {
+        "label_official": "d",
+        "text": "急性緑内障発作"
+      },
+      {
+        "label_official": "e",
+        "text": "原発開放隅角緑内障別冊 No. 4"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "右眼の疾患はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。医師国家試験。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "72歳の男性。右眼の視力低下を主訴に来院した。2年前に左眼が同様の症状となり、手術を受けたという。視力は右0.5、矯正不能。左1.0、矯正不能。眼圧は右15mmHg、左14mmHg。右眼の細隙灯顕微鏡写真、別冊No.4、を別に示す。両眼とも眼底に異常を認めない。右眼の疾患はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "別冊No.4右眼の細隙灯顕微鏡写真。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。内反症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。白内障。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。円錐角膜。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。急性緑内障発作。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[e]",
+      "say": "イー。原発開放隅角緑内障別冊No.4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "右眼の疾患はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解は、ビー、白内障です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビーは、白内障、という内容でした。細隙灯像で水晶体の混濁を確認します。眼底に異常がなく、矯正で改善しない右眼の視力低下と併せて、公式正答は白内障です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エーは、内反症、という内容でした。エーは設問の答えに当たりません。細隙灯像で水晶体の混濁を確認します。眼底に異常がなく、矯正で改善しない右眼の視力低下と併せて、公式正答は白内障です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シーは、円錐角膜、という内容でした。シーは設問の答えに当たりません。細隙灯像で水晶体の混濁を確認します。眼底に異常がなく、矯正で改善しない右眼の視力低下と併せて、公式正答は白内障です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディーは、急性緑内障発作、という内容でした。ディーは設問の答えに当たりません。細隙灯像で水晶体の混濁を確認します。眼底に異常がなく、矯正で改善しない右眼の視力低下と併せて、公式正答は白内障です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[e]",
+      "say": "イーは、原発開放隅角緑内障別冊No.4、という内容でした。イーは設問の答えに当たりません。細隙灯像で水晶体の混濁を確認します。眼底に異常がなく、矯正で改善しない右眼の視力低下と併せて、公式正答は白内障です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "e"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[b]",
+      "say": "眼底に異常がなく、矯正で改善しない右眼の視力低下と併せて、公式正答は白内障です。",
+      "transform_codes": [],
+      "choice_label": "b"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "白内障",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "内反症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "円錐角膜",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "急性緑内障発作",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "e",
+      "verdict": "incorrect",
+      "judgement_span": "原発開放隅角緑内障別冊 No. 4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "英字ラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "英字ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "e",
+      "meaning": "英字ラベル",
+      "reading": "イー"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ishi/119-e/supplement-p10.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "別冊No.4 右眼の細隙灯顕微鏡写真"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "医師国家試験",
+      "rows": [
+        [
+          "白内障",
+          "細隙灯像で水晶体の混濁を確認します"
+        ],
+        [
+          "内反症",
+          "aは設問の答えに当たりません"
+        ],
+        [
+          "円錐角膜",
+          "cは設問の答えに当たりません"
+        ],
+        [
+          "急性緑内障発作",
+          "dは設問の答えに当たりません"
+        ]
+      ],
+      "active": {
+        "reason-2": 0,
+        "reason-1": 1,
+        "reason-3": 2,
+        "reason-4": 3
+      }
+    }
+  ]
+}
