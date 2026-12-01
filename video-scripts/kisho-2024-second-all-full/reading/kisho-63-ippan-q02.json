@@ -1,0 +1,342 @@
+{
+  "question_id": "kisho-63-ippan-q02",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_63_z.zip",
+    "answer_url": "https://www.jmbsc.or.jp/jp/examination/z/cwfe_63_z.zip"
+  },
+  "original": {
+    "prompt": "次に示す 3 種類の湿潤空気塊の比湿 A、B、C の大小関係として正しいものを、下記の\n①〜⑤の中から 1 つ選べ。ただし、比湿 s は、水蒸気圧 e、気圧 p を用いて、s = 0.622e /p\nで近似できるものとする。また、温度と飽和水蒸気圧の関係は次の表の通りとする。\n\n表:温度と飽和水蒸気圧の関係\n温度(°C)                 10   12   14   16   18   20   22   24   26   28   30\n飽和水蒸気圧(hPa) 12             14   16   18   21   23   26   30   34   38   42\n\nA 温度 12°Cの乾燥空気 990g と水蒸気 10g からなる湿潤空気塊の比湿\n\nB 温度 14°C、相対湿度 75 %、気圧 700hPa の湿潤空気塊の比湿\n\nC 温度 20°C、露点温度 16°C、気圧 900hPa の湿潤空気塊の比湿",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A<B<C"
+      },
+      {
+        "label_official": "2",
+        "text": "A<C<B"
+      },
+      {
+        "label_official": "3",
+        "text": "B<A<C"
+      },
+      {
+        "label_official": "4",
+        "text": "B<C<A"
+      },
+      {
+        "label_official": "5",
+        "text": "C<A<B"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "3種類の湿潤空気塊の比湿の大小関係として正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。比湿。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3種類の湿潤空気塊の比湿、エー、ビー、シーの大小関係として正しいものを、1番から5番の中から1つ選べ。ただし、比湿エスは、水蒸気圧イーと気圧ピーを用い、0.622かけるイーをピーで割った値で近似できるものとします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "温度は度セルシウス、飽和水蒸気圧はヘクトパスカルです。10度で12、12度で14、14度で16、16度で18、18度で21、20度で23、22度で26、24度で30、26度で34、28度で38、30度で42です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エーは、温度12度の乾燥空気990グラムと水蒸気10グラムからなる湿潤空気塊の比湿です。ビーは温度14度、相対湿度75パーセント、気圧700ヘクトパスカルです。シーは温度20度、露点温度16度、気圧900ヘクトパスカルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーより小さいビーより小さいシー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーより小さいシーより小さいビー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーより小さいエーより小さいシー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーより小さいシーより小さいエー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーより小さいエーより小さいビー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3種類の湿潤空気塊の比湿の大小関係として正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は1番。エーより小さいビーより小さいシー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.c12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エーは乾燥空気990グラムと水蒸気10グラムです。ビーは気温14度、相対湿度75パーセント、気圧700ヘクトパスカルです。シーは露点16度、気圧900ヘクトパスカルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "比湿は、湿った空気全体の重さに対する水蒸気の割合です。エーは1000グラムのうち10グラムです。ビーの水蒸気圧は16の75パーセントで12です。シーでは露点16度で飽和するので18です。水蒸気圧を気圧で割って0.622をかけると、ビーは約10.7、シーは約12.4グラム毎キログラムです。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.c14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エーより小さいビーより小さいシー。計算した結果に対応する選択肢です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.c15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "条件をそろえ、途中の値を順に求めると、答えのエーより小さいビーより小さいシーが得られます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "A<B<C",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q2.c14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A<C<B",
+      "error_span": "A<C<B",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B<A<C",
+      "error_span": "B<A<C",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "B<C<A",
+      "error_span": "B<C<A",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "C<A<B",
+      "error_span": "C<A<B",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒",
+      "reading": "秒"
+    },
+    {
+      "literal": "°C",
+      "meaning": "度セルシウス",
+      "reading": "度セルシウス"
+    },
+    {
+      "literal": "hPa",
+      "meaning": "ヘクトパスカル",
+      "reading": "ヘクトパスカル"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.c12",
+        "q2.c13"
+      ],
+      "kind": "calc",
+      "title": "比湿",
+      "rows": [
+        [
+          "A",
+          "10 ÷ 1 = 10 g/kg"
+        ],
+        [
+          "B",
+          "0.622 × 16 × 0.75 ÷ 700 ≈ 10.7 g/kg"
+        ],
+        [
+          "C",
+          "0.622 × 18 ÷ 900 ≈ 12.4 g/kg"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "A",
+          "990 g、10 g"
+        ],
+        [
+          "B",
+          "14 ℃、75%、700 hPa"
+        ],
+        [
+          "C",
+          "露点16 ℃、900 hPa"
+        ]
+      ],
+      "caption": "比湿"
+    }
+  ]
+}
