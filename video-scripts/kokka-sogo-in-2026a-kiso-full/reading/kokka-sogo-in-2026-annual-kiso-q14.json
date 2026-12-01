@@ -1,0 +1,350 @@
+{
+  "question_id": "kokka-sogo-in-2026-annual-kiso-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018339.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000018339.pdf#page=40"
+  },
+  "original": {
+    "prompt": "ある家庭に５人の子供Ａ～Ｅがいる。Ａ～Ｅは成長するにしたがって、いずれも以下の行動をとった。なお、Ａ～Ｅは各年の１月１日に行動したものとする。\n・満年齢18歳になる年に実家を出て一人暮らしをするまでは、親と一緒に暮らした。\n・満年齢22歳になる年に実家に戻って、親と一緒に暮らした。\n・満年齢26歳になる年に実家を出て、その後実家に戻って親と一緒に暮らすことはなかった。\n次のことが分かっているとき、確実にいえるのはどれか。ただし、親は実家で暮らし続けているものとする。\n○ Ａは1983年、Ｃは1987年、Ｅは1990年生まれである。\n○ 年齢が高い順にＡ、Ｂ、Ｃ、Ｄ、Ｅであり、それぞれ異なる年に生まれた。\n○ 2011年に実家で親と一緒に暮らしていた子供が３人いた。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ａが最初に実家を出た後、親と一緒に暮らす子供が４人だったのは２年間だった。"
+      },
+      {
+        "label_official": "2",
+        "text": "Ａが最初に実家を出た後、親と一緒に暮らす子供が初めて２人になったのは2008年だった。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｂが最初に実家を出た後、実家でＥと一緒に暮らしていた年はなかった。"
+      },
+      {
+        "label_official": "4",
+        "text": "2009年と2010年に親と一緒に暮らしていた子供はいずれの年も３人だった。"
+      },
+      {
+        "label_official": "5",
+        "text": "2014年に親と一緒に暮らしていた子供は１人ではなかった。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "子供が親と実家に住んでいた時期について、確実にいえるのはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。実家での同居時期。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある家庭に5人の子供エーからイーがいる。エーからイーは成長するにしたがって、いずれも以下の行動をとった。なお、エーからイーは各年の1月1日に行動したものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "満年齢18歳になる年に実家を出て一人暮らしをするまでは、親と一緒に暮らした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "満年齢22歳になる年に実家に戻って、親と一緒に暮らした。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "満年齢26歳になる年に実家を出て、その後実家に戻って親と一緒に暮らすことはなかった。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のことが分かっているとき、確実にいえるのはどれか。ただし、親は実家で暮らし続けているものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーは1983年、シーは1987年、イーは1990年生まれである。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "年齢が高い順にエー、ビー、シー、ディー、イーであり、それぞれ異なる年に生まれた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2011年に実家で親と一緒に暮らしていた子供が3人いた。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーが最初に実家を出た後、親と一緒に暮らす子供が4人だったのは2年間だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーが最初に実家を出た後、親と一緒に暮らす子供が初めて2人になったのは2008年だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーが最初に実家を出た後、実家でイーと一緒に暮らしていた年はなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2009年と2010年に親と一緒に暮らしていた子供はいずれの年も3人だった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2014年に親と一緒に暮らしていた子供は1人ではなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "子供が親と実家に住んでいた時期について、確実にいえるのはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s16",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ビーが最初に実家を出た後、実家でイーと一緒に暮らしていた年はなかったという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "2011年にはエーは既に26歳を過ぎ、イーは18歳から21歳で実家を離れている。シーとともにビー・ディーも実家にいる必要があるため、ビーは1986年生まれと確定し、ディーは1988年か1989年になる。ビーが戻る2008年から2011年はイーが実家を離れる期間と一致し、ビーが再び出る2012年にイーが戻る。そのためビーとイーはビーの最初の転出後に同居しません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。4人だったのはエーが出た2001年からビーが出る前の2003年までの3年間で、2年間ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。ディーが1988年生まれなら2006年、1989年生まれなら2007年に初めて2人となります。2008年ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。2009年の在宅者はビーとシーの2人。2010年もディーの生年により2人または3人です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。ディーが1988年生まれなら2014年にディーも実家を出るため、在宅者がイーだけの1人となる場合がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "西暦に年齢を対応させ、最初の転出、戻る年、再転出の順に整理します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ａが最初に実家を出た後、親と一緒に暮らす子供が４人だったのは２年間だった。",
+      "error_span": "Ａが最初に実家を出た後、親と一緒に暮らす子供が４人だったのは２年間だった。",
+      "reason_mode": "detailed",
+      "covered_by": "s18"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ａが最初に実家を出た後、親と一緒に暮らす子供が初めて２人になったのは2008年だった。",
+      "error_span": "Ａが最初に実家を出た後、親と一緒に暮らす子供が初めて２人になったのは2008年だった。",
+      "reason_mode": "detailed",
+      "covered_by": "s19"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Ｂが最初に実家を出た後、実家でＥと一緒に暮らしていた年はなかった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s19"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2009年と2010年に親と一緒に暮らしていた子供はいずれの年も３人だった。",
+      "error_span": "2009年と2010年に親と一緒に暮らしていた子供はいずれの年も３人だった。",
+      "reason_mode": "detailed",
+      "covered_by": "s20"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2014年に親と一緒に暮らしていた子供は１人ではなかった。",
+      "error_span": "2014年に親と一緒に暮らしていた子供は１人ではなかった。",
+      "reason_mode": "detailed",
+      "covered_by": "s21"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "○",
+      "meaning": "正しい",
+      "reading": "まる"
+    }
+  ]
+}
