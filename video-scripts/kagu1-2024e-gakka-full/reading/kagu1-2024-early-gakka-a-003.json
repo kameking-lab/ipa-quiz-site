@@ -1,0 +1,203 @@
+{
+  "question_id": "kagu1-2024-early-gakka-a-003",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格（JIS）によれば、次図の寸法表示は、円弧の長さを示している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問3。円弧と弦の寸法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、図に示した寸法表示は、円弧の長さを示している。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "上側が弓なりの断面です。弓なりの線の両端から上へ線が立ち、2本の線の間に横向きの寸法が入っています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しいという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤りという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述のポイントは、日本産業規格、ジス、によれば、図に示した寸法表示は、円弧の長さを示しているという点です。円弧は円の外周に沿う曲がった線です。両端をまっすぐ結んだ線は弦です。図の寸法は直線で結ぶ方向に取られているので、円弧をたどった長さとは違います。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "10-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "曲線に沿って測るか、両端をまっすぐ結ぶかを見ます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格（JIS）によれば、次図の寸法表示は、円弧の長さを示している。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "日本産業規格（JIS）によれば、次図の寸法表示は、円弧の長さを示している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kagu1/2024-early/a003.png"
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "上側が弓なりの断面です。弓なりの線の両端から上へ線が立ち、2本の線の間に横向きの寸法が入っています。"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "../../public/questions/kagu1/2024-early/a003.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "JIS",
+      "reading": "ジス",
+      "meaning": "日本産業規格の略称"
+    }
+  ],
+  "official_question_label": "A群 3",
+  "section_label": "エー群",
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-summary"
+      ],
+      "kind": "compare",
+      "title": "円弧と弦の寸法",
+      "rows": [
+        [
+          "弧の長さ",
+          "曲線に沿う"
+        ],
+        [
+          "弦の長さ",
+          "両端間を直線で測る"
+        ]
+      ]
+    }
+  ]
+}
