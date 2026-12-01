@@ -1,0 +1,294 @@
+{
+  "question_id": "kenchikushi1-2024-annual-keikaku-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "建築積算に関する次の記述のうち、建築工事積算研究会「建築数量積算基準・同解説」に照らして、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "工事費における工事価格は、純工事費と一般管理費等を合わせたものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "木取りは、規格長さの製材から1本又は複数の部材を挽き出すことをいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "工事費における複合単価は、材料、副資材、施工等をまとめた単価のことである。"
+      },
+      {
+        "label_official": "4",
+        "text": "仕上の計測・計算において、木製間仕切下地を材料と施工手間に分離する場合の材料価格に対応する数量は、所要数量とする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築積算について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。建築積算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築積算に関する次の記述のうち、建築工事積算研究会、建築数量積算基準、同解説、に照らして、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。工事費における工事価格は、純工事費と一般管理費等を合わせたものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。木取りは、規格長さの製材から1本又は複数の部材を挽き出すことをいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。工事費における複合単価は、材料、副資材、施工等をまとめた単価のことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。仕上の計測、計算において、木製間仕切下地を材料と施工手間に分離する場合の材料価格に対応する数量は、所要数量とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築積算について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q19.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。工事費における工事価格は、純工事費と一般管理費等を合わせたものである。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、工事費における工事価格は、純工事費と一般管理費等を合わせたものである、という内容でした。工事価格は工事原価に一般管理費等を加えた額です。工事原価には純工事費に加えて現場管理費が含まれるため、肢1では現場管理費が抜けています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q19.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、木取りは、規格長さの製材から1本又は複数の部材を挽き出すことをいう、という内容でした。規格長さの材料から必要な長さの部材をどのように取るかという考え方です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q19.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、工事費における複合単価は、材料、副資材、施工等をまとめた単価のことである、という内容でした。複合単価は、材料、副資材、労務などをひとまとまりの単価にしたものです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q19.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、仕上の計測、計算において、木製間仕切下地を材料と施工手間に分離する場合の材料価格に対応する数量は、所要数量とする、という内容でした。材料を施工手間と分けるときは、材料の購入などに必要な所要数量で扱います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q19.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "工事原価には純工事費に加えて現場管理費が含まれるため、肢1では現場管理費が抜けています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "工事費における工事価格は、純工事費と一般管理費等を合わせたものである",
+      "error_span": "工事費における工事価格は、純工事費と一般管理費等を合わせたものである",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "木取りは、規格長さの製材から1本又は複数の部材を挽き出すことをいう",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "工事費における複合単価は、材料、副資材、施工等をまとめた単価のことである",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "仕上の計測・計算において、木製間仕切下地を材料と施工手間に分離する場合の材料価格に対応する数量は、所要数量とする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q19.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築積算の根拠",
+      "source": "https://www.mlit.go.jp/common/001195423.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q19.10",
+      "kind": "compare",
+      "title": "建築積算",
+      "rows": [],
+      "error_span": "工事費における工事価格は、純工事費と一般管理費等を合わせたものである",
+      "caption": "工事価格は工事原価に一般管理費等を加えた額です"
+    }
+  ]
+}

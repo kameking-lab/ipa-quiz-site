@@ -1,0 +1,324 @@
+{
+  "question_id": "kenchikushi1-2024-annual-keikaku-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "住宅の作品名（設計者）とその特徴に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "まつかわぼっくす（宮脇檀）は、鉄筋コンクリート造の内側に木構造をおさめた混構造で、中庭のあるコートハウス形式の住宅である。"
+      },
+      {
+        "label_official": "2",
+        "text": "住吉の長屋（安藤忠雄）は、ファサードに玄関以外の開口部がなく、中央部に中庭を設けた住宅である。"
+      },
+      {
+        "label_official": "3",
+        "text": "中野本町の家（伊東豊雄）は、鉄筋コンクリートの柱の上に鉄骨フレームを架け、上部をアルミやテントで覆った住宅である。"
+      },
+      {
+        "label_official": "4",
+        "text": "私たちの家（林昌二・林雅子）は、庭と居間とが面する関係を保ちつつ、コンクリートブロック造の住宅を増改築することで、夫婦2人の住まいとした住宅である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "住宅の作品名とその特徴について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。住宅の作品名とその特徴。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "住宅の作品名、設計者、とその特徴に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。まつかわぼっくす、宮脇檀、は、鉄筋コンクリート造の内側に木構造をおさめた混構造で、中庭のあるコートハウス形式の住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。住吉の長屋、安藤忠雄、は、ファサードに玄関以外の開口部がなく、中央部に中庭を設けた住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中野本町の家、伊東豊雄、は、鉄筋コンクリートの柱の上に鉄骨フレームを架け、上部をアルミやテントで覆った住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。私たちの家、林昌二、林雅子、は、庭と居間とが面する関係を保ちつつ、コンクリートブロック造の住宅を増改築することで、夫婦2人の住まいとした住宅である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅の作品名とその特徴について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。中野本町の家、伊東豊雄、は、鉄筋コンクリートの柱の上に鉄骨フレームを架け、上部をアルミやテントで覆った住宅である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、中野本町の家、伊東豊雄、は、鉄筋コンクリートの柱の上に鉄骨フレームを架け、上部をアルミやテントで覆った住宅である、という内容でした。中野本町の家では、ユー字型の平面と外部に閉じた構成が特徴です。アルミやテントで上部を覆う住宅という説明は、作品の特徴と一致しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、鉄筋コンクリート造の内側に木構造をおさめた混構造で、中庭のあるコートハウス形式の住宅である、という内容でした。鉄筋コンクリート造と木構造を組み合わせ、中庭を取り込んでいます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、住吉の長屋、安藤忠雄、は、ファサードに玄関以外の開口部がなく、中央部に中庭を設けた住宅である、という内容でした。閉じた街路側の立面と、光や風を取り入れる中央の中庭が特徴です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、私たちの家、林昌二、林雅子、は、庭と居間とが面する関係を保ちつつ、コンクリートブロック造の住宅を増改築することで、という内容でした。庭と居間の関係を保ちながら、住まい手の生活に合わせて増改築した住宅です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "アルミやテントで上部を覆う住宅という説明は、作品の特徴と一致しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "鉄筋コンクリート造の内側に木構造をおさめた混構造で、中庭のあるコートハウス形式の住宅である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "住吉の長屋（安藤忠雄）は、ファサードに玄関以外の開口部がなく、中央部に中庭を設けた住宅である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中野本町の家（伊東豊雄）は、鉄筋コンクリートの柱の上に鉄骨フレームを架け、上部をアルミやテントで覆った住宅である",
+      "error_span": "中野本町の家（伊東豊雄）は、鉄筋コンクリートの柱の上に鉄骨フレームを架け、上部をアルミやテントで覆った住宅である",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "私たちの家（林昌二・林雅子）は、庭と居間とが面する関係を保ちつつ、コンクリートブロック造の住宅を増改築することで",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q12.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "(設計者)",
+      "meaning": "補足を区切って読む",
+      "reading": "設計者"
+    },
+    {
+      "literal": "(宮脇檀)",
+      "meaning": "補足を区切って読む",
+      "reading": "宮脇檀"
+    },
+    {
+      "literal": "(安藤忠雄)",
+      "meaning": "補足を区切って読む",
+      "reading": "安藤忠雄"
+    },
+    {
+      "literal": "(伊東豊雄)",
+      "meaning": "補足を区切って読む",
+      "reading": "伊東豊雄"
+    },
+    {
+      "literal": "(林昌二・林雅子)",
+      "meaning": "補足を区切って読む",
+      "reading": "林昌二・林雅子"
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "U",
+      "meaning": "文字の読み方",
+      "reading": "ユー"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "住宅の作品名とその特徴の根拠",
+      "source": "https://www.toyo-ito.co.jp/WWW/Project_Descript/1970-/1970-p_04/1970-p_04_j.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q12.10",
+      "kind": "compare",
+      "title": "住宅の作品名とその特徴",
+      "rows": [],
+      "error_span": "中野本町の家（伊東豊雄）は、鉄筋コンクリートの柱の上に鉄骨フレームを架け、上部をアルミやテントで覆った住宅である",
+      "caption": "中野本町の家では、U字型の平面と外部に閉じた構成が特徴です"
+    }
+  ]
+}

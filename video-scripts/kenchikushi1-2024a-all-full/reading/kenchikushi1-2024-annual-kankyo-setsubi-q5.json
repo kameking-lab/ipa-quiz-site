@@ -1,0 +1,349 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kankyo-setsubi-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "建築物における防火・防災に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "廊下を避難するときの歩行速度は、一般に、平均照度の低下に伴い遅くなり、1lx以下では顕著に遅くなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "フラッシュオーバーは、発生すると、一般に、酸素濃度が急激に低下する。"
+      },
+      {
+        "label_official": "3",
+        "text": "火災室で発生した熱を伴った煙は、階段室に流入すると、一般に、1～2m/s程度の速さで上昇する。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築物に使用するアカマツ、ケヤキ等の木材は、一般に、温度が上昇すると可燃性ガスを発生し、260℃前後で引火しやすくなる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築物について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。建築物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物における防火、防災に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。廊下を避難するときの歩行速度は、一般に、平均照度の低下に伴い遅くなり、1ルクス以下では顕著に遅くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。フラッシュオーバーは、発生すると、一般に、酸素濃度が急激に低下する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。火災室で発生した熱を伴った煙は、階段室に流入すると、一般に、1 から 2メートル 割る エス程度の速さで上昇する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築物に使用するアカマツ、ケヤキ等の木材は、一般に、温度が上昇すると可燃性ガスを発生し、260度前後で引火しやすくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。火災室で発生した熱を伴った煙は、階段室に流入すると、一般に、1 から 2メートル 割る エス程度の速さで上昇する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ここでいう照度は、光が当たる面の明るさを表す量です。ここでいう可燃性は、火がつく条件がそろうと燃える性質です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、火災室で発生した熱を伴った煙は、階段室に流入すると、一般に、1 から 2メートル 割る エス程度の速さで上昇する、という内容でした。高温の煙は浮力で上方へ移動し、階段室の鉛直方向には水平方向より速く広がります。消防庁の避難資料では上昇速度を毎秒3 から 5メートル程度と示しており、肢3は過小です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、廊下を避難するときの歩行速度は、一般に、平均照度の低下に伴い遅くなり、1ルクス以下では顕著に遅くなる、という内容でした。照度が低下すると段差や障害物を見つけにくくなり、避難時の歩行速度が下がります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、フラッシュオーバーは、発生すると、一般に、酸素濃度が急激に低下する、という内容でした。可燃物が急速に燃焼するため、室内で酸素を急速に消費します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、建築物に使用するアカマツ、ケヤキ等の木材は、一般に、温度が上昇すると可燃性ガスを発生し、という内容でした。木材は加熱によって熱分解が進むと、可燃性ガスを放出します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.15",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "消防庁の避難資料では上昇速度を毎秒3 から 5メートル程度と示しており、肢3は過小です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "廊下を避難するときの歩行速度は、一般に、平均照度の低下に伴い遅くなり、1lx以下では顕著に遅くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "フラッシュオーバーは、発生すると、一般に、酸素濃度が急激に低下する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.13"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "火災室で発生した熱を伴った煙は、階段室に流入すると、一般に、1～2m/s程度の速さで上昇する",
+      "error_span": "火災室で発生した熱を伴った煙は、階段室に流入すると、一般に、1～2m/s程度の速さで上昇する",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.11"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "建築物に使用するアカマツ、ケヤキ等の木材は、一般に、温度が上昇すると可燃性ガスを発生し",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q5.14"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "lx",
+      "meaning": "単位",
+      "reading": "ルクス"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・範囲・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算または単位当たり",
+      "reading": "割る"
+    },
+    {
+      "literal": "s",
+      "meaning": "文字の読み方",
+      "reading": "エス"
+    },
+    {
+      "literal": "℃",
+      "meaning": "温度または角度",
+      "reading": "度"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築物の根拠",
+      "source": "https://www.fdma.go.jp/publication/ugoki/items/rei_0301_17.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5.10",
+      "kind": "term_list",
+      "title": "建築物の用語",
+      "rows": [
+        [
+          "照度",
+          "光が当たる面の明るさを表す量です"
+        ],
+        [
+          "可燃性",
+          "火がつく条件がそろうと燃える性質です"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q5.11",
+      "kind": "compare",
+      "title": "建築物",
+      "rows": [],
+      "error_span": "火災室で発生した熱を伴った煙は、階段室に流入すると、一般に、1～2m/s程度の速さで上昇する",
+      "caption": "高温の煙は浮力で上方へ移動し、階段室の鉛直方向には水平方向より速く広がります"
+    }
+  ]
+}

@@ -1,0 +1,363 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "イ～ニの記述について、建築基準法上、正しいもののみの組合せは、次のうちどれか。\nイ．劇場における昇降機機械室用階段の蹴上げ及び踏面の寸法は、それぞれ23 cm及び15 cmとすることができる。\nロ．高等学校における職員室には、採光のための窓その他の開口部を設けなければならない。\nハ．住宅の居室で地階に設けるものは、所定の基準によりからぼりに面する一定の開口部を設け、かつ、居室内の湿度を調節する設備を設けなければならない。\nニ．準工業地域内の有料老人ホームの入所者の使用する寝室(天窓を有しないもの)で、外側に幅1 mの縁側(ぬれ縁を除く。)を有する開口部(道に面しないもの)の採光補正係数は、水平距離が6 mであり、かつ、採光関係比率が0.24 である場合においては、0.7 とする。",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "イとロ"
+      },
+      {
+        "label_official": "2",
+        "text": "イとニ"
+      },
+      {
+        "label_official": "3",
+        "text": "ロとハ"
+      },
+      {
+        "label_official": "4",
+        "text": "ハとニ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法について、正しい組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。イ.劇場。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "記述イ、 から ニの記述について、建築基準法上、正しいもののみの組合せは、次のうちどれか。記述イ、劇場における昇降機機械室用階段の蹴上げ及び踏面の寸法は、それぞれ23 センチメートル及び15 センチメートルとすることができる。記述ロ、高等学校における職員室には、採光のための窓その他の開口部を設けなければならない。記述ハ、住宅の居室で地階に設けるものは、所定の基準によりからぼりに面する一定の開口部を設け、かつ、居室内の湿度を調節する設備を設けなければならない。記述ニ、準工業地域内の有料老人ホームの入所者の使用する寝室、天窓を有しないもの、で、外側に幅1 エムの縁側、ぬれ縁を除く。を有する開口部、道に面しないもの、の採光補正係数は、水平距離が6 エムであり、かつ、採光関係比率が0.24 である場合においては、0.7 とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イとロ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イとニ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ロとハ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ハとニ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、正しい組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。イとニ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、イとニ、という内容でした。イの機械室用階段は特殊用途の階段の寸法の例外を使える。ニは採光補正係数をまず1.0とし、幅1 エムの縁側がある窓の0.7倍を適用する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、イとロ、という内容でした。イは機械室用階段の扱いから正しいが、高校の職員室は法第28条の採光を要する教室には該当しないのでロは誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ロとハ、という内容でした。高校の職員室を教室として扱うロと、地下居室に複数の対策を重ねて義務付けるハはいずれも誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ハとニ、という内容でした。ニは正しいが、地下居室では令に定める採光、換気等のための措置の選択肢があります。同時に二つを求めるハは誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q5.14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "ニは採光補正係数をまず1.0とし、幅1 エムの縁側がある窓の0.7倍を適用する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "イとロ",
+      "error_span": "イとロ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "イとニ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ロとハ",
+      "error_span": "ロとハ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ハとニ",
+      "error_span": "ハとニ",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q5.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・範囲・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "イ.",
+      "meaning": "記述のラベル",
+      "reading": "記述イ"
+    },
+    {
+      "literal": "ロ.",
+      "meaning": "記述のラベル",
+      "reading": "記述ロ"
+    },
+    {
+      "literal": "ハ.",
+      "meaning": "記述のラベル",
+      "reading": "記述ハ"
+    },
+    {
+      "literal": "ニ.",
+      "meaning": "記述のラベル",
+      "reading": "記述ニ"
+    },
+    {
+      "literal": "イ",
+      "meaning": "記述のラベル",
+      "reading": "記述イ"
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "(天窓を有しないもの)",
+      "meaning": "補足を区切って読む",
+      "reading": "天窓を有しないもの"
+    },
+    {
+      "literal": "(ぬれ縁を除く。)",
+      "meaning": "補足を区切って読む",
+      "reading": "ぬれ縁を除く"
+    },
+    {
+      "literal": "(道に面しないもの)",
+      "meaning": "補足を区切って読む",
+      "reading": "道に面しないもの"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "イ.劇場の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC0000000201_20230616_505AC0000000063"
+    },
+    {
+      "claim": "イ.劇場の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20230526_504CO0000000393"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q5.10",
+      "kind": "compare",
+      "title": "イ.劇場",
+      "rows": [
+        [
+          "記述のポイント",
+          "イとニ"
+        ],
+        [
+          "判断の根拠",
+          "イの機械室用階段は特殊用途の階段の寸法の例外を使える。ニは採光補正係数をまず1.0とし"
+        ]
+      ]
+    },
+    {
+      "after_segment": "q5.11",
+      "kind": "compare",
+      "title": "イ.劇場",
+      "rows": [],
+      "error_span": "イとロ",
+      "caption": "イは機械室用階段の扱いから正しいが、高校の職員室は法第28条の採光を要する教"
+    }
+  ]
+}

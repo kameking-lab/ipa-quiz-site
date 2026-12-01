@@ -1,0 +1,347 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "以下の条件に該当する建築物の新築に係る設計に際して、建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。\n【条件】\n・立 地:第一種住居地域\n　容積率の最高限度300 %\n・用 途: 1階の一部 飲食店\n　1階の一部及び2 ～4階 物品販売業を営む店舗(各階に売場を有する)\n・規 模:地上4階建て(避難階は1階のみ)\n　延べ面積 4,000 m²(各階の床面積は1,000 m²)\n　敷地面積 1,300 m²",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "用途地域に基づく建築物の用途の制限に関し、住居の環境を害するおそれがないものとして特定行政庁の許可を受けることとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "太陽光発電設備の設置によって容積率の最高限度を超えた建築計画となったことから、建築物のエネルギー消費性能が「建築物エネルギー消費性能誘導基準」に適合するように設計し、「建築物エネルギー消費性能向上計画」の認定を受けることとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "2階から4階までの各階の売場から1階に通ずる直通階段を三つ設け、このうちの二つを「避難階段」とし、他の一つは「避難階段」及び「特別避難階段」のいずれにも該当しないものとすることとした。"
+      },
+      {
+        "label_official": "4",
+        "text": "1階における物品販売業を営む店舗と飲食店とを防火区画する代わりに、火災の発生を感知し、そのことを各階に報知することができる自動火災報知設備を設けることとした。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "条件に該当する建築物の新築について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q29.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。条件に該当する建築物の新築。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の条件に該当する建築物の新築に係る設計に際して、建築基準法その他の法令の規定の適用に関する設計者の判断として、次の記述のうち、誤っているものはどれか。条件。立 地、第一種住居地域。容積率の最高限度300 パーセント。用 途、 1階の一部 飲食店。1階の一部及び2 から 4階 物品販売業を営む店舗、各階に売場を有する。規 模、地上4階建て、避難階は1階のみ。延べ面積 4000 平方メートル、各階の床面積は1000 平方メートル。敷地面積 1300 平方メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。用途地域に基づく建築物の用途の制限に関し、住居の環境を害するおそれがないものとして特定行政庁の許可を受けることとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。太陽光発電設備の設置によって容積率の最高限度を超えた建築計画となったことから、建築物のエネルギー消費性能が、建築物エネルギー消費性能誘導基準、に適合するように設計し、建築物エネルギー消費性能向上計画、の認定を受けることとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2階から4階までの各階の売場から1階に通ずる直通階段を三つ設け、このうちの二つを、避難階段、とし、他の一つは、避難階段、及び、特別避難階段、のいずれにも該当しないものとすることとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1階における物品販売業を営む店舗と飲食店とを防火区画する代わりに、火災の発生を感知し、そのことを各階に報知することができる自動火災報知設備を設けることとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "条件に該当する建築物の新築について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q29.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2階から4階までの各階の売場から1階に通ずる直通階段を三つ設け、このうちの二つを、避難階段、とし。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2階から4階までの各階の売場から1階に通ずる直通階段を三つ設け、このうちの二つを、避難階段、とし、という内容でした。令第122条第2項により、三階以上を売場にする店舗では、各階の売場等に通ずる直通階段を二つ以上設け、避難階段または特別避難階段とする。三つ目を一般の直通階段とする計画は適合しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q29.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、用途地域に基づく建築物の用途の制限に関し、住居の環境を害するおそれがないものとして特定行政庁の許可を受けることとした、という内容でした。第一種住居地域では設問の店舗等の規模は通常の用途制限を超えるので、例外を使うには特定行政庁の許可を受ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q29.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、建築物のエネルギー消費性能が、建築物エネルギー消費性能誘導基準、に適合するように設計し、という内容でした。建築物エネルギー消費性能向上計画の認定を受けると、性能向上のための設備に係る床面積について、所定の容積率特例を適用できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q29.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、火災の発生を感知し、そのことを各階に報知することができる自動火災報知設備を設けることとした、という内容でした。用途による区画の取扱いでは、設問のように火災を感知して各階に報知できる自動火災報知設備を設ける方法が認められる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q29.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "三つ目を一般の直通階段とする計画は適合しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "用途地域に基づく建築物の用途の制限に関し、住居の環境を害するおそれがないものとして特定行政庁の許可を受けることとした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "建築物のエネルギー消費性能が「建築物エネルギー消費性能誘導基準」に適合するように設計し",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2階から4階までの各階の売場から1階に通ずる直通階段を三つ設け、このうちの二つを「避難階段」とし",
+      "error_span": "2階から4階までの各階の売場から1階に通ずる直通階段を三つ設け、このうちの二つを「避難階段」とし",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "火災の発生を感知し、そのことを各階に報知することができる自動火災報知設備を設けることとした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q29.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "²",
+      "meaning": "指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "mの2乗",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・範囲・記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・範囲・記号",
+      "reading": "から"
+    },
+    {
+      "literal": "(各階に売場を有する)",
+      "meaning": "補足を区切って読む",
+      "reading": "各階に売場を有する"
+    },
+    {
+      "literal": "(避難階は1階のみ)",
+      "meaning": "補足を区切って読む",
+      "reading": "避難階は1階のみ"
+    },
+    {
+      "literal": "(各階の床面積は1000 平方メートル)",
+      "meaning": "補足を区切って読む",
+      "reading": "各階の床面積は1000 平方メートル"
+    },
+    {
+      "literal": "【",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "】",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "・",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "条件に該当する建築物の新築の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC0000000201_20230616_505AC0000000063"
+    },
+    {
+      "claim": "条件に該当する建築物の新築の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20230526_504CO0000000393"
+    },
+    {
+      "claim": "条件に該当する建築物の新築の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=427AC0000000053_20230401_504AC0000000069"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q29.10",
+      "kind": "compare",
+      "title": "条件に該当する建築物の新築",
+      "rows": [],
+      "error_span": "2階から4階までの各階の売場から1階に通ずる直通階段を三つ設け、このうちの二つを「避難階段」とし",
+      "caption": "令第122条第2項により、三階以上を売場にする店舗では"
+    }
+  ]
+}

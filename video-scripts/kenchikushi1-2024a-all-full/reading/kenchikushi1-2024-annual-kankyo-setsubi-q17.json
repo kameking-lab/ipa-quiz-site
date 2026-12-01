@@ -1,0 +1,299 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kankyo-setsubi-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "電気設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "電圧の種別において、交流の750V以下のものは、低圧に区分される。"
+      },
+      {
+        "label_official": "2",
+        "text": "進相コンデンサは、負荷設備の力率を改善するために用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "ガスタービンによる発電設備は、同一出力のディーゼル機関によるものと比べて、振動及び設置面積は小さくなるが、必要な燃焼用空気量は多くなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "車両が通行する場所に、地中電線路を直接埋設式により施設する場合、原則として、土被りは120cm以上とする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "電気設備について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。電気設備。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電気設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。電圧の種別において、交流の750ボルト以下のものは、低圧に区分される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。進相コンデンサは、負荷設備の力率を改善するために用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ガスタービンによる発電設備は、同一出力のディーゼル機関によるものと比べて、振動及び設置面積は小さくなるが、必要な燃焼用空気量は多くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。車両が通行する場所に、地中電線路を直接埋設式により施設する場合、原則として、土被りは120センチメートル以上とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電気設備について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。電圧の種別において、交流の750ボルト以下のものは、低圧に区分される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、電圧の種別において、交流の750ボルト以下のものは、低圧に区分される、という内容でした。低圧の上限は交流600 ブイ、直流750 ブイです。肢1では直流の上限を交流の区分に当てはめています。電気設備の技術基準では交流と直流の区分値が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、進相コンデンサは、負荷設備の力率を改善するために用いられる、という内容でした。負荷の遅れ無効電力をコンデンサで補償して、力率を改善できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、同一出力のディーゼル機関によるものと比べて、振動及び設置面積は小さくなるが、必要な燃焼用空気量は多くなる、という内容でした。同一出力の比較では、ガスタービンは振動が小さくコンパクトな一方、燃焼用空気を多く必要とします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、車両が通行する場所に、地中電線路を直接埋設式により施設する場合、原則として、土被りは120センチメートル以上とする、という内容でした。車両の荷重を受ける場所の直接埋設では、通常の場所より大きい土被りを確保します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.14",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "電気設備の技術基準では交流と直流の区分値が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "電圧の種別において、交流の750V以下のものは、低圧に区分される",
+      "error_span": "電圧の種別において、交流の750V以下のものは、低圧に区分される",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "進相コンデンサは、負荷設備の力率を改善するために用いられる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q17.11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "同一出力のディーゼル機関によるものと比べて、振動及び設置面積は小さくなるが、必要な燃焼用空気量は多くなる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "車両が通行する場所に、地中電線路を直接埋設式により施設する場合、原則として、土被りは120cm以上とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "電気設備の根拠",
+      "source": "https://laws.e-gov.go.jp/law/409M50000400052?occasion_date=20230116"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q17.10",
+      "kind": "compare",
+      "title": "電気設備",
+      "rows": [],
+      "error_span": "電圧の種別において、交流の750V以下のものは、低圧に区分される",
+      "caption": "低圧の上限は交流600 V、直流750 Vです"
+    }
+  ]
+}

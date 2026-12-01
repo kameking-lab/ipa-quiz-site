@@ -1,0 +1,293 @@
+{
+  "question_id": "kenchikushi1-2024-annual-sekou-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "コンクリート工事に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "適用法令は2024年1月1日現在。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "同一区画のコンクリート打込み時における打重ね時間間隔の限度は、外気温が20 °Cであったので、先に打ち込まれたコンクリートの再振動可能時間の範囲内である120 分とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "マスコンクリートの打込み後、コンクリート内部の温度が著しく上昇したので、コンクリートを冷却することを目的として、打込み表面に散水した。"
+      },
+      {
+        "label_official": "3",
+        "text": "高流動コンクリートの打込みにおいて、コンクリートが材料分離することなく型枠内の隅々に自己充塡できる状況であったので、内部振動機(棒形振動機)による締固めを行わなかった。"
+      },
+      {
+        "label_official": "4",
+        "text": "軽量コンクリートの圧送において、輸送管の水平換算距離が150 m以上であったので、輸送管の呼び寸法を125 Aとした。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "コンクリート工事について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q11.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。コンクリート工事。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "適用法令は2024年1月1日現在。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリート工事に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。同一区画のコンクリート打込み時における打重ね時間間隔の限度は、外気温が20度であったので、先に打ち込まれたコンクリートの再振動可能時間の範囲内である120 分とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マスコンクリートの打込み後、コンクリート内部の温度が著しく上昇したので、コンクリートを冷却することを目的として、打込み表面に散水した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。高流動コンクリートの打込みにおいて、コンクリートが材料分離することなく型枠内の隅々に自己充塡できる状況であったので、内部振動機、棒形振動機、による締固めを行わなかった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。軽量コンクリートの圧送において、輸送管の水平換算距離が150 エム以上であったので、輸送管の呼び寸法を125 エーとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリート工事について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q11.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。コンクリート内部の温度が著しく上昇したので、コンクリートを冷却することを目的として、打込み表面に散水した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、コンクリート内部の温度が著しく上昇したので、コンクリートを冷却することを目的として、打込み表面に散水した、という内容でした。マスコンクリートで内部が高温のときに表面だけを散水で急に冷やすと、内外の温度差が大きくなり温度ひび割れを招きやすい。材料、打込み温度、保温養生などで温度上昇や勾配を管理する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q11.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、先に打ち込まれたコンクリートの再振動可能時間の範囲内である120 分とした、という内容でした。打重ね間隔は先に打ったコンクリートが再振動可能なうちに収め、打継ぎ面の一体性を確保する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q11.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、高流動コンクリートの打込みにおいて、コンクリートが材料分離することなく型枠内の隅々に自己充塡できる状況であったので、という内容でした。高流動コンクリートが型枠の隅に材料分離せず到達できる条件では、自己充塡性を利用できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q11.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、軽量コンクリートの圧送において、輸送管の水平換算距離が150 エム以上であったので、輸送管の呼び寸法を125 エーとした、という内容でした。軽量コンクリートを長距離圧送する条件では、圧送抵抗や閉塞を抑えるため、十分な径の輸送管を選ぶ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q11.14",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "材料、打込み温度、保温養生などで温度上昇や勾配を管理する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "先に打ち込まれたコンクリートの再振動可能時間の範囲内である120 分とした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリート内部の温度が著しく上昇したので、コンクリートを冷却することを目的として、打込み表面に散水した",
+      "error_span": "コンクリート内部の温度が著しく上昇したので、コンクリートを冷却することを目的として、打込み表面に散水した",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "高流動コンクリートの打込みにおいて、コンクリートが材料分離することなく型枠内の隅々に自己充塡できる状況であったので",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "軽量コンクリートの圧送において、輸送管の水平換算距離が150 m以上であったので、輸送管の呼び寸法を125 Aとした",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q11.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " °C",
+      "meaning": "温度または角度",
+      "reading": "度"
+    },
+    {
+      "literal": "(棒形振動機)",
+      "meaning": "補足を区切って読む",
+      "reading": "棒形振動機"
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字の読み方",
+      "reading": "エー"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q11.10",
+      "kind": "compare",
+      "title": "コンクリート工事",
+      "rows": [],
+      "error_span": "コンクリート内部の温度が著しく上昇したので、コンクリートを冷却することを目的として、打込み表面に散水した",
+      "caption": "マスコンクリートで内部が高温のときに表面だけを散水で急に冷やすと"
+    }
+  ]
+}

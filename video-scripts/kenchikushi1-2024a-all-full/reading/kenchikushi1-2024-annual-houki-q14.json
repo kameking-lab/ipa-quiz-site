@@ -1,0 +1,293 @@
+{
+  "question_id": "kenchikushi1-2024-annual-houki-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka3.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "都市計画区域内の道路に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [
+      "法令基準日：2024年1月1日。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "その地方の気候などにより必要な場合には、特定行政庁により道路の幅員を6 m以上とする区域が指定されることがある。"
+      },
+      {
+        "label_official": "2",
+        "text": "自動車のみの交通の用に供する道路のみに接している敷地には、原則として、建築物を新築することができない。"
+      },
+      {
+        "label_official": "3",
+        "text": "道路の地盤面下に、建築物に附属する地下通路を設ける場合には、特定行政庁の許可を受けることなく新築することができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "地区計画等の区域内において、建築物の敷地内に予定道路が指定された場合、当該予定道路の上空に設けられる渡り廊下は、特定行政庁の許可を受けることなく新築することができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。都市計画区域内の道路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024年1月1日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "都市計画区域内の道路に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。その地方の気候などにより必要な場合には、特定行政庁により道路の幅員を6 エム以上とする区域が指定されることがある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自動車のみの交通の用に供する道路のみに接している敷地には、原則として、建築物を新築することができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。道路の地盤面下に、建築物に附属する地下通路を設ける場合には、特定行政庁の許可を受けることなく新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。地区計画等の区域内において、建築物の敷地内に予定道路が指定された場合、当該予定道路の上空に設けられる渡り廊下は、特定行政庁の許可を受けることなく新築することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。建築物の敷地内に予定道路が指定された場合、当該予定道路の上空に設けられる渡り廊下は。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、建築物の敷地内に予定道路が指定された場合、当該予定道路の上空に設けられる渡り廊下は、という内容でした。地区計画で指定された予定道路の上空の渡り廊下も、法第68条の7の建築制限を受ける。設問の条件では特定行政庁の許可が必要になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、その地方の気候などにより必要な場合には、特定行政庁により道路の幅員を6 エム以上とする区域が指定されることがある、という内容でした。法第42条は、気候や土地の状況により必要な場合に特定行政庁が道路の幅員を6 エム以上とする区域を指定できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、自動車のみの交通の用に供する道路のみに接している敷地には、原則として、建築物を新築することができない、という内容でした。法第43条の接道要件では、自動車のみの交通のための道路は接道先となる道路から除かれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、道路の地盤面下に、建築物に附属する地下通路を設ける場合には、特定行政庁の許可を受けることなく新築することができる、という内容でした。法第44条は道路の地盤面下に設ける建築物を道路内建築制限の例外とし、設問の地下通路には同条の許可を要しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "設問の条件では特定行政庁の許可が必要になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "その地方の気候などにより必要な場合には、特定行政庁により道路の幅員を6 m以上とする区域が指定されることがある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "自動車のみの交通の用に供する道路のみに接している敷地には、原則として、建築物を新築することができない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "道路の地盤面下に、建築物に附属する地下通路を設ける場合には、特定行政庁の許可を受けることなく新築することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の敷地内に予定道路が指定された場合、当該予定道路の上空に設けられる渡り廊下は",
+      "error_span": "建築物の敷地内に予定道路が指定された場合、当該予定道路の上空に設けられる渡り廊下は",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "m",
+      "meaning": "文字の読み方",
+      "reading": "エム"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "都市計画区域内の道路の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325AC0000000201_20230616_505AC0000000063"
+    },
+    {
+      "claim": "都市計画区域内の道路の根拠",
+      "source": "https://laws.e-gov.go.jp/document?lawid=325CO0000000338_20230526_504CO0000000393"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q14.10",
+      "kind": "compare",
+      "title": "都市計画区域内の道路",
+      "rows": [],
+      "error_span": "建築物の敷地内に予定道路が指定された場合、当該予定道路の上空に設けられる渡り廊下は",
+      "caption": "地区計画で指定された予定道路の上空の渡り廊下も"
+    }
+  ]
+}

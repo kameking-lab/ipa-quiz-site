@@ -1,0 +1,294 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kozo-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka4_5.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "適用法令は2024年1月1日現在。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "地震力を受ける鉄筋コンクリート造の耐力壁の耐力は、基礎が浮き上がることによって決まる場合がある。"
+      },
+      {
+        "label_official": "2",
+        "text": "剛性率が所定の値未満の階を有する建築物は、地震時に層崩壊を起こして被害を受けやすい。"
+      },
+      {
+        "label_official": "3",
+        "text": "設計用一次固有周期が長い建築物では、軟弱地盤に建つ場合よりも硬質地盤に建つ場合のほうが、一般に、各階の必要保有水平耐力は大きい。"
+      },
+      {
+        "label_official": "4",
+        "text": "限界耐力計算における安全限界固有周期は、建築物の地上部分の保有水平耐力時における各階の水平方向の変形により計算する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築物の耐震設計について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。建築物の耐震設計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "適用法令は2024年1月1日現在。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の耐震設計に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。地震力を受ける鉄筋コンクリート造の耐力壁の耐力は、基礎が浮き上がることによって決まる場合がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。剛性率が所定の値未満の階を有する建築物は、地震時に層崩壊を起こして被害を受けやすい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。設計用一次固有周期が長い建築物では、軟弱地盤に建つ場合よりも硬質地盤に建つ場合のほうが、一般に、各階の必要保有水平耐力は大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。限界耐力計算における安全限界固有周期は、建築物の地上部分の保有水平耐力時における各階の水平方向の変形により計算する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物の耐震設計について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。軟弱地盤に建つ場合よりも硬質地盤に建つ場合のほうが、一般に、各階の必要保有水平耐力は大きい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、軟弱地盤に建つ場合よりも硬質地盤に建つ場合のほうが、一般に、各階の必要保有水平耐力は大きい、という内容でした。一次固有周期が長い領域では、軟弱地盤のほうが硬質地盤よりも振動特性係数アール、添字ティー、が大きくなり得る。必要保有水平耐力の算定にこの係数が入るので、肢3の大小関係は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、地震力を受ける鉄筋コンクリート造の耐力壁の耐力は、基礎が浮き上がることによって決まる場合がある、という内容でした。耐力壁そのものより先に基礎が浮き上がると、壁の抵抗は基礎を含む転倒機構で決まる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、剛性率が所定の値未満の階を有する建築物は、地震時に層崩壊を起こして被害を受けやすい、という内容でした。剛性の小さい階に層間変形が集中すると、その階で先に耐力が失われやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、限界耐力計算における安全限界固有周期は、建築物の地上部分の保有水平耐力時における各階の水平方向の変形により計算する、という内容でした。限界耐力計算の安全限界では、各階の非線形変形を考慮して等価な応答の周期を求める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.14",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "必要保有水平耐力の算定にこの係数が入るので、肢3の大小関係は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "地震力を受ける鉄筋コンクリート造の耐力壁の耐力は、基礎が浮き上がることによって決まる場合がある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "剛性率が所定の値未満の階を有する建築物は、地震時に層崩壊を起こして被害を受けやすい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q25.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "軟弱地盤に建つ場合よりも硬質地盤に建つ場合のほうが、一般に、各階の必要保有水平耐力は大きい",
+      "error_span": "軟弱地盤に建つ場合よりも硬質地盤に建つ場合のほうが、一般に、各階の必要保有水平耐力は大きい",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "限界耐力計算における安全限界固有周期は、建築物の地上部分の保有水平耐力時における各階の水平方向の変形により計算する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.13"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R_t",
+      "meaning": "添字",
+      "reading": "R、添字t"
+    },
+    {
+      "literal": "R",
+      "meaning": "文字の読み方",
+      "reading": "アール"
+    },
+    {
+      "literal": "t",
+      "meaning": "文字の読み方",
+      "reading": "ティー"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築物の耐震設計の根拠",
+      "source": "https://www.mlit.go.jp/notice/noticedata/sgml/099/81000085/81000085.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q25.10",
+      "kind": "compare",
+      "title": "建築物の耐震設計",
+      "rows": [],
+      "error_span": "軟弱地盤に建つ場合よりも硬質地盤に建つ場合のほうが、一般に、各階の必要保有水平耐力は大きい",
+      "caption": "一次固有周期が長い領域では、軟弱地盤のほうが硬質地盤よりも振動特性係数R_t"
+    }
+  ]
+}

@@ -1,0 +1,303 @@
+{
+  "question_id": "kenchikushi1-2024-annual-kankyo-setsubi-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gakka1_2.pdf",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2024-1st-gokakukijun.pdf",
+    "law_reference_date": "2024-01-01"
+  },
+  "original": {
+    "prompt": "室内の温熱環境に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [
+      "法令基準日：2024-01-01。地方公共団体の条例は考慮しない。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "冷たい窓面による不快感を生じさせないためには、放射の不均一性（放射温度の差）は10℃以内とすることが望ましい。"
+      },
+      {
+        "label_official": "2",
+        "text": "SET＊（標準新有効温度）が25℃の場合、温冷感は「快適、許容できる」ものの範囲内とされる。"
+      },
+      {
+        "label_official": "3",
+        "text": "室内の暑さ指数（WBGT）は、湿球温度とグローブ温度から求められる。"
+      },
+      {
+        "label_official": "4",
+        "text": "床暖房時の床表面温度は、一般に、人が触れたときに温かく感じられるよう、体温よりやや高めにすることが望ましい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "室内の温熱環境について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。室内の温熱環境。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "法令基準日、2024 引く 01 引く 01。地方公共団体の条例は考慮しない。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "室内の温熱環境に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。冷たい窓面による不快感を生じさせないためには、放射の不均一性、放射温度の差、は10度以内とすることが望ましい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。SET*、標準新有効温度、が25度の場合、温冷感は、快適、許容できる、ものの範囲内とされる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。室内の暑さ指数、WBGT、は、湿球温度とグローブ温度から求められる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。床暖房時の床表面温度は、一般に、人が触れたときに温かく感じられるよう、体温よりやや高めにすることが望ましい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "室内の温熱環境について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。床暖房時の床表面温度は、一般に、人が触れたときに温かく感じられるよう、体温よりやや高めにすることが望ましい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、床暖房時の床表面温度は、一般に、人が触れたときに温かく感じられるよう、体温よりやや高めにすることが望ましい、という内容でした。床暖房では長時間触れても不快になりにくい床表面温度とすることが重要です。体温を超える程度まで上げるのが望ましいという肢4は適切ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、冷たい窓面による不快感を生じさせないためには、放射の不均一性、放射温度の差、は10度以内とすることが望ましい、という内容でした。冷たい窓と反対側の面との放射の偏りを抑えることで、局所的な温熱不快を抑えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、SET*、標準新有効温度、が25度の場合、温冷感は、快適、許容できる、ものの範囲内とされる、という内容でした。SET*は気温だけでなく、放射、気流、湿度、着衣量、活動量などを考慮する快適性指標です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、室内の暑さ指数、WBGT、は、湿球温度とグローブ温度から求められる、という内容でした。日射のない室内では湿球温度と黒球で測るグローブ温度を使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.14",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "体温を超える程度まで上げるのが望ましいという肢4は適切ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "冷たい窓面による不快感を生じさせないためには、放射の不均一性（放射温度の差）は10℃以内とすることが望ましい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "SET＊（標準新有効温度）が25℃の場合、温冷感は「快適、許容できる」ものの範囲内とされる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "室内の暑さ指数（WBGT）は、湿球温度とグローブ温度から求められる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q2.13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "床暖房時の床表面温度は、一般に、人が触れたときに温かく感じられるよう、体温よりやや高めにすることが望ましい",
+      "error_span": "床暖房時の床表面温度は、一般に、人が触れたときに温かく感じられるよう、体温よりやや高めにすることが望ましい",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.10"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算",
+      "reading": "引く"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "℃",
+      "meaning": "温度または角度",
+      "reading": "度"
+    },
+    {
+      "literal": "(放射温度の差)",
+      "meaning": "補足を区切って読む",
+      "reading": "放射温度の差"
+    },
+    {
+      "literal": "(標準新有効温度)",
+      "meaning": "補足を区切って読む",
+      "reading": "標準新有効温度"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "(WBGT)",
+      "meaning": "補足を区切って読む",
+      "reading": "WBGT"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.10",
+      "kind": "compare",
+      "title": "室内の温熱環境",
+      "rows": [],
+      "error_span": "床暖房時の床表面温度は、一般に、人が触れたときに温かく感じられるよう、体温よりやや高めにすることが望ましい",
+      "caption": "床暖房では長時間触れても不快になりにくい床表面温度とすることが重要です"
+    }
+  ]
+}
