@@ -130,9 +130,10 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。インバータを直流から交流への変換装置とする説明です。蓄電池の直流から交流を作れます。",
+      "say": "1番は「インバータは、直流電力を交流電力に変換する半導体電力変換装置である」でした。インバータを直流から交流への変換装置とする説明です。蓄電池の直流から交流を作れます。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "1"
     },
@@ -140,9 +141,10 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。切換時間は、スイッチが切換えを始めてから、出力の切換えが完了するまでです。",
+      "say": "2番は「切換時間は、切換スイッチが切換動作を開始してから、出力量の切換が完了するまでの時間である」でした。切換時間は、スイッチが切換えを始めてから、出力の切換えが完了するまでです。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "2"
     },
@@ -168,7 +170,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "インバータは，直流電力を交流電力に変換する半導体電力変換装置である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -176,7 +178,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "切換時間は，切換スイッチが切換動作を開始してから，出力量の切換が完了するまでの時間である。",
       "error_span": null,
       "reason_mode": "brief",
@@ -184,7 +186,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "常時商用給電方式は，通常運転時，インバータは蓄電池運転状態であり，負荷電力がインバータを経由して供給される給電方式である。",
       "error_span": "常時商用給電方式は，通常運転時，インバータは蓄電池運転状態であり，負荷電力がインバータを経由して供給される給電方式である。",
       "reason_mode": "detailed",
@@ -192,7 +194,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "並列冗長UPS は，複数のUPS ユニットで並列運転を行い，1 台以上のUPSユニットが故障したとき，残りのUPS ユニットで全負荷を負うことができるシステムである。",
       "error_span": null,
       "reason_mode": "brief",

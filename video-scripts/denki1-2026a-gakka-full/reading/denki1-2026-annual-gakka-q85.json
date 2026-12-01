@@ -151,11 +151,12 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ガソリンは非水溶性の第一石油類で、指定数量は200リットルです。",
+      "say": "1番は「ガソリン、200リットル」でした。ガソリンは非水溶性の第一石油類で、指定数量は200リットルです。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "1"
     },
@@ -163,11 +164,12 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。メタノールはアルコール類で、指定数量は400リットルです。",
+      "say": "2番は「メタノール、400リットル」でした。メタノールはアルコール類で、指定数量は400リットルです。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "2"
     },
@@ -175,11 +177,12 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。軽油は非水溶性の第二石油類で、指定数量は1000リットルです。",
+      "say": "3番は「軽油、1、000リットル」でした。軽油は非水溶性の第二石油類で、指定数量は1000リットルです。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "3"
     },
@@ -198,7 +201,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ガソリン 200L",
       "error_span": null,
       "reason_mode": "brief",
@@ -206,7 +209,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "メタノール 400L",
       "error_span": null,
       "reason_mode": "brief",
@@ -214,7 +217,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "軽 油　　　　 1 000L",
       "error_span": null,
       "reason_mode": "brief",
@@ -222,7 +225,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "重油　　　　 4 000L",
       "error_span": "重油　　　　 4 000L",
       "reason_mode": "detailed",

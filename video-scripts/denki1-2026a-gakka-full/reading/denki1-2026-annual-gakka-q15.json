@@ -132,9 +132,10 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。遮断器は平常時の開閉にも、故障時の電流の遮断にも使います。",
+      "say": "1番は「遮断器は、機器などの故障時に回路を遮断するために設置されるが、平常時は回路の開閉操作に用いられる」でした。遮断器は平常時の開閉にも、故障時の電流の遮断にも使います。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "1"
     },
@@ -152,9 +153,10 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。断路器は、電流を切った後に回路を分離し、接続を切り替えるための機器です。",
+      "say": "3番は「断路器は、無負荷時に、回路を切り離したり系統の接続変更をするために用いられる」でした。断路器は、電流を切った後に回路を分離し、接続を切り替えるための機器です。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "3"
     },
@@ -170,7 +172,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "遮断器は，機器などの故障時に回路を遮断するために設置されるが，平常時は回路の開閉操作に用いられる。",
       "error_span": null,
       "reason_mode": "brief",
@@ -178,7 +180,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "分路リアクトルは，送電系統の進相無効電力による電圧上昇を抑制するために用いられる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -186,7 +188,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "断路器は，無負荷時に，回路を切り離したり系統の接続変更をするために用いられる。",
       "error_span": null,
       "reason_mode": "brief",
@@ -194,7 +196,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "接地開閉器は，送電系統の残留電荷や誘導電圧を解消するため，遮断器や断路器の開放操作前に閉路する。",
       "error_span": "接地開閉器は，送電系統の残留電荷や誘導電圧を解消するため，遮断器や断路器の開放操作前に閉路する。",
       "reason_mode": "detailed",

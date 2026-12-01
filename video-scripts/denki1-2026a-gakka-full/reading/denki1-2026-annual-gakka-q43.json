@@ -130,9 +130,10 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。平均路面輝度は、平均照度から換算し、保守率を反映した値が必要な明るさ以上かを確認します。",
+      "say": "1番は「平均路面輝度は、逐点照度から算出した平均路面照度を、平均照度換算係数で除し、これに保守率を乗じた値が規定値以上であること」でした。平均路面輝度は、平均照度から換算し、保守率を反映した値が必要な明るさ以上かを確認します。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "1"
     },
@@ -140,9 +141,10 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。総合均斉度は、最も暗い所の輝度を平均で割り、明るさのむらが大きくないかを見ます。",
+      "say": "2番は「総合均斉度は、灯具位置、間隔、高さ、取付角度等から逐点法による輝度計算によって得られた値が規定値以上であること」でした。総合均斉度は、最も暗い所の輝度を平均で割り、明るさのむらが大きくないかを見ます。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "2"
     },
@@ -150,9 +152,10 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。誘導性は、灯具の並びが道路の形に沿い、進路が分かりやすいことを目で確認します。",
+      "say": "4番は「誘導性は、運転者に対する光学的誘導効果について、灯具の配置が道路線形に合っていることを目視で確認すること」でした。誘導性は、灯具の並びが道路の形に沿い、進路が分かりやすいことを目で確認します。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "4"
     },
@@ -168,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "平均路面輝度は，逐点照度から算出した平均路面照度を，平均照度換算係数で除し，これに保守率を乗じた値が規定値以上であること。",
       "error_span": null,
       "reason_mode": "brief",
@@ -176,7 +179,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "総合均斉度は，灯具位置，間隔，高さ，取付角度等から逐点法による輝度計算によって得られた値が規定値以上であること。",
       "error_span": null,
       "reason_mode": "brief",
@@ -184,7 +187,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "視機能低下グレアは，灯具位置，間隔，高さ，取付角度等から相対閾値増加の計算によって得られた値が規定値以上であること。",
       "error_span": "視機能低下グレアは，灯具位置，間隔，高さ，取付角度等から相対閾値増加の計算によって得られた値が規定値以上であること。",
       "reason_mode": "detailed",
@@ -192,7 +195,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "誘導性は，運転者に対する光学的誘導効果について，灯具の配置が道路線形に合っていることを目視で確認すること。",
       "error_span": null,
       "reason_mode": "brief",

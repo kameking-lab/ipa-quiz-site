@@ -139,9 +139,10 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。定格電流による電圧降下を定格電圧に対する割合で表すという定義です。",
+      "say": "1番は「パーセントインピーダンスは、定格電圧に対して、定格電流が流れた場合に生じるインピーダンス降下をパーセントで表したものである」でした。定格電流による電圧降下を定格電圧に対する割合で表すという定義です。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "1"
     },
@@ -149,9 +150,10 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。発電機や変圧器ごとの自己容量を共通の基準容量に換算すると、同じ基準で計算できます。",
+      "say": "2番は「発電機及び変圧器のそれぞれのパーセントインピーダンスは、機器の自己容量ベースから基準容量ベースに換算する必要がある」でした。発電機や変圧器ごとの自己容量を共通の基準容量に換算すると、同じ基準で計算できます。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "2"
     },
@@ -159,9 +161,10 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。送電線のパーセントインピーダンスは、抵抗分とリアクタンス分に分けられます。",
+      "say": "4番は「送電線のパーセントインピーダンスは、パーセント抵抗分とパーセントリアクタンス分からなる」でした。送電線のパーセントインピーダンスは、抵抗分とリアクタンス分に分けられます。",
       "transform_codes": [
-        "label"
+        "label",
+        "oral_syntax"
       ],
       "choice_label": "4"
     },
@@ -180,7 +183,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "％ インピーダンスは，定格電圧に対して，定格電流が流れた場合に生じるインピーダンス降下をパーセントで表したものである。",
       "error_span": null,
       "reason_mode": "brief",
@@ -188,7 +191,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "発電機及び変圧器のそれぞれの％ インピーダンスは，機器の自己容量ベースから基準容量ベースに換算する必要がある。",
       "error_span": null,
       "reason_mode": "brief",
@@ -196,7 +199,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "変圧器の％ インピーダンスは電圧比を乗じて，求める側の送電電圧に換算する必要がある。",
       "error_span": "変圧器の％ インピーダンスは電圧比を乗じて，求める側の送電電圧に換算する必要がある。",
       "reason_mode": "detailed",
@@ -204,7 +207,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "送電線の％ インピーダンスは，％ 抵抗分と％ リアクタンス分からなる。",
       "error_span": null,
       "reason_mode": "brief",
