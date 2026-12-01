@@ -92,3 +92,10 @@ R5 reading JSON のトップレベルに任意の `visuals` 配列を置く。`s
 2. explanation を書き直す（正解の理由、誤りの選択肢それぞれの理由、計算は途中式。ですます調で簡潔に。仮の文字・定型文は禁止）。answer・問題文・選択肢は変えない。公式正答と食い違う問は直さず PR 本文に記録。
 3. 50問ごとにコミット。`pnpm validate:questions --exam=<exam>` と関連ユニットテストを通す。ブランチ `cx/<タスク名>-20261201` に push。PR は作らない。
 4. 価格・無料回数・AI回数・レート制限・モデル・DB スキーマ・アプリのコードは変更しない。
+
+
+## C. 台本の書き直し（タスク名 rev01〜）
+1. `git fetch origin ops/video-script-brief main` し、この文書の A・A2・A3 を読む。
+2. ops/video/codex-cloud-tasks.json の自分のタスク名の branches（2本）を fetch し、1本目から `cx/<タスク名>-20261201` を作って2本目を merge する。
+3. 各 video-scripts/<unit>/reading/*.json について、問題文・選択肢の読み上げ（title / figure_notice / prompt / condition / figure_overview / choice / ask）は変えず、reveal・reason・summary の say と explanations と visuals を A2・A3 で1問ずつ考えて書き直す（中学生向けに前提知識を渡す・各選択肢の解説は原文のポイントを振り返ってから・計算は pinned_numbers・画面文字は算用数字・スライドは詰め込まない）。型の流し込みはしない。
+4. check.json を更新し、unit ごとにコミットして push。最後に元ブランチをもう一度 fetch して、増えた unit も同じく書き直す。止まらず最後まで。
