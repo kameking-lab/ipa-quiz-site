@@ -1,0 +1,286 @@
+{
+  "question_id": "koku-toku-2026-february-kogaku-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-02/koku-toku-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-02/koku-toku-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述において □ 内に入れるべき字句の正しい組合せを下の番号から選べ。\n\n［A］からATCトランスポンダへの質問信号は、航空機の識別用として［B］が、航空機の高度情報用として［C］が用いられている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A：SSR　B：モードC　C：モードA"
+      },
+      {
+        "label_official": "2",
+        "text": "A：SSR　B：モードA　C：モードC"
+      },
+      {
+        "label_official": "3",
+        "text": "A：MTI　B：モードC　C：モードA"
+      },
+      {
+        "label_official": "4",
+        "text": "A：MTI　B：モードA　C：モードC"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "質問の送信元と、識別用、高度情報用のモードの正しい組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。航空機の識別と高度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述において 空欄内に入れるべき字句の正しい組合せを下の番号から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "空欄エーからエーティーシートランスポンダへの質問信号は、航空機の識別用として空欄ビーが、航空機の高度情報用として空欄シーが用いられている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、エスエスアール ビー、モードシー シー、モードエー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、エスエスアール ビー、モードエー シー、モードシー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、エムティーアイ ビー、モードシー シー、モードエー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー、エムティーアイ ビー、モードエー シー、モードシー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "質問の送信元と、識別用、高度情報用のモードの正しい組合せはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c09",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。エー、エスエスアール ビー、モードエー シー、モードシー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エーティーシーは航空交通管制のことです。地上の設備から質問します。トランスポンダは、質問を受けて機上から応答を返す機器です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エー、エスエスアール ビー、モードエー シー、モードシー。エーティーシートランスポンダへの質問はエスエスアールから送られ、航空機の識別にはモードエー、高度情報にはモードシーを用いる組合せとなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、エー、エスエスアール ビー、モードシー シー、モードエー。質問信号を送る設備をエスエスアールとする点はよいが、識別用と高度情報用のモードが逆です。識別用はモードエー、高度情報用はモードシーである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エー、エムティーアイ ビー、モードシー シー、モードエー。エムティーアイは移動目標を識別しやすくするためのレーダ信号処理であり、エーティーシートランスポンダへ質問信号を送る設備名ではありません。加えて、モードエーとモードシーの用途も逆です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エー、エムティーアイ ビー、モードエー シー、モードシー。モードエーを識別用、モードシーを高度情報用とする部分は合うが、質問信号を送る設備はエムティーアイではなくエスエスアールである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.c15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "質問元はエスエスアールで、モードエーは識別、モードシーは高度です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A：SSR　B：モードC　C：モードA",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q21.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A：SSR　B：モードA　C：モードC",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q21.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A：MTI　B：モードC　C：モードA",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q21.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A：MTI　B：モードA　C：モードC",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q21.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "ATC",
+      "meaning": "エーティーシー",
+      "reading": "エーティーシー"
+    },
+    {
+      "literal": "SSR",
+      "meaning": "エスエスアール",
+      "reading": "エスエスアール"
+    },
+    {
+      "literal": "MTI",
+      "meaning": "エムティーアイ",
+      "reading": "エムティーアイ"
+    }
+  ]
+}

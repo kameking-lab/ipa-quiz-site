@@ -1,0 +1,277 @@
+{
+  "question_id": "koku-toku-2026-february-kogaku-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-02/koku-toku-kogaku.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/koku-toku/2026-02/koku-toku-kogaku-kaito.pdf"
+  },
+  "original": {
+    "prompt": "2〔A〕の電流を流すと40〔W〕の電力を消費する抵抗器がある。これに50〔V〕の電圧を加えたとき、消費される電力の値として正しいのはどれか。次のうちから選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "25〔W〕"
+      },
+      {
+        "label_official": "2",
+        "text": "50〔W〕"
+      },
+      {
+        "label_official": "3",
+        "text": "250〔W〕"
+      },
+      {
+        "label_official": "4",
+        "text": "500〔W〕"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "この抵抗器に50ボルトを加えたとき、消費電力の正しい値はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。抵抗器の消費電力。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2アンペアの電流を流すと40ワットの電力を消費する抵抗器がある。これに50ボルトの電圧を加えたとき、消費される電力の値として正しいのはどれか。次のうちから選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。25ワット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。50ワット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。250ワット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。500ワット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この抵抗器に50ボルトを加えたとき、消費電力の正しい値はどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は3番。250ワット。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、2アンペアで40ワットです。次に加える電圧は50ボルトです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "電力は、電流の2乗に抵抗をかけた値です。40を2の2乗で割ると、抵抗は10オームです。同じ抵抗に50ボルトを加えます。電圧の2乗を抵抗で割ると、250ワットです。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、250ワット。先ほど求めた値と一致します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.c12",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "同じ抵抗では、消費電力は電圧の2乗に比例します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "25〔W〕",
+      "error_span": "25〔W〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "50〔W〕",
+      "error_span": "50〔W〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "250〔W〕",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "q13.c11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "500〔W〕",
+      "error_span": "500〔W〕",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q13.c11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "アンペア",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "W",
+      "meaning": "ワット",
+      "reading": "ワット"
+    },
+    {
+      "literal": "V",
+      "meaning": "ボルト",
+      "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.c09",
+        "q13.c10"
+      ],
+      "kind": "calc",
+      "title": "抵抗器の消費電力",
+      "rows": [
+        [
+          "抵抗",
+          "40 ÷ 2² = 10 Ω"
+        ],
+        [
+          "消費電力",
+          "50² ÷ 10 = 250 W"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電流",
+          "2 A"
+        ],
+        [
+          "電力",
+          "40 W"
+        ],
+        [
+          "電圧",
+          "50 V"
+        ]
+      ],
+      "caption": "抵抗器の消費電力"
+    }
+  ]
+}
