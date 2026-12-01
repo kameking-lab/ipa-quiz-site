@@ -1,0 +1,318 @@
+{
+  "question_id": "gijutsushi1-electrical-2025-senmon-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11457_6.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=6"
+  },
+  "original": {
+    "prompt": "有限な値を有する理想的な回路素子R、L、Cで構成された図の回路において、実効値Vの正弦波電圧源の角周波数ωを変化させた場合の説明に関する次の記述の、□に入る語句の組合せとして、最も適切なものはどれか。回路を流れる電流は、ある角周波数で［ア］となり、その極値における電流の実効値は［イ］である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "ア：極大、イ：無限大"
+      },
+      {
+        "label_official": "②",
+        "text": "ア：極大、イ：V/R"
+      },
+      {
+        "label_official": "③",
+        "text": "ア：極小、イ：0"
+      },
+      {
+        "label_official": "④",
+        "text": "ア：極小、イ：V/R"
+      },
+      {
+        "label_official": "⑤",
+        "text": "ア：極小、イ：V/sqrt(R^2+(ω*L-1/(ω*C))^2)"
+      }
+    ],
+    "answer_official_label": "②"
+  },
+  "ask": {
+    "text": "電流の極値と実効値の組合せとして、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問10。交流直列回路の電流。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "正弦波電圧源と抵抗アール、コイルエル、コンデンサシーが直列です。電流アイは回路を一周します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "有限な値を有する理想的な回路素子アール、エル、シーで構成された図の回路において、実効値ブイの正弦波電圧源の角周波数オメガを変化させた場合の説明に関する次の記述の、空欄に入る語句の組合せとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label",
+        "formula",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回路を流れる電流は、ある角周波数で空欄アとなり、その極値における電流の実効値は空欄イである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "1番。空欄アは極大、空欄イは無限大。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "2番。空欄アは極大、空欄イは分母がアール、分子がブイの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "3番。空欄アは極小、空欄イは0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "4番。空欄アは極小、空欄イは分母がアール、分子がブイの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "formula",
+        "label"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "5番。空欄アは極小、空欄イは分母が括弧、アールの二乗足す括弧、オメガ掛けるエル引く分母がオメガ掛けるシー、分子が1の分数、括弧閉じの二乗、括弧閉じの平方根、分子がブイの分数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula",
+        "label"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電流の極値と実効値の組合せとして、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[②]",
+      "say": "正解は2番。空欄アは極大、空欄イは分母がアール、分子がブイの分数です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "共振ではコイルとコンデンサのリアクタンスが打ち消し合い、インピーダンスの大きさが抵抗アールまで下がります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "同じ電圧に対して電流はそこで極大になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[②]",
+      "say": "抵抗があるので無限大にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "②"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "ア：極大、イ：無限大",
+      "error_span": "ア：極大、イ：無限大",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "correct",
+      "judgement_span": "ア：極大、イ：V/R",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "ア：極小、イ：0",
+      "error_span": "ア：極小、イ：0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "ア：極小、イ：V/R",
+      "error_span": "ア：極小、イ：V/R",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "ア：極小、イ：V/sqrt(R^2+(ω*L-1/(ω*C))^2)",
+      "error_span": "ア：極小、イ：V/sqrt(R^2+(ω*L-1/(ω*C))^2)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "R",
+      "meaning": "原文の式・変数・略号",
+      "reading": "アール"
+    },
+    {
+      "literal": "L",
+      "meaning": "原文の式・変数・略号",
+      "reading": "エル"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の式・変数・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "V",
+      "meaning": "原文の式・変数・略号",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "ω",
+      "meaning": "原文の式・変数・略号",
+      "reading": "オメガ"
+    },
+    {
+      "literal": "□",
+      "meaning": "原文の記号または技術表記",
+      "reading": "空欄"
+    },
+    {
+      "literal": "［ア］",
+      "meaning": "原文の記号または技術表記",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "［イ］",
+      "meaning": "原文の記号または技術表記",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "V/R",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母がアール、分子がブイの分数"
+    },
+    {
+      "literal": "V/sqrt(R^2+(ω*L-1/(ω*C))^2)",
+      "meaning": "原文の式・変数・略号",
+      "reading": "分母が括弧、アールの二乗足す括弧、オメガ掛けるエル引く分母がオメガ掛けるシー、分子が1の分数、括弧閉じの二乗、括弧閉じの平方根、分子がブイの分数"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
