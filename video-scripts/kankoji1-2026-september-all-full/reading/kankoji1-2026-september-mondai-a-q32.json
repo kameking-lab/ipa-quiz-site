@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。通気弁は、大気に開放された伸頂通気管のように正圧緩和の効果も期待できるです。",
+      "say": "正解は2番。通気弁が、管内の正圧も逃がせるとした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "通気弁は負圧時に空気を取り入れるが、正圧を大気に逃がす機能は期待できません。",
+      "say": "2番は、通気弁を大気に開いた通気管と同じとしています。通気弁は管内が負圧になった場合に空気を取り入れ、圧力が高い場合は空気を外へ逃がす構造ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。管径100ミリメートルでは延長の長い横走り管に15メートル以内の間隔で掃除口を設ける。",
+      "say": "1番は、径100ミリの長い横管で掃除口の間隔を15メートル以内とする説明です。詰まりの場所へ掃除器具を届かせます。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。封水深はあふれ面から水底面頂部までの垂直距離です。",
+      "say": "3番は、トラップの封水深をあふれ面から内部の底面頂部までの垂直距離とする定義です。においを止める水の深さを表します。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ループ通気管径は、関係する二つの管径の小さい方の2分の1以上とする。",
+      "say": "4番は、ループ通気管の径を、2本の関連する管の細い方の半分以上とする説明です。",
       "transform_codes": [
         "formula"
       ],
@@ -167,7 +167,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "排水通気では、負圧を緩和する機能と正圧を逃がす機能を分けて考えます。",
+      "say": "圧力が下がると空気を吸う通気弁と、外気とつながる通気管を区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "通気弁は、大気に開放された伸頂通気管のように正圧緩和の効果も期待できる。",
       "error_span": "通気弁は、大気に開放された伸頂通気管のように正圧緩和の効果も期待できる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -254,6 +254,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "排水管の通気方法",
+      "caption": "空気を取り入れる向きと吐き出す向きを見る",
+      "rows": [
+        [
+          "通気弁",
+          "負圧時に空気を取り入れる"
+        ],
+        [
+          "伸頂通気管",
+          "大気に開き、正圧も逃がせる"
+        ]
+      ]
     }
   ]
 }

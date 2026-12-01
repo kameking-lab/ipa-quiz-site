@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。8メートル毎秒です。",
+      "say": "正解は4番。細くなった断面ビーの風速は8メートル毎秒です。",
       "transform_codes": [
         "format",
         "label",
@@ -150,7 +150,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "空気を非圧縮性とするので、断面積に風速をかけた体積流量は同じです。直径が半分になると断面積は4分の1になります。断面ビーの風速は2メートル毎秒の4倍で、8メートル毎秒です。",
+      "say": "4番は、8メートル毎秒です。広い断面エーは直径200ミリメートル、風速2メートル毎秒。断面ビーの直径は100ミリメートルです。直径が半分なら円の面積は4分の1です。同じ量の空気が毎秒通るため、風速は4倍の8になります。",
       "transform_codes": [
         "format"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "円管では直径の二乗で断面積の比が決まります。",
+      "say": "流量は断面積かける速さです。直径が半分のとき、面積は半分ではなく4分の1です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1 m/s",
-      "error_span": "1 m/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -181,7 +181,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2 m/s",
-      "error_span": "2 m/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -189,7 +189,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4 m/s",
-      "error_span": "4 m/s",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "8 m/s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -256,5 +256,34 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "細い断面の風速を求める",
+      "caption": "1秒間に両方の断面を通る空気の体積は同じ",
+      "rows": [
+        [
+          "エーからビーの直径比",
+          "100 ÷ 200 ＝ 1/2"
+        ],
+        [
+          "ビーの断面積",
+          "エーの (1/2)² ＝ 1/4"
+        ],
+        [
+          "ビーの風速",
+          "2 × 4 ＝ 8 m/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "断面A 内径200 mm、風速2 m/s",
+        "断面B 内径100 mm"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/sekou-1kankoji/2026-a-q3.png"
   ]
 }

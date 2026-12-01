@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。風量調節ダンパーの風量調節性能は、対向翼ダンパーよりも平行翼ダンパーの方が優れている。",
+      "say": "正解は4番。風量を調節しやすいのは、平行翼より対向翼のダンパーです。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "風量調節性能は一般に対向翼ダンパーの方がよく、記述は逆です。",
+      "say": "4番は、平行翼のほうが調節性能に優れるとしています。対向翼では、隣り合う羽根を互いに逆向きに動かし、風を分散させながら流量を調整できます。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。長方形ダクトの角部にはピッツバーグはぜなどを用います。",
+      "say": "1番は、長方形のダクトの角をはぜでつなぐ説明です。はぜは板の端を折ってかみ合わせる継ぎ目のことです。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。グリスエクストラクターは油脂を分離し、洗浄機能を備えた装置です。",
+      "say": "2番は、厨房排気の油を取り除くグリスエクストラクターです。取り除いた油を洗浄できる機能があるものです。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。低圧ダクトは常用圧力の絶対値500パスカル以内の範囲で用いる。",
+      "say": "3番は、低圧ダクトの常用圧力を正圧、負圧とも500パスカル以内としています。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風量の調節に使うダンパーは、羽根の動き方で特性が変わります。",
+      "say": "ダンパーの羽根が同じ方向に動くか、逆方向に動くかを見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "風量調節ダンパーの風量調節性能は、対向翼ダンパーよりも平行翼ダンパーの方が優れている。",
       "error_span": "風量調節ダンパーの風量調節性能は、対向翼ダンパーよりも平行翼ダンパーの方が優れている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -238,6 +238,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "風量調節ダンパーの羽根",
+      "caption": "羽根が回る向きで流量の調節が変わる",
+      "rows": [
+        [
+          "対向翼",
+          "隣の羽根が逆向きに回る、調節しやすい"
+        ],
+        [
+          "平行翼",
+          "すべての羽根が同じ向きに回る"
+        ]
+      ]
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。配管の固定支持は、躯体に緊結された固定台等に、ユーボルトを使用して堅固に締め付けるです。",
+      "say": "正解は4番。配管の固定支持を、ユーボルトを締め付けるだけで行う説明が不適当です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -122,7 +122,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "固定支持は管の軸方向移動を確実に拘束する必要があり、ユーボルトの締付けだけでは不十分です。",
+      "say": "4番は、固定台にユーボルトで配管を締める方法です。固定支持は管の長さ方向にも動かないようにします。締付けだけではその動きを確実に止められません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。蒸気管は熱伸縮が大きいため、下方支持にはローラ金物などを用います。",
+      "say": "1番は、蒸気の横管をローラーで支える方法です。熱で管が伸びても、動きを妨げにくくします。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。枝管にエルボを組み合わせることで配管の熱伸縮を吸収できます。",
+      "say": "2番は、枝管に曲がり管を3個入れる方法です。曲がった部分が変形して、温度による管の伸び縮みを吸収します。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ろう付け時に窒素などの不活性ガスを流すと、管内の酸化皮膜の発生を抑えられる。",
+      "say": "3番は、ろう付け中に管内へ反応しにくいガスを流す方法です。管の内側に酸化物ができるのを抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配管の固定支持では、軸方向の動きを止められるかを確認します。",
+      "say": "固定する場所と、熱で伸びるのを許す場所で、支持の役割が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "verdict": "correct",
       "judgement_span": "配管の固定支持は、躯体に緊結された固定台等に、Ｕボルトを使用して堅固に締め付ける。",
       "error_span": "配管の固定支持は、躯体に緊結された固定台等に、Ｕボルトを使用して堅固に締め付ける。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -234,6 +234,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "配管を支える方法の違い",
+      "caption": "熱で配管が伸びることを考える",
+      "rows": [
+        [
+          "固定支持",
+          "長さ方向の動きも確実に拘束"
+        ],
+        [
+          "ローラー支持",
+          "管の荷重を支えながら動きを許す"
+        ]
+      ]
     }
   ]
 }

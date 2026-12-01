@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水道用直結加圧形ポンプユニットの給水量は、時間平均予想給水量とする。",
+      "say": "正解は2番。直結加圧ポンプの給水量を、1時間の平均で決める説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "直結加圧ポンプは時間平均量ではなく、瞬時最大の給水需要を考慮して選定する。",
+      "say": "2番は、時間平均の予想給水量でポンプを選ぶとしています。タンクを介さず直接給水するので、短時間に集中する水の使用にも対応できる量で選びます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。器具数が増えるほど全器具が同時に使われる割合は小さくなる。",
+      "say": "1番は、器具数が多いほど同時使用率が低くなる説明です。すべての蛇口を全員が一斉に使う割合は下がります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。受水槽の有効容量は一般に1日使用量の半分程度を目安とする。",
+      "say": "3番は、受水タンクの容量を1日の使用水量の半分程度とする目安です。時間ごとの使用量の変化に備えます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。給水管の負圧で水受け容器内の水が逆流する現象が逆サイホンです。",
+      "say": "4番は、給水管の圧力が下がり、容器から水が逆流する逆サイホンです。飲み水を汚さないよう逆流を防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直結加圧方式のポンプは、需要が集中する瞬間を基準に選びます。",
+      "say": "直接給水するポンプの能力は、平均ではなく短時間の最大の需要を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "水道用直結加圧形ポンプユニットの給水量は、時間平均予想給水量とする。",
       "error_span": "水道用直結加圧形ポンプユニットの給水量は、時間平均予想給水量とする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -231,6 +231,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "直結加圧とタンクの設計で見る量",
+      "caption": "使う時間の長さが異なる",
+      "rows": [
+        [
+          "直結加圧ポンプ",
+          "瞬時の最大給水量"
+        ],
+        [
+          "受水タンク",
+          "1日の使用水量の半分程度が目安"
+        ]
+      ]
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。建築用途は高等学校。算定単位は教室数、単位は室です。",
+      "say": "正解は3番。高等学校の浄化槽の処理対象人員は、教室の数でなく定員を基に見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高等学校では教室数ではなく、定員などに基づき算定する。",
+      "say": "3番は、高等学校の算定単位を教室数としています。1室を使う人数が違うため、学校の定員を基準にします。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。工場では定員を基礎に処理対象人員を算定する。",
+      "say": "1番は、工場の定員です。働く人の規模が使われる水の量に関係します。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。飲食店では延べ面積を算定の基礎にする。",
+      "say": "2番は、飲食店の延べ面積です。店舗の床面積を合計し、用途に応じた式に使います。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ホテルでは延べ面積などを基礎とする算定が規定されています。",
+      "say": "4番は、ホテルの延べ面積です。ホテルの種類などに応じた算定式で、延べ面積を基礎にします。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "浄化槽の人員算定に使う単位は、建築物の用途によって変わります。",
+      "say": "浄化槽の規模を決めるときは、建物の用途ごとに人で数えるか、面積を見るかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "verdict": "correct",
       "judgement_span": "高等学校 教室数（室）",
       "error_span": "高等学校 教室数（室）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -261,6 +261,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "浄化槽の処理対象人員を求める単位",
+      "caption": "JISの用途ごとの算定方法を確認する",
+      "rows": [
+        [
+          "工場、高等学校",
+          "定員を基にする"
+        ],
+        [
+          "飲食店、ホテル",
+          "延べ面積を基にする"
+        ]
+      ]
     }
   ]
 }

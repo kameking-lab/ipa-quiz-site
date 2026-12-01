@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。カルノーサイクルの熱効率は、高温熱源と低温熱源の温度比の二乗に比例する。",
+      "say": "正解は1番。カルノーサイクルの熱効率は、絶対温度の比を1から引いた値です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "カルノーサイクルの熱効率は、低温熱源の絶対温度を高温熱源の絶対温度で割り、その比を1から引いた値です。温度比の二乗には比例しません。",
+      "say": "1番は、高温側と低温側の温度比の2乗に比例としています。理想的な熱機関のカルノー効率では、低温側の絶対温度を高温側で割り、1から引きます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。断熱系で不可逆過程が進むとエントロピーは増加する。",
+      "say": "2番は、断熱でも元に戻せない変化ではエントロピーが増える説明です。熱の出入りがなくても、摩擦などで増えることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。異種金属の接合部で電流方向に応じた吸熱、発熱が起こるペルチェ効果を述べている。",
+      "say": "3番は、異なる金属の接合部に電流を流すと片側が冷え、片側が温まる説明です。ペルチェ効果と呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。定圧加熱では膨張仕事も必要なため、気体の定圧比熱は定容比熱より大きい。",
+      "say": "4番は、気体を一定圧力で温めるほうが、一定体積で温めるより多くの熱を要する説明です。圧力一定では気体が膨らむ仕事にも熱を使います。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "カルノー効率で使う温度は、どちらも絶対温度です。",
+      "say": "効率の式に入れる温度は、摂氏ではなくケルビンで表す絶対温度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "カルノーサイクルの熱効率は、高温熱源と低温熱源の温度比の二乗に比例する。",
       "error_span": "カルノーサイクルの熱効率は、高温熱源と低温熱源の温度比の二乗に比例する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -236,6 +236,24 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "理想的な熱機関と使う温度",
+      "caption": "カルノー効率では温度をケルビンで表す",
+      "rows": [
+        [
+          "温度比",
+          "低温側の絶対温度 ÷ 高温側の絶対温度"
+        ],
+        [
+          "熱効率",
+          "1 − 温度比"
+        ]
+      ]
     }
   ]
 }

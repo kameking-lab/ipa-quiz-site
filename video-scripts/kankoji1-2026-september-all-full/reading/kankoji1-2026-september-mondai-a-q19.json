@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。冷房負荷計算では、窓ガラスを通過する熱負荷は、太陽日射熱のみを見込む。",
+      "say": "正解は3番。窓を通る冷房負荷には、日射だけでなく内外の温度差による熱も含めます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "窓の負荷は透過日射だけでなく、室内外温度差による貫流熱も含む。",
+      "say": "3番は、窓の熱負荷を太陽の日射だけとしています。日が当たらなくても、外が室内より暑ければ窓を通して熱が入ります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。土間床や地中壁からの熱損失も暖房負荷に見込む。",
+      "say": "1番は、暖房負荷に土間床や地中壁を通る熱を見込む説明です。地面につながる部分からも熱が逃げます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。室温が上がると人体の顕熱放散が減り、潜熱放散の割合が増える。",
+      "say": "2番は、室温が上がると人体から出る顕熱が減り、潜熱が増えるという説明です。顕熱は温度、潜熱は汗の蒸発などに関わる熱です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。実効温度差を用いると、日射や夜間放射の影響を外壁の負荷に反映できます。",
+      "say": "4番は、外壁で実効温度差を使う説明です。日射や夜間の放射で暖まったり冷えたりする影響も、温度差に置き換えて計算します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "窓ガラスの冷房負荷には、透過日射と熱貫流の両方があります。",
+      "say": "窓では直射と温度差の両方、人体では温度と水分に関わる熱を分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "verdict": "correct",
       "judgement_span": "冷房負荷計算では、窓ガラスを通過する熱負荷は、太陽日射熱のみを見込む。",
       "error_span": "冷房負荷計算では、窓ガラスを通過する熱負荷は、太陽日射熱のみを見込む。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "冷房負荷に含める熱",
+      "caption": "窓の日射だけでは足りない",
+      "rows": [
+        [
+          "窓",
+          "日射と内外温度差による熱"
+        ],
+        [
+          "人体の顕熱",
+          "空気の温度に関わる熱"
+        ],
+        [
+          "人体の潜熱",
+          "汗の蒸発などに関わる熱"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。床吹出し方式は、暖房運転時の居住域における垂直方向の温度差が大きいです。",
+      "say": "正解は4番。床から温風を出す方式で、上下の温度差が大きいとした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "床付近から暖気を供給する暖房では、居住域の上下温度差を小さくできます。",
+      "say": "4番は、床吹出し暖房で人が過ごす範囲の上下の温度差が大きいとしています。足元から温風を供給するため、上部ばかり暖まる状態を抑えられます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。定風量単一ダクトは各室の負荷変動が異なると、各室の温度を同時に合わせにくい。",
+      "say": "1番は、定風量の単一ダクトで部屋ごとの温度がそろいにくいという説明です。部屋ごとに必要な冷暖房の量が違うと、同じように風を送るだけでは追従できません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。外周部で冷気の下降を処理することはコールドドラフト対策になります。",
+      "say": "2番は、窓などに近い区域を別に空調し、冷たい下降気流を防ぐ説明です。ペリメーターは建物の外周側を指します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ブイエーブイユニットは各系統の風量を調節でき、試運転時の風量調整にも利用できます。",
+      "say": "3番は、変風量ユニットの調整がしやすいという説明です。部屋ごとの必要風量に対応できます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吹出し位置と暖気の広がり方から、居住域の温度分布を考えます。",
+      "say": "空調方式を比べるときは、風が出る位置と、部屋ごとに風量を変えられるかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "床吹出し方式は、暖房運転時の居住域における垂直方向の温度差が大きい。",
       "error_span": "床吹出し方式は、暖房運転時の居住域における垂直方向の温度差が大きい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -241,6 +241,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "空調方式と室内の温度",
+      "caption": "部屋や場所ごとの冷暖房の違いを考える",
+      "rows": [
+        [
+          "定風量の単一ダクト",
+          "各室の負荷が異なると温度がそろいにくい"
+        ],
+        [
+          "床吹出し暖房",
+          "足元の冷えを抑える"
+        ]
+      ]
     }
   ]
 }

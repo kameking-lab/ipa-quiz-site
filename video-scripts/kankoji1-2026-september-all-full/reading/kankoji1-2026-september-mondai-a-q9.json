@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。外壁に断熱材を設けると、熱通過率が小さくなるため、結露を生じやすくなる。",
+      "say": "正解は4番。外壁の断熱で、室内側の結露が起きやすくなるとした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "断熱により室内側表面温度が上がるため、一般に表面結露は生じにくくなる。",
+      "say": "4番は、断熱材を入れると結露しやすいとしています。断熱で外へ熱が逃げにくくなり、通常は室内側の壁面が冷えにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。外壁の隅は熱橋や空気の停滞の影響で表面温度が低くなりやすい。",
+      "say": "1番は、外壁が2面合わさる隅です。周囲に熱が逃げやすく、壁の中央より表面が冷えやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。暖気が上部にたまるため、床付近の低温部分で結露しやすい。",
+      "say": "2番は、天井から暖める部屋の床付近です。暖かい空気は上にたまりやすく、低い場所の壁面は冷えやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。空気の流動が弱いと壁表面への熱供給が小さくなり、表面温度が低下しやすい。",
+      "say": "3番は、空気があまり動かない場合です。冷たい壁面に暖かい室内の空気が十分に回らないため、表面温度が下がりやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "表面結露では、空気に接する壁面の温度が下がる場所に注目します。",
+      "say": "結露を判断するときは、空気が水滴を作り始める温度より、壁の表面が冷たいかを見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "外壁に断熱材を設けると、熱通過率が小さくなるため、結露を生じやすくなる。",
       "error_span": "外壁に断熱材を設けると、熱通過率が小さくなるため、結露を生じやすくなる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "外壁の表面結露と断熱",
+      "caption": "壁の表面温度が露点を下回ると水滴ができる",
+      "rows": [
+        [
+          "壁の隅など",
+          "熱が逃げやすく冷えやすい"
+        ],
+        [
+          "断熱された壁",
+          "室内側の表面が冷えにくい"
+        ]
+      ]
     }
   ]
 }

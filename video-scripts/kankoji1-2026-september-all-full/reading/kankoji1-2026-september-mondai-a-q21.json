@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。二次側配管系を開放回路とした場合、密閉回路に比べてポンプ揚程が小さくなる。",
+      "say": "正解は2番。開放回路のポンプ揚程が、密閉回路より小さくなるという説明が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "開放回路では実揚程が加わるため、密閉回路より必要揚程が小さくなるとはいえない。",
+      "say": "2番は、開放回路のほうが水を持ち上げる力が小さくてよいとしています。開放回路では、水面の高さの差を持ち上げる分も必要になります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピーク時に蓄えた熱を使えるので、熱源機器の容量を小さくできます。",
+      "say": "1番は、蓄熱で最大の負荷を小さくする説明です。必要になる前に熱をためれば、需要の山に必要な熱源の容量を減らせます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水蓄熱槽には完全混合型や温度成層型などの構成があります。",
+      "say": "3番は、水を混ぜてためる方式と、温かい水と冷たい水を層にしてためる方式です。水槽の形や水深を利用します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。氷の融解潜熱を利用すると単位容積当たりの蓄熱量が増え、槽を小さくできます。",
+      "say": "4番は、氷が融けるときに吸収する熱を使う方式です。同じ大きさの槽に、冷房に使える熱をより多くためられます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ポンプ揚程では、配管抵抗に加えて実揚程を負担するかを確認します。",
+      "say": "揚程はポンプが水を送るために加える力の目安です。開放回路では水面の高さの差も考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "verdict": "correct",
       "judgement_span": "二次側配管系を開放回路とした場合、密閉回路に比べてポンプ揚程が小さくなる。",
       "error_span": "二次側配管系を開放回路とした場合、密閉回路に比べてポンプ揚程が小さくなる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "配管回路とポンプの揚程",
+      "caption": "開放か密閉かによって高さの扱いが異なる",
+      "rows": [
+        [
+          "開放回路",
+          "配管抵抗に加えて水面の高低差を考える"
+        ],
+        [
+          "密閉循環回路",
+          "上りと下りの高さの差が打ち消し合う"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいうです。",
+      "say": "正解は4番。防火性能は、外壁や軒裏に求められる性能です。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "防火性能は外壁又は軒裏に必要な性能であり、躯体又は屋根という説明は誤りです。",
+      "say": "4番は、周囲の火災から延焼を抑える防火性能を、躯体や屋根の性能としています。法令の定義で挙げる部位は外壁または軒裏です。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。耐火性能は通常火災が終了するまでの倒壊、延焼防止に必要な性能をいう。",
+      "say": "1番は、通常の火災が終わるまで倒壊や延焼を防ぐ耐火性能です。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。居室の天井高さは2点イチメートル以上とし、高さが異なる場合は平均で扱います。",
+      "say": "2番は、居室の天井を2.1メートル以上とする条件です。高さが場所で変わる場合は平均で判定します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。所定の屋上突出部で水平投影面積が建築面積の8分の1以下なら、階数に算入しない。",
+      "say": "3番は、屋上の昇降機塔などの水平投影面積の合計が建築面積の8分の1以下となる場合です。この条件では階数に入れません。",
       "transform_codes": [
         "formula"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "防火性能の対象は、延焼を受ける外壁と軒裏です。",
+      "say": "耐火と防火は似た言葉です。防火性能では、周囲からの火と、外壁や軒裏に着目します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいう。",
       "error_span": "防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいう。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -269,6 +269,24 @@
     {
       "claim": "防火性能は外壁又は軒裏に必要な性能であり、「躯体又は屋根」という説明は誤りです。",
       "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "建築基準法の耐火と防火",
+      "caption": "防火性能は部位まで確認する",
+      "rows": [
+        [
+          "耐火性能",
+          "通常の火災が終わるまで倒壊、延焼を防ぐ"
+        ],
+        [
+          "防火性能",
+          "周囲の火災からの延焼を抑える外壁、軒裏の性能"
+        ]
+      ]
     }
   ]
 }

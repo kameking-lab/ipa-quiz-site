@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。凝集池の混和池では、フロックを大きく成長させるため、かく拌しない。",
+      "say": "正解は1番。凝集剤を加える混和池では、かき混ぜて薬剤を水に広げます。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "混和池は薬品を均一に混ぜるため急速かく拌する。かく拌しないという説明は誤りです。",
+      "say": "1番は、大きなかたまりを作るため混和池でかくはんしないという説明です。混和池では急速に混ぜ、その後に緩やかに混ぜて細かな粒をかたまりに育てます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。沈殿池でフロックを除くと、後段のろ過負荷を軽減できます。",
+      "say": "2番は、沈殿池で粒のかたまりを沈める説明です。次のろ過に入る濁りを減らします。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ろ過速度などによって緩速ろ過と急速ろ過に区分される。",
+      "say": "3番は、ろ過の速さによる緩速ろ過と急速ろ過の区別です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。活性炭、オゾン、生物処理は高度浄水処理に利用される。",
+      "say": "4番は、活性炭、オゾン、生物処理などを使う高度浄水です。においなど、ふつうの処理で残る成分の除去に使います。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "急速にかき混ぜる混和と、フロックを成長させる工程は役割が異なります。",
+      "say": "混和では薬剤を広げ、凝集で粒を大きくし、沈殿とろ過で取り除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "verdict": "correct",
       "judgement_span": "凝集池の混和池では、フロックを大きく成長させるため、かく拌しない。",
       "error_span": "凝集池の混和池では、フロックを大きく成長させるため、かく拌しない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "浄水で濁りを取り除く流れ",
+      "caption": "フロックは細かい粒が集まったかたまり",
+      "rows": [
+        [
+          "混和",
+          "急速に混ぜて薬剤を広げる"
+        ],
+        [
+          "凝集",
+          "ゆるく混ぜて粒を大きくする"
+        ],
+        [
+          "沈殿・ろ過",
+          "粒を取り除く"
+        ]
+      ]
     }
   ]
 }

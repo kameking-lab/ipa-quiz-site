@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができるです。",
+      "say": "正解は4番。不良の多い順や割合を読むのはパレート図です。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "不良項目の順位や累積割合を読み取るのはパレート図です。特性要因図は原因を系統的に整理する。",
+      "say": "4番は、特性要因図で不良項目の順位や割合を読むとしています。特性要因図では、起きた結果に対して考えられる原因を枝分かれで整理します。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。キューシー工程図は工程に沿って管理項目、基準、方法や異常時処置を整理する。",
+      "say": "1番は、キューシー工程図に各工程の管理項目、基準、対応を定める説明です。どこで何を点検するかを決めます。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。バスタブ曲線は初期、偶発、摩耗故障の時間的変化を示します。",
+      "say": "2番は、バスタブ曲線で時間と故障率の関係を見る説明です。初期、安定期、寿命に近い時期の故障率を表せます。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。材料受入れ、耐圧試験、風量確認はいずれも管工事の品質確認に含まれます。",
+      "say": "3番は、搬入材料の検査や配管の水圧試験などです。作業の途中でも品質を確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "品質管理の図表には、原因の整理やばらつきの把握など異なる役割があります。",
+      "say": "原因を探る図と、何の不良が多いかを見つける図は使い分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "verdict": "correct",
       "judgement_span": "特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができる。",
       "error_span": "特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -242,6 +242,24 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "品質管理の図の使い分け",
+      "caption": "原因を整理するか件数を比べるかで選ぶ",
+      "rows": [
+        [
+          "特性要因図",
+          "考えられる原因を枝分かれで整理"
+        ],
+        [
+          "パレート図",
+          "不良の件数を多い順に並べ、割合を見る"
+        ]
+      ]
     }
   ]
 }

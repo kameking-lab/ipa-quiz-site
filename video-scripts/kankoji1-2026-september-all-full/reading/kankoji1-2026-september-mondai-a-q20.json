@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。地域冷暖房を計画する際は、冷暖房の使用時間帯が同じような需要者を広く求める必要がある。",
+      "say": "正解は4番。地域冷暖房は、冷暖房を使う時刻が異なる施設を組み合わせると効率が上がります。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "需要時間の異なる利用者も組み合わせ、負荷を平準化することが望ましい。",
+      "say": "4番は、同じ時間帯の需要者を集めるという説明です。需要が集中すると、その短い時間に合わせて大きな設備が必要になります。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。建物ごとの熱源機器が不要となり、床面積の有効利用につながる。",
+      "say": "1番は、建物ごとの熱源が要らなくなるという説明です。熱源設備を置くための面積を他の用途に使えます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。発電設備の排熱を熱源に利用することができます。",
+      "say": "2番は、発電設備の排熱を利用する説明です。発電と熱の供給を組み合わせると、捨てていた熱も利用できます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。地域内の建物へ配管で熱媒を供給する地域冷暖房の説明です。",
+      "say": "3番は、中央のプラントから配管で温水、冷水、蒸気などを送る説明です。地域の複数の建物で熱源を共有します。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地域冷暖房の需要計画では、需要時間帯の違いを活かします。",
+      "say": "事務所と住宅のように使う時間帯が違うと、同じ熱源を時間をずらして使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "地域冷暖房を計画する際は、冷暖房の使用時間帯が同じような需要者を広く求める必要がある。",
       "error_span": "地域冷暖房を計画する際は、冷暖房の使用時間帯が同じような需要者を広く求める必要がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -236,6 +236,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "地域冷暖房と需要の時間帯",
+      "caption": "利用が集中するか分散するかを見る",
+      "rows": [
+        [
+          "需要が同じ時間に集中",
+          "最大負荷が大きくなりやすい"
+        ],
+        [
+          "利用する時間が分散",
+          "熱源を時間をずらして使える"
+        ]
+      ]
     }
   ]
 }

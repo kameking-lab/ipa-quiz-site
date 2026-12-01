@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。地上の階数は2階。床面積の合計は3000平方メートル。請負代金の額は1億円です。",
+      "say": "正解は1番。設備改修の例で、請負代金が1億円に達しているのは1番です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -133,7 +133,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "設備改修などの工事は請負代金1億円以上が対象となり、この工事は該当する。",
+      "say": "1番は、2階建てで床面積3000平方メートル、請負代金1億円です。設備改修に当たる修繕や模様替えでは、設問の条件では請負金額が1億円以上かを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。床面積が大きくても設備改修工事の請負代金が1億円未満なので、この条件では対象外です。",
+      "say": "2番は、床面積が5000平方メートルでも、請負代金は6000万円です。金額の条件に届きません。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。設備改修工事で請負代金8000万円は金額要件に達しない。",
+      "say": "3番は、4階建てで請負代金8000万円です。階数に関係なく、1億円に達しません。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。地上階数が多くても、設備改修の8000万円は対象金額に達しない。",
+      "say": "4番は、5階建てで請負代金8000万円です。階数が多くても、この設備改修で求める金額の条件は同じです。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この設問の設備改修工事では、地上階数や床面積より請負代金が判断の軸です。",
+      "say": "工事の種類を先に見ます。この設問の設備改修では、床面積より請負代金が判断の手がかりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,14 +187,14 @@
       "verdict": "correct",
       "judgement_span": "2 ／ 3,000 ／ 1億円",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "3 ／ 5,000 ／ 6千万円",
-      "error_span": "3 ／ 5,000 ／ 6千万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -202,7 +202,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "4 ／ 3,000 ／ 8千万円",
-      "error_span": "4 ／ 3,000 ／ 8千万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -210,7 +210,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "5 ／ 1,000 ／ 8千万円",
-      "error_span": "5 ／ 1,000 ／ 8千万円",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
@@ -296,6 +296,24 @@
     {
       "claim": "設備改修などの工事は請負代金1億円以上が対象となり、この工事は該当する。",
       "source": "https://laws.e-gov.go.jp/law/412AC0000000104"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "設備改修の分別解体等の規模基準",
+      "caption": "条例で追加の条件がない設問",
+      "rows": [
+        [
+          "修繕・模様替え等",
+          "請負代金1億円以上"
+        ],
+        [
+          "この設問の該当工事",
+          "1億円の1番"
+        ]
+      ]
     }
   ]
 }

@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。事業者は、架設通路の勾配は、40度以下としなければならない。ただし、階段を設けたもの又は高さが2メートル未満で丈夫な手掛を設けたものはこの限りではない。",
+      "say": "正解は2番。仮設の通路の勾配は、原則30度以下です。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "架設通路の勾配は原則30度以下であり、40度以下ではありません。",
+      "say": "2番は、架設通路の勾配を40度以下としています。通常の上限は30度です。階段付きや、一定の高さ未満で丈夫な手掛けがある場合は例外があります。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。機械間などに設ける通路は幅80センチメートル以上を確保する。",
+      "say": "1番は、機械の間などに設ける通路の幅を80センチ以上とする規定です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。3メートル以上の高所から物を投下する際は投下設備や監視などの危険防止措置を行う。",
+      "say": "3番は、3メートル以上から物を落とす際の措置です。設備を設け、監視するなどして、下にいる人の危険を防ぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高さ8メートル以上の登り桟橋には7メートル以内ごとに踊場を設ける。",
+      "say": "4番は、高さ8メートル以上の登り桟橋に、7メートル以内ごとに踊り場を設ける規定です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "架設通路では、勾配の上限と例外条件を一緒に押さえます。",
+      "say": "通路の幅、傾き、踊り場を入れる高さは別々の数字です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "事業者は、架設通路の勾配は、40 度以下としなければならない。ただし、階段を設けたもの又は高さが2 m 未満で丈夫な手掛を設けたものはこの限りではない。",
       "error_span": "事業者は、架設通路の勾配は、40 度以下としなければならない。ただし、階段を設けたもの又は高さが2 m 未満で丈夫な手掛を設けたものはこの限りではない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -261,8 +261,30 @@
   ],
   "evidence": [
     {
-      "claim": "架設通路の勾配は原則30度以下であり、40度以下ではありません。",
-      "source": "https://laws.e-gov.go.jp/law/347AC0000000057"
+      "claim": "架設通路と作業通路の基準",
+      "source": "https://laws.e-gov.go.jp/law/347M50002000032"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "作業通路の安全寸法",
+      "caption": "幅、勾配、踊り場の間隔を区別する",
+      "rows": [
+        [
+          "機械間の通路幅",
+          "80 cm以上"
+        ],
+        [
+          "架設通路の勾配",
+          "原則30度以下"
+        ],
+        [
+          "高さ8 m以上の登り桟橋",
+          "7 m以内ごとに踊り場"
+        ]
+      ]
     }
   ]
 }

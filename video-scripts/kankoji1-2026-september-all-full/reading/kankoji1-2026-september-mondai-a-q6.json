@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1点ロクメートルケルビン当たりワットです。",
+      "say": "正解は2番。壁の熱伝導率は1.6ワット毎メートル毎ケルビンです。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "熱量に壁の厚さをかけ、面積と温度差と時間の積で割ります。32ジュールかける1メートルを、2平方メートルかける5ケルビンかける2秒で割ると、1点ロクメートルケルビン当たりワットです。",
+      "say": "2番は、1.6です。条件は2秒で32ジュール、面積2平方メートル、厚さ1メートル、表面の温度差5ケルビンです。まず32を2で割り、毎秒16ジュールにします。熱の伝わる速さに厚さをかけ、面積と温度差の積で割ると、16かける1を10で割って1.6です。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ温度差でも、壁が厚いほど熱は伝わりにくくなります。",
+      "say": "熱量を先に1秒あたりへ直してから、壁の厚さ、面積、温度差を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.4 W/（m・K）",
-      "error_span": "0.4 W/（m・K）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -181,14 +181,14 @@
       "verdict": "correct",
       "judgement_span": "1.6 W/（m・K）",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6.4 W/（m・K）",
-      "error_span": "6.4 W/（m・K）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -196,7 +196,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "25.6 W/（m・K）",
-      "error_span": "25.6 W/（m・K）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -280,5 +280,35 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "壁の熱伝導率を求める",
+      "caption": "熱量を1秒あたりに直してから計算",
+      "rows": [
+        [
+          "熱の移動率",
+          "32 J ÷ 2 s ＝ 16 W"
+        ],
+        [
+          "面積と温度差",
+          "2 m² × 5 K"
+        ],
+        [
+          "熱伝導率",
+          "16 W × 1 m ÷ (2 m² × 5 K) ＝ 1.6 W/(m・K)"
+        ]
+      ],
+      "pinned_numbers": [
+        "熱量32 J、時間2 s",
+        "温度差5 K、面積2 m²",
+        "壁の厚さ1 m"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/sekou-1kankoji/2026-a-q6.png"
   ]
 }

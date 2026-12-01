@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。梁貫通孔の径は、梁せいの2分の1以下とする。",
+      "say": "正解は4番。梁の穴の直径を、梁の高さの2分の1以下とした点が誤りです。",
       "transform_codes": [
         "format",
         "formula",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般的な梁貫通孔径は梁せいの3分の1以下とする。2分の1以下では大きすぎる。",
+      "say": "4番は、貫通孔の径を梁せいの2分の1以下としています。梁せいは梁の高さです。設問の基準では穴の径は高さの3分の1以下です。",
       "transform_codes": [
         "formula"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。梁主筋は材軸方向に配置し、主として曲げに抵抗する。",
+      "say": "1番は、主筋を梁の長さ方向に置く説明です。梁が曲がるとき、長さ方向に生じる引張力などに抵抗します。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。並列する貫通孔は応力集中を避けるため、径の平均値の3倍以上の中心間隔を確保する。",
+      "say": "2番は、穴の中心間を平均の穴径の3倍以上離す説明です。穴同士を離して、穴の周囲が弱くなりすぎるのを防ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。引張側だけに主筋を置くものを単筋梁、両側に置くものを複筋梁という。",
+      "say": "3番は、引張側だけが単筋、引張側と圧縮側の両方が複筋という説明です。主筋を置く側の数で区別します。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "貫通孔の径と、隣り合う穴の中心間隔は別の基準で確認します。",
+      "say": "穴の直径では梁の高さが基準です。穴同士の間隔では穴の平均径が基準です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -204,7 +204,7 @@
       "verdict": "correct",
       "judgement_span": "梁貫通孔の径は、梁せいの 1/2 以下とする。",
       "error_span": "梁貫通孔の径は、梁せいの 1/2 以下とする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -243,6 +243,24 @@
       "literal": "1/3",
       "meaning": "分数",
       "reading": "3分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "梁の貫通孔の寸法",
+      "caption": "何を基準にするかを見分ける",
+      "rows": [
+        [
+          "穴の直径",
+          "梁せいの1/3以下"
+        ],
+        [
+          "穴の中心間隔",
+          "穴の平均径の3倍以上"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。排煙口は、防煙区画の各部分から水平距離で50メートル以下となるように設ける。",
+      "say": "正解は1番。排煙口までの水平距離を50メートル以下とした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -127,7 +127,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "防煙区画の各部分から排煙口までの水平距離は30メートル以下とする。50メートルでは大きすぎる。",
+      "say": "1番は、防煙区画の各部分から排煙口までを50メートルとしています。設問の方式では水平距離30メートル以下に収めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。避難者が煙に追われないよう、避難方向と煙の流れを反対にする配置が望ましい。",
+      "say": "2番は、避難と煙の流れる方向を反対にする説明です。煙を避難者の進む方向へ引かないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。排煙口は火災時の熱に耐える不燃材料とする。",
+      "say": "3番は、排煙口に不燃材料を使う説明です。火災時に煙を逃がす部分自体が燃えないようにします。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。壁に設ける手動開放装置は床面から80センチメートル以上1点ゴメートル以下の位置とする。",
+      "say": "4番は、壁の手動装置の高さを80センチ以上、1.5メートル以下としています。人が手で操作できる位置にします。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "排煙口までの距離と、手動開放装置の設置高さを混同しないようにします。",
+      "say": "30メートルは水平方向の距離です。手動装置の高さと取り違えないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "排煙口は、防煙区画の各部分から水平距離で 50 m 以下となるように設ける。",
       "error_span": "排煙口は、防煙区画の各部分から水平距離で 50 m 以下となるように設ける。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -274,8 +274,26 @@
   ],
   "evidence": [
     {
-      "claim": "防煙区画の各部分から排煙口までの水平距離は30 m以下とする。50 mでは大きすぎる。",
-      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+      "claim": "機械排煙設備",
+      "source": "https://laws.e-gov.go.jp/law/325CO0000000338"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "排煙口と手動操作部の寸法",
+      "caption": "水平距離と床からの高さを区別する",
+      "rows": [
+        [
+          "排煙口まで",
+          "水平距離30 m以下"
+        ],
+        [
+          "壁の手動操作部",
+          "床から80 cm以上、1.5 m以下"
+        ]
+      ]
     }
   ]
 }

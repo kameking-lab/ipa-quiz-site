@@ -121,7 +121,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。管摩擦係数はゼロ点ゼロサン。管内径は200ミリメートル。平均流速は1点ゴメートル毎秒です。",
+      "say": "正解は3番。摩擦係数0.03、内径200ミリメートル、流速1.5メートル毎秒の組合せです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -133,7 +133,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ダルシー、ワイスバッハの式では、他の条件が同じなら、管摩擦係数に流速の二乗をかけ、管内径で割った値を比べます。3番はゼロ点ゼロサンかける1点ゴの二乗をゼロ点ニーで割り、ゼロ点サンサンナナゴです。他の三つは順にゼロ点イチゼロ、ゼロ点イチゴ、ゼロ点イチゼロです。",
+      "say": "3番は、摩擦係数0.03、径0.20メートル、流速1.5メートル毎秒です。比べる値は、流速の2乗に摩擦係数をかけ、径で割ったものです。3番は0.3375。他の3つは、1番が0.10、2番が0.15、4番が0.10です。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流速は二乗、管内径は分母に入ります。",
+      "say": "流速は2乗します。流速の大きい2番と3番では、摩擦係数が大きく径が細い3番の損失が大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.02 ／ 200 ／ 1.0",
-      "error_span": "0.02 ／ 200 ／ 1.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -164,7 +164,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.02 ／ 300 ／ 1.5",
-      "error_span": "0.02 ／ 300 ／ 1.5",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -173,14 +173,14 @@
       "verdict": "correct",
       "judgement_span": "0.03 ／ 200 ／ 1.5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0.03 ／ 300 ／ 1.0",
-      "error_span": "0.03 ／ 300 ／ 1.0",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -275,6 +275,37 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "管摩擦による圧力損失の比較",
+      "caption": "同じ条件で比べる値は摩擦係数 × 流速² ÷ 内径",
+      "rows": [
+        [
+          "1番",
+          "0.02 × 1.0² ÷ 0.20 ＝ 0.10"
+        ],
+        [
+          "2番",
+          "0.02 × 1.5² ÷ 0.30 ＝ 0.15"
+        ],
+        [
+          "3番",
+          "0.03 × 1.5² ÷ 0.20 ＝ 0.3375"
+        ],
+        [
+          "4番",
+          "0.03 × 1.0² ÷ 0.30 ＝ 0.10"
+        ]
+      ],
+      "pinned_numbers": [
+        "摩擦係数 0.02、0.03",
+        "管内径 200、300 mm",
+        "平均流速 1.0、1.5 m/s"
+      ]
     }
   ]
 }

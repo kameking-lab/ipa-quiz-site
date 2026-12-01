@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1000立方メートル毎時です。",
+      "say": "正解は3番。必要な最小換気量は、毎時千立方メートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "30人の二酸化炭素発生量は、ゼロ点ゼロニーに30をかけて、毎時ゼロ点ロク立方メートルです。室内の上限から屋外濃度を引いた差は、ゼロ点ゼロゼロロクです。毎時ゼロ点ロクをこの差で割ると、必要な換気量は毎時1000立方メートルです。",
+      "say": "3番は、毎時千立方メートルです。30人がいて、1人の二酸化炭素発生量は毎時0.02立方メートルです。全員で毎時0.6立方メートル。室内の上限0.001から外気の0.0004を引くと0.0006です。0.6を0.0006で割ると千になります。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "換気に使う外気にも二酸化炭素が含まれるので、上限濃度と外気濃度との差を使います。",
+      "say": "外気にも二酸化炭素があるので、室内の上限をそのまま使わず、外気との濃度差で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "600 m³/h",
-      "error_span": "600 m³/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -162,7 +162,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "800 m³/h",
-      "error_span": "800 m³/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -171,14 +171,14 @@
       "verdict": "correct",
       "judgement_span": "1,000 m³/h",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1,200 m³/h",
-      "error_span": "1,200 m³/h",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -253,6 +253,33 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "二酸化炭素の濃度から換気量を求める",
+      "caption": "外気にも含まれる分を差し引く",
+      "rows": [
+        [
+          "全員の発生量",
+          "0.02 × 30 ＝ 0.6 m³/h"
+        ],
+        [
+          "外気との濃度差",
+          "0.001 − 0.0004 ＝ 0.0006"
+        ],
+        [
+          "必要換気量",
+          "0.6 ÷ 0.0006 ＝ 1,000 m³/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "30人、1人あたり0.02 m³/h",
+        "室内の上限0.001 m³/m³",
+        "外気0.0004 m³/m³"
+      ]
     }
   ]
 }

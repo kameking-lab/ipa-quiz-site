@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。制御する機器は、空気調和機の給気用送風機。検出要素は、外気温度です。",
+      "say": "正解は2番。給気用送風機を、外気温度で制御するという組合せが誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -128,7 +128,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "給気ファンの変風量制御にはダクト静圧などを使い、外気温度を直接の検出要素とはしない。",
+      "say": "2番は、送風機に外気温度を対応させています。送風機は風を送り出すので、変風量方式ではダクト内の圧力などから必要な運転を判断します。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。冷温水弁を給気温度で制御し、供給空気の温度を調整できます。",
+      "say": "1番は、給気温度を測り、冷温水コイルの弁を動かす組合せです。コイルに流れる水を調整すると、送り出す空気の温度が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。還気湿度は室内の湿度状態を代表し、加湿器の制御に利用できます。",
+      "say": "3番は、戻ってくる空気の湿度を測り、加湿器を調整する組合せです。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。室温に応じてブイエーブイユニットの給気量を変えることで室内温度を調整する。",
+      "say": "4番は、室温を測り、その部屋の変風量ユニットを動かす組合せです。風の量を変えて室温を保ちます。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "どの変化を検出して風量を調節するかを、制御する機器ごとに整理します。",
+      "say": "温度、湿度、風量のうち、機器が直接変えられるものを手がかりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "verdict": "correct",
       "judgement_span": "空気調和機の給気用送風機 外気温度",
       "error_span": "空気調和機の給気用送風機 外気温度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -260,6 +260,28 @@
       "literal": "VAV",
       "meaning": "英字の略語またはラベル",
       "reading": "ブイエーブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "空調の測定と制御",
+      "caption": "機器が何を変えるかで判断する",
+      "rows": [
+        [
+          "空調機のコイル弁",
+          "供給する空気の温度"
+        ],
+        [
+          "加湿器",
+          "戻り空気の湿度"
+        ],
+        [
+          "VAVユニット",
+          "室温に合わせて風量を調節"
+        ]
+      ]
     }
   ]
 }

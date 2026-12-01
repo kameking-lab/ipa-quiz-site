@@ -136,7 +136,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。60キロワットです。",
+      "say": "正解は3番。コイルの冷却負荷は60キロワットです。",
       "transform_codes": [
         "format",
         "label",
@@ -149,7 +149,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "9000立方メートル毎時に密度の1点ニーをかけ、3600で割ると、質量流量は3キログラム毎秒です。コイル前後の比エンタルピー差は66ひく46で20キロジュール毎キログラムです。3かける20で冷却負荷は60キロワットです。",
+      "say": "3番は、60キロワットです。送風量は毎時9000立方メートル、密度は1立方メートルあたり1.2キログラム。かけてから3600で割ると、毎秒3キログラムです。乾き空気1キログラムあたりの熱の差は66から46を引いて20キロジュール。3に20をかけて、毎秒60キロジュールです。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コイルの冷却負荷には、コイル入口と出口の比エンタルピー差を使います。",
+      "say": "比エンタルピーは空気1キログラムあたりの熱の指標です。コイルに入る空気と出る空気の差を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "42 kW",
-      "error_span": "42 kW",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -180,7 +180,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "57 kW",
-      "error_span": "57 kW",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -189,14 +189,14 @@
       "verdict": "correct",
       "judgement_span": "60 kW",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "75 kW",
-      "error_span": "75 kW",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -260,5 +260,35 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "冷却コイルが奪う熱の速さ",
+      "caption": "毎秒の空気の質量に熱量の差をかける",
+      "rows": [
+        [
+          "質量流量",
+          "9,000 × 1.2 ÷ 3,600 ＝ 3 kg/s"
+        ],
+        [
+          "比エンタルピー差",
+          "66 − 46 ＝ 20 kJ/kg"
+        ],
+        [
+          "冷却負荷",
+          "3 × 20 ＝ 60 kW"
+        ]
+      ],
+      "pinned_numbers": [
+        "送風量9,000 m³/h、空気密度1.2 kg/m³",
+        "コイル出入口 66、46 kJ/kg",
+        "1時間＝3,600秒"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/sekou-1kankoji/2026-a-q17.png"
   ]
 }

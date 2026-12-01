@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水道用硬質ポリ塩化ビニル管のブイピーとエイチアイブイピーでは、エイチアイブイピーの方が管の肉厚が大きいです。",
+      "say": "正解は2番。同じ呼び径のブイピーとエイチアイブイピーでは、肉厚は同じです。",
       "transform_codes": [
         "format",
         "label",
@@ -123,7 +123,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "同じ呼び径ならブイピーとエイチアイブイピーの肉厚は同じで、エイチアイブイピーは耐衝撃性を高めた管です。",
+      "say": "2番は、エイチアイブイピーの肉厚が大きいとしています。この種類は衝撃に強い材料を使うものです。厚さを増した区分ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。銅管はエルタイプの方がエムタイプより肉厚が大きいです。",
+      "say": "1番は、銅管のエルタイプはエムタイプより厚いという説明です。銅管のタイプには厚さの区分があります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。同じ呼び径ではスケジュール番号が大きいほど肉厚も大きくなる。",
+      "say": "3番は、圧力配管用鋼管ではスケジュール番号が大きいほど厚いという説明です。同じ呼び径で比較します。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水道用の原管は圧力を受けるため、排水用の原管より肉厚が大きいです。",
+      "say": "4番は、水道用ライニング鋼管の原管は排水用の原管より厚いという説明です。圧力を受ける使い方が異なります。",
       "transform_codes": [
         "format"
       ],
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エイチアイは耐衝撃性の違いを表しています。",
+      "say": "管の記号が、厚さを表すのか、材質の性質を表すのかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "verdict": "correct",
       "judgement_span": "水道用硬質ポリ塩化ビニル管の VP と HIVP では、HIVP の方が管の肉厚が大きい。",
       "error_span": "水道用硬質ポリ塩化ビニル管の VP と HIVP では、HIVP の方が管の肉厚が大きい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -260,6 +260,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "管の記号で変わるもの",
+      "caption": "同じ呼び径で比較する",
+      "rows": [
+        [
+          "VPとHIVP",
+          "厚さは同じ、HIVPは耐衝撃性が高い"
+        ],
+        [
+          "銅管LとM",
+          "Lのほうが厚い"
+        ],
+        [
+          "鋼管のスケジュール番号",
+          "大きいほど厚い"
+        ]
+      ]
     }
   ]
 }

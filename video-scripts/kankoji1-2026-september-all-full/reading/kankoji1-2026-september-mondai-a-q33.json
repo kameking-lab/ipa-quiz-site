@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。自己サイホン作用とは、トラップのあふれ縁に毛髪や糸くず等が垂れ下がっていると、徐々にトラップ封水が吸い出されていく現象である。",
+      "say": "正解は1番。毛髪や糸を通って封水が減る現象は毛細管現象です。",
       "transform_codes": [
         "format",
         "label",
@@ -126,7 +126,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "毛髪などによる封水の吸出しは毛管現象です。自己サイホンは器具自身の排水で封水が吸い出される現象をいう。",
+      "say": "1番は、トラップの縁に垂れた毛などが水を吸い出すのを自己サイホンとしています。自己サイホン作用は、器具自身の排水が管を満たして流れ、封水まで引く現象です。",
       "transform_codes": [
         "format"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。排水槽には清掃と点検のためのマンホールが必要です。",
+      "say": "2番は、排水槽に点検用のマンホールを付ける説明です。槽を定期的に点検し清掃できるようにします。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。器具排水口からトラップあふれ面までの垂直距離は600ミリメートル以下とする。",
+      "say": "3番は、器具の排水口からトラップのあふれ面までを600ミリメートル以内にする説明です。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。吸込部の周囲と下部に200ミリメートル以上の空間を確保し、吸込みを妨げないようにする。",
+      "say": "4番は、排水ポンプの吸込部のまわりと下に200ミリメートル以上空ける説明です。吸い込むための空間を確保します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自己サイホンの自己とは、封水を失う器具自身のことです。",
+      "say": "トラップは水をためて下水のにおいを止めます。水が何に引かれて減るのかで原因を判別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "verdict": "correct",
       "judgement_span": "自己サイホン作用とは、トラップのあふれ縁に毛髪や糸くず等が垂れ下がっていると、徐々にトラップ封水が吸い出されていく現象である。",
       "error_span": "自己サイホン作用とは、トラップのあふれ縁に毛髪や糸くず等が垂れ下がっていると、徐々にトラップ封水が吸い出されていく現象である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -240,6 +240,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "トラップの封水が失われる原因",
+      "caption": "水が移動する経路で区別する",
+      "rows": [
+        [
+          "毛細管現象",
+          "毛髪や糸が水を吸い出す"
+        ],
+        [
+          "自己サイホン",
+          "器具自身の排水が封水を引く"
+        ]
+      ]
     }
   ]
 }

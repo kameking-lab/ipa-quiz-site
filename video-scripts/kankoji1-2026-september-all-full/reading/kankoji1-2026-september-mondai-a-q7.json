@@ -135,7 +135,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。丸3。飽和空気線上で、点エーより絶対湿度が低い点です。",
+      "say": "正解は3番。点エーより温度と水分が下がり、飽和空気線上にある丸3です。",
       "transform_codes": [
         "format",
         "label",
@@ -147,7 +147,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "露点までは絶対湿度がほぼ変わりません。さらに冷却されると水蒸気が凝縮し、十分に接触した空気は露点より低温の飽和状態に達します。",
+      "say": "3番は、点エーより左下の飽和空気線上にあります。まず、水蒸気の量をほぼ保ったまま温度が下がります。露点に達した後は水蒸気が水滴になり、温度と水蒸気の量がともに下がります。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度と絶対湿度がともに下がり、飽和空気線上に達する点を探します。",
+      "say": "露点より低く冷えた熱交換器のすぐ近くでは、空気は水分を失いながら飽和した状態になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "①",
-      "error_span": "①",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "②",
-      "error_span": "②",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -187,14 +187,14 @@
       "verdict": "correct",
       "judgement_span": "③",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "④",
-      "error_span": "④",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     }
@@ -233,5 +233,30 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "露点を越えて冷やしたときの経路",
+      "caption": "露点は水滴ができ始める温度",
+      "rows": [
+        [
+          "露点までは",
+          "温度低下、水蒸気量はほぼ一定"
+        ],
+        [
+          "露点を過ぎると",
+          "水蒸気の一部が凝縮"
+        ],
+        [
+          "熱交換器表面",
+          "低温の飽和状態、③"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/sekou-1kankoji/2026-a-q7.png"
   ]
 }

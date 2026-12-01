@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。",
+      "say": "正解は4番。湿式の閉鎖型ヘッドは、ヘッドが熱で開けば放水します。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "湿式はヘッドの感熱開放だけで放水する。火災感知器の同時作動は要件ではありません。",
+      "say": "4番は、湿式でもヘッドと火災感知器の両方の作動が必要としています。湿式では管に水が入っているので、ヘッドが開くと水が出ます。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。開放型は一斉開放弁の開放によって対象区画へ放水する。",
+      "say": "1番は、開放型のヘッドと一斉開放弁です。感知器との連動または手動で弁を開き、つながるヘッドから放水します。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。予作動式では二次側に加圧空気を充塡し、検知と弁の作動を組み合わせる。",
+      "say": "2番は、予作動式の二次側に加圧した空気が入る説明です。感知器に連動して水を送り込む段階があります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。乾式は二次側が空気で満たされており、凍結のおそれがある場所に適しています。",
+      "say": "3番は、乾式を凍結の心配がある所に使う説明です。ヘッド側の管を加圧空気などで満たします。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "湿式設備では通常、配管に水が満たされています。",
+      "say": "湿式と乾式ではヘッド側の管に入っているものが違い、放水までの流れが変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。",
       "error_span": "閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -226,6 +226,28 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "スプリンクラーの方式",
+      "caption": "ヘッド側の管と放水の仕組みを区別する",
+      "rows": [
+        [
+          "湿式",
+          "水が入っていて、ヘッドが開くと放水"
+        ],
+        [
+          "乾式",
+          "加圧空気などを入れ、凍結しやすい所に対応"
+        ],
+        [
+          "開放型",
+          "一斉開放弁を開いて放水"
+        ]
+      ]
     }
   ]
 }

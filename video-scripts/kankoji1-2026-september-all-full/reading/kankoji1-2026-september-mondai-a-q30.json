@@ -112,7 +112,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。給湯用循環ポンプの揚程は、貯湯タンクと最高所の給湯栓との高低差により決定する。",
+      "say": "正解は4番。給湯循環ポンプの揚程は、タンクと最上部の蛇口の高低差だけでは決まりません。",
       "transform_codes": [
         "format",
         "label",
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "循環ポンプは閉じた循環経路の摩擦抵抗を負担し、最高給湯栓との高低差で揚程を決めない。",
+      "say": "4番は、最高所までの高さで循環ポンプを選ぶ説明です。給湯水が戻る循環経路では、管や弁を通るときの圧力損失に打ち勝つ力が必要です。",
       "transform_codes": [
         "format"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。下向き循環方式では空気の排出を考慮し、給湯管、返湯管を先下り勾配にする。",
+      "say": "1番は、下向き循環で管を先下りにする説明です。空気が残らないよう、空気抜きの位置と傾きを考えます。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。密閉式膨張タンクは貯湯タンクの給水接続部の近くに接続する。",
+      "say": "2番は、密閉式膨張タンクを貯湯タンクの給水接続近くに置く説明です。温められた水の体積の増加を吸収します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。循環量は配管の放熱量と許容温度低下から決める。",
+      "say": "3番は、循環させる湯の量を熱損失と許容温度低下で決める説明です。回る間に湯が冷める分を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "循環ポンプの揚程を決めるときは、循環回路の圧力損失を見ます。",
+      "say": "循環量は湯の冷め方から、揚程は管を流れるときの抵抗から求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "verdict": "correct",
       "judgement_span": "給湯用循環ポンプの揚程は、貯湯タンクと最高所の給湯栓との高低差により決定する。",
       "error_span": "給湯用循環ポンプの揚程は、貯湯タンクと最高所の給湯栓との高低差により決定する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -231,6 +231,24 @@
       "literal": "・",
       "meaning": "語や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "給湯循環ポンプを選ぶ条件",
+      "caption": "必要な湯量と水を送るための力を区別する",
+      "rows": [
+        [
+          "循環量",
+          "配管の熱損失と許容温度低下"
+        ],
+        [
+          "揚程",
+          "循環経路での圧力損失"
+        ]
+      ]
     }
   ]
 }

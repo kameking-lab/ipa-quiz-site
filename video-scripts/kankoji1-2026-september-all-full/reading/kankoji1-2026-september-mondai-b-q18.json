@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。送水口の結合金具は、簡易着脱式のものとする。",
+      "say": "正解は2番。送水口の結合金具は、差込式またはねじ式です。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "送水口の結合金具は差込式又はねじ式とする。簡易着脱式とする記述は誤りです。",
+      "say": "2番は、送水口の金具を簡易着脱式としています。法令の基準で定める方式は差込みかねじによる接続です。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。補助散水栓は未警戒部分を有効に覆うよう、水平距離15メートル以下となるよう配置する。",
+      "say": "1番は、補助散水栓のホース接続口から未警戒部分まで、水平距離15メートル以下とする説明です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。火災時の停電に備えて非常電源を設ける。",
+      "say": "3番は、停電時にも作動させるための非常電源です。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。補助散水栓には操作しやすい保形ホースを用います。",
+      "say": "4番は、補助散水栓に保形ホースを使う説明です。つぶれにくく、形を保つホースです。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "補助散水栓の設置範囲と、送水口の構造は別の基準で確認します。",
+      "say": "消防車から水を入れる金具の方式と、建物内の散水に使うホースを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "verdict": "correct",
       "judgement_span": "送水口の結合金具は、簡易着脱式のものとする。",
       "error_span": "送水口の結合金具は、簡易着脱式のものとする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -253,6 +253,28 @@
     {
       "claim": "送水口の結合金具は差込式又はねじ式とする。簡易着脱式とする記述は誤りです。",
       "source": "https://laws.e-gov.go.jp/law/323AC1000000186"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "送水口と補助散水栓の条件",
+      "caption": "どの機器の基準かを確認する",
+      "rows": [
+        [
+          "送水口の結合金具",
+          "差込式またはねじ式"
+        ],
+        [
+          "補助散水栓の水平距離",
+          "未警戒部分から15 m以下"
+        ],
+        [
+          "補助散水栓のホース",
+          "保形ホース"
+        ]
+      ]
     }
   ]
 }

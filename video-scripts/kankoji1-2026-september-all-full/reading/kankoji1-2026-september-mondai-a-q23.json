@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ボイラー室の換気は、室内発熱を除去するため、第三種機械換気方式とする。",
+      "say": "正解は3番。ボイラー室を第三種機械換気とした点が誤りです。",
       "transform_codes": [
         "format",
         "label",
@@ -125,7 +125,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ボイラー室を第三種換気で負圧にすると燃焼や排気に支障を来す。一般に給気を機械で行う。",
+      "say": "3番は、排気だけを機械で行う第三種換気です。ボイラー室では排熱に加え燃焼に必要な給気も確保するため、一般に給気と排気を機械で行う第一種換気を用います。",
       "transform_codes": [
         "format"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。密閉式は燃焼空気と排ガスを室外に通じるため、この器具だけなら火気使用室としての換気を要しない。",
+      "say": "1番は、屋外から燃焼用の空気を取り、屋外へ排気する密閉式燃焼器具です。火気使用室としての換気設備の扱いが、開放式の場合と異なります。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誘引誘導換気は広い地下駐車場などで空気を誘導して換気する方式です。",
+      "say": "2番は、地下駐車場などの広い区域に使う誘引誘導換気です。空気の流れを作って、汚れた空気を排気側へ導きます。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。2型フードでは火源とフード下端の距離を1メートル以内とする条件があります。",
+      "say": "4番は、ツー型フードの下端を火源から1メートル以内にする条件です。離れすぎると排気を捕まえにくくなります。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ボイラー室では、排熱だけでなく燃焼に必要な空気の取り入れ方も重要です。",
+      "say": "機械が給気と排気のどちらを受け持つかで換気の種類を見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "ボイラー室の換気は、室内発熱を除去するため、第三種機械換気方式とする。",
       "error_span": "ボイラー室の換気は、室内発熱を除去するため、第三種機械換気方式とする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -243,6 +243,24 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "機械換気の1種と3種",
+      "caption": "ボイラー室では燃焼に必要な給気も確保する",
+      "rows": [
+        [
+          "1種",
+          "給気、排気とも機械"
+        ],
+        [
+          "3種",
+          "排気が機械、給気は給気口など"
+        ]
+      ]
     }
   ]
 }
