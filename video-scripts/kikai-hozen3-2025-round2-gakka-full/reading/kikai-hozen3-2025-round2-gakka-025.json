@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。チェック弁と切換弁は、方向制御弁です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "チェック弁や切換弁は、流れの向きを制御する方向制御弁です。圧力を調整、制限する圧力制御弁とは機能が異なるので、弁を働きで分類して覚えます。",
+      "say": "チェック弁や切換弁が圧力制御弁に入る、という記述でした。チェック弁は、油を片方向だけに通します。切換弁は油が通る経路を切り替えます。どちらも流れの向きを扱います。圧力制御弁が調整するのは、油が押す強さです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "油圧バルブは、流れの向きと圧力のどちらを制御するかで区別します。",
+      "say": "弁は、流れの向きを決めるのか、圧力を調整するのかで分類します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -114,7 +114,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "油圧バルブのうち、圧力制御弁には、チェック弁や切換弁などがある。",
+      "judgement_span": "圧力制御弁には、チェック弁や切換弁",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -125,6 +125,27 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "弁が調整するもの",
+      "rows": [
+        [
+          "チェック弁",
+          "油の逆流を防ぐ"
+        ],
+        [
+          "切換弁",
+          "油の通り道を切り替える"
+        ],
+        [
+          "圧力制御弁",
+          "油の圧力を調整する"
+        ]
+      ]
     }
   ]
 }

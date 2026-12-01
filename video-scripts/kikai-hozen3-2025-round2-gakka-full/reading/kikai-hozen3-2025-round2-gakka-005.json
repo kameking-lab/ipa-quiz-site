@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。事後保全は、故障してから修復する方式です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "事後保全は、設備に故障が発生した後で修復する保全方式です。計画的に設備を止めて点検、整備する説明を、事後保全の定義にすることはできません。",
+      "say": "計画的に設備を止めて分解や点検をするのが事後保全、という記述でした。保全とは、機械を使える状態に保ったり戻したりすることです。故障を受けて修理するのが事後保全です。故障を防ぐ計画に沿って点検や整備をするのは、予防保全です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保全方式は、故障を境にして作業をいつ行うかで分かれます。",
+      "say": "保全を始めるきっかけが、故障の発生か事前の計画かを確認しましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,15 +108,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "事後保全は、計画的に設備を停止して、分解・点検・整備をする保全方式である。",
-      "error_span": "事後保全は、計画的に設備を停止して、分解・点検・整備をする保全方式である。",
+      "judgement_span": "計画的に設備を停止",
+      "error_span": "計画的に設備を停止",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "事後保全は、計画的に設備を停止して、分解・点検・整備をする保全方式である。",
+      "judgement_span": "計画的に設備を停止",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -127,6 +127,23 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "保全を始める時期",
+      "rows": [
+        [
+          "事後保全",
+          "故障が起きてから修復"
+        ],
+        [
+          "予防保全",
+          "故障を防ぐために点検・整備"
+        ]
+      ]
     }
   ]
 }

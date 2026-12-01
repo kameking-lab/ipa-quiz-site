@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。平ベルトの断面は、薄い長方形です。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "平ベルトの断面は、薄い長方形です。台形断面を持つのはブイベルトなので、平ベルトとブイベルトの断面形状を取り違えた記述です。",
+      "say": "平ベルトの断面は台形だ、という記述でした。断面はベルトを横に切った切り口です。平ベルトは、帯を切ったような薄い長方形です。台形の切り口を持つのは、溝にはめて使うブイベルトです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ベルトの種類は、輪切りにしたときの断面で判別できます。",
+      "say": "ベルトの名前と、横切りにした形を結び付けましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,15 +106,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "断面は、台形である",
-      "error_span": "断面は、台形である",
+      "judgement_span": "台形",
+      "error_span": "台形",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "平ベルトの断面は、台形である。",
+      "judgement_span": "台形",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -125,6 +125,23 @@
       "literal": "V",
       "meaning": "原文の英字表記",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "ベルトを横切りにした形",
+      "rows": [
+        [
+          "平ベルト",
+          "薄い長方形"
+        ],
+        [
+          "Vベルト",
+          "台形"
+        ]
+      ]
     }
   ]
 }
