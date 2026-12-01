@@ -106,7 +106,7 @@ export default async function QuizPage({
     mode !== "year" ||
     sp.year !== "2026" ||
     sp.season !== "primary" ||
-    !["denryoku", "houki"].includes(sp.session ?? "")
+    !["riron", "denryoku", "kikai", "houki"].includes(sp.session ?? "")
   )) redirect("/denken2");
   if (!isWeaknessPool && exam === "denken1" && (
     mode !== "year" ||

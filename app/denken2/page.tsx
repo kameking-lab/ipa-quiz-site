@@ -10,7 +10,7 @@ import { SECONDARY_QUESTIONS } from "@/lib/denken2/secondary";
 import { DENKEN2_QUESTIONS } from "@/data/questions/denken2";
 import { ExamYearArchiveLinks } from "@/components/seo/ExamYearArchiveLinks";
 import type { Session } from "@/lib/questions/types";
-import { NATIVE_QUESTIONS, getNativeEdition, getNativeSubjectQuestions, nativeSubjectPath } from "@/lib/denken2/native";
+import { NATIVE_QUESTIONS, getNativeSubjectQuestions, nativeSubjectPath } from "@/lib/denken2/native";
 
 const searchMetadata = formatExamSearchMetadata("電験二種", NATIVE_QUESTIONS.length + SECONDARY_QUESTIONS.length, [...NATIVE_QUESTIONS, ...SECONDARY_QUESTIONS].map(q => q.year));
 export const metadata: Metadata = withCanonicalSocialMetadata({
@@ -26,20 +26,19 @@ const HISTORICAL_NATIVE_YEARS = [...new Set(NATIVE_QUESTIONS.filter(q => q.year 
 const NATIVE_SUBJECT_NAMES = { theory: "理論", power: "電力", machine: "機械", law: "法規" } as const;
 
 const SUBJECTS: { session: Session; name: string; description: string }[] = [
+  { session: "riron", name: "理論", description: "電磁気・電気回路・電子回路" },
   { session: "denryoku", name: "電力", description: "発電・変電・送配電・電力系統" },
+  { session: "kikai", name: "機械", description: "電気機器・パワーエレクトロニクス・制御" },
   { session: "houki", name: "法規", description: "電気事業法・電気設備技術基準・系統運用" },
 ];
 
 export default function Denken2Page() {
   const launchQuestions = DENKEN2_QUESTIONS.filter(q => q.year === YEAR && q.season === SEASON);
   const examDate = launchQuestions[0]?.examDate;
-  const total = launchQuestions.length;
-  const native2026 = getNativeEdition(2026);
-  const native2025 = getNativeEdition(2025);
-  const native2025Total = NATIVE_QUESTIONS.filter(q => q.year === 2025).length;
-  const native2025TheoryAndMachine = native2025?.questions.length ?? 0;
-  const native2025PowerAndLaw = native2025Total - native2025TheoryAndMachine;
-  const originalCount2026 = total / 5 + (native2026?.questions.length ?? 0);
+  const originals2025 = NATIVE_QUESTIONS.filter(q => q.year === 2025);
+  const native2025TheoryAndMachine = originals2025.filter(q => q.subject === "theory" || q.subject === "machine").length;
+  const native2025PowerAndLaw = originals2025.length - native2025TheoryAndMachine;
+  const originalCount2026 = new Set(launchQuestions.map(q => `${q.session}:${q.qNumber}`)).size;
   return (
     <main className="mx-auto max-w-5xl px-4 pb-20 pt-8 sm:pt-12">
       <NextExamSchedule exam="denken2" />
@@ -49,8 +48,8 @@ export default function Denken2Page() {
       </div>
       <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">電験二種 一次・二次試験の過去問</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
-        令和8年度（{examDate ? examDate.replaceAll("-", "/") : "2026/08/30"}実施）の一次試験から、電力・法規の14原問・70空欄と、理論・機械の16原問・85回答欄を収録しています。計{originalCount2026}原問です。
-        電力・法規は空欄ごとの演習、理論・機械は原問単位の演習で、公式問題の図・数式・正答を確認できます。
+        令和8年度（{examDate ? examDate.replaceAll("-", "/") : "2026/08/30"}実施）の一次試験から、理論・電力・機械・法規の計{originalCount2026}原問を収録しています。
+        4科目とも小問ごとに演習できます。理論・機械は原問単位でも解答できます。
       </p>
       <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
         2025年度は理論・機械の{native2025TheoryAndMachine}原問、電力・法規の{native2025PowerAndLaw}原問を収録しています。問7と問8が選択問題の科目は、両原問を掲載していますが、本試験では一方だけ解答します。
@@ -66,14 +65,15 @@ export default function Denken2Page() {
         <h2 id="denken2-subjects" className="text-xl font-bold">令和8年度 一次試験の科目を選ぶ</h2>
         <div className="mt-4 grid gap-3 sm:grid-cols-2">
           {SUBJECTS.map(({ session, name, description }) => {
-            const count = launchQuestions.filter(q => q.session === session).length;
+            const questions = launchQuestions.filter(q => q.session === session);
+            const originalCount = new Set(questions.map(q => q.qNumber)).size;
             const href = `/quiz?${new URLSearchParams({ mode: "year", exam: "denken2", year: String(YEAR), season: SEASON, session, order: "1", returnTo: RETURN_TO }).toString()}`;
             return (
               <Link key={session} href={href} className="group flex min-h-36 items-center justify-between gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm transition hover:border-primary hover:shadow-md focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-primary/40">
                 <div>
                   <span className="inline-flex items-center gap-2 text-xl font-bold"><BookOpenCheck className="h-5 w-5 text-primary" aria-hidden="true" />{name}</span>
                   <p className="mt-2 text-sm text-muted-foreground">{description}</p>
-                  <p className="mt-2 text-sm font-semibold text-primary">令和8年度・{count}空欄（7問）</p>
+                  <p className="mt-2 text-sm font-semibold text-primary">令和8年度・{originalCount}原問（{questions.length}小問）</p>
                   <span className="mt-2 inline-block text-sm font-bold text-primary">{name}を解く</span>
                 </div>
                 <ArrowRight className="h-6 w-6 shrink-0 text-primary transition group-hover:translate-x-1" aria-hidden="true" />

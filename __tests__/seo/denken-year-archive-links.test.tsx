@@ -62,7 +62,8 @@ describe("dedicated electrical-exam hubs link to existing year archives", () => 
     const doc = documentFor(renderToStaticMarkup(exam === "denken2" ? Denken2Page() : Denken1Page()));
     const primary = getQuestionsByExamStrict(exam).filter(q => q.year === 2026 && q.season === "primary");
     if (exam === "denken2") {
-      expect(doc.body.textContent).toContain(`14原問・${primary.length}空欄`);
+      expect(doc.body.textContent).toContain("8原問（40小問）");
+      expect(doc.body.textContent).toContain("7原問（35小問）");
       expect(doc.body.textContent).toContain("計30原問");
       expect(doc.querySelectorAll('a[href^="/denken2/2026-primary/"][href$="/theory"], a[href^="/denken2/2026-primary/"][href$="/machine"]')).toHaveLength(2);
       expect(doc.querySelectorAll('a[href^="/denken2/2025-primary/"][href$="/theory"], a[href^="/denken2/2025-primary/"][href$="/machine"]')).toHaveLength(2);

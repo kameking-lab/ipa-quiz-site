@@ -1,9 +1,13 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 import overlay from "@/data/questions/sm/choice-explanations-cx-k8sm.json";
 import { SM_QUESTIONS } from "@/data/questions/sm";
 import { BY_YEAR_QUESTIONS } from "@/data/questions/sm/by-year";
 import { applyIpaCorrections } from "@/data/questions/corrections";
 import type { ChoiceKey } from "@/lib/questions/types";
+import { isPracticeReadyQuestion } from "@/lib/questions/filter";
+import { getQuestionsForExam } from "@/lib/questions/get-questions";
 
 describe("SM morning II choice explanations", () => {
   const baseline = applyIpaCorrections("sm", BY_YEAR_QUESTIONS);
@@ -31,6 +35,19 @@ describe("SM morning II choice explanations", () => {
     expect(Object.keys(overlay)).toHaveLength(189);
     expect(targets.filter(q => q.id !== "sm-2024h-am2-q17" && !Object.hasOwn(overlay, q.id)).map(q => q.id).sort())
       .toEqual([...imageRequired].sort());
+  });
+
+  it("makes both 2025 diagram questions available in practice", async () => {
+    const questions = await getQuestionsForExam("sm");
+    for (const [number, expectedFigureCount] of [[6, 1], [19, 2]]) {
+      const q = questions.find(q => q.id === `sm-2025h-am2-q${number}`);
+      expect(q).toBeDefined();
+      if (!q) continue;
+      expect(isPracticeReadyQuestion(q)).toBe(true);
+      expect(q.imageUrls).toHaveLength(expectedFigureCount);
+      expect(q.imageAltTexts).toHaveLength(expectedFigureCount);
+      for (const url of q.imageUrls!) expect(existsSync(join(process.cwd(), "public", url))).toBe(true);
+    }
   });
 
   it("matches all 200 official answer keys after existing corrections", () => {

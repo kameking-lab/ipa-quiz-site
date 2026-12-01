@@ -3,11 +3,13 @@ import { test, expect } from "./helpers/fixtures";
 test.describe.configure({ mode: "serial" });
 
 const SUBJECTS = [
-  ["denryoku", "電力"],
-  ["houki", "法規"],
+  ["riron", "理論", 40],
+  ["denryoku", "電力", 35],
+  ["kikai", "機械", 40],
+  ["houki", "法規", 35],
 ] as const;
 
-for (const [session, label] of SUBJECTS) {
+for (const [session, label, count] of SUBJECTS) {
   test(`denken2 ${label} card starts the 2026 first-stage paper`, async ({ page }) => {
     await page.goto("/denken2");
     await expect(page.getByRole("heading", { name: "令和8年度 一次試験の科目を選ぶ" })).toBeVisible();
@@ -17,10 +19,10 @@ for (const [session, label] of SUBJECTS) {
     await expect(historicLaw.getByRole("link", { name: /法規/ })).toBeVisible();
     await expect(page.getByRole("link", { name: "二次試験の全20問を見る" })).toHaveAttribute("href", "/denken2/secondary");
     const card = page.getByRole("link", { name: new RegExp(`${label}を解く`) });
-    await expect(card).toContainText("35空欄");
+    await expect(card).toContainText(`${count}小問`);
     await card.click();
     await expect(page).toHaveURL(new RegExp(`/quiz\\?[^#]*exam=denken2[^#]*year=2026[^#]*season=primary[^#]*session=${session}`));
-    await expect(page.getByText(/1問目 \/ 35問中/).first()).toBeVisible({ timeout: 15_000 });
+    await expect(page.getByText(new RegExp(`1問目 / ${count}問中`)).first()).toBeVisible({ timeout: 15_000 });
     await expect(page.getByRole("radio")).toHaveCount(15);
     await expect(page.getByRole("radio", { name: /選択肢 \(イ\)/ })).toBeVisible();
     await expect(page.getByRole("radio", { name: /選択肢 \(ヨ\)/ })).toBeVisible();

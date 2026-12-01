@@ -16,6 +16,7 @@ import official2018PrimaryHouki from "./official-2018-primary-houki.json";
 import official2023SecondPowerManagement from "./official-2023-second-power-management.json";
 import type { Question } from "@/lib/questions/types";
 import launch from "./launch.json";
+import { DENKEN2_2026_PRIMARY_PRACTICE } from "./2026-primary-practice";
 import power2024 from "./2024-power.json";
 import power2016 from "./plan7-267.json";
 import official2020PrimaryMachine from "./official-2020-primary-machine.json";
@@ -46,6 +47,7 @@ export const DENKEN2_QUESTIONS = [
   ...official2018PrimaryHouki,
   ...official2023SecondPowerManagement,
   ...launch,
+  ...DENKEN2_2026_PRIMARY_PRACTICE,
   ...power2024,
   ...power2016,
   ...official2020PrimaryMachine,
