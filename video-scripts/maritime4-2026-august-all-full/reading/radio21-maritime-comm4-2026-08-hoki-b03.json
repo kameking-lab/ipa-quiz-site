@@ -1,0 +1,260 @@
+{
+  "question_id": "radio21-maritime-comm4-2026-08-hoki-b03",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime4/2026-08/kaijyo-tu-4-hoki.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime4/2026-08/kaijyo-tu-4-hoki-kaito.pdf",
+    "question_data_path": "data/questions/maritime4/two-sittings.json"
+  },
+  "original": {
+    "prompt": "免許記録の目的等にかかわらず運用することができる通信及び入港中の船舶の船舶局を運用することができる場合に関する次の事項のうち、電波法施行規則(第37条)及び無線局運用規則(第40条)の規定に照らし、これらの規定に定めるところに該当するものを1、該当しないものを2として解答せよ。",
+    "conditions": [
+      "ア。26.175MHzを超え470MHz以下の周波数の電波により通信を行う場合。",
+      "イ。無線局の免許人のための通信であって、急を要するものを海岸局との間で行う場合。",
+      "ウ。無線機器の試験又は調整をするために通信を行う場合。",
+      "エ。中短波帯の周波数の電波により、気象の照会又は時刻の照合のために海岸局と通信を行う場合。",
+      "オ。無線通信によらなければ他に陸上との連絡手段がない場合であって、急を要する通報を海岸局に送信する場合。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "該当するもの"
+      },
+      {
+        "label_official": "2",
+        "text": "該当しないもの"
+      }
+    ],
+    "answer_official_label": {
+      "ア": "1",
+      "イ": "2",
+      "ウ": "1",
+      "エ": "2",
+      "オ": "1"
+    },
+    "answer_slots": [
+      {
+        "slot_label": "ア",
+        "answer_official_label": "1"
+      },
+      {
+        "slot_label": "イ",
+        "answer_official_label": "2"
+      },
+      {
+        "slot_label": "ウ",
+        "answer_official_label": "1"
+      },
+      {
+        "slot_label": "エ",
+        "answer_official_label": "2"
+      },
+      {
+        "slot_label": "オ",
+        "answer_official_label": "1"
+      }
+    ]
+  },
+  "ask": {
+    "text": "電波法施行規則と無線局運用規則に照らし、該当するものは1、該当しないものは2を選べ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問24。無線局の目的外使用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "免許記録の目的等にかかわらず運用することができる通信及び入港中の船舶の船舶局を運用することができる場合に関する次の事項のうち、電波法施行規則、第37条、及び無線局運用規則、第40条、の規定に照らし、これらの規定に定めるところに該当するものを1、該当しないものを2として解答せよ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ア。26.175メガヘルツを超え470メガヘルツ以下の周波数の電波により通信を行う場合。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イ。無線局の免許人のための通信であって、急を要するものを海岸局との間で行う場合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ウ。無線機器の試験又は調整をするために通信を行う場合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エ。中短波帯の周波数の電波により、気象の照会又は時刻の照合のために海岸局と通信を行う場合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "オ。無線通信によらなければ他に陸上との連絡手段がない場合であって、急を要する通報を海岸局に送信する場合。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。該当するもの。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。該当しないもの。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電波法施行規則と無線局運用規則に照らし、該当するものは1、該当しないものは2を選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": null,
+      "say": "正解は、アは1番、該当するもの。イは2番、該当しないもの。ウは1番、該当するもの。エは2番、該当しないもの。オは1番、該当するものです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "conditions[0]",
+      "say": "ア。26.175メガヘルツ超470メガヘルツ以下の通信は入港中の船舶局の運用可能な場合に挙がる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "conditions[1]",
+      "say": "イ。免許人のための急報というだけでは入港中の運用例外に該当しない。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "conditions[2]",
+      "say": "ウ。無線機器の試験、調整のための通信は目的等によらず運用できる通信に含まれる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "conditions[3]",
+      "say": "エ。気象照会、時刻照合の例外は船舶局では航行中に限られ、入港中の条件を満たさない。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "conditions[4]",
+      "say": "オ。他に陸上との連絡手段がなく、急を要する通報を海岸局に送る場合は入港中も運用できる。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "免許記録の目的を超える運用と、入港中の運用には、それぞれ例外が定められています。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "該当するもの",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s12",
+        "s14",
+        "s16"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "該当しないもの",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "s13",
+        "s15"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説で触れる規定。原問題に掲げられた条文・条約の該当箇所。",
+      "source": "https://www.kakomon-ai.jp/exam-library/nichimu/maritime4/2026-08/kaijyo-tu-4-hoki.pdf"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MHz",
+      "meaning": "単位",
+      "reading": "メガヘルツ"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・表記の記号",
+      "reading": "、"
+    }
+  ]
+}
