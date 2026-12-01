@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは着色、イは農業用、ウは販売です。",
+      "say": "正解は3番。指定の物を農業用として売ったり渡したりする前に、所定の方法で着色します。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは、着色。第十三条は所定の方法による着色を求める規定です。イは、農業用。この規定は農業用として販売、授与する場合に関する。ウは、販売。",
+      "say": "「着色、農業用、販売」です。着色は、決められた方法で色を付けることです。第13条は、指定の毒物や劇物を農業用として販売や授与をする場合に適用されます。「明示」「工業用」「輸入」を入れると、方法や対象、規制される場面が変わります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "規制される行為は販売又は授与であり、輸入ではない。",
+      "say": "この条文は農業用として他人へ渡す場面の規定です。目印として着色を求めています。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,17 +156,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "明示  農業用  販売",
-      "error_span": "明示  農業用  販売",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "明示",
+      "error_span": "明示",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "着色  工業用  輸入",
-      "error_span": "着色  工業用  輸入",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "工業用",
+      "error_span": "工業用",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -174,23 +174,23 @@
       "verdict": "correct",
       "judgement_span": "着色  農業用  販売",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "明示  工業用  販売",
-      "error_span": "明示  工業用  販売",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "明示",
+      "error_span": "明示",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "着色  農業用  輸入",
-      "error_span": "着色  農業用  輸入",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "輸入",
+      "error_span": "輸入",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],

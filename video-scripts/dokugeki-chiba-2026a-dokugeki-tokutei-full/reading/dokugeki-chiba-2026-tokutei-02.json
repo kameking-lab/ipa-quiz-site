@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは貯蔵、イは運搬、ウは陳列です。",
+      "say": "正解は3番。販売や授与を目的とする貯蔵、運搬、陳列が条文に並びます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは、貯蔵。第三条第三項で規制される行為には販売、授与目的の貯蔵が含まれる。イは、運搬。条文の語は運搬であって、輸送ではない。ウは、陳列。",
+      "say": "貯蔵、運搬、陳列です。貯蔵はためて置くこと、運搬は運ぶこと、陳列は見せるために並べることです。登録なしでは、売ったり渡したりするためにこれらを行えません。「保管」「輸送」「広告」はこの条文の列挙にありません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "販売、授与目的の陳列も販売業登録の規制対象で、広告を列挙した空欄ではない。",
+      "say": "売ることや渡すことに加え、それを目的とする貯蔵、運搬、陳列にも規制が及びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,17 +156,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "貯蔵  輸送  広告",
-      "error_span": "貯蔵  輸送  広告",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "輸送",
+      "error_span": "輸送",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "貯蔵  運搬  広告",
-      "error_span": "貯蔵  運搬  広告",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "広告",
+      "error_span": "広告",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -174,23 +174,23 @@
       "verdict": "correct",
       "judgement_span": "貯蔵  運搬  陳列",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "保管  運搬  広告",
-      "error_span": "保管  運搬  広告",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "保管",
+      "error_span": "保管",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "保管  輸送  陳列",
-      "error_span": "保管  輸送  陳列",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "保管",
+      "error_span": "保管",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -219,6 +219,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "販売業の登録が関わる行為",
+      "caption": "販売・授与のためにする3つの行為",
+      "rows": [
+        [
+          "貯蔵",
+          "ためて置く"
+        ],
+        [
+          "運搬",
+          "運ぶ"
+        ],
+        [
+          "陳列",
+          "並べて見せる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

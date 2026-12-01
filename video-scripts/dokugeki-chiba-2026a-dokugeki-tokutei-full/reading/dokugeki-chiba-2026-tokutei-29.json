@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。正四面体形です。",
+      "say": "正解は5番。炭素の周りで、水素4個が正四面体の頂点の向きに並びます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "シーエイチ4の炭素には4組の共有電子対があり、反発を小さくする正四面体形となる。",
+      "say": "正四面体形です。メタンには、中心の炭素と4個の水素をつなぐ結合があります。結合の電子同士は反発するので、互いに離れる方向へ広がります。4方向に均等に広がると、水素が正四面体の4つの頂点に来ます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。正八面体形は中心から6方向への結合をもつ配置であり、シーエイチ4の4結合とは異なる。",
+      "say": "1番の正八面体形は頂点が6つある形です。メタンの水素は4個です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。折れ線形は水や硫化水素のような分子でみられるが、シーエイチ4ではない。",
+      "say": "2番の折れ線形は、水のように中心から2本の結合が角度を作る形です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。シーエイチ4の4本の結合は一直線上には並ばない。",
+      "say": "3番の直線形は、二酸化炭素のように原子が一直線に並ぶ形です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。正三角形の平面配置は3方向の結合であり、シーエイチ4ではない。",
+      "say": "4番の正三角形は、3方向が平面上に広がる形です。メタンは4方向に広がります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "メタンの分子構造は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "炭素の周りの4つの結合は、平面上ではなく立体に広がり、互いに離れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "正八面体形",
-      "error_span": "正八面体形",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "折れ線形",
-      "error_span": "折れ線形",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "直線形",
-      "error_span": "直線形",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "正三角形",
-      "error_span": "正三角形",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     },
@@ -224,7 +224,7 @@
       "verdict": "correct",
       "judgement_span": "正四面体形",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     }
   ],
@@ -238,6 +238,28 @@
       "literal": "₄",
       "meaning": "化学式の原子数",
       "reading": "4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "メタンのまわりの結合の向き",
+      "caption": "炭素から4方向に水素が広がる",
+      "rows": [
+        [
+          "中心",
+          "炭素1個"
+        ],
+        [
+          "外側",
+          "水素4個"
+        ],
+        [
+          "配置",
+          "正四面体の4つの頂点"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

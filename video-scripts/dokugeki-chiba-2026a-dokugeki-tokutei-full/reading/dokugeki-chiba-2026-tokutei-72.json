@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。それ自体は不燃性であるが、分解が起こると激しく酸素を生成し、周囲に易燃物があると火災になるおそれがある、という記述です。",
+      "say": "正解は1番。過酸化水素水は燃えなくても、出てくる酸素が周りの燃焼を助けます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "過酸化水素水自体は不燃でも、分解して生じる酸素が周囲の可燃物の燃焼を助ける。",
+      "say": "「不燃性だが、分解で酸素を生じ、周囲の物が燃えるおそれがある」です。過酸化水素水は、分解すると水と酸素になります。酸素が多いところでは、周囲の可燃物が燃えやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。水酸化カリウム水溶液はアルミニウム等の両性金属と反応し、可燃性の水素を発生させる。",
+      "say": "2番は金属との反応で水素が出る説明です。過酸化水素水の分解で出るのは酸素です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。トルエンは引火性があり、蒸気と空気の混合物が爆発する危険があるので、静電気も含め着火源を避ける。",
+      "say": "3番は液の蒸気に火がつく危険です。トルエンが当てはまります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。四塩化炭素は強熱時に分解してホスゲンを生じるおそれがあり、非引火性でも熱分解の毒性に注意する。",
+      "say": "4番は強い熱でホスゲンが発生する四塩化炭素の記述です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。濃硝酸と水の急激な混合では多量の熱を発生し、液が飛散する危険がある。",
+      "say": "5番は濃い酸が水と触れる際の発熱です。ここでの目印は、分解で出る酸素です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "過酸化水素水の取扱いは、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "酸素は燃える物ではありませんが、周囲の物が燃えるのを助けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,14 +190,14 @@
       "verdict": "correct",
       "judgement_span": "それ自体は不燃性であるが、分解が起こると激しく酸素を生成し、\n周囲に易燃物があると火災になるおそれがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アルミニウム、錫\n、亜鉛等の金属を腐食して水素ガスを生成し、\nこれが空気と混合して引火爆発することがある。",
-      "error_span": "アルミニウム、錫\n、亜鉛等の金属を腐食して水素ガスを生成し、\nこれが空気と混合して引火爆発することがある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -205,25 +205,43 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "引火しやすく、また、その蒸気は空気と混合して爆発性混合気体\n となるので火気に近づけない。静電気への対策を考慮する。",
-      "error_span": "引火しやすく、また、その蒸気は空気と混合して爆発性混合気体\n となるので火気に近づけない。静電気への対策を考慮する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "強熱されるとホスゲンを生成するおそれがある。",
-      "error_span": "強熱されるとホスゲンを生成するおそれがある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "高濃度の場合、水と急激に接触すると多量の熱を生成し、酸が飛\n 散することがある。",
-      "error_span": "高濃度の場合、水と急激に接触すると多量の熱を生成し、酸が飛\n 散することがある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "過酸化水素水と周囲の燃焼",
+      "caption": "液そのものと、分解で出る酸素を分ける",
+      "rows": [
+        [
+          "過酸化水素水そのもの",
+          "不燃性"
+        ],
+        [
+          "分解で生じる酸素",
+          "周囲の物が燃えるのを助ける"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

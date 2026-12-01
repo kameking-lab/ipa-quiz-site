@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは十五、イは品名、ウは数量です。",
+      "say": "正解は1番。登録などの効力を失った場合は、15日以内に、持っている特定毒物の品名と数量を届けます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アは、十五。登録等の失効後の特定毒物の所有状況は15日以内に届け出る。イは、品名。届け出る所有状況は特定毒物の品名で特定する。ウは、数量。品名とともに数量を届け出る。",
+      "say": "「15日、品名、数量」です。営業の登録などが失効するとは、続けられる根拠がなくなることです。手元に残る特定毒物は、何がどれだけあるかを15日以内に届けます。30日では遅く、使用期限だけでは残る量を把握できません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "使用期限という空欄ではない。",
+      "say": "登録や許可がなくなっても、手元にある特定毒物の種類と量を届け出ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,39 +158,39 @@
       "verdict": "correct",
       "judgement_span": "十五  品名  数量",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "三十  数量  使用期限",
-      "error_span": "三十  数量  使用期限",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "三十",
+      "error_span": "三十",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "十五  品名  使用期限",
-      "error_span": "十五  品名  使用期限",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "使用期限",
+      "error_span": "使用期限",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "三十  品名  数量",
-      "error_span": "三十  品名  数量",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "三十",
+      "error_span": "三十",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "十五  数量  使用期限",
-      "error_span": "十五  数量  使用期限",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "数量",
+      "error_span": "数量",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -219,6 +219,24 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "登録などの失効後に届ける情報",
+      "caption": "残っている特定毒物を把握するための届出",
+      "rows": [
+        [
+          "期限",
+          "15日以内"
+        ],
+        [
+          "届ける内容",
+          "品名・数量"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。スルホ基です。",
+      "say": "正解は4番。選択肢の中で、硫酸の構造に対応するのはスルホ基です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "公式正答は4番です。",
+      "say": "スルホ基です。官能基は、物質の性質を特徴づける原子のまとまりです。この設問の選択肢では、硫黄に酸素が結び付いた硫酸の構造に対応するのがスルホ基です。ニトロ基とアミノ基は窒素、ホルミル基とカルボキシ基は炭素が中心です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "スルホ基はスルホン酸の官能基で、硫酸の官能基という問題文の表現には化学上の疑義があります。",
+      "say": "官能基の名前を比べるときは、どの元素を中心にした構造かを見ると絞れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,24 +157,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ニトロ基",
-      "error_span": "ニトロ基",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ホルミル基（アルデヒド基）",
-      "error_span": "ホルミル基（アルデヒド基）",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "アミノ基",
-      "error_span": "アミノ基",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -182,15 +182,15 @@
       "verdict": "correct",
       "judgement_span": "スルホ基",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "カルボキシ基",
-      "error_span": "カルボキシ基",
-      "reason_mode": "omitted_trivial",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -234,6 +234,28 @@
       "literal": "COOH",
       "meaning": "英字・式・略語の読み",
       "reading": "シーオーオーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "官能基の中心にある元素",
+      "caption": "硫酸の構造から選択肢を絞る",
+      "rows": [
+        [
+          "硫黄",
+          "スルホ基"
+        ],
+        [
+          "窒素",
+          "ニトロ基・アミノ基"
+        ],
+        [
+          "炭素",
+          "ホルミル基・カルボキシ基"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

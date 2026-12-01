@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。アは正しい、イは正しい、ウは正しい、という記述です。",
+      "say": "正解は1番。少量の劇物、すでに文書で伝えた情報、承諾を得た磁気ディスク。3つとも正しい取扱いです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アは正。1回200ミリグラム以下の劇物の譲渡には情報提供の少量例外があり、100ミリグラムはその範囲です。イは正。すでに当該譲受人へ当該毒物の情報提供をしている場合、同じ情報の再提供義務の例外となる。ウは正。",
+      "say": "ア、イ、ウはすべて正しいです。アの100ミリグラムの劇物は、1回200ミリグラム以下なら情報提供を省ける条件に入ります。イは同じ内容を相手にすでに文書で伝えています。ウは相手が承諾したうえで磁気ディスクを渡すので、情報を電子的に届けられます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "譲受人の承諾があれば、規則の定める電磁的方法による情報提供が認められる。",
+      "say": "情報を伝える原則に対して、少量、提供済み、承諾の3つの条件を見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,39 +160,39 @@
       "verdict": "correct",
       "judgement_span": "正  正  正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "誤  正  誤",
-      "error_span": "誤  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "正  誤  正",
-      "error_span": "正  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "正  正  誤",
-      "error_span": "正  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "誤  誤  正",
-      "error_span": "誤  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -211,6 +211,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "譲渡時の情報提供で問われる条件",
+      "caption": "3つの場面はいずれも規定に合う",
+      "rows": [
+        [
+          "ア・劇物100 mg",
+          "1回200 mg以下の少量例外"
+        ],
+        [
+          "イ・同じ情報を文書で提供済み",
+          "再交付を省ける"
+        ],
+        [
+          "ウ・相手が承諾",
+          "磁気ディスクで提供できる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

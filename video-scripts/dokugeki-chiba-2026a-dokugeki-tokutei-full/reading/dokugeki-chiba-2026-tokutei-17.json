@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アは正しい、イは誤り、ウは正しい、という記述です。",
+      "say": "正解は3番。アとウが正しいです。陳列場所で「医薬用外」を省くことはできません。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アは正。貯蔵場所には、医薬用外、と、毒物、の表示が必要です。イは誤。劇物の陳列場所にも、医薬用外、と、劇物、の表示が必要で、前者を省略できない。ウは正。",
+      "say": "アは正、イは誤、ウは正です。アの毒物の保管場所には「医薬用外」と「毒物」を表示します。イの劇物の陳列場所も「医薬用外」と「劇物」の両方が必要です。ウの劇物の容器や包みでは「医薬用外」に加え、白い地に赤い文字で「劇物」と示します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "劇物の容器、被包は、医薬用外、及び白地に赤色の、劇物、を表示する。",
+      "say": "場所には規定の文字を、容器や包みには文字に加えて規定の色を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,17 +156,17 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正  正  正",
-      "error_span": "正  正  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "誤  正  正",
-      "error_span": "誤  正  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -174,23 +174,23 @@
       "verdict": "correct",
       "judgement_span": "正  誤  正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "正  正  誤",
-      "error_span": "正  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "誤  誤  誤",
-      "error_span": "誤  誤  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -202,6 +202,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "場所と容器の表示",
+      "caption": "劇物の陳列でも「医薬用外」が必要",
+      "rows": [
+        [
+          "毒物の貯蔵場所",
+          "医薬用外・毒物"
+        ],
+        [
+          "劇物の陳列場所",
+          "医薬用外・劇物"
+        ],
+        [
+          "劇物の容器・被包",
+          "医薬用外・白地に赤字で劇物"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

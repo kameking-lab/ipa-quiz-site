@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アは誤り、イは正しい、ウは正しい、という記述です。",
+      "say": "正解は4番。自分で製造した物を指定の相手に売る例外を押さえます。製造と輸入の登録は記述どおりです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アは誤。製造業者が自ら製造した毒劇物を販売する場合には販売業登録を別途要しないという例外がある。イは正。販売、授与目的で毒劇物を製造するには製造業登録が必要です。ウは正。",
+      "say": "アは誤、イとウは正です。アでは製造業者が、自ら製造した物を販売業者へ売ります。この場合、別の販売業登録は不要です。イの販売や授与のための製造には製造業登録、ウの販売や授与のための輸入には輸入業登録が要ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "販売、授与目的で毒劇物を輸入するには輸入業登録が必要です。",
+      "say": "製造や輸入をするための登録と、自ら製造した物を販売する場合の例外を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -156,25 +156,25 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正    誤    誤",
-      "error_span": "正    誤    誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "正    正    正",
-      "error_span": "正    正    正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "誤    正    誤",
-      "error_span": "誤    正    誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -182,15 +182,15 @@
       "verdict": "correct",
       "judgement_span": "誤    正    正",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "正    誤    正",
-      "error_span": "正    誤    正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -202,6 +202,28 @@
         "https://laws.e-gov.go.jp/law/330CO0000000261",
         "https://laws.e-gov.go.jp/law/326M50000100004"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "製造・輸入と販売の登録",
+      "caption": "何を誰にするかで判断する",
+      "rows": [
+        [
+          "ア・自ら製造した物を販売業者へ",
+          "別の販売業登録は不要"
+        ],
+        [
+          "イ・販売等を目的に製造",
+          "製造業登録が必要"
+        ],
+        [
+          "ウ・販売等を目的に輸入",
+          "輸入業登録が必要"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アは正しい、イは正しい、ウは誤りです。",
+      "say": "正解は2番。引火の危険と、泡で覆って回収する措置は正しく、廃棄を中和法とする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アは正。キシレンは引火性の芳香族溶剤で、蒸気と空気が爆発性混合気体を作る。イは正。大量漏えいでは流出の拡大を止め、液面を泡で覆い回収する基準に対応する。ウは誤。キシレンは酸でも塩基でもなく、中和法では処理できない。",
+      "say": "アとイが正しく、ウが誤りです。アのようにキシレンの蒸気は空気と混ざると引火します。イの泡で液面を覆う措置は、蒸気が出るのを抑えながら回収するものです。ウの中和法は酸と塩基に使う反応です。キシレンはどちらにも当てはまりません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "本問では燃焼等の処理と区別する。",
+      "say": "キシレンは引火性の溶剤です。漏れたときに蒸気を抑えることと、廃棄方法の選択は分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,9 +158,9 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "正  正  正",
-      "error_span": "正  正  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "正",
+      "error_span": "正",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -168,31 +168,31 @@
       "verdict": "correct",
       "judgement_span": "正  正  誤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "正  誤  誤",
-      "error_span": "正  誤  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "誤  誤  正",
-      "error_span": "誤  誤  正",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "誤  正  誤",
-      "error_span": "誤  正  誤",
-      "reason_mode": "omitted_trivial",
+      "judgement_span": "誤",
+      "error_span": "誤",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     }
   ],
@@ -210,6 +210,28 @@
         "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iyakuhin/dokugeki_kisei_haiki_00001.html",
         "https://www.mhlw.go.jp/web/t_doc?dataId=00ta7352&dataType=1&pageNo=1"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "キシレンの引火・漏えい・廃棄",
+      "caption": "アとイは正しく、ウが誤り",
+      "rows": [
+        [
+          "ア・蒸気と空気が混ざる",
+          "引火する危険がある"
+        ],
+        [
+          "イ・大量の漏えい",
+          "液面を泡で覆って回収"
+        ],
+        [
+          "ウ・中和法",
+          "キシレンの廃棄には当てはまらない"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

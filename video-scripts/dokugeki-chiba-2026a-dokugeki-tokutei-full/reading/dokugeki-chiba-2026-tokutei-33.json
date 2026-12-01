@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エヌエーエイチエスオー4です。",
+      "say": "正解は1番。硫酸水素ナトリウムは、水の中で水素イオンを出します。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "硫酸水素ナトリウムはエイチエスオー4マイナスがエイチプラスを放出するため、水溶液は酸性を示す。",
+      "say": "硫酸水素ナトリウムです。水に溶けると、ナトリウムイオンと硫酸水素イオンに分かれます。硫酸水素イオンから水素イオンが出るため、液が酸性になります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。炭酸ナトリウムは炭酸イオンの加水分解により塩基性を示す。",
+      "say": "2番の炭酸ナトリウムでは、炭酸イオンが水から水素イオンを受け取ります。水酸化物イオンが増え、塩基性になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。塩化ナトリウムは強酸と強塩基の塩で、水溶液はほぼ中性です。",
+      "say": "3番の塩化ナトリウムの水溶液は、ほぼ中性です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。酢酸ナトリウムは酢酸イオンの加水分解によって塩基性を示す。",
+      "say": "4番の酢酸ナトリウムでは、酢酸イオンが水から水素イオンを受け取り、弱い塩基性になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -177,7 +177,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。水酸化ナトリウムは強塩基であり、酸性とはならない。",
+      "say": "5番の水酸化ナトリウムは、水に溶けて水酸化物イオンを出すので塩基性です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -185,7 +185,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "水溶液の酸性は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "名前にナトリウムが付いていても、溶けてできる別のイオンが酸性や塩基性を左右します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,14 +196,14 @@
       "verdict": "correct",
       "judgement_span": "NaHSO4",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Na2CO3",
-      "error_span": "Na2CO3",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -211,7 +211,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "NaCl",
-      "error_span": "NaCl",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -219,7 +219,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "CH3COONa",
-      "error_span": "CH3COONa",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -227,7 +227,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "NaOH",
-      "error_span": "NaOH",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -282,6 +282,28 @@
       "literal": "H",
       "meaning": "英字・式・略語の読み",
       "reading": "エイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "水に溶かしたときの液性",
+      "caption": "溶けたあとに生じるイオンを見る",
+      "rows": [
+        [
+          "硫酸水素ナトリウム",
+          "酸性"
+        ],
+        [
+          "塩化ナトリウム",
+          "ほぼ中性"
+        ],
+        [
+          "炭酸ナトリウム・酢酸ナトリウム・水酸化ナトリウム",
+          "塩基性"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

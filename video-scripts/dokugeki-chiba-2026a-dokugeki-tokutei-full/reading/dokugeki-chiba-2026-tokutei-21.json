@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ボイル、シャルルの法則です。",
+      "say": "正解は2番。同じ量の気体で、圧力と絶対温度の両方を扱うボイル・シャルルの法則です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一定量の気体に対してピーかけるブイをティーで割った値が一定となる関係がボイル、シャルルの法則です。",
+      "say": "ボイル・シャルルの法則です。圧力は気体を押す強さです。温度が同じなら圧力が2倍で体積は半分です。圧力が同じなら、ケルビンで表した絶対温度が2倍で体積も2倍です。この2つをまとめたものが設問の関係です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。ファラデーの法則は電気分解で析出等する物質量と電気量の関係を表し、この気体の関係式ではない。",
+      "say": "1番のファラデーの法則は、電気分解で流した電気の量と、できる物の量の関係です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。アボガドロの法則は同温、同圧、同体積の気体の分子数が等しいことを述べる。",
+      "say": "3番のアボガドロの法則は、同じ温度と圧力で、気体の粒の数が多いほど体積が大きいという関係です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ヘスの法則は反応熱が反応経路によらないことを述べる。",
+      "say": "4番のヘスの法則は、化学反応で出入りする熱の合計についての法則です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -171,7 +171,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。ヘンリーの法則は一定温度での気体の溶解量と分圧の関係です。",
+      "say": "5番のヘンリーの法則は、圧力と、液体に溶ける気体の量との関係です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -179,7 +179,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "気体の体積と状態は、設問の条件と各記述を照らし合わせて判断します。",
+      "say": "気体の量が一定なら、温めると体積は大きくなり、押す力を強くすると体積は小さくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,8 +189,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ファラデーの法則",
-      "error_span": "ファラデーの法則",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,14 +198,14 @@
       "verdict": "correct",
       "judgement_span": "ボイル・シャルルの法則",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "アボガドロの法則",
-      "error_span": "アボガドロの法則",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -213,7 +213,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ヘスの法則",
-      "error_span": "ヘスの法則",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ヘンリーの法則",
-      "error_span": "ヘンリーの法則",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -231,6 +231,24 @@
       "literal": "PV/T",
       "meaning": "式・略語の読み",
       "reading": "ピーかけるブイをティーで割った値"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "一定量の気体の体積",
+      "caption": "2つの変化を別々に考える",
+      "rows": [
+        [
+          "温度を固定・圧力が2倍",
+          "体積は1/2"
+        ],
+        [
+          "圧力を固定・絶対温度が2倍",
+          "体積は2倍"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
