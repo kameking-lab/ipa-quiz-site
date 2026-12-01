@@ -1,0 +1,311 @@
+{
+  "question_id": "sogo-ryoko-2023-kaigai-jitsumu-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2023_eqq04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/kenshu/2023_examsogo_correctan.pdf",
+    "law_reference_date": "2023-08-01"
+  },
+  "original": {
+    "prompt": "次の組合せのうち、都市（A）が 2023 年 10 月 30 日（月）13 時（午後1時）のとき、都市（B）の現地時刻が誤っているものはどれか。\n都市（A）　　都市（B）　　都市（B）の現地時刻",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "エディンバラ（EDI）　　− サンパウロ（SAO）　　10 月 30 日 10 時（午前 10 時）"
+      },
+      {
+        "label_official": "b",
+        "text": "サンフランシスコ（SFO）− バンコク（BKK）　　10 月 31 日 3 時（午前 3 時）"
+      },
+      {
+        "label_official": "c",
+        "text": "香港（HKG）　　− オスロ（OSL）　　10 月 30 日 7 時（午前 7 時）"
+      },
+      {
+        "label_official": "d",
+        "text": "メルボルン（MEL）　　− カサブランカ（CAS） 10 月 30 日 3 時（午前 3 時）"
+      }
+    ],
+    "answer_official_label": "c"
+  },
+  "ask": {
+    "text": "エー、が 2023年 10月 30日、月、13時、午後1時、のとき、都市、ビー、の現地時刻が誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。海外旅行その他の実務。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の組合せのうち、都市、エー、が 2023年 10月 30日、月、13時、午後1時、のとき、都市、ビー、の現地時刻が誤っているものはどれか。都市、エー、都市、ビー、都市、ビー、の現地時刻。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q45.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "公式資料編の都市別標準時・夏時間表。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q45.05",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "選択肢エー。エディンバラ かっこ、EDI、かっことじ  引く サンパウロ かっこ、SAO、かっことじ  10月 30日 10時 かっこ、午前 10時、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.06",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビー。サンフランシスコ かっこ、SFO、かっことじ 引く バンコク かっこ、BKK、かっことじ  10月 31日 3時 かっこ、午前 3時、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.07",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "選択肢シー。香港 かっこ、HKG、かっことじ  引く オスロ かっこ、OSL、かっことじ  10月 30日 7時 かっこ、午前 7時、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.08",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "選択肢ディー。メルボルン かっこ、MEL、かっことじ  引く カサブランカ かっこ、CAS、かっことじ  10月 30日 3時 かっこ、午前 3時、かっことじ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q45.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エー、が 2023年 10月 30日、月、13時、午後1時、のとき、都市、ビー、の現地時刻が誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.10",
+      "role": "reveal",
+      "source_ref": "choices[c]",
+      "say": "正解は選択肢シー。「香港 かっこ、HKG、かっことじ  引く オスロ かっこ、OSL、かっことじ  10月 30日 7時 かっこ、午前 7時、かっことじ」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q45.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。2023年を使います。10月。30日。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.12",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "選択肢シーは、「香港 かっこ、HKG、かっことじ  引く オスロ かっこ、OSL、かっことじ  10月 30日 7時 かっこ、午前 7時、かっことじ」という内容でした。香港のUTC足す8に対しオスロは当日UTC足す1なので、7時間引いた6時です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q45.13",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "選択肢エーは、「エディンバラ かっこ、EDI、かっことじ  引く サンパウロ かっこ、SAO、かっことじ  10月 30日 10時 かっこ、午前 10時、かっことじ」という内容でした。英国は当日UTC足す0、サンパウロはUTC引く3なので10時です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q45.14",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビーは、「サンフランシスコ かっこ、SFO、かっことじ 引く バンコク かっこ、BKK、かっことじ  10月 31日 3時 かっこ、午前 3時、かっことじ」という内容でした。サンフランシスコは夏時間UTC引く7、バンコクはUTC足す7です。14時間進めると翌3時です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q45.15",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "選択肢ディーは、「メルボルン かっこ、MEL、かっことじ  引く カサブランカ かっこ、CAS、かっことじ  10月 30日 3時 かっこ、午前 3時、かっことじ」という内容でした。メルボルンは夏時間UTC足す11、カサブランカはUTC足す1なので3時です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q45.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "香港のUTC足す8に対しオスロは当日UTC足す1なので、7時間引いた6時です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "エディンバラ（EDI）　　− サンパウロ（SAO）　　10 月 30 日 10 時（午前 10 時）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q45.13"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "サンフランシスコ（SFO）− バンコク（BKK）　　10 月 31 日 3 時（午前 3 時）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.14"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "香港（HKG）　　− オスロ（OSL）　　10 月 30 日 7 時（午前 7 時）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q45.12"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "メルボルン（MEL）　　− カサブランカ（CAS） 10 月 30 日 3 時（午前 3 時）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q45.15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "公式資料編の都市別標準時・夏時間表",
+      "imageUrls": [
+        "/images/questions/sogo-ryoko/2023-overseas-reference-p07.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/sogo-ryoko/2023-overseas-reference-p07.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q45.11",
+        "q45.12"
+      ],
+      "kind": "calc",
+      "title": "海外旅行その他の実務",
+      "rows": [
+        [
+          "条件",
+          "2023 年、10 月、30 日"
+        ],
+        [
+          "計算の考え方",
+          "香港のUTC+8に対しオスロは当日UTC+1なので、7時間引いた6時です"
+        ]
+      ],
+      "pinned_numbers": [
+        "2023 年",
+        "10 月",
+        "30 日"
+      ],
+      "progressive": true
+    }
+  ]
+}
