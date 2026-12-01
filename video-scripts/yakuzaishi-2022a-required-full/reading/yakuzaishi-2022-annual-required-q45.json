@@ -1,0 +1,302 @@
+{
+  "question_id": "yakuzaishi-2022-annual-required-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915525.pdf#page=21",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=1"
+  },
+  "original": {
+    "prompt": "体内動態が1-コンパートメントモデルに従う薬物800 mg をヒトに単回静脈内投与したところ、投与直後の血中濃度は40 μg/mL、投与6 時間後の血中濃度は5 μg/mL であった。この薬物の消失速度定数（h⁻¹）に最も近い値はどれか。1つ選べ。ただし、ln 2 = 0.69 とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.12"
+      },
+      {
+        "label_official": "2",
+        "text": "0.23"
+      },
+      {
+        "label_official": "3",
+        "text": "0.35"
+      },
+      {
+        "label_official": "4",
+        "text": "0.69"
+      },
+      {
+        "label_official": "5",
+        "text": "2.0"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "この薬物の消失速度定数(h−1)に最も近い値はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q45.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。体内動態。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体内動態が1-コンパートメントモデルに従う薬物800 ミリグラムをヒトに単回静脈内投与したところ、投与直後の血中濃度は40 マイクログラム毎ミリリットル、投与6 時間後の血中濃度は5 マイクログラム毎ミリリットルであった。この薬物の消失速度定数、丸括弧開き、エイチのマイナス1乗、丸括弧閉じ、に最も近い値はどれか。1つ選べ。ただし、自然対数 2、イコール、0.69 とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.12。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q45.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.23。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q45.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.35。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。0.69。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q45.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q45.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この薬物の消失速度定数、エイチ、マイナス、1、に最も近い値はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、0.35です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件として使う値を整理します。800 ミリグラム、40 マイクログラム毎ミリリットル、6 時間、5 マイクログラム毎ミリリットルです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q45.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、0.35。6時間で濃度が8分の1、すなわち半減が3回起きた。半減期は2時間で、消失速度定数は0.69、割る、2、イコール、0.345 時間のマイナス1乗。半減期2時間を使った計算結果に最も近い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q45.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "半減期は2時間で、消失速度定数は0.69、割る、2、イコール、0.345 時間のマイナス1乗。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.12",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q45.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.23",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q45.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "0.35",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "0.69",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q45.c11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q45.c11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q45.c11",
+      "kind": "calc",
+      "title": "体内動態",
+      "rows": [
+        [
+          "条件",
+          "800 mg、40 μg/mL、6 時間、5 μg/mL"
+        ],
+        [
+          "途中1",
+          "半減期は2時間で、消失速度定数は0.69÷2=0.345 h⁻¹"
+        ],
+        [
+          "結果",
+          "0.35"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "800 mg",
+        "40 μg/mL",
+        "6 時間",
+        "5 μg/mL"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "μg/mL",
+      "meaning": "単位",
+      "reading": "マイクログラム毎ミリリットル"
+    },
+    {
+      "literal": "⁻¹",
+      "meaning": "上付き文字",
+      "reading": "マイナス1"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "h",
+      "meaning": "単位",
+      "reading": "時間"
+    },
+    {
+      "literal": "1/8",
+      "meaning": "分数",
+      "reading": "8分の1"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・表記の記号",
+      "reading": "割る"
+    }
+  ]
+}
