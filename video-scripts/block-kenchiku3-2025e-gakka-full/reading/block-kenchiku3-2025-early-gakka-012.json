@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。施工図には充填モルタルを入れる箇所を示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "充填箇所は施工時に明確にする事項であり、施工図への記載を不要とする説明は不適切です。",
+      "say": "「充填箇所は施工図に記載する必要がない」とありました。充填とは、ブロックの空洞などを材料で埋めることです。施工図は、どう組み立てるかを現場で確認するための図です。埋める箇所を示せば、必要な部分を作業前に確認できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "充填箇所を施工図に示しておくことで、現場で充填する位置を確認できます。",
+      "say": "充填モルタルは、どこに入れるかまで施工図で伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,17 +115,17 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本建築学会建築工事標準仕様書(JASS)によれば、補強コンクリートブロック塀工事の施工図には、充填モルタルの充填箇所を記載する必要はない。",
-      "error_span": "日本建築学会建築工事標準仕様書(JASS)によれば、補強コンクリートブロック塀工事の施工図には、充填モルタルの充填箇所を記載する必要はない。",
+      "judgement_span": "充填モルタルの充填箇所を記載する必要はない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本建築学会建築工事標準仕様書(JASS)によれば、補強コンクリートブロック塀工事の施工図には、充填モルタルの充填箇所を記載する必要はない。",
-      "error_span": null,
-      "reason_mode": "brief",
+      "judgement_span": "充填モルタルの充填箇所を記載する必要はない",
+      "error_span": "充填モルタルの充填箇所を記載する必要はない",
+      "reason_mode": "detailed",
       "covered_by": "s07"
     }
   ],
@@ -150,6 +150,23 @@
     {
       "claim": "ブロック塀の施工図の判定に用いた規定または規格。",
       "source": "https://www.aij.or.jp/books/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "table",
+      "title": "施工図で伝えること",
+      "rows": [
+        [
+          "充填モルタル",
+          "空洞などを埋める材料"
+        ],
+        [
+          "充填箇所",
+          "材料を入れる位置"
+        ]
+      ]
     }
   ]
 }

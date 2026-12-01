@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。セラミックタイルを突き付けて張るという点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "タイル同士を突き付ける施工を原則とする記述は誤りです。",
+      "say": "「タイルを突付け目地にする」とありました。突付けとは、隣り合うタイルの縁を直接当てることです。目地の幅を取って張れば、タイルの寸法に少し違いがあっても調整できます。タイルを隙間なく当てる納まりとは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "タイル張りでは目地を設ける納まりを理解します。",
+      "say": "規定に沿って、タイル同士の間に目地の幅を取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,16 +115,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "日本建築学会建築工事標準仕様書(JASS)によれば、セラミックタイル張りは、突付け目地となるように行うこととされている。",
-      "error_span": "日本建築学会建築工事標準仕様書(JASS)によれば、セラミックタイル張りは、突付け目地となるように行うこととされている。",
+      "judgement_span": "突付け目地となるように行う",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本建築学会建築工事標準仕様書(JASS)によれば、セラミックタイル張りは、突付け目地となるように行うこととされている。",
-      "error_span": null,
+      "judgement_span": "突付け目地となるように行う",
+      "error_span": "突付け目地となるように行う",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -150,6 +150,23 @@
     {
       "claim": "セラミックタイルの目地の判定に用いた規定または規格。",
       "source": "https://www.aij.or.jp/books/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "タイルの境目",
+      "rows": [
+        [
+          "突付け",
+          "タイルの縁同士を当てる"
+        ],
+        [
+          "目地幅を取る",
+          "タイルの間に間隔を設ける"
+        ]
+      ]
     }
   ]
 }

@@ -82,7 +82,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。帳壁に建物全体の力を負担させるという点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "帳壁は建物の荷重を主に負担する耐力壁とは区別します。",
+      "say": "「帳壁が建物にかかる固定荷重や地震力を負担する」という記述でした。固定荷重とは、建物そのものの重さなどです。帳壁は外と中を仕切る壁で、自分の重さや風圧などは受けます。建物を支える骨組みの役目まで受け持つ壁ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "建物に作用する力を負担する壁という説明は、帳壁の説明として誤りです。",
+      "say": "壁自身にかかる力と、建物全体を支える役割を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -114,16 +114,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "帳壁は、一般に、固定荷重や地震力等の建築物に受ける力を負担する壁である。",
-      "error_span": "帳壁は、一般に、固定荷重や地震力等の建築物に受ける力を負担する壁である。",
+      "judgement_span": "固定荷重や地震力等の建築物に受ける力を負担する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "帳壁は、一般に、固定荷重や地震力等の建築物に受ける力を負担する壁である。",
-      "error_span": null,
+      "judgement_span": "固定荷重や地震力等の建築物に受ける力を負担する",
+      "error_span": "固定荷重や地震力等の建築物に受ける力を負担する",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -138,6 +138,23 @@
       "literal": "×",
       "meaning": "真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "壁と骨組みの役割",
+      "rows": [
+        [
+          "帳壁",
+          "外と中を仕切る"
+        ],
+        [
+          "骨組み・耐力壁",
+          "建物を支える"
+        ]
+      ]
     }
   ]
 }
