@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。17日です。",
+      "say": "正解は2番。羊の発情周期は約17日です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "羊は日が短くなる季節に繁殖する動物で、繁殖季節中の発情周期は、約17日です。",
+      "say": "2番の17日は、繁殖の季節に発情してから次の発情までの目安です。羊は一般に日が短くなる季節に繁殖します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。20日は羊の発情周期より長い。山羊、牛、豚の発情周期は約21日です。",
+      "say": "3番の20日は羊の標準的な周期より長い値です。牛や山羊では約21日が目安です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "羊は繁殖季節におよそ17日の間隔で発情します。",
+      "say": "発情が起きやすい季節と、発情から次の発情までの日数は別の情報です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "20日",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -201,6 +201,27 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "発情から次の発情まで",
+      "rows": [
+        [
+          "羊",
+          "約17日"
+        ],
+        [
+          "牛・山羊",
+          "約21日"
+        ]
+      ],
+      "caption": "羊では繁殖季節中の目安"
     }
   ]
 }

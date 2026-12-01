@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。8年です。",
+      "say": "正解は5番。牛の診療簿の保存は8年間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "獣医師法施行規則によると、牛、水牛、鹿、めん羊、山羊の診療簿は8年間保存します。",
+      "say": "5番の8年は牛の診療簿を保管する期間です。獣医師法施行規則では、牛のほか水牛、鹿、羊、山羊もこの区分です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。3年は牛など以外の動物、犬、猫など、の診療簿の保存期間です。",
+      "say": "3番の3年は、犬や猫など、先ほどの区分に入らない動物の診療簿の保存期間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "牛の診療簿は8年間保存し、一般の動物に適用される3年間と区別します。",
+      "say": "診療簿を保存する年数は、診た動物の種類で判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,6 +213,27 @@
     {
       "claim": "獣医師法施行規則の規定を説明に使用。",
       "source": "https://laws.e-gov.go.jp/law/324M50010000093"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "診療簿の保存期間",
+      "rows": [
+        [
+          "8年",
+          "牛・水牛・鹿・羊・山羊"
+        ],
+        [
+          "3年",
+          "それ以外の動物（犬・猫など）"
+        ]
+      ],
+      "caption": "動物の種類で区分"
     }
   ]
 }
