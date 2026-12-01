@@ -1,0 +1,228 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-nogaku-q04",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018483.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000018483.pdf#page=27"
+  },
+  "original": {
+    "prompt": "表は、四つの作物（水稲、ばれいしょ、小麦、大豆）について、我が国における作付面積上位4品種を示したものである。表のA〜Dに当てはまる品種名の組合せとして最も妥当なのはどれか。なお、ばれいしょは令和4年産、その他の作物は令和5年産について示している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ひとめぼれ・男爵薯・ゆめちから・ユキホマレ"
+      },
+      {
+        "label_official": "2",
+        "text": "ひとめぼれ・男爵薯・きぬあかり・エンレイ"
+      },
+      {
+        "label_official": "3",
+        "text": "ひとめぼれ・メークイン・ゆめちから・エンレイ"
+      },
+      {
+        "label_official": "4",
+        "text": "つや姫・男爵薯・きぬあかり・エンレイ"
+      },
+      {
+        "label_official": "5",
+        "text": "つや姫・メークイン・ゆめちから・ユキホマレ"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "作付面積の表に入る品種名の組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。作付面積と品種。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、四つの作物、水稲、ばれいしょ、小麦、大豆、について、我が国における作付面積上位4品種を示したものである。表のエーからディーに当てはまる品種名の組合せとして最も妥当なのはどれですか。なお、ばれいしょは令和4年産、その他の作物は令和5年産について示している。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "作物ごとに、作付面積の第1位から第4位までを読みます。水稲は、コシヒカリ、空欄エー、ヒノヒカリ、あきたこまち。水稲は醸造用ともち米を除きます。ばれいしょは、空欄ビー、コナヒメ、トヨシロ、ニシユタカ。小麦は、きたほなみ、空欄シー、シロガネコムギ、さとのそら。大豆は、フクユタカ、空欄ディー、里のほほえみ、リュウホウ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄エーはひとめぼれ、空欄ビーはだんしゃくいも、空欄シーはゆめちから、空欄ディーはユキホマレ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄エーはひとめぼれ、空欄ビーはだんしゃくいも、空欄シーはきぬあかり、空欄ディーはエンレイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄エーはひとめぼれ、空欄ビーはメークイン、空欄シーはゆめちから、空欄ディーはエンレイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄エーはつや姫、空欄ビーはだんしゃくいも、空欄シーはきぬあかり、空欄ディーはエンレイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。空欄エーはつや姫、空欄ビーはメークイン、空欄シーはゆめちから、空欄ディーはユキホマレ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作付面積の表に入る品種名の組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。空欄エーはひとめぼれ、空欄ビーはだんしゃくいも、空欄シーはゆめちから、空欄ディーはユキホマレです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "令和5年産では、水稲の2位がひとめぼれ、小麦の2位がゆめちから、大豆の2位がユキホマレです。令和4年産のばれいしょの1位はだんしゃくいもです。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "作物ごとに、指定された年産と順位を合わせると、1番の組合せになります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ひとめぼれ・男爵薯・ゆめちから・ユキホマレ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ひとめぼれ・男爵薯・きぬあかり・エンレイ",
+      "error_span": "ひとめぼれ・男爵薯・きぬあかり・エンレイ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ひとめぼれ・メークイン・ゆめちから・エンレイ",
+      "error_span": "ひとめぼれ・メークイン・ゆめちから・エンレイ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "つや姫・男爵薯・きぬあかり・エンレイ",
+      "error_span": "つや姫・男爵薯・きぬあかり・エンレイ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "つや姫・メークイン・ゆめちから・ユキホマレ",
+      "error_span": "つや姫・メークイン・ゆめちから・ユキホマレ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語・変数・ラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "〜",
+      "meaning": "式・単位・順序などの記号",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "作物ごとに1位から4位まで読み、水稲の除外品目も読む"
+    }
+  ]
+}
