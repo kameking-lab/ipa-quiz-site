@@ -1,0 +1,307 @@
+{
+  "question_id": "kenchikushi1-2017-annual-keikaku-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2017-1st-gakka1_2.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2017-1st-gokakukijun.pdf",
+    "law_reference_date": "2017-01-01"
+  },
+  "original": {
+    "prompt": "Ａ～Ｄの建築物について、その建造された年代を古いものから新しいものへ並べた順序として、正しいものは、次のうちどれか。\n\nＡ.ローマのテンピエット(イタリア)\nＢ.ル・トロネ修道院(フランス)\nＣ.ローマのパンテオン(イタリア)\nＤ.ロンドンのセント・ポール大聖堂(イギリス)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Ｂ→Ｃ→Ｄ→Ａ"
+      },
+      {
+        "label_official": "2",
+        "text": "Ｂ→Ｃ→Ａ→Ｄ"
+      },
+      {
+        "label_official": "3",
+        "text": "Ｃ→Ａ→Ｂ→Ｄ"
+      },
+      {
+        "label_official": "4",
+        "text": "Ｃ→Ｂ→Ａ→Ｄ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "A~Dの建築物について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。A~Dの建築物。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからディーの建築物について、その建造された年代を古いものから新しいものへ並べた順序として、正しいものは、次のうちどれか。エー。ローマのテンピエット、イタリア。ビー。ル、トロネ修道院、フランス。シー。ローマのパンテオン、イタリア。ディー。ロンドンのセント、ポール大聖堂、イギリス。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビー、次に、シー、次に、ディー、次に、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー、次に、シー、次に、エー、次に、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー、次に、エー、次に、ビー、次に、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、次に、ビー、次に、エー、次に、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーからディーの建築物について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。シー、次に、ビー、次に、エー、次に、ディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、シー、次に、ビー、次に、エー、次に、ディー、という内容でした。古代ローマのパンテオン、中世のル、トロネ修道院、ルネサンスのテンピエット、近世のセント、ポール大聖堂の順になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビー、次に、シー、次に、ディー、次に、エー、という内容でした。公式採点では、原本の1はこの設問の正答に含まれない。古代ローマのパンテオン、中世のル、トロネ修道院、ルネサンスのテンピエット、近世のセント、ポール大聖堂の順になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ビー、次に、シー、次に、エー、次に、ディー、という内容でした。公式採点では、原本の2はこの設問の正答に含まれない。古代ローマのパンテオン、中世のル、トロネ修道院、ルネサンスのテンピエット、近世のセント、ポール大聖堂の順になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、シー、次に、エー、次に、ビー、次に、ディー、という内容でした。公式採点では、原本の3はこの設問の正答に含まれない。古代ローマのパンテオン、中世のル、トロネ修道院、ルネサンスのテンピエット、近世のセント、ポール大聖堂の順になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エーからディーの建築物の判断に使う条件を、問題の記述に当てはめましょう。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ→Ｃ→Ｄ→Ａ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Ｂ→Ｃ→Ａ→Ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ｃ→Ａ→Ｂ→Ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Ｃ→Ｂ→Ａ→Ｄ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.09",
+        "q3.10",
+        "q3.11",
+        "q3.12"
+      ],
+      "kind": "compare",
+      "title": "A~Dの建築物",
+      "rows": [
+        [
+          "4番",
+          "古代ローマのパンテオン、中世のル・トロネ修道院"
+        ],
+        [
+          "1番",
+          "公式採点では、原本の1はこの設問の正答に含まれない"
+        ],
+        [
+          "2番",
+          "公式採点では、原本の2はこの設問の正答に含まれない"
+        ],
+        [
+          "3番",
+          "公式採点では、原本の3はこの設問の正答に含まれない"
+        ]
+      ],
+      "caption": "A~Dの建築物の要点",
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "原文の表記",
+      "reading": "から"
+    },
+    {
+      "literal": "→",
+      "meaning": "原文の表記",
+      "reading": "次に"
+    }
+  ]
+}

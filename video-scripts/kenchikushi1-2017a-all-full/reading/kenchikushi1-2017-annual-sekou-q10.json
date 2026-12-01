@@ -1,0 +1,252 @@
+{
+  "question_id": "kenchikushi1-2017-annual-sekou-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2017-1st-gakka4_5.pdf#page=23",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/1k/1k-mondai/1k-2017-1st-gokakukijun.pdf#page=1",
+    "law_reference_date": "2017-01-01"
+  },
+  "original": {
+    "prompt": "表は、コンクリートの計画調合において使用する材料の絶対容積及び質量を記号で表したものである。この表の材料を使用したコンクリートに関する次の記述のうち、最も不適当なものはどれか。ただし、細骨材及び粗骨材は、表面乾燥飽水状態とする。\n\n絶対容積（L/m³）　水 A、セメント B、細骨材 C、粗骨材 D\n質量（kg/m³）　水 E、セメント F、細骨材 G、粗骨材 H",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "水セメント比（％）は、(E/F) × 100である。"
+      },
+      {
+        "label_official": "2",
+        "text": "細骨材率（％）は、G/(G＋H) × 100である。"
+      },
+      {
+        "label_official": "3",
+        "text": "空気量（％）は、{1,000－(A＋B＋C＋D)}/1,000 × 100である。"
+      },
+      {
+        "label_official": "4",
+        "text": "フレッシュコンクリートの単位容積質量（t/m³）は、(E＋F＋G＋H)/1,000である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この表の材料を使用したコンクリートについて、最も不適当ものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。この表の材料を使用したコンクリート。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、コンクリートの計画調合において使用する材料の絶対容積及び質量を記号で表したものである。この表の材料を使用したコンクリートに関する次の記述のうち、最も不適当なものはどれか。ただし、細骨材及び粗骨材は、表面乾燥飽水状態とする。絶対容積、エル、m3、水 エー、セメント ビー、細骨材 シー、粗骨材 ディー。質量、kg、m3、水 イー、セメント エフ、細骨材 ジー、粗骨材 エイチ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水セメント比、%、は、イー、エフ、掛ける 100である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。細骨材率、%、は、ジー、ジープラスエイチ、掛ける 100である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空気量、%、は、1000-、エープラスビープラスシープラスディー、1000 掛ける 100である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。フレッシュコンクリートの単位容積質量、t、m3、は、イープラスエフプラスジープラスエイチ、1000である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この表の材料を使用したコンクリートについて、最も不適当ものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。細骨材率、%、は、ジー、ジープラスエイチ、掛ける 100である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、細骨材率、%、は、ジー、ジープラスエイチ、掛ける 100である、という内容でした。絶対容積と質量の単位をそろえて、材料の密度、空気量、水とセメントの比を区別します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "絶対容積と質量の単位をそろえて、材料の密度、空気量、水とセメントの比を区別します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "水セメント比（％）は、(E/F) × 100である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "細骨材率（％）は、G/(G＋H) × 100である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "空気量（％）は、{1,000－(A＋B＋C＋D)}/1,000 × 100である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q10.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "フレッシュコンクリートの単位容積質量（t/m³）は、(E＋F＋G＋H)/1,000である",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q10.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.09"
+      ],
+      "kind": "compare",
+      "title": "この表の材料を使用したコンクリート",
+      "rows": [
+        [
+          "2番",
+          "絶対容積と質量の単位をそろえて、材料の密度、空気量"
+        ]
+      ],
+      "caption": "この表の材料を使用したコンクリートの要点",
+      "progressive": false
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "原文の表記",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "＋",
+      "meaning": "原文の表記",
+      "reading": "プラス"
+    },
+    {
+      "literal": "％",
+      "meaning": "原文の表記",
+      "reading": "パーセント"
+    }
+  ]
+}
