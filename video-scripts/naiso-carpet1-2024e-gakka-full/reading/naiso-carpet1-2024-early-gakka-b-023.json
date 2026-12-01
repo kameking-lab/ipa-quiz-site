@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。直張り工法において、歩行の頻度が激しい所は、袋張りとするとよいという選択肢です。",
+      "say": "正解はニ。歩行が多い場所を袋張りにする、が不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "歩行頻度が高い場所を袋張りとする点が不適切です。通行条件に見合う接着方法を選びます。",
+      "say": "ニは「歩行頻度が高い場所では袋張りにする」でした。袋張りでは面の全体を固定しません。人が繰り返し歩くとカーペットがずれたり波打ったりしやすく、通行が多い所には向きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。中敷きやピース敷きは置き敷き工法に含まれます。",
+      "say": "イは「中敷きやピース敷きは置き敷き」でした。これらは、必要な範囲にカーペットを置いて敷く方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。アンダーレイを使わず下地に直接張る直張り工法の説明は適切です。",
+      "say": "ロは「アンダーレイを使わないのが直張り」でした。アンダーレイは下に入れる敷物です。それを挟まず、下地に直接張ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。タイルカーペットを剝がしやすくするピールアップ工法の説明は適切です。",
+      "say": "ハは「タイルカーペットをはがしやすくするにはピールアップ」でした。交換時にめくれるようにする張り方です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歩行が多い場所では、カーペットが動きにくい接着方法を選びます。",
+      "say": "敷き方は、歩行の多さや、後ではがして交換する必要があるかで選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,16 +185,46 @@
       "verdict": "incorrect",
       "judgement_span": "直張りするタイルカーペットを容易に剝がすには、ピールアップ工法とするとよい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "直張り工法において、歩行の頻度が激しい所は、袋張りとするとよい。",
-      "error_span": "直張り工法において、歩行の頻度が激しい所は、袋張りとするとよい。",
+      "judgement_span": "歩行の頻度が激しい所は、袋張り",
+      "error_span": "歩行の頻度が激しい所は、袋張り",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "カーペットの敷き方",
+      "rows": [
+        [
+          "置き敷き",
+          "必要な範囲に置く"
+        ],
+        [
+          "直張り",
+          "下に別の敷物を挟まない"
+        ],
+        [
+          "ピールアップ",
+          "後ではがしやすい"
+        ],
+        [
+          "袋張り",
+          "歩行が多い所に向かない"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。事務所ビルの駐車場と、砂岩です。",
+      "say": "正解はロ。事務所ビルの駐車場に砂岩を選ぶ組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "駐車場では、車両の荷重や通行による摩耗に耐えられる床が必要です。駐車場に砂岩を組み合わせるのは、この設問では不適切です。",
+      "say": "ロは「駐車場に砂岩」でした。駐車場の床は、車の重みを支え、タイヤで繰り返しこすられます。この問題では、その条件に合う一般的な床材として砂岩を選びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。事務室の床にタイルカーペットを使用する組合せは適切です。",
+      "say": "イは「事務室にタイルカーペット」でした。小さなタイル単位で敷くので、傷んだ場所だけを取り替えやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。クッションフロアは水はねを拭き取りやすく、洗面所に使われます。",
+      "say": "ハは「洗面所にクッションフロア」でした。洗面所では水がはねます。表面の水を拭き取りやすい床材が向きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。リビングルームの床にフローリングを使用する組合せは適切です。",
+      "say": "ニは「リビングにフローリング」でした。板を並べる床は、住宅の居間に使われる一般的な仕上げです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "床仕上げ材は、歩行、車両の荷重、水濡れなど、その場所の使われ方に合わせます。",
+      "say": "車の重み、水はね、日常の使い方など、場所の条件を見て床材を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "verdict": "incorrect",
       "judgement_span": "事務所ビルの事務室 ― タイルカーペット",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -193,8 +193,38 @@
       "verdict": "incorrect",
       "judgement_span": "住宅のリビングルーム ― フローリング",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "場所と一般的な床仕上げ",
+      "rows": [
+        [
+          "駐車場",
+          "車の荷重やタイヤの摩耗を考慮"
+        ],
+        [
+          "事務室",
+          "交換しやすいタイルカーペット"
+        ],
+        [
+          "洗面所",
+          "水を拭き取りやすいクッションフロア"
+        ],
+        [
+          "居間",
+          "フローリング"
+        ]
+      ]
     }
   ]
 }

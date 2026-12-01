@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。シービー造と、木造です。",
+      "say": "正解はニ。シービー造を木造とする組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "シービー造はコンクリートブロック造を示します。木造と組み合わせるのは誤りです。",
+      "say": "ニは「シービー造は木造」でした。シービーはコンクリートブロックの略です。コンクリートのブロックを使う構造に対応します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エス造は鉄骨造に対応するので、この組合せは適切です。",
+      "say": "イは「エス造は鉄骨造」でした。エスは鋼を意味するスチールに由来し、鋼材で骨組を作ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。アールシー造は鉄筋コンクリート造に対応します。",
+      "say": "ロは「アールシー造は鉄筋コンクリート造」でした。コンクリートの中に鉄の棒を入れて補強します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。エスアールシー造は鉄骨鉄筋コンクリート造に対応します。",
+      "say": "ハは「エスアールシー造は鉄骨鉄筋コンクリート造」でした。鉄筋コンクリートに加え、内部の鉄骨も使って建物を支えます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シービー造は、コンクリートブロック造を表します。",
+      "say": "構造の略号は、鋼材、鉄筋、ブロックなど、使う部材と対応させて覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "S造 ― 鉄骨造",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "SRC造 ― 鉄骨鉄筋コンクリート造",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -230,6 +230,36 @@
       "literal": "SRC",
       "meaning": "原文の記号、型番、または略号",
       "reading": "エスアールシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "建築構造の略号",
+      "rows": [
+        [
+          "CB造",
+          "コンクリートブロック造"
+        ],
+        [
+          "S造",
+          "鉄骨造"
+        ],
+        [
+          "RC造",
+          "鉄筋コンクリート造"
+        ],
+        [
+          "SRC造",
+          "鉄骨鉄筋コンクリート造"
+        ]
+      ]
     }
   ]
 }

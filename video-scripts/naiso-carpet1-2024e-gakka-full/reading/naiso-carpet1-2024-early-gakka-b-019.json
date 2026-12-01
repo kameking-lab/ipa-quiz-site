@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ループパイルカッターです。",
+      "say": "正解はハ。継目を裁つのは、ループパイルカッターです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ウイルトンカーペットの接合部分の裁断には、一般にループパイルカッターを使用します。",
+      "say": "ハの「ループパイルカッター」が当てはまります。接合部分を裁断するのは、2枚の端を合わせるためです。この工具で、ウイルトンカーペットの継目に沿って端を切り整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。カーペットトリマーは、壁際などの端を裁つときに使います。",
+      "say": "イは「カーペットトリマー」でした。これは壁際などで、出過ぎた端を切りそろえるために使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。スターローラーは、接合部を押さえる工具で、カーペットを裁つ刃はありません。",
+      "say": "ロは「スターローラー」でした。継目を上から押さえてなじませる工具なので、端を裁つ作業には使いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "継ぎ目を裁つ工具と、壁際を裁つ工具は使い分けます。",
+      "say": "継目を切る工具、壁際を切る工具、継目を押さえる工具を使い分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "カーペットトリマー",
       "error_span": "カーペットトリマー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "スターローラー",
       "error_span": "スターローラー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -185,6 +185,31 @@
       "error_span": "ストリップカッター",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "カーペットの端を扱う工具",
+      "rows": [
+        [
+          "ループパイルカッター",
+          "継目の端を切る"
+        ],
+        [
+          "カーペットトリマー",
+          "壁際で余った端を切る"
+        ],
+        [
+          "スターローラー",
+          "継目を押さえる"
+        ]
+      ]
     }
   ]
 }
