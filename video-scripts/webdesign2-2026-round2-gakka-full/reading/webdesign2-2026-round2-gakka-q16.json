@@ -1,0 +1,251 @@
+{
+  "question_id": "webdesign2-2026-round2-gakka-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "次のHTML は、入力されたメールアドレスをサーバへ送信するフォームの一部である。entry.php において 送信された値を受け取るための記述として適切なものはどれか。以下より1 つ選択しなさい。\n\n```html\n<form method=\"post\" action=\"entry.php\">\n  <input type=\"text\" name=\"email\">\n  <input type=\"submit\" value=\"送信\">\n</form>\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "$_GET['email']"
+      },
+      {
+        "label_official": "2",
+        "text": "$_COOKIE['email']"
+      },
+      {
+        "label_official": "3",
+        "text": "$_POST['email']"
+      },
+      {
+        "label_official": "4",
+        "text": "$_SESSION['email']"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ポストで送信されたイーメールの値を受け取る記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。フォームの送信値。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "入力されたメールアドレスをサーバへ送信する、エイチティーエムエルのフォームの一部です。エントリー、ドット、ピーエイチピーにおいて、送信された値を受け取る記述として適切なものを一つ選んでください。コードはフォームの開始タグから始まります。メソッド属性の値はポスト、アクション属性の値はエントリー、ドット、ピーエイチピーです。一つめのインプット要素はタイプがテキスト、ネーム属性がイーメールです。二つめのインプット要素はタイプがサブミット、バリュー属性が送信です。フォームの終了タグで閉じます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ドル、アンダースコア、ゲット、角括弧、引用符の中はイーメール、角括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ドル、アンダースコア、クッキー、角括弧、引用符の中はイーメール、角括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ドル、アンダースコア、ポスト、角括弧、引用符の中はイーメール、角括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ドル、アンダースコア、セッション、角括弧、引用符の中はイーメール、角括弧閉じ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ポストで送信されたイーメールの値を受け取る記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ドル、アンダースコア、ポスト、角括弧、引用符の中はイーメール、角括弧閉じという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "フォームのメソッドはポストです。値は、ピーエイチピーがポストのフォームデータを格納する配列を、イーメールというキーで参照して取得します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ジー イー ティーで送られたクエリの値にアクセスする変数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "Cookieで送られた値にアクセスする変数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "セッションに保存した値を扱う変数です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "フォームが指定するメソッドと、受け取り側の変数を対応させます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "$_GET['email']",
+      "error_span": "$_GET['email']",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "$_COOKIE['email']",
+      "error_span": "$_COOKIE['email']",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "$_POST['email']",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "$_SESSION['email']",
+      "error_span": "$_SESSION['email']",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "<form>",
+      "meaning": "フォームの開始タグ",
+      "reading": "フォームの開始タグ"
+    },
+    {
+      "literal": "</form>",
+      "meaning": "フォームの終了タグ",
+      "reading": "フォームの終了タグ"
+    },
+    {
+      "literal": "=",
+      "meaning": "属性値を指定",
+      "reading": "属性の値は"
+    },
+    {
+      "literal": "$_",
+      "meaning": "PHPのスーパーグローバル変数名の先頭",
+      "reading": "ドル、アンダースコア"
+    },
+    {
+      "literal": "['email']",
+      "meaning": "キーを指定する角括弧と文字列",
+      "reading": "角括弧、引用符の中はイーメール、角括弧閉じ"
+    },
+    {
+      "literal": "GET",
+      "meaning": "英字または略称",
+      "reading": "ジー イー ティー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "フォームのメソッドはポストです",
+      "source": "https://html.spec.whatwg.org/multipage/"
+    }
+  ]
+}

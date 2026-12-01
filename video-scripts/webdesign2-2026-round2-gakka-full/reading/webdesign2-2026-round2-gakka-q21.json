@@ -1,0 +1,245 @@
+{
+  "question_id": "webdesign2-2026-round2-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf",
+    "answer_url": "https://www.webdesign.gr.jp/img/2026/09/R08-2-2_gakka_open.pdf"
+  },
+  "original": {
+    "prompt": "次のHTML 及びJavaScript のコードは、ボタンをクリックすると「こんにちは」という文字列を表示するウェブページの一部である。文中の空欄   A  に当てはまるものはどれか。最も適切なものを以下より1 つ選択しなさい。\n\n```html\n<button id=\"btn\">表示</button>\n<p id=\"msg\"></p>\n<script>\n  const btn = document.getElementById('btn');\n  btn. A ('click', function () {\n    document.getElementById('msg').textContent = 'こんにちは';\n  });\n</script>\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "attachEvent"
+      },
+      {
+        "label_official": "2",
+        "text": "addEventListener"
+      },
+      {
+        "label_official": "3",
+        "text": "addEvent"
+      },
+      {
+        "label_official": "4",
+        "text": "setEventHandler"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ボタンのクリック処理を登録する空欄エーに、最も適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。ボタンのイベント登録。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エイチティーエムエルとジャバスクリプトのコードは、ボタンをクリックすると、こんにちは、という文字列を表示するウェブページの一部です。空欄エーに当てはまる最も適切なものを一つ選んでください。ボタン要素のアイディーはビー ティー エヌ。中の文字は表示です。その後にアイディーがエムエスジーの空のピー要素があります。スクリプトの中で、コンストでビー ティー エヌを宣言し、ドキュメント、ドット、ゲットエレメントバイアイディー、丸括弧の引数の文字列がビー ティー エヌ、を代入します。次にビー ティー エヌ、ドット、空欄エーを呼び出します。第一引数は文字列のクリック。第二引数は引数なしの無名関数です。その関数では、ドキュメント、ドット、ゲットエレメントバイアイディーでエムエスジーを取得し、ドット、テキストコンテントに文字列のこんにちはを代入します。関数の本体を閉じ、メソッド呼び出しを閉じます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。アタッチイベント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アドイベントリスナー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アドイベント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。セットイベントハンドラー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ボタンのクリック処理を登録する空欄エーに、最も適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。アドイベントリスナーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "addEventListenerはイベント名と処理を受け取り、click時の処理を登録します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "attachEventは現在の標準ディー オー エムの登録方法ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "addEventという標準の要素メソッドではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "setEventHandlerという標準の要素メソッドではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "イベントを登録するときは、イベント名と呼び出したい関数を渡します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "attachEvent",
+      "error_span": "attachEvent",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "addEventListener",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "addEvent",
+      "error_span": "addEvent",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "setEventHandler",
+      "error_span": "setEventHandler",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": ".",
+      "meaning": "オブジェクトのメンバーにアクセス",
+      "reading": "ドット"
+    },
+    {
+      "literal": "()",
+      "meaning": "引数と関数呼出しの範囲",
+      "reading": "丸括弧"
+    },
+    {
+      "literal": "{}",
+      "meaning": "関数の本体の範囲",
+      "reading": "波括弧"
+    },
+    {
+      "literal": "=",
+      "meaning": "代入",
+      "reading": "代入"
+    },
+    {
+      "literal": "A",
+      "meaning": "記入対象のメソッド名",
+      "reading": "空欄エー"
+    },
+    {
+      "literal": "DOM",
+      "meaning": "英字または略称",
+      "reading": "ディー オー エム"
+    }
+  ]
+}
