@@ -1,0 +1,237 @@
+{
+  "question_id": "riyoshi-2026-first-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/03/53rhikki-1.pdf#page=7",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/03/53rhikki-1.pdf#page=7"
+  },
+  "original": {
+    "prompt": "2019年のわが国の人口と世帯に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "死亡数は、出生数より多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "65歳以上の高齢者数は、3000万人以下である。"
+      },
+      {
+        "label_official": "3",
+        "text": "平均世帯人員は、3人以下である。"
+      },
+      {
+        "label_official": "4",
+        "text": "65歳以上の高齢者のいる世帯の割合は、増加傾向である。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "2019年のわが国の人口と世帯に関する次の記述のうち、誤っているものはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。2019年のわが国の人口と世帯。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2019年のわが国の人口と世帯に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。死亡数は、出生数より多い。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。65歳以上の高齢者数は、3000万人以下である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平均世帯人員は、3人以下である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。65歳以上の高齢者のいる世帯の割合は、増加傾向である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2019年のわが国の人口と世帯に関する次の記述のうち、誤っているものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。65歳以上の高齢者数は、3000万人以下であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「65歳以上の高齢者数は、3000万人以下である」という内容でした。誤りです。2019年の65歳以上人口は約3600万人で、3000万人を超えています。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「死亡数は、出生数より多い」という内容でした。正しい記述です。2019年は死亡数が出生数を上回り、人口は自然減の状態でした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「平均世帯人員は、3人以下である」という内容でした。正しい記述です。平均世帯人員は約2.4人で、3人以下です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「65歳以上の高齢者のいる世帯の割合は、増加傾向である」という内容でした。正しい記述です。65歳以上の人がいる世帯の割合は、高齢化に伴い増加傾向にあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "死亡数は、出生数より多い。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "65歳以上の高齢者数は、3000万人以下である。",
+      "error_span": "65歳以上の高齢者数は、3000万人以下である。",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "平均世帯人員は、3人以下である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "65歳以上の高齢者のいる世帯の割合は、増加傾向である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "2019年のわが国の人口と世帯",
+      "rows": [
+        [
+          "選ぶ記述",
+          "65歳以上の高齢者数は、3000万人以下である"
+        ],
+        [
+          "判断の理由",
+          "誤りです"
+        ]
+      ]
+    }
+  ]
+}

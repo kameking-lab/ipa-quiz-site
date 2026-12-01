@@ -1,0 +1,229 @@
+{
+  "question_id": "riyoshi-2026-first-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/03/53rhikki-1.pdf#page=7",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/03/53rhikki-1.pdf#page=7"
+  },
+  "original": {
+    "prompt": "喫煙に関する次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "COPD(慢性閉塞性肺疾患)との因果関係は不明である。"
+      },
+      {
+        "label_official": "2",
+        "text": "妊婦の喫煙が、胎児の発育に影響することはない。"
+      },
+      {
+        "label_official": "3",
+        "text": "理容所は、健康増進法で原則屋内禁煙と定められている。"
+      },
+      {
+        "label_official": "4",
+        "text": "健康増進法に基づく受動喫煙防止に関する規定に違反しても、罰則が科されることはない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "喫煙に関する次の記述のうち、正しいものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。喫煙。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "喫煙に関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。COPD、慢性閉塞性肺疾患、との因果関係は不明である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。妊婦の喫煙が、胎児の発育に影響することはない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。理容所は、健康増進法で原則屋内禁煙と定められている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。健康増進法に基づく受動喫煙防止に関する規定に違反しても、罰則が科されることはない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "喫煙に関する次の記述のうち、正しいものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。理容所は、健康増進法で原則屋内禁煙と定められているです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「理容所は、健康増進法で原則屋内禁煙と定められている」という内容でした。正しい記述です。理容所は健康増進法で原則屋内禁煙とされる施設に当たります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「COPD、慢性閉塞性肺疾患、との因果関係は不明である」という内容でした。誤りです。喫煙はCOPDの最大の危険因子であり、因果関係は明らかです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「妊婦の喫煙が、胎児の発育に影響することはない」という内容でした。誤りです。妊婦の喫煙は、低出生体重や早産など、胎児の発育に悪影響を及ぼします。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「健康増進法に基づく受動喫煙防止に関する規定に違反しても、罰則が科されることはない」という内容でした。誤りです。受動喫煙防止の規定に違反した場合、勧告や命令、過料などの罰則の対象になることがあります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正しい記述です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "COPD(慢性閉塞性肺疾患)との因果関係は不明である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "妊婦の喫煙が、胎児の発育に影響することはない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "理容所は、健康増進法で原則屋内禁煙と定められている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "健康増進法に基づく受動喫煙防止に関する規定に違反しても、罰則が科されることはない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "喫煙",
+      "rows": [
+        [
+          "選ぶ記述",
+          "理容所は、健康増進法で原則屋内禁煙と定められている"
+        ],
+        [
+          "判断の理由",
+          "正しい記述です"
+        ]
+      ]
+    }
+  ]
+}
