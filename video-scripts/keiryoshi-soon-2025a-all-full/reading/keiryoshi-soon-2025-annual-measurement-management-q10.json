@@ -151,7 +151,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エフ添字イーイコールエヌマイナス1です。",
+      "say": "正解は3番。誤差の自由度は、エー掛ける、エヌ引く1です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "各水準にエヌ個あるので誤差自由度はエー、かっこ開く、エヌマイナス1、かっこ閉じる、であり、エヌマイナス1ではありません。",
+      "say": "誤差の自由度をエヌ引く1とした式です。条件の数をエー、各条件にある測定値の数をエヌとします。各条件では平均を決めるため、自由に動ける値はエヌ引く1個です。それがエー組あるので、エー組分を足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、一元配置では全変動が因子変動と誤差変動に分解される。",
+      "say": "全体の平方和を、条件間のばらつきと誤差のばらつきに分ける式です。この2つを足すと全体になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エー水準の因子自由度はエーマイナス1となります。",
+      "say": "因子の自由度を条件数エー引く1とする式です。条件の平均全体で、1つ分が全平均に使われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、因子の平均平方は因子平方和をその自由度で割った値です。",
+      "say": "因子の平均平方は、因子の平方和を因子の自由度で割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、誤差の平均平方は誤差平方和をその自由度で割った値です。",
+      "say": "誤差の平均平方は、誤差の平方和を誤差の自由度で割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "summary-16",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "各水準にエヌ個あるので誤差自由度はエー、かっこ開く、エヌマイナス1、かっこ閉じる、であり、エヌマイナス1ではありません。",
+      "say": "全体、条件の間、条件の中で、自由度を別々に数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -369,6 +369,42 @@
       "literal": "(エヌ−1)",
       "meaning": "式の括弧の範囲",
       "reading": "、かっこ開く、エヌ−1、かっこ閉じる、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "分散分析で自由度を数える",
+      "rows": [
+        [
+          "全測定の自由度",
+          "an − 1"
+        ],
+        [
+          "因子の自由度",
+          "a − 1"
+        ],
+        [
+          "誤差の自由度",
+          "(an − 1) − (a − 1) ＝ a(n − 1)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "条件数",
+          "a（2以上）"
+        ],
+        [
+          "各条件の繰返し",
+          "n（2以上）"
+        ],
+        [
+          "全測定数",
+          "an"
+        ]
+      ]
     }
   ]
 }

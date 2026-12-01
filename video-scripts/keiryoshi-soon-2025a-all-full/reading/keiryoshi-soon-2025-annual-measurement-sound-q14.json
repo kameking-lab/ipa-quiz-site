@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。70デシベルです。",
+      "say": "正解は5番。上端に当たる値は、約70デシベルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "90パーセントレンジ上端は超過5パーセント点エル添字五。低い側からの累積百分率では95パーセント点を読み、約70デシベルとなります。",
+      "say": "上端は、大きいほうから5パーセントの時間だけ超える値です。グラフは、小さいほうから数えた割合を表示しています。100から5を引いた95パーセントの高さで曲線に当て、横の軸を読むと約70です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、55デシベルは累積約5パーセントに対応し、上端ではありません。",
+      "say": "55デシベルです。大きい側の上端なので、グラフの低い騒音レベルを選びません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、下側の累積値を読んだ値です。",
+      "say": "56デシベルです。下側の値に近く、累積95パーセントの読みに届きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、59デシベル付近は中央値に近い。",
+      "say": "59デシベルです。必要な割合は中央付近ではなく、低い側から95パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、67デシベル付近は累積約90パーセントであり、必要な95パーセント点ではありません。",
+      "say": "67デシベルです。95パーセントの高さから曲線を読むと、もう少し右の約70です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "九十パーセントレンジの上端は、低い側から数えると累積九十五パーセントです。",
+      "say": "上から5パーセントを、小さいほうからの累積95パーセントへ置き換えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -327,6 +327,38 @@
       "literal": "L",
       "meaning": "英字の記号または略号",
       "reading": "エル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "90%レンジの上端を読む",
+      "rows": [
+        [
+          "超える時間",
+          "上側5%"
+        ],
+        [
+          "累積百分率",
+          "100% − 5% ＝ 95%"
+        ],
+        [
+          "横軸を読む",
+          "約70 dB"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "中央の範囲",
+          "90%"
+        ],
+        [
+          "上側の外",
+          "5%"
+        ]
+      ]
     }
   ]
 }

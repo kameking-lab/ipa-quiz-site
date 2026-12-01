@@ -137,7 +137,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。校正に使用する標準の数エヌの大きさにかかわらず、求められるエー、ビーの値は常に同じになる、という選択肢です。",
+      "say": "正解は5番。校正で使う標準の数が違えば、求めた定数は変わり得ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "測定誤差や使用する標準の数、範囲により推定したエー、ビーは変わり得る。常に同じにはならない。",
+      "say": "標準の数に関係なく、定数エーとビーがいつも同じになるという文です。式は、表示値がエー足すビー掛ける真値です。エーは切片、ビーは傾きです。測った点にはずれがあるので、使う点や範囲が変わると、当てはめる直線も変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、指示値の関係を逆に解くと推定値は、かっこ開く、ワイ添字零マイナスエー、かっこ閉じる、割るビーとなります。",
+      "say": "表示からエーを引いてビーで割る式です。元の式を真値について解いた形で、推定に使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、標準値と推定値の不一致が大きければ、校正関係を見直す。",
+      "say": "標準の値と、校正式が出した値の差が大きければ、校正し直す判断ができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、複数の標準値と指示値の対応から切片エーと傾きビーを推定できます。",
+      "say": "異なる標準とそれぞれの表示値を組にして、新しい切片と傾きを求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ゼロ点でエーを求め、別の1点との傾きからビーを求められる。",
+      "say": "標準が1つでもゼロ点も読めれば、異なる2点を使って切片と傾きを求められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "常に同じにはならない。",
+      "say": "校正の直線は、標準の値と機器の読みを組にして求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -366,6 +366,28 @@
       "literal": "...",
       "meaning": "添字付きの並びの省略",
       "reading": "と続き、最後が"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "直線の校正式の使い方",
+      "rows": [
+        [
+          "比較する",
+          "既知の標準Mと表示yを記録"
+        ],
+        [
+          "当てはめる",
+          "y ＝ a ＋ bM"
+        ],
+        [
+          "測定結果に直す",
+          "Mの推定値 ＝ (y − a) / b"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

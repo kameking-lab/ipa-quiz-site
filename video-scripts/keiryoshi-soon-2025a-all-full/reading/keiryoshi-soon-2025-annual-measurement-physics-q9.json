@@ -139,7 +139,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。20ニュートンです。",
+      "say": "正解は4番。逆向きの力は20ニュートンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "減速開始時は12メートル毎秒。3秒で停止するので加速度の大きさは4メートル毎秒毎秒、力は5かける4イコール20ニュートン。",
+      "say": "質量は5キログラムです。秒速10メートルに達しても、毎秒毎秒1メートルの加速を2秒続けます。逆向きの力をかける時点では秒速12メートルです。3秒で止まるので、減速の大きさは毎秒毎秒4メートルです。5に4を掛けて力を出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、5ニュートンは加速中の力です。",
+      "say": "5ニュートンです。これは質量5に初めの加速度1を掛けた、加速側の力です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、逆向きの加速度は4メートル毎秒毎秒なので10ニュートンではありません。",
+      "say": "10ニュートンです。加速度を2にしてしまうと、12の速さから3秒で止まりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、減速開始速度を10メートル毎秒とせず2秒間の加速を加える。",
+      "say": "15ニュートンです。停止までの3秒は加速度ではなく、速さの変化を割る数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、停止条件からは20ニュートンとなります。",
+      "say": "25ニュートンです。逆向きの加速度は5ではなく、12を3で割った4です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "3秒で停止するので加速度の大きさは4メートル毎秒毎秒、力は5かける4イコール20ニュートン。",
+      "say": "力を変えた瞬間の速さから、後半の減速を計算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -285,6 +285,42 @@
       "literal": "×",
       "meaning": "演算・比較または範囲",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "逆向きの力を3段階で求める",
+      "rows": [
+        [
+          "反転時の速さ",
+          "10 ＋ 1 × 2 ＝ 12 m/s"
+        ],
+        [
+          "減速の大きさ",
+          "12 ÷ 3 ＝ 4 m/s²"
+        ],
+        [
+          "必要な力",
+          "5 × 4 ＝ 20 N"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "質量",
+          "5 kg"
+        ],
+        [
+          "前半",
+          "10 m/sから1 m/s²で2秒加速"
+        ],
+        [
+          "後半",
+          "3秒で停止"
+        ]
+      ]
     }
   ]
 }

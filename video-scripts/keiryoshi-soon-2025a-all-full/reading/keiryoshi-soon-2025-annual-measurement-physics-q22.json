@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1ボルトから指数関数的に0ボルトへ減少する波形です。",
+      "say": "正解は3番。抵抗の電圧は1ボルトから始まり、指数関数的にゼロへ近づきます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アールシーイコール1マイクロ秒で、抵抗電圧は指数関数、マイナスティー割る、1マイクロ秒、ブイと減衰する。",
+      "say": "抵抗は1キロオーム、キャパシタは1ナノファラドで、電源は1ボルトです。つないだ直後は、電荷がないためキャパシタの電圧はゼロです。抵抗に1ボルトがかかります。キャパシタに電荷がたまるにつれて、流れる電流と抵抗の電圧が落ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、充電が進むと抵抗の電流、電圧は減少する。",
+      "say": "1ボルトのままの波形です。キャパシタが充電されると、抵抗にかかる分は減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、一定傾斜でなく指数関数で減少する。",
+      "say": "1マイクロ秒で直線的にゼロとなる波形です。その時間は低下の目安で、そこでゼロにはなりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、これはコンデンサ電圧の立上りに対応する。",
+      "say": "ゼロから1ボルトへ曲線で増える波形です。これはキャパシタ側で、抵抗側は逆に減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、投入直後には1ボルトが抵抗にかかるため常時0ではありません。",
+      "say": "ゼロでずっと一定です。充電が終わればゼロに近づきますが、最初は電源の1ボルトがかかります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "アールシーイコール1マイクロ秒で、抵抗電圧は指数関数、マイナスティー割る、1マイクロ秒、ブイと減衰する。",
+      "say": "抵抗電圧は初めが最大です。1マイクロ秒で約37パーセントに下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -357,6 +357,50 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "充電時の抵抗の電圧",
+      "rows": [
+        [
+          "初め",
+          "1 V"
+        ],
+        [
+          "時定数",
+          "1 kΩ × 1 nF ＝ 1 μs"
+        ],
+        [
+          "途中",
+          "1 V × exp(−t/(1 μs))"
+        ],
+        [
+          "十分後",
+          "0 Vに近づく"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電源",
+          "1 V"
+        ],
+        [
+          "抵抗",
+          "1 kΩ"
+        ],
+        [
+          "容量",
+          "1 nF"
+        ],
+        [
+          "最初の電荷",
+          "0"
+        ]
+      ]
     }
   ]
 }

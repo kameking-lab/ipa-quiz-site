@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。8秒です。",
+      "say": "正解は4番。周期は8秒です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "図では波長4メートル、6秒間の正方向移動3メートル。速さ0点5メートル毎秒なので周期は8秒。",
+      "say": "波の山から次の山までが4メートルです。正の方向に動く山は6秒で3メートル進みます。速さは毎秒0.5メートルです。周期は山が波長ひとつ分進む時間なので、4を0.5で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、6秒で1波長未満しか移動しない条件に反する。",
+      "say": "2秒です。毎秒0.5メートルなら2秒では1メートルしか動きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、6秒で1周期以上進むため条件に反する。",
+      "say": "4秒です。波長の4は距離で、秒にするには速さで割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -203,7 +203,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、波形は6秒でちょうど1波長は進んでいない。",
+      "say": "6秒です。その間に進んだのは3メートルで、波長の4メートルに届きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、図の波長と移動量から求める周期8秒と合わない。",
+      "say": "10秒です。その時間では5メートル進み、波長を超えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同じ位相の山の間隔で波長を、二つの時刻の山のずれで移動距離を求めます。",
+      "say": "波が一波長進む時間が一周期です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -330,6 +330,38 @@
       "literal": ".",
       "meaning": "小数点",
       "reading": "点"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "波の周期を求める",
+      "rows": [
+        [
+          "図から読む",
+          "波長4 m、6秒で正方向へ3 m"
+        ],
+        [
+          "波の速さ",
+          "3 ÷ 6 ＝ 0.5 m/s"
+        ],
+        [
+          "周期",
+          "4 ÷ 0.5 ＝ 8秒"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "波長",
+          "4 m"
+        ],
+        [
+          "波の移動",
+          "6秒で3 m"
+        ]
+      ]
     }
   ]
 }

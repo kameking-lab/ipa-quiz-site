@@ -131,7 +131,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。10キログラムです。",
+      "say": "正解は2番。装置の質量は、約10キログラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アールの二乗イコールエムオメガの二乗割るケーイコール3よりエムイコール3ケー割る、かっこ開く、2パイエフ、かっこ閉じる、の二乗ほぼイコール9点88キログラム。10キログラムが最も近い。",
+      "say": "振動は100ヘルツ、ばね定数は130万ニュートン毎メートルで、伝達率は2分の1です。ばねだけで支えるモデルでは、振動数の比を2乗して1を引くと、伝達率の逆数に当たります。だから比の2乗は3です。質量は、ばね定数の3倍を2パイ掛ける100の2乗で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、無減衰近似の振動伝達率1割る絶対値、1マイナスアールの二乗、絶対値終わりイコール1割る2からアールの二乗イコール3が必要です。",
+      "say": "4.2キログラムです。この質量では固有振動数との比が小さく、伝達率が2分の1になりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アールの二乗イコール3の条件と合わない。",
+      "say": "26キログラムです。比の2乗が3になる条件に対して、質量が大きすぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、周波数100ヘルツを角周波数2パイエフへ変換する必要がある。",
+      "say": "420キログラムです。100ヘルツをそのまま代入せず、2パイを掛けた角振動数を使って計算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、周波数の単位と角周波数を反映すると約10キログラムとなります。",
+      "say": "1000キログラムです。指定のばねと100ヘルツで伝達率を満たすのは約10キログラムです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "10キログラムが最も近い。",
+      "say": "伝達率から振動数の比を出し、ばねの硬さと質量の関係へ戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -347,6 +347,42 @@
       "literal": "|",
       "meaning": "絶対値",
       "reading": "絶対値、1 マイナス アールの二乗、絶対値終わり"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "振動伝達率から質量を求める",
+      "rows": [
+        [
+          "振動数の比r",
+          "1/(r² − 1) ＝ 1/2"
+        ],
+        [
+          "比の2乗",
+          "r² ＝ 3"
+        ],
+        [
+          "質量",
+          "m ＝ 3k/(2πf)² ≈ 9.88 kg"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "振動数",
+          "100 Hz"
+        ],
+        [
+          "ばね定数",
+          "1.3 × 10⁶ N/m"
+        ],
+        [
+          "伝達率",
+          "1/2"
+        ]
+      ]
     }
   ]
 }

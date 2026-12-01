@@ -139,7 +139,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。単発騒音暴露レベルエル添字イーエーは、現象時間が限られている単発性の騒音のエネルギー的な平均値を評価するための量である、という選択肢です。",
+      "say": "正解は3番。単発の騒音暴露レベルは、1回の音のエネルギーの総量を表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "単発騒音暴露レベルはエネルギーの総量を基準時間1秒に規準化する。現象時間での平均値ではありません。",
+      "say": "1回の騒音を、その続いた時間で平均するとする文です。たとえば飛行機が通る間の音を、始めから終わりまで足します。その総量を、基準の1秒で表せるレベルに換算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、最大騒音レベルはエフ特性で測定する最大値です。",
+      "say": "最大騒音レベルは、時間重み付けエフで追った騒音の、最も高い値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、超過時間率エヌパーセントに対応する値という定義です。",
+      "say": "時間率騒音レベルは、対象時間の指定割合だけ超えていた境目の値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、等価騒音レベルは対象時間でのエネルギー平均です。",
+      "say": "等価騒音レベルは、変わる騒音を対象時間でエネルギーとして平均した値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、時間帯に応じた補正によって一日の騒音を評価する。",
+      "say": "時間帯補正等価騒音レベルは、昼・夕方・夜の影響を重み付けして1日分を評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "現象時間での平均値ではありません。",
+      "say": "単発の総量を1秒に換算する値と、ある時間でエネルギーを平均する値を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -351,6 +351,31 @@
       "literal": "%",
       "meaning": "書式または区切り",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "時間変化する騒音の指標",
+      "rows": [
+        [
+          "最大騒音レベル",
+          "いちばん高い値"
+        ],
+        [
+          "時間率騒音レベル",
+          "指定の時間割合だけ超えた境目"
+        ],
+        [
+          "単発騒音暴露レベル",
+          "事象全体を1秒に換算"
+        ],
+        [
+          "等価騒音レベル",
+          "対象時間でエネルギー平均"
+        ]
+      ]
     }
   ]
 }
