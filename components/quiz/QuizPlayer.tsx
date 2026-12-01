@@ -126,7 +126,7 @@ function ScoredQuizPlayer({
   // Keep the synchronous submission guard across visits, including events from
   // the same render. Navigation itself never creates another learning attempt.
   const finalizedAttempts = React.useRef(new Map<string, { correct: boolean; reviewed: boolean }>());
-  const { recordAnswer: recordActivityAnswer, recordExplanation, endRef: explanationEndRef } = useQuestionActivity(question, revealed);
+  const { recordAnswer: recordActivityAnswer, recordExplanation, endRef: explanationEndRef } = useQuestionActivity(question, revealed, true);
   const { moment, recordMoment } = useAnswerStudyMoment();
   const [preparedExplanationId, setPreparedExplanationId] = React.useState<string | null>(null);
   const [completed, setCompleted] = React.useState(false);

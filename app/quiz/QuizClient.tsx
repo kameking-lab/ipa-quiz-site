@@ -71,6 +71,7 @@ export function QuizClient({
   const [accessError, setAccessError] = React.useState<string | null>(null);
   const accountStatus = useAccountStatus(!!accessError);
   const [access, setAccess] = React.useState<PracticeAccess | null>(null);
+  const latestAccess = React.useRef<PracticeAccess | null>(null);
   const [invalidQuestionId, setInvalidQuestionId] = React.useState(false);
   const [retryCount, setRetryCount] = React.useState(0);
   const requiresGrant = nativeClient() || billingGateEnabled;
@@ -110,12 +111,13 @@ export function QuizClient({
   const cache = React.useRef<Map<string, Question>>(new Map());
   const grants = React.useRef(new Map<string, PracticeAccess | null>());
   const initializedPool = React.useRef<string | null>(null);
+  const sessionSignature = JSON.stringify([mode, wrongOnly, poolIds, initialQuestionId, mockResultId, fixedBatch]);
 
   // Derive session pool once on mount (needs localStorage for history modes).
   React.useEffect(() => {
 
     const url = new URL(window.location.href);
-    const signature = JSON.stringify([mode, wrongOnly, poolIds, initialQuestionId, mockResultId, fixedBatch]);
+    const signature = sessionSignature;
     if (initializedPool.current === signature) return;
     initializedPool.current = signature;
     const currentId = initialQuestionId ?? url.searchParams.get("question");
@@ -133,6 +135,7 @@ export function QuizClient({
       setLoadError(false);
       cache.current.clear();
       grants.current.clear();
+      latestAccess.current = null;
       return;
     }
     url.searchParams.delete("question");
@@ -173,8 +176,9 @@ export function QuizClient({
     setLoadError(false);
     cache.current.clear();
     grants.current.clear();
+    latestAccess.current = null;
     startSession(mode);
-  }, [poolIds, mode, categoryById, wrongOnly, initialQuestionId, mockResultId, fixedBatch]);
+  }, [poolIds, mode, categoryById, wrongOnly, initialQuestionId, mockResultId, fixedBatch, sessionSignature]);
 
   React.useEffect(() => {
     if (fixedBatch || !sessionIds?.length) return;
@@ -203,7 +207,7 @@ export function QuizClient({
       if (cache.current.has(id) && (!setActive || !requiresGrant || grants.current.has(id))) {
         if (setActive && !controller.signal.aborted) {
           setCurrent(cache.current.get(id)!);
-          setAccess(grants.current.get(id) ?? null);
+          setAccess(latestAccess.current ?? grants.current.get(id) ?? null);
           setAccessError(null);
         }
         return;
@@ -213,6 +217,7 @@ export function QuizClient({
         if (controller.signal.aborted) return;
         if (setActive && result.access?.feedbackBonus?.newlyUsed) posthogCapture("practice_feedback_bonus_used", { remaining: result.access.feedbackBonus.remaining });
         cache.current.set(id, result.question);
+        if (setActive) latestAccess.current = result.access;
         if (setActive && requiresGrant) grants.current.set(id, result.access);
         if (setActive) {
           // Keep the order of choices if the question is already on screen.
@@ -223,7 +228,8 @@ export function QuizClient({
         if (setActive && !controller.signal.aborted) {
           setCurrent(null);
           setLoadError(true);
-          setAccess(error instanceof PracticeRequestError ? error.access : null);
+          latestAccess.current = error instanceof PracticeRequestError ? error.access : null;
+          setAccess(latestAccess.current);
           setAccessError(error instanceof Error ? error.message : null);
         }
       }
@@ -253,7 +259,7 @@ export function QuizClient({
     transitionHost.current?.scrollIntoView({ block: "start", behavior: "instant" });
     const nextId = sessionIds[targetIndex];
     setCurrent(!requiresGrant || grants.current.has(nextId) ? cache.current.get(nextId) ?? null : null);
-    setAccess(grants.current.get(nextId) ?? null);
+    setAccess(latestAccess.current ?? grants.current.get(nextId) ?? null);
     setAccessError(null);
     setLoadError(false);
     setIndex(targetIndex);
@@ -319,6 +325,7 @@ export function QuizClient({
     <div hidden={loadError} ref={loadError ? undefined : transitionHost} tabIndex={-1} aria-label={`${index + 1}問目 / ${sessionIds.length}問`} className="min-h-[100dvh] scroll-mt-24 outline-none">
       {access?.feedbackBonus && <p role="status" className="mx-auto max-w-4xl px-4 py-3 text-sm">意見による追加10問を利用中です。追加枠は残り{access.feedbackBonus.remaining}問です。</p>}
       <QuizPlayer
+      key={sessionSignature}
       quiet
       managesPracticeGrant
       answerPending={requiresGrant && !access}
