@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。10です。",
+      "say": "正解は5番。等電位接地がない医用室では、接地極の抵抗は10オーム以下です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ジェーアイエスティー1022、病院電気設備の安全基準、では、医用接地方式の接地極の接地抵抗は、等電位接地が施されていない場合に10オーム以下と規定されている。したがって、正解は選択肢5、10、である。",
+      "say": "10オームです。接地極は、設備を電気的に大地につなぐための部分です。等電位接地は、同時に触れられる金属などの電位差を小さくする仕組みです。この仕組みがない条件での接地極は、規格で10オーム以下と定めます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -150,7 +150,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ジェーアイエスティー1022、病院電気設備の安全基準、では、医用接地方式の接地極の接地抵抗は、等電位接地が施されていない場合に10オーム以下と規定されている。",
+      "say": "接地極と、機器の中の保護接地回路は別です。設問の数値は大地とつなぐ接地極の基準です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.1",
       "error_span": "0.1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.5",
       "error_span": "0.5",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0",
       "error_span": "1.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.0",
       "error_span": "5.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -230,6 +230,24 @@
     {
       "claim": "JIS T 1022（病院電気設備の安全基準）では、医用接地方式の接地極の接地抵抗は、等電位接地が施されていない場合に10 Ω以下と規定されている。したがって、正解は選択肢5（10）である。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "医用室の接地極の抵抗",
+      "caption": "試験が指定するJIS T 1022の条件",
+      "rows": [
+        [
+          "条件",
+          "等電位接地を施していない"
+        ],
+        [
+          "接地抵抗の上限",
+          "10 Ω"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

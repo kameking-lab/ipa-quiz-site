@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。リピータ仮想回線によるネットワークの分離です。",
+      "say": "正解は1番。リピータは弱くなった信号を送り直す装置です。ネットワークを分ける働きではありません。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "リピータは、減衰した信号を増幅、整形して再送し、伝送距離を延長する装置です、オーエスアイ参照モデルの物理層。ネットワークの分離をする装置ではありません。仮想回線、ブイエルエーエヌ等、によるネットワークの分離は、レイヤ2スイッチなどの機能です。したがって選択肢1が誤りです。",
+      "say": "「リピータは仮想回線でネットワークを分離する」が誤りです。リピータは弱くなった信号を整えて送り直します。長い距離でも信号が届くようにする装置で、ネットワークを分ける機器ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。光回線終端装置、オーエヌユー、は、光ファイバの光信号と機器側の電気信号を相互に変換します。",
+      "say": "2番の光回線終端装置は、光ファイバの信号と機器の電気信号を互いに変えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アクセスポイントは、無線端末を有線ネットワークなどに接続する装置です。",
+      "say": "3番のアクセスポイントは、無線で通信する端末をネットワークにつなぎます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ルータはアイピーアドレスに基づき、異なるネットワーク間でパケットを中継します。",
+      "say": "4番のルータは、別々のネットワークの間で、通信をどこに送るかを決めます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ゲートウェイは、プロトコル体系の異なるネットワーク間で通信プロトコルを変換して接続します。",
+      "say": "5番のゲートウェイは、必要に応じて通信の約束事であるプロトコルを変え、異なる仕組みをつなぎます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "リピータは、減衰した信号を増幅、整形して再送し、伝送距離を延長する装置です、オーエスアイ参照モデルの物理層。",
+      "say": "装置の役割は、信号を送り直すのか、別の回線や通信方式につなぐのかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "光回線終端装置 光信号と電気信号の相互変換",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "ゲートウェイ 通信プロトコル変換",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -287,6 +287,32 @@
     {
       "claim": "リピータは、減衰した信号を増幅・整形して再送し、伝送距離を延長する装置です（OSI参照モデルの物理層）。ネットワークの分離をする装置ではありません。仮想回線（VLAN等）によるネットワークの分離は、レイヤ2スイッチなどの機能です。したがって選択肢1が誤りです。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "通信装置の主な役割",
+      "caption": "変換、中継、信号の再送を分ける",
+      "rows": [
+        [
+          "リピータ",
+          "信号を整えて送り直す"
+        ],
+        [
+          "光回線終端装置",
+          "光信号と電気信号を変換"
+        ],
+        [
+          "ルータ",
+          "異なるネットワークの間で中継"
+        ],
+        [
+          "ゲートウェイ",
+          "通信方式などの違いをつなぐ"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

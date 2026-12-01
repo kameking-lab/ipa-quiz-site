@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エイチエル7です。",
+      "say": "正解は2番。患者の情報や検査の依頼を共通の形で渡す規格は、エイチエル7です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エイチエル7、エイチイーエーエルティーエイチエルイーブイイーエルエスイーブイイーエヌ、は、患者情報、オーダ、検査依頼、検査結果など、医療情報システム間で文字情報をやり取りするための標準規格である。問題文の患者情報や検査依頼などの医療情報交換に当てはまるのでエイチエル7が正解。",
+      "say": "エイチエル7です。病院で使う複数の情報システムが、患者の情報や検査依頼などをやり取りする規格です。データの表し方や送るときの約束を共通にします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エイチアイエス、病院情報システム、は規格ではなく、病院業務全体を支える情報システムの名称である。",
+      "say": "1番のエイチアイエスは病院の情報システムそのものを指します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アイイーシーは国際電気標準会議の略称で、電気、電子分野の国際規格を策定する組織である。医療情報交換の規格そのものではない。",
+      "say": "3番のアイイーシーは、電気などに関する国際規格を定める機関です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ピーエーシーエスは医用画像保存通信システムで、画像の保管、閲覧のシステム名である。情報交換の規格ではない。",
+      "say": "4番のパックスは、医療の画像を保管し、別の機器から見られるようにする仕組みです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -196,7 +196,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディーアイシーオーエムは医用画像とその付帯情報の保存、通信の標準規格である。主な対象は画像であり、患者情報や検査依頼の交換を代表する規格はエイチエル7である。",
+      "say": "5番のダイコムも医療情報の規格ですが、主に画像と付随する情報を扱います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -208,7 +208,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エイチエル7、エイチイーエーエルティーエイチエルイーブイイーエルエスイーブイイーエヌ、は、患者情報、オーダ、検査依頼、検査結果など、医療情報システム間で文字情報をやり取りするための標準規格である。",
+      "say": "情報を交換するための規格と、病院の情報や画像を管理するシステムを分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "HIS",
       "error_span": "HIS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "IEC",
       "error_span": "IEC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "PACS",
       "error_span": "PACS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "DICOM",
       "error_span": "DICOM",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -307,6 +307,28 @@
       "literal": "Seven",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エスイーブイイーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "医療情報を扱う規格とシステム",
+      "caption": "交換する内容と管理する仕組みを区別",
+      "rows": [
+        [
+          "HL7",
+          "患者情報・検査依頼などの交換規格"
+        ],
+        [
+          "DICOM",
+          "医療画像と付随する情報を扱う規格"
+        ],
+        [
+          "PACS",
+          "画像の保存・配信システム"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

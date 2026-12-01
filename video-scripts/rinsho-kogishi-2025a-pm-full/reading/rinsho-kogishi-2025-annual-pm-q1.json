@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。多職種間の情報共有です。",
+      "say": "正解は1番。職種を越えて情報を共有することは、事故を防ぐ側の働きです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "多職種間の情報共有は、医療事故を防ぐための対策、チーム医療、コミュニケーションの確保、です。事故の発生要因ではありません。一方、中断、疲労、交替、複雑さはヒューマンエラーを誘発する要因です。",
+      "say": "多職種間の情報共有です。医療では、医師、看護師、臨床工学技士などが分担します。互いに経過や指示を伝えて確認すると、見落としや思い込みによる事故を防ぎやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。誤りです。診療行為が中断されると、手順の抜けや確認漏れが起こりやすくなり、事故要因になります。",
+      "say": "2番の診療の中断では、終えた作業と残った作業を取り違えることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。誤りです。疲労やストレスは注意力や判断力を低下させ、事故要因になります。",
+      "say": "3番の疲労やストレスは、集中力や確認する力を下げることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。誤りです。担当者が交替すると、引き継ぎの不備から情報が欠落しやすく、事故要因になります。",
+      "say": "4番の担当者の交替では、引き継ぎが足りないと情報を失うおそれがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。誤りです。作業が複雑だと手順の誤りが起こりやすく、事故要因になります。",
+      "say": "5番の複雑な作業では、手順が増え、順序の取り違えや確認漏れが起きやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "多職種間の情報共有は、医療事故を防ぐための対策、チーム医療、コミュニケーションの確保、です。",
+      "say": "人の交替や中断で情報が抜けないよう、チームで患者の情報や指示を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "多職種間の情報共有",
-      "error_span": "多職種間の情報共有",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "診療行為の中断",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -238,7 +238,7 @@
       "verdict": "incorrect",
       "judgement_span": "担当者の交替",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -252,6 +252,24 @@
       "covered_by": [
         "reason-14"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "医療事故を起こしやすくする条件と対策",
+      "caption": "何が情報の抜けを生むかを考える",
+      "rows": [
+        [
+          "事故につながり得る条件",
+          "中断・疲労・交替・作業の複雑さ"
+        ],
+        [
+          "防止につながる対策",
+          "多職種で情報を共有する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

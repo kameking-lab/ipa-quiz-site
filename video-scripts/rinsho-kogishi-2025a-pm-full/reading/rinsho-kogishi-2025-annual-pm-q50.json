@@ -150,7 +150,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビーかけるエスかけるオメガかける、オメガかけるティーのコサインです。",
+      "say": "正解は4番。磁束は正弦で変化し、その時間当たりの変化を取ると、角速度が掛かった余弦になります。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "時刻ゼロにはコイル面が磁束に平行なので、コイルを貫く磁束はゼロです。磁束はビーかけるエスかける、オメガかけるティーのサインで表せます。誘導電圧は磁束の時間変化に比例するので、振幅はビーかけるエスかけるオメガで、時間変化はコサイン型です。端子の向きの取り方に合わせると4番の形になります。",
+      "say": "ビー、エス、オメガを掛け、さらにオメガ・ティーのコサインを掛けた式です。条件は巻き数1、コイルの面積がエス、磁束密度がビー、角速度がオメガです。初めは磁束と面が平行なので、コイルを貫く磁束はゼロです。磁束はサインで増減し、その変化の速さが電圧です。時間で変化を取ると、コサインになりオメガが1つ掛かります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビーエスサイン、オメガティー、は磁束ファイそのものである。電圧は磁束の時間微分で求める必要があり、オメガも含まれていない。",
+      "say": "1番は振幅ビーエスのサインです。これはコイルを貫く磁束の形です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。位相は合っているが、微分で現れる係数オメガがない。次元も電圧にならない。",
+      "say": "2番はコサインですが、速く回すと電圧が上がることを表すオメガが振幅にありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。係数は合っているが、位相が90度ずれている。ティーイコール0では磁束が0で、磁束変化率は最大なので、電圧はティーイコール0で最大、コサイン型、になる。",
+      "say": "3番は振幅にオメガを含みますが、出力はサインではなくコサインで変化します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -211,7 +211,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。オメガの2乗は余分である。誘導電圧は磁束の1階微分であり、オメガが1回だけ現れる。",
+      "say": "5番はオメガを二乗します。求める電圧は磁束の時間変化を1回取るので、オメガは1つです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -223,7 +223,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "磁束がゼロから変化する場合、誘導電圧の初期位相はコサイン型です。",
+      "say": "コイルを通る磁束の大きさと、その変化から生じる電圧の大きさは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "BS sin(ωt)",
       "error_span": "BS sin(ωt)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "BSω sin(ωt)",
       "error_span": "BSω sin(ωt)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-15"
       ]
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "BSω² cos(ωt)",
       "error_span": "BSω² cos(ωt)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-16"
       ]
@@ -361,6 +361,36 @@
     {
       "claim": "時刻ゼロにはコイル面が磁束に平行なので、コイルを貫く磁束はゼロです。磁束はビーかけるエスかける、オメガかけるティーのサインで表せます。誘導電圧は磁束の時間変化に比例するので、振幅はビーかけるエスかけるオメガで、時間変化はコサイン型です。端子の向きの取り方に合わせると4番の形になります。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "回転するコイルに生じる電圧",
+      "caption": "磁束の時間変化が電圧になる",
+      "rows": [
+        [
+          "時刻0",
+          "コイルを通る磁束は0"
+        ],
+        [
+          "磁束の式",
+          "BS sin(ωt)"
+        ],
+        [
+          "電圧の式",
+          "BSω cos(ωt)"
+        ]
+      ],
+      "pinned_numbers": [
+        "巻き数1",
+        "S（コイル面積）",
+        "B（磁束密度）",
+        "ω（角速度）",
+        "時刻0で面と磁束は平行"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

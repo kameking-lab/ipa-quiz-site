@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エス割るエヌは15倍になる。",
+      "say": "正解は4番。225回の平均では、雑音が15分の1になり、信号と雑音の比は15倍です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "信号は毎回同じ波形なので、平均しても大きさが変わりません。互いに無相関な雑音の振幅は、加算回数の平方根で割った大きさになります。225の平方根は15なので、雑音は15分の1になり、信号と雑音の比は15倍になります。",
+      "say": "信号と雑音の比が15倍になります。条件は225回の同期加算平均です。同じ位置に同じ形で出る信号は平均しても変わりません。毎回ばらばらな雑音の大きさは、回数の平方根で割った値になります。225の平方根は15なので、信号と雑音の比は15倍です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同期加算平均の改善倍率は、回数そのものではなく回数の平方根です。",
+      "say": "波形をそろえて平均すると、同じ信号は残ります。ばらばらな雑音だけが小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "信号成分は15 倍になる。",
       "error_span": "信号成分は15 倍になる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "信号成分は1/15 倍になる。",
       "error_span": "信号成分は1/15 倍になる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "雑音成分は1/225 倍になる。",
       "error_span": "雑音成分は1/225 倍になる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "S/N は225 倍になる。",
       "error_span": "S/N は225 倍になる。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -237,6 +237,33 @@
       "literal": "N",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "同期加算平均で雑音を減らす",
+      "caption": "信号は変わらず、ばらばらな雑音が小さくなる",
+      "rows": [
+        [
+          "平均の回数",
+          "225回"
+        ],
+        [
+          "雑音の大きさ",
+          "1 ÷ √225 = 1/15"
+        ],
+        [
+          "信号と雑音の比",
+          "15倍"
+        ]
+      ],
+      "pinned_numbers": [
+        "225回（平均する回数）",
+        "信号の大きさは一定"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

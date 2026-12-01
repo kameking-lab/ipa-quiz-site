@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。石英光ファイバです。",
+      "say": "正解は1番。二酸化炭素レーザの光は石英に吸収されるため、一般の石英光ファイバでは運べません。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "シーオーツーレーザの波長は10.6マイクロメートルの遠赤外線で、石英ガラスの光ファイバでは吸収されて伝送できない。そのため、ミラーを内蔵した多関節の導光路、マニピュレータ、アーム、で導光する。石英光ファイバは構成要素ではないので1が正答。",
+      "say": "石英光ファイバです。二酸化炭素レーザの光は、波長が10.6マイクロメートルです。石英はこの光を吸収します。装置では、途中に鏡を使った関節のある腕などで、光の向きを変えて運びます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。構成要素である。ミラーを組み込んだ関節式のアーム、マニピュレータ、でレーザ光を導光する。",
+      "say": "2番のマニピュレータは、複数の鏡を収めた腕で、光を先へ導きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。構成要素である。フットスイッチでレーザ照射の開始と停止を操作する。",
+      "say": "3番のフットスイッチは、足でレーザの出力を操作するために使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。構成要素である。ハンドピースは導光路の先端に付け、術者が照射を行う部分である。",
+      "say": "4番のハンドピースは、手で持って、光を当てる位置を決める部分です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。構成要素である。発振装置はレーザ光を発生させる本体部分である。",
+      "say": "5番の発振装置は、レーザ光を作る部分です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -198,7 +198,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "シーオーツーレーザの波長は10.6マイクロメートルの遠赤外線で、石英ガラスの光ファイバでは吸収されて伝送できない。",
+      "say": "レーザ光をどう運ぶかは、光の波長と、材料がその光を通すかどうかで決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "石英光ファイバ",
-      "error_span": "石英光ファイバ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "マニピュレータ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -267,6 +267,28 @@
       "literal": "μm",
       "meaning": "測定単位",
       "reading": "マイクロメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "二酸化炭素レーザの光の経路",
+      "caption": "石英は波長10.6 µmの光を吸収する",
+      "rows": [
+        [
+          "発振装置",
+          "レーザ光を作る"
+        ],
+        [
+          "マニピュレータ",
+          "鏡で光の進む向きを変える"
+        ],
+        [
+          "ハンドピース",
+          "光を当てる位置を決める"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

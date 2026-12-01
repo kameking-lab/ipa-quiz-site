@@ -150,7 +150,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア、脳磁図、イ、心磁図、ウ、肺磁図です。",
+      "say": "正解は1番。脳の磁場が最も弱く、次が心臓です。酸化鉄を含む肺の磁場が最も強くなります。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "三つの生体磁場では、脳磁図が最も弱く、心磁図がその次です。この設問の肺磁図は酸化鉄粉じん肺による磁場で、三つの中では最も強い位置に当たります。",
+      "say": "アは脳磁図、イは心磁図、ウは肺磁図です。脳と心臓の電気活動でできる磁場では、脳の方が弱いです。この図の肺は磁気を持つ酸化鉄の粉を含む条件なので、3つの中で最も強い方に当たります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。最小のア、に心磁図を置いており、脳磁図が最も小さいという大小関係に反します。",
+      "say": "2番は脳磁図を一番強い位置に置きます。ここでは一番弱いのが脳磁図です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。最小のア、に肺磁図を置いており、肺磁図が最大であることに反します。",
+      "say": "3番は肺磁図を一番弱い位置に置きます。酸化鉄の磁気がある条件では、一番強い位置です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ア、とイ、が入れ替わっています。脳磁図は心磁図より小さいです。",
+      "say": "4番は肺磁図の位置は合いますが、脳と心臓の強さを入れ替えています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -207,7 +207,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。イ、とウ、が入れ替わっています。肺磁図、酸化鉄粉じん、のほうが心磁図より大きいです。",
+      "say": "5番は脳磁図が最も弱い点は合います。この条件では心臓より肺の方が強いです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -219,7 +219,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "この設問では、磁場は脳磁図、心磁図、肺磁図の順に強くなります。",
+      "say": "脳や心臓は体の電流が作る磁場です。この肺磁図では、酸化鉄の粉の磁気も関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -241,7 +241,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "(ア)心磁図、(イ)肺磁図、(ウ)脳磁図",
-      "error_span": "(ア)心磁図、(イ)肺磁図、(ウ)脳磁図",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-13"
@@ -251,7 +251,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(ア)肺磁図、(イ)脳磁図、(ウ)心磁図",
-      "error_span": "(ア)肺磁図、(イ)脳磁図、(ウ)心磁図",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-14"
@@ -261,7 +261,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(ア)心磁図、(イ)脳磁図、(ウ)肺磁図",
-      "error_span": "(ア)心磁図、(イ)脳磁図、(ウ)肺磁図",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-15"
@@ -271,8 +271,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "(ア)脳磁図、(イ)肺磁図、(ウ)心磁図",
-      "error_span": "(ア)脳磁図、(イ)肺磁図、(ウ)心磁図",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-16"
       ]
@@ -312,6 +312,28 @@
     {
       "claim": "三つの生体磁場では、脳磁図が最も弱く、心磁図がその次です。この設問の肺磁図は酸化鉄粉じん肺による磁場で、三つの中では最も強い位置に当たります。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "図が示す生体磁場の強さ",
+      "caption": "酸化鉄粉じん肺という条件で比較",
+      "rows": [
+        [
+          "ア・最も弱い",
+          "脳磁図"
+        ],
+        [
+          "イ・中間",
+          "心磁図"
+        ],
+        [
+          "ウ・最も強い",
+          "肺磁図"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

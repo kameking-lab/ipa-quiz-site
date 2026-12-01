@@ -147,7 +147,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。最小値です。",
+      "say": "正解は3番。小さい値を見つけるたびに記憶した値を置き換えるので、最後に最小値が残ります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "まずエックスにエーを代入します。ビーがエックスより小さければエックスをビーに更新します。次に、シーがエックスより小さければエックスをシーに更新します。その結果、エックスはエー、ビー、シーのうち最も小さい値になります。したがって最小値です。例えばエーイコール5、ビーイコール3、シーイコール4では、エックスイコール5、次に、3、次に、3、シーイコール4はエックスイコール3より小さくない、となり、最小値の3が出力されます。",
+      "say": "最小値です。最初にエーをエックスへ入れます。ビーがエックスより小さければ、エックスをビーに変えます。シーについても同じ比較をします。比べ終わると、エックスには3つの中で最も小さい値が残ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。加算の処理が含まれていません。",
+      "say": "1番の合計値を出すなら、3つの値を足します。この手順では足していません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。加算と除算の処理が含まれていません。",
+      "say": "2番の平均値なら、足したあと個数の3で割ります。その処理はありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。中央値を求めるには、大小関係をさらに判定する必要があります。この流れでは求められません。",
+      "say": "4番の中央値は、小さい順に並べた真ん中の値です。この手順は小さい方だけを残します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -207,7 +207,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。最大値を求めるなら、比較はエックスより小さい、左の値がビーのように大きい方を残す向きになります。",
+      "say": "5番の最大値を出すには、大きい方を残します。条件がこの図とは逆になります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -221,7 +221,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "まずエックスにエーを代入します。",
+      "say": "いったん候補を一つ置き、後から比べる値が小さい場合だけ候補を入れ替えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "中央値",
       "error_span": "中央値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-15"
       ]
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "最大値",
       "error_span": "最大値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-16"
       ]
@@ -329,6 +329,32 @@
     {
       "claim": "まずXにaを代入します。bがXより小さければXをbに更新します。次に、cがXより小さければXをcに更新します。その結果、Xはa、b、cのうち最も小さい値になります。したがって最小値です。例えばa=5、b=3、c=4では、X=5 → 3 → 3（c=4はX=3より小さくない）となり、最小値の3が出力されます。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "フローチャートで最小値を残す",
+      "caption": "小さい値が見つかったときだけ更新",
+      "rows": [
+        [
+          "最初の候補",
+          "xにaを入れる"
+        ],
+        [
+          "bと比較",
+          "b < xならxをbにする"
+        ],
+        [
+          "cと比較",
+          "c < xならxをcにする"
+        ],
+        [
+          "出力",
+          "xは3つの最小値"
+        ]
+      ],
+      "after_segment": "reason-12"
     }
   ]
 }

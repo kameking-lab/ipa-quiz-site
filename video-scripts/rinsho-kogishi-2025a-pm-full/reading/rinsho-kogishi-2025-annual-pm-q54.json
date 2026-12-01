@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。11年間です。",
+      "say": "正解は5番。電池の容量を小さな電流で割ると、約10万時間、つまり約11年です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "電池容量1アンペア時を平均駆動電流10マイクロアンペアで割ると100000時間です。1年を約8760時間として換算すると約11.4年になります。",
+      "say": "約11年です。条件は容量1アンペア時、平均電流10マイクロアンペアです。マイクロは100万分の1なので、電流は0.000010アンペアです。1をこの値で割ると10万時間です。1年は約8760時間なので、約11.4年になります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。4時間は、4ボルトを電圧と電流の単位の混同などで使った誤りで、容量割る電流の結果と合わない。",
+      "say": "1番は4時間です。4は電池の電圧であり、時間を求めるには容量と電流を使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。11時間では、10マイクロアンペアではなく約90ミリアンペアの電流に相当する。",
+      "say": "2番は11時間です。10マイクロアンペアという小さな電流では、時間の単位で約10万時間です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。4日間は約96時間で、1かける10の5乗時間と大きく食い違う。",
+      "say": "3番は4日です。10万時間を24で割ると4000日以上になるので、4日ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。11か月間は約8000時間で、1かける10の5乗時間の12分の1程度にすぎない。",
+      "say": "4番は11か月です。1年が約8760時間なので、10万時間はその11倍を超えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "電池容量1アンペア時を平均駆動電流10マイクロアンペアで割ると100000時間です。",
+      "say": "アンペア時を使うときは、平均電流をアンペアに直して容量を割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "4 時間",
       "error_span": "4 時間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "11 時間",
       "error_span": "11 時間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -308,6 +308,35 @@
     {
       "claim": "電池容量1 Ahを平均駆動電流10 μAで割ると100,000時間です。1年を約8,760時間として換算すると約11.4年になります。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "電池で回路が動く時間",
+      "caption": "容量を平均電流で割る",
+      "rows": [
+        [
+          "平均電流",
+          "10 µA = 0.000010 A"
+        ],
+        [
+          "連続時間",
+          "1 Ah ÷ 0.000010 A = 100000 h"
+        ],
+        [
+          "年へ換算",
+          "100000 ÷ 8760 ≈ 11.4年"
+        ]
+      ],
+      "pinned_numbers": [
+        "4 V（電圧）",
+        "1 Ah（容量）",
+        "10 µA（平均電流）",
+        "1年は約8760 h"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

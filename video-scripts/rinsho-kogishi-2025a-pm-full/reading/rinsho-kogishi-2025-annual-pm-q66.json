@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。扁桃肥大がある場合は外科手術を考慮する。",
+      "say": "正解は5番。扁桃で喉の空気の道が狭くなっているときは、手術を考える場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "閉塞型エスエーエスでは、扁桃肥大やアデノイドなど上気道を狭くする解剖学的原因があれば、扁桃摘出などの外科手術を考慮する。5が正しい。",
+      "say": "「扁桃肥大がある場合は手術を考慮する」です。扁桃は喉の奥にある組織です。大きくなって空気の通り道を狭めている場合は、手術で通り道を広げることを考えます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピーエスジーでは脳波、眼球運動、筋電図、呼吸運動、気流、心電図、経皮的酸素飽和度などを同時に記録し、酸素飽和度も測定する。",
+      "say": "1番は一晩の睡眠検査で酸素飽和度を測らないとします。呼吸が止まったときなどの血液の酸素の変化も測ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。診断基準は1時間あたりの無呼吸、低呼吸回数、エーエイチアイ、が5回以上である。3回以上ではない。",
+      "say": "2番は1時間に3回以上としています。診断では、成人では1時間当たり5回以上などの基準と症状を考えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。閉塞型エスエーエスの原因は上気道の閉塞、肥満、扁桃肥大、舌根沈下など、である。呼吸中枢の障害は中枢型エスエーエスの機序である。",
+      "say": "3番は閉塞型を呼吸中枢の障害とします。閉塞型では喉の空気の通り道がふさがります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。マウスピース、口腔内装置、は下顎を前方へ出して上気道を広げる装置で、主に軽症から中等症の閉塞型エスエーエスに用いる。中枢型には使わない。",
+      "say": "4番はマウスピースを中枢型に用いるとします。下あごを前に出して通り道を保つ方法は、閉塞型に対応します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "閉塞型エスエーエスでは、扁桃肥大やアデノイドなど上気道を狭くする解剖学的原因があれば、扁桃摘出などの外科手術を考慮する。",
+      "say": "睡眠中に気道が閉じる閉塞型と、呼吸の指令が弱まる中枢型を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "PSG 検査（終夜睡眠ポリグラフ検査）では酸素飽和度の測定は行わない。",
       "error_span": "PSG 検査（終夜睡眠ポリグラフ検査）では酸素飽和度の測定は行わない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 時間あたりの無呼吸・低呼吸回数が3 回以上で診断される。",
       "error_span": "1 時間あたりの無呼吸・低呼吸回数が3 回以上で診断される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "閉塞型SAS の原因は呼吸中枢の障害である。",
       "error_span": "閉塞型SAS の原因は呼吸中枢の障害である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "マウスピースは中枢型SAS の治療に用いられる。",
       "error_span": "マウスピースは中枢型SAS の治療に用いられる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -280,6 +280,24 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "睡眠時無呼吸の2つの型",
+      "caption": "呼吸の指令と空気の通り道を分ける",
+      "rows": [
+        [
+          "閉塞型",
+          "呼吸する動きがあっても気道がふさがる"
+        ],
+        [
+          "中枢型",
+          "呼吸の指令が途切れて呼吸する動きも止まる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

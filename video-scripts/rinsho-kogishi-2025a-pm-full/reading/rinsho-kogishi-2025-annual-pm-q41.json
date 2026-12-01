@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。60です。",
+      "say": "正解は1番。規格で選ぶ試験電流は25アンペアです。1.5ボルトをそれで割ると60ミリオームです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ジェーアイエスティー0601マイナス1の保護接地線の測定では、定格電流の1.5倍または25アンペアのうち大きい方の電流を流す。定格電流が10アンペアなので、1.5倍は15アンペアで、25アンペアの方が大きい。したがって、試験電流は25アンペアである。抵抗はアールイコールブイ割るアイイコール1.5ボルト割る25アンペアイコール0.06オームイコール60ミリオームとなる。正解は選択肢1である。",
+      "say": "60ミリオームです。条件は、定格電流が10アンペアで、測った電圧が1.5ボルトです。試験に使う電流は定格の1.5倍と25アンペアを比べ、大きい方です。15より25が大きいので、1.5を25で割ります。0.06オーム、つまり60ミリオームです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ジェーアイエスティー0601マイナス1の保護接地線の測定では、定格電流の1.5倍または25アンペアのうち大きい方の電流を流す。",
+      "say": "抵抗を出す前に、定格電流と試験に流す電流を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "75",
       "error_span": "75",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "100",
       "error_span": "100",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "120",
       "error_span": "120",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "150",
       "error_span": "150",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -288,6 +288,34 @@
     {
       "claim": "JIS T 0601-1の保護接地線の測定では、定格電流の1.5倍または25 Aのうち大きい方の電流を流す。定格電流が10 Aなので、1.5倍は15 Aで、25 Aの方が大きい。したがって、試験電流は25 Aである。抵抗は R＝V／I＝1.5 V／25 A＝0.06 Ω＝60 mΩ となる。正解は選択肢1である。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "保護接地回路の抵抗を求める",
+      "caption": "規格から測定に使う電流を選ぶ",
+      "rows": [
+        [
+          "定格電流の1.5倍",
+          "10 A × 1.5 = 15 A"
+        ],
+        [
+          "試験電流",
+          "15 Aより大きい25 A"
+        ],
+        [
+          "抵抗",
+          "1.5 V ÷ 25 A = 0.06 Ω = 60 mΩ"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 A（定格）",
+        "1.5 V（測った電圧）",
+        "25 A（比較する試験電流）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

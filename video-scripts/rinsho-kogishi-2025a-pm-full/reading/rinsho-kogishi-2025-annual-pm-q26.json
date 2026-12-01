@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。皮膚との接触面積を広くすると接触インピーダンスが増加する。",
+      "say": "正解は1番。電極と皮膚の接触面積を広げると、電気は通りやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "接触インピーダンスは接触面積に反比例する。接触面積を広くすると接触インピーダンスは減少する。増加するとした1が誤りで。",
+      "say": "「接触面が広いとインピーダンスが増える」という記述です。インピーダンスは、電気が通りにくい度合いです。皮膚との接触面を広げると、電気が通る場所が増えるため、この値は小さくなります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電極ペーストは角質層との密着を良くし、導電性を高めて接触インピーダンスを下げる。",
+      "say": "2番の電極ペーストは、皮膚と電極の間を埋め、電気を通しやすくします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。電極は生体内のイオン電流を、電極と導線を流れる電子電流に変換する変換器の役割を持つ。",
+      "say": "3番のイオンの流れと電子の流れは、電極の境目で受け渡されます。体の電気を機器へ伝えるためです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。銀・塩化銀電極は分極電圧が小さく安定で、不分極電極とよばれる。",
+      "say": "4番の銀と塩化銀の電極は、電流で電圧が大きく変わりにくいので、不分極電極と呼ばれます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -187,7 +187,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。カーボン電極はエックス線透過性が高く、エックス線撮影の際にも使いやすい。",
+      "say": "5番のカーボン電極は、金属の電極と比べてエックス線が通りやすく、画像の邪魔をしにくいです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -199,7 +199,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "接触インピーダンスは接触面積に反比例する。",
+      "say": "電極が皮膚に広く接すると、電気の通りにくさである接触インピーダンスは小さくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,8 +210,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "皮膚との接触面積を広くすると接触インピーダンスが増加する。",
-      "error_span": "皮膚との接触面積を広くすると接触インピーダンスが増加する。",
+      "judgement_span": "増加",
+      "error_span": "増加",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "生体内イオンの流れを電子の流れへ変換する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -268,6 +268,24 @@
       "literal": "X",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "皮膚と電極の間で電気を通しやすくする",
+      "caption": "接触インピーダンスが下がる条件",
+      "rows": [
+        [
+          "接触面積を広げる",
+          "電気が通る場所が増える"
+        ],
+        [
+          "電極ペーストを使う",
+          "空気などのすき間を埋める"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

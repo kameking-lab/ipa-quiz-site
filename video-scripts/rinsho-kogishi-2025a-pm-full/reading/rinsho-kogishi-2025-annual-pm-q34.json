@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビー、シーです。",
+      "say": "正解は3番。心臓の組織との接触の強さを見ながら使い、冷却機能があるカテーテルも用います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高周波アブレーションでは、カテーテル先端と心筋の接触圧、コンタクトフォース、を監視して、適切な通電効果と安全性を確保するビー。イリゲーションカテーテルは先端から生理食塩水を灌流して電極先端を冷却し、血栓形成を抑えつつ深い焼灼巣を作るシー。したがってビー、シーの3が正しい。",
+      "say": "ビーの接触の力の監視と、シーの先端冷却です。コンタクトフォースは、カテーテルという細い管の先が組織を押す力です。イリゲーション型は、液を流して先端が熱くなり過ぎないようにします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビーは正しいが、エーが誤り。先端に血栓や炭化物が付着すると電流が流れにくくなり、インピーダンスは上昇する。",
+      "say": "1番のエーは、先端に血のかたまりができるとインピーダンスが下がるとします。電気が通りにくくなり、上がります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エー、インピーダンスは上昇する、もイーも誤り。",
+      "say": "2番にあるイーは対極板が不要とします。通常の単極式では電流が戻る経路として必要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーは正しいが、ディーが誤り。先端温度は通常60度前後までに制御する。90から100度に達すると血液の沸騰、スチームポップ、血栓形成の危険がある。",
+      "say": "4番のディーは、先端が90度から100度に熱せられるとします。過熱や血のかたまりを防ぐため、先端の温度を抑えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディーもイーも誤り。通常の単極通電では体表面に対極板を貼り、高周波電流が体内を通って対極板に戻る回路を作る。対極板は必要である。",
+      "say": "5番は過剰な温度と対極板が不要という組合せです。先端を冷やす工夫や電気を戻す経路が必要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -209,7 +209,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "高周波アブレーションでは、カテーテル先端と心筋の接触圧、コンタクトフォース、を監視して、適切な通電効果と安全性を確保するビー。",
+      "say": "高周波で組織を加熱する装置では、先端がどう接触しているかと、余分な温度上昇を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
       "error_span": "ａ、ｂ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
       "error_span": "ｃ、ｄ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｄ、ｅ",
       "error_span": "ｄ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -338,6 +338,28 @@
       "literal": "(c)",
       "meaning": "記述・対象のラベル",
       "reading": "シー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "高周波アブレーションの装置で見る条件",
+      "caption": "先端と心筋の接触や温度に注意",
+      "rows": [
+        [
+          "接触の力",
+          "モニタで確認する"
+        ],
+        [
+          "イリゲーション型",
+          "先端の温度が上がり過ぎるのを抑える"
+        ],
+        [
+          "対極板",
+          "単極式で電流が戻る経路"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ビー2ミクログロブリンでは血液系よりも水系の方が大きな値を示す。",
+      "say": "正解は5番。血液中のたんぱく質が膜の通りやすさを変えるため、水の試験で値が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ふるい係数、エスシー、は、濾液中の溶質濃度を血液中の濃度で割った無次元の値で、通常は0から1の範囲をとる。血液系では、膜面に蛋白層が形成されたり、溶質が蛋白と結合したりする。このため、水系、生理食塩水など、で測るより、実測のエスシーは小さくなる。ベータ2ミクログロブリンも血液系より水系で大きい値を示すので、5が正しい。",
+      "say": "「ベータ2ミクログロブリンでは、血液系より水系の方が大きい」です。ふるい係数は、通った先と元の液の濃度を比べた値です。血液にはたんぱく質があり、膜の表面に付くなどして通りにくくするため、水系の方が大きくなりやすいです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エスシーは濃度比なので負にならない。0、全く通過しない、から1、完全に通過する、の範囲である。",
+      "say": "1番は負の値になるとします。濃度どうしの比なので、負にはなりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。クリアランスは流量、単位はミリリットル毎分、の次元をもつ。エスシーは濃度比であり、無次元である。",
+      "say": "2番はクリアランスと同じ単位を持つとします。クリアランスは1分当たりの体積などで、係数は同じ濃度の単位を割るため単位がありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。分子量が大きいほど膜を通りにくくなるため、エスシーは小さくなる。",
+      "say": "3番は分子が大きいほど係数が大きいとします。膜の穴を通りにくくなるので、一般には小さくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。治療中は膜面への蛋白付着や目詰まりが進むため、エスシーは通常低下する。増加はしない。",
+      "say": "4番は治療中に係数が増えるとします。血液が通ると膜にたんぱく質が付くなどして、一般に通りにくくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "ふるい係数、エスシー、は、濾液中の溶質濃度を血液中の濃度で割った無次元の値で、通常は0から1の範囲をとる。",
+      "say": "ふるい係数は溶けた物がどのくらい膜を通るかを示す濃度の比です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,8 +214,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "負の値をとることがある。",
-      "error_span": "負の値をとることがある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -224,8 +224,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "クリアランスと同じ次元をもつ。",
-      "error_span": "クリアランスと同じ次元をもつ。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -234,7 +234,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "分子量が大きいほど大きな値をとる。",
-      "error_span": "分子量が大きいほど大きな値をとる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-13"
@@ -244,8 +244,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "b 2 ミクログロブリンでは治療中、経時的に増加する。",
-      "error_span": "b 2 ミクログロブリンでは治療中、経時的に増加する。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -286,6 +286,28 @@
       "literal": "mL/min",
       "meaning": "測定単位",
       "reading": "ミリリットル毎分"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "透析膜のふるい係数",
+      "caption": "膜を通る前後の濃度を比べる",
+      "rows": [
+        [
+          "係数の意味",
+          "ろ液の濃度を元の液の濃度で割った値"
+        ],
+        [
+          "水系",
+          "膜を通りやすい"
+        ],
+        [
+          "血液系",
+          "たんぱく質の影響で通りにくくなる場合がある"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

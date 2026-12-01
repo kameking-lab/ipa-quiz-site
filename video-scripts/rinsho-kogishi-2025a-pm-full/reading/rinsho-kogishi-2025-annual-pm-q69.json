@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビー、シーです。",
+      "say": "正解は3番。インスリンはカリウムを細胞内へ移し、血液中のカリウムが少ないと脈が乱れやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しいのはビーとシーである。インスリンはエヌエー、ケー、エーティーピーエーエスイー活性を高めてカリウムを細胞内へ移動させる。低カリウム血症では心筋の被刺激性が高まり、不整脈が出やすくなる。体外循環中は血液希釈、利尿、カテコラミンやインスリンの作用などで、低カリウム血症になりやすい。心筋保護液は高カリウム液で、溶血では高カリウム血症になる。",
+      "say": "ビーの「インスリンが細胞内への移動を促す」と、シーの「低カリウム血症で不整脈が出やすい」です。カリウムの濃度は心臓の電気の働きに関わります。血液中の濃度が下がり過ぎると、拍動が乱れやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビーは正しいが、エーは誤り。体外循環中は希釈や尿量増加などで低カリウムになりやすい。",
+      "say": "1番のエーは体外循環中にカリウムが上がるとします。循環中は血液が薄まったり、尿から出たりして下がることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーもイーも誤り。溶血では赤血球内のカリウムが漏出し、血中カリウムは上昇する。",
+      "say": "2番のイーは赤血球が壊れる溶血でカリウムが下がるとします。赤血球の中から出るため血液中では上がります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーは正しいが、ディーは誤り。心筋保護液は高カリウム液で脱分極性に心停止させる。",
+      "say": "4番のディーは低カリウム液で心臓を停止させるとします。心筋保護に用いる代表的な液は高カリウムです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディーもイーも誤りである。",
+      "say": "5番は低カリウム液と、溶血でカリウムが下がるという組です。どちらもカリウムの高低が逆です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -209,7 +209,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "正しいのはビーとシーである。",
+      "say": "カリウムは主に細胞内にあります。血液から細胞へ入る場合と、細胞が壊れて外へ出る場合を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
       "error_span": "ａ、ｂ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -338,6 +338,28 @@
       "literal": "-",
       "meaning": "項目・型番の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "血液と細胞のカリウム",
+      "caption": "カリウムが移る向きに注目",
+      "rows": [
+        [
+          "インスリン",
+          "カリウムを細胞内へ移す"
+        ],
+        [
+          "溶血",
+          "赤血球からカリウムが出る"
+        ],
+        [
+          "血液中のカリウムが少ない",
+          "不整脈が出やすい"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

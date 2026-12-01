@@ -153,7 +153,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。5です。",
+      "say": "正解は2番。血液から減った量が、2倍の流量の透析液に移るので、出口の濃度は5です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "血液は毎分200ミリリットルで、濃度が12から2へ、10ミリグラム毎デシリットル低下します。膜への吸着はないので、この減少分が透析液へ移ります。透析液は血液の2倍の流量なので、入口のゼロから5ミリグラム毎デシリットル上がります。",
+      "say": "5ミリグラム毎デシリットルです。条件は、血液の流量が毎分200ミリリットルで、濃度は12から2へ下がります。減った濃度は10です。透析液は毎分400ミリリットルと2倍の流量です。同じ量が移るので濃度は5だけ上がり、入口がゼロだから出口は5です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "濃度の変化と流量の積を、血液側と透析液側で等しく置きます。",
+      "say": "膜や回路に吸い付く分がないとき、血液で減った量が透析液で増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": "4",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "8",
       "error_span": "8",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "10",
       "error_span": "10",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "12",
       "error_span": "12",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -257,6 +257,35 @@
     {
       "claim": "血液は毎分200ミリリットルで、濃度が12から2へ、10ミリグラム毎デシリットル低下します。膜への吸着はないので、この減少分が透析液へ移ります。透析液は血液の2倍の流量なので、入口のゼロから5ミリグラム毎デシリットル上がります。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "透析液の出口濃度",
+      "caption": "血液から減ったクレアチニンが透析液へ移る",
+      "rows": [
+        [
+          "血液で下がる濃度",
+          "12 − 2 = 10 mg/dL"
+        ],
+        [
+          "流量の比",
+          "400 ÷ 200 = 2"
+        ],
+        [
+          "透析液で上がる濃度",
+          "10 ÷ 2 = 5 mg/dL"
+        ]
+      ],
+      "pinned_numbers": [
+        "血液 200 mL/min",
+        "血液の入口・出口 12・2 mg/dL",
+        "透析液 400 mL/min",
+        "透析液の入口 0 mg/dL"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

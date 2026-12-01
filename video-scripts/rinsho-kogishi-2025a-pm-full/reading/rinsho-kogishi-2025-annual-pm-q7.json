@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。90です。",
+      "say": "正解は1番。大気圧から水蒸気の分を引いて酸素の割合を掛けると、約90ミリメートル水銀柱です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "吸入気は気道内で37度の飽和水蒸気で加湿されるので、ピーアイオー2イコール、大気圧マイナス飽和水蒸気圧、かける酸素濃度で求める。480マイナス47、かける0.21イコール433かける0.21約90.9ミリメートル水銀柱となり、最も近いのは90である。",
+      "say": "約90ミリメートル水銀柱です。条件は大気圧480、水蒸気圧47、酸素の割合21パーセントです。分圧とは、混ざった気体の一つが受け持つ圧力です。480から47を引くと433です。その21パーセントは、433に0.21を掛けた約90.9です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "吸入気は気道内で37度の飽和水蒸気で加湿されるので、ピーアイオー2イコール、大気圧マイナス飽和水蒸気圧、かける酸素濃度で求める。",
+      "say": "吸い込んだ空気は気道で湿ります。大気圧のうち、水蒸気が占める分を先に引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "100",
       "error_span": "100",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "150",
       "error_span": "150",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "160",
       "error_span": "160",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "430",
       "error_span": "430",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -252,6 +252,35 @@
       "literal": "≒",
       "meaning": "近似等号",
       "reading": "約"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "高地で吸う酸素の分圧",
+      "caption": "水蒸気を除いた残りに酸素の割合を掛ける",
+      "rows": [
+        [
+          "水蒸気を除く",
+          "480 − 47 = 433 mmHg"
+        ],
+        [
+          "酸素の分圧",
+          "433 × 0.21 ≈ 90.9 mmHg"
+        ],
+        [
+          "近い選択肢",
+          "90 mmHg"
+        ]
+      ],
+      "pinned_numbers": [
+        "480 mmHg（大気圧）",
+        "37℃（体温）",
+        "47 mmHg（水蒸気圧）",
+        "21％（酸素）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

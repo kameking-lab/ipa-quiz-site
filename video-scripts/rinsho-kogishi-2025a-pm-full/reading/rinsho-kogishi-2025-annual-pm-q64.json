@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。人工呼吸器装着後48時間以内に発症する肺炎を指す。",
+      "say": "正解は1番。人工呼吸を始めて48時間以内という記述が誤りです。一般に48時間以上たってからの肺炎を指します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ブイエーピーは、気管挿管による人工呼吸開始から48時間以降に新たに発症する肺炎である。48時間以内とする1は誤り。人工呼吸管理前から存在した肺炎や、開始直後の肺炎は含まない。",
+      "say": "「装着後48時間以内」が誤りです。人工呼吸器関連肺炎は、気管に管を入れて人工呼吸を始めてから、一般に48時間以上たったあとに起こる肺炎です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。口腔、咽頭の細菌を含む分泌物がカフ上部に貯留し、カフ周囲から下気道へ流入することが主な感染経路である。",
+      "say": "2番のカフは、気管と管のすき間をふくらんで塞ぐ部分です。その上にたまった分泌物が下に入り、感染することがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。過鎮静は人工呼吸期間の延長や咳嗽、嚥下反射の低下を招くため、避けることが予防になる。",
+      "say": "3番の過鎮静を避ける対策は、必要以上に眠らせる時間を減らし、自分で呼吸できる状態を評価する助けになります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。口腔ケアで口腔内の細菌を減らすことはブイエーピー予防策の一つである。",
+      "say": "4番の口腔ケアは、口の中の細菌を減らすための対策です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。人工呼吸期間が短いほど発症リスクが下がるため、早期抜管は予防に有効である。",
+      "say": "5番は管を早く外すことです。管が必要な期間を短くできれば、感染のおそれを減らせます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ブイエーピーは、気管挿管による人工呼吸開始から48時間以降に新たに発症する肺炎である。",
+      "say": "人工呼吸器関連肺炎では、開始からの時間と、管の周りから分泌物が流れ込むことに注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "人工呼吸器装着後48 時間以内に発症する肺炎を指す。",
-      "error_span": "人工呼吸器装着後48 時間以内に発症する肺炎を指す。",
+      "judgement_span": "48 時間以内",
+      "error_span": "48 時間以内",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "主な感染経路はカフ上部に貯留した分泌物の流入である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "過鎮静を避けることは予防につながる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -259,6 +259,28 @@
       "literal": "VAP",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ブイエーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "人工呼吸器関連肺炎の時期と予防",
+      "caption": "VAPはいつ起こる肺炎か",
+      "rows": [
+        [
+          "発症の目安",
+          "気管挿管による人工呼吸開始から48時間以降"
+        ],
+        [
+          "感染経路の例",
+          "カフの上にたまった分泌物が下へ入る"
+        ],
+        [
+          "予防策の例",
+          "口腔ケア・過鎮静を避ける・早期抜管"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

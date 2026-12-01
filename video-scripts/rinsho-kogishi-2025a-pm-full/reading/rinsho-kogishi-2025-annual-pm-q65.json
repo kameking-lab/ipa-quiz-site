@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。シー、ディーです。",
+      "say": "正解は4番。二酸化炭素を十分に吐き出せず、たんも自力で出せないことが、離脱を難しくします。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "離脱には、酸素化とガス交換が安定していること、自発呼吸と気道クリアランスが十分であることが必要である。室内気、エフアイオー2イコール0.21、でピーエーシーオー270ミリメートル水銀柱は著明な高二酸化炭素血症で換気不全を示し、離脱の障害になるシー。自力で痰を喀出できないと、抜管後に気道閉塞や無気肺、肺炎を起こしやすく、これも障害になるディー。ピーエイチ7.40は正常、室内気でピーエーオー270ミリメートル水銀柱は許容範囲、呼吸数20回毎分は基準内である。",
+      "say": "シーの「動脈血の二酸化炭素分圧が70」と、ディーの「たんを自力で出せない」です。二酸化炭素が高いのは、換気が不十分という手掛かりです。たんが出せないと、管を外したあとに空気の通り道を保ちにくくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エー、ピーエイチ7.40は正常、もビー、室内気でピーエーオー270ミリメートル水銀柱は酸素化として許容範囲、も障害にならない。",
+      "say": "1番のピーエイチ7.40は正常範囲です。室内気で酸素分圧が70という値も、この設問では離脱の障害として選びません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エーは正常。イーの呼吸数20回毎分も、頻呼吸の目安、一般に30回毎分以上など、に達しておらず障害にならない。",
+      "say": "2番のピーエイチ7.40と1分20回の呼吸は、この設問では障害を示す組合せではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーは障害にならない。シーは障害になるが、組合せとして不適切。",
+      "say": "3番の酸素分圧70と二酸化炭素分圧70は同じ数でも意味が違います。換気の障害を示すのは二酸化炭素です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディーは障害になるが、イーの呼吸数20回毎分は問題ない。",
+      "say": "5番のたんを出せない点は障害です。1分20回という自発呼吸の頻度だけでは障害と判断しません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -209,7 +209,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "離脱には、酸素化とガス交換が安定していること、自発呼吸と気道クリアランスが十分であることが必要である。",
+      "say": "人工呼吸器を外せるかは、酸素を取り込むことに加え、二酸化炭素やたんを出せるかも見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
       "error_span": "ａ、ｂ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｅ",
       "error_span": "ａ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -368,6 +368,24 @@
       "literal": "(d)",
       "meaning": "記述・対象のラベル",
       "reading": "ディー、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "人工呼吸器を外すときに見る力",
+      "caption": "空気を出し入れし、気道を保てるか",
+      "rows": [
+        [
+          "換気",
+          "二酸化炭素を吐き出す。PaCO₂ 70 mmHgは高い"
+        ],
+        [
+          "気道を保つ力",
+          "たんを自力で出せるか"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

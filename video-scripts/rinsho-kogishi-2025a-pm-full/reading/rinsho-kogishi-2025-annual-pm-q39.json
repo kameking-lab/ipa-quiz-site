@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、ディー、イーです。",
+      "say": "正解は3番。絶縁変圧器と監視装置を使い、大地との間のインピーダンスが50キロオーム以下になると警報が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "非接地配線方式は、絶縁変圧器で二次側を接地から絶縁した電路である。一次側とは電気的に絶縁され、二次側の電路は接地されていないエー。二次側にはアイソレーションモニタを設け、対地インピーダンスが低下したとき、50キロオーム以下、に警報を出す、ディー、イー。1回目の地絡では電流がほとんど流れないので、遮断せずに給電を続けられる。漏電遮断器は作動しない、シーは誤り。この方式は停電対策そのものではなく、全館停電時の電源供給を保証しない、ビーは誤り。正しい組合せはエー、ディー、イーで、選択肢3である。",
+      "say": "エーの絶縁変圧器、ディーの50キロオーム以下で警報、イーの監視装置です。絶縁変圧器で、機器側の電路を大地から切り離します。監視装置が大地との電気の通りにくさを見て、通りやすくなり過ぎると知らせます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビーとシーが誤り。非接地配線方式は停電対策ではなく、全館停電時の供給は保証されない。また1回目の地絡では遮断せず、警報だけを出す。",
+      "say": "1番のビーは全館停電でも電源を供給できるとします。停電時の電源を確保するには別の設備が必要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーが誤り。非接地配線方式は停電時の電源確保を目的とした方式ではない。非常電源の有無は別の設備による。",
+      "say": "2番の絶縁変圧器と監視装置は合っていますが、全館停電でも供給できる点が誤りです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビーとシーが誤り。停電時の電源供給は保証されず、地絡時にも漏電遮断器は作動しない。",
+      "say": "4番のシーは地絡のときに漏電遮断器が働くとします。大地への接触が1か所だけなら、一般に遮断せず警報を出します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シーが誤り。非接地配線方式では1回目の地絡で遮断せず、警報で知らせる。そのため漏電遮断器は作動しない。",
+      "say": "5番の警報と監視装置は合っています。地絡で遮断器が働くとする点が誤りです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -207,7 +207,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "非接地配線方式は、絶縁変圧器で二次側を接地から絶縁した電路である。",
+      "say": "非接地配線は停電用の電源ではありません。電路が大地につながりかけたことを警報で知らせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": "ａ、ｂ、ｃ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": "ａ、ｂ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": "ｂ、ｃ、ｄ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": "ｃ、ｄ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -337,6 +337,28 @@
     {
       "claim": "非接地配線方式は、絶縁変圧器で二次側を接地から絶縁した電路である。一次側とは電気的に絶縁され、二次側の電路は接地されていない（ａ）。二次側にはアイソレーションモニタを設け、対地インピーダンスが低下したとき（50 kΩ以下）に警報を出す（ｄ、ｅ）。1回目の地絡では電流がほとんど流れないので、遮断せずに給電を続けられる。漏電遮断器は作動しない（ｃは誤り）。この方式は停電対策そのものではなく、全館停電時の電源供給を保証しない（ｂは誤り）。正しい組合せはａ、ｄ、ｅで、選択肢3である。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "医用の非接地配線と警報",
+      "caption": "大地と電気がつながりかけたことを知らせる",
+      "rows": [
+        [
+          "絶縁変圧器",
+          "機器側の電路を大地から切り離す"
+        ],
+        [
+          "アイソレーションモニタ",
+          "対地インピーダンスを監視"
+        ],
+        [
+          "警報の条件",
+          "50 kΩ以下"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

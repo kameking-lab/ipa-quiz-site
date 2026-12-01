@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。実測式では口腔温は腋窩温よりも早く平衡に達する。",
+      "say": "正解は2番。実際の温度が落ち着くまで測ると、口の中はわきの下より早く安定します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "実測式体温計では、口腔内は閉じた口で舌下の血流が多いため、腋窩より早く平衡温に達する。したがって2が正しい。",
+      "say": "「実測式では口の中がわきの下より早く平衡に達する」です。平衡は、体温計の示す温度が落ち着いた状態です。口の中は閉じると外の空気の影響を受けにくく、わきの下より早く温度がそろいます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電子体温計は主にサーミスタの温度による抵抗変化を利用する。ステファン、ボルツマンの法則は、赤外線体温計など放射の測定に関わる法則である。",
+      "say": "1番のステファン・ボルツマンの法則は、物が温度に応じて放射するエネルギーに関係します。接触式の電子体温計は抵抗の変化などを使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。耳用赤外線体温計は鼓膜付近の赤外放射を検出し、測定時間は1から数秒程度である。1分程度は要さない。",
+      "say": "3番は耳の赤外線体温計が約1分かかるとします。出てくる赤外線をとらえるため、一般に数秒で測ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。赤外線体温計は体から放射される赤外線を受動的に検出する方式で、赤外線を照射しない。",
+      "say": "4番は体に赤外線を照射するとします。赤外線体温計は体から自然に出る赤外線を受け取ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。食道温は体の深部の温度、核心温、を反映する。外殻温ではない。",
+      "say": "5番は食道温を体表に近い外殻温とします。食道温は体の内部の温度の目安です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "実測式体温計では、口腔内は閉じた口で舌下の血流が多いため、腋窩より早く平衡温に達する。",
+      "say": "実測式は、体温計と測る場所の温度がそろうまで待つ方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子体温計はステファン・ボルツマンの法則を利用している。",
       "error_span": "電子体温計はステファン・ボルツマンの法則を利用している。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "耳用赤外線体温計による計測には1 分程度要する。",
       "error_span": "耳用赤外線体温計による計測には1 分程度要する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "赤外線体温計は人体表面に赤外線を照射する。",
       "error_span": "赤外線体温計は人体表面に赤外線を照射する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -261,6 +261,28 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "体温を測る場所と方法",
+      "caption": "何の信号を受け取るかを分ける",
+      "rows": [
+        [
+          "実測式の口腔温",
+          "わきより早く温度が安定"
+        ],
+        [
+          "赤外線式",
+          "体が放つ赤外線を受け取る"
+        ],
+        [
+          "食道温",
+          "体の内部の温度を示す"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

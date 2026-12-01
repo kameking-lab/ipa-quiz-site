@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、ビーです。",
+      "say": "正解は1番。活性化凝固時間は、ナファモスタットと未分画ヘパリンによる作用の確認に使います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーシーティーは、全血の凝固時間、内因系の抗凝固作用、を見る検査である。体外循環中の未分画ヘパリンやメシル酸ナファモスタットのモニタリングに使える。低分子ヘパリンは抗エックスエー作用が主体で、エーシーティーは延長しにくく、抗エックスエー活性で評価する。ワルファリンはピーティー、アイエヌアールで管理する。アスピリンは血小板機能を抑制するだけで、凝固時間では評価しない。したがって、エーとビーの組合せである1が正しい。",
+      "say": "エーのメシル酸ナファモスタットと、ビーの未分画ヘパリンです。活性化凝固時間は、血液に刺激を加え、固まるまでにかかる時間を調べます。体外循環で使うこれらの薬の作用を確認する方法の一つです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アスピリンは抗血小板薬で、エーシーティーでは評価できない。",
+      "say": "2番のイーのアスピリンは、血小板が集まる力を抑える薬です。この凝固時間で作用を評価しません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。未分画ヘパリンは正しいが、低分子ヘパリンはエーシーティーに反映されにくく、抗エックスエー活性で評価する。",
+      "say": "3番のシーの低分子ヘパリンは、作用を調べる場合は主に抗第10エー因子活性を使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。低分子ヘパリンは抗エックスエー活性、ワルファリンはピーティー、アイエヌアールで評価する。",
+      "say": "4番のディーのワルファリンは、別の血液凝固の検査であるピーティー・アイエヌアールで調べます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ワルファリンはピーティー、アイエヌアール、アスピリンは血小板機能で評価する。いずれもエーシーティーは使わない。",
+      "say": "5番はワルファリンとアスピリンです。薬によって働く場所が違い、どちらも設問の凝固時間で見る代表ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -209,7 +209,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "エーシーティーは、全血の凝固時間、内因系の抗凝固作用、を見る検査である。",
+      "say": "血を固まりにくくする薬でも、何に作用するかによって、適した測り方が異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
       "error_span": "ｂ、ｃ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
       "error_span": "ｃ、ｄ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｄ、ｅ",
       "error_span": "ｄ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -343,6 +343,28 @@
       "literal": "-",
       "meaning": "項目・型番の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "抗凝固薬などの働きの確認",
+      "caption": "薬の種類に応じて検査を分ける",
+      "rows": [
+        [
+          "ナファモスタット・未分画ヘパリン",
+          "ACT"
+        ],
+        [
+          "ワルファリン",
+          "PT-INR"
+        ],
+        [
+          "アスピリン",
+          "血小板の働きに作用"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

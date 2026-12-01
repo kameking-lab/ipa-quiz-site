@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビタミンビー1、口内炎です。",
+      "say": "正解は2番。ビタミンビー1の不足でよく知られるのは脚気です。口内炎との組合せは適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビタミンビー1、チアミン、の欠乏症は脚気やダブリューイーアールエヌアイシーケーイー脳症です。口内炎や口角炎はビタミンビー2、リボフラビン、やビー6、ナイアシンなどの欠乏でみられます。ビタミンビー1と口内炎の組合せは不適切で、正解は2です。",
+      "say": "「ビタミンビー1と口内炎」です。ビー1が不足すると、神経や心臓の働きが障害され、脚気などが起こります。口内炎や口角炎には、ビー2などの不足が関わります。残りの夜盲症、壊血病、くる病、出血傾向は、それぞれエー、シー、ディー、ケーの不足に対応します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -160,7 +160,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ビタミンビー1、チアミン、の欠乏症は脚気やダブリューイーアールエヌアイシーケーイー脳症です。",
+      "say": "ビタミンビー1は、食べ物から取り込んだ糖を使う働きに関わります。不足すると神経などに症状が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンA ―― 夜盲症",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -181,8 +181,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ビタミンB1 ―― 口内炎",
-      "error_span": "ビタミンB1 ―― 口内炎",
+      "judgement_span": "口内炎",
+      "error_span": "口内炎",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-10"
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンC ―― 壊血病",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンD ―― くる病",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンK ―― 出血傾向",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -254,6 +254,32 @@
       "literal": "Wernicke",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ダブリューイーアールエヌアイシーケーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ビタミン不足で起きる症状",
+      "caption": "ビー1とビー2の症状を混同しない",
+      "rows": [
+        [
+          "ビタミンB1不足",
+          "脚気など"
+        ],
+        [
+          "ビタミンB2不足",
+          "口角炎など"
+        ],
+        [
+          "ビタミンC不足",
+          "壊血病"
+        ],
+        [
+          "ビタミンK不足",
+          "血が固まりにくくなる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

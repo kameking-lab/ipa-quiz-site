@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、ディー、イーです。",
+      "say": "正解は3番。吐く息や吸う息の二酸化炭素の波形から、再呼吸、回路の外れ、食道挿管を疑えます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "カプノメータは呼気中の二酸化炭素、シーオーツー、濃度を測定します。再呼吸では吸気シーオーツーが上昇し、回路が外れたり食道挿管になったりすると呼気シーオーツー波形が消失または低下します。そのためエー、ディー、イーが検出できます。酸素濃度と麻酔ガス濃度は別のモニタで測ります。",
+      "say": "エーの再呼吸、ディーの回路の外れ、イーの食道に管が入ることです。カプノメータは呼吸に含まれる二酸化炭素を測ります。吐いた息を吸い直すと、吸う段階でも二酸化炭素が出ます。回路が外れたり、管が食道に入ったりすると波形が下がるか消えます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エー、再呼吸、は検出できます。ただし、ビー、低酸素混合ガス、とシー、過剰濃度麻酔ガス、はシーオーツーを測るだけでは検出できません。",
+      "say": "1番のビーは吸う混合ガスの酸素が少ない状態です。酸素を測る別の計器が必要です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エー、再呼吸、とイー、食道挿管、は検出できます。ただし、ビー、低酸素混合ガス、は酸素濃度計で検出するもので、カプノメータでは検出できません。",
+      "say": "2番の再呼吸と食道挿管は検出できますが、低酸素の混合ガスを直接測る検査ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビー、低酸素混合ガス、とシー、過剰濃度麻酔ガス、は、酸素濃度計や麻酔ガスモニタで検出するものです。ディーは検出できますが、組み合わせとして誤りです。",
+      "say": "4番のシーは麻酔ガスの濃度が高すぎる状態です。二酸化炭素の計器では麻酔薬の濃度を直接測れません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -195,7 +195,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、過剰濃度麻酔ガス、は麻酔ガスモニタで検出するもので、カプノメータでは検出できません。ディーとイーは検出できますが、組み合わせとして誤りです。",
+      "say": "5番には回路の外れと食道挿管が入っていますが、濃すぎる麻酔ガスは別の計器で測ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -207,7 +207,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "カプノメータは呼気中の二酸化炭素、シーオーツー、濃度を測定します。",
+      "say": "カプノメータで何を測れるかを先に押さえます。測るのは二酸化炭素です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": "ａ、ｂ、ｃ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ、ｅ",
       "error_span": "ａ、ｂ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": "ｂ、ｃ、ｄ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": "ｃ、ｄ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -321,6 +321,28 @@
       "literal": "CO2",
       "meaning": "略語・用語の読み",
       "reading": "シーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "カプノメータで見る異常",
+      "caption": "呼吸の二酸化炭素の波形が手掛かり",
+      "rows": [
+        [
+          "再呼吸",
+          "吸うときも二酸化炭素を検出"
+        ],
+        [
+          "回路が外れる",
+          "吐いた息の波形が消えるなど"
+        ],
+        [
+          "食道挿管",
+          "呼気の波形が続かない"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

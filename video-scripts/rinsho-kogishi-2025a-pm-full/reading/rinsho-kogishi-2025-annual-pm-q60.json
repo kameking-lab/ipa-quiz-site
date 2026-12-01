@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。不正なアクセスの遮断です。",
+      "say": "正解は3番。ネットワークに入る通信や外へ出る通信を調べ、許可しない通信を遮断します。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ファイアウォールは、ネットワークの境界で通信のアイピーアドレス、ポート番号、プロトコルなどを監視します。あらかじめ決めたルールに基づいて通信を許可または遮断し、外部からの不正アクセスを防ぎます。",
+      "say": "不正なアクセスの遮断です。ファイアウォールは、通信の出入り口などで通信を調べます。送信元や宛先などが決めた条件に合うかを確認し、通してよい通信だけを通します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。オーエスの自動更新は、オーエスの更新機能、ダブリューアイエヌディーオーダブリューエスユーピーディーエーティーイーなど、の役割です。",
+      "say": "1番のオーエスの自動更新は、コンピュータを動かす基本ソフトを新しくする働きです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -166,7 +166,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。通信の暗号化はブイピーエヌ、エスエスエル割るティーエルエスなどの役割です。",
+      "say": "2番の暗号化は、途中で通信を見られても内容が読めないようにする働きです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ウイルスの検出は、ウイルス対策ソフト、アンチウイルス、の役割です。",
+      "say": "4番のウイルス検出は、主に不正なファイルや動きを探すセキュリティソフトの役割です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。悪意のあるソフトウェアの実行防止は、端末側のセキュリティソフトなどの役割です。",
+      "say": "5番のソフトウェアの実行防止は、端末上で何を動かしてよいかを管理する仕組みです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -204,7 +204,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ファイアウォールは、ネットワークの境界で通信のアイピーアドレス、ポート番号、プロトコルなどを監視します。",
+      "say": "通信を通すか止めるかを決めるのがファイアウォールの主な役割です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "OSの自動更新",
       "error_span": "OSの自動更新",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -303,6 +303,28 @@
       "literal": "TLS",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ティーエルエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "情報を守る対策の違い",
+      "caption": "何を確認して守るかで分ける",
+      "rows": [
+        [
+          "ファイアウォール",
+          "通す通信を決める"
+        ],
+        [
+          "暗号化",
+          "通信の中身を読めない形にする"
+        ],
+        [
+          "ウイルス対策",
+          "ファイルや動きに不正がないか調べる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

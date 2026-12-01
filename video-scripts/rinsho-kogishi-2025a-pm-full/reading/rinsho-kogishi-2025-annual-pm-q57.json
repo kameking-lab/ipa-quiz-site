@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1.6です。",
+      "say": "正解は4番。100メガビット毎秒の50パーセントを使い、80メガビットを送るには1.6秒です。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "10メガバイトイコール10かける8イコール80エムビーアイティーです。実効速度は100メガビット毎秒かける0.5イコール50メガビット毎秒です。時間は80割る50イコール1.6秒になります。",
+      "say": "1.6秒です。条件は、画像が10メガバイト、回線の最大速度が毎秒100メガビット、効率は50パーセントです。1バイトは8ビットなので、画像は80メガビットです。実際の速さは最大の半分で毎秒50メガビットです。80を50で割ると1.6秒になります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "10メガバイトイコール10かける8イコール80エムビーアイティーです。",
+      "say": "画像はバイト、回線の速さはビットで示されています。最初に単位をそろえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.1",
       "error_span": "0.1",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.6",
       "error_span": "0.6",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.8",
       "error_span": "0.8",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.2",
       "error_span": "3.2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -262,6 +262,35 @@
       "literal": "Mbit",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "エムビーアイティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "画像のダウンロードにかかる時間",
+      "caption": "ファイルの量と速さで単位をそろえる",
+      "rows": [
+        [
+          "ファイルの量",
+          "10 MB × 8 = 80 Mbit"
+        ],
+        [
+          "実際の速さ",
+          "100 Mbps × 0.50 = 50 Mbit/s"
+        ],
+        [
+          "所要時間",
+          "80 Mbit ÷ 50 Mbit/s = 1.6 s"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 MB（画像）",
+        "100 Mbps（最大速度）",
+        "50％（伝送効率）",
+        "1 B = 8 bit"
+      ],
+      "progressive": true,
+      "after_segment": "reason-10"
     }
   ]
 }

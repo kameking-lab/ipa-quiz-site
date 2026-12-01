@@ -128,7 +128,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。感、電エムイー機器の100ボルト側電源導線の開路です。",
+      "say": "正解は3番。電源線が切れると電気の通り道が途切れます。それだけでは感電の説明になりません。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "感電は、電流が人体を通って流れることで起こる。電源導線が開路、断線、すると電流の経路が途切れ、機器は通電しなくなる。そのため、開路が感電の原因になるとは考えにくい。感電の原因になるのは、漏れ電流の増大、保護接地線の断線、地絡などである。よって、考えにくい組合せは選択肢3である。",
+      "say": "「感電と、100ボルト側の電源線の開路」です。開路とは、線などが切れて電気が通る道が途切れることです。感電には、体を通って電流が流れる道が要ります。空調の不備による感染、酸素容器の急開放による発火、消毒後の電気メスによる火災、測定用電極による熱傷は考えられる組合せです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -149,7 +149,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "感電は、電流が人体を通って流れることで起こる。",
+      "say": "感電は体を通る電流で起こります。電源線の断線と、機器から体へ電気が漏れることを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "感　染 手術室内の空調管理の不備",
       "error_span": "感　染 手術室内の空調管理の不備",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "発　火 酸素ボンベの急激なバルブの開放",
       "error_span": "発　火 酸素ボンベの急激なバルブの開放",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "火　災 アルコール消毒直後の電気メスの使用",
       "error_span": "火　災 アルコール消毒直後の電気メスの使用",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱　傷 経皮的血液ガス測定用電極の同一部位での長時間使用",
       "error_span": "熱　傷 経皮的血液ガス測定用電極の同一部位での長時間使用",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -224,6 +224,24 @@
     {
       "claim": "感電は、電流が人体を通って流れることで起こる。電源導線が開路（断線）すると電流の経路が途切れ、機器は通電しなくなる。そのため、開路が感電の原因になるとは考えにくい。感電の原因になるのは、漏れ電流の増大、保護接地線の断線、地絡などである。よって、考えにくい組合せは選択肢3である。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "電気の事故で見る電流の経路",
+      "caption": "配線が途切れることと、体に電流が流れることは異なる",
+      "rows": [
+        [
+          "開路",
+          "通常の電気の通り道が途切れる"
+        ],
+        [
+          "感電",
+          "体が電気の通り道になる"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

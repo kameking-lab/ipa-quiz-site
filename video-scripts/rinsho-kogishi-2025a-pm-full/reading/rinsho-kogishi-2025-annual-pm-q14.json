@@ -136,7 +136,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エスティーエーエヌエフオーアールディー分類です。",
+      "say": "正解は5番。上行大動脈に解離が達しているかを分ける、スタンフォード分類です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "急性大動脈解離は、解離の範囲によってエスティーエーエヌエフオーアールディー分類で分けます。上行大動脈に解離があるものをエー型、ないものをビー型とします。エー型は原則として緊急手術の適応で、ビー型は降圧などの内科的治療が中心です。したがって正解は5です。",
+      "say": "スタンフォード分類です。解離は、大動脈の壁の中に血液が入り、壁が層に分かれることです。心臓から上に向かう上行大動脈を含むものがエー型です。含まないものがビー型です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ティーエヌエム分類は悪性腫瘍の進行度、原発巣、リンパ節、遠隔転移、の分類で、大動脈解離には用いません。",
+      "say": "1番のティーエヌエム分類は、腫瘍の大きさ、リンパ節、離れた臓器への広がりでがんの進み方を見ます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジーオーエルディー分類は慢性閉塞性肺疾患、シーオーピーディー、の気流閉塞の重症度分類です。",
+      "say": "2番のゴールド分類は、慢性閉塞性肺疾患の状態を評価するときに使います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -186,7 +186,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ケーアイエルエルアイピー分類は急性心筋梗塞での心不全の重症度分類です。",
+      "say": "3番のキリップ分類は、心筋梗塞のときに心不全の重さを判断します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -198,7 +198,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エフオーアールアールイーエスティーイーアール分類は急性心筋梗塞などで、心係数と肺動脈楔入圧から循環動態を分ける分類です。",
+      "say": "4番のフォレスター分類は、心臓が送り出す血液と肺に血液がたまる度合いをもとに、血の巡りを分類します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -210,7 +210,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "上行大動脈に解離があるものをエー型、ないものをビー型とします。",
+      "say": "大動脈解離は血管の壁が裂ける病気です。心臓から出た直後の部分に及ぶかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "TNM 分類",
       "error_span": "TNM 分類",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "GOLD 分類",
       "error_span": "GOLD 分類",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "Forrester 分類",
       "error_span": "Forrester 分類",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -309,6 +309,24 @@
       "literal": "COPD",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "シーオーピーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "大動脈解離のスタンフォード分類",
+      "caption": "上行大動脈に及ぶかを確認",
+      "rows": [
+        [
+          "A型",
+          "上行大動脈に解離がある"
+        ],
+        [
+          "B型",
+          "上行大動脈に解離がない"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

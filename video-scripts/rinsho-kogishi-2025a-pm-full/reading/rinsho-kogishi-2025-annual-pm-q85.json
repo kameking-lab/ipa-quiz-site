@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。生体組織の力学的挙動は弾性要素と粘性要素の直並列モデルで表される。",
+      "say": "正解は5番。体の組織は、ばねのように戻る働きと、時間をかけて変形する働きを組み合わせて表せます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "生体組織は弾性、ばね、と粘性、ダッシュポット、の両方の性質を持つ粘弾性体です。そのため、力学的挙動はブイオーアイジーティーモデルやエムエーエックスダブリューイーエルエルモデルなど、弾性要素と粘性要素を直列、並列に組み合わせたモデルで表されます。よって5が正しい選択肢です。",
+      "say": "「弾性要素と粘性要素を直列や並列に組んだモデルで表す」です。弾性は、力を取り除くと元に戻ろうとする性質です。粘性は、変形する速さに関わります。生体組織には両方があるので、組み合わせて表します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。血液は赤血球などの血球を含み、特に低せん断速度で粘度がせん断速度に依存する非ニュートン流体です。太い血管では近似的にニュートン流体として扱うことがありますが、血液はニュートン流体であると言い切るのは誤りです。",
+      "say": "1番は血液をニュートン流体とします。血液は流れ方によって粘りの程度が変わるため、一般に非ニュートン流体です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。生体軟組織の応力、ひずみ関係は、ひずみが大きくなるほど硬くなる非線形性を示します。線形ではありません。",
+      "say": "2番は軟組織が直線的に変形するとします。強く引っ張ると硬くなるなど、力と変形が単純に比例しないことがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -176,7 +176,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。音響インピーダンスは密度かける音速で決まります。骨は筋肉より密度も音速も大きいので、骨のほうが大きくなります。",
+      "say": "3番は筋肉の方が骨より音響インピーダンスが大きいとします。音の伝わり方に関わるこの値は、骨の方が大きいです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エラスチンは伸びやすく、ヤング率は小さい、約1メガパスカル程度、です。コラーゲンは強靭でヤング率が大きいので、大小関係が逆です。",
+      "say": "4番はエラスチンの方がコラーゲンよりヤング率が大きいとします。伸びにくさを表すこの値はコラーゲンの方が大きいです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -204,7 +204,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "生体組織は弾性、ばね、と粘性、ダッシュポット、の両方の性質を持つ粘弾性体です。",
+      "say": "体を引っ張ったときの変形は、力の大きさに加え、力をかけた時間にも左右されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "血液はニュートン流体である。",
       "error_span": "血液はニュートン流体である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "生体軟組織の変形挙動は線形である。",
       "error_span": "生体軟組織の変形挙動は線形である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋肉の音響インピーダンスは骨よりも大きい。",
       "error_span": "筋肉の音響インピーダンスは骨よりも大きい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "エラスチンのヤング率はコラーゲンよりも大きい。",
       "error_span": "エラスチンのヤング率はコラーゲンよりも大きい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -288,6 +288,24 @@
       "literal": "MPa",
       "meaning": "測定単位",
       "reading": "メガパスカル"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "生体組織の変形を表す2つの要素",
+      "caption": "元に戻る性質と、時間が関わる性質",
+      "rows": [
+        [
+          "弾性要素",
+          "ばねのように元に戻ろうとする"
+        ],
+        [
+          "粘性要素",
+          "変形の速さに応じて抵抗する"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

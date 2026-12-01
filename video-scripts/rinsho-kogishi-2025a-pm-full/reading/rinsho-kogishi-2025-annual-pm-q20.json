@@ -135,7 +135,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、ビー、イーです。",
+      "say": "正解は2番。肝臓の働きの低下が明らかになり、黄疸、腹水、女性化乳房が見られます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "非代償期の肝硬変では、肝機能の低下と門脈圧亢進によって黄疸、腹水、浮腫、肝性脳症、食道静脈瘤などが現れます。女性化乳房も、肝臓でのエストロゲン不活化が低下するために生じる所見です。したがってエー、ビー、イーが正解です。",
+      "say": "エーの黄疸、ビーの腹水、イーの女性化乳房です。非代償期は、傷んだ肝臓が必要な働きを補えなくなった段階です。黄色い色素が増えると黄疸が出ます。血液の流れが滞るなどすると腹に水がたまり、ホルモンのバランスの変化で乳房がふくらむこともあります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -156,7 +156,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エー、黄疸、とビー、腹水、は正しいです。ただし、シーの高コレステロール血症は誤りです。肝硬変では合成能が低下し、血清総コレステロールはむしろ低下します。",
+      "say": "1番のシーは血液のコレステロールが高くなるとします。肝臓の働きが落ちると、コレステロールを作る力が落ちることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エー、黄疸、とイー、女性化乳房、は正しいです。ただし、ディーの血尿は肝硬変の典型的な所見ではありません。",
+      "say": "3番にはディーの血尿が入ります。血尿は尿の通り道などから出血したときに見られ、代表的な肝硬変の症状ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビー、腹水、は正しいです。ただし、シー、高コレステロール血症、とディー、血尿、は典型的な所見ではありません。",
+      "say": "4番は腹水を含みますが、コレステロールの増加と血尿は特徴に当たりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。シー、高コレステロール血症、とディー、血尿、は誤りです。イーだけが正しく、ほかの二つが誤りなので不適切です。",
+      "say": "5番にある女性化乳房は見られますが、黄疸と腹水を含んでいません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -204,7 +204,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "女性化乳房も、肝臓でのエストロゲン不活化が低下するために生じる所見です。",
+      "say": "肝硬変が進むと、色素の処理、血液の流れ、ホルモンの調節に変化が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ、ｃ",
       "error_span": "ａ、ｂ、ｃ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｄ、ｅ",
       "error_span": "ａ、ｄ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ、ｄ",
       "error_span": "ｂ、ｃ、ｄ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ、ｅ",
       "error_span": "ｃ、ｄ、ｅ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -313,6 +313,28 @@
       "literal": "d",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "肝硬変が非代償期に進んだとき",
+      "caption": "働きの低下が症状として現れる",
+      "rows": [
+        [
+          "黄色い色素の処理が低下",
+          "黄疸"
+        ],
+        [
+          "血液の流れなどが変わる",
+          "腹水"
+        ],
+        [
+          "ホルモンの調節が変わる",
+          "女性化乳房"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }

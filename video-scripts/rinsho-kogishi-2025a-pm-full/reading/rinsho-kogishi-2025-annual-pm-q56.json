@@ -152,7 +152,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。5です。",
+      "say": "正解は4番。高い方の5ボルトが出力になり、3ボルト側からの電流は止まります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2つのダイオードは、各電源から出力の共通点へ向かう順方向に接続されています。これは最大値を選ぶ論理和回路です。5ボルト側のダイオードが導通するとブイオーは5ボルトになります。このとき3ボルト側のダイオードは、アノード3ボルト、カソード5ボルトで逆バイアスになり遮断されます。よってブイオーイコール5ボルトです。",
+      "say": "5ボルトです。条件は、3ボルトと5ボルトの電源からそれぞれダイオードが出力につながります。5ボルト側が電流を通すと、出力も5ボルトになります。3ボルト側は出力側の方が高くなり、逆向きの状態なので電流を通しません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -176,7 +176,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "2つのダイオードは、各電源から出力の共通点へ向かう順方向に接続されています。",
+      "say": "理想ダイオードは、向きが合う時だけ電流を通し、通すときに電圧は下がらないと考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "−2",
       "error_span": "−2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": "2",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": "3",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "8",
       "error_span": "8",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -279,6 +279,29 @@
     {
       "claim": "2つのダイオードは、各電源から出力の共通点へ向かう順方向に接続されています。これは最大値を選ぶ論理和回路です。5 V側のダイオードが導通するとV oは5 Vになります。このとき3 V側のダイオードは、アノード3 V、カソード5 Vで逆バイアスになり遮断されます。よってV o = 5 Vです。",
       "source": "https://www.jaame.or.jp/ce/past-test.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "ダイオードで高い電圧を選ぶ",
+      "caption": "理想ダイオードは導通しているときの電圧降下が0 V",
+      "rows": [
+        [
+          "5 V側",
+          "電流を通し、出力が5 Vになる"
+        ],
+        [
+          "3 V側",
+          "出力側が高くなり、電流を通さない"
+        ]
+      ],
+      "pinned_numbers": [
+        "入力3 V・5 V",
+        "理想ダイオード"
+      ],
+      "progressive": true,
+      "after_segment": "reason-12"
     }
   ]
 }

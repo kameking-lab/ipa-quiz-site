@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エー、イーです。",
+      "say": "正解は2番。低体温では二酸化炭素を補って酸性・アルカリ性の度合いを整えます。温め直すときの温度差は10度以内です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "正しいのはエーとイーである。ピーエイチスタット法では、低体温でシーオーツー溶解度が上がり、補正前の血液ピーエイチがアルカリ側に傾く。これを補正するため、温度非補正でピーエイチ7.4前後に保つようにシーオーツーを付加する。急速な復温は気泡形成や脳障害の原因になるため、脱血温と送血温の差は10度以内にする。プロタミンは離脱後に投与し、脱血管を先に抜去する。人工呼吸は離脱の過程で再開する。",
+      "say": "エーとイーです。ピーエイチスタットは、患者の実際の体温での、血液の酸性やアルカリ性の度合いを管理します。低体温では二酸化炭素を補います。温め直す際は、体へ戻す血液と、体から取る血液の温度差を10度以内にします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは正しいが、ビーは誤り。プロタミンは人工心肺を離脱した後に投与する。離脱前に投与すると回路内で凝固する危険がある。",
+      "say": "1番のビーは、循環量を減らす前にプロタミンを使うとします。血液を固まりにくくした薬の作用を戻すのは、人工心肺から離脱したあとです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーもシーも誤り。離脱後は脱血カニューレを先に抜き、送血カニューレから容量を負荷できるようにしておく。",
+      "say": "3番のシーは血を体へ戻す管を先に抜くとします。通常は、体から血を取り出す管の方を先に抜きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -185,7 +185,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーもディーも誤り。人工呼吸は完全離脱を待たず、離脱の過程、肺の再膨張後、で再開する。",
+      "say": "4番のディーは完全に離脱するまで呼吸器を使わないとします。離脱に向けて、人工呼吸を再開します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -197,7 +197,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。イーは正しいが、ディーは誤りである。",
+      "say": "5番の温度差10度以内は合っています。人工呼吸の再開を完全な離脱後まで待つ記述が誤りです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -209,7 +209,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "正しいのはエーとイーである。",
+      "say": "冷やしている間の血液の状態と、温め直すときの血液の温度差を別々に管理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
       "error_span": "ａ、ｂ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
       "error_span": "ｂ、ｃ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ",
       "error_span": "ｃ、ｄ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -333,6 +333,24 @@
       "literal": "CO2",
       "meaning": "略語・用語の読み",
       "reading": "シーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "人工心肺で管理する2つの条件",
+      "caption": "冷却中と温め直すときを分ける",
+      "rows": [
+        [
+          "低体温中・pHスタット",
+          "二酸化炭素を加え、実際の体温でのpHを調整"
+        ],
+        [
+          "復温中",
+          "脱血と送血の温度差を10℃以内に"
+        ]
+      ],
+      "after_segment": "reason-10"
     }
   ]
 }
