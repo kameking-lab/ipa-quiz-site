@@ -1,0 +1,165 @@
+{
+  "question_id": "toso1-2024-early-gakka-a-012",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B81-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B81-%E5%A1%97%E8%A3%85%EF%BC%88%E5%BB%BA%E7%AF%89%E5%A1%97%E8%A3%85%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "同じ明るさの灰色でも、白地を背景にした灰色は、黒地を背景にした灰色よりも明るく見える。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "同じ明るさの灰色でもについて、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。同じ明るさの灰色でも。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "同じ明るさの灰色でも、白地を背景にした灰色は、黒地を背景にした灰色よりも明るく見える。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "同じ明るさの灰色でもについて、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.06",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ、誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "明度は、見た目の明るさです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、同じ明るさの灰色でも、白地を背景にした灰色は、黒地を背景にした灰色よりも明るく見えるという内容でした。明度の対比により、白い背景の灰色は暗く、黒い背景の灰色は明るく見えます。記述は逆です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q12.09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "明度の対比により、白い背景の灰色は暗く、黒い背景の灰色は明るく見えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "同じ明るさの灰色でも、白地を背景にした灰色は、黒地を背景にした灰色よりも明るく見える。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q12.08"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "同じ明るさの灰色でも、白地を背景にした灰色は、黒地を背景にした灰色よりも明るく見える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.08"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.08",
+        "q12.09"
+      ],
+      "kind": "compare",
+      "title": "同じ明るさの灰色でも",
+      "rows": [
+        [
+          "記述は誤り",
+          "明度の対比により、白い背景の灰色は暗く、黒い背景の灰色は明るく見えます。記述は逆です"
+        ]
+      ],
+      "active": {
+        "q12.08": 0
+      }
+    }
+  ]
+}
