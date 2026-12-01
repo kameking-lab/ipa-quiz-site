@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。推力は瞬間的に機体に作用するカで、ロケットの運搬能力に直接関係するものは総推力と呼ばれ、推力の時間積分で定義されるの肢です。",
+      "say": "正解は4番。一瞬に働く力と、ある時間の間にその力が及ぼす作用を区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "推力積はアイイコール積分エフ ディー ティーで単位エヌかけるエス。",
+      "say": "4番は「推力の時間積分」を総推力と呼んでいます。この量は推力積とも呼ばれ、力と時間を合わせて考える量です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -151,7 +151,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "燃焼中に与える運動量変化に対応する。",
+      "say": "グラフにすると、力を縦軸、時間を横軸にした曲線の下の面積です。単位はニュートン秒です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。誤りは質量比をそのまま掛けること。理想速度増分はデルタブイイコールジー0 アイ エス ピー 自然対数、エム0割るmf、で、質量比の自然対数が必要です。",
+      "say": "1番は、質量の変化と速度の変化がそのまま比例する形にしている点が違います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。誤りはノズルを除く。比推力はノズルの膨張、圧力推力も含む推進系性能で、アイ エス ピーイコールエフ、ṁジー0、で定義する。",
+      "say": "2番は、推進系全体での働きから部品の一部を外して考えている点が違います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -185,7 +185,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。エム0割るmfという定義はよいが、同じ推進剤量で構造を軽くすると燃焼後質量が減り、質量比は一般に大きくなる。低くなるが逆。",
+      "say": "3番は、全体の質量に占める構造の割合が変わったときの質量比の向きを取り違えています。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -197,7 +197,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。打上げ能力は射場緯度、地球自転、目標軌道等にも左右される。ロケットだけで決まり地理条件で変わらない、という断定が誤り。",
+      "say": "5番は打上げ地点と目標軌道の違いが能力に関係することを見落としています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "推力の瞬間値と時間積分を区別する。",
+      "say": "推力は一瞬の力。推力積は時間とともに働いた力を合計した量です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -246,7 +246,7 @@
       "judgement_span": "推力は瞬間的に機体に作用するカで、ロケットの運搬能力に直接関係するものは総推力と呼ばれ、推力の時間積分で定義される。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -337,6 +337,22 @@
       "literal": "F",
       "meaning": "英字・略語",
       "reading": "エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "compare",
+      "title": "力と推力積",
+      "rows": [
+        [
+          "推力",
+          "瞬間の力（N）;推力積＝力と時間のグラフの面積（N·s）"
+        ]
+      ]
     }
   ]
 }
