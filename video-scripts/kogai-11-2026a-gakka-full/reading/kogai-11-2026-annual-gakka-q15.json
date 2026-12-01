@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。十の六乗倍です。",
+      "say": "正解は二番。音圧は十の六乗倍、つまり約百万倍です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "音圧レベル差は、音圧の比の常用対数に二十を掛けた値です。百二十を二十で割ると六なので、元の比は十の六乗です。",
+      "say": "二番は「十の六乗倍」でした。条件は千ヘルツの純音で、最大が百二十デシベルです。最小の可聴値を基準とするので、差は百二十デシベルです。音圧が十倍になるごとに、音圧レベルは二十デシベル上がります。百二十を二十で割ると六です。十倍を六回重ねるので百万倍です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "音圧の比をデシベルで表すときの係数は二十です。",
+      "say": "音圧の倍率へ戻すには、レベル差を二十で割って十の何乗かを求めます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -229,6 +229,30 @@
       "literal": "dB",
       "meaning": "記号、略語または単位の読み",
       "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "音圧レベル差を倍率に戻す",
+      "rows": [
+        [
+          "指数",
+          "120 ÷ 20 → 6"
+        ],
+        [
+          "音圧比",
+          "10⁶ → 1,000,000倍"
+        ]
+      ],
+      "caption": "音圧が10倍で20 dB上昇",
+      "pinned_numbers": [
+        "最大可聴値 120 dB",
+        "周波数 1,000 Hz",
+        "最小可聴値を基準"
+      ],
+      "progressive": true
     }
   ]
 }

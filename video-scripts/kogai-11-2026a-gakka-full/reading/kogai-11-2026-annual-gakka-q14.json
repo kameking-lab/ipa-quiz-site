@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。音の強さのレベルと、十のマイナス十二乗ワット。",
+      "say": "正解は四番。音の強さの基準を、十のマイナス十二乗ワットとした組合せが誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "音の強さは、単位面積当たりに音が運ぶパワーです。基準の量は十のマイナス十二乗ワット毎平方メートルなので、ワットのみとした四番は誤りです。",
+      "say": "四番は「音の強さの基準の単位はワット」でした。音の強さは、音が一平方メートル当たりに運ぶパワーです。基準の数字は十のマイナス十二乗で合っていますが、単位はワット毎平方メートルです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。騒音レベルは周波数補正した音圧レベルで、基準音圧は同じです。",
+      "say": "二番は「騒音レベルの基準音圧は二掛ける十のマイナス五乗パスカル」でした。耳の感じ方に合わせて測る値ですが、基準の音圧は音圧レベルと共通です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。等価騒音レベルはエネルギーの時間平均をレベルに戻す指標で、音圧の基準量は同じです。",
+      "say": "三番は「等価騒音レベルも同じ基準音圧」でした。時間でエネルギーを平均する指標で、音圧をレベルに換える基準は同じです。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。音響パワーは音源全体のパワーを表すため、基準量の単位はワットです。",
+      "say": "五番は「音響パワーの基準は十のマイナス十二乗ワット」でした。音源全体が出すパワーなので、面積で割らずに表します。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "音の強さと音響パワーは、単位面積当たりか全体かで区別します。",
+      "say": "音圧にはパスカル、面積当たりの音の強さにはワット毎平方メートル、全体のパワーにはワットを使います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -238,14 +238,14 @@
       "verdict": "incorrect",
       "judgement_span": "等価騒音レベル／2 × 10⁻⁵ Pa",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "音の強さのレベル／10⁻¹² W",
-      "error_span": "音の強さのレベル／10⁻¹² W",
+      "judgement_span": "10⁻¹² W",
+      "error_span": "10⁻¹² W",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -256,6 +256,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "音のレベルの基準量",
+      "rows": [
+        [
+          "音圧・騒音・等価騒音",
+          "2 × 10⁻⁵ Pa"
+        ],
+        [
+          "音の強さ",
+          "10⁻¹² W/m²"
+        ],
+        [
+          "音響パワー",
+          "10⁻¹² W"
+        ]
+      ],
+      "caption": "数値が同じでも単位が異なる"
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。呼び加圧能力が二千九百四十一キロニュートン以上の液圧プレス、矯正プレスを除く。は騒音発生施設に該当する。",
+      "say": "正解は三番。二千九百四十一キロニュートン以上の液圧プレスを騒音発生施設とした記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "公害防止組織法の騒音発生施設と振動発生施設の区分を取り違えた記述。",
+      "say": "三番は「矯正用を除く、二千九百四十一キロニュートン以上の液圧プレスは騒音発生施設」でした。キロニュートンは押す力の単位です。この条件の液圧プレスは、公害防止組織法の施行令では振動発生施設に入ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。この呼び加圧能力以上の機械プレスは、騒音発生施設の対象になる。",
+      "say": "一番は「九百八十キロニュートン以上の機械プレスは騒音発生施設」でした。機械プレスは機械の力で材料を押す設備で、この能力以上なら対象です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。この重量以上のハンマーを使用する鍛造機は、振動発生施設に該当する。",
+      "say": "二番は「落下部分が一トン以上のハンマーを使う鍛造機は振動発生施設」でした。鍛造機は金属をたたいて成形する機械です。振動では、落ちる部分の重さが対象を分けます。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。この能力以上の機械プレスは、振動発生施設にも該当する。",
+      "say": "四番は「九百八十キロニュートン以上の機械プレスは振動発生施設」でした。同じ機械プレスが、振動側の区分にも入ります。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。この重量以上のハンマーを使う鍛造機は、騒音発生施設にも該当する。",
+      "say": "五番は「落下部分が一トン以上のハンマーを使う鍛造機は騒音発生施設」でした。同じ重さの条件で、騒音側の対象にもなります。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ここに示す液圧プレスを騒音発生施設とはしない。",
+      "say": "機械プレスや鍛造機は両方の発生施設に入り、設問の液圧プレスは振動発生施設に入ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,41 +233,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "呼び加圧能力が980 キロニュートン以上の機械プレスは騒音発生施設に該当する。",
+      "judgement_span": "980 キロニュートン以上の機械プレス",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "落下部分の重量が1 トン以上のハンマーを使用する鍛造機は振動発生施設に該当する。",
+      "judgement_span": "重量が1 トン以上のハンマー",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "呼び加圧能力が2941 キロニュートン以上の液圧プレス（矯正プレスを除く。） は騒音発生施設に該当する。",
-      "error_span": "呼び加圧能力が2941 キロニュートン以上の液圧プレス（矯正プレスを除く。） は騒音発生施設に該当する。",
+      "judgement_span": "騒音発生施設に該当する",
+      "error_span": "騒音発生施設に該当する",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "呼び加圧能力が980 キロニュートン以上の機械プレスは振動発生施設に該当する。",
+      "judgement_span": "振動発生施設に該当する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "落下部分の重量が1 トン以上のハンマーを使用する鍛造機は騒音発生施設に該当する。",
+      "judgement_span": "騒音発生施設に該当する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -275,6 +275,33 @@
     {
       "claim": "騒音発生施設と振動発生施設の判定根拠",
       "source": "https://laws.e-gov.go.jp/law/346AC0000000107"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "指定地域内の発生施設の区分",
+      "rows": [
+        [
+          "液圧プレス 2,941 kN以上",
+          "振動。矯正プレスを除く"
+        ],
+        [
+          "機械プレス 980 kN以上",
+          "騒音・振動"
+        ],
+        [
+          "鍛造機 落下部分1 t以上",
+          "騒音・振動"
+        ]
+      ],
+      "caption": "施設名と規模の条件を照合"
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。六十三です。",
+      "say": "正解は五番。工場の振動レベルは六十三デシベルです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "稼働時の六十三デシベルから停止時の五十二デシベルを引くと、差は十一デシベルです。差が十デシベル以上なので、暗振動の補正は不要です。",
+      "say": "五番は「六十三デシベル」でした。暗振動とは、調べたい設備以外が起こす振動です。条件は、運転中が六十三デシベル、停止中が五十二デシベルです。この差を求めると十一デシベルです。十デシベル以上の差があるので、暗振動の補正は不要です。運転中の六十三デシベルを使います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この場合は、稼働時の六十三デシベルをそのまま採用します。",
+      "say": "停止中の値は補正が必要かの判定に使い、差が十デシベル以上なら稼働時の値を採ります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -230,6 +230,34 @@
     {
       "claim": "暗振動の補正の判定根拠",
       "source": "https://laws.e-gov.go.jp/law/351AC0000000064"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "暗振動の補正が必要か",
+      "rows": [
+        [
+          "レベル差",
+          "63 − 52 → 11 dB"
+        ],
+        [
+          "補正の判定",
+          "11 dB ≥ 10 dB"
+        ],
+        [
+          "採用",
+          "63 dB"
+        ]
+      ],
+      "caption": "差が10 dB以上なら稼働時の値",
+      "pinned_numbers": [
+        "稼働 63 dB",
+        "停止 52 dB",
+        "補正不要の境界 10 dB"
+      ],
+      "progressive": true
     }
   ]
 }

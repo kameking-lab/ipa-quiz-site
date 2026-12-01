@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。十です。",
+      "say": "正解は四番。規制対象外と対象の比は、約十です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "工場、事業場振動の苦情は七百三十六件で、規制対象の六十九件を引くと対象外は六百六十七件です。六百六十七を六十九で割ると約九点六七です。",
+      "say": "四番は「十」でした。二千二十三年度の工場や事業場の振動の苦情は、合計七百三十六件です。うち指定地域内の特定工場等は六十九件です。合計から六十九件を引くと、それ以外は六百六十七件です。問題はそれ以外を規制対象で割るので、六百六十七を六十九で割ります。約九点六七で、最も近い値は十です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "規制対象外の件数を分子、規制対象の件数を分母にします。",
+      "say": "全体から規制対象を引いて対象外を求めたら、対象外の件数が分子です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -223,6 +223,29 @@
     {
       "claim": "工場振動の苦情件数比の判定根拠",
       "source": "https://www.env.go.jp/content/000295621.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "工場振動の苦情件数比",
+      "rows": [
+        [
+          "対象外の件数",
+          "736 − 69 → 667件"
+        ],
+        [
+          "件数比",
+          "667 ÷ 69 → 約9.67"
+        ]
+      ],
+      "caption": "対象外の件数を対象件数で割る",
+      "pinned_numbers": [
+        "2023年度の工場・事業場 計736件",
+        "指定地域内の特定工場等 69件"
+      ],
+      "progressive": true
     }
   ]
 }

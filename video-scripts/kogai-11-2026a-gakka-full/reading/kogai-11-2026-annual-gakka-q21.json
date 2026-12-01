@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。特定施設の届出数の内訳をみると、金属加工機械及び圧縮機で全体の八割以上を占めていた、環境省、令和五年度振動規制法等施行状況調査報告書。",
+      "say": "正解は四番。金属加工機械と圧縮機だけで全体の八割以上とした記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "特定施設数は金属加工機械三十点六パーセント、圧縮機二十七点一パーセントで、合計五十七点七パーセント。織機二十六点七パーセントも含めた三種類なら八十四点四パーセントとなる。",
+      "say": "四番は「特定施設では、金属加工機械と圧縮機で八割以上」でした。特定工場の件数ではなく、設備の数を集計した割合です。金属加工機械が三十点六パーセント、圧縮機が二十七点一パーセントです。足すと五十七点七パーセントで、八割に届きません。織機の二十六点七パーセントまで加えると、八割を超えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。令和五年度報告では特定工場等の届出総数は十万件を超え、この記述は正しい。",
+      "say": "一番は「特定工場等が十万件を超えた」でした。これは設備が置かれている工場や事業場の数です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。特定施設の届出総数が八十万件を超えたという記述は、同年度の集計と合う。",
+      "say": "二番は「特定施設が八十万件を超えた」でした。一つの工場に複数の設備があるため、設備を数えた結果は工場数とは違います。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。主な施設として圧縮機を届け出た工場等が最多という記述は正しい。",
+      "say": "三番は「主な設備が圧縮機の工場が最多」でした。何の設備を主に使う工場なのかで分類する集計です。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。建設作業による振動が三十メートル地点で七十デシベルを超える場合があるという記述は正しい。",
+      "say": "五番は「建設作業では三十メートル先で七十デシベルを超える場合がある」でした。建設作業の調査であり、工場の届出件数の統計とは別です。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二種類で八割以上とした点が誤り。",
+      "say": "工場を数える表か、設備を数える表かを確かめてから、機械の割合を比べます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,41 +233,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "特定工場等の届出の総数は10 万件を超えた（環境省：令和5 年度振動規制法等施行状況調査報告書）。",
+      "judgement_span": "特定工場等の届出の総数",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "特定施設の届出の総数は80 万件を超えた（環境省：令和5 年度振動規制法等施行状況調査報告書）。",
+      "judgement_span": "特定施設の届出の総数",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "特定工場等総数の内訳をみると，主な特定施設として圧縮機を届け出ているものが最も多い（環境省：令和5 年度振動規制法等施行状況調査報告書）。",
+      "judgement_span": "主な特定施設として圧縮機",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "特定施設の届出数の内訳をみると，金属加工機械及び圧縮機で全体の8 割以上を占めていた（環境省：令和5 年度振動規制法等施行状況調査報告書）。",
-      "error_span": "特定施設の届出数の内訳をみると，金属加工機械及び圧縮機で全体の8 割以上を占めていた（環境省：令和5 年度振動規制法等施行状況調査報告書）。",
+      "judgement_span": "金属加工機械及び圧縮機で全体の8 割以上",
+      "error_span": "金属加工機械及び圧縮機で全体の8 割以上",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "建設作業振動では，30 m 地点で振動レベルが70 dB を超える場合がある（環境省：平成23 年度建設作業振動対策に関する検討調査業務報告書）。",
+      "judgement_span": "30 m 地点で振動レベルが70 dB",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -292,6 +292,30 @@
     {
       "claim": "工場振動と建設作業振動の判定根拠",
       "source": "https://www.env.go.jp/content/000295621.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "特定施設の種類別の割合",
+      "rows": [
+        [
+          "金属加工機械と圧縮機",
+          "30.6% ＋ 27.1% → 57.7%"
+        ],
+        [
+          "織機を含む3種類",
+          "57.7% ＋ 26.7% → 84.4%"
+        ]
+      ],
+      "caption": "8割を超えるには織機を含めた3種類",
+      "pinned_numbers": [
+        "金属加工機械 30.6%",
+        "圧縮機 27.1%",
+        "織機 26.7%"
+      ],
+      "progressive": true
     }
   ]
 }

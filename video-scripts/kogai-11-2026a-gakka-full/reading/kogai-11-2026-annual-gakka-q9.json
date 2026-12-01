@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。騒音に係る環境基準、道路に面する地域、では、幹線交通を担う道路に近接する空間については、特例の基準値を定めている。",
+      "say": "正解は三番。幹線道路に近接する空間に特例の基準値を設けている、という記述です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "幹線交通を担う道路に近接する空間には、通常の道路沿道の区分とは別の特例値がある。",
+      "say": "三番は「幹線交通を担う道路のすぐ近くには特例値がある」でした。環境基準とは、人が生活する場所で保ってほしい環境の目安です。道路沿いの騒音では、幹線道路に特に近い場所に、通常の地域区分とは別の値が定められます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。交通量が少ない時間の静かな状態もエルエー九五に反映されるため、記述した大小関係で一般化できない。",
+      "say": "一番は「夜に交通量が減ると、エルエー五は大きく下がり、エルエー九十五はあまり下がらない」でした。エルエー五は大きめの音、エルエー九十五は静かな側の値です。交通量が減ったときの下がり方は、この記述のように一律に決められません。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。道路に面する地域の環境基準の時間区分は昼間と夜間であり、朝、夕の別区分を加えていない。",
+      "say": "二番は「昼間、朝晩、夜間に分ける」でした。道路に面する地域の環境基準で使う時間帯は昼間と夜間の二つです。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。自動車騒音の要請限度は騒音規制法に基づくもので、環境基本法に直接定めるものではない。",
+      "say": "四番は「要請限度は環境基本法に定められている」でした。要請限度は自治体が道路交通騒音への対策を求める際の目安で、騒音規制法に基づきます。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。許容限度は自動車単体の騒音に対する規制であり、ではないと否定した点が誤り。",
+      "say": "五番は「許容限度は自動車一台ごとの規制ではない」でした。車が出す騒音の許容限度は、一台ごとに適用する値です。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "以上が、自動車交通騒音の判断のポイントです。",
+      "say": "道路近くの生活環境の基準、対策を要請する限度、車そのものの許容限度を区別しましょう。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,23 +233,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "昼間に比べて夜間に交通量が減るような道路においては，夜間のLA5 は昼間に比べてかなり低下するのに対して，LA95 の低下は少ない。",
-      "error_span": "昼間に比べて夜間に交通量が減るような道路においては，夜間のLA5 は昼間に比べてかなり低下するのに対して，LA95 の低下は少ない。",
+      "judgement_span": "LA95 の低下は少ない",
+      "error_span": "LA95 の低下は少ない",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "騒音に係る環境基準（道路に面する地域）では，昼間，朝・夕，夜間の時間帯ごとに基準値を超過する戸数及び超過する割合を評価している。",
-      "error_span": "騒音に係る環境基準（道路に面する地域）では，昼間，朝・夕，夜間の時間帯ごとに基準値を超過する戸数及び超過する割合を評価している。",
-      "reason_mode": "detailed",
+      "judgement_span": "昼間，朝・夕，夜間",
+      "error_span": "昼間，朝・夕，夜間",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "騒音に係る環境基準（道路に面する地域）では，幹線交通を担う道路に近接する空間については，特例の基準値を定めている。",
+      "judgement_span": "特例の基準値",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -257,17 +257,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "自動車騒音に係る「要請限度」は，環境基本法に定められている。",
-      "error_span": "自動車騒音に係る「要請限度」は，環境基本法に定められている。",
+      "judgement_span": "環境基本法に定められている",
+      "error_span": "環境基本法に定められている",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "騒音規制法における「許容限度」は，自動車単体に対する規制ではない。",
-      "error_span": "騒音規制法における「許容限度」は，自動車単体に対する規制ではない。",
-      "reason_mode": "detailed",
+      "judgement_span": "自動車単体に対する規制ではない",
+      "error_span": "自動車単体に対する規制ではない",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -281,6 +281,33 @@
       "literal": "LA95",
       "meaning": "原文の記号・略号",
       "reading": "エルエー九五"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-4",
+        "reason-5",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "自動車騒音に関する3つの基準",
+      "rows": [
+        [
+          "環境基準",
+          "沿道の生活環境。幹線道路近くに特例"
+        ],
+        [
+          "要請限度",
+          "道路交通騒音の対策を要請"
+        ],
+        [
+          "許容限度",
+          "車1台が出す騒音を規制"
+        ]
+      ],
+      "caption": "どこで何を評価するかを押さえる"
     }
   ]
 }

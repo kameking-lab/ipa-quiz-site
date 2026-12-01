@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。四です。",
+      "say": "正解は四番。四倍の大きさに聞こえます。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ホンは等しい大きさに聞こえる音を表す。四十ホン以上では十ホン増加ごとにラウドネスが約二倍なので、二十ホン差は約四倍。",
+      "say": "四番は「四倍」でした。ホンは、耳に同じ大きさに聞こえる音に同じ値を付けた単位です。条件は、千ヘルツの音が八十ホン、四千ヘルツの音が六十ホンです。聞こえる大きさのレベルは既にホンで示されているので、その差を二十ホンと求めます。この範囲では十ホン上がるごとに大きさは約二倍です。二倍を二回掛けて、約四倍です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "十ホン増すごとに約二倍なので、二十ホンの差では二倍を二回掛けます。",
+      "say": "ホンの差を十ずつ数え、その回数だけ聞こえる大きさを二倍して比べます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -229,6 +229,30 @@
       "literal": "kHz",
       "meaning": "記号、略語または単位の読み",
       "reading": "キロヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "純音が聞こえる大きさの比",
+      "rows": [
+        [
+          "ホンの差",
+          "80 − 60 → 20 phon"
+        ],
+        [
+          "倍率",
+          "2 × 2 → 約4倍"
+        ]
+      ],
+      "caption": "周波数が違っても、ホンで大きさを比較",
+      "pinned_numbers": [
+        "1 kHzの音 80 phon",
+        "4 kHzの音 60 phon",
+        "10 phon差で約2倍"
+      ],
+      "progressive": true
     }
   ]
 }

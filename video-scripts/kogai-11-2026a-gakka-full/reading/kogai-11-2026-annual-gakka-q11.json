@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。騒音レベル、デシベル、の算術平均として定義され、理論的予測計算に適している。",
+      "say": "正解は一番。デシベルの値をそのまま平均する、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "等価騒音レベルは音のエネルギーを時間平均してレベルに戻す指標。",
+      "say": "一番は「騒音レベルのデシベルをそのまま平均する」でした。等価騒音レベルは、変化する音を同じエネルギーの一定の音に置き換えた値です。各レベルをまずエネルギーに対応する値に戻します。それを時間で平均してから、デシベルで表します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。エネルギー量で評価するため、種々の音源や複合音源にも適用できる。",
+      "say": "二番は「複数の音源にも適用できる」でした。周囲で鳴る音を合わせたエネルギーで評価するので、音源が重なっていても使えます。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。等価騒音レベルを積分して測定する機能を備えた騒音計が使われる。",
+      "say": "三番は「最近はこの値を測る機能がある騒音計が多い」でした。この機能は、時間とともに変わる音を計器の中で積み上げて計算します。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。変動する騒音の総合的な影響を表す評価量として用いられる。",
+      "say": "四番は「感じ方や住民の反応との対応がよい」でした。音の大きさだけでなく、その音がどの程度続くかも値に反映されます。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。対象時間を選んで、短時間から八時間などの長時間まで評価できる。",
+      "say": "五番は「短時間だけでなく例えば八時間の評価にも使う」でした。測定する時間全体でエネルギーを平均する方法なので、対象時間を長く取れます。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "デシベル値の算術平均とする点が誤り。",
+      "say": "等価騒音レベルを求めるとき、平均するのはデシベルの数字ではなく音のエネルギーです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,41 +233,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "騒音レベル（dB）の算術平均として定義され，理論的予測計算に適している。",
-      "error_span": "騒音レベル（dB）の算術平均として定義され，理論的予測計算に適している。",
+      "judgement_span": "騒音レベル（dB）の算術平均",
+      "error_span": "騒音レベル（dB）の算術平均",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "種々の音源の騒音，及び複合音源に適用できる。",
+      "judgement_span": "複合音源に適用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "最近の騒音計は，等価騒音レベルの測定機能を備えるものが多い。",
+      "judgement_span": "等価騒音レベルの測定機能",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "主観的評価や住民反応との対応が優れている。",
+      "judgement_span": "住民反応との対応",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "短時間の騒音のみならず，長時間（例えば8 時間）の騒音の評価にも適している。",
+      "judgement_span": "長時間（例えば8 時間）",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -276,6 +276,31 @@
       "literal": "dB",
       "meaning": "記号、略語または単位の読み",
       "reading": "デシベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "等価騒音レベルの求め方",
+      "rows": [
+        [
+          "変換",
+          "レベル値をエネルギーに対応する量に"
+        ],
+        [
+          "平均",
+          "全測定時間で平均"
+        ],
+        [
+          "表示",
+          "平均値をデシベルに戻す"
+        ]
+      ],
+      "caption": "デシベルを直接平均しない"
     }
   ]
 }

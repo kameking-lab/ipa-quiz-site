@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。千九百七十年代に環境庁、当時、が実施した住民反応調査では、工場振動に対してよく感じると判断する確率が三十パーセントとなる振動レベルは五十デシベルであった。",
+      "say": "正解は四番。工場振動をよく感じる人が三十パーセントになるのは五十デシベルだった、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "引用した住民反応調査について、五十デシベルでよく感じる確率三十パーセントとする数値の対応が誤り。",
+      "say": "四番は「工場振動が五十デシベルなら、よく感じる人が三十パーセント」でした。これは住民の感じ方を数えた調査です。「感じる」と「よく感じる」では、同じ揺れでも選ぶ人の割合が違います。調査でいう感じ方の区分と数値を対にして読むと、四番の組合せが誤りです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。設問が指定する旧版アイエスオーの疲労、能率減退境界について示した値は正しい。",
+      "say": "一番は「旧版の規格で、上下振動の八時間の境界が九十デシベル」でした。疲れや作業効率への影響を扱う値で、設問の周波数と時間が前提です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。公害振動の影響では、睡眠への妨害が重要な生理的影響となる。",
+      "say": "二番は「公害振動の生理的影響では、睡眠の妨害が明らか」でした。揺れによって眠りが妨げられることも、体への影響に含まれます。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。建具が鳴る音を通じて振動を知ることもあり、聴覚による間接的な知覚がある。",
+      "say": "三番は「戸や障子が鳴って、建物の揺れに気付くことがある」でした。揺れを体で直接感じなくても、建具の音が手がかりになります。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。継続する公害振動の被害を、地震のような一過性の振動と同じ条件で扱うことはできない。",
+      "say": "五番は「繰り返す地盤振動に、地震のような一時的な揺れの影響を当てはめられない」でした。揺れが続く条件と、一度だけ強く揺れる条件は分けて評価します。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "評価語と割合を対で確認する。",
+      "say": "人が揺れを感じる割合を読むときは、回答の区分と調査の条件をそろえます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,41 +233,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "鉛直方向の疲労・能率減退境界（ISO 2631-1：1985）の4 ～8 Hz の8 時間許容持続時間（暴露時間）は，振動レベルでいうと90 dB となる。",
+      "judgement_span": "8 時間許容持続時間",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "生理的影響の中で，公害振動により明らかに影響がみられるのは睡眠の妨害である。",
+      "judgement_span": "睡眠の妨害",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "戸や障子などがガタガタ鳴るのを聞いて，聴覚的に建物が振動していることを知ることがある。",
+      "judgement_span": "聴覚的に建物が振動していることを知る",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "1970 年代に環境庁（当時）が実施した住民反応調査では，工場振動に対して「よく感じる」と判断する確率が30 ％となる振動レベルは50 dB であった。",
-      "error_span": "1970 年代に環境庁（当時）が実施した住民反応調査では，工場振動に対して「よく感じる」と判断する確率が30 ％となる振動レベルは50 dB であった。",
+      "judgement_span": "30 ％となる振動レベルは50 dB",
+      "error_span": "30 ％となる振動レベルは50 dB",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "継続的な地盤振動による木造建物への被害について，地震のような一過性の影響を適用することはできない。",
+      "judgement_span": "地震のような一過性の影響",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
