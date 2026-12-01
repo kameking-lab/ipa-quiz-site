@@ -1,0 +1,259 @@
+{
+  "question_id": "jidosha-2023-second-3-chassis-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_3c.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20240324_kai.pdf",
+    "law_reference_date": "2024-03-24"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、次の文章の（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち適切なものはどれか。\n\n番号灯は、（イ）後方（ロ）の距離から自動車登録番号標、臨時運行許可番号標、回送運行許可番号標又は車両番号標の数字等の表示を確認できるものであること。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1) （イ）昼間 ／（ロ）20 m"
+      },
+      {
+        "label_official": "2",
+        "text": "(2) （イ）夜間 ／（ロ）20 m"
+      },
+      {
+        "label_official": "3",
+        "text": "(3) （イ）昼間 ／（ロ）100 m"
+      },
+      {
+        "label_official": "4",
+        "text": "(4) （イ）夜間 ／（ロ）100 m"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "下の組み合わせについて、当てはまる組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。下の組み合わせ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、次の文章の、イ、と、ロ、に当てはまるものとして、下の組み合わせのうち適切なものはどれか。番号灯は、イ、後方、ロ、の距離から自動車登録番号標、臨時運行許可番号標、回送運行許可番号標又は車両番号標の数字等の表示を確認できるものであること。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イ、昼間 割る、ロ、20メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イ、夜間 割る、ロ、20メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イ、昼間 割る、ロ、100メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イ、夜間 割る、ロ、100メートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "下の組み合わせについて、当てはまる組合せはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、イ、夜間 割る、ロ、20メートルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「、イ、夜間 割る、ロ、20メートル」という内容でした。番号灯には、夜間に後方20メートルから番号標の表示を確認できる性能が求められる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「、イ、昼間 割る、ロ、20メートル」という内容でした。距離は合うが、番号灯を使って表示を確認する条件は夜間です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「、イ、昼間 割る、ロ、100メートル」という内容でした。本問の基準は夜間で、距離も100メートルではない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「、イ、夜間 割る、ロ、100メートル」という内容でした。夜間の条件は正しいが、必要な後方距離は20メートルである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "(2) （イ）夜間 ／（ロ）20 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1) （イ）昼間 ／（ロ）20 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(3) （イ）昼間 ／（ロ）100 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(4) （イ）夜間 ／（ロ）100 m",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "下の組み合わせ",
+      "rows": [
+        [
+          "（イ）昼間 ／（ロ）20 m",
+          "距離は合うが、番号灯を使って表示を確認する条件は夜間である"
+        ],
+        [
+          "（イ）昼間 ／（ロ）100 m",
+          "本問の基準は夜間で、距離も100 mではない"
+        ],
+        [
+          "（イ）夜間 ／（ロ）100 m",
+          "夜間の条件は正しいが、必要な後方距離は20 mである"
+        ]
+      ]
+    }
+  ]
+}
