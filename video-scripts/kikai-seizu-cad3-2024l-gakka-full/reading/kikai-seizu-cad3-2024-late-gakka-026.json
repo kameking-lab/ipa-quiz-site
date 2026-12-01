@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。内燃機関では、燃やしてできたガスが直接、動力を伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "内燃機関では内部で燃焼を行い、その燃焼ガスを動作流体として仕事を取り出します。",
+      "say": "問題の動作流体は、力を機械へ渡す気体や液体です。内燃機関は、中で燃料を燃やします。たとえば自動車のエンジンでは、燃焼で生じた気体が広がって、ピストンを押します。その押す働きから動力を取り出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "外部で加熱した蒸気などを使う方式と区別します。",
+      "say": "内燃機関では、燃焼でできたガスが機械を動かす側に回ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,18 +109,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "内燃機関では、燃焼ガスそのものが動作流体となり、動力が生み出される。",
+      "judgement_span": "燃焼ガスそのものが動作流体",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "内燃機関では、燃焼ガスそのものが動作流体となり、動力が生み出される。",
+      "judgement_span": "燃焼ガスそのものが動作流体",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -138,6 +137,27 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "内燃機関が力を取り出す流れ",
+      "rows": [
+        [
+          "機関の内部",
+          "燃料を燃やして高温のガスを作る"
+        ],
+        [
+          "ガスが膨張",
+          "ピストンなどを押す"
+        ],
+        [
+          "動作流体",
+          "動力を伝える燃焼ガスそのもの"
+        ]
+      ]
     }
   ]
 }

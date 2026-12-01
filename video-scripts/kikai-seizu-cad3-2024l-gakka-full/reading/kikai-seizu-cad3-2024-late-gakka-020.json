@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。ねじのらせんが1本なら、ピッチとリードは同じです。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ピッチは隣接するねじ山の間隔、リードは1回転で軸方向に進む距離です。",
+      "say": "問題の1条ねじとは、ねじ山のらせんが1本のねじです。ピッチは、となり合う山の間隔です。リードは、ねじを1回転させたときに軸に沿って進む距離です。1条ねじは1回転でとなりの山の位置まで進むので、二つの値は同じです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一条ねじでは、1回転で1ピッチ分進むので両者は一致します。",
+      "say": "1条ねじの1回転分は、山1つ分の間隔です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -111,18 +111,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "一条ねじのピッチとリードは同じ値である。",
+      "judgement_span": "ピッチとリードは同じ値",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "一条ねじのピッチとリードは同じ値である。",
+      "judgement_span": "ピッチとリードは同じ値",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -140,6 +139,27 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "1条ねじのピッチとリード",
+      "rows": [
+        [
+          "ピッチ",
+          "となりの山までの距離"
+        ],
+        [
+          "リード",
+          "1回転で進む距離"
+        ],
+        [
+          "1条ねじ",
+          "1回転で山1つ分進む"
+        ]
+      ]
     }
   ]
 }

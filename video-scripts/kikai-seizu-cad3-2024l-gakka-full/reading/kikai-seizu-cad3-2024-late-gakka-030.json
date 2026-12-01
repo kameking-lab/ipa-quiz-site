@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。キャムは、部品のモデルから生産に必要な情報を作り、その情報を生産に使います。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "キャムはモデルに基づいて加工などの生産に必要な情報を生成し、それを生産に利用します。",
+      "say": "問題は、コンピュータのモデルから生産を進める方法を聞いています。部品の形が決まっても、加工機には工具の動かし方を伝える必要があります。キャムは、形のデータに基づいて工具が進む道筋などを作ります。その情報を使って実際の加工を進めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "モデルを解析して工学的な検討を行うシー・エー・イーとは役割が異なります。",
+      "say": "キャムは、設計した形を機械が使える生産の情報に変えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -113,18 +113,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格（JIS）によれば、CAMとはコンピュータの内部に表現されたモデルに基づいて、生産に必要な各種情報を生成すること及びそれに基づいて進める生産の形式をいう。",
+      "judgement_span": "生産に必要な各種情報を生成",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格（JIS）によれば、CAMとはコンピュータの内部に表現されたモデルに基づいて、生産に必要な各種情報を生成すること及びそれに基づいて進める生産の形式をいう。",
+      "judgement_span": "生産に必要な各種情報を生成",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -157,6 +156,27 @@
       "literal": "CAE",
       "meaning": "英字による略称・規格・記号",
       "reading": "シー・エー・イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "CAMでモデルを生産へつなぐ",
+      "rows": [
+        [
+          "入力",
+          "コンピュータ上の部品モデル"
+        ],
+        [
+          "生成",
+          "工具をどう動かすかなどの情報"
+        ],
+        [
+          "生産",
+          "作成した情報に従って加工を進める"
+        ]
+      ]
     }
   ]
 }

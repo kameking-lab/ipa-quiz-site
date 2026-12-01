@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。限界リングゲージは、軸の外側の寸法を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "限界リングゲージは軸の寸法を検査するものです。",
+      "say": "問題は、リングゲージが穴の大きさを調べる道具かどうかを聞いています。リングは輪の形です。棒のような軸を輪に通して、定められた太さの範囲に収まるかを確かめます。穴を調べるときには、穴に差し込む栓の形のゲージが使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "穴の検査に用いるプラグゲージと、軸を通すリングゲージを区別します。",
+      "say": "リングゲージは部品を中に通すので、軸の寸法を確認する道具です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "限界リングゲージは、穴用ゲージである。",
-      "error_span": "限界リングゲージは、穴用ゲージである。",
+      "judgement_span": "穴用ゲージである",
+      "error_span": "穴用ゲージである",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -119,12 +119,11 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "限界リングゲージは、穴用ゲージである。",
+      "judgement_span": "穴用ゲージである",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     }
   ],
@@ -138,6 +137,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "穴と軸の限界ゲージ",
+      "rows": [
+        [
+          "リングゲージ",
+          "輪に軸を通して外側の寸法を確認"
+        ],
+        [
+          "栓ゲージ",
+          "穴に差して内側の寸法を確認"
+        ]
+      ]
     }
   ]
 }

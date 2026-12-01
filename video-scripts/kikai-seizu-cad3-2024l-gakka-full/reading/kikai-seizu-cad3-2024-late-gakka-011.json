@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。横から10ニュートンで押しても、この物体は動き出しません。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "水平面から受ける垂直抗力は60ニュートンです。摩擦係数れいてんにを掛けた12ニュートンが動き出す前の摩擦の上限です。",
+      "say": "条件は、水平な床に置いた物体の重さが60ニュートン、摩擦係数が0.2です。加える横向きの力は10ニュートンです。物体が床を下へ押すのと同じ60ニュートンで、床は物体を上へ押します。この60に摩擦係数0.2を掛けると、滑り出すまでの摩擦の上限は12ニュートンです。横に加えた10ニュートンは上限より小さいので、静止したままです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加える10ニュートンの力は上限の12ニュートンに届かないので、物体は動きません。",
+      "say": "動き出すかは、横向きの力と、静止摩擦の上限を比べて決めます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -136,8 +136,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "下図において、重量60Nの物体が水平面上にあるとき、摩擦係数が0.2の場合には、水平面に平行な10Nの力で動く。",
-      "error_span": "下図において、重量60Nの物体が水平面上にあるとき、摩擦係数が0.2の場合には、水平面に平行な10Nの力で動く。",
+      "judgement_span": "10Nの力で動く",
+      "error_span": "10Nの力で動く",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -146,7 +146,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "下図において、重量60Nの物体が水平面上にあるとき、摩擦係数が0.2の場合には、水平面に平行な10Nの力で動く。",
+      "judgement_span": "10Nの力で動く",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -172,6 +172,33 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "物体が滑り出す力",
+      "rows": [
+        [
+          "床が上に押す力",
+          "60 N"
+        ],
+        [
+          "静止摩擦の上限",
+          "60 × 0.2 ＝ 12 N"
+        ],
+        [
+          "横から加えた力",
+          "10 Nで上限に届かない"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "重さ 60 N",
+        "摩擦係数 0.2",
+        "横向きの力 10 N"
+      ]
     }
   ]
 }
