@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビーとディー。",
+      "say": "正解は4番。農薬の飛散を述べたビーと、カドミウムを述べたディーです。",
       "transform_codes": [
         "label",
         "format"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "農薬の飛散は周辺作物の残留基準超過につながることがある。",
+      "say": "4番は、ビーの農薬の飛散と、ディーのカドミウムの組合せでした。ドリフトは、農薬が狙った場所の外へ流れることです。収穫間際の作物にかかると、残る量が基準を超えるおそれがあります。カドミウムは金属の一種で、イタイイタイ病の原因になりました。汚染された土に別の場所の土を入れる客土は、作物への影響を減らす対策です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。米や牛で取引などの記録が義務化されているが、同じ制度が小麦、大豆全体にも適用されるわけではありません。アフラトキシンは細菌ではなく一部のカビが作る。",
+      "say": "1番は、流通の記録を扱うエーと、アフラトキシンを扱うシーでした。米や牛に記録の制度がありますが、小麦とダイズ全体に同じ義務があるわけではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ディーのカドミウムに関する説明は妥当です。食品の流通を追える仕組みは、農薬の使用記録が必ず付くことまで意味しない。",
+      "say": "2番は、流通を追える仕組みから農薬の使用状況も分かるとするエーを含みます。品物がいつどこを通ったかが分かっても、農薬を使った記録まで必ず分かるとは限りません。",
       "transform_codes": [
         "label",
         "format"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーのドリフトに関する説明は合っている。アフラトキシンはカビ毒の一種なので、シーは産生する生物と分類を取り違えている。",
+      "say": "3番は、農薬の飛散のビーと、細菌がアフラトキシンを作るとするシーでした。アフラトキシンを作るのは、細菌ではなく一部のカビです。",
       "transform_codes": [
         "label",
         "format"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ディーは妥当だが、マイコトキシンとはカビ毒全体を指す。アフラトキシンはその一群であり、シーでは分類の範囲が逆です。",
+      "say": "5番は、カドミウムのディーと、マイコトキシンをアフラトキシンの例に挙げたシーでした。マイコトキシンはカビ毒の総称で、アフラトキシンはその中の一種です。",
       "transform_codes": [
         "label",
         "format"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "カドミウム汚染農地では、汚染していない土を用いる客土などによって作物への移行を抑える。",
+      "say": "食品の安全では、汚染が起きる場所と、記録で追える範囲を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,24 +202,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A、C",
-      "error_span": "A、C",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A、D",
-      "error_span": "A、D",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "B、C",
-      "error_span": "B、C",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -234,8 +234,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "C、D",
-      "error_span": "C、D",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -264,6 +264,23 @@
       "literal": "〜",
       "meaning": "式・単位・順序などの記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "食品に影響する2つの経路",
+      "rows": [
+        [
+          "ドリフト",
+          "散布した農薬が周りへ飛ぶ"
+        ],
+        [
+          "カドミウム",
+          "汚染された土から作物に取り込まれる"
+        ]
+      ]
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。大文字二つは64分の31、大小一つずつは32分の1、小文字二つは64分の31です。",
+      "say": "正解は4番。64分の31、32分の1、64分の31です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "雑種第1世代ではヘテロ接合体の割合は1です。自殖するたびにヘテロ接合体の割合は半分になるので、5回自殖した雑種第6世代では32分の1になります。",
+      "say": "4番は、大文字2つが64分の31、大小ひとつずつが32分の1、小文字2つが64分の31でした。条件は、最初の世代が全部、大文字と小文字をひとつずつ持つことです。自殖は、同じ個体の花粉で種を作ることです。大小をひとつずつ持つ個体から、次の世代で同じ組が生まれる確率は半分です。同じ文字を2つ持つ個体からは、同じ文字の組しか生まれません。最初から第6世代までは5回半分にするので、大小の組は32分の1です。残る32分の31を対等な2組に分け、各64分の31です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。16分の1になるのは雑種第5世代です。雑種第6世代では、自殖によってさらに半分になります。",
+      "say": "2番は、大小の組が16分の1でした。半分にした回数が4回なので、それは第5世代の割合です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。32分の31は二種類のホモ接合体の合計です。ヘテロ接合体の割合は自殖を繰り返すほど小さくなります。",
+      "say": "3番は、大小の組が32分の31でした。32分の31は、同じ文字を2つ持つ組を合計した割合です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "残りの32分の31を二種類のホモ接合体が等しく占めるため、それぞれ64分の31です。",
+      "say": "世代の番号と交配の回数を区別し、違う文字を持つ組を毎世代半分にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1/32：15/16：1/32",
-      "error_span": "1/32：15/16：1/32",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -178,7 +178,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "15/32：1/16：15/32",
-      "error_span": "15/32：1/16：15/32",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -186,8 +186,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1/64：31/32：1/64",
-      "error_span": "1/64：31/32：1/64",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -202,9 +202,36 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1/128：63/64：1/128",
-      "error_span": "1/128：63/64：1/128",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "自殖5回で残る遺伝子型",
+      "rows": [
+        [
+          "F₁のAa",
+          "全体の1"
+        ],
+        [
+          "F₆のAa",
+          "(1/2)⁵ ＝ 1/32"
+        ],
+        [
+          "F₆のAAとaa",
+          "(1 − 1/32) ÷ 2 ＝ 各31/64"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "F₁は全てAa",
+        "自殖1回でAaは1/2",
+        "F₁からF₆まで5回"
+      ]
     }
   ]
 }

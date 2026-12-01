@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビーとシー。",
+      "say": "正解は4番。花芽の種類を述べたビーと、果実の肥大を述べたシーです。",
       "transform_codes": [
         "label",
         "format"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "純正花芽は花の器官を形成し、混合花芽では花と新梢が展開します。",
+      "say": "4番は、花芽の付き方と果実の大きくなり方の組合せでした。純正花芽は花の部分だけを作る芽です。ウメでは前の年の枝に実が付きます。混合花芽は花と新しい枝を作る芽です。リンゴやブドウではその年に伸びた枝に実が付きます。果実の成長は、リンゴやナシが1回のエス字、ブドウやカキが2回のエス字を描きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ウメの純正花芽に関するビーは合う。リンゴやナシは自家不和合性を示す品種が多く、同一品種の受粉だけでは結実しにくい。",
+      "say": "1番は、リンゴやナシが同じ品種の花粉で実を付けるというエーと、花芽のビーでした。リンゴやナシには、同じ品種だけでは受精しにくいものが多くあります。",
       "transform_codes": [
         "label",
         "format"
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。シーの成長曲線の組合せは合っている。モモには自家和合性の品種が多いので、リンゴ、ナシとモモの性質をエーのように並べられない。",
+      "say": "2番は、受粉のエーと成長曲線のシーでした。シーは合いますが、モモには同じ品種の花粉で受精できる品種が多く、エーは逆に並べています。",
       "transform_codes": [
         "label",
         "format"
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エーではリンゴやナシの自家不和合性を見落としている。ディーも、種子の多い部分ではむしろ果肉の発育が促される場合があり、種なし果実がすべて同じ処理でできるわけではありません。",
+      "say": "3番は、受粉のエーと、種が多い側の果肉は必ず育ちにくいとするディーでした。種のある側の果肉が発達しやすい例もあり、記述どおりではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。単一エス字と二重エス字の整理は正しい。ウンシュウミカンの単為結果は品種の性質によるもので、ジベレリン処理を必須とする説明は合わない。",
+      "say": "5番は、成長曲線のシーに、種なし果実は一律に処理で作るというディーを加えています。ウンシュウミカンのように、品種の性質で受精しなくても実が育つ例があります。",
       "transform_codes": [
         "label",
         "format"
@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "リンゴ、ナシは単一エス字、ブドウ、カキは途中に肥大が緩む時期を含む二重エス字を示す。",
+      "say": "果実の問題では、花芽が作るものと、できた果実が大きくなる時期を区別します。",
       "transform_codes": [
         "format"
       ],
@@ -204,24 +204,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "A、B",
-      "error_span": "A、B",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "A、C",
-      "error_span": "A、C",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "A、D",
-      "error_span": "A、D",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -236,8 +236,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "C、D",
-      "error_span": "C、D",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -271,6 +271,31 @@
       "literal": "〜",
       "meaning": "式・単位・順序などの記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "花芽と果実の成長",
+      "rows": [
+        [
+          "純正花芽",
+          "前年の枝に果実／ウメ"
+        ],
+        [
+          "混合花芽",
+          "新しく伸びた枝に果実／リンゴ・ブドウ"
+        ],
+        [
+          "単一S字",
+          "リンゴ・ナシ"
+        ],
+        [
+          "二重S字",
+          "ブドウ・カキ"
+        ]
+      ]
     }
   ]
 }

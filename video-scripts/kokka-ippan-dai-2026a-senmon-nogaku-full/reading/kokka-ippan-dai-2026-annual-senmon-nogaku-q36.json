@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは最も大きい、空欄ビーは北海道、空欄シーは鹿児島県、空欄ディーは飼料です。",
+      "say": "正解は3番。畜産が最大、肉用牛は北海道、豚とブロイラーは鹿児島県、支出は飼料です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "令和5年の農業総産出額では畜産部門が最も大きく、畜産の品目別では肉用牛が北海道、豚とブロイラーが鹿児島県で最大です。",
+      "say": "3番は、産出額の最大が畜産、肉用牛が北海道、豚とブロイラーが鹿児島県、主な支出が飼料費という組合せです。産出額は、作ったものの価値を金額で示したものです。指定年の白書では、畜産が他の部門を上回りました。個々の品目の産出額を都道府県で比べると、肉用牛と豚、ブロイラーでは、1位の場所が違います。畜産の経営費では、毎日家畜に与える飼料が大きな割合を占めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーの畜産が最大という点は正しい。経営費の約4から7割に達する主な費目は農機具費ではなく、家畜が日常的に消費する飼料費です。",
+      "say": "1番は、畜産が最大でも、経営費で大きいのを農機具費とする組合せでした。家畜に継続して与える飼料の費用が大きいです。",
       "transform_codes": [
         "label",
         "format"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。飼料費というディーは正しい。白書の比較では肉用牛は北海道、豚とブロイラーは鹿児島県の割合が最も大きい。",
+      "say": "2番は、飼料費は合いますが、肉用牛を宮崎県、豚とブロイラーを茨城県としていました。指定年の1位は、肉用牛が北海道で、豚とブロイラーが鹿児島県です。",
       "transform_codes": [
         "label",
         "format"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肉用牛が北海道というビーは合う。畜産は米に次ぐ2位ではなく最大であり、費目は飼料費です。",
+      "say": "4番は、畜産を米に次ぐ2位とし、豚とブロイラーを茨城県としていました。畜産は米を上回り、豚とブロイラーの産出額は鹿児島県が最大です。",
       "transform_codes": [
         "label",
         "format"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ビー、シー、ディーは白書の内容に合う。エーについては畜産の産出額は米を上回り、部門別で最大だった。",
+      "say": "5番は、県と費目は合っていますが、畜産を2位としていました。部門別では畜産が最も大きいです。",
       "transform_codes": [
         "label",
         "format"
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "経営費に大きな割合を占め、輸入依存が課題になる費目は飼料費です。",
+      "say": "部門の合計、品目別の1位、家畜を育てる費用を、それぞれ別の数字として読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,16 +196,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "最も大きい・宮崎県・茨城県・農機具",
-      "error_span": "最も大きい・宮崎県・茨城県・農機具",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "最も大きい・宮崎県・茨城県・飼料",
-      "error_span": "最も大きい・宮崎県・茨城県・飼料",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -220,7 +220,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "米に次いで2番目に大きい・北海道・茨城県・農機具",
-      "error_span": "米に次いで2番目に大きい・北海道・茨城県・農機具",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -228,7 +228,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "米に次いで2番目に大きい・北海道・鹿児島県・飼料",
-      "error_span": "米に次いで2番目に大きい・北海道・鹿児島県・飼料",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -258,6 +258,31 @@
       "literal": "〜",
       "meaning": "式・単位・順序などの記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "畜産の産出額と費用",
+      "rows": [
+        [
+          "農業部門の最大",
+          "畜産"
+        ],
+        [
+          "肉用牛の産出額1位",
+          "北海道"
+        ],
+        [
+          "豚・ブロイラーの産出額1位",
+          "鹿児島県"
+        ],
+        [
+          "経営費の主な項目",
+          "飼料"
+        ]
+      ]
     }
   ]
 }
