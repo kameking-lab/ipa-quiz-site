@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ],choices[ウ]",
-      "say": "正解はイ。空気室内の空気が温度上昇により膨張し、ダイヤフラムを押し上げて接点を閉じて受信機に信号を送る。ウ。周囲の温度上昇率が一定の値以上になったときに火災信号を送る。",
+      "say": "正解はイとウ。空気の膨張で接点を閉じることと、温度上昇率で作動することです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。写真ビーの差動式では、空気室の空気が温度上昇で膨張しダイヤフラムを押す。",
+      "say": "イは、空気が膨らんでダイヤフラムを押し、接点を閉じる、という記述です。写真ビーは丸いカバーで覆われた差動式です。ダイヤフラムは圧力で動く薄い膜です。急に温度が上がると空気が膨らんで膜を押し、信号が送られます。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。写真ビーは差動式です。周囲の温度上昇率が一定の値以上になったときに火災信号を出します。",
+      "say": "ウは、周囲の温度上昇率が一定値以上で信号を送る、という説明です。温度上昇率は、短い時間にどれだけ温度が上がったかです。差動式はその速さを捉えます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。バイメタルの反転による接点の閉鎖は、写真エーの定温式の説明です。",
+      "say": "アは、熱でバイメタルが反転する仕組みです。バイメタルは熱で伸び方の違う金属を貼り合わせた部品です。これは写真エーの定温式の説明です。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。周囲の温度そのものがしきい値に達して動作するのは、写真エーの定温式です。",
+      "say": "エは、周囲温度そのものが一定値以上で作動するという説明で、定温式の特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "差動式では、周囲の温度の上がり方が判断の基準です。",
+      "say": "空気室を使う差動式は、温度が急に上がって生じた圧力の変化で作動します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,8 +187,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "ア：バイメタルが受熱により反転して、接点を閉じて受信機に信号を送る。",
-      "error_span": "ア：バイメタルが受熱により反転して、接点を閉じて受信機に信号を送る。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -196,7 +196,7 @@
       "verdict": "correct",
       "judgement_span": "イ：空気室内の空気が温度上昇により膨張し、ダイヤフラムを押し上げて接点を閉じて受信機に信号を送る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -204,14 +204,14 @@
       "verdict": "correct",
       "judgement_span": "ウ：周囲の温度上昇率が一定の値以上になったときに火災信号を送る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "エ：周囲温度が一定の値以上になったときに火災信号を送る。",
-      "error_span": "エ：周囲温度が一定の値以上になったときに火災信号を送る。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -235,6 +235,42 @@
       "audio_mode": "overview",
       "gist_note": "感知器二つの外観写真です。写真エーの感知器は丸い台の下にすき間のある枠があり、中央の円板が外から見えます。写真ビーの感知器は丸いカバーで下側が覆われています。",
       "source": "/images/questions/shobo-setsubishi-published/otsu-page-19.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "差動式と定温式",
+      "rows": [
+        [
+          "差動式の部品",
+          "空気室とダイヤフラム"
+        ],
+        [
+          "差動式の判定",
+          "温度上昇率が一定値以上"
+        ],
+        [
+          "定温式の部品",
+          "バイメタル"
+        ],
+        [
+          "定温式の判定",
+          "周囲温度が一定値以上"
+        ]
+      ],
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2,
+        "s14": 3
+      }
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。乙種消防設備士は、消防設備士免状に指定された種類の消防用設備等の整備のみを行うことができる。",
+      "say": "正解は2番。乙種消防設備士ができるのは、免状に指定された設備の整備です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "乙種消防設備士が行えるのは、免状に指定された種類の設備の整備です。",
+      "say": "2番は、乙種は指定設備の整備のみを行える、という記述でした。整備とは、設備を使える状態に保ったり戻したりすることです。法令は、指定された設備について、甲種には工事と整備、乙種には整備を認めています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "指定された設備について、甲種は工事と整備、乙種は整備を行えます。",
+      "say": "免状に指定された設備について、甲種は工事と整備、乙種は整備です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -135,7 +135,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "乙種消防設備士は、消防設備士免状に指定された種類の消防用設備等の工事及び整備を行うことができる。",
-      "error_span": "乙種消防設備士は、消防設備士免状に指定された種類の消防用設備等の工事及び整備を行うことができる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -144,14 +144,14 @@
       "verdict": "correct",
       "judgement_span": "乙種消防設備士は、消防設備士免状に指定された種類の消防用設備等の整備のみを行うことができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "甲種消防設備士は、消防設備士免状に指定された種類の消防用設備等の整備のみを行うことができる。",
-      "error_span": "甲種消防設備士は、消防設備士免状に指定された種類の消防用設備等の整備のみを行うことができる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -159,7 +159,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "甲種消防設備士は、消防設備士免状に指定された種類の消防用設備等の工事のみを行うことができる。",
-      "error_span": "甲種消防設備士は、消防設備士免状に指定された種類の消防用設備等の工事のみを行うことができる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     }
@@ -169,6 +169,30 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "甲種と乙種の業務範囲",
+      "rows": [
+        [
+          "乙種",
+          "指定設備の整備"
+        ],
+        [
+          "甲種",
+          "指定設備の工事と整備"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1
+      }
     }
   ]
 }

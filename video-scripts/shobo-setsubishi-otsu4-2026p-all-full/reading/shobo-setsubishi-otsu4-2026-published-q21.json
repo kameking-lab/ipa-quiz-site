@@ -111,7 +111,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。12アンペアです。",
+      "say": "正解は3番。回路全体に流れる電流は12アンペアです。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -122,7 +122,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3オームと6オームの枝にそれぞれ8アンペアと4アンペアが流れ、合計は12アンペアです。",
+      "say": "3番の12アンペアを、枝ごとに求めます。条件は3オームと6オームの並列回路、直流24ボルトです。並列では、分かれたどの枝にも同じ電圧が加わります。オームの法則で、24を3で割ると8アンペアです。24を6で割ると4アンペアです。入り口では枝の電流が合わさり、8足す4で12アンペアです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列回路の全電流は、同じ電圧を受ける枝ごとの電流の合計です。",
+      "say": "並列回路では、各枝に同じ電圧をかけて求めた電流を足すと、全体の電流になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -142,7 +142,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "3A",
-      "error_span": "3A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -150,7 +150,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6A",
-      "error_span": "6A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     },
@@ -159,14 +159,14 @@
       "verdict": "correct",
       "judgement_span": "12A",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "24A",
-      "error_span": "24A",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s9"
     }
@@ -191,6 +191,35 @@
       "literal": "A",
       "meaning": "数値に付く単位",
       "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "並列回路の電流",
+      "rows": [
+        [
+          "3 Ωの枝",
+          "24 V ÷ 3 Ω = 8 A"
+        ],
+        [
+          "6 Ωの枝",
+          "24 V ÷ 6 Ω = 4 A"
+        ],
+        [
+          "全電流",
+          "8 A ＋ 4 A = 12 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "直流 24 V",
+        "並列 3 Ωと6 Ω"
+      ]
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。緩慢な温度上昇に対する膨張した空気を逃がすのが目的である。",
+      "say": "正解は2番。リーク孔は、温度がゆっくり上がったときに膨らんだ空気を逃がす穴です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "緩やかな温度上昇では膨張した空気が孔から抜けるため、ダイヤフラムが作動しない。",
+      "say": "2番は、緩やかに温度が上がったときの空気を逃がす、という説明でした。リーク孔は、小さな空気の逃げ道です。ゆっくり膨らんだ空気はそこから抜け、機器は反応しません。急に温度が上がると、空気が抜けるより速く圧力が上がって、感知器が動きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。空気を逃がすが、装置の過熱を防ぐための穴ではありません。",
+      "say": "1番は過熱防止の穴としていますが、調整するのは空気の圧力で、機器を冷やすための穴ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。熱感知器の圧力を調整する穴であり、煙を取り入れる通路ではありません。",
+      "say": "3番の煙を入れる通路という説明は、空気の圧力で熱を感知する仕組みとは異なります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。空気管式の差動式分布型にも緩やかな圧力変化を逃がす機構がある。",
+      "say": "4番は、差動式スポット型だけにあるという記述でした。複数箇所の熱を空気管で拾う差動式分布型でも、緩やかな圧力の変化を逃がす機構が使われています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "リーク孔があると、緩やかな温度変化による圧力は逃げ、急な温度上昇では圧力が高まります。",
+      "say": "差動式の熱感知器は、ゆっくり上がる温度では空気を逃がし、急に上がったときに反応します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,8 +158,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "過熱防止のための空気逃し孔である。",
-      "error_span": "過熱防止のための空気逃し孔である。",
+      "judgement_span": "過熱防止",
+      "error_span": "過熱防止",
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -168,23 +168,23 @@
       "verdict": "correct",
       "judgement_span": "緩慢な温度上昇に対する膨張した空気を逃がすのが目的である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "空気室に煙を入れる通路である。",
-      "error_span": "空気室に煙を入れる通路である。",
+      "judgement_span": "煙を入れる通路",
+      "error_span": "煙を入れる通路",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "差動式スポット型のものにはあるが、差動式分布型(空気管式)のものにはない。",
-      "error_span": "差動式スポット型のものにはあるが、差動式分布型(空気管式)のものにはない。",
-      "reason_mode": "brief",
+      "judgement_span": "差動式分布型(空気管式)のものにはない",
+      "error_span": "差動式分布型(空気管式)のものにはない",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -193,6 +193,29 @@
       "literal": "次のうち",
       "meaning": "選択肢を指す参照",
       "reading": "選択肢のうち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "リーク孔と温度の上がり方",
+      "rows": [
+        [
+          "温度がゆっくり上がる",
+          "空気が抜ける"
+        ],
+        [
+          "温度が急に上がる",
+          "圧力が上がり感知器が作動"
+        ]
+      ]
     }
   ]
 }

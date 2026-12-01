@@ -124,7 +124,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。空欄アは600平方メートル、空欄イは50メートル、空欄ウは1000平方メートルです。",
+      "say": "正解は2番。面積600平方メートル以下、一辺50メートル以下で、見通せる場合は1000平方メートル以下です。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "一般は600平方メートルかつ一辺50メートル以下で、内部を見通せる場合は面積を1000平方メートル以下とできます。",
+      "say": "2番は、面積600、一辺50、見通せる場合の面積1000という組合せです。警戒区域とは、火災が起きた場所を区別して知らせる区画です。通常は、面積600平方メートル以下で、一辺は50メートル以下です。主要な出入口から中を見渡せるときは、面積を1000平方メートル以下にできます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "見通せる場合の特例は面積の上限に関するものです。",
+      "say": "警戒区域は、通常の面積と辺の長さの上限、見通せる場合の面積上限を分けて覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -155,7 +155,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "600 50 1,500",
-      "error_span": "600 50 1,500",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -164,14 +164,14 @@
       "verdict": "correct",
       "judgement_span": "600 50 1,000",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "800 100 1,500",
-      "error_span": "800 100 1,500",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -179,7 +179,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "800 100 1,000",
-      "error_span": "800 100 1,000",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -214,6 +214,30 @@
       "literal": "m",
       "meaning": "数値に付く単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "警戒区域の上限",
+      "rows": [
+        [
+          "通常の面積",
+          "600 m²以下"
+        ],
+        [
+          "通常の辺の長さ",
+          "50 m以下"
+        ],
+        [
+          "主要な出入口から見通せる場合",
+          "1,000 m²以下"
+        ]
+      ]
     }
   ]
 }

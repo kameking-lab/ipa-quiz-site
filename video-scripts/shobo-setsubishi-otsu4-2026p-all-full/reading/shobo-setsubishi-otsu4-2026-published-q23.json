@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。馬てい形の記号です。",
+      "say": "正解は1番。馬のひづめに付ける金具の形をした、馬てい形の記号です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "馬てい形は可動コイル形の表示です。永久磁石の磁界中で電流を流したコイルが動く。",
+      "say": "1番は、左右の脚を上の丸い部分でつないだ馬てい形でした。可動コイル形は、永久磁石の間で電流を通したコイルが動く計器です。馬てい形の磁石を思い浮かべると、記号と仕組みをつなげて覚えられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。三角形と線で表す図柄は整流器に関係する記号です。",
+      "say": "2番は、三角形の先に直線が付いた記号でした。これは、電流の方向をそろえる整流に関係する記号です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。縦線に巻線を重ねた図柄は、可動コイル形を示す馬てい形の記号と異なります。",
+      "say": "3番は、縦線に折れ曲がった巻線を重ねた記号で、磁石を表す馬てい形とは異なります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。平行板の図柄は電界を用いる静電形の記号です。",
+      "say": "4番は、平行な2枚の板を重ねた記号です。板の間に働く電気の力を使う静電形に当たります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動作原理の記号は、計器の目盛板に表示されます。",
+      "say": "可動コイル形は、磁石の形を表す馬てい形の記号で見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,22 +180,22 @@
       "verdict": "correct",
       "judgement_span": "馬てい形の記号",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "三角形と直線の記号",
-      "error_span": "三角形と直線の記号",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "コイル状の記号",
-      "error_span": "コイル状の記号",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -203,8 +203,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "平行板の記号",
-      "error_span": "平行板の記号",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -222,6 +222,42 @@
       "audio_mode": "overview",
       "gist_note": "計器の動作原理を表す四つの図記号です。輪郭と線の組合せが記号ごとに異なります。",
       "source": "/images/questions/shobo-setsubishi-published/otsu-page-09.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "計器の記号の特徴",
+      "rows": [
+        [
+          "1番",
+          "馬てい形 → 可動コイル形"
+        ],
+        [
+          "2番",
+          "三角形と直線 → 整流"
+        ],
+        [
+          "3番",
+          "直線に巻線"
+        ],
+        [
+          "4番",
+          "平行な板 → 静電形"
+        ]
+      ],
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2,
+        "s14": 3
+      }
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "s8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。600ボルト2種ビニル絶縁電線による金属管工事です。",
+      "say": "正解は1番。不適当なのは、600ボルト2種ビニル絶縁電線を使う金属管工事です。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -119,7 +119,7 @@
       "id": "s9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "600ボルトという定格と金属管への収納だけでは耐火配線の要件を満たさない。",
+      "say": "1番は、600ボルト2種ビニル絶縁電線を金属管に入れる方法でした。耐火配線は、火災中も非常電源から電気を届けるための配線です。600ボルトは電線の定格で、火災に耐えることを示す値ではありません。金属管に入れるだけでは、この耐火工法に該当しません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エムアイケーブルは無機絶縁を用い、耐火配線の工法として用いられる。",
+      "say": "2番のエムアイケーブルは、無機材料で電線を絶縁したケーブルです。耐火配線に使える工法のひとつです。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。耐熱性のある電線と耐火構造部への所定の埋設を組み合わせた工法です。",
+      "say": "3番は、シリコンゴム絶縁電線を耐火構造の壁に20ミリメートル以上埋める方法です。壁の中に納め、火災の熱から電線を守る組合せです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。消防庁長官が定める基準に適合した耐火電線を使用する工法は認められる。",
+      "say": "4番の、消防庁長官の基準に適合した耐火電線を使うことも、認められた方法です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "耐火配線では、定格電圧に加えて、電線と施工方法が耐火の条件を満たすことが必要です。",
+      "say": "非常電源用の耐火配線では、電線の定格電圧とは別に、電線と施工方法の耐火条件を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "600V2種ビニル絶縁電線による金属管工事",
       "error_span": "600V2種ビニル絶縁電線による金属管工事",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s9"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "MIケーブルによる配線工事",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "シリコンゴム絶縁電線を合成樹脂管に収め、耐火構造の壁に20mm以上埋設する工事",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -214,6 +214,42 @@
       "literal": "mm",
       "meaning": "数値に付く単位",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s9",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "耐火配線と工法",
+      "rows": [
+        [
+          "ビニル絶縁電線＋金属管",
+          "この組合せは対象外"
+        ],
+        [
+          "MIケーブル",
+          "無機絶縁を利用"
+        ],
+        [
+          "シリコンゴム絶縁電線",
+          "耐火構造の壁に20 mm以上埋設"
+        ],
+        [
+          "耐火電線",
+          "消防庁長官の定める基準に適合"
+        ]
+      ],
+      "active": {
+        "s9": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }

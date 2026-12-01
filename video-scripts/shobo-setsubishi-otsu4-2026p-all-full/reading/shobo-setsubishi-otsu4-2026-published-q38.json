@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ジー型受信機です。",
+      "say": "正解は4番。ガス漏れ信号を受けて、関係者に知らせるのはジー型受信機です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ジー型受信機はガス漏れの信号を受け、防火対象物の関係者に知らせる。",
+      "say": "4番のジー型受信機は、ガス漏れ信号を受ける機器です。受信機とは、感知器などから信号を受けて知らせる装置です。ここでの役割は、ガス漏れの発生を建物の関係者に知らせることです。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピー型は火災信号などを共通信号で受ける方式の受信機です。",
+      "say": "1番のピー型受信機は、火災信号などを共通の信号として受ける方式です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アール型は信号を固有信号として受ける受信機で、設問のガス漏れ専用の定義に当たりません。",
+      "say": "2番のアール型受信機は、発信元などを識別できる固有信号として受信します。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エム型はエム型発信機からの信号を受ける受信機です。",
+      "say": "3番のエム型受信機は、エム型発信機から送られる信号を受ける機器です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "受信機の種別は、受け取る信号や伝送方式で判断します。",
+      "say": "受信機の種類は、どの種類の信号を、どんな方式で受けるかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "P型受信機",
-      "error_span": "P型受信機",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -188,7 +188,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "R型受信機",
-      "error_span": "R型受信機",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -196,7 +196,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "M型受信機",
-      "error_span": "M型受信機",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -205,7 +205,7 @@
       "verdict": "correct",
       "judgement_span": "G型受信機",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -239,6 +239,42 @@
       "literal": "G",
       "meaning": "英字の識別ラベル",
       "reading": "ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "受信機の種類と信号",
+      "rows": [
+        [
+          "G型",
+          "ガス漏れ信号"
+        ],
+        [
+          "P型",
+          "共通信号"
+        ],
+        [
+          "R型",
+          "固有信号"
+        ],
+        [
+          "M型",
+          "M型発信機の信号"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2,
+        "s13": 3
+      }
     }
   ]
 }
