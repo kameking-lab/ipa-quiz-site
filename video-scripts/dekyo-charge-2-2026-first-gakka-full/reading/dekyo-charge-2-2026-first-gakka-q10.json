@@ -1,0 +1,204 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "図1、図2及び図3に示すベン図において、A、B及びCが、それぞれの円の内部を表すとき、斜線部分を示す論理式が(A+C)・Bと表すことができるベン図は、(ア)である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1"
+      },
+      {
+        "label_official": "2",
+        "text": "図2"
+      },
+      {
+        "label_official": "3",
+        "text": "図3"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エーまたはシーとビーの論理積を表すベン図はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ベン図と論理式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "fig-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1、図2及び図3のベン図で、エー、ビー及びシーがそれぞれの円の内部を表します。斜線部分を示す論理式が、エーとシーの論理和と、ビーとの論理積で表されるベン図は、空欄アです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "fig-1",
+      "say": "三つの図はいずれも、円エー、ビー、シーを重ねたベン図です。各図で斜線の付いた領域が異なります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。円ビーだけに入る領域。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。円ビーとエーの重なりと、円ビーとシーの重なりで、三つの円の共通部分も含む領域。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。円ビーとエーの重なりと、円ビーとシーの重なりのうち、三つの円の共通部分を除いた領域。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーまたはシーとビーの論理積を表すベン図はどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。円ビーとエーの重なりと、円ビーとシーの重なりで、三つの円の共通部分も含む領域です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エーとシーの論理和は、エーまたはシーのどちらか一方以上に入ることを表します。そこからビーにも入る部分を取るので、三つに共通する部分も含みます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "三つの円に共通する領域も、括弧の条件を満たすか確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1",
+      "error_span": "図1",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3",
+      "error_span": "図3",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "figures": [
+    {
+      "id": "fig-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "足す"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式の図、表、または式の読み方",
+      "source": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf#page=4"
+    }
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q58",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf",
+    "law_reference_date": "2026-05-24"
+  },
+  "original": {
+    "prompt": "次の各文章の空欄内に、それぞれの解答群の中から、「端末設備等規則」に規定する内容及び同規則に基づく告示に照らして最も適したものを選び、その番号を記せ。\n\nアナログ電話端末等は、発信に際して相手の端末設備からの応答を自動的に確認する場合にあっては、電気通信回線からの応答が確認できない場合、選択信号送出終了後(ア)以内に直流回路を開くものでなければならない。",
+    "conditions": [
+      "同規則に基づく告示とは、令和6年総務省告示第357号、端末設備等規則の規定によることが著しく不合理な固定電話端末等及びその条件を定める件をいいます。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1分"
+      },
+      {
+        "label_official": "2",
+        "text": "2分"
+      },
+      {
+        "label_official": "3",
+        "text": "3分"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "端末設備等規則で、応答が確認できない場合、選択信号を送り終えて何分以内に直流回路を開きますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問58。応答未確認時の直流回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章の空欄内に、それぞれの解答群の中から、端末設備等規則に規定する内容及び同規則に基づく告示に照らして最も適したものを選び、その番号を記せ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アナログ電話端末等は、発信に際して相手の端末設備からの応答を自動的に確認する場合にあっては、電気通信回線からの応答が確認できない場合、選択信号送出終了後空欄ア以内に直流回路を開くものでなければならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "同規則に基づく告示とは、令和6年総務省告示第357号、端末設備等規則の規定によることが著しく不合理な固定電話端末等及びその条件を定める件をいいます。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "端末設備等規則で、応答が確認できない場合、選択信号を送り終えて何分以内に直流回路を開きますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2分です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "アナログ電話端末等が相手の応答を自動確認し、応答を確認できなければ、選択信号の送出終了後2分以内に直流回路を開きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アナログ電話端末等が相手の応答を自動確認し、応答を確認できなければ、選択信号の送出終了後2分以内に直流回路を開きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1分",
+      "error_span": "1分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2分",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3分",
+      "error_span": "3分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
+      "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ]
+}

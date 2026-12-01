@@ -1,0 +1,195 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf",
+    "law_reference_date": "2026-05-24"
+  },
+  "original": {
+    "prompt": "次の各文章の空欄内に、それぞれの解答群の中から、「工事担任者規則」、「端末機器の技術基準適合認定等に関する規則」、「有線電気通信法」、「有線電気通信設備令」又は「不正アクセス行為の禁止等に関する法律」に規定する内容に照らして最も適したものを選び、その番号を記せ。\n\n有線電気通信法の「技術基準」において、有線電気通信設備(政令で定めるものを除く。)の技術基準により確保されるべき事項の一つとして、有線電気通信設備は、人体に危害を及ぼし、又は(ウ)ようにすることが規定されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "通信の秘密を侵さない"
+      },
+      {
+        "label_official": "2",
+        "text": "利用者の利益を阻害しない"
+      },
+      {
+        "label_official": "3",
+        "text": "物件に損傷を与えない"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "有線電気通信法の技術基準が確保する事項は、人体への危害防止のほかに何ですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。有線電気通信設備の技術基準。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章の空欄内に、それぞれの解答群の中から、工事担任者規則、端末機器の技術基準適合認定等に関する規則、有線電気通信法、有線電気通信設備令又は不正アクセス行為の禁止等に関する法律に規定する内容に照らして最も適したものを選び、その番号を記せ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "有線電気通信法の技術基準において、有線電気通信設備、政令で定めるものを除く、の技術基準により確保されるべき事項の一つとして、有線電気通信設備は、人体に危害を及ぼし、又は空欄ウようにすることが規定されている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。通信の秘密を侵さない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。利用者の利益を阻害しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。物件に損傷を与えない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "有線電気通信法の技術基準が確保する事項は、人体への危害防止のほかに何ですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。物件に損傷を与えないという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "有線電気通信法の技術基準は、人体への危害と物件への損傷を生じさせないことを確保すべき事項に含めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。この空欄は設備の物理的な安全性を表し、通信の秘密に関する文言ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。利用者の利益一般ではなく、人体・物件に対する安全性の規定です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "有線電気通信法の技術基準は、人体への危害と物件への損傷を生じさせないことを確保すべき事項に含めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "通信の秘密を侵さない",
+      "error_span": "通信の秘密を侵さない",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "利用者の利益を阻害しない",
+      "error_span": "利用者の利益を阻害しない",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "物件に損傷を与えない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "法規は 2026 年 5 月 24 日の試験実施日に施行されている法令に基づく。",
+      "source": "https://www.dekyo.or.jp/shiken/charge/guide-supplement/1315"
+    }
+  ]
+}

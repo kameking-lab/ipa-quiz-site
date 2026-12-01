@@ -1,0 +1,177 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q18",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "アナログ信号の変調において、位相変調は、正弦搬送波の位相を入力信号の(ア)に応じて変化させる変調方式である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "周波数"
+      },
+      {
+        "label_official": "2",
+        "text": "振幅"
+      },
+      {
+        "label_official": "3",
+        "text": "波長"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "位相変調で、正弦搬送波の位相は入力信号の何に応じて変化しますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。正弦搬送波の位相変調。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アナログ信号の変調において、位相変調は、正弦搬送波の位相を入力信号の空欄アに応じて変化させる変調方式である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。周波数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。振幅。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。波長。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "位相変調で、正弦搬送波の位相は入力信号の何に応じて変化しますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。振幅です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "位相変調では、入力信号のその時点の振幅に応じて、搬送波の位相を変化させます。変える対象は搬送波の位相ですが、その変化量を決める入力側の量は振幅であることを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。入力信号の周波数をそのまま位相変化量に対応させる説明ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。波長を位相変化量の基準にする方式ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "変える対象は搬送波の位相ですが、その変化量を決める入力側の量は振幅であることを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "周波数",
+      "error_span": "周波数",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "振幅",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "波長",
+      "error_span": "波長",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ]
+}

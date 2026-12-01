@@ -1,0 +1,177 @@
+{
+  "question_id": "dekyo-charge-2-2026-first-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a16292ca933d.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2563/files25636a162a779d168.pdf"
+  },
+  "original": {
+    "prompt": "平衡対ケーブルを用いて構成された電気通信回線間の電磁結合による漏話は、心線間の相互誘導作用により生ずるものであり、その大きさは、誘導回線の電流に(イ)。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "反比例する"
+      },
+      {
+        "label_official": "2",
+        "text": "比例する"
+      },
+      {
+        "label_official": "3",
+        "text": "関係しない"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "電磁結合による漏話の大きさは、誘導回線の電流とどう関係しますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。平衡対ケーブルの漏話。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平衡対ケーブルを用いて構成された電気通信回線間の電磁結合による漏話は、心線間の相互誘導作用により生ずるものであり、その大きさは、誘導回線の電流に空欄イ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。反比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。関係しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電磁結合による漏話の大きさは、誘導回線の電流とどう関係しますか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。比例するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s08",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "相互誘導による結合では、他回線に生じる誘導の大きさは誘導側の電流に比例します。設問は漏話の方向や容量結合ではなく、電磁結合の大きさと電流の関係を問うので比例するを選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。電流が大きいほど誘導が小さくなるという関係ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。相互誘導による漏話は誘導側の電流に依存します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設問は漏話の方向や容量結合ではなく、電磁結合の大きさと電流の関係を問うので比例するを選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "反比例する",
+      "error_span": "反比例する",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "比例する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "関係しない",
+      "error_span": "関係しない",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ]
+}
