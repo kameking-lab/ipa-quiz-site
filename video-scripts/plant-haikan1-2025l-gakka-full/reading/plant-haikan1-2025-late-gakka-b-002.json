@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。超音波溶接です。",
+      "say": "正解はニ。超音波溶接は、固体のままつなぐ方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "超音波溶接は、振動と加圧によって固体のまま接合する方法です。接合部を溶かす融接には当たりません。",
+      "say": "ニの超音波溶接では、接合部に振動を与えながら押し付けます。材料は固まったままつながります。融接は、つなぐ材料を熱で溶かして接合する方法です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ガス炎の熱で接合部を溶かす融接です。",
+      "say": "イのガス溶接は、燃焼でできる炎の熱で接合部を溶かします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、アークの熱で接合部を溶かす融接です。",
+      "say": "ロのアーク溶接は、電気が空間を流れるときのアークの熱を使って溶かします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、溶融スラグの抵抗熱を利用して接合部を溶かす融接です。",
+      "say": "ハのエレクトロスラグ溶接では、溶けたスラグに電気を通して出る熱で金属を溶かします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶接法は、接合する部分を溶かすかどうかでも分類できます。",
+      "say": "融接かどうかは、接合部の材料を溶かすかで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "ガス溶接",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "アーク溶接",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "エレクトロスラグ溶接",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -186,6 +186,31 @@
       "error_span": "超音波溶接",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "溶接法が使う熱や力",
+      "rows": [
+        [
+          "ガス溶接",
+          "炎の熱で溶かす"
+        ],
+        [
+          "アーク溶接",
+          "放電の熱で溶かす"
+        ],
+        [
+          "エレクトロスラグ溶接",
+          "スラグの抵抗熱で溶かす"
+        ],
+        [
+          "超音波溶接",
+          "振動と圧力で接合"
+        ]
+      ]
     }
   ]
 }

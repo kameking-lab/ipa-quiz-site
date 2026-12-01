@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。空気抽出器です。",
+      "say": "正解はハ。復水器に残る空気を取り除くのは空気抽出器です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "復水器内にたまる不凝縮ガスを排出し、真空の維持を助ける装置です。",
+      "say": "ハの空気抽出器は、復水器から水になりにくい気体を取り出します。復水器は使い終えた蒸気を冷やして水に戻す装置です。空気がたまると内部の圧力が上がるため、抜き出して真空に近い状態を保ちます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、給水などに溶け込んだ気体を取り除く装置で、設問の復水器からの抽出装置とは異なる。",
+      "say": "イの脱気器は、発電設備へ送る水に溶けた気体を抜く装置です。扱うのは主に給水です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、タービンのグランド部の蒸気などを処理する装置です。",
+      "say": "ロのグランド蒸気エキゾースタは、タービンの軸を通す部分から出る蒸気などを処理します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、蒸気を発生させる装置であり、復水器内の不凝縮ガスを抽出する装置ではありません。",
+      "say": "ニの蒸化器は、水を熱などで蒸気にする装置です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "復水器の真空を保つには、内部にたまった不凝縮ガスを取り除きます。",
+      "say": "復水器では、蒸気を水へ戻し、残る空気などを外へ出します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,8 +175,8 @@
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "空気抽出器",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -184,8 +184,26 @@
       "verdict": "incorrect",
       "judgement_span": "蒸化器",
       "error_span": "蒸化器",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "復水器の真空を保つ",
+      "rows": [
+        [
+          "蒸気",
+          "冷やして水に戻す"
+        ],
+        [
+          "空気など",
+          "空気抽出器で外へ出す"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

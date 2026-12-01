@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。放射線透過試験です。",
+      "say": "正解はニ。溶接部の中に残った気孔には、放射線透過試験がよく使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "放射線透過試験では、気孔と周囲の金属で放射線の透過量が違うことを利用します。表面に現れていないブローホールも調べられます。",
+      "say": "ニの放射線透過試験は、溶接の片側から放射線を当て、向こう側へ届いた量を画像にします。気体の穴と金属では通る量が違います。その違いから、表面に出ていないブローホールが分かります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、主に表面や表面近くの欠陥を検出する方法で、内部の気孔検出の一般的な選択ではありません。",
+      "say": "イの磁粉探傷は、傷の近くで磁気が漏れる場所に粉が集まる方法です。主に表面近くに使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、表面に開口した欠陥を調べる方法であり、内部に閉じた気孔には適さない。",
+      "say": "ロの浸透探傷は、液が入る傷を調べる試験です。表面に口がない気孔には液が入りません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、内部欠陥も調べられるが、気孔を画像として検出する本問の一般的な方法は放射線透過試験です。",
+      "say": "ハの超音波探傷は、音の反射で内部の欠陥を調べます。設問では気孔の形を画像で捉えやすい放射線法を選びます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶接金属の内部にある気孔は、放射線の透過量の差から調べられます。",
+      "say": "内部に閉じた気孔には、材料の内側を調べられる検査を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "浸透探傷試験",
       "error_span": "浸透探傷試験",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -183,9 +183,30 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "放射線透過試験",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "溶接の傷と検査方法",
+      "rows": [
+        [
+          "放射線透過",
+          "内部の気孔を画像で調べる"
+        ],
+        [
+          "磁粉・浸透",
+          "主に表面や表面近くを調べる"
+        ],
+        [
+          "超音波",
+          "音の反射で内部も調べる"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。耐圧試験の圧力を測る場所は、配管の条件に合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -89,7 +89,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "圧力の確認箇所は、管の長さだけでなく、高低差や試験区間の構成にもよります。長さに関係なく一か所でよい、とは決められません。",
+      "say": "耐圧試験は、配管に圧力をかけて強さを確かめる試験です。水で試すと、管の高い所と低い所で圧力が変わります。どこでも一か所でよいと決めず、配管の長さや高低差などで測る位置を選びます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "耐圧試験の測定箇所は、配管の長さや高低差、試験区間の構成で決まります。",
+      "say": "耐圧試験の圧力は、どの場所で測ったかと合わせて確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -107,7 +107,7 @@
       "choice_label": "○",
       "verdict": "incorrect",
       "judgement_span": "耐圧試験の圧力計測は、配管長さに関係なく1か所でよい。",
-      "error_span": "耐圧試験の圧力計測は、配管長さに関係なく1か所でよい。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-answer"
     },
@@ -115,7 +115,7 @@
       "choice_label": "×",
       "verdict": "correct",
       "judgement_span": "耐圧試験の圧力計測は、配管長さに関係なく1か所でよい。",
-      "error_span": "",
+      "error_span": "耐圧試験の圧力計測は、配管長さに関係なく1か所でよい。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -130,6 +130,23 @@
       "literal": "×",
       "meaning": "偽の場合の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "耐圧試験の測定箇所",
+      "rows": [
+        [
+          "試験区間",
+          "長さや配管の構成を調べる"
+        ],
+        [
+          "高低差",
+          "水圧の測定値に影響"
+        ]
+      ]
     }
   ]
 }

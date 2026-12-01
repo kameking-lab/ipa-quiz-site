@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。一点五倍です。",
+      "say": "正解はロ。水を使う耐圧試験では、最高使用圧力の一点五倍以上です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -135,7 +135,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "液化ガスを通す部分の水による試験では、最高使用圧力の一点五倍以上の圧力に耐えることを確認します。一点五倍は、通常の使用圧力ではなく試験圧力の条件です。",
+      "say": "ロの一点五倍は、液化ガスが通る部分の試験圧力に使う倍率です。最高使用圧力とは、使用中に認める最も高い圧力です。ガス事業法関係法令では、水で試すときは、その圧力の一点五倍以上に耐えることを確かめます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水で行う耐圧試験の圧力は、最高使用圧力を基準にした倍率で決まります。",
+      "say": "最高使用圧力に倍率を掛け、耐圧試験の基準となる圧力を決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "1.5",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -190,6 +190,28 @@
     {
       "claim": "ガス工作物技術基準の解釈例第五十条で対象設備の試験圧力は最高使用圧力の一点五倍以上",
       "source": "https://www.meti.go.jp/policy/safety_security/industrial_safety/sangyo/citygas/hourei/20210310jyoubun.pdf#page=46"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "水による耐圧試験の圧力",
+      "rows": [
+        [
+          "基準の圧力",
+          "最高使用圧力"
+        ],
+        [
+          "試験圧力の下限",
+          "最高使用圧力 × 1.5"
+        ]
+      ],
+      "pinned_numbers": [
+        "最高使用圧力（圧力の基準値）",
+        "倍率 1.5"
+      ],
+      "progressive": true
     }
   ]
 }

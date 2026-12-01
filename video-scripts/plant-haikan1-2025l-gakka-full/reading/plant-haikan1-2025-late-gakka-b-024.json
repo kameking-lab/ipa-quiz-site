@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。冷却塔です。",
+      "say": "正解はハ。ガスの吸収装置に入らないのは冷却塔です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "主な目的は冷却水などから熱を除去することで、混合ガスの特定成分を吸収するための装置ではありません。",
+      "say": "ハの冷却塔は、水などが持つ熱を空気へ逃がす装置です。吸収装置の目的は、混合ガスから特定の成分を液に移すことです。冷却塔が主に取り除くものは熱です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、充填物の表面で気体と吸収液を接触させる装置です。",
+      "say": "イの充填塔では、塔の中に詰めた部品の表面へ液を広げ、ガスと触れる面を増やします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、液を噴霧して気体と接触させる吸収装置です。",
+      "say": "ロのスプレー塔は、液を霧にしてガスを通し、細かな液滴に成分を移します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、液中に気泡を分散させ、気液を接触させる吸収装置です。",
+      "say": "ニの気泡塔では、液の中にガスを小さな泡として通して、ガスの成分を吸収させます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸収装置はガスと液を接触させて成分を移し、冷却塔は主に熱を除きます。",
+      "say": "装置の役割を、取り除きたいものが熱かガスの成分かで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "充填塔",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "スプレー塔",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -183,9 +183,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "気泡塔",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "液とガスを接触させる吸収塔",
+      "rows": [
+        [
+          "充填塔",
+          "充填物の表面で接触"
+        ],
+        [
+          "スプレー塔",
+          "液を霧状にして接触"
+        ],
+        [
+          "気泡塔",
+          "液の中に小さな泡を通す"
+        ]
+      ]
     }
   ]
 }

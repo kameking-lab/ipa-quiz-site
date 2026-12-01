@@ -120,7 +120,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。締付け力です。",
+      "say": "正解はハ。ガスケットを均一に押すには、ボルトの締付け力をそろえます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -131,7 +131,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ボルトごとの締付け力をそろえると、ガスケットを押さえる強さの偏りを抑えられます。",
+      "say": "ハの締付け力は、ボルトで管のつばをぎゅっと押し合わせる力です。ガスケットは、そのつばの間のすきまをふさぎます。一箇所だけ強く押して反対側が緩いと、そこから漏れやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、形状をそろえることだけでは、ガスケットの圧縮を均一にできない。",
+      "say": "イの形状は、部品の形です。形をそろえるだけでは、ボルトがつばを押す力は決まりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -147,7 +147,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ボルト材料の強度と、組立て時に与える締付け力は異なる。",
+      "say": "ロの強度は、材料が力に耐える能力です。締付け力は、組み立てるときに実際にかける力です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、組立てで均等化する対象は温度ではなく締付け力です。",
+      "say": "ニの温度は、部品の熱さです。設問で均等にするのはボルトから掛かる力です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "各ボルトの締付け力をそろえると、ガスケットをむらなく圧縮できます。",
+      "say": "ボルトの締付け力をそろえると、ガスケットの押され方が均一になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "形状",
       "error_span": "形状",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -182,15 +182,15 @@
       "verdict": "incorrect",
       "judgement_span": "強度",
       "error_span": "強度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
       "judgement_span": "締付け力",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
     {
@@ -198,8 +198,26 @@
       "verdict": "incorrect",
       "judgement_span": "温度",
       "error_span": "温度",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "steps",
+      "title": "フランジ継手で漏れを防ぐ",
+      "rows": [
+        [
+          "ボルト",
+          "締付け力を均等にする"
+        ],
+        [
+          "ガスケット",
+          "全周をむらなく圧縮"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。配管材に発生する熱応力の応力値を軽減できる。",
+      "say": "正解はイ。配管材の熱応力の変動幅を小さくするという説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コールドスプリングでは、あらかじめ変形を与え、拘束点にかかる反力などを調整します。温度変化による熱応力の変動幅そのものは小さくなりません。",
+      "say": "イは、コールドスプリングで熱応力を軽減できるという内容です。コールドスプリングでは、冷たい状態であらかじめ管を変形させて取り付けます。運転時に支点へ加わる力を調整できます。温度が変わる幅はそのままなので、熱応力の変動幅は変わりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、あらかじめ変位を与えることで、運転時に拘束点へ作用する荷重を調整できる。",
+      "say": "ロは、配管が固定点を押す力や回そうとする力を減らせるという内容です。先に与えた変形で、運転中の力のかかり方を調整します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、機器ノズルに大きな配管反力が加わるのを抑える目的で用いられる。",
+      "say": "ハはポンプのノズルに作用する力を抑える用途です。ノズルとは管をつなぐ機器の口で、配管の反力が大きくなり過ぎないようにします。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、初期変位に伴う力を利用して運転時の外力を調整する説明であり、本問では適切とされる。",
+      "say": "ニは、先に与えた変形で運転時の外力を調整できるという内容です。温まった配管から機器などに加わる力を調整します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コールドスプリングは、組立て時に初期変位を与え、運転時に拘束点などへ加わる力を調整する方法です。",
+      "say": "コールドスプリングで調整するのは、配管を固定する部分などにかかる力です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,25 +167,46 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "拘束点に作用する反力やモーメントを軽減できる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ポンプ等のノズルに加わる外力を制限する場合に有効である。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "初期歪作用分だけ設定外力を小さくすることができる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "compare",
+      "title": "コールドスプリングの働き",
+      "rows": [
+        [
+          "取り付け時",
+          "意図して変形を与える"
+        ],
+        [
+          "運転時",
+          "支点や機器にかかる力を調整"
+        ],
+        [
+          "熱応力",
+          "温度による変動幅は変わらない"
+        ]
+      ]
     }
   ]
 }

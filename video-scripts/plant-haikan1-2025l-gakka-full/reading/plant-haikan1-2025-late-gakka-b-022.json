@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。けがきの確認です。",
+      "say": "正解はロ。設問の一般的な溶接準備に入らないのは、けがきの確認です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "けがきは加工線などの位置を材料に示す工程です。この問では、溶接作業を始める前の一般的な準備として、図面と材料を照合し、溶接機器を点検する項目と区別します。",
+      "say": "ロのけがきは、材料に切る位置などの印を付ける作業です。設問が指す溶接直前の一般的な準備では、図面で継ぎ目を確認し、材料と機器を確かめます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、継手形状、溶接位置、施工条件などを確認するために必要な準備です。",
+      "say": "イの図面の確認では、どの位置をどの継ぎ目の形でつなぐかを読み取ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、材質や寸法などを確認し、適切な施工条件を決めるために必要です。",
+      "say": "ハの材料の確認では、材質と寸法を確かめ、適した溶接条件を考えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、溶接機、ケーブルなどの状態を確認するのは基本的な準備です。",
+      "say": "ニの関連機器の点検では、溶接機やケーブルなどに異常がないか確かめます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶接の前には、図面と材料を照合し、溶接機などの状態を点検します。",
+      "say": "溶接前の基本は、どこをつなぐか、何をつなぐか、機器が使えるかの確認です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図面の確認",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "材料の確認",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "溶接関連機器の点検",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "溶接を始める前の確認",
+      "rows": [
+        [
+          "図面",
+          "継ぎ目の位置・形"
+        ],
+        [
+          "材料",
+          "材質と寸法"
+        ],
+        [
+          "機器",
+          "溶接機やケーブルの状態"
+        ]
+      ]
     }
   ]
 }

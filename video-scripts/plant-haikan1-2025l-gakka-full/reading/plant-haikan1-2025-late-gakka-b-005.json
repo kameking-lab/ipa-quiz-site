@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。電流を下げる。",
+      "say": "正解はニ。電流を下げることは、溶込み不良の防止策として不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "電流を下げると溶接部に伝わる熱が不足しやすくなります。その結果、金属が十分な深さまで溶け込まないことがあるため、防止策としては不適切です。",
+      "say": "ニは、アーク溶接の電流を小さくするという内容です。溶込み不良は、継ぎ目の奥まで材料が十分に溶けない欠陥です。電流を下げると熱が足りなくなりやすく、奥がさらに溶けにくくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、開先の奥までアークが届きやすい形にすることで、溶込み不足の改善に役立つ。",
+      "say": "イの開先角度は、切り開いた溝の角度です。角度を大きくすれば、溝の奥へ熱が届きやすくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ルート部まで溶融しやすい間隔を確保する対策です。",
+      "say": "ロのルート間隔は、継ぎ目の一番奥で管の端が離れている幅です。広げると奥へ熱を届けやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、速すぎる移動などを避け、接合部に必要な熱を与える対策です。",
+      "say": "ハの溶接速度の調整は、同じ場所へ熱を与える時間を整える対策です。速すぎると熱が足りなくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶込み不足を防ぐには、溶接部へ適切に熱が伝わる条件を整えます。",
+      "say": "溶込みを確保するには、継ぎ目の奥に必要な熱が届くようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,24 +159,24 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "開先角度を大きくする。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ルート間隔を広げる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "溶接速度を適正にする。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -186,6 +186,27 @@
       "error_span": "電流を下げる。",
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "熱を溶接部の奥へ届ける工夫",
+      "rows": [
+        [
+          "開先角度",
+          "溝を開いて奥へ届きやすくする"
+        ],
+        [
+          "ルート間隔",
+          "底のすきまを確保"
+        ],
+        [
+          "速度",
+          "必要な熱が伝わる速さに調整"
+        ]
+      ]
     }
   ]
 }

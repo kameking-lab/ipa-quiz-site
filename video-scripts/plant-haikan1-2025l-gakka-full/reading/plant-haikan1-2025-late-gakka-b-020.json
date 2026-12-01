@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。応力除去焼なまし、エイチエーエスです。",
+      "say": "正解はニ。応力除去焼なましをエイチエーエスとした組合せが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "応力除去焼なましは、材料に残った応力を減らす熱処理です。この加工をエイチエーエスとする組合せが誤りです。",
+      "say": "ニの応力除去焼なましは、加工後に鋼の中に残る力を減らす熱処理です。焼なましは目的や冷まし方に応じて記号が変わります。規格では、この方法に設問のエイチエーエスは当てません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、完全焼なましとエイチエーエフの対応は、この設問で正しい組合せとされる。",
+      "say": "イのエイチエーエフは、鋼をやわらかくする完全焼なましの記号です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、等温焼なましとエイチエーアイの対応は正しい組合せです。",
+      "say": "ロのエイチエーアイは、途中で一定の温度に保つ等温焼なましの記号です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、低温焼なましとエイチエーエルの対応は正しい組合せです。",
+      "say": "ハのエイチエーエルは、比較的低い温度で行う低温焼なましの記号です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "焼なましの記号は、熱処理の種類と対応させます。",
+      "say": "加工の記号は、何を目的に温めて冷ますかとセットで覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "完全焼なまし：HAF",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -180,7 +180,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "等温焼なまし：HAI",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -188,7 +188,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "低温焼なまし：HAL",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -231,6 +231,27 @@
       "literal": "HAS",
       "meaning": "原文の英字・型式・変数",
       "reading": "エイチエーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "焼なましの加工記号",
+      "rows": [
+        [
+          "HAF",
+          "完全焼なまし"
+        ],
+        [
+          "HAI",
+          "等温焼なまし"
+        ],
+        [
+          "HAL",
+          "低温焼なまし"
+        ]
+      ]
     }
   ]
 }

@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。溶接電圧を上げる。",
+      "say": "正解はイ。電圧を上げることをオーバーラップ対策とするのは不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電圧を上げることをオーバーラップの防止策とするのは不適切です。溶融金属の広がりと母材への融合を適切に保つ必要があります。",
+      "say": "イは、溶接電圧を上げるという方法です。オーバーラップは、溶けた金属が元の材料の上にはみ出し、その部分が十分につながらない欠陥です。防ぐには、金属がたまり過ぎず、元の材料と溶け合う条件を整えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、溶融金属が過剰になる条件を抑える対策であり、本問では適切とされる。",
+      "say": "ロの電流を下げる方法は、溶けた金属の量が過剰になるのを抑えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、母材を溶かす前に溶融金属だけが先へ流れるのを避ける対策です。",
+      "say": "ハは溶けた金属を先行させない方法です。元の材料が溶ける前に金属だけが流れるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、遅すぎる速度を改め、余分な溶融金属の滞留を抑える対策です。",
+      "say": "ニの速度を上げる方法は、遅い進み方で一箇所に金属がたまるのを抑えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "オーバーラップを抑えるには、溶融金属が母材に適切に融合する条件に整えます。",
+      "say": "オーバーラップでは、溶けた金属を前に流し過ぎないことを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "溶接電流を下げる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,17 +175,38 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "溶融金属を先行させない。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "溶接速度を上げる。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "オーバーラップの対策",
+      "rows": [
+        [
+          "電流",
+          "溶ける量を抑える"
+        ],
+        [
+          "金属の流れ",
+          "先へ流れ過ぎないようにする"
+        ],
+        [
+          "速度",
+          "遅すぎてたまる場合は上げる"
+        ]
+      ]
     }
   ]
 }

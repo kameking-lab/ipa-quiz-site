@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。純水です。",
+      "say": "正解はニ。ステンレス配管の耐圧試験には、選択肢の中では純水を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この問では純水を選びます。ステンレス鋼が塩化物などを含む水に触れると、腐食の原因になるためです。",
+      "say": "ニの純水は、塩分などの溶けた成分を減らした水です。ステンレスでも、塩化物があると表面が局所的に腐食することがあります。試験後に残った水の影響を抑えるため、この設問では純水を選びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、水質によっては腐食に関わる成分を含むため、設問の最適な選択ではありません。",
+      "say": "イの工業用水は用途に応じた水で、塩化物の量は水質を調べて確かめます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、再利用水は含有成分の管理が必要であり、本問では選ばない。",
+      "say": "ロの中水は、一度使った水を処理して再利用したものです。再利用できることだけで、試験に適した水質は保証されません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、飲用に適することとステンレス配管試験への最適性は別であり、純水が正答です。",
+      "say": "ハの上水は飲めるよう処理した水です。飲めることと、塩化物などの濃度を抑えた水であることは別の条件です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ステンレス鋼の耐圧試験に水を使う場合は、水に含まれる腐食の原因にも配慮します。",
+      "say": "配管試験の水は、使う金属が腐食しにくい水質かを確かめて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "工業用水",
       "error_span": "工業用水",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "中水",
       "error_span": "中水",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -183,7 +183,7 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "純水",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }

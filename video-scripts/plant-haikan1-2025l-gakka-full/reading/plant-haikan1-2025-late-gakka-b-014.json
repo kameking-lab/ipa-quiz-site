@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。電撃に対する安全性が高い。",
+      "say": "正解はイ。交流溶接機は感電に対して安全性が高いという説明が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "交流溶接機では磁気吹きは起こりにくくなりますが、感電に対する安全性が高いとはいえません。電撃の対策は別に必要です。",
+      "say": "イは、交流溶接機の電撃に対する安全性が高いという説明です。電撃とは、電流が体を通る感電のことです。交流溶接機でも電気が体を通る危険があり、感電を防止する措置が必要です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、一般的な変圧器式の交流溶接機は構造が簡単で、設問では適切な特徴とされる。",
+      "say": "ロの構造が簡単という特徴は、変圧器で電圧を変える一般的な交流溶接機に当てはまります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、一般的な交流溶接機の比較として、設問では適切とされる。",
+      "say": "ハは、機材が比較的低価格という説明です。構造が簡単な機種では、機器の費用を抑えやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、電流の向きが交互に変わるため、直流に比べて磁気吹きが生じにくい。",
+      "say": "ニの磁気吹きは、磁気の力でアークが曲がる現象です。交流では電流の向きが交互に変わるため、片側へ偏りにくくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "交流溶接機では、装置の構造上の特徴と、電撃への安全対策を分けて考えます。",
+      "say": "交流溶接機の構造や溶接のしやすさと、感電への対策を分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "構造が簡単である。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -175,16 +175,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "機材が低価格である。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "磁気吹きが起こりにくい。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ]

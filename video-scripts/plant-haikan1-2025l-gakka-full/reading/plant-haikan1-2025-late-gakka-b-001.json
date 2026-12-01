@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ローテータです。",
+      "say": "正解はロ。管を回しながら溶接する機械はローテータです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ローテータは管などを回転させる機械です。作業位置を保ちやすく、円周に沿った溶接を適切な姿勢と速度で進められます。",
+      "say": "ロのローテータは、管を下から支えて回す機械です。作業者は手を大きく移動させず、管の円周を溶接できます。回す速さを調整すれば、溶接を一定の速さで進めやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、管の中心をそろえる治具であり、溶接時に工作物を回転させる機械ではありません。",
+      "say": "イの心合せ治具は、向かい合う管の中心をそろえる固定道具です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、管端の開先を加工する機械です。",
+      "say": "ハのベベリングマシンは、管端を斜めに削って溶接のための溝を作ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、管を曲げる機械であり、溶接姿勢や速度を保つものではありません。",
+      "say": "ニのパイプベンダーは、管を曲げて向きを変える機械です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ローテータは、管の円周に沿う溶接の姿勢と速度を整えます。",
+      "say": "ローテータは、管が動く側を決めて溶接位置と速さを保ちやすくします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,14 +160,14 @@
       "verdict": "incorrect",
       "judgement_span": "心合せ治具",
       "error_span": "心合せ治具",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "ローテータ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     },
@@ -186,6 +186,31 @@
       "error_span": "パイプベンダー",
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "配管を加工する道具",
+      "rows": [
+        [
+          "ローテータ",
+          "管を回す"
+        ],
+        [
+          "心合せ治具",
+          "管の中心をそろえる"
+        ],
+        [
+          "ベベリングマシン",
+          "管端に開先を作る"
+        ],
+        [
+          "パイプベンダー",
+          "管を曲げる"
+        ]
+      ]
     }
   ]
 }

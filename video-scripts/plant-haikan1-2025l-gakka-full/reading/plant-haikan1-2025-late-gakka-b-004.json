@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。保温板を密着させ、鋼帯で緊縛する。",
+      "say": "正解はロ。バルブに平たい保温板を密着させて鋼帯で締める方法は不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "バルブには曲面や突起があるため、平たい保温板を密着させて鋼帯で固定する方法は適しません。外形に合わせられる保温材を使います。",
+      "say": "ロは、平らな保温板を当てるという方法です。バルブには曲面や出っ張りがあるため、板を当てるとすきまが残ります。形に沿う繊維材や布団状の材料を使うと、隙間を覆えます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、形状に沿わせやすい繊維材を取り付ける方法で、設問では適切とされる。",
+      "say": "イは、人造鉱物繊維をそのまま巻いて線材で固定する方法です。繊維材は曲面に沿わせやすくなっています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、取り外し可能な断熱布団を形状に合わせて固定する方法です。",
+      "say": "ハの断熱布団は、バルブの形に合わせて覆い、線で固定できる保温材です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、形に合わせた保温筒と充填材を組み合わせる施工で、設問では適切とされる。",
+      "say": "ニは、保温筒を切って合わせ、残るすきまを繊維の保温材で埋める方法です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保温材の形と固定方法は、バルブの外形に合わせて選びます。",
+      "say": "バルブを保温するには、出っ張りや曲面まで包める材料を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,8 +159,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "直接、人造鉱物繊維保温材を、取付け線材で緊縛する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -175,7 +175,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "直接、断熱布団を、取付け鉄線で緊縛する。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-3"
     },
@@ -183,9 +183,30 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "保温筒をバルブに合わせ切断取付けを行い、空隙に人造鉱物繊維保温材を充填し、鉄線にて緊縛する。",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "バルブの形に合わせる保温材",
+      "rows": [
+        [
+          "繊維材",
+          "曲面に巻いて固定"
+        ],
+        [
+          "断熱布団",
+          "バルブを包んで固定"
+        ],
+        [
+          "保温筒",
+          "形に合わせ、すきまは繊維で埋める"
+        ]
+      ]
     }
   ]
 }

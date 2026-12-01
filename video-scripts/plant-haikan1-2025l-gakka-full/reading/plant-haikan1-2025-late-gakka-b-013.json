@@ -113,7 +113,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ブロック法を、滝が流れ下るように盛り付ける方法とした組合せです。",
+      "say": "正解はハ。ブロック法は区間ごとに溶接を重ねる方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ブロック法は、溶接する範囲をいくつかの区間に分け、区間ごとに層を重ねる方法です。滝が流れ下るように盛るという説明は、この組合せに当たりません。",
+      "say": "ハは、ブロック法を滝が流れるように盛る方法としています。ブロック法では長い継ぎ目を区間に区切ります。各区間で金属を溶かして層を重ね、区間ごとに進めます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、中央から左右へ対称に進める方法を表し、適切な組合せです。",
+      "say": "イの対称法は、溶接線の真ん中から両端へ対称に進める方法です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、区間を飛ばして溶接する方法を表し、適切な組合せです。",
+      "say": "ロの飛石法は、続けて隣を溶接せず、間を空けて区間を選ぶ方法です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、トーチなどを横に振りながら溶接する動作の説明であり、適切です。",
+      "say": "ニのウィービングでは、棒やトーチを進行方向に対して横に振りながら進めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "対称法、飛石法、ブロック法は、溶接する区間や進める順序の違いを表します。",
+      "say": "溶接法の名前は、溶接する場所の移動や重ねる順番と結びつけます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "対称法：溶接線長手中央部から両端に対称的に溶接を行う方法",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -174,7 +174,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "飛石法：飛び飛びに一定区間に区切って溶接を行う方法",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-2"
     },
@@ -190,7 +190,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ウィービング：溶接棒又はトーチを溶接方向に対してほぼ横方向に交互に動かしながら溶接する方法",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-4"
     }
@@ -205,6 +205,31 @@
       "literal": "：",
       "meaning": "ラベルと内容の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "溶接を進める方向と順番",
+      "rows": [
+        [
+          "対称法",
+          "中央から両端へ対称に進める"
+        ],
+        [
+          "飛石法",
+          "区間を飛ばして進める"
+        ],
+        [
+          "ブロック法",
+          "区間ごとに層を重ねる"
+        ],
+        [
+          "ウィービング",
+          "棒やトーチを横に往復"
+        ]
+      ]
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エスティーエスです。",
+      "say": "正解はニ。三百五十度以下で高圧の管には、エスティーエスを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -119,7 +119,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エスティーエスは高圧配管用の炭素鋼鋼管を表します。温度が三百五十度以下で、使用圧力が高いという設問の条件に対応します。",
+      "say": "ニのエスティーエスは、高圧配管用の炭素鋼鋼管の記号です。管の内側から強く押される条件に合わせた区分です。設問の流体温度と使用圧力では、高圧配管用を選びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、高温配管用炭素鋼鋼管の記号です。",
+      "say": "イのエスティーピーティーは、高温の流体を通す配管用の記号です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、配管用炭素鋼鋼管であり、高圧用途を示すものではありません。",
+      "say": "ロのエスジーピーは、一般の配管用炭素鋼鋼管を表します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、配管用アーク溶接炭素鋼鋼管の記号です。",
+      "say": "ハのエスティーピーワイは、アーク溶接で製造した配管用炭素鋼鋼管の記号です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -151,7 +151,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度と圧力の使用条件を満たす鋼管を、材料記号から識別します。",
+      "say": "配管の記号を選ぶときは、温度と圧力を先に整理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,7 +185,7 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "STS",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
@@ -215,6 +215,31 @@
       "literal": "STS",
       "meaning": "原文の英字・型式・変数",
       "reading": "エスティーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "term_list",
+      "title": "炭素鋼鋼管の記号",
+      "rows": [
+        [
+          "STS",
+          "高圧配管用"
+        ],
+        [
+          "STPT",
+          "高温配管用"
+        ],
+        [
+          "SGP",
+          "配管用"
+        ],
+        [
+          "STPY",
+          "配管用アーク溶接"
+        ]
+      ]
     }
   ]
 }

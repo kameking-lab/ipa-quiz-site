@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エスティーピーエー24です。",
+      "say": "正解はニ。六百五十度以上で焼戻しを行うのはエスティーピーエー二十四です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-answer",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "設問で製造時の焼戻し温度が六百五十度以上とされる鋼管は、エスティーピーエー二十四です。",
+      "say": "ニのエスティーピーエー二十四は、合金鋼鋼管の種類を示す記号です。焼戻しは、硬くなった鋼を再び温め、粘りなどの性質を整える工程です。この管の製造時には、規格が六百五十度以上の条件を定めます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、オーステナイト系ステンレス鋼管であり、設問の焼戻し条件を選ぶ材種ではありません。",
+      "say": "イのエスユーエス三百四ティーピーは、オーステナイト系のステンレス鋼管です。設問で指定された焼戻し条件の鋼種とは区分が違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、高温配管用炭素鋼鋼管だが、設問の650度シー以上という指定に該当しない。",
+      "say": "ロのエスティーピーティー三百七十は、高温用でも炭素鋼鋼管の区分です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、この炭素鋼鋼管も本問で求める材種ではありません。",
+      "say": "ハのエスティーピーティー四百八十も、高温配管用炭素鋼鋼管の別の種類です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "製造時の焼戻し温度の下限は、鋼管の種類ごとに確認します。",
+      "say": "焼戻し温度は、使うときの温度とは別に、鋼管を製造する条件として決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,8 +188,8 @@
       "choice_label": "ニ",
       "verdict": "correct",
       "judgement_span": "STPA24",
-      "error_span": "",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-answer"
     }
   ],
@@ -223,6 +223,23 @@
       "literal": "STPA",
       "meaning": "原文の英字・型式・変数",
       "reading": "エスティーピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "table",
+      "title": "鋼管製造時の焼戻し",
+      "rows": [
+        [
+          "対象",
+          "STPA24"
+        ],
+        [
+          "温度",
+          "650℃以上"
+        ]
+      ]
     }
   ]
 }
