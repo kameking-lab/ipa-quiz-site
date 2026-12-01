@@ -1,0 +1,162 @@
+{
+  "question_id": "kagu2-2024-early-gakka-a-015",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B48-%E5%AE%B6%E5%85%B7%E8%A3%BD%E4%BD%9C%EF%BC%88%E5%AE%B6%E5%85%B7%E6%89%8B%E5%8A%A0%E5%B7%A5%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "マイクロメータは、だぼ穴の深さを測定することができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問15。穴の深さの測定。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "マイクロメータは、だぼ穴の深さを測定することができる。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しいという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤りという判断。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "05-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "06-reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。記述は誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "07-reason",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "記述のポイントは、一般的なマイクロメータでだぼ穴の深さを測れるという点です。だぼ穴は、丸い棒を差し込むために開ける穴です。普通の外側マイクロメータは、物を両側から挟んで外の寸法を測ります。穴の深さは、穴の縁から底に届く深さ用の器具で測ります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "08-summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "外側を挟む測定と、穴の底に届かせる測定を使い分けます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "マイクロメータは、だぼ穴の深さを測定することができる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "07-reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "マイクロメータは、だぼ穴の深さを測定することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "07-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "公式選択肢のラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "公式選択肢のラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "official_question_label": "A群 15",
+  "section_label": "エー群",
+  "visuals": [
+    {
+      "after_segment": [
+        "07-reason",
+        "08-summary"
+      ],
+      "kind": "compare",
+      "title": "器具と測る寸法",
+      "rows": [
+        [
+          "外側マイクロメータ",
+          "部品を挟んで厚さや外径を測る"
+        ],
+        [
+          "深さ用の器具",
+          "基準面から穴の底まで測る"
+        ]
+      ]
+    }
+  ]
+}
