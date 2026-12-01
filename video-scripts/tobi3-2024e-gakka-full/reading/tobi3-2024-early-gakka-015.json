@@ -1,0 +1,155 @@
+{
+  "question_id": "tobi3-2024-early-gakka-015",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D20-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D20-%E3%81%A8%E3%81%B3%EF%BC%88%E3%81%A8%E3%81%B3%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "クレーンのフックには、片フックと両フックの2種類がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "クレーンのフックにについて、この記述は正しいですか、誤りですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q15.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。クレーンのフックに。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "クレーンのフックには、片フックと両フックの2種類がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q15.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q15.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クレーンのフックにについて、この記述は正しいですか、誤りですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q15.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる、正しいです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q15.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "記述のポイントは、クレーンのフックには、片フックと両フックの2種類があるという内容でした。フックの形状による区分を問う問題です。片側にかぎ状の部分を持つ片フックと、両側に持つ両フックの区分は正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q15.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "片側にかぎ状の部分を持つ片フックと、両側に持つ両フックの区分は正しいです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "クレーンのフックには、片フックと両フックの2種類がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q15.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "クレーンのフックには、片フックと両フックの2種類がある。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q15.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q15.07",
+        "q15.08"
+      ],
+      "kind": "compare",
+      "title": "クレーンのフックに",
+      "rows": [
+        [
+          "記述は正しい",
+          "フックの形状による区分を問う問題です"
+        ]
+      ],
+      "active": {
+        "q15.07": 0
+      }
+    }
+  ]
+}
