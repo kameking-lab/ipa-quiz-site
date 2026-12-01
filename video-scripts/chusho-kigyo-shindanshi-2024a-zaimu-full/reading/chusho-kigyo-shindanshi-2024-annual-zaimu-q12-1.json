@@ -1,0 +1,332 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2024-annual-zaimu-q12-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2024/B1JI2024.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r06/1ji_seikai/2024b.pdf"
+  },
+  "original": {
+    "prompt": "次の文章を読んで、下記の設問に答えよ。",
+    "conditions": [
+      "当社は、当期の実績に基づいて次期の利益計画を策定している。当期の実績データは以下の資料のとおりである。",
+      "【資料】項目 | 計算式・金額売上高 | ＠1,000円×30,000個＝30,000,000円変動製造原価 | ＠550円×30,000個＝16,500,000円変動販売費 | ＠50円×30,000個＝1,500,000円固定製造原価 | 6,000,000円固定販売費及び一般管理費 | 3,000,000円損益分岐点売上高として、最も適切なものはどれか。なお、計算の結果が割り切れない場合には、小数第１位を四捨五入すること。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "13,333,333 円"
+      },
+      {
+        "label_official": "イ",
+        "text": "15,000,000 円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "22,500,000 円"
+      },
+      {
+        "label_official": "エ",
+        "text": "27,000,000 円"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "損益分岐点売上高として、最も適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。損益分岐点分析。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "設問1、次の文章を読んで、下記の設問に答えよ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "当社は、当期の実績に基づいて次期の利益計画を策定している。当期の実績データは以下の資料のとおりである。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "資料、項目、計算式、金額売上高、アットマーク1000円かける30000個イコール30000000円変動製造原価、アットマーク550円かける30000個イコール16500000円変動販売費、アットマーク50円かける30000個イコール1500000円固定製造原価、6000000円固定販売費及び一般管理費、3000000円損益分岐点売上高として、最も適切なものはどれか。なお、計算の結果が割り切れない場合には、小数第1位を四捨五入すること。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、13333333円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、15000000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、22500000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、27000000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "損益分岐点売上高として、最も適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。22500000円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "損益分岐点は、収入と費用が同じになり、利益がゼロになる点です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。1個の売値は1000円で、1個の費用は製造550円と販売50円です。固定費は600万円と300万円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、22500000円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "1個売ると売値から変動費600円を引いた400円が残ります。売上高の4割が固定費をまかなうお金になります。固定費は900万円です。そこで900万円を0点4で割って、2250万円です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、13333333円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "固定費を変動費率などで割る値は損益分岐点売上高になりません。使う分母は限界利益率40パーセントです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、15000000円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "15000000円では限界利益が6000000円となり、固定費9000000円を回収できません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、27000000円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "27000000円では限界利益が10800000円となり、すでに固定費を上回っています。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-21",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "損益分岐点売上高は、22500000円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "13,333,333 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-15",
+        "reason-16"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "15,000,000 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-17",
+        "reason-18"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "22,500,000 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-13",
+        "reason-14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "27,000,000 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-19",
+        "reason-20"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "@",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "アットマーク"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "calc",
+      "title": "損益分岐点分析",
+      "rows": [
+        [
+          "1個の変動費",
+          "550 + 50 = 600円"
+        ],
+        [
+          "限界利益率",
+          "(1,000 − 600) ÷ 1,000 = 40%"
+        ],
+        [
+          "損益分岐点売上高",
+          "9,000,000 ÷ 0.4 = 22,500,000円"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "単価 1,000円",
+        "変動費 550円と50円",
+        "固定費 600万円と300万円"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,345 @@
+{
+  "question_id": "chusho-kigyo-shindanshi-2024-annual-zaimu-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jf-cmca.jp/attach/test/shikenmondai/1ji2024/B1JI2024.pdf",
+    "answer_url": "https://www.jf-cmca.jp/attach/test/r06/1ji_seikai/2024b.pdf"
+  },
+  "original": {
+    "prompt": "以下の資料に基づき、営業活動によるキャッシュ・フローの計算として、最も適切なものを下記の解答群から選べ。",
+    "conditions": [
+      "【資料】⑴ 当期の損益計算書（一部抜粋）は次のとおりである。なお、当期の減価償却費は30,000千円であり、当期の営業外収益・営業外費用、特別利益・特別損失はゼロとする。",
+      "損益計算書（一部抜粋）（単位：千円）項目 | 金額売上高 | 1,000,000営業利益 | 200,000法人税、住民税及び事業税 | 60,000当期純利益 | 140,000⑵ 前期末および当期末の貸借対照表（一部抜粋）は次のとおりである。",
+      "貸借対照表（一部抜粋）（単位：千円）項目 | 前期末 | 当期末売掛金 | 50,000 | 46,000棚卸資産 | 30,000 | 33,000買掛金 | 35,000 | 36,200未払法人税等 | 30,000 | 30,000"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "112,200 千円"
+      },
+      {
+        "label_official": "イ",
+        "text": "131,800 千円"
+      },
+      {
+        "label_official": "ウ",
+        "text": "137,800 千円"
+      },
+      {
+        "label_official": "エ",
+        "text": "172,200 千円"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "以下の資料に基づき、営業活動によるキャッシュ、フローの計算として、最も適切なものを選択肢から、選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。資料に基づき、営業活動。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の資料に基づき、営業活動によるキャッシュ、フローの計算として、最も適切なものを下記の解答群から選べ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "資料、項目1当期の損益計算書、一部抜粋、は次のとおりである。なお、当期の減価償却費は30000千円であり、当期の営業外収益、営業外費用、特別利益、特別損失はゼロとする。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "損益計算書、一部抜粋、単位、千円、項目、金額売上高、1000000営業利益、200000法人税、住民税及び事業税、60000当期純利益、140000項目2前期末および当期末の貸借対照表、一部抜粋、は次のとおりである。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "貸借対照表、一部抜粋、単位、千円、項目、前期末、当期末売掛金、50000、46000棚卸資産、30000、33000買掛金、35000、36200未払法人税等、30000、30000。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、112200千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、131800千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、137800千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、172200千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "以下の資料に基づき、営業活動によるキャッシュ、フローの計算として、最も適切なものを選択肢から、選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。172200千円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "減価償却は、長く使う設備の取得費を使用期間に分けて費用にすることです。売掛金は、販売済みでまだ受け取っていない代金です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件です。数字は千円単位です。純利益は14万、減価償却費は3万。売掛金は5万から4万6000、棚卸資産は3万から3万3000、買掛金は3万5000から3万6200です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、172200千円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "キャッシュフローは現金の動きです。減価償却は現金を払わない費用なので利益に足し戻します。売掛金が減ると現金が入るので4000を足します。在庫が増えると現金を使うため3000を引きます。買掛金の増加分1200は未払いなので足します。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、112200千円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-17",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "当期純利益から法人税等をもう一度引くと、この値になります。当期純利益はすでに税金費用控除後です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-18",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、131800千円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-19",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "当期純利益から減価償却費を控除する計算ではありません。非資金費用である減価償却費は加算します。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-20",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、137800千円という内容でした。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-21",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "売掛金等の調整だけを行い、減価償却費を加算していないうえ、運転資本の符号も一致しません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-22",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "営業活動のお金の流れは、172200千円です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "112,200 千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-16",
+        "reason-17"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "131,800 千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-18",
+        "reason-19"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "137,800 千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-20",
+        "reason-21"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "172,200 千円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-14",
+        "reason-15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⑴",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "項目1"
+    },
+    {
+      "literal": "⑵",
+      "meaning": "式・単位・公表ラベルの読み",
+      "reading": "項目2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-13",
+        "reason-14",
+        "reason-15"
+      ],
+      "kind": "calc",
+      "title": "資料に基づき、営業活動",
+      "rows": [
+        [
+          "帳簿上の費用を戻す",
+          "140,000 + 30,000 = 170,000千円"
+        ],
+        [
+          "売掛金・在庫・買掛金",
+          "+4,000 − 3,000 + 1,200 = 2,200千円"
+        ],
+        [
+          "営業活動のお金の流れ",
+          "170,000 + 2,200 = 172,200千円"
+        ]
+      ],
+      "progressive": true,
+      "caption": "条件と求める値を順に確認",
+      "pinned_numbers": [
+        "純利益 140,000千円",
+        "減価償却費 30,000千円",
+        "売掛金 50,000→46,000千円",
+        "棚卸資産 30,000→33,000千円",
+        "買掛金 35,000→36,200千円"
+      ]
+    }
+  ]
+}
