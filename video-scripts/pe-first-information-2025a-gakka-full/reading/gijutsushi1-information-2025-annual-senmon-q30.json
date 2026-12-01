@@ -155,7 +155,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。ユーディーピーセグメントです。",
+      "say": "正解は四番。ユーディーピーの転送単位をセグメントと呼ぶ組合せが不適切です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "イーサネットはフレーム、アイピーはデータグラム、ティーシーピーはセグメント、ユーディーピーはデータグラム、エイチティーティーピーはメッセージと呼ぶ。",
+      "say": "四番はユーディーピーセグメントでした。設問の呼び分けでは、ユーディーピーはデータグラムです。三番のティーシーピーの転送単位をセグメントと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。イーサネットで転送するデータリンク層の単位はフレームと呼ぶ。",
+      "say": "一番のイーサーネットフレームは、直接つながった機器の間で渡すデータのまとまりです。フレームと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。アイピー層の転送単位はアイピーデータグラム、アイピーパケット、と呼ばれる。",
+      "say": "二番のアイピーは、ネットワークを越えて宛先へ送るまとまりです。アイピーデータグラムやパケットと呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。エイチティーティーピーの要求、応答はエイチティーティーピーメッセージと呼ぶ。下位の転送単位の名称とは区別する。",
+      "say": "五番のエイチティーティーピーの要求や応答は、メッセージと呼びます。利用者に近い層の内容を運ぶまとまりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "設問の慣用的な名称対応ではユーディーピーセグメントが不適切です。",
+      "say": "通信データの呼び方は、どの層で、どのプロトコルを使っているかで変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -246,7 +246,7 @@
       "choice_label": "④",
       "verdict": "correct",
       "judgement_span": "UDPセグメント",
-      "error_span": null,
+      "error_span": "セグメント",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -284,6 +284,37 @@
       "literal": "Ethernet",
       "meaning": "名称の読み",
       "reading": "イーサネット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "通信データの転送単位",
+      "caption": "TCPとUDPの呼び方を区別",
+      "rows": [
+        [
+          "イーサーネット",
+          "フレーム"
+        ],
+        [
+          "IP・UDP",
+          "データグラム"
+        ],
+        [
+          "TCP",
+          "セグメント"
+        ],
+        [
+          "HTTP",
+          "メッセージ"
+        ]
+      ]
     }
   ]
 }

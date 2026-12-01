@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。制御パステストです。",
+      "say": "正解は四番。プログラム内部でどの分岐を通るかを調べる、制御パステストです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "ホワイトボックステストは内部構造を使ってテストを設計する。",
+      "say": "四番は制御パステストです。制御パスとは、プログラムの途中で条件が成り立つ場合と成り立たない場合など、どんな順番で処理が進むかです。中の作りを見て、確認すべき経路を通る入力を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。処理量、応答時間等を負荷の下で確かめるテスト。負荷という目的だけでは内部構造に基づくホワイトボックスとはなりません。",
+      "say": "三番は負荷テストです。多くの処理を同時に行ったときの速さや安定性を調べます。負荷をかけること自体は、内部の経路を使って試験を設計するという意味ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。計画、体系に厳密に従わない探索的な実施を指します。内部構造の網羅に基づく方法であるとは限らない。",
+      "say": "五番はアドホックテストです。厳密な手順を決めず、気付いたことを追いかけて試す方法です。内部の経路を取り上げることが定義ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "制御パステストはプログラムの分岐や経路を対象とします。",
+      "say": "ホワイトボックステストは、どの分岐や経路を通るかが分かるよう、プログラムの中身を使って計画します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "負荷テスト",
-      "error_span": "負荷テスト",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -224,6 +224,32 @@
       "error_span": "アドホックテスト",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "3種類のテストで確認すること",
+      "caption": "制御パステストは内部構造を使う",
+      "rows": [
+        [
+          "制御パス",
+          "実行される分岐や経路"
+        ],
+        [
+          "負荷",
+          "多くの処理があるときの性能"
+        ],
+        [
+          "アドホック",
+          "決めた手順に縛られず探索"
+        ]
+      ]
     }
   ]
 }

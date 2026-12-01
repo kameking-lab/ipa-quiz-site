@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。プロジェクトの所要期間を短縮するために、追加資源を投入することです。",
+      "say": "正解は一番。人員などを追加して期間を短縮するのが、クラッシングです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "クラッシングは人員や設備等を追加投入して所要期間を短縮する方法。",
+      "say": "一番は、期間を短くするために資源を追加するという文でした。例えば、人や機器を増やして、ある作業が終わるまでを早くします。全体の終了時刻に影響する作業を選び、追加費用と短縮効果を見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。順次の作業を重ねて並行化するのはファストトラッキング。クラッシングの追加資源投入と区別する。",
+      "say": "二番は、順番に行う作業を並行して行うという文でした。これをファストトラッキングといいます。人を足さなくても、後の作業を先に一部始めて期間を縮められます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。類似案件を参考にするのは類推見積り。所要期間を短縮する手法そのものではない。",
+      "say": "三番は、似た案件の費用から今回の費用を見積もる方法です。類推見積りであり、作業期間を縮める手段の名前ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。管理されない範囲拡大はスコープクリープ。資源を追加して計画期間を短縮するクラッシングとは異なります。",
+      "say": "四番は、仕事の範囲が管理されずに広がるという文でした。スコープクリープといいます。範囲が増えると追加作業も発生します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。提供の周期、頻度はデリバリのケイデンス等を指します。追加資源による期間短縮ではない。",
+      "say": "五番は、成果物を渡す周期や頻度のことです。どの間隔で届けるかの話で、仕事に資源を足す話とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "期間短縮効果と追加コストを比較し、クリティカルパス等を考慮して適用する。",
+      "say": "期間を縮める手段は、資源を追加する方法か、作業を重ねて進める方法かで区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,8 +218,8 @@
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "プロジェクトの所要期間を短縮するために，順番に行うべきアクティビティを並行して行うこと。",
-      "error_span": "プロジェクトの所要期間を短縮するために，順番に行うべきアクティビティを並行して行うこと。",
+      "judgement_span": "並行して行う",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -246,6 +246,27 @@
       "error_span": "成果物を複数回デリバリーする場合の，その周期や頻度のこと。",
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "作業期間を短くする方法",
+      "caption": "資源の追加か、作業の重なりかを確認",
+      "rows": [
+        [
+          "クラッシング",
+          "人員や設備を追加"
+        ],
+        [
+          "ファストトラッキング",
+          "順番に行う作業を重ねる"
+        ]
+      ]
     }
   ]
 }

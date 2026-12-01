@@ -176,7 +176,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[②]",
-      "say": "正解は2番。エー、シー、イー、ジーです。",
+      "say": "正解は二番。エー、シー、イー、ジーの順に通る経路です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "各結合点に複数の矢印が入る場合、作業を始められる時刻には最も遅い到着を使います。",
+      "say": "二番は、エー、シー、イー、ジーをたどる経路でした。クリティカルパスは、そこにある作業が遅れると、完成も遅れる経路です。作業エーの六、シーの四、イーの二、ジーの七を足して確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "ノード一から七までの最早時刻は、順にゼロ、五、六、十、十、十二、十九です。",
+      "say": "結合点三はエーに六、ビーからの経路に五かかるので、遅い六を取ります。そこからシーで十になります。結合点六にはイーを通って十二、エフを通って十一で着くので、遅い十二を取ります。最後にジーの七を足すと十九です。途中で待ちを決めたのはエー、シー、イーなので、この経路は遅らせられません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[②]",
-      "say": "エー、シー、イー、ジーの時間を足すと十九で、途中で延長すると完了も遅れます。",
+      "say": "同じ地点に前の作業がいくつも入るときは、最後に着く作業を待ってから次に進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,8 +220,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "A→C（→d2）→F→G",
-      "error_span": "A→C（→d2）→F→G",
+      "judgement_span": "F",
+      "error_span": "F",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -264,6 +264,40 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "最も早く終わる時刻を求める",
+      "caption": "合流点では遅いほうの到着を待つ",
+      "pinned_numbers": [
+        "作業時間 A 6・C 4・E 2・G 7",
+        "ダミーは0"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "結合点3",
+          "max(6, 5) ＝ 6"
+        ],
+        [
+          "結合点4",
+          "6 ＋ 4 ＝ 10"
+        ],
+        [
+          "結合点6",
+          "max(12, 11) ＝ 12"
+        ],
+        [
+          "完了",
+          "12 ＋ 7 ＝ 19、経路A → C → E → G"
+        ]
+      ]
     }
   ]
 }

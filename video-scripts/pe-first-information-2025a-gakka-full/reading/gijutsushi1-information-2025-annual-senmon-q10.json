@@ -148,7 +148,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。値を2倍にするのに、オーバーフローが起こらない限り、1ビット左シフトで実現できる。",
+      "say": "正解は一番。表せる範囲なら、左へ一桁ずらすと整数は二倍になります。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "オーバーフローしない範囲では、左へ一ビットずらすと各ビットの重みが二倍になります。",
+      "say": "一番は、あふれない範囲で一ビット左へずらせば二倍になるという文でした。二進数では、桁が一つ左に移ると重みが二倍になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "表せるのはマイナス128から127までです。",
+      "say": "四番は、八ビットでマイナス百二十八から百二十八までとしました。上限は百二十七です。三番で足している百十七と十二は、合計百二十九で範囲を超えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "符号を反転するには、全ビットを反転してから一を足します。",
+      "say": "二番は、正負を逆にするには全てのゼロと一を交換するだけとしました。交換してから一を足します。五番の全ビットが一の値も、最小ではなくマイナス一です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "三番の和は117足す12で129となり、上限を超えます。",
+      "say": "二の補数で表す整数は、左への移動の意味だけでなく、結果が八ビットに収まるかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -229,18 +229,49 @@
     {
       "choice_label": "④",
       "verdict": "incorrect",
-      "judgement_span": "表現できる範囲は，−128から128までである。",
-      "error_span": "表現できる範囲は，−128から128までである。",
+      "judgement_span": "−128から128まで",
+      "error_span": "128まで",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
-      "judgement_span": "最も小さい値は11111111₂である。",
-      "error_span": "最も小さい値は11111111₂である。",
+      "judgement_span": "11111111₂",
+      "error_span": "11111111₂",
       "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "8ビットの2の補数",
+      "caption": "範囲を超える計算はオーバーフロー",
+      "pinned_numbers": [
+        "8ビット",
+        "値の範囲 −128〜127"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "左へ1ビット",
+          "範囲内なら2倍"
+        ],
+        [
+          "3番の和",
+          "117 ＋ 12 ＝ 129、上限を超える"
+        ],
+        [
+          "正負を逆にする",
+          "ビットを反転して1を足す"
+        ]
+      ]
     }
   ]
 }

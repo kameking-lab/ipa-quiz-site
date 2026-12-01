@@ -145,7 +145,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。モジュール間の結合度、カップリング、をできるだけ低くする。",
+      "say": "正解は五番。モジュール同士の結合度をできるだけ低くします。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "役割のまとまりが強い高凝集と、他モジュールへの依存が小さい低結合を目指す。",
+      "say": "五番は、モジュール間の結合度を低くするという文でした。モジュールは役割ごとに分けた部品です。結合度が低いと、部品の一つを作り替えても、ほかへの影響を抑えられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。低くする対象を取り違えている。凝集度はモジュール内部の機能的まとまりなので、高い方を目指す。",
+      "say": "一番は、部品の内部の凝集度を低くするとしました。凝集度は、部品の中の機能が同じ目的にまとまる度合いです。関係の深い機能を集めるので、高くします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。内部データを直接操作させると実装詳細への依存が増える。公開操作を介してアクセスし、内部表現を隠す方がよい。",
+      "say": "二番は、別の部品から内部のデータを直接読み書きするという文でした。その部品の中身を変えると、外の部品も変更が必要になります。使ってよい操作だけを公開します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。実行時点だけが近い時間的凝集は、共通目的を持つ機能的なまとまりより弱い。機能の関連を重視して分割する。",
+      "say": "三番は、実行する時期が近いだけの機能を一つに集めるという文でした。動く時刻より、同じ目的に関わる機能かを重視します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。形式を統一しても共有データへの依存自体は残る。共通データ公開を分割の基本方針とするのでなく、必要な受渡しを明示して依存を抑える。",
+      "say": "四番は、共通データの形式を決めて公開するという文でした。形式をそろえても、全員が一つのデータに依存することは変わりません。必要な受け渡しを限ることが大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "内部表現を隠し、必要なインタフェースだけを公開すると変更の波及を抑えやすい。",
+      "say": "一つのモジュールには関係の深い役割を集め、別のモジュールがその中身に頼らないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,8 +222,8 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "個々のモジュールの凝集度（cohesion）をできるだけ低くする。",
-      "error_span": "個々のモジュールの凝集度（cohesion）をできるだけ低くする。",
+      "judgement_span": "凝集度（cohesion）をできるだけ低く",
+      "error_span": "低く",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -270,6 +270,34 @@
       "literal": "coupling",
       "meaning": "名称の読み",
       "reading": "カップリング"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "モジュール内とモジュール間の関係",
+      "caption": "中では役割をまとめ、外との依存を抑える",
+      "rows": [
+        [
+          "凝集度",
+          "内部の関連を強くする"
+        ],
+        [
+          "結合度",
+          "他の部品への依存を弱くする"
+        ],
+        [
+          "境界",
+          "必要な操作だけを公開"
+        ]
+      ]
     }
   ]
 }

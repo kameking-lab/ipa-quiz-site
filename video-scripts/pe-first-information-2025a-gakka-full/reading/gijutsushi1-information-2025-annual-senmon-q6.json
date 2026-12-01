@@ -210,7 +210,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。ア、前順イ、間順ウ、後順です。",
+      "say": "正解は一番。アが前順、イが間順、ウが後順です。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "前順は根、左部分木、右部分木の順です。",
+      "say": "一番のアは、最初にエーが出る前順です。前順では根を読んで、左のまとまり、右のまとまりの順に進みます。この木の根がエーで、エーを最初に読む列がアです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "間順は左部分木、根、右部分木の順、後順は左部分木、右部分木、根の順です。",
+      "say": "イでは左のディー、ビー、イーを読み、根のエーを読んでから右の三つへ行きます。これが間順です。ウでは左と右のまとまりを全て読み、最後にエーを読みます。これが後順です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -242,7 +242,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "この木の根はエーなので、アでは先頭、イでは左右の部分木の間、ウでは末尾にエーが現れます。",
+      "say": "前順・間順・後順は、左の枝と右の枝に対して、根をいつ読むかの違いです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -262,8 +262,8 @@
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "ア：間順　イ：後順　ウ：前順",
-      "error_span": "ア：間順　イ：後順　ウ：前順",
+      "judgement_span": "ア：間順",
+      "error_span": "ア：間順",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -298,6 +298,31 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "2分木で根を読む位置",
+      "caption": "根Aが列のどこにあるかを見る",
+      "rows": [
+        [
+          "前順",
+          "根 → 左 → 右"
+        ],
+        [
+          "間順",
+          "左 → 根 → 右"
+        ],
+        [
+          "後順",
+          "左 → 右 → 根"
+        ]
+      ]
     }
   ]
 }

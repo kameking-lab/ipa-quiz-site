@@ -138,7 +138,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。百ベースティーエックス、1000メートルです。",
+      "say": "正解は四番。百ベースティーエックスの長さ制限は、千メートルではなく百メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "百ベースティーエックスの銅線での標準的な最大リンク長は100メートルです。",
+      "say": "四番は、百ベースティーエックスのケーブルを千メートルとしました。銅線のより対線を使うこの方式では、一般的な最大リンク長は百メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "1000メートルとする四番が不適切です。",
+      "say": "三番の十ベースティーと五番の千ベースティーも、銅線のより対線では百メートルです。一番の十ベース二と、二番の十ベース五は同軸ケーブルで、限度はそれぞれ百八十五、五百メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -172,7 +172,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "十ベース二は185メートル、十ベース五は500メートル、十ベースティーと千ベースティーは100メートルです。",
+      "say": "イーサーネットの距離は、規格名の速さを表す数字だけで決めず、ケーブルの種類と規格で確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -209,8 +209,8 @@
     {
       "choice_label": "④",
       "verdict": "correct",
-      "judgement_span": "100BASE-TX：1000m",
-      "error_span": null,
+      "judgement_span": "1000m",
+      "error_span": "1000m",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -228,6 +228,31 @@
       "literal": "Ethernet",
       "meaning": "名称の読み",
       "reading": "イーサネット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "イーサーネットの長さ制限",
+      "caption": "100BASE-TXは100 m",
+      "rows": [
+        [
+          "10BASE2",
+          "185 m"
+        ],
+        [
+          "10BASE5",
+          "500 m"
+        ],
+        [
+          "10BASE-T、100BASE-TX、1000BASE-T",
+          "各100 m"
+        ]
+      ]
     }
   ]
 }

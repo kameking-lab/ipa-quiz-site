@@ -170,7 +170,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。48です。",
+      "say": "正解は四番。調整を加えたファンクションポイントは四十八です。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "各機能の個数に対応する重みを掛けます。",
+      "say": "四番の四十八を求めます。ファンクションポイントは、利用できる機能からソフトウェアの大きさを見積もる値です。機能ごとに、個数に複雑さに応じた重みを掛けます。例えば外部入力は、単純が三件で重み一、複雑が一件で重み五です。三と五を足して八になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "外部入力が八、外部出力が八、外部照会が六、内部論理ファイルが八、外部インタフェースファイルが十です。",
+      "say": "同じように、外部出力も八、外部照会は六、内部論理ファイルは八、外部インタフェースファイルは十です。五種類を足すと四十です。設問の調整係数、一点二〇を掛けると四十八です。端数がないので、そのまま四十八です。一番の四十は、調整する前の値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "合計の四十に調整用係数1.20を掛けると四十八になり、切り捨てる端数はありません。",
+      "say": "機能の数だけで大きさを決めず、種類ごとの重みを掛けて合計してから、全体を調整します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -217,8 +217,8 @@
       "verdict": "incorrect",
       "judgement_span": "40",
       "error_span": "40",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "②",
@@ -265,6 +265,41 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "機能の重みからFP値を求める",
+      "caption": "調整係数は各機能を合計してから掛ける",
+      "pinned_numbers": [
+        "外部入力は単純3件・複雑1件",
+        "重みは1と5",
+        "調整係数 1.20"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "外部入力",
+          "3 × 1 ＋ 1 × 5 ＝ 8"
+        ],
+        [
+          "ほかの4種類",
+          "外部出力8、外部照会6、内部ファイル8、外部ファイル10"
+        ],
+        [
+          "合計",
+          "8 ＋ 8 ＋ 6 ＋ 8 ＋ 10 ＝ 40"
+        ],
+        [
+          "調整後",
+          "40 × 1.20 ＝ 48"
+        ]
+      ]
     }
   ]
 }

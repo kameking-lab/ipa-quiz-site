@@ -145,7 +145,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。エーエービーシーエーディーエーディーです。",
+      "say": "正解は三番。途中にディーが出て、その後にエーが続く文字列です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "式の前半に現れる文字はエー、ビー、シーです。",
+      "say": "三番の並びには、途中でディーがあり、その後にまたエーが出てきます。正規表現は、通る文字の並びを決める式です。式の前半で繰り返せるのは、エー、エービー、シーを使う部分です。ここにはディーがありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "ディーは末尾でエーの後ろに繰り返す部分にだけ現れます。",
+      "say": "最後のエーの後ろにだけ、ディーを何個でも付けられます。いったんディーが出ると、その右にはディーしか続きません。三番はディーの後にエーが来るので、この並びにはできません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "途中のディーの後にエーが続く三番は、この並びに一致しません。",
+      "say": "繰り返しを含む式では、ある文字が前半にも出られるのか、末尾の決まった位置だけなのかを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,8 +205,8 @@
     {
       "choice_label": "③",
       "verdict": "correct",
-      "judgement_span": "aabcadad",
-      "error_span": null,
+      "judgement_span": "adad",
+      "error_span": "adad",
       "reason_mode": "brief",
       "covered_by": "reason-1"
     },
@@ -252,6 +252,31 @@
       "literal": "abcabcad",
       "meaning": "原文の記号または技術表記",
       "reading": "エービーシーエービーシーエーディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "正規表現でdが現れる位置",
+      "caption": "dの後にaが続く並びは作れない",
+      "rows": [
+        [
+          "前半の繰り返し",
+          "a、ab、cを使う"
+        ],
+        [
+          "末尾",
+          "必ずa、その後はdが0個以上"
+        ],
+        [
+          "3番",
+          "aabcadadは途中のdの後ろにaがある"
+        ]
+      ]
     }
   ]
 }

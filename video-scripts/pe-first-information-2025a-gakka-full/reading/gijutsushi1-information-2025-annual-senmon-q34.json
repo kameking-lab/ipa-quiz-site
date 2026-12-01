@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。トランスポート層です。",
+      "say": "正解は四番。端点から端点までデータを正しく届ける処理を担うのは、トランスポート層です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "エンドツーエンドの転送を担うのがトランスポート層。",
+      "say": "四番のトランスポート層は、通信の両端をつなぎます。下のネットワーク層がデータを宛先へ送っても、途中で落ちたり順番が変わったりする場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "ティーシーピー等では確認応答、再送、順序制御などにより、下位のベストエフォート転送を補う。",
+      "say": "例えばティーシーピーでは、届いたことを知らせる確認応答を受け取ります。届かなければ再送し、受け取ったデータを順番にそろえます。このように、正しく届ける機能を担う場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。セッション層は通信の対話、セッション管理等を扱う。端点間の信頼性ある転送という役割とは異なります。",
+      "say": "三番のセッション層が扱うのは、二つの機器がいつ会話を始めて、いつ終えるかなどです。失くしたデータをもう一度送る処理とは役割が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "すべてのトランスポートプロトコルが信頼性を提供するという意味ではない。",
+      "say": "ネットワーク層が届くことまで保証しない場合は、トランスポート層で確認や再送を行う方式を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "セッション層",
-      "error_span": "セッション層",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -236,6 +236,32 @@
       "literal": "TCP",
       "meaning": "原文の記号または技術表記",
       "reading": "ティーシーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "通信の層ごとの役割",
+      "caption": "信頼性を提供する例はTCP",
+      "rows": [
+        [
+          "ネットワーク層",
+          "宛先へ転送"
+        ],
+        [
+          "トランスポート層",
+          "両端の通信、確認応答や再送"
+        ],
+        [
+          "セッション層",
+          "通信のやりとりを管理"
+        ]
+      ]
     }
   ]
 }

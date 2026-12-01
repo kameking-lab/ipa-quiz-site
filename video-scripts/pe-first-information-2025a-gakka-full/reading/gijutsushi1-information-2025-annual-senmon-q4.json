@@ -188,7 +188,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。ラムダ、エックス、ワイ、ドット、ワイです。",
+      "say": "正解は四番。残る式はラムダ、エックス、ワイ、ドット、ワイです。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "第一の実引数は第二引数を返す関数、第二の実引数は第一引数を返す関数です。",
+      "say": "四番は、二つの値を受け取って後ろの値を返す関数です。外側の関数に最初に渡すのも、後ろを返す関数です。その次に渡すのは、前の値を返す関数です。ラムダ式では、ドットの前が引数の名前、後ろが返す内容です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "本体で第一の関数に第二の関数を適用すると、残った引数をそのまま返す関数になります。",
+      "say": "本体では、後ろを返す関数に、まず前を返す関数を渡します。この最初の値は使われません。次に渡すのが、もう一度、後ろを返す関数の式です。それがそのまま結果として残ります。エックスやワイの一文字だけは残りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "そこへラムダ、エックス、ワイ、ドット、ワイを渡すため、その式が残ります。",
+      "say": "関数へ値を渡すときは、左から一つずつ適用し、使われない引数を取り除きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -268,6 +268,31 @@
       "error_span": "λxy.xy",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "ラムダ式のβ簡約",
+      "caption": "適用は左から順に進める",
+      "rows": [
+        [
+          "外の本体",
+          "最初の関数に2つの値を渡す"
+        ],
+        [
+          "最初の関数",
+          "2番目の値を返す"
+        ],
+        [
+          "結果",
+          "λxy.y"
+        ]
+      ]
     }
   ]
 }

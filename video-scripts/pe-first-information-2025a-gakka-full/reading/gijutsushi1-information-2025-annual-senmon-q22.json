@@ -133,7 +133,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。入出力関係を事実と規則で記述する。",
+      "say": "正解は四番。事実と規則を書き、そこから答えを導く方式です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "論理型では事実、規則を宣言し、問い合わせに対する推論で答えを得る。",
+      "say": "四番は、事実と規則で入出力の関係を書くという文でした。例えば、ある人が親であるという事実と、親の親が祖父母という規則を登録します。問い合わせをすると、事実と規則を組み合わせて答えを導きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。これは命令型、手続き型の説明。論理型は実行順の命令列よりも、成立する関係や規則を記述する。",
+      "say": "一番は、コンピュータに行わせる命令を順に書く方法でした。命令型や手続き型と呼び、実行手順を中心に考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。関数と適用を中心に据えるのは関数型。論理型の中心となる事実、規則による推論とは区別する。",
+      "say": "二番は、入力と出力を関数にまとめ、それを呼び出す方法です。関数を中心に組み立てる関数型です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。カプセル化されたオブジェクト間のメッセージはオブジェクト指向の説明。論理型の定義ではない。",
+      "say": "三番は、データと操作をまとめた部品同士が連絡する方法でした。これはオブジェクト指向です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番について。これはペアプログラミングという共同作業の方法。プログラムの論理、制御、データの表現を規定するパラダイムではない。",
+      "say": "五番は、二人が同じ端末で作業するペアプログラミングです。人の協力の仕方であり、プログラムの考え方の分類ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "手続きとしてどう実行するかを列挙する命令型とは異なります。",
+      "say": "論理型では、どういう手順で計算するかより、どんな事実や関係が成り立つかを書きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,9 +218,9 @@
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "入出力関係を表現する関数とその呼び出しで記述する。",
-      "error_span": "入出力関係を表現する関数とその呼び出しで記述する。",
-      "reason_mode": "detailed",
+      "judgement_span": "関数とその呼び出し",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -246,6 +246,38 @@
       "error_span": "開発者でペアを組んで同一の端末でプログラムを記述する。",
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "table",
+      "title": "プログラムを記述する方法",
+      "caption": "論理型の基本は事実と規則",
+      "rows": [
+        [
+          "論理型",
+          "事実と規則から推論"
+        ],
+        [
+          "命令型",
+          "処理する手順を書く"
+        ],
+        [
+          "関数型",
+          "関数と呼び出しを使う"
+        ],
+        [
+          "オブジェクト指向",
+          "データと操作を部品にまとめる"
+        ]
+      ]
     }
   ]
 }

@@ -134,7 +134,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。シーエスエムエースラッシュシーエーは無線ランに用いられるという記述です。",
+      "say": "正解は五番。無線ランで使われるのは、シーエスエムエー、シーエーです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "シーエスエムエースラッシュシーエーは媒体が使用中かを確認し、待機やランダムバックオフ等で衝突を避ける方式で、無線ランで用いられる。",
+      "say": "五番は、シーエスエムエー、シーエーを無線ランで使うという文でした。他の機器が電波を使っていないかを確認してから送ります。使用中なら時間を置き、同時送信による衝突を避けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番について。8値が誤りです。キューピーエスケーは4つの位相状態で1シンボルに2ビットを表します。8位相なら8ピーエスケーです。",
+      "say": "一番は、キューピーエスケーを八つの位相で表すとしました。位相は波の山の位置のずれです。この方式は四つのずれ方で、二ビットずつ表します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -167,7 +167,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番について。異なる周波数の割当てはエフディーエムエー。シーディーエムエーは異なる符号で利用者を分離する符号分割多元接続です。",
+      "say": "二番は、利用者に異なる周波数を割り当てるという文でした。シーディーエムエーで利用者を区別するのは、周波数ではなく別々の符号です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番について。キューエーエムが直交振幅変調なのは正しいが、振幅も情報に用いるため振幅変動を伴うフェージングの影響を受ける。強い、という無条件の評価が不適切です。",
+      "say": "三番は、キューエーエムが直交振幅変調なので、フェージングに強いという文です。電波の大きさも情報として使うため、受信強度の変化の影響を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番について。高速信号を多数並べるという箇所が不適切です。オーエフディーエムは高速データ列を複数の低速系列に分け、互いに直交するサブキャリアで並列伝送する。",
+      "say": "四番は、オーエフディーエムで多数の高速信号を使うという文です。元の高速データをゆっくりした複数の列に分け、それぞれを別々の波に載せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "キューピーエスケー、シーディーエムエー、キューエーエム、オーエフディーエムはそれぞれ区別して覚える。",
+      "say": "無線の方式を見分けるには、回線をどう共有するかと、波に情報をどう載せるかを区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,16 +212,16 @@
     {
       "choice_label": "①",
       "verdict": "incorrect",
-      "judgement_span": "QPSKは8値の位相を用いて変調する位相変調方式である。",
-      "error_span": "QPSKは8値の位相を用いて変調する位相変調方式である。",
+      "judgement_span": "8値",
+      "error_span": "8値",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
-      "judgement_span": "CDMAは異なる無線周波数に発信者を割り当てて多重化するアクセス方式である。",
-      "error_span": "CDMAは異なる無線周波数に発信者を割り当てて多重化するアクセス方式である。",
+      "judgement_span": "異なる無線周波数",
+      "error_span": "異なる無線周波数",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -305,6 +305,38 @@
       "literal": "FDMA",
       "meaning": "原文の記号または技術表記",
       "reading": "エフディーエムエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "table",
+      "title": "無線方式が区別するもの",
+      "caption": "共有の方法と信号の載せ方を区別",
+      "rows": [
+        [
+          "CSMA/CA",
+          "送信前に媒体を確認"
+        ],
+        [
+          "QPSK",
+          "4つの位相を使う"
+        ],
+        [
+          "CDMA",
+          "利用者を符号で分ける"
+        ],
+        [
+          "OFDM",
+          "低速の系列を複数の波で並行送信"
+        ]
+      ]
     }
   ]
 }

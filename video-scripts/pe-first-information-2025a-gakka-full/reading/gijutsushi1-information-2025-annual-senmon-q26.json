@@ -186,7 +186,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。後半に実コストが計画価値を上回るグラフです。",
+      "say": "正解は一番。後半に実コストが計画価値を上回るグラフです。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "増員した後の費用超過を表すのは、計画価値ピーブイを実コストエーシーが上回るグラフです。",
+      "say": "一番のグラフでは、前半は実コストが計画価値を下回り、後半で上回ります。実コストは実際に使ったお金で、計画価値はその日までに終える予定の作業を予算で表した値です。増員後の支出が計画を超えた、という条件に合うのは、この推移です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "二番のイーブイは出来高で、支出そのものを表しません。",
+      "say": "二番は、出来高が計画価値より最初は低く、後半に高くなります。出来高は、終えた作業を予算で換算した値で、支出そのものではありません。五番も、進捗効率が最初に一より低く、後半に高くなっています。どちらも、当初は計画より速かったという条件と反対です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "五番のエスピーアイは当初に一を下回り、当初は計画を上回るという進捗条件に合いません。",
+      "say": "進み具合は出来高と計画価値を比べ、終えた作業に見合う費用かは、実コストと出来高を比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -232,16 +232,16 @@
       "verdict": "correct",
       "judgement_span": "①",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "②",
-      "error_span": "②",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "③",
@@ -286,6 +286,35 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "出来高と費用を区別する",
+      "caption": "1番は増員後に実際の支出が計画を超える推移",
+      "rows": [
+        [
+          "PV 計画価値",
+          "終える予定の作業を予算で換算"
+        ],
+        [
+          "EV 出来高",
+          "終えた作業を予算で換算"
+        ],
+        [
+          "AC 実コスト",
+          "実際に使った金額"
+        ],
+        [
+          "SPI 進捗効率",
+          "EV ÷ PV"
+        ]
+      ]
     }
   ]
 }

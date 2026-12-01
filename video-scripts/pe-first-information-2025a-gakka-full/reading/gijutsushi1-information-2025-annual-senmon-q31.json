@@ -161,7 +161,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。3回線です。",
+      "say": "正解は三番。呼損率を一パーセント以下にするには、最低で三回線が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "一回の使用時間は3分、つまり0.05時間です。",
+      "say": "三番の三回線を求めます。条件は一時間に八回、平均で一回三分使います。三分は、六十で割って〇点〇五時間です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -183,7 +183,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "一時間に八回なので呼量は0.4アーランです。",
+      "say": "呼量は、一定時間にどれだけ回線が使われるかの平均です。一時間当たりの八回に、平均の〇点〇五時間を掛けると、〇点四アーランです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -195,7 +195,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "呼損率0.01の列では、二回線で0.153、三回線で0.455です。",
+      "say": "呼損率は、回線が全て使用中で新しい電話がつながらない割合です。一パーセントの列で、二回線が扱える呼量は〇点一五三。三回線なら〇点四五五です。〇点四は二回線では足りず、三回線で初めて目標を満たします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -207,7 +207,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "0.4を初めて収容できるのは三回線です。",
+      "say": "電話がつながらない確率の目標を満たす中で、必要な呼量を扱える最小の回線数を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -229,9 +229,9 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "2回線",
-      "error_span": "2回線",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-1"
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "③",
@@ -271,6 +271,38 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "calc",
+      "title": "呼損率1%以下に必要な回線数",
+      "caption": "1%の列で呼量を扱える最小の回線数",
+      "pinned_numbers": [
+        "発着呼 8回/時",
+        "平均使用 3分",
+        "呼損率の上限 1%"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "1回の使用時間",
+          "3 ÷ 60 ＝ 0.05時間"
+        ],
+        [
+          "呼量",
+          "8 × 0.05 ＝ 0.4アーラン"
+        ],
+        [
+          "比較",
+          "2回線 0.153では不足、3回線 0.455なら足りる"
+        ]
+      ]
     }
   ]
 }
