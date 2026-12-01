@@ -1,14 +1,14 @@
 {
   "unitId": "kashikin-2026a-gakka-full",
-  "checked_at": "2026-12-01T10:13:47.375107+00:00",
+  "checked_at": "2026-12-01T20:23:26+09:00",
   "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
   "check_scope": "台本JSONとテキスト。音声合成、ASR、映像、音量、公開の検査は対象外。",
-  "status": "fail",
+  "status": "pass",
   "summary": {
     "question_count": 50,
-    "passed": 47,
-    "failed": 3,
-    "errors": 3,
+    "passed": 50,
+    "failed": 0,
+    "errors": 0,
     "warnings": 0,
     "title_checked": 50,
     "ask_checked": 50
@@ -19,7 +19,8 @@
     "source_refの存在だけでなく、promptと全選択肢の発話を許可した読み替えと突合。保護語・数値を含む原文の読み落としも検査。",
     "公式番号1〜4とデータキーア〜エの対応を照合。正誤の向きに従ってverdictも照合。",
     "titleの形式・名詞句形式・20字上限・禁止語、ask本文と発話の60字上限・正誤語・法令名を全問検査。意味上のヒントの有無を文字数だけで保証するものではない。",
-    "問3・10・12は原文と公式正答を保ち、既存の解説だけにあった誤りを公式条文で確認して台本内で修正。"
+    "問3・10・12は原文と公式正答を保ち、既存の解説だけにあった誤りを公式条文で確認して台本内で修正。",
+    "aud09で問7・26の題名を名詞句に修正し、問11の問い直しに貸金業者向けの総合的な監督指針を明記。3問の既存検査の不合格を解消。"
   ],
   "results": [
     {
@@ -282,7 +283,7 @@
     },
     {
       "question_id": "kashikin-2026-annual-gakka-q7",
-      "status": "fail",
+      "status": "pass",
       "checks": {
         "required_fields": true,
         "source_revision": true,
@@ -299,7 +300,7 @@
         "title_format": true,
         "title_topic_max20": true,
         "title_no_forbidden_words": true,
-        "title_noun_phrase": false,
+        "title_noun_phrase": true,
         "ask_text_max60": true,
         "ask_say_max60": true,
         "ask_text_equals_say": true,
@@ -314,18 +315,13 @@
         "figure_requirements": true,
         "no_screen_only_references": true
       },
-      "title": "問7。資力を明らかにする書面。",
-      "topic_length": 11,
+      "title": "問7。資力確認の書面。",
+      "topic_length": 7,
       "ask_length": 38,
       "ask_say_lengths": [
         38
       ],
-      "errors": [
-        {
-          "check": "title_noun_phrase",
-          "detail": null
-        }
-      ],
+      "errors": [],
       "warnings": []
     },
     {
@@ -459,7 +455,7 @@
     },
     {
       "question_id": "kashikin-2026-annual-gakka-q11",
-      "status": "fail",
+      "status": "pass",
       "checks": {
         "required_fields": true,
         "source_revision": true,
@@ -481,7 +477,7 @@
         "ask_say_max60": true,
         "ask_text_equals_say": true,
         "ask_direction_and_selection": true,
-        "ask_preserves_law_names": false,
+        "ask_preserves_law_names": true,
         "reveal_matches_official_label": true,
         "segment_order": true,
         "no_scripted_thinking_pause": true,
@@ -493,19 +489,11 @@
       },
       "title": "問11。帳簿の備付けと閲覧。",
       "topic_length": 9,
-      "ask_length": 28,
+      "ask_length": 47,
       "ask_say_lengths": [
-        28
+        47
       ],
-      "errors": [
-        {
-          "check": "ask_preserves_law_names",
-          "detail": [
-            "貸金業法",
-            "貸金業者向けの総合的な監督指針"
-          ]
-        }
-      ],
+      "errors": [],
       "warnings": []
     },
     {
@@ -1112,7 +1100,7 @@
     },
     {
       "question_id": "kashikin-2026-annual-gakka-q26",
-      "status": "fail",
+      "status": "pass",
       "checks": {
         "required_fields": true,
         "source_revision": true,
@@ -1129,7 +1117,7 @@
         "title_format": true,
         "title_topic_max20": true,
         "title_no_forbidden_words": true,
-        "title_noun_phrase": false,
+        "title_noun_phrase": true,
         "ask_text_max60": true,
         "ask_say_max60": true,
         "ask_text_equals_say": true,
@@ -1144,18 +1132,13 @@
         "figure_requirements": true,
         "no_screen_only_references": true
       },
-      "title": "問26。貸金業者に対する監督。",
-      "topic_length": 10,
+      "title": "問26。貸金業者の監督。",
+      "topic_length": 7,
       "ask_length": 28,
       "ask_say_lengths": [
         28
       ],
-      "errors": [
-        {
-          "check": "title_noun_phrase",
-          "detail": null
-        }
-      ],
+      "errors": [],
       "warnings": []
     },
     {
@@ -2218,7 +2201,7 @@
     },
     {
       "path": "reading/kashikin-2026-annual-gakka-q7.json",
-      "sha256": "f36b3a9c4fad3a3d0e78295ab0f2adee7314203fef8ebc7ef43cfe052600d523"
+      "sha256": "693d83ad23d359de5bcd14847ee1b4a6f89a0ae702f474f4c3941c57f501611c"
     },
     {
       "path": "reading/kashikin-2026-annual-gakka-q8.json",
@@ -2234,7 +2217,7 @@
     },
     {
       "path": "reading/kashikin-2026-annual-gakka-q11.json",
-      "sha256": "ee391b3bc41d913c150e21ae1ffdb99873b0fc1e10a35d7690e3260a6d02579c"
+      "sha256": "f70b23a3eabadc2303ded0b64e224851dfe359ffde6602d36860526fd00b722e"
     },
     {
       "path": "reading/kashikin-2026-annual-gakka-q12.json",
@@ -2294,7 +2277,7 @@
     },
     {
       "path": "reading/kashikin-2026-annual-gakka-q26.json",
-      "sha256": "7bf43cf50d4ee4bcc2d311a90e1275770c7a3eca2ea882c0cdc222f0ff646f3c"
+      "sha256": "0603ddb1e0326eacbe41e73927541d8db623af47f3452f83adf91d67b69ebfae"
     },
     {
       "path": "reading/kashikin-2026-annual-gakka-q27.json",
