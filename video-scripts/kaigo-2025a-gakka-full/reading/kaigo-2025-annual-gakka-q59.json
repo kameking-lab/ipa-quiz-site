@@ -137,7 +137,7 @@
       "id": "q59-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。悲嘆が長期化した場合は、専門医等へ相談するように助言する、という選択肢です。",
+      "say": "正解は5番。悲嘆が長期化した場合は、専門医等へ相談するように助言する。悲しみが続いて日々の暮らしに影響する場合は、専門家の支援につなぎます。",
       "transform_codes": [
         "label",
         "format",
@@ -149,7 +149,7 @@
       "id": "q59-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "悲嘆が長く続き、日常生活に支障が出る場合は、専門的な支援が必要なことがある。専門医などへの相談を助言し、適切な支援につなげる。",
+      "say": "悲嘆は大切な人を亡くしたときの自然な反応です。長く続き、食事や仕事などに大きな支障があれば、5番のように専門医などへの相談を提案します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "q59-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、グリーフケアは亡くなった後だけでなく、生前の予期悲嘆の段階から始まる。悲しみを表に出すまで待つのではなく、早い段階からかかわる。",
+      "say": "1番の悲しみが表に出てからだけ関わる必要はありません。3番の特別な反応と見る説明より、一人ひとりの悲しみ方を受け止めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "q59-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、悲嘆は、大切な人を失ったときに誰にでも起こる正常な反応です。特異な反応として扱わず、自然な過程として受け止める。",
+      "say": "2番の励ましを優先したり、4番の故人の思い出に一律に触れないようにしたりせず、本人が話したいことを聴きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "q59-13",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "悲嘆を受け止め、生活への影響が続く場合は専門的支援につなぎます。",
+      "say": "悲しみを急いで終わらせようとせず、本人の話と暮らしへの影響を聞きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,8 +209,8 @@
       "verdict": "incorrect",
       "judgement_span": "傾聴よりも励ますことを重視する。",
       "error_span": "傾聴よりも励ますことを重視する。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q59-10"
+      "reason_mode": "brief",
+      "covered_by": "q59-12"
     },
     {
       "choice_label": "3",
@@ -218,15 +218,15 @@
       "judgement_span": "悲嘆は特異な反応のため注意する。",
       "error_span": "悲嘆は特異な反応のため注意する。",
       "reason_mode": "detailed",
-      "covered_by": "q59-12"
+      "covered_by": "q59-11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "故人との思い出には触れないようにする。",
       "error_span": "故人との思い出には触れないようにする。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q59-10"
+      "reason_mode": "brief",
+      "covered_by": "q59-12"
     },
     {
       "choice_label": "5",
@@ -235,6 +235,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "q59-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q59-10",
+      "kind": "table",
+      "title": "大切な人を亡くした家族への支援",
+      "rows": [
+        [
+          "最初",
+          "悲しみを受け止め、話を聴く"
+        ],
+        [
+          "確認",
+          "日常生活への影響"
+        ],
+        [
+          "必要に応じて",
+          "専門家への相談につなぐ"
+        ]
+      ]
     }
   ]
 }

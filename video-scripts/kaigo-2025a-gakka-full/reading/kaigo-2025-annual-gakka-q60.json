@@ -137,7 +137,7 @@
       "id": "q60-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。両手の握力が保たれていて、数秒程度の立位保持ができる人、という選択肢です。",
+      "say": "正解は4番。両手の握力が保たれていて、数秒程度の立位保持ができる人。歩行器を両手で持ち上げた間、自分の脚で立っていられる人です。",
       "transform_codes": [
         "label",
         "format",
@@ -149,7 +149,7 @@
       "id": "q60-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "固定式歩行器は、両手で持ち上げて前へ置いてから身体を移動します。その間の立位保持と、両手で握って支える力が必要です。",
+      "say": "固定式歩行器は、枠全体を持ち上げて前に置き、それから足を進める用具です。4番の両手で握る力と、数秒立っていられる力が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "q60-11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、右下肢に体重をかけられない場合、歩行器を持ち上げて前に置いた後、上肢で体重を支えながら左脚だけで進むことになり、上肢への負担と転倒の危険が大きい。免荷の指示や本人の能力に応じて、医療職と相談しながら松葉杖なども含めて検討する必要があり、選択肢の中で最も適した利用者とはいえない。",
+      "say": "1番の両足を交互に出せない人や、2番の手の関節が固まった人は、足を出したり両手で握ったりするのが難しくなります。3番の腕が弱い人や5番の片足に体重をかけられない人では、別の方法も含めて安全性を評価します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "q60-12",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "歩行器の選択は、握る力と立位を保つ力を確認します。",
+      "say": "用具を持ち上げて置く間の立位と、両手で操作できるかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,24 +188,24 @@
       "verdict": "incorrect",
       "judgement_span": "対麻痺｛ついまひ｝で，下肢を交互に出すことができない人",
       "error_span": "対麻痺｛ついまひ｝で，下肢を交互に出すことができない人",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q60-10"
+      "reason_mode": "brief",
+      "covered_by": "q60-11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "片麻痺｛かたまひ｝があって，麻痺側｛まひそく｝の指関節の拘縮がある人",
       "error_span": "片麻痺｛かたまひ｝があって，麻痺側｛まひそく｝の指関節の拘縮がある人",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q60-10"
+      "reason_mode": "brief",
+      "covered_by": "q60-11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "両上肢の筋力が弱く，手関節に痛みがある人",
       "error_span": "両上肢の筋力が弱く，手関節に痛みがある人",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q60-10"
+      "reason_mode": "brief",
+      "covered_by": "q60-11"
     },
     {
       "choice_label": "4",
@@ -222,6 +222,27 @@
       "error_span": "右の足根骨を骨折して，右下肢に体重をかけることができない人",
       "reason_mode": "detailed",
       "covered_by": "q60-11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q60-10",
+      "kind": "table",
+      "title": "固定式歩行器を使うための力",
+      "rows": [
+        [
+          "操作",
+          "両手で枠を持ち上げて前に置く"
+        ],
+        [
+          "必要な力",
+          "両手の握力、短時間の立位保持"
+        ],
+        [
+          "足の動き",
+          "枠を置いてから足を進める"
+        ]
+      ]
     }
   ]
 }

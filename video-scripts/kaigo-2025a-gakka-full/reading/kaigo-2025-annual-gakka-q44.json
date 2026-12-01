@@ -137,7 +137,7 @@
       "id": "q44-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。食事が楽しくなるような雰囲気をつくる、という選択肢です。",
+      "say": "正解は3番。食事が楽しくなるような雰囲気をつくる。食事を楽しめるように、食卓や周りの環境を整えます。",
       "transform_codes": [
         "label",
         "format",
@@ -149,7 +149,7 @@
       "id": "q44-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "食卓の雰囲気、盛り付け、会話など、食事を楽しめる環境は食欲を高め、生活の質、キューオーエル、を高める。施設での食事支援で重視される点です。",
+      "say": "3番のように楽しい雰囲気を作ると、利用者は盛り付けや食事の時間を楽しみ、食べようという気持ちが生まれます。1番の換気は、室温や風の当たり方に配慮して行います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -162,7 +162,7 @@
       "id": "q44-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、食べ終わった人の食器をすぐ下げると、まだ食べている人がせかされていると感じ、落ち着いて食べられない。食事のペースに配慮して下膳する。",
+      "say": "2番の会話を一律に控える必要はありません。飲み込みに気をつけながら、会話を楽しめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -175,7 +175,7 @@
       "id": "q44-12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、25ルクス以下では食事の場として暗すぎます。食べ物や食器を見分けやすい明るさを確保します。",
+      "say": "5番の25ルクス以下は暗く、食べ物や食器が見えにくくなります。4番の下膳も、本人が食べ終わったかを確かめ、急かさないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "q44-13",
       "role": "summary",
       "source_ref": "explanations",
-      "say": "食事支援は、食べる楽しみと落ち着ける環境も整えます。",
+      "say": "食事の安全に配慮しながら、見やすく落ち着いて楽しめる環境を整えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "食堂の換気は，不要である。",
       "error_span": "食堂の換気は，不要である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "q44-10"
     },
     {
@@ -209,8 +209,8 @@
       "verdict": "incorrect",
       "judgement_span": "食事中は，会話を控えるようにする。",
       "error_span": "食事中は，会話を控えるようにする。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "q44-10"
+      "reason_mode": "brief",
+      "covered_by": "q44-11"
     },
     {
       "choice_label": "3",
@@ -226,7 +226,7 @@
       "judgement_span": "食べ終わった利用者の食器は，すぐに下膳する。",
       "error_span": "食べ終わった利用者の食器は，すぐに下膳する。",
       "reason_mode": "detailed",
-      "covered_by": "q44-11"
+      "covered_by": "q44-12"
     },
     {
       "choice_label": "5",
@@ -242,6 +242,27 @@
       "literal": "lx",
       "meaning": "直前の日本語と同義の外国語表記。日本語で一度読む。",
       "reading": "ルクス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q44-10",
+      "kind": "table",
+      "title": "施設で食事を楽しめる環境",
+      "rows": [
+        [
+          "雰囲気",
+          "食事や会話を楽しめるようにする"
+        ],
+        [
+          "照明",
+          "食べ物や食器が見やすい明るさ"
+        ],
+        [
+          "下膳",
+          "本人が終えたことを確かめて行う"
+        ]
+      ]
     }
   ]
 }
