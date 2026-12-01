@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。光化学オキシダントは、二酸化硫黄の光分解で始まる大気中の化学反応で生成する、という選択肢です。",
+      "say": "正解は3番。光化学オキシダントが二酸化硫黄の光分解で生じるという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "光化学オキシダントは、窒素酸化物や揮発性有機化合物が関わる、日光の下での化学反応によって生じます。二酸化硫黄の光分解で始まるとする説明が誤りです。",
+      "say": "3番は、二酸化硫黄が光で分解するところから始まると説明しています。光化学オキシダントは、オゾンなど反応しやすい物質の総称です。窒素酸化物や蒸発しやすい有機化合物が、日光の下で反応して生じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。燃料に含まれる硫黄が燃焼時に酸化され、硫黄酸化物になります。",
+      "say": "1番は、石炭や石油を燃やすと硫黄酸化物が出ると述べています。燃料に含まれる硫黄が、燃えるときに酸素と結び付きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。溶剤を使う塗装、印刷、洗浄は、揮発性有機化合物の排出源になります。",
+      "say": "2番は、塗装や印刷、洗浄で揮発性有機化合物が出ると述べています。揮発は、液体が気体になって空気に出ることです。これらの作業で使う溶剤が発生源になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。窒素酸化物から大気中の反応で生じる硝酸は、酸性雨に関与します。",
+      "say": "4番は、窒素酸化物から硝酸ができるという説明です。空気中での反応でできた硝酸は、雨の水に溶けて酸性雨の一因になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。硫酸とアンモニアの反応は、硫酸塩の粒子を生じる二次生成の例です。",
+      "say": "5番は、硫酸とアンモニアから粒ができるという説明です。空気中でこの2つが反応すると、硫酸塩という細かい粒になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "排出された物質と、それをもとに大気中で二次的に生成する物質を分けて考えます。",
+      "say": "煙突などから直接出る物質と、空気中の反応によってできる物質を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "硫黄酸化物は、石炭、石油などの燃焼により発生する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "揮発性有機化合物は、塗装、印刷、洗浄などの工程で大気中に排出される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸性雨の原因物質の一つである硝酸は、大気中の反応によって窒素酸化物から生成する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "硫酸は、アンモニアと大気中で反応して粒子状物質を生成する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -250,6 +250,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "発生源と大気中の反応",
+      "rows": [
+        [
+          "燃料を燃やす",
+          "硫黄酸化物が出る"
+        ],
+        [
+          "溶剤が蒸発する",
+          "揮発性有機化合物が出る"
+        ],
+        [
+          "日光の下で反応する",
+          "光化学オキシダントができる"
+        ]
+      ]
     }
   ]
 }
