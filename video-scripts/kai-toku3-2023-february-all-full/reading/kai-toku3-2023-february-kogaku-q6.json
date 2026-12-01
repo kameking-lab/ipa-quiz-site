@@ -81,7 +81,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。直流を交流に変える装置はインバータです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "インバータは直流を入力として、交流を出力する装置です。",
+      "say": "直流を交流に変える装置が、インバータという記述でした。直流では電気が同じ向きに流れ、交流では流れる向きが交互に変わります。インバータは、たとえば蓄電池の直流から交流を作ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "変換の向きは直流から交流です。",
+      "say": "インバータの変換の向きは、直流を入れて交流を取り出す向きです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,15 +108,15 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "直流を交流に変える装置をインバータという。",
+      "judgement_span": "直流を交流に変える",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "直流を交流に変える装置をインバータという。",
+      "judgement_span": "直流を交流に変える",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
@@ -132,6 +132,24 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "インバータでの変換",
+      "caption": "蓄電池の直流を交流にできる",
+      "rows": [
+        [
+          "入力",
+          "直流"
+        ],
+        [
+          "出力",
+          "交流"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

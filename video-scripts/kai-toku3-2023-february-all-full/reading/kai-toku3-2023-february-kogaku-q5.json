@@ -81,7 +81,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。切れたヒューズの代わりに銅線を使う、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ヒューズは過電流が流れたときに切れ、回路を守ります。銅線で代用すると、この保護が働きません。",
+      "say": "電源ヒューズが切れたら、銅線で代用するという記述でした。ヒューズは、決められた値より大きな電流が流れると切れます。これで回路の発熱を防ぎます。銅線でつなぐと、この保護が働きません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "交換には、装置に指定された定格のヒューズを使います。",
+      "say": "ヒューズは回路を守る部品なので、交換には指定された種類と定格のものを使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,17 +108,17 @@
     {
       "choice_label": "正",
       "verdict": "incorrect",
-      "judgement_span": "銅線を使用すればよい",
-      "error_span": "銅線を使用すればよい",
+      "judgement_span": "代わりに銅線を使用すればよい",
+      "error_span": "代わりに銅線を使用すればよい",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "correct",
-      "judgement_span": "銅線を使用すればよい",
+      "judgement_span": "代わりに銅線を使用すればよい",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     }
   ],
@@ -132,6 +132,24 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ヒューズが回路を守る仕組み",
+      "caption": "定格は部品に指定された電流などの値",
+      "rows": [
+        [
+          "指定のヒューズ",
+          "大き過ぎる電流が続くと切れる"
+        ],
+        [
+          "銅線で代用",
+          "必要なときに回路を切れない"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

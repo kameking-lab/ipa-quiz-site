@@ -81,7 +81,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。搬送波には、音声より高い周波数を使います。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "送信装置は、音声の信号を、それより高い周波数の無線の搬送波に載せて送ります。",
+      "say": "搬送波の周波数は、人の声を表す信号より高いという記述でした。周波数は、1秒間に振動する回数です。送信機は、音声の変化を高い周波数の電波に載せ、受信機がそこから音声を取り出します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "音声の周波数より高い周波数を使うのが搬送波です。",
+      "say": "搬送波は、音声より速く振動する電波で音声の情報を運びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,15 +108,15 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "搬送波には、音声周波数より高い周波数を用いる。",
+      "judgement_span": "音声周波数より高い周波数",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "搬送波には、音声周波数より高い周波数を用いる。",
+      "judgement_span": "音声周波数より高い周波数",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
@@ -132,6 +132,24 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "搬送波で声が届くまで",
+      "caption": "受信機で音声の情報を取り出す",
+      "rows": [
+        [
+          "送信機",
+          "音声の変化を高い周波数の波に載せる"
+        ],
+        [
+          "受信機",
+          "届いた電波から音声を取り出す"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

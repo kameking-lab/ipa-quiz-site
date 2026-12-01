@@ -82,7 +82,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。緊急通信は、遭難通信の次に扱います。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "船舶局で緊急通信を取り扱う優先順位は、遭難通信の次です。",
+      "say": "緊急通信の順番は遭難通信の次という記述でした。遭難通信は、人や船に重大な危険があり、助けが必要なときの通信です。船などの安全に関わる急ぎの連絡である緊急通信は、その次に回します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -100,7 +100,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず遭難通信、その次が緊急通信です。",
+      "say": "受信した通信の優先順位は、遭難、緊急の順です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,15 +109,15 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "船舶局は、遭難通信に次ぐ優先順位で緊急通信を取り扱わなければならない。",
+      "judgement_span": "遭難通信に次ぐ優先順位",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "船舶局は、遭難通信に次ぐ優先順位で緊急通信を取り扱わなければならない。",
+      "judgement_span": "遭難通信に次ぐ優先順位",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
@@ -141,6 +141,24 @@
       "source": [
         "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000131?asof=2023-02-28"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "緊急通信の優先順位",
+      "caption": "危険が迫る遭難通信が最優先",
+      "rows": [
+        [
+          "1. 遭難通信",
+          "重大な危険で救助が必要"
+        ],
+        [
+          "2. 緊急通信",
+          "安全に関する急ぎの用件"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

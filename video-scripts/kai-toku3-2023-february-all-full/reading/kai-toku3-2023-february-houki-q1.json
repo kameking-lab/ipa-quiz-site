@@ -94,7 +94,7 @@
       "id": "reveal-7",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。船舶局の開設は届出をする、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -104,7 +104,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "船舶局の開設には、電波法に基づき、原則として総務大臣の免許が必要です。",
+      "say": "船舶局を開くのに、総務大臣へ届け出るという記述でした。届出は、開設することを知らせる手続です。電波法では、船舶局を開くには原則として、先に総務大臣の免許を受けます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -112,7 +112,7 @@
       "id": "summary-9",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "届出と免許の取得は別の手続です。",
+      "say": "船舶局を開設するときは、原則として免許を受ける手続が必要です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,7 +131,7 @@
       "verdict": "correct",
       "judgement_span": "届け出なければならない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-8"
     }
   ],
@@ -153,6 +153,24 @@
       "source": [
         "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000131?asof=2023-02-28"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "船舶局を開設する手続",
+      "caption": "電波法の原則は免許",
+      "rows": [
+        [
+          "届出",
+          "行う内容を知らせる"
+        ],
+        [
+          "免許",
+          "開設する許可を受ける"
+        ]
+      ],
+      "after_segment": "reason-8"
     }
   ]
 }

@@ -82,7 +82,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。電波の型式、周波数、空中線電力を、電波の質とする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "電波の質は、周波数のずれや幅、高調波の強度など、発射される電波の特性で定めます。",
+      "say": "型式、周波数、空中線電力が電波の質だという記述でした。周波数は、電波が1秒間に振動する回数です。電波の質では、発射した電波の周波数のずれや、どれだけの幅に広がるかを調べます。不要な成分の強さも関係します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -100,7 +100,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電波の型式、指定周波数、空中線電力は免許状に記載される事項です。",
+      "say": "電波の質は、予定した電波にどれだけ近く、余計な成分がどれだけ少ないかで考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -119,7 +119,7 @@
       "verdict": "correct",
       "judgement_span": "電波の型式、周波数及び空中線電力",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     }
   ],
@@ -141,6 +141,24 @@
       "source": [
         "https://laws.e-gov.go.jp/api/2/law_data/325AC0000000131?asof=2023-02-28"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "免許で扱う項目と電波の質",
+      "caption": "設定値と発射時のずれを区別",
+      "rows": [
+        [
+          "使用する電波",
+          "型式・周波数・空中線電力"
+        ],
+        [
+          "電波の質",
+          "周波数のずれ、電波の幅、不要な成分"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

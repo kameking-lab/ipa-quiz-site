@@ -82,7 +82,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。近くの遭難船に応答する前に、最寄りの海岸局へ必ず送るという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "遭難通報を受信した船舶局は、直ちに船舶の責任者に知らせます。付近の船舶の遭難には、規則の条件に従って応答します。",
+      "say": "近くの船から遭難通報を受けた場合でした。海岸局に知らせるまで応答できない、という手順ではありません。受信したら、直ちに自船の責任者に伝えます。付近の遭難船へは、無線局運用規則に定める条件で応答します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -100,7 +100,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "応答の前に最寄りの海岸局へ必ず転送するという義務はありません。",
+      "say": "遭難通報を受けたら責任者への連絡が先で、遭難船への応答は受信状況に応じた規則に従います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,17 +109,17 @@
     {
       "choice_label": "正",
       "verdict": "incorrect",
-      "judgement_span": "これに応答する前にその通報を最寄りの海岸局に送信しなければならない",
-      "error_span": "これに応答する前にその通報を最寄りの海岸局に送信しなければならない",
+      "judgement_span": "これに応答する前に",
+      "error_span": "これに応答する前に",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "correct",
-      "judgement_span": "これに応答する前にその通報を最寄りの海岸局に送信しなければならない",
+      "judgement_span": "これに応答する前に",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     }
   ],

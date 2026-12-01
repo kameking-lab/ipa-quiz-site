@@ -93,7 +93,7 @@
       "id": "reveal-7",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。電圧をワットで表すという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -103,7 +103,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ワットは電力の単位です。電圧はボルトで表します。",
+      "say": "ワットは電圧の単位だという記述でした。電圧は、電気を流そうとするはたらきの強さで、単位はボルトです。電力は、電気エネルギーを使う速さで、ワットで表します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -111,7 +111,7 @@
       "id": "summary-9",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電力と電圧は、量も単位も異なります。",
+      "say": "ボルトは電圧、ワットは電力の単位です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -130,7 +130,7 @@
       "verdict": "correct",
       "judgement_span": "電圧",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-8"
     }
   ],
@@ -149,6 +149,24 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ボルトとワット",
+      "caption": "単位が表す量を区別",
+      "rows": [
+        [
+          "V ボルト",
+          "電圧"
+        ],
+        [
+          "W ワット",
+          "電力"
+        ]
+      ],
+      "after_segment": "reason-8"
     }
   ]
 }

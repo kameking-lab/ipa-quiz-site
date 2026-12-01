@@ -81,7 +81,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。蓄電池の容量を、電流と電圧だけで決めるという記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "蓄電池の容量をアンペア時で表すときは、放電電流と、その電流を取り出せる時間の積で考えます。",
+      "say": "蓄電池の容量を、電流の大きさと電圧だけで決めるという記述でした。アンペア時は、どれだけの電流をどれだけ長く取り出せるかを示します。たとえば2アンペアを6時間取り出すと、掛け算で12アンペア時です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流の大きさと電圧だけでは、取り出せる電荷の量は決まりません。",
+      "say": "アンペア時で容量を表すには、電流に時間を掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -118,7 +118,7 @@
       "verdict": "correct",
       "judgement_span": "電流の大きさと電圧のみによって",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     }
   ],
@@ -132,6 +132,25 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "アンペア時で表す蓄電池の容量",
+      "caption": "電流に放電時間を掛ける",
+      "rows": [
+        [
+          "取り出す容量の例",
+          "2 A × 6 h ＝ 12 Ah"
+        ]
+      ],
+      "pinned_numbers": [
+        "2 A（例の放電電流）",
+        "6 h（例の放電時間）"
+      ],
+      "progressive": true,
+      "after_segment": "reason-7"
     }
   ]
 }

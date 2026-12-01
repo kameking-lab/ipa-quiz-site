@@ -81,7 +81,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。単信方式では、ふつう送信と受信に同じアンテナを使います。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "単信方式では送信と受信を交互に切り換えるため、一般に一基のアンテナを送信にも受信にも使います。",
+      "say": "単信方式では、アンテナ1基を送信と受信で使い回すという記述でした。単信は、相手と自分が交代で送信する方式です。同時に送受信しないので、切り換えれば1基で足ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一基のアンテナで、送信と受信を切り換えます。",
+      "say": "送る番と聞く番を交代するから、単信方式はアンテナを共用できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,15 +108,15 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "無線電話の単信方式では、一般に、一基のアンテナを送信と受信に共用してい\nる。",
+      "judgement_span": "一基のアンテナを送信と受信に共用",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "無線電話の単信方式では、一般に、一基のアンテナを送信と受信に共用してい\nる。",
+      "judgement_span": "一基のアンテナを送信と受信に共用",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
@@ -132,6 +132,24 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "単信方式のアンテナ共用",
+      "caption": "アンテナは通常1基",
+      "rows": [
+        [
+          "自分が話す番",
+          "同じアンテナで送信"
+        ],
+        [
+          "相手が話す番",
+          "同じアンテナで受信"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

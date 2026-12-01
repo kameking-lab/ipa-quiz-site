@@ -81,7 +81,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。プレストークボタンは、送信と受信を切り換えます。",
       "transform_codes": [
         "label"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "プレストークは押すと送信側に切り換わり、離すと受信側に戻る操作です。",
+      "say": "プレストークボタンで送信と受信を切り換えるという記述でした。押している間は送信側に切り換わります。話し終わって手を離すと、相手の声を聞く受信側へ戻ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -99,7 +99,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "押しボタンの役割は、送信と受信の切り換えです。",
+      "say": "相手の話を聞くには、プレストークボタンから手を離します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,15 +108,15 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "無線電話装置のプレストークボタンは、送信と受信の切り換えに使用する。",
+      "judgement_span": "送信と受信の切り換え",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "無線電話装置のプレストークボタンは、送信と受信の切り換えに使用する。",
+      "judgement_span": "送信と受信の切り換え",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
@@ -132,6 +132,24 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "プレストークボタンの状態",
+      "caption": "押したままでは相手の番に移れない",
+      "rows": [
+        [
+          "押している間",
+          "送信"
+        ],
+        [
+          "離したとき",
+          "受信"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

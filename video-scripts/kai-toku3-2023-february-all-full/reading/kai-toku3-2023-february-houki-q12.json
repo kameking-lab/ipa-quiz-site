@@ -83,7 +83,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。エー、スリー、イーの2万7524キロヘルツで遭難通信をする場合、呼出しの前に注意信号を送れます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エー、スリー、イー電波の２万７５２４キロヘルツで遭難通信を行う場合は、呼出しの前に注意信号を送信することができます。",
+      "say": "指定の電波を使うと、遭難の呼出しより先に注意信号を送れるという記述でした。エー、スリー、イーは音声を送る電波の型式です。この型式で2万7524キロヘルツを使う場合は、相手に注意を向けてもらう信号を先に出すことができます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -101,7 +101,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "周波数と電波の型式を確認し、注意信号を送れる時点を押さえます。",
+      "say": "注意信号を出す場合は、指定された型式と周波数で、遭難の呼出しより先です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,15 +110,15 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "Ａ３Ｅ電波２７,５２４ｋＨｚにより遭難通信を行う場合は、呼出しの前に注意信号を送信することができる。",
+      "judgement_span": "呼出しの前に注意信号を送信することができる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "Ａ３Ｅ電波２７,５２４ｋＨｚにより遭難通信を行う場合は、呼出しの前に注意信号を送信することができる。",
+      "judgement_span": "呼出しの前に注意信号を送信することができる",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
@@ -152,6 +152,24 @@
       "source": [
         "https://laws.e-gov.go.jp/api/2/law_data/325M50080000017?asof=2023-02-28"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "遭難時の注意信号と呼出し",
+      "caption": "A3E・27,524 kHzの場合",
+      "rows": [
+        [
+          "呼出し前",
+          "注意信号を送信できる"
+        ],
+        [
+          "続いて",
+          "遭難呼出し"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

@@ -82,7 +82,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[誤]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。船舶用レーダーは、全方向へ一度に電波を出すアンテナを使う、という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "船舶用レーダーは、方向を絞る指向性アンテナを回転させ、自船の周囲３６０度を走査します。",
+      "say": "船で周囲360度を調べるため、どの方向にも電波を出すアンテナを使うという記述でした。船舶用レーダーは、電波を細い範囲に絞って送ります。さらにアンテナを回して、調べる向きを順に変えます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -100,7 +100,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "広い範囲の探知は、指向性アンテナを回転させて行います。",
+      "say": "360度を調べるには、電波の向きを絞ったアンテナを回転させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -109,17 +109,17 @@
     {
       "choice_label": "正",
       "verdict": "incorrect",
-      "judgement_span": "全方向性(無指向性)アンテナ",
-      "error_span": "全方向性(無指向性)アンテナ",
+      "judgement_span": "全\n方向性(無指向性)アンテナ",
+      "error_span": "全\n方向性(無指向性)アンテナ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "correct",
-      "judgement_span": "全方向性(無指向性)アンテナ",
+      "judgement_span": "全\n方向性(無指向性)アンテナ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     }
   ],
@@ -133,6 +133,24 @@
       "literal": "誤",
       "meaning": "命題が誤っているという解答",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "船舶用レーダーの360度探知",
+      "caption": "狭い方向に送るから物の向きが分かる",
+      "rows": [
+        [
+          "1. 指向性アンテナ",
+          "電波を狭い方向に送る"
+        ],
+        [
+          "2. 回転",
+          "向きを変えて360°を調べる"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }

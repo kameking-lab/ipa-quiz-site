@@ -84,7 +84,7 @@
       "id": "reveal-6",
       "role": "reveal",
       "source_ref": "choices[正]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。遭難の呼出しは、メーデーか遭難を3回、こちらはを1回、呼出名称を3回です。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "reason-7",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "無線電話の遭難呼出しは、メーデー又は遭難を３回、こちらはを１回、遭難船舶局の呼出名称を３回という順序で送信します。",
+      "say": "遭難の呼出しの順序と回数は、3回、1回、3回という記述でした。先にメーデーか遭難を繰り返して、助けを求めていると伝えます。次に、こちらは、と1回言います。最後に、どの船かが分かる呼出名称を3回言います。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -102,7 +102,7 @@
       "id": "summary-8",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三つの要素は３回、１回、３回の順です。",
+      "say": "遭難の合図、こちらは、船の呼出名称の順に、3回、1回、3回です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,15 +111,15 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "船舶局の無線電話による遭難呼出しは、次の事項を順次送信して行う。\n① メーデー（又は「遭難」） ３回   ② こちらは １回   ③ 遭難船舶局の呼出名称 ３回",
+      "judgement_span": "メーデー（又は「遭難」） ３回   ② こちらは １回   ③ 遭難船舶局の呼出名称 ３回",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-7"
     },
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "船舶局の無線電話による遭難呼出しは、次の事項を順次送信して行う。\n① メーデー（又は「遭難」） ３回   ② こちらは １回   ③ 遭難船舶局の呼出名称 ３回",
+      "judgement_span": "メーデー（又は「遭難」） ３回   ② こちらは １回   ③ 遭難船舶局の呼出名称 ３回",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-7"
@@ -158,6 +158,28 @@
       "source": [
         "https://laws.e-gov.go.jp/api/2/law_data/325M50080000017?asof=2023-02-28"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "無線電話の遭難呼出し",
+      "caption": "合図が先で、呼出名称が最後",
+      "rows": [
+        [
+          "1. 遭難の合図",
+          "メーデーまたは遭難を3回"
+        ],
+        [
+          "2. 名乗りを始める",
+          "「こちらは」を1回"
+        ],
+        [
+          "3. 遭難船を特定",
+          "呼出名称を3回"
+        ]
+      ],
+      "after_segment": "reason-7"
     }
   ]
 }
