@@ -1,4 +1,5 @@
 import type { Question } from "@/lib/questions/types";
+import explanationCorrections from "../corrections/sharoushi-explanations-20261201.json";
 
 import paper2026 from "./2026-annual.json";
 
@@ -33,6 +34,7 @@ import ippan2026 from "./ippan-2026-annual.json";
 
 import remainingVerified from "./remaining-verified-20261011.json";
 
+const correctedExplanations: Partial<Record<string, Pick<Question, "explanation" | "choiceExplanations">>> = explanationCorrections;
 
 /**
  * 第58・57回の既存択一式と、第56回の労基・安衛全10問。
@@ -56,4 +58,7 @@ export const SHAROUSHI_QUESTIONS: Question[] = [
   ...(kokunen2025 as Question[]),
   ...(kokunen2026 as Question[]),
   ...(remainingVerified as Question[]),
-].sort((a, b) => b.year - a.year || a.session.localeCompare(b.session) || a.qNumber - b.qNumber);
+].map((question) => {
+  const correction = correctedExplanations[question.id];
+  return correction ? { ...question, ...correction } : question;
+}).sort((a, b) => b.year - a.year || a.session.localeCompare(b.session) || a.qNumber - b.qNumber);
