@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。フックの曲げ角度で必要な余長が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -92,7 +92,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "フックの折曲げ角度によって、末端に残す直線部分の必要な長さが違います。例えば一般のフックでは、九十度なら鉄筋径の八倍以上、百三十五度なら六倍以上です。",
+      "say": "鉄筋フックの余長は曲げ角度で変える、という記述でした。余長とは、曲がり終わってから先端までの直線の長さです。一般のフックは、九十度なら鉄筋径の八倍以上、百三十五度なら六倍以上です。鉄筋の太さが同じでも、角度ごとに必要な長さが変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -102,7 +102,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "フックの先の直線部分には、曲げ角度に応じた長さが必要です。",
+      "say": "余長の最小値は、曲げ角度に応じた倍率を鉄筋径に掛けて求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -113,7 +113,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本建築学会建築工事標準仕様書(JASS)によれば、鉄筋のフックの余長は、折曲げ角度によって変えなければならない。",
+      "judgement_span": "余長は、折曲げ角度によって変えなければならない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -123,7 +123,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本建築学会建築工事標準仕様書(JASS)によれば、鉄筋のフックの余長は、折曲げ角度によって変えなければならない。",
+      "judgement_span": "余長は、折曲げ角度によって変えなければならない",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -162,6 +162,23 @@
       "literal": "誤り（×）",
       "meaning": "真偽法の解答記号",
       "reading": "ばつ、誤り。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "一般のフックの最小余長",
+      "rows": [
+        [
+          "90°",
+          "鉄筋径の8倍以上"
+        ],
+        [
+          "135°",
+          "鉄筋径の6倍以上"
+        ]
+      ]
     }
   ]
 }
