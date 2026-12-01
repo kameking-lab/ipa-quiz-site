@@ -182,7 +182,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。エーにエー 足す 1を代入です。",
+      "say": "正解はウ。1回表示するごとに、終わった回数を1つ増やします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "毎回1ずつ増やすと、5回目の出力後にエー イコール 5となって終了する。",
+      "say": "ウはAにAたす1を代入します。最初は0です。5回目の表示の後にAが5となり、次の判定で止まります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -270,7 +270,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "毎回1ずつ増やすと、5回目の出力後にエー イコール 5となって終了する。",
+      "say": "繰返しを終えるために、表示した直後に回数を更新します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -403,5 +403,28 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "出力後に数える",
+      "rows": [
+        [
+          "更新",
+          "Aに1を足す"
+        ],
+        [
+          "5回出力した後",
+          "Aが5 → 終了"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/zenkou-joho/76-joho-level3-p51-04.webp"
   ]
 }

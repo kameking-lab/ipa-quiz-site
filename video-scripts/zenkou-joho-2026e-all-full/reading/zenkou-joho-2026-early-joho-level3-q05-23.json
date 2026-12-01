@@ -182,7 +182,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。84です。",
+      "say": "正解はウ。2つ目の条件に来た人は、最初の59点以下には当てはまらなかった人です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "60点以上で、良、と判定できる上限は84点なので、ティー以下84とする。",
+      "say": "ウは84です。最初の条件を通らないので60点以上です。ここで84点以下なら、60点から84点だけを良と判定できます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -205,7 +205,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。優、の範囲の最小点です。この欄では、良の上限点を選ぶ。",
+      "say": "アの「85」は、優、の範囲の最小点です。この欄では、良の上限点を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -218,7 +218,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。良、の範囲の最小点です。この欄では、良の上限点を選ぶ。",
+      "say": "イの「60」は、良、の範囲の最小点です。この欄では、良の上限点を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -270,7 +270,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "60点以上で、良、と判定できる上限は84点なので、ティー以下84とする。",
+      "say": "2つ目の上限を84点にすると、次の優は85点から始まります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -373,5 +373,32 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "点数の2番目の分岐",
+      "rows": [
+        [
+          "到達した点数",
+          "60点以上"
+        ],
+        [
+          "上限",
+          "84点"
+        ],
+        [
+          "出力",
+          "良"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/zenkou-joho/76-joho-level3-p52-05.webp"
   ]
 }

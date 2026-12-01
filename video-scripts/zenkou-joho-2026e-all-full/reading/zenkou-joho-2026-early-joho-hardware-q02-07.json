@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。エー と ビー または エー と シー または ビー と シーです。",
+      "say": "正解はオ。3個のうち2個以上なら、どれかの2個には必ず両方に電気が入っています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "AB、AC、BCのどの組も動作条件になるので、三つの積項をORで結ぶ。",
+      "say": "オはAとB、AとC、BとCの組をORで結びます。ANDは両方がオン、ORはどれかがオンという意味です。3個ともオンなら3組すべてが成り立ちます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -167,7 +167,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。3個すべてがONの場合しか動作しない。",
+      "say": "アの「A・B・C」は、3個すべてがONの場合しか動作しない。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -219,7 +219,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "AB、AC、BCのどの組も動作条件になるので、三つの積項をORで結ぶ。",
+      "say": "成り立つ組が1つ以上あれば動くので、2個でも3個でも動きます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -290,6 +290,26 @@
       "literal": "=",
       "meaning": "原文の記号",
       "reading": " イコール "
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "3つのスイッチで2個以上",
+      "rows": [
+        [
+          "確かめる組",
+          "A AND B、A AND C、B AND C"
+        ],
+        [
+          "動く条件",
+          "3組のどれかが成立"
+        ]
+      ]
     }
   ]
 }

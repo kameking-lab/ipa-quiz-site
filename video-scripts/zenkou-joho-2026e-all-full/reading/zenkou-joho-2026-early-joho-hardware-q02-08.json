@@ -148,7 +148,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。エーとシーのAND、ビーとシーの否定のANDをORで結ぶ回路です。",
+      "say": "正解はエ。同じ部分をくくり出すと、残る組の中に必ず成り立つ条件が見つかります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "第1項と第3項をまとめると 括弧、エー または エーの否定、括弧閉じ と ビー と シーの否定 イコール ビー と シーの否定 となる。したがって エー と シー または ビー と シーの否定 の回路を選ぶ。",
+      "say": "エはAとC、BとCの否定をそれぞれANDで結び、最後にORで合わせます。第1項と第3項はBとCの否定が共通です。残るAまたはAの否定は必ず1なので、共通部分だけ残ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -210,7 +210,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "第1項と第3項をまとめると 括弧、エー または エーの否定、括弧閉じ と ビー と シーの否定 イコール ビー と シーの否定 となる。",
+      "say": "BとCの否定の条件と、残ったAとCの条件を最後に合わせます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -287,5 +287,35 @@
       "audio_mode": "overview",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "論理式の共通部分",
+      "rows": [
+        [
+          "第1項・第3項",
+          "(A OR NOT A) AND B AND NOT C"
+        ],
+        [
+          "必ず成り立つ部分",
+          "A OR NOT A"
+        ],
+        [
+          "残る2項",
+          "(A AND C) OR (B AND NOT C)"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/questions/zenkou-joho/76-joho-hardware-p23-02.webp",
+    "https://www.kakomon-ai.jp/images/questions/zenkou-joho/76-joho-hardware-p23-03.webp",
+    "https://www.kakomon-ai.jp/images/questions/zenkou-joho/76-joho-hardware-p23-04.webp",
+    "https://www.kakomon-ai.jp/images/questions/zenkou-joho/76-joho-hardware-p23-05.webp"
   ]
 }

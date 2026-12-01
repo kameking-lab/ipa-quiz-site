@@ -397,7 +397,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ツ]",
-      "say": "正解はツ。オペランドです。",
+      "say": "正解はツ。同じ「読み込む」命令でも、どの値をどこに入れるかは毎回変えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -408,7 +408,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ツ]",
-      "say": "命令コードは処理の種類を示す。処理対象の値や変数を指示する部分はオペランドです。",
+      "say": "ツのオペランドは、命令が何を対象にするかを指定します。例えばLDに続くGR0とAは、読み込む先の欄と、値を読む場所です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -550,7 +550,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[サ]",
-      "say": "サ。シーピーユー内部で演算や転送の際に値を一時保持する領域です。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "サの「レジスタ」は、シーピーユー内部で演算や転送の際に値を一時保持する領域です。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -563,7 +563,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[シ]",
-      "say": "シ。変換前のアセンブリ言語のプログラムです。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "シの「ソースプログラム」は、変換前のアセンブリ言語のプログラムです。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -576,7 +576,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[ス]",
-      "say": "ス。アセンブリ言語を機械語に変換する処理です。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "スの「アセンブル」は、アセンブリ言語を機械語に変換する処理です。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -589,7 +589,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[セ]",
-      "say": "セ。アセンブルを実行するソフトウェアです。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "セの「アセンブラ」は、アセンブルを実行するソフトウェアです。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -602,7 +602,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[ソ]",
-      "say": "ソ。一般に高水準言語を目的コードなどに翻訳する処理です。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "ソの「コンパイル」は、一般に高水準言語を目的コードなどに翻訳する処理です。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -615,7 +615,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[タ]",
-      "say": "タ。コンパイルを行うソフトウェアであり、設問のアセンブラと区別する。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "タの「コンパイラ」は、コンパイルを行うソフトウェアであり、設問のアセンブラと区別する。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -628,7 +628,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[チ]",
-      "say": "チ。命令を読みやすい短い記号で表す表記です。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "チの「ニーモニック」は、命令を読みやすい短い記号で表す表記です。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -641,7 +641,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[テ]",
-      "say": "テ。アセンブルなどで生成された変換後のプログラムです。この欄では、命令によって処理される値や変数を選ぶ。",
+      "say": "テの「オブジェクトプログラム」は、アセンブルなどで生成された変換後のプログラムです。この欄では、命令によって処理される値や変数を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -654,7 +654,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ツ]",
-      "say": "命令コードは処理の種類を示す。",
+      "say": "命令コードが「何をする」、オペランドが「どれにする」です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -847,6 +847,26 @@
       "literal": "CPU",
       "meaning": "略語の読み",
       "reading": "シーピーユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "命令の構成",
+      "rows": [
+        [
+          "命令コード",
+          "処理の種類"
+        ],
+        [
+          "オペランド",
+          "値や番地などの対象"
+        ]
+      ]
     }
   ]
 }

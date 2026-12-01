@@ -161,7 +161,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。エックス イコール エーです。",
+      "say": "正解はウ。別の条件を追加しても、もとの条件を満たす場合にしか当てはまらないなら、結果は広がりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "吸収則 エー または エー と ビー イコール エー を利用する。",
+      "say": "ウはXがAです。Aが1ならORの左だけで1になります。Aが0なら、左もAとBを掛けた右も0です。どちらのときも出力はAに一致します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -249,7 +249,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "吸収則 エー または エー と ビー イコール エー を利用する。",
+      "say": "AとBが両方1の場面は、既にAが1の場面に含まれています。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -328,6 +328,30 @@
       "literal": "B",
       "meaning": "文字のラベル",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "A OR (A AND B)",
+      "rows": [
+        [
+          "Aが1",
+          "出力1"
+        ],
+        [
+          "Aが0",
+          "出力0"
+        ],
+        [
+          "結論",
+          "出力はA"
+        ]
+      ]
     }
   ]
 }

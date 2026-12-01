@@ -397,7 +397,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ス]",
-      "say": "正解はス。アセンブルです。",
+      "say": "正解はス。人が書いた命令名の列を、CPUが読める形へ翻訳します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -408,7 +408,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ス]",
-      "say": "アセンブリ言語の命令列を機械語に変換する操作はアセンブルです。",
+      "say": "スのアセンブルは、アセンブリ言語で書いた命令を、機械語の命令に置き換える処理です。翻訳を行う道具にはアセンブラという別の名前があります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -550,7 +550,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[サ]",
-      "say": "サ。シーピーユー内部で演算や転送の際に値を一時保持する領域です。この欄では、変換処理の名称を選ぶ。",
+      "say": "サの「レジスタ」は、シーピーユー内部で演算や転送の際に値を一時保持する領域です。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -563,7 +563,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[シ]",
-      "say": "シ。変換前のアセンブリ言語のプログラムです。この欄では、変換処理の名称を選ぶ。",
+      "say": "シの「ソースプログラム」は、変換前のアセンブリ言語のプログラムです。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -576,7 +576,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[セ]",
-      "say": "セ。アセンブルを実行するソフトウェアです。この欄では、変換処理の名称を選ぶ。",
+      "say": "セの「アセンブラ」は、アセンブルを実行するソフトウェアです。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -589,7 +589,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[ソ]",
-      "say": "ソ。一般に高水準言語を目的コードなどに翻訳する処理です。この欄では、変換処理の名称を選ぶ。",
+      "say": "ソの「コンパイル」は、一般に高水準言語を目的コードなどに翻訳する処理です。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -602,7 +602,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[タ]",
-      "say": "タ。コンパイルを行うソフトウェアであり、設問のアセンブラと区別する。この欄では、変換処理の名称を選ぶ。",
+      "say": "タの「コンパイラ」は、コンパイルを行うソフトウェアであり、設問のアセンブラと区別する。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -615,7 +615,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[チ]",
-      "say": "チ。命令を読みやすい短い記号で表す表記です。この欄では、変換処理の名称を選ぶ。",
+      "say": "チの「ニーモニック」は、命令を読みやすい短い記号で表す表記です。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -628,7 +628,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[ツ]",
-      "say": "ツ。命令が操作するデータ、番地などの対象を指定する。この欄では、変換処理の名称を選ぶ。",
+      "say": "ツの「オペランド」は、命令が操作するデータ、番地などの対象を指定する。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -641,7 +641,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[テ]",
-      "say": "テ。アセンブルなどで生成された変換後のプログラムです。この欄では、変換処理の名称を選ぶ。",
+      "say": "テの「オブジェクトプログラム」は、アセンブルなどで生成された変換後のプログラムです。この欄では、変換処理の名称を選ぶ。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -654,7 +654,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ス]",
-      "say": "アセンブリ言語の命令列を機械語に変換する操作はアセンブルです。",
+      "say": "変換する作業がアセンブル、その作業をするソフトがアセンブラです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -852,6 +852,26 @@
       "literal": "・",
       "meaning": "列挙または節の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "アセンブルの流れ",
+      "rows": [
+        [
+          "入力",
+          "アセンブリ言語の命令列"
+        ],
+        [
+          "出力",
+          "機械語"
+        ]
+      ]
     }
   ]
 }

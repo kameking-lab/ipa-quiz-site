@@ -161,7 +161,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エックス イコール エー と ビーです。",
+      "say": "正解はイ。ANDは両方が1、ORは少なくとも片方が1という約束です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "分配すると エー と エーの否定 または エー と ビー イコール 0 または エー と ビー である。",
+      "say": "イはAとBのANDです。外側のAを括弧の中の2項に掛けます。AとAの否定は同時に1にならず0なので、AとBの項だけが残ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -249,7 +249,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "分配すると エー と エーの否定 または エー と ビー イコール 0 または エー と ビー である。",
+      "say": "Aとその反対を同時に求める項を消すと、式が短くなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -328,6 +328,30 @@
       "literal": "B",
       "meaning": "文字のラベル",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "分配で論理式を短くする",
+      "rows": [
+        [
+          "展開",
+          "(A AND NOT A) OR (A AND B)"
+        ],
+        [
+          "消える項",
+          "A AND NOT A は0"
+        ],
+        [
+          "残る項",
+          "A AND B"
+        ]
+      ]
     }
   ]
 }

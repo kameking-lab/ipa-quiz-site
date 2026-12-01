@@ -161,7 +161,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[カ]",
-      "say": "正解はカ。エックス イコール 括弧の中のエー と ビー全体を反転です。",
+      "say": "正解はカ。少なくとも一方が0になるのは、両方とも1の場合を除いた範囲です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "ド と モルガンの法則により エーの否定 または ビーの否定 イコール 括弧の中のエー と ビー全体を反転 である。",
+      "say": "カはAとBをANDで合わせてから、全体を反転します。2つの入力が両方1のときだけ0になり、片方でも0なら1です。元の式と同じ結果になります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -249,7 +249,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[カ]",
-      "say": "ド と モルガンの法則により エーの否定 または ビーの否定 イコール 括弧の中のエー と ビー全体を反転 である。",
+      "say": "反転を括弧の外に出すときは、ORがANDに変わります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -328,6 +328,30 @@
       "literal": "B",
       "meaning": "文字のラベル",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "summary"
+      ],
+      "kind": "compare",
+      "title": "ド・モルガンの法則",
+      "rows": [
+        [
+          "元の式",
+          "NOT A OR NOT B"
+        ],
+        [
+          "同じ結果",
+          "NOT (A AND B)"
+        ],
+        [
+          "出力が0",
+          "AとBが両方1"
+        ]
+      ]
     }
   ]
 }
