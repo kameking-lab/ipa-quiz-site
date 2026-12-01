@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。高額療養費の自己負担限度額は、被保険者の所得などに応じて設定されている。",
+      "say": "正解は2番。高額療養費で自己負担する上限は、所得などに応じて決まります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "公的医療保険の各給付の要件と内容を問う設問。",
+      "say": "2番は、医療機関や薬局で支払った1か月の医療費が高いときに使うルールです。自己負担の上限を超えた分が支給され、その上限は所得や年齢などで変わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、海外旅行中に現地で受診した場合は、一定の範囲で、海外療養費、が支給される。特別療養費は、国民健康保険などで資格証明書の交付を受けている者が受診した場合の給付であり、別の制度である。",
+      "say": "1番は、海外旅行先での受診を特別療養費としています。国内で保険がきく治療など、条件を満たした場合に支給されるのは海外療養費です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、傷病手当金の額は、原則として支給開始日以前12か月の標準報酬月額の平均から算出した日額の3分の2相当である。被扶養者の人数による加算はない。",
+      "say": "3番は、傷病手当金が扶養家族の数で増えるとしています。傷病手当金は、原則として給料をもとに算出した日額の3分の2です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、出産手当金は、被保険者本人が出産のため仕事を休み、報酬を受けられない期間の所得保障である。被扶養者の出産の際には家族出産育児一時金が支給され、出産手当金は支給されない。",
+      "say": "4番は、扶養されている家族が出産すると出産手当金が出るとしています。これは、加入者本人が出産で仕事を休んだ場合の収入を補う手当です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、健康保険では、被保険者本人の出産育児一時金と被扶養者の家族出産育児一時金は同額に設定されている。支給額に違いはない。",
+      "say": "5番は、本人と扶養家族の出産で一時金の額が違うとしています。同じ出産条件なら、本人も扶養家族も同じ額です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高額療養費の自己負担限度額が、年齢や所得区分に応じて段階的に設定されていることが正答の要点である。",
+      "say": "医療費の上限、休業中の収入を補う手当、出産の一時金は、目的と対象を分けて覚えましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,42 +183,69 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "海外旅行中の傷病で現地の医療機関で受診した場合，特別療養費が支給される。",
-      "error_span": "海外旅行中の傷病で現地の医療機関で受診した場合，特別療養費が支給される",
+      "judgement_span": "特別療養費",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "高額療養費の自己負担限度額は，被保険者の所得などに応じて設定されている。",
+      "judgement_span": "所得などに応じて設定",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "傷病手当金は，被扶養者の人数に応じて加算される。",
-      "error_span": "傷病手当金は，被扶養者の人数に応じて加算される",
+      "judgement_span": "被扶養者の人数に応じて加算",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "出産手当金は，被扶養者が出産したときに支給される。",
-      "error_span": "出産手当金は，被扶養者が出産したときに支給される",
+      "judgement_span": "被扶養者が出産したとき",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "健康保険において，出産育児一時金と家族出産育児一時金とは支給額が異なる。",
-      "error_span": "健康保険において，出産育児一時金と家族出産育児一時金とは支給額が異なる",
+      "judgement_span": "支給額が異なる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "公的医療保険の給付",
+      "rows": [
+        [
+          "高額療養費",
+          "年齢や所得などで自己負担の上限を設定"
+        ],
+        [
+          "海外療養費",
+          "対象となる海外での受診に支給"
+        ],
+        [
+          "傷病手当金",
+          "加入者本人の病気などによる休業を支える"
+        ],
+        [
+          "出産手当金",
+          "加入者本人の出産による休業を支える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "本人が休業したときの手当と、出産の一時金は別の給付"
     }
   ]
 }

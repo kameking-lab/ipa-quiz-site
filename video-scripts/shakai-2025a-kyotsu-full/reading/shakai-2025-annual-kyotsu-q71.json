@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。クライエントを含む生態系システムとその境界を可視化することができる。2番。介入前後の変化を確認するツールとして活用できる。",
+      "say": "正解は1番の本人と周囲の関係を見えるようにする使い方と、2番の支援前後の変化を比べる使い方です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エコマップは、クライエントと周囲の社会資源などとの関係を、線の種類で示して可視化するツールである。",
+      "say": "1番は、本人や家族を中心にして、友人、職場、支援機関などとのつながりを図にする使い方です。2番は、支援の前とあとで図を描き、つながりが増えたか、関係の強さが変わったかを比べる使い方です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、一般に、強い関係は太い実線で示し、希薄な関係は破線で示す。強い関係を破線で記すという説明は表記法と逆である。",
+      "say": "3番は、強い関係を破線で描くとしています。一般に、強い関係は太い実線、弱い関係は破線などで表します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、クライエントを典型例に分類してニーズを把握するのは、類型化による方法である。個別の関係性を描くエコマップの機能ではない。",
+      "say": "4番は、本人の状態を典型例に分類するとしています。エコマップには、その人と周囲との具体的な関係を描きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、複数世代にわたる家族の歴史的なダイナミクスを表すのに適しているのは、ジェノグラムである。エコマップは現時点の関係の広がりを示す。",
+      "say": "5番は、家族の関係が歴史の中でどう変わったかを見る使い方です。世代をまたぐ家族関係は、家系図に似たジェノグラムで整理します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -168,7 +168,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生態系とその境界を示せること、介入前後の変化の比較に使えることが適切である。",
+      "say": "エコマップには本人の周囲とのつながりを描きます。描き直すと、支援の前後も比べられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "クライエントを含む生態系システムとその境界を可視化することができる。",
+      "judgement_span": "生態系システムとその境界を可視化",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -185,7 +185,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "介入前後の変化を確認するツールとして活用できる。",
+      "judgement_span": "介入前後の変化を確認するツール",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -193,24 +193,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "関係性を強く示す線は，破線で記すことで関係性の濃淡を視覚的に捉えられる。",
-      "error_span": "関係性を強く示す線は，破線で記すことで関係性の濃淡を視覚的に捉えられる",
+      "judgement_span": "関係性を強く示す線は，破線",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "クライエントの状態をいくつかの典型例に分類することで，クライエントのニーズを把握できる。",
-      "error_span": "クライエントの状態をいくつかの典型例に分類することで，クライエントのニーズを把握できる",
+      "judgement_span": "いくつかの典型例に分類",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "これまでの複雑な家族ダイナミクスの展開を理解することができる。",
-      "error_span": "これまでの複雑な家族ダイナミクスの展開を理解することができる",
+      "judgement_span": "複雑な家族ダイナミクスの展開",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -220,6 +220,33 @@
       "literal": "A",
       "meaning": "ラベルまたは略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "エコマップで見える支援の変化",
+      "rows": [
+        [
+          "中心に描くもの",
+          "本人や家族"
+        ],
+        [
+          "周囲に描くもの",
+          "友人、職場、支援機関など"
+        ],
+        [
+          "線の種類",
+          "太い実線は強い関係、破線は弱い関係"
+        ],
+        [
+          "描き直したとき",
+          "新しいつながりや、関係の強さの変化を確認"
+        ]
+      ],
+      "progressive": true,
+      "caption": "線の種類を決めて、支援の前後で比べる"
     }
   ]
 }

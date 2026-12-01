@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。サービスを受けた人々の生活の質、キューオーエル、の向上。",
+      "say": "正解は4番。サービスを受けた人の生活の質が上がることが、成果です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ロッシらのプログラム評価は、ニーズ評価、プログラム理論、セオリー、評価、プロセス評価、アウトカム、インパクト、評価、効率性評価の5段階で構成される。",
+      "say": "4番は、支援のあとに利用者の生活がどう変わったかを示しています。サービスによって本人に起きた変化が、成果、つまりアウトカムです。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、利用者数は、サービスがどれだけ提供されたかを示すアウトプットの指標である。サービスの提供状況を監視するプロセス評価で扱う情報であり、対象者の状態変化であるアウトカムではない。",
+      "say": "1番の利用者数は、何人にサービスを届けたかを表すアウトプットです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、費用対効果は、得られた成果と投入した費用との関係を分析する効率性評価の指標である。成果そのものではなく、成果を前提とした上位の評価段階にあたる。",
+      "say": "2番の費用対効果は、かけたお金に見合う成果が出たかを見る指標です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、実施計画と実際に行われた内容の適合性、実施の忠実度、を確かめるのはプロセス評価である。プログラムが計画どおり運営されたかを問うもので、成果の測定ではない。",
+      "say": "3番は、サービスを計画どおりに行ったかを調べるプロセス評価です。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、予算額は、プログラムに投入される資源、インプット、である。成果ではなく、効率性評価などで費用側の情報として用いられる。",
+      "say": "5番の予算額は、サービスを始めるために用意する資源です。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アウトカムとは、サービスによって対象者の状態や生活に生じた変化を指す。",
+      "say": "サービスの成果を見るときは、支援で利用者にどんな変化が起きたかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "サービスの利用者数",
-      "error_span": "サービスの利用者数",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -196,22 +196,22 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "サービスの費用対効果",
-      "error_span": "サービスの費用対効果",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "サービスの実施計画と実施された内容との適合性",
-      "error_span": "サービスの実施計画と実施された内容との適合性",
+      "judgement_span": "実施された内容との適合性",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "サービスを受けた人々の生活の質（ＱＯＬ）の向上",
+      "judgement_span": "生活の質（ＱＯＬ）の向上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "サービスの予算額",
-      "error_span": "サービスの予算額",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -255,6 +255,33 @@
       "literal": "QOL",
       "meaning": "ラベルまたは略号",
       "reading": "キューオーエル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "福祉サービスの活動と成果",
+      "rows": [
+        [
+          "投入",
+          "サービスに使う予算"
+        ],
+        [
+          "実施",
+          "計画に沿ってサービスを提供"
+        ],
+        [
+          "提供の結果",
+          "何人にサービスを届けたか"
+        ],
+        [
+          "成果",
+          "利用者の生活がどう変わったか"
+        ]
+      ],
+      "progressive": true,
+      "caption": "生活の質の向上が成果に当たる"
     }
   ]
 }

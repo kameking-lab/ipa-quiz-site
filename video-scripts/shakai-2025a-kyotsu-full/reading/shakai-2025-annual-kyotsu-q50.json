@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。生活困窮者自立支援法に基づく支援会議。4番。社会福祉法に基づく支援会議。",
+      "say": "正解は2番の生活困窮者自立支援法に基づく支援会議と、4番の社会福祉法に基づく支援会議です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "事例ではシーさんの同意が得られていないため、本人同意なしで情報を共有できる会議体を選ぶ。生活困窮者自立支援法の支援会議と、社会福祉法の支援会議がこれに当たる。",
+      "say": "2番と4番の支援会議では、守秘義務のある関係者が、支援に必要な情報を共有できます。シーさんの同意をまだ得られていない段階でも、健康やお金の問題について、必要な機関と支援の体制を検討できます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、行政相談委員制度は、行政に対する住民の苦情・意見を受け付け、行政運営の改善につなげる仕組みである。これに関する懇談会は、個別の住民の地域生活支援を関係機関で検討する会議体ではない。",
+      "say": "1番の行政相談懇談会は、行政への苦情や意見を取り上げる場です。シーさんの暮らしを個別に支援する会議ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、地域連携推進会議は、グループホームなどの障害福祉サービス事業所が、地域の関係者を加えて運営の透明性確保などのために設置する会議である。個別事例の支援を検討する場ではない。",
+      "say": "3番の地域連携推進会議は、障害福祉サービスの事業所が、地域の関係者と運営状況などを話し合う場です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、重層的支援会議は、本人の同意を得たうえで支援プランの適切さなどを協議する会議である。現時点でシーさんの同意が得られていない事例では、情報共有に使う会議体として適さない。",
+      "say": "5番の重層的支援会議は、本人の同意を得たうえで支援計画などを検討します。シーさんからは、まだ同意が得られていません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本人の同意を前提とする重層的支援会議や、趣旨の異なる会議と区別する。",
+      "say": "本人の同意が得られていないときは、守秘義務のある関係者が情報を共有できる、法律に基づく支援会議を使います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,8 +181,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "行政相談委員法に基づく行政相談懇談会",
-      "error_span": "行政相談委員法に基づく行政相談懇談会",
+      "judgement_span": "行政相談懇談会",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -197,8 +197,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "「障害者総合支援法」に基づく地域連携推進会議",
-      "error_span": "「障害者総合支援法」に基づく地域連携推進会議",
+      "judgement_span": "地域連携推進会議",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -213,8 +213,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "社会福祉法に基づく重層的支援会議",
-      "error_span": "社会福祉法に基づく重層的支援会議",
+      "judgement_span": "重層的支援会議",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -239,6 +239,29 @@
       "literal": "C",
       "meaning": "ラベルまたは略号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "本人の同意と会議の選び方",
+      "rows": [
+        [
+          "生活困窮者自立支援法の支援会議",
+          "守秘義務のもと、同意なしでも情報共有"
+        ],
+        [
+          "社会福祉法の支援会議",
+          "守秘義務のもと、同意なしでも情報共有"
+        ],
+        [
+          "重層的支援会議",
+          "本人の同意を得て、支援計画などを検討"
+        ]
+      ],
+      "progressive": true,
+      "caption": "健康や家計の情報は、支援に必要な範囲で共有"
     }
   ]
 }

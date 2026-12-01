@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。医療観察法、において、入院によらない医療を行う期間中は、精神保健観察に付することとされている。",
+      "say": "正解は5番。入院せずに治療を受ける期間は、精神保健観察が行われます。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "医療観察法の対象・目的・決定機関・担当職員を正しく押さえる。",
+      "say": "5番は、医療観察法のもとで地域に住みながら治療を受ける場合の仕組みです。治療が続けられるように、保護観察所が受診や生活の状況を見ながら、関係機関と連絡を取ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、対象は、心神喪失または心神耗弱の状態で殺人・放火などの重大な他害行為を行い、不起訴・無罪などになった者である。刑の執行停止で釈放された者は対象ではない。",
+      "say": "1番は、刑の執行を病気で止められた人を対象にしています。対象は、行為の責任を問えない状態や、責任を問う力が弱まった状態で重大な他害行為をし、不起訴や無罪となった人などです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、社会復帰調整官は、保護観察所に配置される。地方更生保護委員会の職員ではない。",
+      "say": "2番は、社会復帰調整官が地方更生保護委員会にいるとしています。配置されるのは保護観察所です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、目的は、継続的で適切な医療とその確保のための観察・指導によって、病状の改善と同様の行為の再発防止を図り、社会復帰を促すことである、1条。刑罰の執行ではない。",
+      "say": "3番は、地域で刑罰を執行するための法律だとしています。目的は、医療を続けて病状を改善し、再発を防ぎながら社会復帰を進めることです。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、入院や通院の決定は、地方裁判所の合議体、裁判官と精神保健審判員、が審判で行う。医療機関は決定を行わない。",
+      "say": "4番は、医療機関が入院を決めるとしています。法律に基づく入院や通院を決めるのは、地方裁判所です。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入院によらない医療、通院、の期間中は精神保健観察に付される、という記述が正しい。",
+      "say": "裁判所が入院や通院を決め、通院中は保護観察所が精神保健観察を行います。",
       "transform_codes": [
         "format"
       ],
@@ -188,42 +188,65 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "医療観察制度の対象は，病気を理由に刑の執行停止を受けて刑務所を釈放された者である。",
-      "error_span": "医療観察制度の対象は，病気を理由に刑の執行停止を受けて刑務所を釈放された者である",
+      "judgement_span": "病気を理由に刑の執行停止",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "社会復帰調整官は，地方更生保護委員会に配置される。",
-      "error_span": "社会復帰調整官は，地方更生保護委員会に配置される",
+      "judgement_span": "地方更生保護委員会に配置",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "「医療観察法」の目的は，地域社会において刑罰を執行することにある。",
-      "error_span": "「医療観察法」の目的は，地域社会において刑罰を執行することにある",
+      "judgement_span": "刑罰を執行",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "「医療観察法」に基づく「入院をさせる旨の決定」は医療機関が行う。",
-      "error_span": "「医療観察法」に基づく「入院をさせる旨の決定」は医療機関が行う",
+      "judgement_span": "決定」は医療機関が行う",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "「医療観察法」において，入院によらない医療を行う期間中は，精神保健観察に付することとされている。",
+      "judgement_span": "精神保健観察に付する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "医療観察制度での役割",
+      "rows": [
+        [
+          "地方裁判所",
+          "入院や通院を審判で決める"
+        ],
+        [
+          "保護観察所",
+          "通院期間に精神保健観察を実施"
+        ],
+        [
+          "医療機関など",
+          "継続した治療や地域での生活を支える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "入院や通院を決める段階と、通院を支える段階を分ける"
     }
   ]
 }

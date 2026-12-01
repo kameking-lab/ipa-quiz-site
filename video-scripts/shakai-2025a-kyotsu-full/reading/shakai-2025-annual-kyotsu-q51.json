@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。居住支援法人の担当者。5番。生活困窮者住居確保給付金の担当者。",
+      "say": "正解は1番の居住支援法人の担当者と、5番の住居確保給付金の担当者です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "立ち退きを求められ、転居先の家賃・手続・保証人に困っているシーさんに必要な資源を選ぶ設問。",
+      "say": "1番は、次に住む家を探したり、保証人や手続きについて相談したりできる相手です。5番は、家賃の高騰で転居が難しいシーさんに、所得や資産などの条件を確かめ、費用を支援できるかを相談する相手です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、生活支援体制整備事業は、生活支援コーディネーターや協議体を通じて地域の支え合いを育て、資源を開発する事業である。シーさんの個別の転居・保証人問題に直接対応する担当ではない。",
+      "say": "2番は、地域の支え合いや生活支援の担い手を増やす事業です。シーさんが今困っている住まい探しには、住まいの担当者と連携します。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、消費生活センターは、契約トラブルや悪質商法などの消費者被害を扱う相談機関である。事例には消費者被害の記述がなく、優先して連携する相手ではない。",
+      "say": "3番は、悪質商法や契約トラブルなどを相談する窓口です。事例で困っているのは、次の家を探す手続きと費用です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、日常生活自立支援事業は、判断能力が不十分な人の福祉サービス利用援助や金銭管理を支援する。事例ではシーさんの判断能力の低下は示されておらず、該当しない。",
+      "say": "4番は、判断する力が十分でない人の支払いや福祉サービス利用を支援します。シーさんには文字を書きにくい事情がありますが、判断する力が低下したという情報はありません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入居支援や保証の相談を担う居住支援法人と、離職後の住まいの確保や転居を支える住居確保給付金の担当者が連携先として適切である。",
+      "say": "住まいの相談では、物件探しや契約の手続きと、費用を支える制度の両方を確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,31 +191,31 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "生活支援体制整備事業の担当者",
-      "error_span": "生活支援体制整備事業の担当者",
+      "judgement_span": "生活支援体制整備事業",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "消費生活センターの担当者",
-      "error_span": "消費生活センターの担当者",
+      "judgement_span": "消費生活センター",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "日常生活自立支援事業の担当者",
-      "error_span": "日常生活自立支援事業の担当者",
+      "judgement_span": "日常生活自立支援事業",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "生活困窮者住居確保給付金の担当者",
+      "judgement_span": "生活困窮者住居確保給付金",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -241,6 +241,25 @@
       "literal": "C",
       "meaning": "ラベルまたは略号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "転居に向けた連携先",
+      "rows": [
+        [
+          "物件探し・保証人・手続き",
+          "居住支援法人"
+        ],
+        [
+          "転居にかかる費用",
+          "住居確保給付金の担当窓口で要件を確認"
+        ]
+      ],
+      "progressive": true,
+      "caption": "シーさんの困り事ごとに相談先を選ぶ"
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。過程叙述体。",
+      "say": "正解は3番。面接までの流れとその場でのやり取りを順に書いた過程叙述体です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "事例の記録は、連絡から来室、シーさんの発言、ディーの応答までを時間の流れに沿って詳しく書いている。",
+      "say": "3番は、看護師の連絡、シーさんの来室と発言、ディーさんの対応を、起きた順に書く方法です。実際の発言や様子も書かれているので、面接の流れを追えます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、インターライ方式は、高齢者などのアセスメントに使う標準化された評価方式である。面接の経過を叙述する記録形式ではない。",
+      "say": "1番のインターライ方式は、人の健康や生活の状態を共通の項目で評価する方式です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エスオーエーピーは、主観的情報・客観的情報・アセスメント・計画に分けて書く、問題志向型の記録である。事例の記録はこの4区分になっていない。",
+      "say": "2番のエスオーエーピーは、本人の訴え、客観的な情報、評価、計画の4つに分けて書きます。事例は、出来事が起きた順に続けて書いています。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ディーエーピーは、データ・アセスメント・計画の3項目で構成する記録形式である。事例のように経過を順に叙述するものではない。",
+      "say": "4番のディーエーピーは、データ、評価、計画の3つに分ける記録です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、要約体は、援助の要点を整理して簡潔にまとめる形式である。事例は発言や経過を詳細に書いているので、要約体にはあたらない。",
+      "say": "5番の要約体は、支援の要点を短くまとめます。事例は本人の発言や支援者の反応まで詳細に書いています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この形式は過程叙述体にあたる。",
+      "say": "発言や反応を含め、面接がどう進んだかを時間順に書く記録は過程叙述体です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "インターライ方式",
-      "error_span": "インターライ方式",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -196,7 +196,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ＳＯＡＰ",
-      "error_span": "ＳＯＡＰ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＤＡＰ",
-      "error_span": "ＤＡＰ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "要約体",
-      "error_span": "要約体",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -260,6 +260,29 @@
       "literal": "DAP",
       "meaning": "ラベルまたは略号",
       "reading": "ディーエーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "実習記録に書かれた順序",
+      "rows": [
+        [
+          "看護師から連絡",
+          "治療が必要だが、本人が費用を心配"
+        ],
+        [
+          "10分後に来室",
+          "本人が仕事と治療費への不安を話す"
+        ],
+        [
+          "面接中の対応",
+          "傾聴したうえで労災保険について説明"
+        ]
+      ],
+      "progressive": true,
+      "caption": "連絡から支援者の応答まで、出来事を時間順に追う"
     }
   ]
 }

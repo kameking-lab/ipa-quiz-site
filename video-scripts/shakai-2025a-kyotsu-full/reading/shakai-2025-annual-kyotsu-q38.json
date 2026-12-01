@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。責任能力。",
+      "say": "正解は5番。事件当時のエーさんに責任能力があったかを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "他人にけがをさせた未成年者が損害賠償責任を負うかという不法行為の問題である。民法712条により、加害者に自分の行為の責任を理解できる知能、責任能力、があったかが問われる。",
+      "say": "5番は、エーさんが他人にけがをさせたことについて、自分の行為の責任を理解できたかという問題です。未成年の相手に治療費を請求するときは、事件当時のこの能力が問われます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、行為能力は、単独で確定的に有効な法律行為、契約など、をする能力である。制限行為能力者の行為を取り消せるかという場面で問題になり、殴打による損害賠償、不法行為、の場面で問われる能力ではない。",
+      "say": "1番の行為能力は、1人で有効な契約などを結べる能力です。今回はエーさんがした契約が問題なのではありません。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、事理弁識能力は、後見・保佐・補助の開始要件の判断などで用いられる概念である。過失相殺では被害者側の事理弁識能力が問題になることもあるが、加害者エーさんの賠償責任の有無を決める能力ではない。",
+      "say": "2番の事理弁識能力は、後見などを始めるときに本人が物事の意味を判断できるかを見る概念です。今回は加害者の責任を負う能力を問います。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、意思能力は、法律行為の結果を判断する能力である。これを欠いた法律行為は無効となる、民法3条の2。殴打は法律行為ではないため、事例で問われる能力ではない。",
+      "say": "3番の意思能力は、契約などの法律行為の結果を理解する能力です。けがをさせた行為は、契約などの法律行為に当たりません。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、権利能力は、権利義務の主体となれる資格であり、人は出生により取得する、民法3条。15歳のエーさんには当然備わっており、事件当時に備わっていたかが争われるものではない。",
+      "say": "4番の権利能力は、権利や義務を持てる資格です。人は生まれたときに持つので、事件の日に新たに得るものではありません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "契約など法律行為に関わる各種能力と区別する。",
+      "say": "未成年者が他人に損害を与えた場合は、その時点で自分の行為の責任を理解できたかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "行為能力",
-      "error_span": "行為能力",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -200,7 +200,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "事理弁識能力",
-      "error_span": "事理弁識能力",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -208,7 +208,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "意思能力",
-      "error_span": "意思能力",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -216,7 +216,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "権利能力",
-      "error_span": "権利能力",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -244,6 +244,33 @@
       "literal": "B",
       "meaning": "ラベルまたは略号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "どの能力が問われるか",
+      "rows": [
+        [
+          "責任能力",
+          "自分の行為の責任を理解できる"
+        ],
+        [
+          "行為能力",
+          "1人で有効な法律行為ができる"
+        ],
+        [
+          "意思能力",
+          "法律行為の結果を理解できる"
+        ],
+        [
+          "権利能力",
+          "権利や義務を持つ資格"
+        ]
+      ],
+      "progressive": true,
+      "caption": "治療費の請求では、加害者の責任能力に注目"
     }
   ]
 }

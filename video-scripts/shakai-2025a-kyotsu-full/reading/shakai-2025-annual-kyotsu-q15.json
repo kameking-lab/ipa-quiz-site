@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。人口置換水準は、先進国より発展途上国の方が高い。",
+      "say": "正解は5番。人口を保つのに必要な出生の水準は、子どもの死亡率が高いほど高くなります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "人口統計の基本用語を問う設問。人口置換水準は死亡率の影響を受け、乳幼児死亡率などが高い発展途上国では先進国、おおむね2.1前後、より高くなる。",
+      "say": "5番は、先進国より発展途上国で人口置換水準が高い、という記述です。人口置換水準は、親と子の世代で人口が長期的に保たれる出生率の目安です。子どもが大人になるまでに亡くなる割合が高いほど、次の世代に同じ人数が残るには出生数が多く必要です。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、人口学的方程式は、ある時点の人口に出生数と死亡数の差、自然増減、と転入数と転出数の差、社会増減、を加えて次の時点の人口を求める式であり、移動も含む。",
+      "say": "1番は、人口学的方程式で出生と死亡の数だけを使っています。もとの人口に、出生と死亡の差と、転入と転出の差を加えます。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、合計特殊出生率は、15歳から49歳までの女性の年齢別出生率を合計して算出する。18歳からではない。1人の女性が生涯に産む子どもの平均数に相当する。",
+      "say": "2番は、合計特殊出生率を18歳から数えています。使う女性の年齢は15歳から49歳です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、生産年齢人口は15歳から64歳までの人口を指す。65歳以上は老年人口、15歳未満は年少人口と区分される。69歳までとする定義ではない。",
+      "say": "3番は、生産年齢人口を15歳から69歳としています。統計上の区分は15歳から64歳です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、団塊の世代は第一次ベビーブームの1947年から1949年に生まれた世代を指す。1971年から1974年生まれは第二次ベビーブーム世代で、団塊ジュニア世代と呼ばれる。",
+      "say": "4番は、1971年から1974年生まれを団塊の世代としています。これは団塊ジュニア世代で、団塊の世代は1947年から1949年生まれです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "合計特殊出生率は15、から、49歳、生産年齢人口は15、から、64歳である。",
+      "say": "人口を比べるときは、年齢の区切りと、どの増減を数えているかを確かめます。",
       "transform_codes": [
         "formula"
       ],
@@ -187,39 +187,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "人口学的方程式とは，出生数から死亡数を減じることにより人口を求める計算式である。",
-      "error_span": "人口学的方程式とは，出生数から死亡数を減じることにより人口を求める計算式である",
+      "judgement_span": "出生数から死亡数を減じる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "合計特殊出生率は，18歳から49歳までの女性の年齢別出生率を足し上げて算出する。",
-      "error_span": "合計特殊出生率は，18歳から49歳までの女性の年齢別出生率を足し上げて算出する",
+      "judgement_span": "18歳から49歳まで",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "生産年齢人口は，ある年の15歳から69歳までの者の総数である。",
-      "error_span": "生産年齢人口は，ある年の15歳から69歳までの者の総数である",
+      "judgement_span": "15歳から69歳まで",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "団塊の世代とは，1971年から1974年生まれの人々である。",
-      "error_span": "団塊の世代とは，1971年から1974年生まれの人々である",
+      "judgement_span": "1971年から1974年生まれ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "人口置換水準は，先進国より発展途上国の方が高い。",
+      "judgement_span": "先進国より発展途上国の方が高い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -230,6 +230,38 @@
       "literal": "〜",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "人口統計で使う範囲",
+      "rows": [
+        [
+          "人口の増減",
+          "出生・死亡と転入・転出"
+        ],
+        [
+          "合計特殊出生率",
+          "15〜49歳の年齢別出生率の合計"
+        ],
+        [
+          "生産年齢人口",
+          "15〜64歳の人口"
+        ],
+        [
+          "団塊の世代",
+          "1947〜1949年に生まれた人"
+        ]
+      ],
+      "progressive": true,
+      "caption": "何を数える指標かを見分ける"
     }
   ]
 }

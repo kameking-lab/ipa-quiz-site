@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。罰金の金額は、1万円以上とされる。",
+      "say": "正解は4番。刑法では、罰金は原則として1万円以上です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2025年6月施行の改正刑法、懲役・禁錮を拘禁刑に一本化、を前提に、刑罰の種類・期間・金額を条文どおりに判断する。",
+      "say": "4番は、刑罰として裁判所から科される金額の原則です。法律上の理由で減額する場合は、1万円を下回ることもあります。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、付加刑は没収のみである、刑法9条。罰金と科料は主刑であり、付加刑ではない。",
+      "say": "1番は、罰金、科料、没収を付加刑としています。罰金と科料は主刑で、ほかの刑に付け加える付加刑は没収です。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、有期拘禁刑の期間は1月以上20年以下である、刑法12条。下限は1年ではない。",
+      "say": "2番は、期間のある拘禁刑の下限を1年としています。刑法が定める下限は1か月で、上限は20年です。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、改正刑法では、拘禁刑は刑事施設に拘置し、改善更生を図るために必要な作業を行わせたり、必要な指導を行ったりすることが、できる、とされる。作業は一律の義務ではない。",
+      "say": "3番は、拘禁刑では決まった作業を必ず行わせると読めます。改善や更生のために必要な作業を行わせたり、指導をしたりできます。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、罰金を完納できない者は労役場に留置される、刑法18条。協力雇用主の下で働く義務を負わせる制度はない。",
+      "say": "5番は、罰金を払い切れない人が協力雇用主のもとで働くとしています。この場合に法律で定められているのは、労役場に留め置く手続きです。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "罰金は1万円以上とする規定、刑法15条、が正しい。",
+      "say": "罰金は原則1万円以上です。拘禁刑の下限や、必要に応じて行う作業の規定も区別します。",
       "transform_codes": [
         "format"
       ],
@@ -193,31 +193,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "付加刑として罰金，科料及び没収の3種が定められている。",
-      "error_span": "付加刑として罰金，科料及び没収の3種が定められている",
+      "judgement_span": "付加刑として罰金，科料及び没収の3種",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "有期拘禁刑は，1年以上20年以下の期間と定められている。",
-      "error_span": "有期拘禁刑は，1年以上20年以下の期間と定められている",
+      "judgement_span": "1年以上20年以下",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "拘禁刑は，刑事施設に拘置して所定の作業を行わせると定められている。",
-      "error_span": "拘禁刑は，刑事施設に拘置して所定の作業を行わせると定められている",
+      "judgement_span": "所定の作業を行わせる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "罰金の金額は，1万円以上とされる。",
+      "judgement_span": "1万円以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -225,10 +225,37 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "罰金を完納することができない者は，所定の期間，協力雇用主の下での労働を義務づけられる。",
-      "error_span": "罰金を完納することができない者は，所定の期間，協力雇用主の下での労働を義務づけられる",
+      "judgement_span": "協力雇用主の下での労働",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "刑法が定める刑罰",
+      "rows": [
+        [
+          "罰金",
+          "原則1万円以上"
+        ],
+        [
+          "有期拘禁刑",
+          "1か月以上20年以下"
+        ],
+        [
+          "拘禁刑の処遇",
+          "改善や更生に必要な作業や指導ができる"
+        ],
+        [
+          "付加刑",
+          "没収"
+        ]
+      ],
+      "progressive": true,
+      "caption": "原則の金額や期間と、刑の内容を分ける"
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビービーエス会は、青年のボランティア団体である。5番。地域生活定着支援センターは、地域生活定着促進事業に基づき、すべての都道府県に設置されている。",
+      "say": "正解は2番の青年ボランティア団体であるビービーエス会と、5番の全都道府県にある地域生活定着支援センターです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "更生保護の担い手の法的位置づけを問う。",
+      "say": "2番のビービーエス会では、若いボランティアが兄や姉のように少年と関わり、立ち直りを支えます。5番の地域生活定着支援センターは、全都道府県に設置され、高齢や障害のある人が矯正施設を出たあとの生活を支援します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、保護司は、法務大臣から委嘱される非常勤の国家公務員である、保護司法。給与は支給されず、実費弁償のみである。",
+      "say": "1番は、保護司を非常勤の地方公務員としています。法務大臣が委嘱する、非常勤の国家公務員です。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、更生保護女性会は、女性のボランティア団体である。ただし対象は性別を問わず、犯罪をした人や非行少年の立ち直り支援と犯罪予防活動を行う。",
+      "say": "3番は、更生保護女性会の支援から男性や男子少年を外しています。活動するボランティアは女性で、支援する相手の性別は問いません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、協力雇用主は、犯罪歴などを理由に雇用が難しい人を雇用する意思をもって登録する事業主である。登録の時点で実際に雇用している必要はない。",
+      "say": "4番は、協力雇用主になるには今すでに対象者を雇っている必要があるとしています。実際の雇用前でも、雇用を通じて立ち直りを支援する意思があれば登録できます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビービーエス会は青年ボランティア団体であり、地域生活定着支援センターは全都道府県に設置されているので、この2つが適切である。",
+      "say": "更生保護には、少年と関わるボランティア、働く場を提供する事業主、地域生活の相談機関などが関わります。",
       "transform_codes": [
         "label"
       ],
@@ -181,41 +181,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "保護司は，非常勤の地方公務員である。",
-      "error_span": "保護司は，非常勤の地方公務員である",
+      "judgement_span": "非常勤の地方公務員",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ＢＢＳ会は，青年のボランティア団体である。",
+      "judgement_span": "青年のボランティア団体",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "更生保護女性会の活動は，犯罪をした男性や非行のある男子少年は対象としない。",
-      "error_span": "更生保護女性会の活動は，犯罪をした男性や非行のある男子少年は対象としない",
+      "judgement_span": "男子少年は対象としない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "協力雇用主になるには，現に保護観察対象者を雇用していなければならない。",
-      "error_span": "協力雇用主になるには，現に保護観察対象者を雇用していなければならない",
+      "judgement_span": "現に保護観察対象者を雇用",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "地域生活定着支援センターは，地域生活定着促進事業に基づき，すべての都道府県に設置されている。",
+      "judgement_span": "すべての都道府県に設置",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -224,6 +224,33 @@
       "literal": "BBS",
       "meaning": "ラベルまたは略号",
       "reading": "ビービーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "更生保護を支える人と機関",
+      "rows": [
+        [
+          "BBS会",
+          "青年ボランティアが少年の立ち直りを支援"
+        ],
+        [
+          "地域生活定着支援センター",
+          "全都道府県に設置され、福祉につなぐ"
+        ],
+        [
+          "保護司",
+          "非常勤の国家公務員"
+        ],
+        [
+          "協力雇用主",
+          "雇用を通じて立ち直りを支援"
+        ]
+      ],
+      "progressive": true,
+      "caption": "誰に、どんな方法で関わるかを確認"
     }
   ]
 }

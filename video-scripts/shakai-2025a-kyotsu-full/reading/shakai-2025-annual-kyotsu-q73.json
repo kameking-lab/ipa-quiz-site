@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーさんに、ホテルで花を生けていた時のことを聞かせてください、と問いかける。",
+      "say": "正解は4番。ホテルで花を生けていたときのことを聞かせてください、と尋ねます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "生け花の師範だった経歴と自ら語り始めた意欲はエーさんのストレングスである。",
+      "say": "4番は、エーさんが自分から話した生け花の経験に関心を向けています。何を楽しみ、何を工夫してきたかを聞くことで、本人の力や、施設でも取り組めることが見えてきます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、職員だけで花を飾ると、エーさんの提案の形だけを取り入れることになる。エーさん自身の経験や力を発揮する機会を奪う。",
+      "say": "1番は、職員だけで花を飾る方法です。エーさんの提案は形になりますが、本人の知識や経験を活かす機会が生まれにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、長男を亡くした悲しみは、表出を支えるべき感情である。意図的に話題を変えると悲嘆の表出を妨げ、受容の原則にも反する。",
+      "say": "2番は、亡くなった長男の話題を意図して変える方法です。本人が話したいときは、悲しみにも耳を傾けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エーさんが示した生け花への関心から離れた活動を勧めても、本人の意欲やストレングスを活かせない。",
+      "say": "3番は、別の余暇活動を勧める方法です。まずは、エーさん自身が話した生け花への関心を受け止めます。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、手間や時間がかかることを強調すると、エーさんの提案を否定的に受け止めたことになり、意欲を削ぐおそれがある。",
+      "say": "5番は、花を飾る手間が大きいと伝える応答です。実施の条件を話し合う前に、本人の提案や経験を詳しく聞きます。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "その語りを受け止めて引き出し、回想を支持する関わりが最も適切である。",
+      "say": "本人が話し始めた経験を聞くと、その人の得意なことや、大切にしてきたことが分かります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,40 +189,40 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "「それでは，職員で花を飾るようにしましょう」と答える。",
-      "error_span": "「それでは，職員で花を飾るようにしましょう」と答える",
+      "judgement_span": "職員で花を飾る",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "長男の話を始めたときには，悲しみに暮れないように意図的に別の話題に変える。",
-      "error_span": "長男の話を始めたときには，悲しみに暮れないように意図的に別の話題に変える",
+      "judgement_span": "意図的に別の話題に変える",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "施設内の別の余暇活動に誘い，楽しみを見つけられるよう励ます。",
-      "error_span": "施設内の別の余暇活動に誘い，楽しみを見つけられるよう励ます",
+      "judgement_span": "別の余暇活動に誘い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "Ａさんに「ホテルで花を生けていた時のことを聞かせてください」と問いかける。",
+      "judgement_span": "ホテルで花を生けていた時のことを聞かせてください",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "「入口をいつも生け花で飾るのは手間や時間がかかるので，どうしましょう」と尋ねる。",
-      "error_span": "「入口をいつも生け花で飾るのは手間や時間がかかるので，どうしましょう」と尋ねる",
+      "judgement_span": "手間や時間がかかる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -243,5 +243,6 @@
       "meaning": "ラベルまたは略号",
       "reading": "エー"
     }
-  ]
+  ],
+  "visuals": []
 }

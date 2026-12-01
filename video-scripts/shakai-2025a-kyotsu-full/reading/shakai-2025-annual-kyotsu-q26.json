@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。総組合員の5分の4以上の数の組合員は、組合の行う事業に従事しなければならない。",
+      "say": "正解は3番。組合員の5分の4以上が、その組合の事業に従事します。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "労働者協同組合法、2022年施行は、組合員が出資し、意見を反映し、自ら事業に従事するという3原則で成り立つ組合を定めている。",
+      "say": "3番は、組合員が出資して意見を出し、自分たちで仕事をするという考えに沿ったルールです。たとえば組合員が10人なら、少なくとも8人が事業に従事します。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、労働者協同組合は、労働者派遣事業以外であれば多様な事業を行えるが、労働者派遣事業は法律で明文により禁止されている。",
+      "say": "1番は、労働者をほかの事業所に派遣できるとしています。法律は労働者派遣事業を認めていません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、議決権と選挙権は、出資口数にかかわらず組合員1人につき1個である。出資額に応じた議決権は株式会社の考え方であり、組合の民主的運営の原則に反する。",
+      "say": "2番は、出資額が大きいほど議決権が増えるとしています。出資額に関係なく、議決権は1人に1つです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、労働者協同組合は準則主義をとり、行政庁の許認可なしに、主たる事務所の所在地で設立の登記をすることによって成立する。",
+      "say": "4番は、設立に都道府県の許認可が必要だとしています。決められた手続きを踏み、主な事務所の所在地で登記すれば成立します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、組合は、事業に従事する組合員と労働契約を締結しなければならない。組合員は労働者として労働関係法令の保護を受けるので、労働契約の締結が免除されることはない。",
+      "say": "5番は、労働契約を結ばなくてよいとしています。原則として、事業に従事する組合員とは労働契約を結びます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "総組合員の5分の4以上が組合の事業に従事しなければならないという従事要件が正答の要点である。",
+      "say": "労働者協同組合では、出資と意見の反映に加え、組合員の5分の4以上が事業に従事します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,23 +183,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "地域における多様な労働需要に応じるための労働者派遣事業が実施できる。",
-      "error_span": "地域における多様な労働需要に応じるための労働者派遣事業が実施できる",
+      "judgement_span": "労働者派遣事業が実施できる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "議決権は出資額に応じて付与される。",
-      "error_span": "議決権は出資額に応じて付与される",
+      "judgement_span": "出資額に応じて付与",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "総組合員の5分の4以上の数の組合員は，組合の行う事業に従事しなければならない。",
+      "judgement_span": "5分の4以上の数の組合員",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -207,18 +207,55 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "設立には主たる所在地の都道府県による許認可が必要である。",
-      "error_span": "設立には主たる所在地の都道府県による許認可が必要である",
+      "judgement_span": "都道府県による許認可",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "組合と組合員との間の労働契約の締結は免除される。",
-      "error_span": "組合と組合員との間の労働契約の締結は免除される",
+      "judgement_span": "労働契約の締結は免除",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "組合員が仕事と意思決定に参加",
+      "rows": [
+        [
+          "事業への従事",
+          "組合員の4/5以上"
+        ],
+        [
+          "議決権",
+          "組合員1人に1つ"
+        ],
+        [
+          "設立",
+          "主な事務所の所在地で登記"
+        ],
+        [
+          "労働契約",
+          "仕事に従事する組合員と原則締結"
+        ]
+      ],
+      "progressive": true,
+      "caption": "出資額に関係なく意見を反映する",
+      "pinned_numbers": [
+        [
+          "例の組合員数",
+          "10人"
+        ],
+        [
+          "最低限働く人数",
+          "8人"
+        ]
+      ]
     }
   ]
 }

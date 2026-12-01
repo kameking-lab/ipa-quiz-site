@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。公的統計を国民にとって合理的な意思決定を行うための基盤となる重要な情報として位置づけている。3番。国勢調査の報告の求めであると人を誤認させるような説明をして、個人又は団体から情報を取得した者に対しては、罰則が適用される。",
+      "say": "正解は1番の公的統計を意思決定に役立つ情報とする規定と、3番の国勢調査を装った情報取得への罰則です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "統計法の目的規定と保護・罰則規定を問う設問である。",
+      "say": "1番は、国民が根拠をもって判断するための重要な情報として、公的統計を位置づけています。3番は、その信頼を守るため、国勢調査を装って個人や団体の情報を得た人に罰則を設けています。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、統計法は調査票情報の二次利用を禁じていない。所定の手続きのもとで、行政機関による利用、研究者への提供、委託による統計の作成、匿名データの作成・提供などを認めている。",
+      "say": "2番は、調査票の情報を別の目的で使うことをすべて禁じるとしています。条件や手続きを守れば、研究などに使える制度があります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、厚生労働省所管の基幹統計には人口動態統計・国民生活基礎統計・患者統計などがある。介護サービス施設・事業所調査は基幹統計ではなく、一般統計調査に位置づけられる。",
+      "say": "4番は、介護サービス施設・事業所調査が基幹統計に入るとしています。この調査は一般統計調査です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、統計委員会は国、総務省、に置かれる審議機関で、基本計画や基幹統計の指定などについて調査審議する。都道府県に設置する規定はない。",
+      "say": "5番は、都道府県ごとに統計委員会があるとしています。統計委員会は国の総務省に置かれます。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公的統計を国民の合理的な意思決定の基盤となる重要な情報と位置づけている点、1、と、基幹統計調査を装って情報を取得する行為に罰則がある点、3、が正しい。",
+      "say": "統計法は、公的統計を国民の判断に役立て、調査を装った情報取得を罰することで信頼を守ります。",
       "transform_codes": [
         "format"
       ],
@@ -181,42 +181,43 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "公的統計を国民にとって合理的な意思決定を行うための基盤となる重要な情報として位置づけている。",
+      "judgement_span": "合理的な意思決定を行うための基盤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "調査票情報の二次利用が禁じられている。",
-      "error_span": "調査票情報の二次利用が禁じられている",
+      "judgement_span": "調査票情報の二次利用が禁じられている",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "国勢調査の報告の求めであると人を誤認させるような説明をして，個人又は団体から情報を取得した者に対しては，罰則が適用される。",
+      "judgement_span": "人を誤認させるような説明",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "厚生労働省が実施する介護サービス施設・事業所調査は，基幹統計に含まれる。",
-      "error_span": "厚生労働省が実施する介護サービス施設・事業所調査は，基幹統計に含まれる",
+      "judgement_span": "介護サービス施設・事業所調査は，基幹統計",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "都道府県に統計委員会を設置する。",
-      "error_span": "都道府県に統計委員会を設置する",
+      "judgement_span": "都道府県に統計委員会",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
-  ]
+  ],
+  "visuals": []
 }

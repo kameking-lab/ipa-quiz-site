@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。雇用保険が適用される被保険者の年齢には、上限が設けられていない。",
+      "say": "正解は4番。雇用保険の被保険者に年齢の上限はありません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "労災保険と雇用保険の適用範囲を問う設問。2017年1月から65歳以上の者も高年齢被保険者として雇用保険の適用対象となり、被保険者の年齢に上限はなくなった。",
+      "say": "4番は、65歳以上で仕事に就く人も、条件を満たせば雇用保険に入ることができるという意味です。2017年から、65歳以上で新たに雇われた人にも適用が広がりました。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、労災保険は、雇用形態や学生かどうかを問わず、適用事業で使用されるすべての労働者に適用される。昼間学生が原則として適用除外となるのは雇用保険であり、労災保険ではない。",
+      "say": "1番は、昼間に学校へ通う学生には労災保険が適用されないとしています。仕事中の災害を補償する労災保険は、学生アルバイトにも適用されます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、派遣労働者の労災保険は、労働契約を結んで賃金を支払う派遣元事業主の事業が適用事業となる。派遣先ではない。",
+      "say": "2番は、派遣されて働く人の労災保険を派遣先が扱うとしています。適用事業となるのは、労働契約を結んでいる派遣元です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、事業主が保険料を滞納していても、被災した労働者への労災保険給付は通常どおり行われる。ただし、督促状で指定した期限を過ぎた滞納期間中に起きた事故については、政府が給付に要した費用の一部を事業主から徴収することがある。",
+      "say": "3番は、雇い主が保険料を払わない間は労災給付を受けられないとしています。未払いがあっても、被災した労働者に給付は行われます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、雇用保険の被保険者は、適用事業に雇用される労働者である。雇われていない個人事業主は被保険者にならない。",
+      "say": "5番は、従業員を雇わない個人事業主も雇用保険に入るとしています。雇用保険の対象は、事業所に雇われて働く人です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この点が正答の要点である。",
+      "say": "雇用保険は65歳以上にも適用され、労災保険は雇われて働く学生にも適用されます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,31 +181,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "労働者のうち昼間学生には，労働者災害補償保険が適用されない。",
-      "error_span": "労働者のうち昼間学生には，労働者災害補償保険が適用されない",
+      "judgement_span": "昼間学生には，労働者災害補償保険が適用されない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "派遣労働者については，派遣先が労働者災害補償保険の適用事業となる。",
-      "error_span": "派遣労働者については，派遣先が労働者災害補償保険の適用事業となる",
+      "judgement_span": "派遣先",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "事業主が労災保険料を滞納する間は，労働者災害補償保険の給付は行われない。",
-      "error_span": "事業主が労災保険料を滞納する間は，労働者災害補償保険の給付は行われない",
+      "judgement_span": "給付は行われない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "雇用保険が適用される被保険者の年齢には，上限が設けられていない。",
+      "judgement_span": "年齢には，上限が設けられていない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -213,10 +213,37 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "従業員を使用しない個人事業主は，雇用保険の被保険者となる。",
-      "error_span": "従業員を使用しない個人事業主は，雇用保険の被保険者となる",
+      "judgement_span": "個人事業主は，雇用保険の被保険者",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "雇用保険と労災保険の適用",
+      "rows": [
+        [
+          "雇用保険・年齢",
+          "65歳以上も条件を満たせば対象"
+        ],
+        [
+          "労災保険・学生",
+          "学生のアルバイトも対象"
+        ],
+        [
+          "労災保険・派遣",
+          "派遣元が適用事業"
+        ],
+        [
+          "労災保険・保険料の滞納",
+          "被災した労働者には給付"
+        ]
+      ],
+      "progressive": true,
+      "caption": "同じ働き方でも保険によって扱いが異なる"
     }
   ]
 }

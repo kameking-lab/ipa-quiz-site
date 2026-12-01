@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。信用失墜行為の禁止。3番。秘密保持義務。",
+      "say": "正解は2番の信用失墜行為の禁止と、3番の秘密保持義務です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "社会福祉士の義務規定のうち、登録の取消しや名称使用停止という行政処分の対象、32条2項、になるのは、信用失墜行為の禁止、45条、と秘密保持義務、46条、の違反である。",
+      "say": "2番は、社会福祉士としての信用を傷つける行為を禁止する義務です。3番は、仕事で知った秘密を正当な理由なく漏らしてはいけないという義務です。違反すると、登録の取り消しや名称の使用停止の対象になります。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誠実義務、44条の2は、利用者の尊厳を保持し、自立した日常生活を支援する立場で誠実に業務を行う義務である。違反に対する行政処分の規定はない。",
+      "say": "1番の誠実義務は、利用者の尊厳を守り、誠実に仕事をする義務です。違反への行政処分はこの法律に定められていません。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、連携、47条は、福祉サービス関係者などと連携を保つよう求める規定である。違反に対する行政処分の規定はない。",
+      "say": "4番の連携は、福祉や医療などの関係者と協力する規定です。その違反は、登録取り消しや名称使用停止の規定の対象外です。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、資質向上の責務、47条の2は、知識や技能の向上に努める努力義務である。行政処分の対象ではない。",
+      "say": "5番の資質向上は、知識や技術を高めるよう努める責務です。資質向上に関する行政処分の規定はありません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "社会福祉士の義務規定のうち、登録の取消しや名称使用停止という行政処分の対象、32条2項、になるのは、信用失墜行為の禁止、45条、と秘密保持義務、46条、の違反である。",
+      "say": "信用を傷つける行為と秘密を漏らす行為は、社会福祉士の登録や名称の使用に関わる処分につながります。",
       "transform_codes": [
         "format"
       ],
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "誠実義務",
-      "error_span": "誠実義務",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "連携",
-      "error_span": "連携",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
@@ -220,9 +220,28 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "資質向上の責務",
-      "error_span": "資質向上の責務",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "社会福祉士の行政処分の対象",
+      "rows": [
+        [
+          "法45条",
+          "信用失墜行為の禁止"
+        ],
+        [
+          "法46条",
+          "秘密保持義務"
+        ]
+      ],
+      "progressive": true,
+      "caption": "違反すると、登録取消しや名称使用停止の対象になる"
     }
   ]
 }

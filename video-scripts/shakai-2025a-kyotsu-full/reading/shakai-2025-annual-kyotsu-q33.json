@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ビーさんの介護保険料は、健康保険の保険料と一体的に徴収されている。",
+      "say": "正解は3番。50歳のビーさんの介護保険料は、健康保険料とまとめて徴収されます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "事例の家族について、年齢と就労状況から年金・医療・介護の被保険者区分を判断する設問。ビーさん、50歳の会社員、は介護保険の第2号被保険者であり、介護保険料は健康保険料と一体的に徴収される。",
+      "say": "3番は、会社の健康保険に入っている50歳のビーさんの話です。40歳から64歳までで医療保険に入っている人は介護保険の第2号被保険者です。ビーさんの介護保険料は、健康保険料とまとめて給与から引かれます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、学生納付特例制度の所得審査は、学生本人の前年所得だけで行われ、親などの世帯主の所得は問われない。エーさんが利用できるかどうかにビーさんの年収は関係しない。",
+      "say": "1番は、親の年収でエーさんの学生納付特例が決まるとしています。審査で見るのは、学生本人の前年の所得です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、厚生年金保険の被保険者であるビーさんは、国民年金の第2号被保険者である。納めるのは厚生年金保険料だけで、基礎年金の分は制度間の拠出金で賄われる。国民年金保険料を別に納める必要はない。",
+      "say": "2番は、ビーさんが国民年金と厚生年金を別々に納めるとしています。ビーさんは厚生年金保険料を納め、国民年金の保険料を別に払う必要はありません。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、シーさんは52歳で介護保険の第2号被保険者である。ビーさんの健康保険の被扶養者である場合、介護保険料は健康保険の保険者が被保険者全体の保険料で納付金として負担するため、シーさん個人が納める必要はない。",
+      "say": "4番は、52歳のシーさんが介護保険料を自分で納めるとしています。事例ではビーさんの健康保険の扶養に入っているので、個人で納める必要はありません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、シーさんは無職でビーさんに生計を維持され、申告書を提出していることから、ビーさんの健康保険の被扶養者と考えられる。したがって国民健康保険には加入せず、保険料、税、も納めない。",
+      "say": "5番は、シーさんが国民健康保険料を納めるとしています。事例ではビーさんの健康保険の扶養に入っているため、国民健康保険に加入する必要はありません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この点が正答である。",
+      "say": "年齢で介護保険の区分を確かめ、勤め先の保険に本人として入るか、家族の扶養に入るかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,23 +191,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ｂさんの年収によっては，Ａさんは国民年金保険料の学生納付特例制度を利用できない。",
-      "error_span": "Ｂさんの年収によっては，Ａさんは国民年金保険料の学生納付特例制度を利用できない",
+      "judgement_span": "Ｂさんの年収によっては",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ｂさんは，国民年金保険料と厚生年金保険料の両方を納付する必要がある。",
-      "error_span": "Ｂさんは，国民年金保険料と厚生年金保険料の両方を納付する必要がある",
+      "judgement_span": "両方を納付する必要",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "Ｂさんの介護保険料は，健康保険の保険料と一体的に徴収されている。",
+      "judgement_span": "健康保険の保険料と一体的に徴収",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -215,16 +215,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ｃさんは，自ら介護保険料を納付する必要がある。",
-      "error_span": "Ｃさんは，自ら介護保険料を納付する必要がある",
+      "judgement_span": "自ら介護保険料を納付",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ｃさんは，国民健康保険の保険料（税）を納付する必要がある。",
-      "error_span": "Ｃさんは，国民健康保険の保険料（税）を納付する必要がある",
+      "judgement_span": "国民健康保険の保険料（税）を納付",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -249,6 +249,29 @@
       "literal": "C",
       "meaning": "ラベルまたは略号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "家族3人と保険料",
+      "rows": [
+        [
+          "Aさん・21歳の学生",
+          "学生納付特例は本人の所得で審査"
+        ],
+        [
+          "Bさん・50歳の会社員",
+          "健康保険料と介護保険料をまとめて徴収"
+        ],
+        [
+          "Cさん・52歳の被扶養者",
+          "介護保険料を個人では納めない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "年齢、働き方、扶養の状況を順に確認"
     }
   ]
 }

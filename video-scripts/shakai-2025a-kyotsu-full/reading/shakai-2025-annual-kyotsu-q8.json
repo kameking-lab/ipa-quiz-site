@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ちょっと嫌いな人だという第一印象をもった相手について、いやな行動ばかりが目について、ますます嫌いになってしまった。",
+      "say": "正解は4番。最初の印象を裏づける行動ばかり目に付くのが、確証バイアスです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "確証バイアスとは、自分の既存の仮説や信念を支持する情報ばかりを集め・重視し、反証する情報を軽視する傾向である。",
+      "say": "4番は、第一印象で相手が苦手だと思い、その印象に合う行動ばかり見ている例です。確証バイアスでは、最初の考えを支える情報に注目しやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、行動の原因を状況要因ではなく本人の性格など内的要因に過度に帰属する傾向であり、基本的な帰属の誤り、対応バイアス、の例である。確証バイアスではない。",
+      "say": "1番は、集団活動を拒んだ理由を、その人の性格だけで説明しています。状況より本人の性格に原因を求めがちな例です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、自分は大丈夫だと根拠なく楽観視する傾向であり、楽観主義バイアスや正常性バイアスに当たる。既存の信念に合う情報を選択的に集める確証バイアスとは異なる。",
+      "say": "2番は、自分は感染しないだろうと思い込む例です。自分には悪いことが起きにくいと見る、楽観の偏りです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、結果を知った後で、最初からわかっていた、と感じる傾向は後知恵バイアスである。事前の信念に沿う情報を選んで集める確証バイアスとは区別される。",
+      "say": "3番は、転倒が起きた後で、起こると前から分かっていたと思う例です。結果を知った後の後知恵です。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、自分の意見や行動を多くの人も共有していると過大に見積もる傾向は、フォールス・コンセンサス効果、偽の合意効果、である。確証バイアスではない。",
+      "say": "5番は、多くの人が自分に賛成していると思った例です。自分と同じ考えの人を多く見積もる偏りです。",
       "transform_codes": [
         "format"
       ],
@@ -178,7 +178,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "第一印象で嫌いと思った相手のいやな行動ばかりが目につく選択肢4が該当する。",
+      "say": "確証バイアスの例では、先に考えがあり、その考えに合う情報が後から選ばれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,31 +187,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "利用者が集団活動を拒否する理由として，活動の魅力が低いことではなく，その利用者が集団活動を嫌いな人であるからと考えた。",
-      "error_span": "利用者が集団活動を拒否する理由として，活動の魅力が低いことではなく，その利用者が集団活動を嫌いな人であるからと考えた",
+      "judgement_span": "集団活動を嫌いな人",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "感染症対策を特にしなくても，自分は感染しないだろうと楽観視してしまった。",
-      "error_span": "感染症対策を特にしなくても，自分は感染しないだろうと楽観視してしまった",
+      "judgement_span": "自分は感染しないだろう",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "利用者の転倒事故が起きた後に，前から事故が起きそうだったとわかっていたと発言する人が何人か現れた。",
-      "error_span": "利用者の転倒事故が起きた後に，前から事故が起きそうだったとわかっていたと発言する人が何人か現れた",
+      "judgement_span": "前から事故が起きそうだった",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ちょっと嫌いな人だという第一印象をもった相手について，いやな行動ばかりが目について，ますます嫌いになってしまった。",
+      "judgement_span": "いやな行動ばかりが目について",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -219,10 +219,33 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "自分の主張は多数派だと考えていたが，実際にアンケート調査をしたら賛成する人は少数であり，意外だった。",
-      "error_span": "自分の主張は多数派だと考えていたが，実際にアンケート調査をしたら賛成する人は少数であり，意外だった",
+      "judgement_span": "自分の主張は多数派",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "第一印象が強まるとき",
+      "rows": [
+        [
+          "最初の印象",
+          "相手が苦手だと思う"
+        ],
+        [
+          "注目する行動",
+          "嫌な行動ばかり目に付く"
+        ],
+        [
+          "結果",
+          "最初の印象がさらに強まる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "最初の思い込みに合う情報に注目"
     }
   ]
 }

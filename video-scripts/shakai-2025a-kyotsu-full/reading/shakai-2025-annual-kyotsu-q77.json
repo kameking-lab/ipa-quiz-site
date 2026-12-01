@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。個人と環境が相互に影響し合うことで、バランスのとれた支援関係を築く継続的なプロセスである。5番。個人はニーズに合わせるために環境を変え、自らもその変化に適合させる。",
+      "say": "正解は3番の人と環境が影響し合う過程と、5番の環境を変えた人自身もその変化に合わせるという説明です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ライフモデルの、適応は、人と環境が相互に影響し合う、動的で継続的な交互作用のプロセスである。",
+      "say": "3番は、人と環境の関係が時間とともに変わり、互いに影響し合う考えです。5番は、たとえば仕事の負担に合わせて職場のルールを調整し、本人も新しいルールに合わせて働き方を変えるような過程を示します。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、環境を変えて個人に合わせるという、一方向の説明にとどまる。ライフモデルは、人と環境の双方が変化し合う相互作用として適応を捉える。",
+      "say": "1番は、環境を個人に合わせる変更だけを述べています。ライフモデルでは、環境の変化を受けて人の側も変わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、能力と環境条件が拮抗して均衡を保つという説明は、静的な均衡状態を示すものである。適応を継続的なプロセスとみる考え方と合わない。",
+      "say": "2番は、人の力と環境の条件が張り合って均衡する状態を述べています。適応は、関係を調整し続ける過程です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、個人の能力発揮だけで適応が確保されるという説明は、個人側に偏っている。環境との交互作用という視点が欠けている。",
+      "say": "4番は、本人が力を発揮すれば適応が保たれるとしています。人の力に加え、周りの環境がどう応じるかも考えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "人は環境を変えるとともに、自らもその変化に適合させていく。",
+      "say": "ライフモデルの適応では、人が環境に働きかけ、変わった環境がまた人に影響します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,23 +179,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "環境を変えることにより，個人の特性やニーズに合致する。",
-      "error_span": "環境を変えることにより，個人の特性やニーズに合致する",
+      "judgement_span": "環境を変えることにより，個人の特性やニーズに合致",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "個人の能力と環境条件が拮抗｛きっこう｝することによって，均衡が保たれる。",
-      "error_span": "個人の能力と環境条件が拮抗｛きっこう｝することによって，均衡が保たれる",
+      "judgement_span": "個人の能力と環境条件が拮抗",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "個人と環境が相互に影響し合うことで，バランスのとれた支援関係を築く継続的なプロセスである。",
+      "judgement_span": "個人と環境が相互に影響し合う",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -203,15 +203,15 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "人々と環境との関係の中で，個人が能力を発揮することによって適応が確保される。",
-      "error_span": "人々と環境との関係の中で，個人が能力を発揮することによって適応が確保される",
+      "judgement_span": "個人が能力を発揮することによって",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "個人はニーズに合わせるために環境を変え，自らもその変化に適合させる。",
+      "judgement_span": "自らもその変化に適合させる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -227,6 +227,29 @@
       "literal": "A",
       "meaning": "ラベルまたは略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "人と環境が影響し合う例",
+      "rows": [
+        [
+          "本人のニーズ",
+          "今の仕事の負担を減らしたい"
+        ],
+        [
+          "環境の変化",
+          "職場で仕事の分担を調整する"
+        ],
+        [
+          "本人の変化",
+          "新しい分担に合わせて働き方を変える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "環境が変わったあと、本人も働き方を調整する"
     }
   ]
 }

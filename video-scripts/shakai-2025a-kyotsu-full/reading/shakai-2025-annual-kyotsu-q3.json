@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エリスロポエチンは赤血球数を増加させる。",
+      "say": "正解は5番。エリスロポエチンは赤血球が作られるのを促します。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "主要ホルモンの生理作用を問う設問。",
+      "say": "5番のエリスロポエチンは、酸素を運ぶ赤血球を増やすという記述です。主に腎臓から出て、骨の中で血液を作る骨髄に働きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、インスリンは膵臓ランゲルハンス島のベータ細胞から分泌され、細胞へのブドウ糖取り込みを促して血糖値を下げる唯一のホルモンである。血糖値を上げるのはグルカゴンなどである。",
+      "say": "1番は、インスリンが血糖値を上げるという記述です。インスリンによって糖が細胞に取り込まれ、血液中の糖は減ります。",
       "transform_codes": [
         "formula"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アドレナリンは副腎髄質から分泌され、交感神経系と同様に心拍数や心収縮力を増加させ、血圧や血糖値を上昇させる。心拍数を下げる作用ではない。",
+      "say": "2番は、アドレナリンが心拍数を下げるとしています。緊張時などに分泌され、心臓を速く打たせる方向に働きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、アルドステロンは副腎皮質から分泌される鉱質コルチコイドで、腎臓でナトリウムと水の再吸収を促し循環血液量を増やすため、血圧を上げる方向に働く。",
+      "say": "3番は、アルドステロンが血圧を下げるとしています。腎臓で塩分と水が体に戻り、血圧を上げる方向に働きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、バソプレシンは下垂体後葉から分泌される抗利尿ホルモン、エーディーエイチ、で、腎集合管での水の再吸収を促し尿量を減らす。尿の生成を促すのではなく抑制する。",
+      "say": "4番は、バソプレシンが尿を増やすとしています。腎臓で水を体に戻すため、尿の量は減ります。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インスリンは血糖低下、アドレナリンは心拍数増加、アルドステロンは血圧上昇、バソプレシンは抗利尿作用であり、腎臓で産生され赤血球産生を促すエリスロポエチンの記述が正しい。",
+      "say": "ホルモンは、どの器官に働き、体の量や動きをどちらへ変えるかで見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,41 +185,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "インスリンは血糖値を上げる。",
-      "error_span": "インスリンは血糖値を上げる",
+      "judgement_span": "血糖値を上げる",
+      "error_span": "血糖値を上げる",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "アドレナリンは心拍数を下げる。",
-      "error_span": "アドレナリンは心拍数を下げる",
+      "judgement_span": "心拍数を下げる",
+      "error_span": "心拍数を下げる",
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "アルドステロンは血圧を下げる。",
-      "error_span": "アルドステロンは血圧を下げる",
+      "judgement_span": "血圧を下げる",
+      "error_span": "血圧を下げる",
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "バソプレシンは尿の生成を促す。",
-      "error_span": "バソプレシンは尿の生成を促す",
+      "judgement_span": "尿の生成を促す",
+      "error_span": "尿の生成を促す",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "エリスロポエチンは赤血球数を増加させる。",
+      "judgement_span": "赤血球数を増加させる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -233,6 +233,38 @@
       "literal": "ADH",
       "meaning": "ラベルまたは略号",
       "reading": "エーディーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "ホルモンの働く向き",
+      "rows": [
+        [
+          "インスリン",
+          "血糖値を下げる"
+        ],
+        [
+          "アドレナリン",
+          "心拍数を上げる"
+        ],
+        [
+          "アルドステロン",
+          "塩分や水を保ち血圧を上げる方向"
+        ],
+        [
+          "バソプレシン",
+          "水を体に戻して尿を減らす"
+        ]
+      ],
+      "progressive": true,
+      "caption": "腎臓からのエリスロポエチンは赤血球を増やす"
     }
   ]
 }

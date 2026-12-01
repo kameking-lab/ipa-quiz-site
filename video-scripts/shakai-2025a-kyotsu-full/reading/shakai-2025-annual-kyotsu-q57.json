@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。障害者就業・生活支援センター。",
+      "say": "正解は4番。障害者就業・生活支援センターに相談します。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般就労して3か月で、就労面と生活面、生活リズム、健康、金銭管理、の両方に支援が必要なディーさんに合う機関を選ぶ設問。就業と生活の一体的な支援を行う障害者就業・生活支援センターが最も適切である。",
+      "say": "4番は、仕事を続けるための相談と、生活を整えるための相談をまとめて受ける窓口です。ディーさんには、職場への通い方に加え、睡眠や食事、お金の使い方の支援も必要です。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ハローワークは、障害者向けの専門援助窓口で職業相談や職業紹介を行う機関である。ディーさんに必要な生活リズムや金銭管理などの生活面の支援を一体的に行う機関ではない。",
+      "say": "1番のハローワークは、職業の相談や紹介をする窓口です。ディーさんは今の仕事を続けながら、生活面も支えてほしい状況です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、地域障害者職業センターは、職業評価、職業準備支援、ジョブコーチ派遣などの職業リハビリテーションを行う専門機関である。生活面の継続的な支援は主な役割ではない。",
+      "say": "2番の地域障害者職業センターは、職業の適性を見たり、職場にジョブコーチを派遣したりします。今回は仕事と日常生活の両方の相談先を選びます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、就労定着支援は、就労移行支援などを利用して一般就労し、6か月が経過した人が対象である。特別支援学校から直接就職し、就職後3か月のディーさんは利用要件を満たさない。",
+      "say": "3番の就労定着支援には、利用した福祉サービスや就職後の期間などの要件があります。学校から直接就職して3か月のディーさんは、この要件を満たしません。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、就労継続支援エー型は、一般就労が難しい人が雇用契約に基づいて働く福祉サービスである。すでに一般就労していて、仕事を続けたいと望むディーさんの状況には合わない。",
+      "say": "5番の就労継続支援エー型は、一般の職場で働くことが難しい人が、雇用契約を結んで働く福祉サービスです。ディーさんは今の職場で働き続けたいと考えています。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "就労定着支援の利用要件にも注意する。",
+      "say": "仕事を続ける悩みと日常生活の悩みが重なる場合は、両方を相談できる障害者就業・生活支援センターを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,8 +189,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "公共職業安定所（ハローワーク）",
-      "error_span": "公共職業安定所（ハローワーク）",
+      "judgement_span": "公共職業安定所",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -198,15 +198,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "地域障害者職業センター",
-      "error_span": "地域障害者職業センター",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "就労定着支援事業を行う事業所",
-      "error_span": "就労定着支援事業を行う事業所",
+      "judgement_span": "就労定着支援事業",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -221,8 +221,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "就労継続支援Ａ型事業を行う事業所",
-      "error_span": "就労継続支援Ａ型事業を行う事業所",
+      "judgement_span": "就労継続支援Ａ型事業",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -252,6 +252,29 @@
       "literal": "A",
       "meaning": "ラベルまたは略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "Dさんが仕事を続けるための支援",
+      "rows": [
+        [
+          "仕事の困り事",
+          "欠勤や遅刻が増えている"
+        ],
+        [
+          "生活の困り事",
+          "睡眠、食事、お金の使い方"
+        ],
+        [
+          "両方の相談先",
+          "障害者就業・生活支援センター"
+        ]
+      ],
+      "progressive": true,
+      "caption": "本人は、就職した職場で働き続けたい"
     }
   ]
 }

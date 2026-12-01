@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。食料品アクセス困難人口とは、店舗まで500メートル以上かつ自動車の利用が困難な65歳以上の高齢者の人口のことである。",
+      "say": "正解は5番。店まで500メートル以上あり、車を使うのが難しい65歳以上の人を数えます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "地域社会に関する用語の定義を問う設問。食料品アクセス困難人口は、農林水産政策研究所が、店舗まで500メートル以上かつ自動車を利用できない65歳以上の高齢者、と定義している。",
+      "say": "5番は、食料品を買いに行きにくい高齢者を数えるときの定義です。店舗までの距離、自動車を使えるか、年齢の3つの条件をすべて確認します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、中山間地域は、農業地域類型でいう中間農業地域と山間農業地域を合わせた地域である。平野の外縁部から山間地にかけての地域を指し、住宅地と山間地の中間地域という意味ではない。",
+      "say": "1番は、住宅地と山間地の間を中山間地域としています。この分類は、中間農業地域と山間農業地域を合わせたものです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、大野晃が提唱した限界集落は、65歳以上の人口が50パーセント以上を占め、冠婚葬祭などの社会的共同生活の維持が難しくなった集落をいう。基準は75歳以上ではない。",
+      "say": "2番は、限界集落の年齢の基準を75歳以上としています。基準は65歳以上が人口の半分以上で、地域で共同生活を維持するのが難しくなった集落を指します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、消滅可能性自治体、都市は、日本創成会議が2014年に示した概念で、2010年から30年間で20、から、39歳の若年女性人口が5割以下に減る自治体をいう。0、から、17歳の児童数による定義ではない。",
+      "say": "3番は、2010年から30年間の子どもの数の変化を基準にしています。この定義で見るのは、20歳から39歳までの女性の人口です。",
       "transform_codes": [
         "formula"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、公共交通の空白地域は、駅やバス停から一定距離以上離れた地域を指し、過疎地域に限らず都市部にも存在する。過疎地域に限る定義ではない。",
+      "say": "4番は、交通手段が使いにくい過疎地域に限っています。駅やバス停から離れた地域は、都市部にもあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "限界集落・消滅可能性自治体の基準となる年齢などを正確に覚える。",
+      "say": "食料品を買いに行きにくい高齢者を数えるときは、距離、車、年齢の条件を合わせて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,39 +190,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "中山間地域とは，住宅地と山間地の中間地域のことである。",
-      "error_span": "中山間地域とは，住宅地と山間地の中間地域のことである",
+      "judgement_span": "住宅地と山間地の中間地域",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "限界集落とは，75歳以上の人口が50％以上の地域のことである。",
-      "error_span": "限界集落とは，75歳以上の人口が50％以上の地域のことである",
+      "judgement_span": "75歳以上の人口",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "消滅可能性自治体とは，2010年（平成22年）から30年間に0歳から17歳の児童が半数以下に減少する自治体のことである。",
-      "error_span": "消滅可能性自治体とは，2010年（平成22年）から30年間に0歳から17歳の児童が半数以下に減少する自治体のことである",
+      "judgement_span": "0歳から17歳の児童",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "公共交通の空白地域とは，過疎地域において，一定の距離の範囲内に駅やバス停がない地域のことである。",
-      "error_span": "公共交通の空白地域とは，過疎地域において，一定の距離の範囲内に駅やバス停がない地域のことである",
+      "judgement_span": "過疎地域において",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "食料品アクセス困難人口とは，店舗まで500m以上かつ自動車の利用が困難な65歳以上の高齢者の人口のことである。",
+      "judgement_span": "店舗まで500m以上かつ自動車の利用が困難な65歳以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -243,6 +243,29 @@
       "literal": "〜",
       "meaning": "式または演算",
       "reading": "、から、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "食料品アクセス困難人口の条件",
+      "rows": [
+        [
+          "店舗までの距離",
+          "500 m以上"
+        ],
+        [
+          "自動車",
+          "利用が困難"
+        ],
+        [
+          "年齢",
+          "65歳以上"
+        ]
+      ],
+      "progressive": true,
+      "caption": "3つの条件をすべて満たす高齢者を数える"
     }
   ]
 }

@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。予防接種 、マイナス、一次予防。",
+      "say": "正解は4番。発症を防ぐ予防接種は一次予防です。",
       "transform_codes": [
         "formula",
         "label"
@@ -138,7 +138,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一次予防は発症予防、健康増進・特異的予防、二次予防は早期発見・早期治療、三次予防は重症化・再発防止やリハビリテーションである。",
+      "say": "4番は、予防接種と一次予防を結びつけています。病気になる前に体の防御を準備し、発症する可能性を下げるためです。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、がん検診は症状が出る前の段階で疾病を早期に発見し早期治療につなげるものであり、二次予防に位置づけられる。一次予防ではない。",
+      "say": "1番のがん検診は、病気を早く見つけて治療につなげます。二次予防です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -156,7 +156,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、減塩指導は高血圧などの生活習慣病の発症そのものを防ぐ健康教育・生活習慣改善であり、一次予防に当たる。二次予防ではない。",
+      "say": "2番の減塩指導は、塩分による高血圧などの発症を防ぐ目的なら一次予防です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、早期治療は早期発見とともに疾病の進行を食い止める二次予防に当たる。三次予防は発症後の機能回復や再発防止、社会復帰を目的とする段階である。",
+      "say": "3番の早期治療は、見つけた病気が進む前に対応する二次予防です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、リハビリテーションは疾病や障害が生じた後の機能回復、社会復帰、再発防止を目的とするため三次予防に当たる。二次予防ではない。",
+      "say": "5番のリハビリテーションは、病気や障害が生じた後に機能の回復や再発防止を図るため、三次予防です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "予防接種は特異的予防であり一次予防の組み合わせが適切。",
+      "say": "発症する前、早く見つけたとき、症状や障害が生じた後という時期で予防を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "がん検診 － 一次予防",
-      "error_span": "がん検診 － 一次予防",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -198,7 +198,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "減塩指導 － 二次予防",
-      "error_span": "減塩指導 － 二次予防",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -206,7 +206,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "早期治療 － 三次予防",
-      "error_span": "早期治療 － 三次予防",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
@@ -222,7 +222,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "リハビリテーション － 二次予防",
-      "error_span": "リハビリテーション － 二次予防",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -232,6 +232,29 @@
       "literal": "-",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "病気を防ぐ3つの段階",
+      "rows": [
+        [
+          "1次予防",
+          "発症を防ぐ、予防接種など"
+        ],
+        [
+          "2次予防",
+          "早期発見・早期治療"
+        ],
+        [
+          "3次予防",
+          "機能回復、悪化や再発の防止"
+        ]
+      ],
+      "progressive": true,
+      "caption": "いつ、何を防ぐかで分類"
     }
   ]
 }

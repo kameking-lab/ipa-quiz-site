@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。機能別、高齢、保健医療、家族、失業、など、の構成割合をみると、家族、の割合は1割に満たない。",
+      "say": "正解は4番。2023年度の社会保障給付費を機能別に見ると、家族の割合は1割未満です。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和5年度社会保障費用統計、で公表された社会保障給付費の構造を問う設問。機能別では、高齢、と、保健医療、で大半を占め、家族、は1割に満たない。",
+      "say": "4番は、社会保障給付費を支援の目的で分けた場合の割合です。高齢や保健医療の占める割合が大きく、家族に向けた給付は全体の1割に達しません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、2023年度の社会保障給付費の総額は、新型コロナウイルス感染症関連の給付が減ったことなどにより、前年度を下回った。増加したという記述は誤りである。",
+      "say": "1番は、給付費の総額が増えたとしています。感染症に関連する給付が減ったことなどから、2023年度は前年度より減りました。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、社会保障給付費の対国内総生産比は20パーセント台前半の水準である。40パーセントを超えるという記述は実態から大きく外れている。",
+      "say": "2番は、国内総生産に対する比率が40パーセントを超えるとしています。この統計では20パーセント台です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、部門別構成割合で最も大きいのは、年金、で、4割程度を占める。医療、はこれに次ぐ3割程度であり、最大ではない。",
+      "say": "3番は、部門別で医療が最大だとしています。最も大きい部門は年金で、医療がその次です。",
       "transform_codes": [
         "format"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、社会保障給付費の総額は130兆円を超え、2023年度の国の一般会計歳出予算の総額、約114兆円、よりも大きい。",
+      "say": "5番は、給付費が国の一般会計歳出予算より小さいとしています。給付費は130兆円を超え、国の約114兆円の予算より大きいです。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "数値は出題時点の同統計に基づき、後の年度の統計では変わり得る。",
+      "say": "部門別では年金が最大で、機能別では家族の割合が1割未満です。区分を確認して数値を読みましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,31 +191,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "総額は，前年度より増えている。",
-      "error_span": "総額は，前年度より増えている",
+      "judgement_span": "前年度より増えている",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "対国内総生産比は，40％を超えている。",
-      "error_span": "対国内総生産比は，40％を超えている",
+      "judgement_span": "40％を超えている",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "部門別（「医療」，「年金」，「福祉その他」）の構成割合をみると，最も大きな割合を占めるのは「医療」である。",
-      "error_span": "部門別（「医療」，「年金」，「福祉その他」）の構成割合をみると，最も大きな割合を占めるのは「医療」である",
+      "judgement_span": "最も大きな割合を占めるのは「医療」",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "機能別（「高齢」，「保健医療」，「家族」，「失業」など）の構成割合をみると，「家族」の割合は1割に満たない。",
+      "judgement_span": "「家族」の割合は1割に満たない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -223,8 +223,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "総額は，2023年度（令和5年度）の国の一般会計歳出予算の総額よりも小さい。",
-      "error_span": "総額は，2023年度（令和5年度）の国の一般会計歳出予算の総額よりも小さい",
+      "judgement_span": "総額よりも小さい",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -239,6 +239,33 @@
       "literal": "20％",
       "meaning": "数値・単位",
       "reading": "20パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "2023年度の社会保障給付費",
+      "rows": [
+        [
+          "機能別の家族",
+          "全体の10%未満"
+        ],
+        [
+          "部門別の最大",
+          "年金"
+        ],
+        [
+          "対GDP比",
+          "20%台"
+        ],
+        [
+          "給付費の総額",
+          "130兆円超、前年度より減少"
+        ]
+      ],
+      "progressive": true,
+      "caption": "何を分母にして比べたかを確かめる"
     }
   ]
 }

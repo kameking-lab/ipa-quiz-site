@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。厚生年金保険において、離婚時の年金分割制度を導入した。",
+      "say": "正解は3番。離婚時の年金分割は、2004年の制度改正で導入されました。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "公的年金制度の主な改正が行われた時期を問う設問。離婚時の年金分割は2004年の年金制度改正で導入され、2007年に合意分割、2008年に3号分割が始まった。",
+      "say": "3番は、離婚したときに、結婚していた間の厚生年金の給与などの記録を分けられる制度です。夫婦が合意するなどして分割する制度は、2007年に始まりました。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、20歳以上の学生が国民年金に強制加入となったのは1991年、平成3年、4月であり、2000年より前の改正である。",
+      "say": "1番は、20歳以上の学生を国民年金に必ず加入させる変更です。1991年に実施されました。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、障害基礎年金は、1985年の年金制度改正で基礎年金制度が導入された際に、1986年4月から設けられた。2000年以降の改正ではない。",
+      "say": "2番の障害基礎年金は、基礎年金の導入に合わせて1986年に始まりました。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、年金額の物価スライド制は、1973年、昭和48年、の改正で導入された。2004年改正で導入されたマクロ経済スライドとは別の仕組みである。",
+      "say": "4番の物価スライドは、物価の動きに合わせて年金額を見直す仕組みです。1973年の改正で導入されました。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、第3号被保険者制度は、1985年改正による基礎年金の導入に伴い、1986年4月に設けられた。2000年以降の改正ではない。",
+      "say": "5番の第3号被保険者は、厚生年金に入る人に扶養される配偶者などの区分です。1986年に始まりました。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2000年以降の改正に当たるのはこれだけである。",
+      "say": "2000年以降の改正を問われたら、2004年改正で導入された離婚時の年金分割を押さえましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,23 +185,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "20歳以上の学生を国民年金の強制加入とした。",
-      "error_span": "20歳以上の学生を国民年金の強制加入とした",
+      "judgement_span": "20歳以上の学生",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "国民年金に障害基礎年金制度が創設された。",
-      "error_span": "国民年金に障害基礎年金制度が創設された",
+      "judgement_span": "障害基礎年金制度が創設",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "厚生年金保険において，離婚時の年金分割制度を導入した。",
+      "judgement_span": "離婚時の年金分割制度",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -209,18 +209,45 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "年金額の改定の仕組みとして，物価スライド制を導入した。",
-      "error_span": "年金額の改定の仕組みとして，物価スライド制を導入した",
+      "judgement_span": "物価スライド制を導入",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "国民年金に第3号被保険者を設けた。",
-      "error_span": "国民年金に第3号被保険者を設けた",
+      "judgement_span": "第3号被保険者を設けた",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "公的年金制度の主な変更",
+      "rows": [
+        [
+          "1973年",
+          "物価スライド制を導入"
+        ],
+        [
+          "1986年",
+          "障害基礎年金と第3号被保険者を導入"
+        ],
+        [
+          "1991年",
+          "20歳以上の学生が国民年金に強制加入"
+        ],
+        [
+          "2004年改正",
+          "離婚時の年金分割を導入"
+        ]
+      ],
+      "progressive": true,
+      "caption": "2000年以降の制度を年表で見つける"
     }
   ]
 }

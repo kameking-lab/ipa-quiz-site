@@ -126,7 +126,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。分析を終えるまで、インタビューの逐語録を繰り返し参照した。5番。解釈の妥当性を確認するために、分析結果を図式化した概念図を対象者に説明し、意見を求めた。",
+      "say": "正解は4番の逐語録を何度も読み返す方法と、5番の分析結果を対象者に説明して意見を聞く方法です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "質的データ分析では、データに根ざした、グラウンデッドな、解釈と妥当性の確保が重視される。",
+      "say": "4番は、会話を文字に起こした逐語録に戻り、分析が本人の発言に沿っているかを確認する方法です。5番は、発言からまとめた内容を図にして本人に示し、研究者の解釈が本人の意図をとらえているかを確かめる方法です。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、逐語録は録音内容をありのまま文字に起こしたものでなければならない。調査者の意見に合う部分だけを抜き出すと恣意的な選択となり、データの信頼性が損なわれる。",
+      "say": "1番は、調査者の考えと合う発言だけを文字にする方法です。そうすると、その考えと合わない発言や会話の流れが消えてしまいます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、コーディングは対象者の語りの意味に即して行う。既存の専門用語に機械的に当てはめると、語りの固有の意味や文脈が失われ、データに根ざした分析にならない。",
+      "say": "2番は、発言を既存の専門用語に当てはめる方法です。発言に短い名前を付けるときは、本人が使った言葉や話の前後関係を確かめます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、カテゴリーはデータの比較・分析から生まれるものである。先行研究の数に合わせてコードを分類するのは結論ありきの操作であり、分析の妥当性を損なう。",
+      "say": "3番は、項目の数を先行研究に近づけて分類する方法です。分類の数は、発言を比べて見つかった共通点や違いに基づいて決めます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -170,7 +170,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "逐語録を分析の最後まで繰り返し参照すること、4、と、分析結果を対象者に示して確認を求めるメンバーチェック、5、が適切である。",
+      "say": "インタビューの分析では、発言の記録と対象者の意見を確かめ、自分の解釈が語りに沿っているかを見ます。",
       "transform_codes": [
         "format"
       ],
@@ -181,31 +181,31 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "調査者自身の意見と合致する内容を録音データから抜き出し，逐語録を作成した。",
-      "error_span": "調査者自身の意見と合致する内容を録音データから抜き出し，逐語録を作成した",
+      "judgement_span": "調査者自身の意見と合致する内容",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "対象者の発言内容を，関連する専門用語に当てはめてコーディングを行った。",
-      "error_span": "対象者の発言内容を，関連する専門用語に当てはめてコーディングを行った",
+      "judgement_span": "関連する専門用語に当てはめて",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "カテゴリーの数が先行研究と近似するように，コードを分類した。",
-      "error_span": "カテゴリーの数が先行研究と近似するように，コードを分類した",
+      "judgement_span": "カテゴリーの数が先行研究と近似",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "分析を終えるまで，インタビューの逐語録を繰り返し参照した。",
+      "judgement_span": "逐語録を繰り返し参照",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -213,10 +213,33 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "解釈の妥当性を確認するために，分析結果を図式化した概念図を対象者に説明し，意見を求めた。",
+      "judgement_span": "対象者に説明し，意見を求めた",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "インタビューの解釈を確かめる",
+      "rows": [
+        [
+          "話を記録する",
+          "会話を逐語録にする"
+        ],
+        [
+          "分析して記録に戻る",
+          "発言や前後の流れに沿うか確認"
+        ],
+        [
+          "結果を確かめる",
+          "概念図を本人に伝えて意見を聞く"
+        ]
+      ],
+      "progressive": true,
+      "caption": "研究者の解釈を、本人の語りと照らし合わせる"
     }
   ]
 }

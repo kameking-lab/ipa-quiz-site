@@ -122,7 +122,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。般化。",
+      "say": "正解は3番。バスで生じた恐怖が、似た電車にも広がる般化です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "学習理論の用語を事例に当てはめる設問。",
+      "say": "3番の般化は、ある場面で覚えた反応が、似た場面でも起きることです。エーさんはバスで強い恐怖を感じ、その後電車などでも同じ反応が起きています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、強化は、行動の後に報酬などが伴うことでその行動の生起頻度が高まる過程を指す。恐怖反応が他の乗り物に広がった現象を説明する概念ではない。",
+      "say": "1番の強化は、行動した結果によって、同じ行動が増えることです。事例で変わったのは恐怖を感じる乗り物の範囲です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、消去は、条件刺激のみを繰り返し提示したり強化をやめたりすることで条件反応が弱まり消えていく過程である。事例では恐怖が弱まるどころか拡大している。",
+      "say": "2番の消去では、学習した反応が続く条件がなくなり、その反応が弱まります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -156,7 +156,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、弁別は、類似した刺激の違いを区別し、特定の刺激にだけ反応するようになることである。事例は恐怖が他の乗り物に広がっており、弁別とは逆の方向である。",
+      "say": "4番の弁別では、似たものの違いを見分け、特定のものだけに反応します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -164,7 +164,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、馴化は、同じ刺激を繰り返し受けるうちに反応が次第に弱まる現象である。事例では恐怖反応が弱まっておらず、むしろ対象が拡大しているため当てはまらない。",
+      "say": "5番の馴化は、同じ刺激を受け続けるうちに、慣れて反応が弱まることです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "バスで条件づけられた恐怖反応が、類似する別の刺激である電車など他の乗り物にも生じるようになった状態は、刺激般化で説明される。",
+      "say": "ある刺激で起きた反応が、似た刺激に広がることを般化といいます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "強化",
-      "error_span": "強化",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "消去",
-      "error_span": "消去",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
@@ -199,22 +199,22 @@
       "verdict": "correct",
       "judgement_span": "般化",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "弁別",
-      "error_span": "弁別",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "馴化｛じゅんか｝",
-      "error_span": "馴化｛じゅんか｝",
+      "judgement_span": "馴化",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
@@ -229,6 +229,29 @@
       "literal": "A",
       "meaning": "ラベルまたは略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "学習した反応が広がるかを考える",
+      "rows": [
+        [
+          "般化",
+          "似た刺激でも同じ反応が起きる"
+        ],
+        [
+          "弁別",
+          "刺激を見分け、反応が分かれる"
+        ],
+        [
+          "馴化",
+          "同じ刺激に慣れ、反応が弱くなる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "事例の恐怖はバスから電車へ"
     }
   ]
 }
