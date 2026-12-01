@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はウ。仕事の優先順位をつけ、遅れそうなら早めに横井に相談する方法です。",
+      "say": "正解はウ。締め切りから仕事の順番を決め、遅れそうなら早めに相談します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "締め切りから逆算して作業の順番を決め、遅れが見えた段階で横井に相談します。",
+      "say": "ウは、優先順位を決めて計画し、遅れが見えたら横井に相談する案でした。見積書は2月10日までに必要です。依頼書を作る時間、確認してもらう時間、会社が見積もる時間を反対からたどれば、いつ何をすべきか分かります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。初めての業務であることだけで期限の延長を求めるより、まず必要な作業を整理するとよいでしょう。",
+      "say": "ア。初めてなので期限を延ばしてもらう案でした。まず必要な作業を並べ、期限に収まるかを考えます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。業務の遅れを取引先への手続き省略の依頼で解消しようとする案です。",
+      "say": "イ。忙しさを理由に取引先へ依頼書なしで頼む案でした。必要な情報を文書で求められています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "遅れが出る前に進捗を共有することが改善につながります。",
+      "say": "締め切りから逆にたどって途中の期限を決めると、遅れる前に相談できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "安全交通の村田に対しては他の業務で忙しいことを伝え、依頼書がなくても見積書を作成してもらえるよう交渉するべきであった",
       "error_span": "安全交通の村田に対しては他の業務で忙しいことを伝え、依頼書がなくても見積書を作成してもらえるよう交渉するべきであった",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -176,7 +176,7 @@
       "verdict": "correct",
       "judgement_span": "締め切りに間に合うよう優先順位をつけた仕事の計画を立て、進捗に遅れが出そうな場合は早めに横井に相談するべきであった",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s09"
       ]
@@ -197,6 +197,33 @@
       "literal": "ウ",
       "reading": "ウ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "締め切りから逆算する",
+      "rows": [
+        [
+          "締め切り",
+          "2月10日に見積書が必要"
+        ],
+        [
+          "その前",
+          "バス会社に見積もってもらう"
+        ],
+        [
+          "さらに前",
+          "依頼書の作成と横井の確認"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

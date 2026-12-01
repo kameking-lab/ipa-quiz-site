@@ -98,7 +98,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。会社が割り当てたクラウド上のフォルダに保存する対応です。",
+      "say": "正解はイ。会社が割り当てたクラウドのフォルダに保存します。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "顧客情報は、会社が共有先として割り当てた場所に保存するという判断です。",
+      "say": "イは、顧客情報を会社が指定したフォルダに置く方法でした。クラウドは、ネットを通じて利用する保管場所です。会社の指定先なら、権限のある人が同じ情報を確認できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。社名や電話番号などから推測できるパスワードは避けます。",
+      "say": "ア。社名や電話番号をパスワードにした案でした。外から推測できる情報は避けます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。心当たりのない送信元からの添付ファイルはすぐに開かず、先に送信元や依頼を確認します。",
+      "say": "ウ。知らない相手の添付を先に開く案でした。添付に悪意のある内容が入ることもあるので、送信元と用件を先に確認します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "業務情報の保管先と添付ファイルの扱いは、組織のルールに沿って判断します。",
+      "say": "業務データは、会社が利用を認めた共有先に置きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -143,7 +143,7 @@
       "verdict": "incorrect",
       "judgement_span": "会社のパソコンはパスワードを忘れると使えなくなるため、会社名や電話番号など業務でよく使うアルファベットや数字をパスワードに設定した",
       "error_span": "会社のパソコンはパスワードを忘れると使えなくなるため、会社名や電話番号など業務でよく使うアルファベットや数字をパスワードに設定した",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s09"
       ]
@@ -153,7 +153,7 @@
       "verdict": "correct",
       "judgement_span": "仕事で大切な顧客情報を共有するため、会社から支給されたパソコンではなく、         会社が割り当てたクラウド上のフォルダに保存した",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s08"
       ]
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "名前に覚えのない相手から電子メールが送られてきたが、新商品への注文書の可能性があると考え、その場で添付ファイルを開いてから送信元や本文を確認した",
       "error_span": "名前に覚えのない相手から電子メールが送られてきたが、新商品への注文書の可能性があると考え、その場で添付ファイルを開いてから送信元や本文を確認した",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -184,6 +184,32 @@
       "literal": "ウ",
       "reading": "ウ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "業務でデータを扱うとき",
+      "rows": [
+        [
+          "共有先",
+          "会社が指定したフォルダ"
+        ],
+        [
+          "パスワード",
+          "推測されにくいものを選ぶ"
+        ],
+        [
+          "予期しない添付",
+          "送信元や用件を先に確認"
+        ]
+      ]
     }
   ]
 }

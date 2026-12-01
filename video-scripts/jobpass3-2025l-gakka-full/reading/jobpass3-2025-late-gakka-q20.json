@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。エーは、社員各位。ビーは、記。シーは、以上です。",
+      "say": "正解はイ。社員各位、記、以上の組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "宛名に社員各位、開催の詳細の前に記、列記の終わりに以上を置きます。",
+      "say": "イは社員各位、記、以上でした。各位は、一人一人を丁寧に呼ぶ敬称です。研修の日付や場所を並べる前に記を置き、並べた内容の終わりに以上と書きます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。御中は組織宛に使う敬称です。社員一人一人への案内には各位が適します。",
+      "say": "ア。社員御中という案でした。御中は会社や部署など組織に宛てるときに使います。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。冒頭に拝啓のない記書きで、列記の最後に敬具は置きません。",
+      "say": "ウ。列記の最後を敬具とする案でした。敬具は、拝啓などで始まる挨拶の結びに使います。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "記と以上は、詳細をまとめるひと組です。",
+      "say": "複数の社員への宛名は各位、項目の列記は記と以上で囲みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａは、社員御中",
       "error_span": "ａは、社員御中",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -189,7 +189,7 @@
       "verdict": "correct",
       "judgement_span": "ａは、社員各位",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａは、社員各位",
       "error_span": "ａは、社員各位",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -245,6 +245,33 @@
       "literal": "ウ",
       "reading": "ウ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "社内研修案内の書き方",
+      "rows": [
+        [
+          "宛名",
+          "社員各位"
+        ],
+        [
+          "詳細の前",
+          "記"
+        ],
+        [
+          "列記の後",
+          "以上"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

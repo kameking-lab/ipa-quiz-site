@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はウ。お客さまが3番、上司が2番、自分が1番です。",
+      "say": "正解はウ。お客さまは3番、上司は2番、自分は1番です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "お客さまは運転手の後ろの3番、上司はもう一方の後席の2番、自分は助手席の1番です。",
+      "say": "ウは、お客さまが運転手の後ろ、上司が反対側の後ろ、自分が助手席という配置でした。このタクシーで最も上位の席は、運転手の後ろです。案内する自分が助手席に座れば、運転手とも話しやすくなります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。上司を助手席に置き、自分が後席に座っている点が異なります。",
+      "say": "ア。上司が助手席で自分が後席でした。ここでは上司に後席を譲ります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。お客さまと上司の後席の割り当てが逆です。",
+      "say": "イ。お客さまは2番、上司は3番でした。より上位の3番はお客さまに案内します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "この座席配置では、お客さまを運転手の後ろに案内します。",
+      "say": "お客さまを後ろの上座に案内し、担当者は助手席に座ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "お客さまは3番、上司は1番、自分は2番",
       "error_span": "お客さまは3番、上司は1番、自分は2番",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "お客さまは2番、上司は3番、自分は1番",
       "error_span": "お客さまは2番、上司は3番、自分は1番",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -183,7 +183,7 @@
       "verdict": "correct",
       "judgement_span": "お客さまは3番、上司は2番、自分は1番",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -211,6 +211,32 @@
       "id": "figure1",
       "kind": "diagram",
       "audio_mode": "overview"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "タクシーに同乗するときの席",
+      "rows": [
+        [
+          "3番・運転手の後ろ",
+          "お客さま"
+        ],
+        [
+          "2番・助手席の後ろ",
+          "上司"
+        ],
+        [
+          "1番・助手席",
+          "案内する自分"
+        ]
+      ]
     }
   ]
 }

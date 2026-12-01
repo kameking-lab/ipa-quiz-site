@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。必要な情報を整理し、横井に確認しながら進める方法です。",
+      "say": "正解はイ。必要な情報を整理し、分からない点を横井に確認します。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "依頼に必要な日付、旅程、最大人数を自分で整理し、初めての書類で不明な箇所を横井に確認します。",
+      "say": "イは、村田へ伝える内容を整理して、書類の作り方などを横井に確認する案でした。バス会社に必要なのは日付、旅程、最大人数です。そこまでは自分でまとめ、作成や提出前の確認は横井と進めます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。具体的な説明を待つだけでは、分かる範囲の作業を先に進められません。",
+      "say": "ア。村田と話した内容を伝え、次の説明を待つ案でした。必要な情報を整理する作業は自分で進められます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。過去の書類は参考になりますが、横井の確認を経ずに提出する点が指示に反します。",
+      "say": "ウ。過去の依頼書を参考に完成したらすぐ提出する案でした。杉山から、提出前に横井の確認を受けるよう指示されています。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "自分で整理できる事項を整理し、提出前に確認します。",
+      "say": "自分で分かる部分を準備してから、確認が必要な点を具体的に相談します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "横井に安全交通の村田と話した内容を伝え、次にするべきことの具体的な説明を待つ",
       "error_span": "横井に安全交通の村田と話した内容を伝え、次にするべきことの具体的な説明を待つ",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s16"
       ]
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "なるべく早く見積もりを入手するために、他のツアーで安全交通に提出した資料を参考に書類を準備し、作成でき次第、村田に提出する",
       "error_span": "なるべく早く見積もりを入手するために、他のツアーで安全交通に提出した資料を参考に書類を準備し、作成でき次第、村田に提出する",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s17"
       ]
@@ -268,6 +268,33 @@
       "literal": "ウ",
       "reading": "ウ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "steps",
+      "title": "貸切バスの見積依頼を準備",
+      "rows": [
+        [
+          "整理",
+          "日付・旅程・最大人数"
+        ],
+        [
+          "作成",
+          "分からない点を横井に確認"
+        ],
+        [
+          "提出前",
+          "横井の確認を受ける"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

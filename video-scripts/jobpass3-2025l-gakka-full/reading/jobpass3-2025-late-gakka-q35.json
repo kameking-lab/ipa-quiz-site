@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はウ。1800 万円です。",
+      "say": "正解はウ。化粧品の利益差が1800万円という箇所です。",
       "transform_codes": [
         "format",
         "label"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "化粧品の利益はエー店が42百万円、シー店が24百万円で、差は18百万円、つまり1800万円です。他のカテゴリーの差は、医薬品が5百万円、日用品が15百万円、食品が3百万円です。",
+      "say": "ウは1800万円でした。化粧品の売上高はエー店が140百万円、シー店が120百万円です。利益率は順に30パーセント、20パーセントです。かけると、利益はエー店が42、シー店が24百万円です。差の18百万円は1800万円です。他の商品の差は医薬品5、日用品15、食品3百万円です。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。合計利益はエー店が118百万円、シー店が117百万円で、エー店がやや上回ります。",
+      "say": "ア。エー店の利益はシー店より少ないという箇所でした。各商品の利益を足すと、エー店は118、シー店は117百万円です。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。食品の売上高はシー店が大きい一方、利益はエー店の21百万円がシー店の18百万円を上回ります。",
+      "say": "イ。シー店の食品は売上も利益も大きいという箇所でした。シー店は180の10パーセントで18、エー店は100の21パーセントで21百万円です。",
       "transform_codes": [
         "format"
       ],
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "売上高が大きい店で利益も大きいとは限りません。",
+      "say": "同じ商品の利益を出して店の間の差を求め、ほかの商品の差と比べます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "下回って",
       "error_span": "下回って",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s15"
       ]
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "食品",
       "error_span": "食品",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s16"
       ]
@@ -305,6 +305,47 @@
       "id": "figure1",
       "kind": "table",
       "audio_mode": "full"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "calc",
+      "title": "A店とC店の化粧品の利益差",
+      "rows": [
+        [
+          "Aの利益",
+          "42百万円"
+        ],
+        [
+          "Cの利益",
+          "24百万円"
+        ],
+        [
+          "利益差",
+          "42 − 24 ＝ 18百万円 ＝ 1,800万円"
+        ],
+        [
+          "他の利益差",
+          "医薬品5・日用品15・食品3百万円"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "Aの化粧品",
+          "140百万円 × 30%"
+        ],
+        [
+          "Cの化粧品",
+          "120百万円 × 20%"
+        ]
+      ]
     }
   ]
 }

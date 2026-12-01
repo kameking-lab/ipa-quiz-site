@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はア。エーは、見積書ご送付のお願い。ビーは、誠に勝手ながら、2月10日までにご送付いただけると幸いです。何卒よろしくお願い申し上げます。シーは、予想最大人数35名です。",
+      "say": "正解はア。見積書の依頼と期限、最大35名を入れる組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "題名で見積書の依頼だと分かるようにし、本文で2月10日の期限を伝え、条件に最大35名を示します。",
+      "say": "アは、題名を見積書の送付依頼とし、2月10日までの送付と最大35名を伝える案でした。題名で文書の目的が分かり、期限を読めばいつ必要か分かります。人数はバスの大きさなどを見積もる条件です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。まだ見積もりの段階なので、申込書という題名は目的に合いません。",
+      "say": "イ。題名が貸し切りバス申込書でした。まだ利用を確定せず、見積書が必要な段階です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。期限を入れても、村田が求めた最大人数が抜けています。",
+      "say": "ウ。題名と期限は入っていますが、バス会社から求められた最大人数がありません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "見積依頼には目的、回答期限、見積もりに必要な条件を入れます。",
+      "say": "見積依頼には、何をいつまでに頼むかと、金額を出すのに必要な条件を書きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａは、貸し切りバス申込書",
       "error_span": "ａは、貸し切りバス申込書",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａは、見積書ご送付のお願い",
       "error_span": "ａは、見積書ご送付のお願い",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -267,6 +267,32 @@
       "literal": "ウ",
       "reading": "ウ",
       "meaning": "公式選択肢ラベル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "貸切バスの見積書依頼",
+      "rows": [
+        [
+          "題名",
+          "見積書ご送付のお願い"
+        ],
+        [
+          "送付期限",
+          "2月10日"
+        ],
+        [
+          "予想最大人数",
+          "35名"
+        ]
+      ]
     }
   ]
 }
