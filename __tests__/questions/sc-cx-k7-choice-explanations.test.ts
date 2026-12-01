@@ -12,12 +12,6 @@ const skipped = [
   "sc-2009a-am1-q8",
   "sc-2009a-am1-q13",
   "sc-2009h-am1-q1",
-  "sc-2010a-am1-q8",
-  "sc-2010a-am1-q12",
-  "sc-2010a-am1-q19",
-  "sc-2011a-am1-q10",
-  "sc-2011a-am1-q25",
-  "sc-2011a-am1-q29",
 
   "sc-2014a-am1-q3",
 ];
