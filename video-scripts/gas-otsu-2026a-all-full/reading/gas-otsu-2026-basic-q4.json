@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。400ワットです。",
+      "say": "正解は1番。ヒートポンプを動かす仕事率は約400ワットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "絶対温度で高温側300ケルビン、低温側260ケルビン。逆カルノーの暖房成績係数はシーオーピー添字エイチイコールティー添字エイチ割る、かっこ開く、ティー添字エイチマイナスティー𝚌、かっこ閉じる、イコール300割る40イコール7点5。",
+      "say": "400ワットです。屋内27度、屋外マイナス13度で、屋内へ3キロワットを渡します。絶対温度に直すと、およそ300ケルビンと260ケルビンです。理想の暖房成績係数は、300を温度差40で割って7.5です。放熱量3000ワットを7.5で割ると、駆動に必要な400ワットが出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、500ワットならシーオーピーは6となり、逆カルノー値7点5と一致しない。",
+      "say": "500ワットなら、3000割る500で成績係数は6です。理想の7.5とは合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、2600ワットは屋外からの吸熱量2点6キロワットを仕事と取り違えた値です。",
+      "say": "2600ワットは屋外からもらう熱です。放熱3000ワットから仕事400ワットを引いた値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、10000ワットは必要仕事率0点4キロワットを大きく超える。",
+      "say": "10000ワットでは、仕事のほうが室内へ渡す熱より大きくなります。この理想サイクルでは屋外の熱も加わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、23000ワットも放熱量3キロワットを超え、熱収支に合わない。",
+      "say": "23000ワットも放熱3000ワットを超えています。熱をくみ上げて足す条件と合いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "必要仕事率は3キロワット割る7点5イコール0点4キロワットイコール400ワット。",
+      "say": "暖房成績係数は、仕事1に対して室内に渡せる熱です。温度は絶対温度に直し、放熱量をその係数で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "500",
-      "error_span": "500",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -224,7 +224,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2600",
-      "error_span": "2600",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -232,7 +232,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "10000",
-      "error_span": "10000",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -240,7 +240,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "23000",
-      "error_span": "23000",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -315,6 +315,38 @@
       "literal": "=",
       "meaning": "演算・比較または範囲",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "逆カルノー暖房に必要な仕事",
+      "rows": [
+        [
+          "絶対温度",
+          "高温側約300 K、低温側約260 K"
+        ],
+        [
+          "暖房成績係数",
+          "300 ÷ (300 − 260) = 7.5"
+        ],
+        [
+          "仕事率",
+          "3,000 ÷ 7.5 = 400 W"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "屋内・屋外の温度",
+          "27 ℃・−13 ℃"
+        ],
+        [
+          "室内への放熱",
+          "3 kW"
+        ]
+      ]
     }
   ]
 }

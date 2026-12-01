@@ -135,7 +135,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。5点3体積パーセントです。",
+      "say": "正解は1番。水蒸気を含めた燃焼ガス中の酸素は約5.3体積パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "メタンプラス2酸素、次いで、二酸化炭素プラス2水。メタン1モル当たり供給酸素は2かける1点4イコール2点8モル、残存酸素は0点8モル、同伴窒素は2点8かける4イコール11点2モル。",
+      "say": "5.3体積パーセントです。メタン1モルに必要な酸素は2モルで、空気比は1.4です。酸素は2.8モル入り、0.8モル残ります。窒素は酸素の4倍の11.2モルです。二酸化炭素1と水蒸気2も足して、全体が15モルです。残った酸素0.8を15で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、6点2体積パーセントは0点8割る15かける100ではありません。",
+      "say": "6.2体積パーセントは水を除くと近い値です。設問では生成した水蒸気を含めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、7点1体積パーセントは生成水2モルを含む湿りガスの濃度ではありません。",
+      "say": "7.1体積パーセントになる分母は小さすぎます。二酸化炭素、水蒸気、残った酸素、窒素をすべて足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、14体積パーセントは供給空気の酸素と生成ガスを混同した値です。",
+      "say": "14体積パーセントは燃焼後の値として大きすぎます。酸素の多くが燃焼に使われます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、21体積パーセントは供給空気の酸素濃度に近く、燃焼後の残存酸素濃度ではありません。",
+      "say": "21体積パーセントは供給する空気の酸素の割合に近い値です。求めるのは燃焼後に残った酸素です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "湿り生成物は二酸化炭素1プラス水2プラス酸素0点8プラス窒素11点2イコール15モルで、酸素濃度は0点8割る15かける100イコール5点33体積パーセント。",
+      "say": "湿りガスの分母には水蒸気も入れます。酸素は供給した量から、燃焼に使った量を引きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "6.2",
-      "error_span": "6.2",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "7.1",
-      "error_span": "7.1",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "14",
-      "error_span": "14",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -246,7 +246,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "21",
-      "error_span": "21",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -331,6 +331,46 @@
       "literal": "/",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "湿り燃焼ガスの残存酸素",
+      "rows": [
+        [
+          "供給酸素",
+          "2 × 1.4 = 2.8 mol"
+        ],
+        [
+          "残る酸素と窒素",
+          "O₂ 0.8 mol、N₂ 11.2 mol"
+        ],
+        [
+          "湿りガスの合計",
+          "1 + 2 + 0.8 + 11.2 = 15 mol"
+        ],
+        [
+          "残存酸素率",
+          "0.8 ÷ 15 × 100 ≈ 5.3%"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "基準のメタン",
+          "1 mol"
+        ],
+        [
+          "空気比",
+          "1.4"
+        ],
+        [
+          "窒素と酸素の比",
+          "4 対 1"
+        ]
+      ]
     }
   ]
 }

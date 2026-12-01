@@ -128,7 +128,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。拡散燃焼は、バーナー内部で予混合気が形成されないため、逆火のおそれがある、という選択肢です。",
+      "say": "正解は5番。拡散燃焼で、内部に予混合気がないから逆火しやすい、という説明が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "逆火は炎が予混合気を通ってバーナー内へ戻る現象。拡散燃焼ではバーナー内に可燃予混合気を作らないため、選択肢5の因果関係は逆です。",
+      "say": "予混合気がない拡散燃焼で逆火のおそれがある、という説明です。逆火は、火炎が燃料と空気の混合気をたどり、バーナーの中へ戻る現象です。拡散燃焼では出口の外で空気と混ざります。中に火が伝わるための予混合気がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、燃料と空気を燃焼前に混ぜる予混合燃焼の説明で正しい。",
+      "say": "先に燃料と空気を混ぜ、吹き出して燃やすのが予混合燃焼です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブンゼン火炎には内炎と外炎があり、部分予混合の代表例です。",
+      "say": "内炎と外炎を持つブンゼン火炎は部分予混合の例です。一部の空気を先に混ぜ、残りが外側から加わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、部分予混合は火炎保持の面で完全予混合より安定しやすい。",
+      "say": "部分予混合は完全予混合より一般に炎を安定させやすくなります。外から入る空気も炎を支えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、出口で周囲空気と混ざりながら燃える拡散燃焼の説明で正しい。",
+      "say": "燃料だけを出し、周りの空気と混ざりながら燃えるのが拡散燃焼です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "拡散燃焼ではバーナー内に可燃予混合気を作らないため、選択肢5の因果関係は逆です。",
+      "say": "先に空気を混ぜるか、出口で周りの空気と混ぜるかを確かめると、逆火との関係が分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -233,9 +233,26 @@
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "拡散燃焼は、バーナー内部で予混合気が形成されないため、逆火のおそれがある。",
-      "error_span": "拡散燃焼は、バーナー内部で予混合気が形成されないため、逆火のおそれがある。",
+      "error_span": "逆火のおそれがある",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "バーナーの中と外で何が混ざるか",
+      "rows": [
+        [
+          "予混合燃焼",
+          "バーナーから出る前に燃料と空気を混合"
+        ],
+        [
+          "拡散燃焼",
+          "出口の外で周囲の空気と混合"
+        ]
+      ]
     }
   ]
 }

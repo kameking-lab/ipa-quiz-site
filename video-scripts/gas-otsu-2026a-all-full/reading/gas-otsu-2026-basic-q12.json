@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。92度です。",
+      "say": "正解は3番。低温側の出口は92度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "低温流体の温度効率は、かっこ開く、低温側出口マイナス低温側入口、かっこ閉じる、割る、かっこ開く、高温側入口マイナス低温側入口、かっこ閉じる。したがって0点40イコール、かっこ開く、ティー出マイナス20、かっこ閉じる、割る、かっこ開く、200マイナス20、かっこ閉じる、で、ティー出イコール20プラス72イコール92度。",
+      "say": "92度です。低温側入口は20度、高温側入口は200度、低温側の温度効率は40パーセントです。まず2つの入口の差を取ると180度です。その40パーセントが、低温側の上がり幅72度です。低温側入口の20度に足すと、92度になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、72度は温度上昇分72ケルビンであり、入口20度を加えていない。",
+      "say": "72度は低温側の上がり幅です。もとの20度を足すと出口温度になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、80度は0点40かける、かっこ開く、200マイナス20、かっこ閉じる、プラス20に一致しない。",
+      "say": "80度だと上がり幅は60度です。入口の温度差180度に対して、指定の4割より小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、100度は必要な上昇72ケルビンではなく80ケルビンを加えている。",
+      "say": "100度だと80度上がるため、4割の72度より大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、110度なら上昇90ケルビンで温度効率50パーセントとなります。",
+      "say": "110度なら90度上がります。入口の温度差180度の半分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "高温側出口50度を最大温度差の分母には用いない。",
+      "say": "2つの入口の温度差を基準に、低温側がその何割だけ温まったかを計算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "72",
-      "error_span": "72",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "80",
-      "error_span": "80",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -232,7 +232,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -240,7 +240,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "110",
-      "error_span": "110",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -325,6 +325,42 @@
       "literal": "×",
       "meaning": "演算・比較または範囲",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "低温側の出口温度",
+      "rows": [
+        [
+          "入口どうしの差",
+          "200 − 20 = 180 K"
+        ],
+        [
+          "低温側の上昇",
+          "180 × 0.40 = 72 K"
+        ],
+        [
+          "出口温度",
+          "20 + 72 = 92 ℃"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "低温側入口",
+          "20 ℃"
+        ],
+        [
+          "高温側入口",
+          "200 ℃"
+        ],
+        [
+          "温度効率",
+          "40%"
+        ]
+      ]
     }
   ]
 }

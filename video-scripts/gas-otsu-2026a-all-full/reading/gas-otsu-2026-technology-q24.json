@@ -136,7 +136,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。換気回数が毎時二回であれば、1時間当たりの換気量は室の容積の半分である、という選択肢です。",
+      "say": "正解は1番。毎時2回の換気では、1時間に部屋の容積の2倍の空気を入れ替えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "換気回数は換気量を室容積で割った値なので、毎時二回なら1時間の換気量は室容積の2倍です。",
+      "say": "毎時2回の換気量が、部屋の容積の半分だという記述です。換気回数は、1時間に部屋の容積の何倍の量の空気を入れ替えるかです。部屋の容積をブイとすると、毎時2回なので、ブイに2を掛けた量が1時間の換気量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、自然換気は風速、風向、内外温度差の影響を受ける。",
+      "say": "自然換気の量は天候で変わります。風の強さや向き、室内外の温度差で、空気を動かす力が変わるためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、第1種換気は給気、排気ともファンで行う。",
+      "say": "第1種換気は給気にも排気にもファンを使います。入る空気と出る空気の両方を機械で動かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -180,7 +180,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、防火上の離隔は通常80センチメートルで、条件を満たすこんろでは60センチメートルまで認められる。",
+      "say": "グリスフィルターとこんろの離隔距離は通常80センチメートル以上です。設問の条件を満たす評定品では60センチメートル以上にできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,7 +191,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、0点1パーセントは体積比1000ピーピーエムであり、特定建築物の空気環境基準です。",
+      "say": "対象となる建物の二酸化炭素は0.1パーセント以下という基準です。100万分の単位に直すと1000ピーピーエムです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "換気回数は換気量を室容積で割った値なので、毎時二回なら1時間の換気量は室容積の2倍です。",
+      "say": "換気回数が分かれば、部屋の容積に掛けます。2回は、部屋2つ分に当たる量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "換気回数が2回/hであれば、1時間当たりの換気量は室の容積の半分である。",
-      "error_span": "換気回数が2回/hであれば、1時間当たりの換気量は室の容積の半分である。",
+      "error_span": "室の容積の半分",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -302,6 +302,34 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "換気回数から1時間の換気量を出す",
+      "rows": [
+        [
+          "換気量",
+          "室の容積 × 換気回数"
+        ],
+        [
+          "1時間あたり",
+          "V × 2 = 2V m³/h"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "換気回数",
+          "2回/h"
+        ],
+        [
+          "室の容積",
+          "V m³"
+        ]
+      ]
     }
   ]
 }

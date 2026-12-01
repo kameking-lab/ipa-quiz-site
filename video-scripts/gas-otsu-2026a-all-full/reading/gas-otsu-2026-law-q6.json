@@ -128,7 +128,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2です。",
+      "say": "正解は2番。誤りは、使用前検査について述べたハとニの2つです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "誤りはハ、ニの2つ。ハの使用前検査は所轄産業保安監督部でなく、経済産業大臣の登録を受けた登録ガス工作物検査機関が行う、ガス事業法69条1項。ニの災害時使用は施行規則103条の検査免除事由に含まれない。工事計画の一時的工事の例外、法68条1項、と、使用前検査の免除を混同しない。",
+      "say": "2つです。ハは使用前の検査を所轄産業保安監督部が行うとしています。実際は、大臣の登録を受けた検査機関です。ニは災害時なら検査をせず使えるとしています。非常時に一時的な工事の計画を届け出なくてもよい場合と、使用前検査の免除は別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ハ、ニの2つが誤りであり、1つではありません。",
+      "say": "1つです。検査する機関が違うハに加え、災害時に検査を省けるとしたニも誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イ、ロ、ホは正しいので3つではありません。",
+      "say": "3つです。イの工事計画の届出、ロの軽微な変更の例外、ホの定期自主検査は正しいので、誤りは2つです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、イ、ロ、ホは正しいので4つではありません。",
+      "say": "4つです。大臣へ工事計画を届け出るイと、軽微な変更を除いて変更も届けるロは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、イ、ロ、ホは正しいので5つ全部ではありません。",
+      "say": "5つです。定期自主検査の記録を作って保存するホも正しいので、全部は誤りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "イ、ロは法68条、ホは71条に一致する。",
+      "say": "工事計画の届出、使い始める前の検査、使い始めた後の定期検査は、それぞれ別の手続です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -265,6 +265,28 @@
     {
       "claim": "イ・ロは法68条、ホは71条に一致する。",
       "source": "https://laws.e-gov.go.jp/law/329AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "設備の工事から運用まで",
+      "rows": [
+        [
+          "工事計画",
+          "所定の設置・変更は大臣に届出"
+        ],
+        [
+          "使用前",
+          "登録ガス工作物検査機関の検査"
+        ],
+        [
+          "運用中",
+          "定期自主検査を行い、記録を保存"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

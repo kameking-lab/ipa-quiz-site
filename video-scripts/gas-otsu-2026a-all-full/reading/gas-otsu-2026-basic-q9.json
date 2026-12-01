@@ -139,7 +139,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。1点9です。",
+      "say": "正解は4番。空気比は約1.92なので、最も近いのは1.9です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "プロパンプラス5酸素、次いで、3二酸化炭素プラス4水。空気比をラムダとすると残存酸素は5、かっこ開く、ラムダマイナス1、かっこ閉じる、エムオーエル、窒素は20ラムダエムオーエル。乾きガスは3プラス5、かっこ開く、ラムダマイナス1、かっこ閉じる、プラス20ラムダイコール25ラムダマイナス2モル。5、かっこ開く、ラムダマイナス1、かっこ閉じる、割る、かっこ開く、25ラムダマイナス2、かっこ閉じる、イコール0点10よりラムダイコール1点92。",
+      "say": "1.9です。乾きガスの酸素は10体積パーセント、空気の窒素は酸素の4倍です。プロパン1モルが燃えるのに酸素は5モル必要で、二酸化炭素が3モルできます。空気比をラムダとすると、酸素は5ラムダ引く5、窒素は20ラムダです。水蒸気を除いて足すと25ラムダ引く2です。残った酸素をこの合計で割り、0.1と置くと、ラムダは1.92です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ラムダイコール1点1なら乾き酸素濃度は約2点0パーセントで、10パーセントに足りない。",
+      "say": "1.1なら乾きガスの酸素は約2パーセントです。10パーセントより低くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ラムダイコール1点4なら約6点1パーセントです。",
+      "say": "1.4なら約6パーセントです。余分に入れた酸素がまだ足りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ラムダイコール1点7なら約8点6パーセントです。",
+      "say": "1.7なら約8.6パーセントです。分子と分母を式に代入しても10パーセントには届きません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ラムダイコール2点1なら約11点9パーセントです。",
+      "say": "2.1なら約10.9パーセントです。求めた空気比1.92からは1.9のほうが近くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "最も近い1点9を選ぶ。",
+      "say": "乾きガスでは、燃焼でできた水は分母に入れません。空気比で表した酸素の残りが、乾きガス全体の1割になる式を立てます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1.1",
-      "error_span": "1.1",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -226,7 +226,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "1.4",
-      "error_span": "1.4",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -234,7 +234,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "1.7",
-      "error_span": "1.7",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -250,7 +250,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2.1",
-      "error_span": "2.1",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -345,6 +345,46 @@
       "literal": "%",
       "meaning": "数値の単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "乾き燃焼ガスから空気比を逆算",
+      "rows": [
+        [
+          "残る酸素",
+          "5λ − 5 mol"
+        ],
+        [
+          "乾きガスの合計",
+          "3 + (5λ − 5) + 20λ = 25λ − 2 mol"
+        ],
+        [
+          "酸素率の式",
+          "(5λ − 5) ÷ (25λ − 2) = 0.10"
+        ],
+        [
+          "解く",
+          "λ = 1.92"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "基準のプロパン",
+          "1 mol"
+        ],
+        [
+          "乾きガスの酸素",
+          "10 vol%"
+        ],
+        [
+          "窒素と酸素の比",
+          "4 対 1"
+        ]
+      ]
     }
   ]
 }

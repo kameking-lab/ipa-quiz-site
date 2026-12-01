@@ -131,7 +131,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。15ミリメートルです。",
+      "say": "正解は2番。伸縮継手で受け持つ変位は15ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "15ミリメートルが正しい。デルタエルイコールアルファエルデルタティーイコール1かける10のマイナス5乗かける25000ミリメートルかける60度イコール15ミリメートル。",
+      "say": "15ミリメートルです。管の長さは25メートル、温度はマイナス10度から50度まで上がります。設問の膨張係数は、1度あたり10万分の1です。長さを25000ミリメートルにし、係数と温度差60度を掛けます。管が自由に伸びたときの15ミリメートルを、継手で受け持ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、12点5ミリメートルは温度差60度、長さ25メートルの線膨張量15ミリメートルより小さい。",
+      "say": "12.5ミリメートルは温度差を50度とした値です。マイナス10度から始まるので差は60度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、75ミリメートルは線膨張係数と温度差の積から得る値ではありません。",
+      "say": "75ミリメートルは、25メートルの鋼管の60度分の伸びとしては大きすぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、100ミリメートルは計算した15ミリメートルを大きく超える。",
+      "say": "100ミリメートルです。線膨張係数と温度差を掛けた伸びの割合は0.0006です。元の長さに掛けると15です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、120ミリメートルも線膨張量15ミリメートルに一致しない。内圧やヤング率はこの設計変位量の計算に用いない。",
+      "say": "120ミリメートルです。内圧や硬さを表すヤング率は、熱で自由に伸びる長さの計算には使いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "デルタエルイコールアルファエルデルタティーイコール1かける10のマイナス5乗かける25000ミリメートルかける60度イコール15ミリメートル。",
+      "say": "温度で伸びる長さは、元の長さと温度差に比例します。ここでは圧力でなく、暖まって何ミリメートル伸びるかを求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "12.5",
-      "error_span": "12.5",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -226,7 +226,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "75",
-      "error_span": "75",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -234,7 +234,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "100",
-      "error_span": "100",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -242,7 +242,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "120",
-      "error_span": "120",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -337,6 +337,42 @@
       "literal": "=",
       "meaning": "演算・比較または範囲",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "鋼管の熱による伸び",
+      "rows": [
+        [
+          "温度差",
+          "50 − (−10) = 60 ℃"
+        ],
+        [
+          "元の長さ",
+          "25 m = 25,000 mm"
+        ],
+        [
+          "伸び",
+          "25,000 × 0.00001 × 60 = 15 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "元の管の長さ",
+          "25 m"
+        ],
+        [
+          "管体温度",
+          "−10 ℃ → 50 ℃"
+        ],
+        [
+          "線膨張係数",
+          "1 × 10⁻⁵ /℃"
+        ]
+      ]
     }
   ]
 }

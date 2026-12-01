@@ -128,7 +128,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。熱通過率は、隔壁の材質や厚みによって決定され、流れの状態には依存しない、という選択肢です。",
+      "say": "正解は4番。熱通過率には隔壁だけでなく、両側の流れの状態も影響します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "総括熱通過率は壁の熱伝導抵抗だけでなく、両側流体の対流熱伝達抵抗にも左右される。流速や流れの状態で対流係数が変わるため選択肢4は誤り。",
+      "say": "熱通過率は壁の材質と厚みだけで決まる、という説明です。熱が通るには、まず流体から壁へ、次に壁の中、最後に壁から反対側の流体へ移ります。壁と流体の間では、流体の速さなどで熱の渡りやすさが変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、条件が同じならキューイコールユーエーデルタティーのため面積エーが増すほど熱量が増す。",
+      "say": "熱交換量は伝熱面積に比例します。他の条件が同じなら、熱が通れる面が広いほど多くの熱を渡します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、固体の隔壁内では熱伝導で熱が移る。",
+      "say": "壁の中では熱伝導が起きます。固体の高い温度の部分から低い部分へ熱が移ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、流体と壁面の境界では対流熱伝達が生じる。",
+      "say": "壁と両側の流体の間では対流による熱伝達が起きます。流体が動きながら熱を運びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、向流は流路全体で温度差を保ちやすく、一般に高い温度効率が得られる。",
+      "say": "向流形は一般に温度効率が高くなります。反対方向に流すことで、流路の広い範囲で温度差を保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "流速や流れの状態で対流係数が変わるため選択肢4は誤り。",
+      "say": "熱交換器では、壁そのものだけでなく、両側の流体と壁との境目も見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "熱通過率は、隔壁の材質や厚みによって決定され、流れの状態には依存しない。",
-      "error_span": "熱通過率は、隔壁の材質や厚みによって決定され、流れの状態には依存しない。",
+      "error_span": "流れの状態には依存しない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -269,6 +269,28 @@
       "literal": "=",
       "meaning": "演算・比較または範囲",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "熱が隔壁を通る3段階",
+      "rows": [
+        [
+          "高温の流体から壁へ",
+          "対流熱伝達"
+        ],
+        [
+          "壁の中",
+          "熱伝導"
+        ],
+        [
+          "壁から低温の流体へ",
+          "対流熱伝達"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

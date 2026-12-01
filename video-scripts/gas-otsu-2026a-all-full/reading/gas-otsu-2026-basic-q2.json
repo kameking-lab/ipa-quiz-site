@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エービー間は気体と液体が共存している状態である、という選択肢です。",
+      "say": "正解は3番。気体と液体が一緒に存在するのは、エービーではなく水平なビーシーの区間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "図のビーシー水平部が飽和液体と飽和気体の二相共存域です。エービーは水平部の外側で、単一の気体領域に当たる。",
+      "say": "エービーが気体と液体の共存区間だ、という記述です。エービーは気体だけの範囲です。圧縮してビーに達すると液体ができ始め、シーまで気体と液体が混在します。この間は体積が変わっても圧力が一定です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ティー添字五等温線のビーシーでは相変化中で圧力が一定であり、それが飽和蒸気圧です。",
+      "say": "ビーシーの一定の圧力が飽和蒸気圧です。気体と液体が同じ温度で共存する圧力を指します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、水平な二相共存域が消える境界ティー添字三、ピー添字三が臨界温度、臨界圧力です。",
+      "say": "ティー3とピー3は臨界温度と臨界圧力です。液体と気体を分ける区間が消える境目です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ファン、デル、ワールス式の臨界条件から定数エー、ビーを臨界温度、圧力で表せる。",
+      "say": "臨界温度と臨界圧力からファン・デル・ワールス定数を求められます。実際の気体のずれを表す定数で、境目の条件を式に使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、臨界温度超では圧力だけを上げても明確な気液相転移を起こさない。",
+      "say": "ティー3より高いと圧力だけでは液化できません。温度が臨界温度を超えると、圧縮しても気体から液体へ切り替わる境目がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ティー添字三が臨界等温線であり、これより高温では加圧だけで液化しない。",
+      "say": "一定温度で圧縮しても圧力が上がらない区間が、気体から液体へ変わる区間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "図中において、BC間における一定の圧力は飽和蒸気圧である。",
-      "error_span": "図中において、BC間における一定の圧力は飽和蒸気圧である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -247,7 +247,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "図中において、温度T₃は臨界温度、圧力P₃は臨界圧力である。",
-      "error_span": "図中において、温度T₃は臨界温度、圧力P₃は臨界圧力である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     },
@@ -263,7 +263,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "臨界温度、臨界圧力を用いて、ファン・デル・ワールス定数を求めることができる。",
-      "error_span": "臨界温度、臨界圧力を用いて、ファン・デル・ワールス定数を求めることができる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-15"
     },
@@ -271,7 +271,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "図中において、T₃より高い温度では、圧力をどれほど高くしても気体を液化することはできない。",
-      "error_span": "図中において、T₃より高い温度では、圧力をどれほど高くしても気体を液化することはできない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-16"
     }
@@ -353,6 +353,28 @@
       "literal": "b",
       "meaning": "英字の記号または略号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "臨界温度より低い気体を圧縮",
+      "rows": [
+        [
+          "AB",
+          "気体だけ"
+        ],
+        [
+          "BC",
+          "圧力一定、気体と液体が共存"
+        ],
+        [
+          "C の先",
+          "液体だけ"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

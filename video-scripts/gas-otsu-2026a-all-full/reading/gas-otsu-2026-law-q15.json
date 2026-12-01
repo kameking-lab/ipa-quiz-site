@@ -178,7 +178,7 @@
       "id": "reveal-14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ハ、ホです。",
+      "say": "正解は4番。正しいのは、保安業務規程の届出と大臣の命令を述べたハとホです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "正しいのはハ、ホ。ガス事業法159条の周知先はガスの使用者であり、基準不適合時は措置と放置時の結果を所有者、占有者に通知する。160条は保安業務規程の事前届出と事業者、従業者の遵守義務を定める。",
+      "say": "ハとホです。ハでは、ガス小売事業者が安全を守る業務の決まりを作り、事業の開始前に大臣へ届け出ます。ホでは、基準に合わない消費機器があると、大臣が所有者や占有者へ、修理や移転などを命じられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは周知先を所有者、占有者に変え、ロは通知を使用禁止に変えている。",
+      "say": "イとロです。周知する相手はガスの使用者です。調査で不適合が見つかった場合も、小売事業者は使用を禁止するのではなく、必要な措置を通知します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "reason-17",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは周知先、ニは遵守義務者を取り違える。",
+      "say": "イとニです。イの周知先が違います。保安業務規程を守るのは事業者や従業者で、ガスを受ける人ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,7 +221,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ロは使用禁止でなく所有者、占有者への通知なので誤り。ハのみ正しい。",
+      "say": "ロとハです。事前に規程を届け出るハは正しいです。ロでは不適合の際に取る措置を、通知から使用禁止に変えています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -232,7 +232,7 @@
       "id": "reason-19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ホは正しいがニの小売供給を受ける者には規程遵守義務がない。",
+      "say": "ニとホです。大臣が直すよう命じるホは正しいです。ニのように小売供給を受ける人へ規程の遵守義務は課していません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -242,7 +242,7 @@
       "id": "summary-20",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "基準不適合の消費機器に対する大臣の修理、改造、移転命令も規定される。",
+      "say": "事故を防ぐ内容は使用者へ周知します。基準に合わないとき、小売事業者は所有者や占有者に必要な措置を通知します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ、ロ",
-      "error_span": "イ、ロ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-16"
     },
@@ -263,7 +263,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ、ニ",
-      "error_span": "イ、ニ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-17"
     },
@@ -271,7 +271,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ",
-      "error_span": "ロ、ハ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-18"
     },
@@ -287,7 +287,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ニ、ホ",
-      "error_span": "ニ、ホ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-19"
     }
@@ -303,6 +303,27 @@
     {
       "claim": "基準不適合の消費機器に対する大臣の修理・改造・移転命令も規定される。",
       "source": "https://laws.e-gov.go.jp/law/329AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-15",
+      "kind": "compare",
+      "title": "周知・通知・命令の相手",
+      "rows": [
+        [
+          "事故防止を周知",
+          "ガスの使用者"
+        ],
+        [
+          "基準不適合時に通知",
+          "機器の所有者・占有者"
+        ],
+        [
+          "大臣が基準適合を命令",
+          "機器の所有者・占有者"
+        ]
+      ]
     }
   ]
 }

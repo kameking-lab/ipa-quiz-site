@@ -138,7 +138,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。自然給排気式、ビーエフ式、機器又は強制給排気式、エフエフ式、機器を設置する場合には、専用の給気口が必要である、という選択肢です。",
+      "say": "正解は3番。密閉式のビーエフ式とエフエフ式では、部屋に専用の給気口を設ける必要はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ビーエフ式、エフエフ式は屋外から給気筒で燃焼空気を取り入れる密閉式で、室内の専用給気口は必要としない。",
+      "say": "ビーエフ式、エフエフ式には専用の給気口が必要、という記述です。どちらも室内と燃焼する所が分かれた密閉式です。燃えるための空気は、給気筒を通して屋外から取り入れます。室内の空気を補うための専用の給気口は要りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、排気用送風機で排気するシステムはエフイー式として扱う。",
+      "say": "自然排気式の排気筒に排気用送風機を加えた仕組みは、強制排気式として扱います。ファンで燃焼後のガスを出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エフエフ式は送風機で給排気するため給排気筒を延長しやすい。",
+      "say": "強制給排気式は、自然給排気式より給排気筒を延ばせます。ファンで空気を動かすため、設置場所の制約が比較的少なくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、凝縮水を滞留させないため排気筒に勾配を付ける。",
+      "say": "強制排気の排気筒は屋外へ向けて下り勾配にします。内部で水蒸気が水になったときに、管にたまりにくくします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、開放廊下側のパイプシャフト扉部に設置できるアールエフ式機器がある。",
+      "say": "屋外式には、集合住宅で開放廊下に面した配管スペースの扉に設置できるものがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ビーエフ式、エフエフ式は屋外から給気筒で燃焼空気を取り入れる密閉式で、室内の専用給気口は必要としない。",
+      "say": "燃焼するための空気を、室内から取る方式か、屋外から管で取る方式かを分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -232,7 +232,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "自然給排気式（BF式）機器又は強制給排気式（FF式）機器を設置する場合には、専用の給気口が必要である。",
-      "error_span": "自然給排気式（BF式）機器又は強制給排気式（FF式）機器を設置する場合には、専用の給気口が必要である。",
+      "error_span": "専用の給気口が必要",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -293,6 +293,23 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "燃焼器に給気する場所",
+      "rows": [
+        [
+          "室内の空気を使う機器",
+          "必要な給気を室内に確保"
+        ],
+        [
+          "BF・FF 式",
+          "給気筒から屋外の空気を取り入れる"
+        ]
+      ]
     }
   ]
 }

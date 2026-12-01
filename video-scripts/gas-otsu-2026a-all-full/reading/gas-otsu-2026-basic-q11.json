@@ -135,7 +135,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。8キログラム毎秒です。",
+      "say": "正解は4番。1秒に流れる質量に最も近いのは8キログラムです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "密度0点5キログラム割るエルイコール500キログラム毎立方メートル、半径0点05メートル、断面積パイ、0点05メートル、の二乗イコール0点007854平方メートル。体積流量は0点007854かける2イコール0点015708立方メートル割るエス。",
+      "say": "毎秒8キログラムです。内径10センチメートルなので半径は0.05メートル、流速は毎秒2メートルです。半径を2乗し円周率を掛けて断面積を出し、速さを掛けると毎秒約0.0157立方メートルです。密度0.5キログラム毎リットルは、毎立方メートル500キログラムです。掛けると毎秒約7.85キログラムです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0点004キログラム毎秒は密度のケージー割るエルからキログラム毎立方メートルへの換算を反映していない。",
+      "say": "0.004は単位をそろえて求めた値より大幅に小さくなります。リットルと立方メートルの換算が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、0点008キログラム毎秒は流量7点854キログラム毎秒の約1000分の1です。",
+      "say": "0.008は正しい値のおよそ1000分の1です。0.5を毎立方メートルの密度として使うと、この違いが出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、0点032キログラム毎秒は断面積、密度、流速の積7点854キログラム毎秒と合わない。",
+      "say": "0.032も質量流量として小さすぎます。断面積、速さ、同じ体積単位の密度をすべて掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、32キログラム毎秒は半径と直径を取り違えて面積を4倍にしたときに近い。",
+      "say": "32は直径を半径と思って面積を4倍にした値に近くなります。半径は直径の半分です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "質量流量は500かける0点015708イコール7点854キログラム毎秒なので8キログラム毎秒が最も近い。",
+      "say": "面積に流速を掛けると体積流量です。体積の単位をそろえ、密度を掛けると質量流量になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.004",
-      "error_span": "0.004",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -222,7 +222,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.008",
-      "error_span": "0.008",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -230,7 +230,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.032",
-      "error_span": "0.032",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -246,7 +246,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "32",
-      "error_span": "32",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -346,6 +346,46 @@
       "literal": "・",
       "meaning": "記述の区切りまたは記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "円管の質量流量",
+      "rows": [
+        [
+          "断面積",
+          "π × 0.05² ≈ 0.00785 m²"
+        ],
+        [
+          "体積流量",
+          "0.00785 × 2 ≈ 0.0157 m³/s"
+        ],
+        [
+          "密度の換算",
+          "0.5 kg/L = 500 kg/m³"
+        ],
+        [
+          "質量流量",
+          "0.0157 × 500 ≈ 7.85 kg/s"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "内径",
+          "10 cm"
+        ],
+        [
+          "平均流速",
+          "2 m/s"
+        ],
+        [
+          "密度",
+          "0.5 kg/L"
+        ]
+      ]
     }
   ]
 }

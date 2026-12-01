@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1000立方メートル毎時です。",
+      "say": "正解は3番。許容される最大流量は、毎時1000立方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "1000立方メートル毎時が正しい。低圧導管の圧力損失は同一条件で流量のほぼ2乗に比例するため、500かけるルート、かっこ開く、2点3マイナス1点5、かっこ閉じる、割る、かっこ開く、2点3マイナス2点1、かっこ閉じる、イコール1000。",
+      "say": "毎時1000立方メートルです。現在は毎時500立方メートルで、圧力は2.3から2.1キロパスカルに下がります。失う圧力は0.2です。出口を1.5まで許すと、差は0.8で4倍です。同じ低圧の管では圧力損失は流量のほぼ2乗に比例します。4の平方根は2なので、流量は500の2倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、700立方メートル毎時では圧力損失比0点8割る0点2イコール4に対する流量比ルート4イコール2を満たさない。",
+      "say": "700では元の1.4倍で、損失は約2倍です。許される4倍まで、まだ流量を増やせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、870立方メートル毎時では流量比が約1点74で、同一導管の圧力損失が元の4倍となる条件に合わない。",
+      "say": "870は約1.74倍で、損失は約3倍です。今回は4倍まで許されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、1500立方メートル毎時では流量比3、圧力損失比9となり、許容比4を超える。",
+      "say": "1500は3倍の流量です。損失が約9倍になり、上限を超えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -206,7 +206,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、2000立方メートル毎時では流量比4、圧力損失比16となり、許容比4を超える。",
+      "say": "2000は流量を4倍にしています。圧力損失はその2乗の約16倍になり、条件を超えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -217,7 +217,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "低圧導管の圧力損失は同一条件で流量のほぼ2乗に比例するため、500かけるルート、かっこ開く、2点3マイナス1点5、かっこ閉じる、割る、かっこ開く、2点3マイナス2点1、かっこ閉じる、イコール1000。",
+      "say": "圧力の差が4倍になっても、流量は4倍にはなりません。損失の倍率の平方根を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "700",
-      "error_span": "700",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -238,7 +238,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "870",
-      "error_span": "870",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     },
@@ -254,7 +254,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1500",
-      "error_span": "1500",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-15"
     },
@@ -262,7 +262,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2000",
-      "error_span": "2000",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-16"
     }
@@ -384,6 +384,46 @@
       "literal": "]",
       "meaning": "書式または区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "同じ導管の最大流量",
+      "rows": [
+        [
+          "現在の圧力差",
+          "2.3 − 2.1 = 0.2 kPa"
+        ],
+        [
+          "許容される差",
+          "2.3 − 1.5 = 0.8 kPa"
+        ],
+        [
+          "流量の倍率",
+          "√(0.8 ÷ 0.2) = 2"
+        ],
+        [
+          "最大流量",
+          "500 × 2 = 1,000 m³/h"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "現在の流量",
+          "500 m³/h"
+        ],
+        [
+          "入口圧力",
+          "2.3 kPa"
+        ],
+        [
+          "出口の許容下限",
+          "1.5 kPa"
+        ]
+      ]
     }
   ]
 }

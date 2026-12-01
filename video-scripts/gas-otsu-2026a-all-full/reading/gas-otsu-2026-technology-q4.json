@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ハ、ホです。",
+      "say": "正解は5番。分析で使うガスと検出器の説明を取り違えたハとホです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "イは正しい。ダブリューアイは総発熱量をガス比重の平方根で割った値です。ロは正しい。真発熱量は生成水蒸気の凝縮潜熱を回収しない発熱量です。ハは誤り。キャリアガスには分析成分と反応しにくいヘリウム、窒素などを使い、酸素を用いるとはいえません。ニは正しい。液化成分の析出は熱量変化や閉塞を招くため露点管理が必要です。ホは誤り。",
+      "say": "ハとホです。ハのキャリアガスは、分析する成分を装置に運ぶガスです。成分と反応しにくいヘリウムや窒素を使うため、高純度の酸素とした点が違います。ホの水素炎イオン化検出器は主に有機化合物を高感度で検出します。無機化合物にも広く使えて感度が低い、という説明が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは正しい。ダブリューアイは総発熱量をガス比重の平方根で割った値です。ハは誤り。キャリアガスには分析成分と反応しにくいヘリウム、窒素などを使い、酸素を用いるとはいえません。この2記述の組合せは該当しない。",
+      "say": "イとハです。酸素をキャリアガスとしたハは誤りです。総発熱量を比重の平方根で割るウォッベ指数のイは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イは正しい。ダブリューアイは総発熱量をガス比重の平方根で割った値です。ニは正しい。液化成分の析出は熱量変化や閉塞を招くため露点管理が必要です。この2記述の組合せは該当しない。",
+      "say": "イとニです。発熱量と比重から指数を求めることも、露点を管理して液化や閉塞を防ぐことも正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ロは正しい。真発熱量は生成水蒸気の凝縮潜熱を回収しない発熱量です。ニは正しい。液化成分の析出は熱量変化や閉塞を招くため露点管理が必要です。この2記述の組合せは該当しない。",
+      "say": "ロとニです。真発熱量で水の凝縮熱を除くことも、導管内で液化すると熱量が低下し、詰まる場合があることも正しいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ロは正しい。真発熱量は生成水蒸気の凝縮潜熱を回収しない発熱量です。ホは誤り。エフアイディーは主に有機化合物を高感度で検出し、無機化合物全般を検出できるわけではありません。この2記述の組合せは該当しない。",
+      "say": "ロとホです。検出対象と感度を取り違えたホは誤りです。水蒸気が水になるときに戻る熱を総発熱量から引くロは正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "エフアイディーは主に有機化合物を高感度で検出し、無機化合物全般を検出できるわけではありません。",
+      "say": "試料を運ぶガスと、試料の成分を見つける検出器は、ガス分析で違う仕事をします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "イ、ニ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロ、ホ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -289,6 +289,31 @@
       "literal": "改行",
       "meaning": "本文と記述の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "ガスの品質と分析に関わる用語",
+      "rows": [
+        [
+          "ウォッベ指数",
+          "総発熱量 ÷ √比重"
+        ],
+        [
+          "真発熱量",
+          "総発熱量 − 水蒸気の凝縮熱"
+        ],
+        [
+          "キャリアガス",
+          "試料を運ぶヘリウムや窒素など"
+        ],
+        [
+          "FID",
+          "有機化合物を高感度で検出"
+        ]
+      ]
     }
   ]
 }

@@ -161,7 +161,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2かける10のマイナス4乗平方メートルです。",
+      "say": "正解は2番。元の断面積は、2掛ける10のマイナス4乗平方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "引張応力シグマイコールエフ割るエーよりエーイコールエフ割るシグマ。エフイコール30キロニュートンイコール3点0かける10の四乗エヌ、シグマイコール150メガパスカルイコール1点5かける10の八乗エヌ割る平方メートルなのでエーイコール、かっこ開く、3点0かける10の四乗、かっこ閉じる、割る、かっこ開く、1点5かける10の八乗、かっこ閉じる、イコール2点0かける10のマイナス4乗平方メートル。",
+      "say": "2掛ける10のマイナス4乗平方メートルです。引く力は30キロニュートン、引張応力は150メガパスカルです。応力は、面積あたりにかかる力です。力を30000ニュートンに、応力を1平方メートルあたり1億5000万ニュートンに直します。前者を後者で割ると、0.0002平方メートルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、2かける10のマイナス7乗平方メートルは単位換算を誤り1000分の1にした値です。",
+      "say": "2掛ける10のマイナス7乗は、正しい断面積の1000分の1です。キロニュートンをニュートンへ直すと1000倍です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、5かける10のマイナス4乗平方メートルなら応力は60メガパスカルにしかならない。",
+      "say": "5掛ける10のマイナス4乗なら、応力は60メガパスカルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、2かける10のマイナス1乗平方メートルなら応力は0点15メガパスカルにしかならない。",
+      "say": "2掛ける10のマイナス1乗なら、応力は0.15メガパスカルまで下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、5かける10のマイナス1乗平方メートルなら応力は0点06メガパスカルにしかならない。",
+      "say": "5掛ける10のマイナス1乗なら、応力は0.06メガパスカルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "エフイコール30キロニュートンイコール3点0かける10の四乗エヌ、シグマイコール150メガパスカルイコール1点5かける10の八乗エヌ割る平方メートルなのでエーイコール、かっこ開く、3点0かける10の四乗、かっこ閉じる、割る、かっこ開く、1点5かける10の八乗、かっこ閉じる、イコール2点0かける10のマイナス4乗平方メートル。",
+      "say": "応力が力割る面積なので、断面積は力割る応力です。キロとメガを基本の単位に直してから割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2×10⁻⁷",
-      "error_span": "2×10⁻⁷",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -256,7 +256,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "5×10⁻⁴",
-      "error_span": "5×10⁻⁴",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     },
@@ -264,7 +264,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2×10⁻¹",
-      "error_span": "2×10⁻¹",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-15"
     },
@@ -272,7 +272,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5×10⁻¹",
-      "error_span": "5×10⁻¹",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-16"
     }
@@ -384,6 +384,38 @@
       "literal": "⁸",
       "meaning": "演算または指数",
       "reading": "の八乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "力と応力から断面積を求める",
+      "rows": [
+        [
+          "力の単位をそろえる",
+          "30 kN = 30,000 N"
+        ],
+        [
+          "応力の単位をそろえる",
+          "150 MPa = 150,000,000 N/m²"
+        ],
+        [
+          "断面積",
+          "30,000 ÷ 150,000,000 = 2 × 10⁻⁴ m²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "引張力",
+          "30 kN"
+        ],
+        [
+          "引張応力",
+          "150 MPa"
+        ]
+      ]
     }
   ]
 }

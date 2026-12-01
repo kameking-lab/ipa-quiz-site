@@ -129,7 +129,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。3です。",
+      "say": "正解は3番。正しいのはイ、ロ、ホの3つです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "正しいのはイ、ロ、ホの3つ。イはガス事業法13条、ロは18条、ホは89条に合致。",
+      "say": "3つです。イは小売事業者が需要を満たす供給力を確保する義務です。ロは、供給するガスの熱量、圧力、燃焼性を測り、記録を保存する義務です。ホは、委託を受けて製造する条件を定めた約款を、製造事業者が届け出る義務です。3つを数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イ、ロ、ホの3命題が正しいので1つではありません。",
+      "say": "1つです。小売に供給力を確保する義務、ガスの性質を測る義務の両方があるため、少なくとも2つあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イ、ロ、ホの3命題が正しいので2つではありません。",
+      "say": "2つです。小売のイとロに加え、ガス受託製造の約款を届け出るホも正しいです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ハ、ニは誤りなので4つではありません。",
+      "say": "4つです。ハの最終保障供給は小売の義務ではありません。ニの託送供給約款は原則として認可なので、いずれも外れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、ハ、ニは誤りなので5つ全部ではありません。",
+      "say": "5つです。最終保障供給の担当を小売としたハと、認可を届出としたニは誤りです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -195,7 +195,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ハの最終保障供給義務は一般ガス導管事業者、47条2項、にあり、ニの一般ガス導管事業者の託送供給約款は原則として届出でなく認可、48条1項。",
+      "say": "最終保障供給を担うのは一般ガス導管事業者です。その託送供給約款は、原則として大臣の認可を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1",
-      "error_span": "1",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-11"
     },
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
     },
@@ -232,7 +232,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4",
-      "error_span": "4",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
     },
@@ -240,7 +240,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-14"
     }
@@ -266,6 +266,27 @@
     {
       "claim": "ハの最終保障供給義務は一般ガス導管事業者(47条2項)にあり、ニの一般ガス導管事業者の託送供給約款は原則として届出でなく認可(48条1項)。",
       "source": "https://laws.e-gov.go.jp/law/329AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "事業者の義務を見分ける",
+      "rows": [
+        [
+          "イ・ロ 小売",
+          "供給力を確保、熱量等を測って記録"
+        ],
+        [
+          "ハ・ニ 一般ガス導管",
+          "最終保障供給、託送約款は原則認可"
+        ],
+        [
+          "ホ ガス製造",
+          "受託製造の約款を届出"
+        ]
+      ]
     }
   ]
 }
