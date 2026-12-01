@@ -1,0 +1,258 @@
+{
+  "question_id": "jidosha-2025-second-2-diesel-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_2d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2025/20260322_kai.pdf"
+  },
+  "original": {
+    "prompt": "ゲージ・マニホールドによるエアコンの点検に関する記述として、不適切なものは次のうちどれか。なお、エンジンを始動し、エアコン・スイッチをONにして、全てのドアを開けた状態とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1) 吸い込み口切り替えの位置を内気にする。"
+      },
+      {
+        "label_official": "2",
+        "text": "(2) エンジン回転速度を基準値（一般的に1,500 min⁻¹）にする。"
+      },
+      {
+        "label_official": "3",
+        "text": "(3) ブロア・モータの速度を最大にして、温度設定を最強冷にする。"
+      },
+      {
+        "label_official": "4",
+        "text": "(4) ゲージ・マニホールドの圧力値は、低圧側が0.15 MPa～0.25 MPa、高圧側が2.37 MPa～2.57 MPaであれば、冷媒量は正常と判断できる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ゲージ・マニホールドによるエアコンの点検について、不適切なものはどれですか。",
+    "direction": "incorrect",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。ゲージ・マニホールドによるエアコンの点検。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ゲージ、マニホールドによるエアコンの点検に関する記述として、不適切なものは次のうちどれか。なお、エンジンを始動し、エアコン、スイッチをオー、エヌにして、全てのドアを開けた状態とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。吸い込み口切り替えの位置を内気にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エンジン回転速度を基準値、一般的に1500回転毎分、にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ブロア、モータの速度を最大にして、温度設定を最強冷にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ゲージ、マニホールドの圧力値は、低圧側が0.15メガパスカルから0.25メガパスカル、高圧側が2.37メガパスカルから2.57メガパスカルであれば、冷媒量は正常と判断できる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ゲージ、マニホールドによるエアコンの点検について、不適切なものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ゲージ、マニホールドの圧力値は、低圧側が0.15メガパスカルから0.25メガパスカル、高圧側が2.37メガパスカルから2.57メガパスカルであれば、冷媒量は正常と判断できる」という内容でした。高圧側2.37から2.57メガパスカルは正常と即断できず、外気温、条件に応じた基準値と比較する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「吸い込み口切り替えの位置を内気にする」という内容でした。内気循環にして吸気条件を合わせる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エンジン回転速度を基準値、一般的に1500回転毎分、にする」という内容でした。約1500回転毎分の規定回転で点検する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ブロア、モータの速度を最大にして、温度設定を最強冷にする」という内容でした。最大風量、最強冷で作動条件を揃える。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "(4) ゲージ・マニホールドの圧力値は、低圧側が0.15 MPa～0.25 MPa、高圧側が2.37 MPa～2.57 MPaであれば、冷媒量は正常と判断できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1) 吸い込み口切り替えの位置を内気にする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "(2) エンジン回転速度を基準値（一般的に1,500 min⁻¹）にする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(3) ブロア・モータの速度を最大にして、温度設定を最強冷にする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "ゲージ・マニホールドによるエアコンの点検",
+      "rows": [
+        [
+          "ゲージ・マニホールドの圧力値は",
+          "高圧側2.37～2.57 MPaは正常と即断できず"
+        ],
+        [
+          "吸い込み口切り替えの位置を内気にする",
+          "内気循環にして吸気条件を合わせる"
+        ],
+        [
+          "ブロア・モータの速度を最大にして",
+          "最大風量・最強冷で作動条件を揃える"
+        ]
+      ]
+    }
+  ]
+}
