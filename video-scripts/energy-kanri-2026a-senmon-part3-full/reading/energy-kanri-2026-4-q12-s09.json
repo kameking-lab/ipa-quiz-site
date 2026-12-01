@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。ピー、アイです。",
+      "say": "正解はオ。この流量の調節に向くのは比例と積分を組み合わせたピーアイ動作です。",
       "transform_codes": [
         "formula",
         "label"
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "流量は応答が速く脈動も含むため微分動作を避け、通常は比例と積分のピー、アイ動作を用います。",
+      "say": "オのピーアイです。比例で今のずれに反応し、積分でずれが続いた分をためて直します。流量は細かく揺れやすいため、変化の速さをそのまま使う微分は通常避けます。",
       "transform_codes": [
         "formula"
       ],
@@ -225,7 +225,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ディーは変化速度に応じて出力し、測定値の脈動を増幅しやすい動作。この空欄ではピー、アイが該当します。",
+      "say": "アのディーは微分動作です。流量が細かく揺れると、その変化にも大きく反応します。",
       "transform_codes": [
         "formula",
         "label"
@@ -236,7 +236,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。アイは偏差を時間積分して定常偏差を除く動作で、比例動作と組み合わせることが多い。",
+      "say": "イのアイは積分動作です。ここでは比例と一緒に使って、今のずれにも対応します。",
       "transform_codes": [
         "label"
       ],
@@ -246,7 +246,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ピーは偏差に比例して出力し、定常偏差が残り得る動作。",
+      "say": "ウのピーは今のずれに比例します。比例だけだと運転が安定した後もずれが残る場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -256,7 +256,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ピー、ディーは比例と微分を組み合わせるが、脈動を増幅しやすく定常偏差も除けない動作。",
+      "say": "エのピーディーには微分があります。流量の脈動に反応しやすく、続くずれを積分で直す働きもありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -267,7 +267,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "空欄9は、ピー、アイです。",
+      "say": "流量の細かな揺れに過度に反応せず、安定後のずれを取り除くため、比例と積分を使います。",
       "transform_codes": [],
       "choice_label": "オ"
     }
@@ -294,7 +294,7 @@
       "verdict": "incorrect",
       "judgement_span": "P",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -379,6 +379,34 @@
       "literal": "PI",
       "meaning": "英字・変数",
       "reading": "ピー、アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "流量調節に向く動作",
+      "rows": [
+        [
+          "P：比例",
+          "今の偏差に応じて操作"
+        ],
+        [
+          "I：積分",
+          "偏差を時間にわたってためる"
+        ],
+        [
+          "D：微分",
+          "変化の速さに反応。細かな揺れも拾う"
+        ]
+      ]
     }
   ]
 }

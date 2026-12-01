@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。空気です。",
+      "say": "正解はウ。低圧側へ外から入るおそれがあるのは、空気です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "低圧部は大気圧より低いため、軸貫通部から外部の空気が侵入しやすく、軸封で防止します。",
+      "say": "ウの空気です。低圧側は大気圧より低くなるため、軸のすき間を通って外気が中へ入りやすくなります。軸封はその侵入を抑えます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。油ではなく、大気から真空側へ流入しようとする空気が対象。",
+      "say": "アの油は軸を滑らかに回すなどのために使います。外気から入る流体ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。復水器の冷却水として海水を使う場合もあるが、軸封から低圧部へ侵入する外気とは異なる。",
+      "say": "イの海水は復水器などの冷却に使う場合があります。軸が外に出る部分の周囲は大気です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。蒸気はタービン内の作動流体であり、外部大気から低圧部へ侵入する流体は空気。",
+      "say": "エの蒸気は内部を流す作動流体です。低圧部へ外から入ってくるのは外の空気です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。ここは冷却系からの漏水ではなく、外気が低圧部に侵入する現象を問う。",
+      "say": "オの冷却水は別の系統を通ります。ここでは大気から中に入る流体を問います。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄3は、空気です。",
+      "say": "高圧側と低圧側で、圧力差の向きが変わります。低圧側では外の空気が内側へ進みます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "油",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -291,6 +291,34 @@
       "literal": "1) ",
       "meaning": "識別記号",
       "reading": "項目1。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "低圧側で軸封が抑える流れ",
+      "rows": [
+        [
+          "圧力の関係",
+          "外気 ＞ タービン内"
+        ],
+        [
+          "流れやすい向き",
+          "外部から内部へ"
+        ],
+        [
+          "流体",
+          "空気"
+        ]
+      ]
     }
   ]
 }

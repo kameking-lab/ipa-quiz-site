@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。赤外線ガス分析法です。",
+      "say": "正解はイ。この比較で応答が速いのは、赤外線ガス分析法です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "赤外線法は測定セル内の吸収を直接検出するため、成分分離時間が必要なガスクロマトグラフ法より速く応答します。",
+      "say": "イの赤外線ガス分析法は、測定する場所を通った光の弱まりをすぐに読みます。ガスを別々の成分に分けて検出を待つ時間がいりません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ガスクロマトグラフ法は成分を分離する時間が必要で、この比較では赤外線法の方が応答が速い。",
+      "say": "アのガスクロマトグラフ法は、管の中で成分ごとに進む速さが違うことを利用するので、分かれるまで待ちます。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ガスクロマトグラフ法には分離時間が必要なので、この比較では応答速度は同等ではありません。",
+      "say": "ウは同等としていますが、分離の時間を待たずに信号を読める方が、この比較では速くなります。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄9は、赤外線ガス分析法です。",
+      "say": "応答の速さは、ガスを測定装置に入れてから値が出るまでに、成分を分ける必要があるかで変わります。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "ガスクロマトグラフ法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "両方法とも同等",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -228,6 +228,32 @@
       "literal": "[9]",
       "meaning": "識別記号",
       "reading": "空欄9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "ガス分析の応答時間",
+      "rows": [
+        [
+          "赤外線",
+          "光の吸収をその場で測る"
+        ],
+        [
+          "ガスクロマトグラフ",
+          "成分を分離して検出する"
+        ],
+        [
+          "この比較",
+          "赤外線の方が応答が速い"
+        ]
+      ]
     }
   ]
 }

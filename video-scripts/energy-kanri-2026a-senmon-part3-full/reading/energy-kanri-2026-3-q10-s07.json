@@ -157,7 +157,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ブイ、シー、オー、添字2、割る括弧、括弧、アルファマイナス0.21、括弧閉じブイ、添字エー、0プラスブイ、シー、オー、添字2、プラスブイ、エイチ、添字2、オー、括弧閉じです。",
+      "say": "正解はエ。二酸化炭素の割合は、生成した二酸化炭素の体積を、湿った排ガス全体の体積で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -169,7 +169,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "湿り排ガス量は供給空気アルファブイ、添字エー、0から消費酸素0.21ボルト、添字エー、0を引き、生成シーオーツーとエイチツーオーを加えた量。",
+      "say": "エの分母は、送った空気から燃焼で使った酸素を引き、新しくできた二酸化炭素と水蒸気を足した量です。理論空気の21パーセントが燃焼にちょうど必要な酸素です。残った窒素や酸素も、排ガスの体積に入ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -182,7 +182,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。供給空気量は湿り燃焼排ガス量と異なり、分母として適さない。",
+      "say": "アは送った空気だけを分母にしています。生成物が加わり、酸素の一部が使われた後の体積が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。供給空気のうち反応で消費される酸素0.21ボルト、添字エー、0を差し引く必要があります。",
+      "say": "イは送った空気に生成物を足しますが、使われた酸素を引いていません。",
       "transform_codes": [
         "formula",
         "label",
@@ -204,7 +204,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。反応で消費されるのは理論空気全量ではなく、その酸素分だけ。窒素は排ガスに残る。",
+      "say": "ウは理論空気を全部引いています。酸素は使われますが、窒素は排ガスに残ります。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "これを分母とします。",
+      "say": "湿り排ガスには水蒸気も入ります。燃える前後で消えた気体と、新しくできた気体を数え直します。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "Vco₂/(αVₐ0)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "Vco₂/(αVₐ0＋Vco₂＋Vh₂o)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -443,6 +443,38 @@
       "literal": "−",
       "meaning": "式・化学式の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "湿り排ガス中の CO₂ の割合",
+      "rows": [
+        [
+          "供給空気から引く量",
+          "消費した酸素 0.21Vₐ₀"
+        ],
+        [
+          "排ガスへ足す量",
+          "生成した CO₂ と H₂O"
+        ],
+        [
+          "体積割合",
+          "生成した CO₂ の体積 ÷ 湿り排ガス全体"
+        ]
+      ],
+      "pinned_numbers": [
+        "空気中の酸素21%",
+        "湿り排ガスは水蒸気を含む"
+      ],
+      "progressive": true
     }
   ]
 }

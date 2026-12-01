@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。煙管です。",
+      "say": "正解はア。中を高温の燃焼ガスが通る管は、煙管です。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "煙管は内部に燃焼ガスを流し、その周囲のボイラ水へ熱を伝える。",
+      "say": "アの煙管です。燃焼ガスが管の中を通り、外側の水へ熱が移ります。多くの管を水の中に通すことで、熱が伝わる面を増やせます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。降水管は水管ボイラで低温側の水を下降させる管で、この丸ボイラの説明とは異なる。",
+      "say": "イの降水管は、水管ボイラなどで水を下へ流す管です。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。上昇管は水管ボイラ等で水・蒸気を上昇させる管で、この煙管の説明ではありません。",
+      "say": "ウの上昇管は、水や蒸気が上向きに流れる通路です。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ここで問うのは燃焼ガスを内部に流す煙管で、水を内部で蒸発させる管の名称ではありません。",
+      "say": "エの蒸発管では、内部の水を加熱し蒸気にします。煙管の中を通るのは水ではなく燃焼ガスです。",
       "transform_codes": [
         "label"
       ],
@@ -234,7 +234,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "丸ボイラの伝熱面として多数配置できます。",
+      "say": "煙管か水管か迷うときは、管の内側を燃焼ガスが通るか、水や蒸気が通るかを確かめます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "降水管",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "上昇管",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -333,6 +333,33 @@
       "literal": "[3]",
       "meaning": "識別記号",
       "reading": "空欄3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "ボイラの管の内側を通る物",
+      "rows": [
+        [
+          "煙管",
+          "燃焼ガス"
+        ],
+        [
+          "水管・蒸発管",
+          "水や蒸気"
+        ],
+        [
+          "煙管から伝わる先",
+          "管の周りの水"
+        ]
+      ]
     }
   ]
 }

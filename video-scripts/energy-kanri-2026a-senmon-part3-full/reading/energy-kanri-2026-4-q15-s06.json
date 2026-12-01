@@ -192,7 +192,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。熱容量流量の小さいです。",
+      "say": "正解はエ。最大量を決めるのは、熱容量流量の小さい側です。",
       "transform_codes": [
         "label"
       ],
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "熱容量流量の小さい側が他方の入口温度に達するときが限界なので、キュー、添字エムエーエックス、イコールシー、添字エムアイエヌ、括弧、ティー、添字エイチ1、マイナスティー、添字シー1、括弧閉じとなります。",
+      "say": "エの熱容量流量の小さい側です。熱容量流量は、毎秒流れる量と、1キログラムを1度変えるための熱の積です。小さい方は少ない熱で温度が大きく変わり、相手の入口の温度に先に届きます。",
       "transform_codes": [
         "formula"
       ],
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。質量流量だけでは熱容量流量を決められない。質量流量と比熱の積の小さい側が限界を決める。",
+      "say": "アの質量流量の大きさだけでは、温度を変えるのに必要な熱は分かりません。",
       "transform_codes": [
         "label"
       ],
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。質量流量が小さくても比熱が大きければ熱容量流量は大きくなり得る。",
+      "say": "イの質量流量が小さい方でも、比熱が十分に大きければ、熱容量流量は大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。熱容量流量が大きい側で最大温度差を掛けると、小さい側の実現できる熱交換量を超える。",
+      "say": "ウの熱容量流量の大きい方は、同じ熱を受け渡しても温度の変化が小さくなります。先に限界に達するのは反対側です。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。比熱だけでは限界熱量を決められず、質量流量も考慮した熱容量流量を比較します。",
+      "say": "オの比熱の大きさは1キログラム当たりです。実際には何キログラム流れるかも関係します。",
       "transform_codes": [
         "label"
       ],
@@ -252,7 +252,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。比熱が小さい側とは限らず、比熱と質量流量の積の小さい側を使います。",
+      "say": "カの比熱の小ささだけでは選べません。質量流量と掛けた値を比べます。",
       "transform_codes": [
         "label"
       ],
@@ -262,7 +262,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄6は、熱容量流量の小さいです。",
+      "say": "同じ熱を受け渡して温度が大きく変わる流体が、交換できる熱量の上限を決めます。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "質量流量の大きい",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -281,7 +281,7 @@
       "verdict": "incorrect",
       "judgement_span": "質量流量の小さい",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -427,6 +427,35 @@
       "literal": "−",
       "meaning": "式・化学式の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "compare",
+      "title": "熱交換量の上限を決める側",
+      "rows": [
+        [
+          "熱容量流量",
+          "質量流量 × 比熱"
+        ],
+        [
+          "比較",
+          "熱容量流量が小さい側を選ぶ"
+        ],
+        [
+          "最大交換熱量",
+          "小さい側の熱容量流量 × 入口温度の差"
+        ]
+      ]
     }
   ]
 }

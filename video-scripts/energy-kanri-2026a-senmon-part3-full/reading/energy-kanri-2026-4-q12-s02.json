@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。検出です。",
+      "say": "正解はア。装置の出力を測って戻すビーは、検出部です。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ビーは制御対象の出力を測定して帰還信号とするため、検出部に相当します。",
+      "say": "アの検出です。たとえば温度の制御なら、実際の温度を測り、調節する側に戻します。現在の値が分かるから、目標と比べられます。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。制御演算は偏差に応じて操作部への出力を計算する働き。この空欄では検出が該当します。",
+      "say": "イの制御演算は、目標と測定値の差から、弁などへの指示を計算します。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。動作は一般的な機器の動きを表す語で、この部分の機能名としては不十分。",
+      "say": "ウの動作は機器全般の動きを指し、測る部分を表す名前ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -234,7 +234,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。比較は目標値と測定値を突き合わせて偏差を求める働き。",
+      "say": "エの比較は、戻された測定値を目標と引き比べます。その前にビーが値を測ります。",
       "transform_codes": [
         "label"
       ],
@@ -244,7 +244,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。変換は量や信号の形式を別のものへ変える働き。",
+      "say": "オの変換は、ある量を別の形で表すことです。ここで答えるのは制御対象から値を測る働きです。",
       "transform_codes": [
         "label"
       ],
@@ -254,7 +254,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。補償は制御系の特性を改善する働き。",
+      "say": "カの補償は応答を改善する働きです。今の温度などを知る働きは検出です。",
       "transform_codes": [
         "label"
       ],
@@ -264,7 +264,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄2は、検出です。",
+      "say": "フィードバックでは、実際にどうなったかを測って制御の入り口へ戻します。その測定が検出部の役目です。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -283,7 +283,7 @@
       "verdict": "incorrect",
       "judgement_span": "制御演算",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -291,7 +291,7 @@
       "verdict": "incorrect",
       "judgement_span": "動作",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -299,7 +299,7 @@
       "verdict": "incorrect",
       "judgement_span": "比較",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s20"
     },
     {
@@ -307,7 +307,7 @@
       "verdict": "incorrect",
       "judgement_span": "変換",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -315,7 +315,7 @@
       "verdict": "incorrect",
       "judgement_span": "補償",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     }
   ],
@@ -377,6 +377,35 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "測定値を戻す検出部",
+      "rows": [
+        [
+          "測るもの",
+          "制御対象の出力"
+        ],
+        [
+          "Bの働き",
+          "出力を検出して信号にする"
+        ],
+        [
+          "信号の送り先",
+          "目標と比べる所"
+        ]
+      ]
     }
   ]
 }

@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。熱回収です。",
+      "say": "正解はエ。冷房と暖房を同時に行うと、冷房側で出た熱を回収できます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "冷房ユニットが水に放出した熱を暖房ユニットが吸収して利用できるため、冷暖房が同時に存在すると熱回収できます。",
+      "say": "エの熱回収です。冷房のために部屋から出した熱を、水の配管へ送ります。別の部屋の暖房がその熱を利用すれば、熱を捨てずに別の用途へ回せます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。加湿は空気中の水分量を増やす操作。この空欄では熱回収が適切。",
+      "say": "アの加湿は水蒸気を加える操作です。冷房から出る熱を使い直すこととは違います。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。加熱のみは暖房側だけに着目した処理。",
+      "say": "イの加熱のみでは、暖房側だけを表します。冷房側から熱を受け取れることがポイントです。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。冷却のみは冷房側だけに着目した処理。",
+      "say": "ウの冷却のみでは、冷房で出た熱が暖房に使われる点が抜けています。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄6は、熱回収です。",
+      "say": "冷やす部屋と暖める部屋が同時にあるとき、水を通して熱を一方から他方へ再利用できます。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "加熱のみ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -251,6 +251,33 @@
       "literal": "3) ",
       "meaning": "識別記号",
       "reading": "項目3。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "冷暖房が同時にある場合の熱回収",
+      "rows": [
+        [
+          "冷房",
+          "取り除いた熱を水へ"
+        ],
+        [
+          "水配管",
+          "その熱を暖房側に運ぶ"
+        ],
+        [
+          "暖房",
+          "冷房側で生じた熱を再利用"
+        ]
+      ]
     }
   ]
 }

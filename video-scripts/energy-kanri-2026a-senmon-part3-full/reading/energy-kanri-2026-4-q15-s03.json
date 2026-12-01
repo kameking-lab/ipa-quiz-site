@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "choices[キ]",
-      "say": "正解はキ。放出です。",
+      "say": "正解はキ。低温側で、管の外へ潜熱を放出します。",
       "transform_codes": [
         "label"
       ],
@@ -243,7 +243,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "低温側では凝縮に伴う潜熱を外部へ放出し、低温側流体を加熱します。",
+      "say": "キの放出です。潜熱は液体と気体の間で状態が変わるときの熱です。蒸気が液になったとき、その分の熱が低温側の流体に移って温めます。",
       "transform_codes": [],
       "choice_label": "キ"
     },
@@ -251,7 +251,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。移動は位置が変わることを表し、加熱時の相変化の名称ではない。この空欄では放出が適切。",
+      "say": "アの移動だけでは、熱を外へ渡すのか、受け取るのかが分かりません。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。吸引は吸い込む作用で、作動液の相変化ではありません。",
+      "say": "イの吸引は何かを吸い込むことです。低温側の作動液からは熱が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -271,7 +271,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。吸着は表面に物質が付着する現象。",
+      "say": "ウの吸着は別の物の表面に付くことです。外へ渡す熱のことではありません。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。凝縮は蒸気が液体になる相変化。",
+      "say": "エの凝縮は蒸気が液に戻る変化です。そのとき熱に起きるのが放出です。",
       "transform_codes": [
         "label"
       ],
@@ -291,7 +291,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。蒸発は液体が気体になる相変化。",
+      "say": "オの蒸発は高温側で、熱を取り込む過程です。",
       "transform_codes": [
         "label"
       ],
@@ -301,7 +301,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。昇華は固体が直接気体になる相変化。",
+      "say": "カの昇華は固体と気体の間の変化です。ヒートパイプは液と蒸気を使います。",
       "transform_codes": [
         "label"
       ],
@@ -311,7 +311,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "ク。放射は電磁波によって熱を伝えること。",
+      "say": "クの放射は電磁波で熱が運ばれることです。設問の空欄は凝縮で熱が外へ出ることを示します。",
       "transform_codes": [
         "label"
       ],
@@ -321,7 +321,7 @@
       "id": "s28",
       "role": "summary",
       "source_ref": "choices[キ]",
-      "say": "空欄3は、放出です。",
+      "say": "低温側では、液に戻る変化を凝縮、そこで熱が外に出ることを放出と呼び分けます。",
       "transform_codes": [],
       "choice_label": "キ"
     }
@@ -332,7 +332,7 @@
       "verdict": "incorrect",
       "judgement_span": "移動",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -340,7 +340,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸引",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -348,7 +348,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸着",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s23"
     },
     {
@@ -356,7 +356,7 @@
       "verdict": "incorrect",
       "judgement_span": "凝縮",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s24"
     },
     {
@@ -372,7 +372,7 @@
       "verdict": "incorrect",
       "judgement_span": "昇華",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s26"
     },
     {
@@ -388,7 +388,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s27"
     }
   ],
@@ -432,6 +432,37 @@
       "literal": "[4]",
       "meaning": "識別記号",
       "reading": "空欄4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28"
+      ],
+      "kind": "compare",
+      "title": "凝縮によって外に渡す熱",
+      "rows": [
+        [
+          "低温側での相変化",
+          "凝縮"
+        ],
+        [
+          "凝縮で出ていく熱",
+          "潜熱を放出"
+        ],
+        [
+          "温められるもの",
+          "管の外を流れる低温側流体"
+        ]
+      ]
     }
   ]
 }

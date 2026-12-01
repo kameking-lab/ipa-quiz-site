@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。キュー、添字エス、かけるローかけるシー、添字ピー、かける括弧、ティー、アールマイナスティー、エス、括弧閉じです。",
+      "say": "正解はエ。室内の顕熱負荷は、空気の質量流量、定圧比熱、室内と吹き出しの温度差を掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "顕熱負荷は質量流量ローキュー、添字エス、定圧比熱シー、添字ピー、室内と吹出しの温度差ティー、アールマイナスティー、エスの積となります。",
+      "say": "エは、風量に密度と定圧比熱を掛け、室内のアールと吹き出しのエスの温度差を掛けます。顕熱は温度が変わる分です。体積流量を質量に直し、1キログラムを1度変えるのに必要な熱を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。体積流量と温度差だけでは熱量流量にならず、密度と比熱が必要。",
+      "say": "アは体積流量に温度差を掛けるだけで、質量への換算も比熱もありません。",
       "transform_codes": [
         "label"
       ],
@@ -243,7 +243,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。キュー、添字エス、は体積流量なので密度ローによる質量流量への換算が必要。",
+      "say": "イは比熱を掛けていますが、風の量を質量に直すための密度がありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -254,7 +254,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。温度差から顕熱を求めるには、密度に加えて定圧比熱シー、添字ピー、を掛ける必要があります。",
+      "say": "ウは密度を掛けて質量にしていますが、温度差を熱に換える比熱が必要です。",
       "transform_codes": [
         "formula",
         "label"
@@ -265,7 +265,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄10は、キュー、添字エス、かけるローかけるシー、添字ピー、かける括弧、ティー、アールマイナスティー、エス、括弧閉じです。",
+      "say": "室内の顕熱だけを求めるので、混合空気ではなく室内と吹き出しを比べ、温度差と比熱を使います。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -292,7 +292,7 @@
       "verdict": "incorrect",
       "judgement_span": "Qₛ×ρ×(tR−tS)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -442,6 +442,38 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "calc",
+      "title": "室内の顕熱冷房負荷",
+      "rows": [
+        [
+          "空気の質量流量",
+          "ρ × Qₛ"
+        ],
+        [
+          "室内と吹出しの温度差",
+          "tR − tS"
+        ],
+        [
+          "顕熱負荷",
+          "ρ × Qₛ × cₚ × (tR − tS)"
+        ]
+      ],
+      "pinned_numbers": [
+        "R：室内、S：吹出し",
+        "cₚ：空気の定圧比熱"
+      ],
+      "progressive": true
     }
   ]
 }

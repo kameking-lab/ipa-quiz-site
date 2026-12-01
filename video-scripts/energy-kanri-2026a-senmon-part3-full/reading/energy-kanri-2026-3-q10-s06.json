@@ -167,7 +167,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。アルファブイ、添字エー、0です。",
+      "say": "正解はア。実際に供給する空気量は、理論空気量に空気比を掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -178,7 +178,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "空気比は実空気量割る理論空気量なので、ブイ、添字エー、イコールアルファブイ、添字エー、0。",
+      "say": "アは、空気比アルファと理論空気量の積です。空気比は、理論上必要な空気量の何倍を実際に送ったかです。理論量にその倍率を掛けます。",
       "transform_codes": [
         "formula"
       ],
@@ -188,7 +188,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。これは理論量を超える過剰空気の量で、実空気量全体ではありません。",
+      "say": "イは空気比から1を引くので、必要最低限を超えた空気の分だけです。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。シーオーツーとエイチツーオーは生成ガスであり、供給空気量に加えない。",
+      "say": "ウは実際の空気量に、二酸化炭素と水蒸気を足します。これらは燃えた後に生じる量です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。これは過剰空気に生成ガスを加えた式で、供給空気量を表さない。",
+      "say": "エは余分な空気量に生成ガスを足しています。燃焼前に送る空気全体を表せません。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄6は、アルファブイ、添字エー、0です。",
+      "say": "実際の空気量は理論上必要な分と余分な分を合わせた量です。空気比を使うと一度の掛け算で求められます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -246,7 +246,7 @@
       "verdict": "incorrect",
       "judgement_span": "αVₐ0＋Vco₂＋Vh₂o",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "(α−1)Vₐ0＋Vco₂＋Vh₂o",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -448,6 +448,33 @@
       "literal": "−",
       "meaning": "式・化学式の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "理論空気量と実際の空気量",
+      "rows": [
+        [
+          "理論空気量",
+          "Vₐ₀"
+        ],
+        [
+          "実際の空気量",
+          "αVₐ₀"
+        ],
+        [
+          "余分な空気量",
+          "(α − 1)Vₐ₀"
+        ]
+      ]
     }
   ]
 }

@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。キュー、添字エス、かけるローかける括弧、エイチ、エムマイナスエイチ、エス、括弧閉じです。",
+      "say": "正解はウ。コイルの冷却負荷は、吹き出す空気の質量流量と、コイル前後の比エンタルピー差の積です。",
       "transform_codes": [
         "formula",
         "label"
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "冷却負荷は質量流量ローキュー、添字エス、と比エンタルピー差エイチ、エムマイナスエイチ、エスの積で求める。",
+      "say": "ウは風量に空気の密度を掛け、エムからエスへの比エンタルピーの減少を掛けます。風量は体積なので、まず1秒分の質量に直します。比エンタルピーの差は空気1キログラムから取り除いた熱です。",
       "transform_codes": [
         "formula",
         "label"
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。キュー、添字エス、は体積流量なので、比エンタルピー差を掛ける前に密度ローで質量流量へ換算する必要があります。",
+      "say": "アは体積流量のままで、質量に換算する密度がありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -244,7 +244,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。質量換算の密度が欠け、比エンタルピー差にさらに比熱を掛ける点も不適切。",
+      "say": "イは密度を使わず、別に比熱を掛けています。エンタルピーの差には熱量がすでに含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -254,7 +254,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。比エンタルピー差は既に単位質量当たりの熱量であり、定圧比熱シー、添字ピー、をさらに掛けない。",
+      "say": "エは密度で質量に直していますが、比熱を掛け直す必要はありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -265,7 +265,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "比エンタルピー差には顕熱と潜熱が含まれる。",
+      "say": "エンタルピーの差を使うと、温度低下だけでなく、空気から水分が減るときの熱の変化も含められます。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "Qₛ×(hM−hS)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -300,7 +300,7 @@
       "verdict": "incorrect",
       "judgement_span": "Qₛ×ρ×cₚ×(hM−hS)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -452,6 +452,38 @@
       "literal": "×",
       "meaning": "式・化学式の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "calc",
+      "title": "冷却コイルの全熱負荷",
+      "rows": [
+        [
+          "空気の質量流量",
+          "ρ × Qₛ"
+        ],
+        [
+          "冷却前後の差",
+          "hM − hS"
+        ],
+        [
+          "冷却負荷",
+          "ρ × Qₛ × (hM − hS)"
+        ]
+      ],
+      "pinned_numbers": [
+        "M：混合空気、S：吹出し空気",
+        "Qₛ：体積流量、ρ：空気密度"
+      ],
+      "progressive": true
     }
   ]
 }

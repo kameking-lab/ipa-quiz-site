@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。蒸発です。",
+      "say": "正解はオ。ヒートパイプの高温側で起きるのは、作動液の蒸発です。",
       "transform_codes": [
         "label"
       ],
@@ -243,7 +243,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "高温側では作動液が熱を吸収して蒸発し、蒸気として低温側へ移動します。",
+      "say": "オの蒸発です。管の中の液が温かい側で熱を吸って気体になります。その蒸気が冷たい側へ動くと、液が吸った熱を運べます。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -251,7 +251,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。移動は位置が変わることを表し、加熱時の相変化の名称ではない。この空欄では蒸発が適切。",
+      "say": "アの移動は場所が変わることで、液が気体になる変化の名前ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。吸引は吸い込む作用で、作動液の相変化ではありません。",
+      "say": "イの吸引は何かを吸い込むことです。液体そのものが気体になるのは蒸発です。",
       "transform_codes": [
         "label"
       ],
@@ -271,7 +271,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。吸着は表面に物質が付着する現象。",
+      "say": "ウの吸着は、物質が別の物の表面に付くことです。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。凝縮は蒸気が液体になる相変化。",
+      "say": "エの凝縮は、気体から液体に戻る変化です。",
       "transform_codes": [
         "label"
       ],
@@ -291,7 +291,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。昇華は固体が直接気体になる相変化。",
+      "say": "カの昇華は、固体が液を経ずに気体になる変化です。",
       "transform_codes": [
         "label"
       ],
@@ -301,7 +301,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "キ。放出は熱を外部へ渡すこと。",
+      "say": "キの放出は、熱が外へ出ることです。温かい側では作動液が熱を受け取ります。",
       "transform_codes": [
         "label"
       ],
@@ -311,7 +311,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "ク。放射は電磁波によって熱を伝えること。",
+      "say": "クの放射は電磁波で熱を移します。管の中では作動液が状態を変えます。",
       "transform_codes": [
         "label"
       ],
@@ -321,7 +321,7 @@
       "id": "s28",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "空欄1は、蒸発です。",
+      "say": "高温側で液を蒸発させれば、温かい側から熱を受け取って、蒸気にその熱を運ばせられます。",
       "transform_codes": [],
       "choice_label": "オ"
     }
@@ -332,7 +332,7 @@
       "verdict": "incorrect",
       "judgement_span": "移動",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -340,7 +340,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸引",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -380,7 +380,7 @@
       "verdict": "incorrect",
       "judgement_span": "放出",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s26"
     },
     {
@@ -388,7 +388,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s27"
     }
   ],
@@ -432,6 +432,37 @@
       "literal": "[4]",
       "meaning": "識別記号",
       "reading": "空欄4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28"
+      ],
+      "kind": "compare",
+      "title": "ヒートパイプの高温側",
+      "rows": [
+        [
+          "作動液",
+          "外から熱を受け取る"
+        ],
+        [
+          "状態変化",
+          "液体から気体へ蒸発"
+        ],
+        [
+          "蒸気",
+          "管の中を低温側へ移動"
+        ]
+      ]
     }
   ]
 }

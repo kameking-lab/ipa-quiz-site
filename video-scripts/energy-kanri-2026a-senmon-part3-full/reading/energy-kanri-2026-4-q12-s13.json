@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ステップです。",
+      "say": "正解はイ。値を急に変え、その値で保つ入力はステップ入力です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "出力をある時刻にエックスだけ急に変え、その後一定に保つ入力はステップ入力です。",
+      "say": "イのステップです。時刻が来たら操作量を一段上げ、後はその高さのままにします。変更前後の値を時間に沿って並べると、階段の段差の形です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。インパルスは瞬間的なパルスの入力。この空欄ではステップが該当します。",
+      "say": "アのインパルスは、一瞬だけ変えてすぐ元に戻す入力です。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ランプは時間に比例して連続的に変える入力。",
+      "say": "ウのランプは、時間とともに一定の速さで上げたり下げたりする入力です。",
       "transform_codes": [
         "label"
       ],
@@ -215,7 +215,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。のこぎりは増加と急な戻りを周期的に繰り返す波形。",
+      "say": "エののこぎりでは、ゆっくりした増加と急な戻りを繰り返します。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄13は、ステップです。",
+      "say": "時間とともにどう値が変わるかを見ます。ステップは急に変えた後、新しい値を保ちます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "インパルス",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -322,6 +322,37 @@
       "literal": "T",
       "meaning": "英字・変数",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "試験入力の形",
+      "rows": [
+        [
+          "ステップ",
+          "急変し、その後一定"
+        ],
+        [
+          "インパルス",
+          "一瞬だけ変化"
+        ],
+        [
+          "ランプ",
+          "一定の速さで連続的に変化"
+        ],
+        [
+          "のこぎり波",
+          "増加と急な戻りを繰り返す"
+        ]
+      ]
     }
   ]
 }

@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。比較です。",
+      "say": "正解はエ。目標と測定値を差し引くシーは、比較部です。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "シーは目標値と測定値を比較し、その差である偏差を求める比較部です。",
+      "say": "エの比較です。目標の温度が60度で、実際は58度なら、差は2度です。シーでは、そのような目標と現在との差を出します。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。検出は制御量を測定して信号にする働き。この空欄では比較が該当します。",
+      "say": "アの検出は現在の値を測ることです。それだけでは目標との差は出ません。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。制御演算は偏差に応じて操作部への出力を計算する働き。",
+      "say": "イの制御演算は、比較で得た差を受け取って、操作量を計算します。",
       "transform_codes": [
         "label"
       ],
@@ -234,7 +234,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。動作は一般的な機器の動きを表す語で、この部分の機能名としては不十分。",
+      "say": "ウの動作は機器の働きを広く指します。設問の引き算は比較です。",
       "transform_codes": [
         "label"
       ],
@@ -244,7 +244,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。変換は量や信号の形式を別のものへ変える働き。",
+      "say": "オの変換は、信号を別の形に直すことです。シーには2つの値が入り、その差が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -254,7 +254,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。補償は制御系の特性を改善する働き。",
+      "say": "カの補償は制御系のふるまいを改善する働きです。シーは差を見つける部分です。",
       "transform_codes": [
         "label"
       ],
@@ -264,7 +264,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄3は、比較です。",
+      "say": "比較部には目標と測定値の2つが入り、その差を偏差として制御演算部に渡します。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -307,7 +307,7 @@
       "verdict": "incorrect",
       "judgement_span": "変換",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -315,7 +315,7 @@
       "verdict": "incorrect",
       "judgement_span": "補償",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     }
   ],
@@ -377,6 +377,35 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "フィードバック制御の比較部",
+      "rows": [
+        [
+          "入力1",
+          "目標値"
+        ],
+        [
+          "入力2",
+          "検出された測定値"
+        ],
+        [
+          "Cから出る量",
+          "偏差 = 目標値 − 測定値"
+        ]
+      ]
     }
   ]
 }

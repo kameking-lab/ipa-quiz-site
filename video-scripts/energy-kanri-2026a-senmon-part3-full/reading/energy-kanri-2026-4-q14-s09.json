@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。ピストンリングです。",
+      "say": "正解はウ。シリンダ壁に触れて気密を保つ部品は、ピストンリングです。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ピストンリングはシリンダ内の圧力や摺動・熱の負荷を受けるため、過給による高圧化で耐久性に配慮が必要。",
+      "say": "ウのピストンリングです。ピストンの周りにはめる輪で、ガスがすき間から抜けるのを防ぎます。高い圧力を受けながら壁に沿って動くので、熱や摩耗への強さが必要です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。イー、ジー、アールは排気再循環の方式であり、シリンダライナや軸受と並べた摺動部材の名称ではありません。",
+      "say": "アのイージーアールは排気を再循環させる方式です。シリンダ内部をこする部品ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ジャケットは冷却水通路等を指し、ここで最高圧力の上昇に伴う耐久性を問う摺動部材はピストンリング。",
+      "say": "イのジャケットは、周りに冷却水を通す空間です。ピストンに付く輪とは役割が違います。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。過給器は高圧化の原因となる装置であり、この欄のシリンダ内の気密を保つ摺動部材はピストンリング。",
+      "say": "エの過給器は、シリンダに入る空気を圧縮する外部の装置です。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。排気マニホールドは排気集合管であり、ここでシリンダライナとともに耐久性を問う部材はピストンリング。",
+      "say": "オの排気マニホールドは、燃えたガスをシリンダから集める配管です。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "空欄9は、ピストンリングです。",
+      "say": "圧力が高いほど、壁と接して動く部品が、漏れを防ぎながら摩耗にも耐えることが重要です。",
       "transform_codes": [],
       "choice_label": "ウ"
     }
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "過給器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "排気マニホールド",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -315,6 +315,34 @@
       "literal": "EGR",
       "meaning": "英字・変数",
       "reading": "イー、ジー、アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "過給時のピストンリングの役割",
+      "rows": [
+        [
+          "取り付け",
+          "ピストンの外周"
+        ],
+        [
+          "役割",
+          "ガスがすき間を抜けるのを防ぐ"
+        ],
+        [
+          "求める耐久性",
+          "圧力、熱、摩耗に耐える"
+        ]
+      ]
     }
   ]
 }

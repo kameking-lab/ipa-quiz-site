@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。高圧です。",
+      "say": "正解はア。水管ボイラで対応しやすいのは、蒸気を高圧にすることです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "圧力容器は径を小さくすると必要板厚を抑えやすく、小径ドラムの水管ボイラは高圧化に適します。",
+      "say": "アの高圧です。胴が太いほど、内側の圧力に耐えるよう壁を厚くする必要があります。水管ボイラは胴の直径を小さくでき、同じ高い圧力に耐えやすい構造です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。低圧化ではなく、厚肉化を要する高圧化への適性を述べている。",
+      "say": "イの低圧は、そもそも容器の壁にかかる力が小さめです。小さい直径を使う利点は高圧の場合に役立ちます。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。蒸気の純度は水質管理や気水分離に関係し、ドラム径と板厚によるこの特徴ではありません。",
+      "say": "ウの高純度は水質や、水滴と蒸気を分ける性能などで決まります。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。腐食低減は材料や水質等の課題で、厚肉化を伴う蒸気条件は高圧化。",
+      "say": "エの腐食低減は材料や水質の問題です。ここでは胴の大きさと耐えられる圧力を比べます。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄5は、高圧です。",
+      "say": "高い圧力に耐えるには厚い壁が必要です。同じ圧力なら、胴の直径が小さい方が必要な厚さを抑えられます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "低圧",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "高純度",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -293,6 +293,33 @@
       "literal": "③",
       "meaning": "識別記号",
       "reading": "3番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "水管ボイラが高圧に向く理由",
+      "rows": [
+        [
+          "高圧の容器",
+          "壁の強度が必要"
+        ],
+        [
+          "胴の直径を小さくする",
+          "壁にかかる力を抑えやすい"
+        ],
+        [
+          "水管ボイラの特徴",
+          "高圧に対応しやすい"
+        ]
+      ]
     }
   ]
 }

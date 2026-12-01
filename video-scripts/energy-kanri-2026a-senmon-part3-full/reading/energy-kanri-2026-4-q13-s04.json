@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。始動から所定の蒸気発生までに時間がかかるです。",
+      "say": "正解はエ。多くの水をためるため、始動から蒸気が出るまで時間がかかります。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "多量の水を所定の温度まで加熱する必要があるため、起動して蒸気を発生するまでに時間がかかる。",
+      "say": "エの始動から蒸気発生まで時間がかかる、です。同じ温度まで温めるとき、水が多いほど必要な熱が増えます。最初の冷たい状態から使える蒸気を得るまでに時間が要ります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。保有水量が多いことから直接導く起動上の短所は、加熱する水量が多く立上がりに時間を要すること。",
+      "say": "アの水質管理はボイラ水が濃縮するなどの問題です。水を多くためることから直接出る短所は、起動時の加熱時間です。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。この設問の保有水量の多さがもたらす代表的な短所は、水循環の不良ではなく起動の遅さ。",
+      "say": "イは水の循環が悪く過熱するとしていますが、設問が注目するのは温める水の量です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。水量で重量は増すが、支柱損傷が増えるという結論はここで問う標準的な短所ではありません。",
+      "say": "ウは重さから支柱の損傷が増すとしていますが、支柱の耐久性は構造設計などにもよります。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄4は、始動から所定の蒸気発生までに時間がかかるです。",
+      "say": "多くの水が熱をたくわえることは、運転中には蒸気を補う利点に、始動時には長く温める短所になります。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "ボイラ内の水循環性が悪く過熱損傷が多い",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ボイラの荷重が増し支柱損傷が増える",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -248,6 +248,29 @@
       "literal": "iii) ",
       "meaning": "識別記号",
       "reading": "項目三。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "丸ボイラの保有水量が多いと",
+      "rows": [
+        [
+          "始動時",
+          "多くの水を温めるので時間がかかる"
+        ],
+        [
+          "運転時",
+          "たくわえた熱で急な蒸気需要に対応"
+        ]
+      ]
     }
   ]
 }

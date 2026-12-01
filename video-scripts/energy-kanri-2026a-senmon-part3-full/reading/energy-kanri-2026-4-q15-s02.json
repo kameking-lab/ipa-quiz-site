@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。凝縮です。",
+      "say": "正解はエ。低温側で蒸気が液に戻る変化は、凝縮です。",
       "transform_codes": [
         "label"
       ],
@@ -243,7 +243,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "低温側では蒸気が凝縮して液体になり、凝縮潜熱を低温流体に渡す。",
+      "say": "エの凝縮です。温かい側から来た蒸気が冷たい面に触れ、熱を渡して液になります。これが、配管の冷たい側で起きる変化です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -251,7 +251,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。移動は位置が変わることを表し、加熱時の相変化の名称ではない。この空欄では凝縮が適切。",
+      "say": "アの移動は蒸気が管を進むことです。液に戻る変化を表しません。",
       "transform_codes": [
         "label"
       ],
@@ -261,7 +261,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。吸引は吸い込む作用で、作動液の相変化ではありません。",
+      "say": "イの吸引は吸い込む働きです。冷たい面で蒸気が液になることは凝縮です。",
       "transform_codes": [
         "label"
       ],
@@ -271,7 +271,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。吸着は表面に物質が付着する現象。",
+      "say": "ウの吸着は表面に粒や分子が付く現象を指します。蒸気全体が液に戻ることとは違います。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。蒸発は液体が気体になる相変化。",
+      "say": "オの蒸発は液を気体にする逆の変化です。",
       "transform_codes": [
         "label"
       ],
@@ -291,7 +291,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。昇華は固体が直接気体になる相変化。",
+      "say": "カの昇華では固体と気体の間で変化します。",
       "transform_codes": [
         "label"
       ],
@@ -301,7 +301,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[キ]",
-      "say": "キ。放出は熱を外部へ渡すこと。",
+      "say": "キの放出は、液に戻るときに熱が出ることです。状態の変化自体は凝縮です。",
       "transform_codes": [
         "label"
       ],
@@ -311,7 +311,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[ク]",
-      "say": "ク。放射は電磁波によって熱を伝えること。",
+      "say": "クの放射は、光などの波による熱の移動です。液への変化ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -321,7 +321,7 @@
       "id": "s28",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄2は、凝縮です。",
+      "say": "高温側で蒸発したものが低温側で凝縮し、その場で熱を外へ渡します。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -340,7 +340,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸引",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -348,7 +348,7 @@
       "verdict": "incorrect",
       "judgement_span": "吸着",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s23"
     },
     {
@@ -380,7 +380,7 @@
       "verdict": "incorrect",
       "judgement_span": "放出",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s26"
     },
     {
@@ -388,7 +388,7 @@
       "verdict": "incorrect",
       "judgement_span": "放射",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s27"
     }
   ],
@@ -432,6 +432,37 @@
       "literal": "[4]",
       "meaning": "識別記号",
       "reading": "空欄4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21",
+        "s22",
+        "s23",
+        "s24",
+        "s25",
+        "s26",
+        "s27",
+        "s28"
+      ],
+      "kind": "compare",
+      "title": "ヒートパイプの低温側",
+      "rows": [
+        [
+          "届くもの",
+          "高温側でできた蒸気"
+        ],
+        [
+          "状態変化",
+          "気体が液体へ凝縮"
+        ],
+        [
+          "同時に起きること",
+          "熱を低温側の外へ渡す"
+        ]
+      ]
     }
   ]
 }

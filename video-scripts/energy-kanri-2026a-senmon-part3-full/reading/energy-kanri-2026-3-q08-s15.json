@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。床面側です。",
+      "say": "正解はア。プロパンが主成分のエルピージーでは、室内の床面側です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "プロパンの分子量44は空気の約29より大きく、漏洩時は低い場所に滞留しやすい。",
+      "say": "アの床面側です。プロパンの分子量は約44で、空気の平均は約29です。空気より重いので、漏れると室内の低い方にたまりやすくなります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エル、ピー、ジーは空気より重いため、天井側を選ぶと低い場所への滞留を捉えにくい。",
+      "say": "イの天井側は、空気より軽いガスが上がりやすい場合の位置です。",
       "transform_codes": [
         "formula",
         "label"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。屋根裏ではなく、建屋内の低い位置への滞留を検出する床面側を選ぶ。",
+      "say": "ウの屋根裏では、室内の低い所にたまるガスを検知する位置にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。床面側は使用場所の室内低位置であり、床下の別空間を指定するものではありません。",
+      "say": "エの床下は室内の外の空間です。設問で選ぶのは燃焼設備を使う室内の床面側です。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。空気より重いガスの性質から、設問では中間より床面側を選ぶ。",
+      "say": "オの中間より、空気より重いガスは室内の低い所に集まりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "設問の選択肢では床面側。",
+      "say": "都市ガスとエルピージーでは主成分が違います。空気に対する重さを確かめて位置を選びます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "天井側",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "屋根裏",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -276,6 +276,34 @@
       "literal": "LPG",
       "meaning": "英字・変数",
       "reading": "エル、ピー、ジー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "プロパンの漏えいを検知",
+      "rows": [
+        [
+          "プロパンの分子量",
+          "約44"
+        ],
+        [
+          "空気の平均分子量",
+          "約29"
+        ],
+        [
+          "設問の検知位置",
+          "室内の床面側"
+        ]
+      ]
     }
   ]
 }

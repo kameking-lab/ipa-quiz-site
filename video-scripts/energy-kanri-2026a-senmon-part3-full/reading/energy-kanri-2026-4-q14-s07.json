@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。過給器です。",
+      "say": "正解はエ。シリンダに多くの空気を送り込む装置は、過給器です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "過給器は空気を圧縮してシリンダへ送り、同じ容積で燃焼できる燃料量と出力を増す。",
+      "say": "エの過給器です。空気を圧縮して密度を上げると、容積が同じシリンダにも、より多くの酸素を入れられます。燃料を燃やせる量が増え、同じ大きさの機関で出力を上げられます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。イー、ジー、アールは排ガスの一部を吸気へ戻す方式で、空気を圧縮して多量に送入する装置ではありません。",
+      "say": "アのイージーアールは排気の一部を吸気側に戻す方式です。吸気を圧縮する装置の名前ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ジャケットは冷却水などを通す外周部で、吸気を圧縮する装置ではありません。",
+      "say": "イのジャケットは、シリンダなどの周りに冷却水を通す部分です。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ピストンリングは気密保持や潤滑油調整等を行う部材で、送気装置ではありません。",
+      "say": "ウのピストンリングはピストンの周りに付く輪で、ガス漏れや油の流れを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。排気マニホールドは排気を集める管で、吸気を加圧して送入する機器ではありません。",
+      "say": "オの排気マニホールドは各シリンダから出た排気を集める管です。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄7は、過給器です。",
+      "say": "過給器が増やすのは、同じ大きさのシリンダに入る空気の質量です。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "ジャケット",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピストンリング",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "排気マニホールド",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -315,6 +315,34 @@
       "literal": "EGR",
       "meaning": "英字・変数",
       "reading": "イー、ジー、アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "過給器の働き",
+      "rows": [
+        [
+          "吸気",
+          "圧縮して密度を上げる"
+        ],
+        [
+          "シリンダ",
+          "同じ容積に多くの空気が入る"
+        ],
+        [
+          "効果",
+          "より多く燃料を燃やし、出力が増える"
+        ]
+      ]
     }
   ]
 }

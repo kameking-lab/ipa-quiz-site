@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。圧力損失が小さいです。",
+      "say": "正解はイ。差圧式と比べた利点は、一般に圧力損失が小さいことです。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "渦流量計は、オリフィスなどの差圧式流量計より一般に圧力損失が小さい。",
+      "say": "イの圧力損失が小さい、です。渦流量計は、流れを大きく絞って前後の圧力を測る代わりに、物体の後ろで渦が生じる頻度を測ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。一般に絞りを用いる差圧式と比べると、渦流量計の圧力損失は小さい。",
+      "say": "アは圧力損失が大きいとしていますが、オリフィスで通路を絞る差圧式の方が、一般に損失が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。重力によるフロートの釣合いを使う面積流量計と異なり、渦流量計に垂直だけという一般的制約はありません。",
+      "say": "ウは垂直だけとしています。渦の頻度を測る原理では、浮きの重さを使う計器のような制約はありません。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。渦の周波数を使う方式なので、原理上水平だけという取り付け方向の制約ではありません。",
+      "say": "エは水平だけとしていますが、原理からそのような一般的な制約は出ません。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄11は、圧力損失が小さいです。",
+      "say": "流量計を比べるときは、測るために通路をどれだけ狭めるかと、流れのエネルギーがどれだけ失われるかを見ます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "圧力損失が大きい",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "取付け向きは水平、という制約がある",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     }
   ],
@@ -309,6 +309,33 @@
       "literal": "④",
       "meaning": "識別記号",
       "reading": "4番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "compare",
+      "title": "渦流量計と絞り式の比較",
+      "rows": [
+        [
+          "渦流量計",
+          "渦の発生頻度で測定"
+        ],
+        [
+          "オリフィス差圧式",
+          "絞り前後の圧力差で測定"
+        ],
+        [
+          "渦流量計の利点",
+          "一般に圧力損失が小さい"
+        ]
+      ]
     }
   ]
 }

@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。外気冷房です。",
+      "say": "正解はイ。熱交換を止め、低い比エンタルピーの外気を直接使うのは、外気冷房です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "室内より比エンタルピーの低い外気を取り入れて室内の冷房負荷を処理する外気冷房が有効。",
+      "say": "イの外気冷房です。外の空気が室内より冷房に向くときは、全熱交換器で室内の排気と熱を交換させずに入れます。外気の冷たさをそのまま利用できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。デシカント空調は吸湿材等を使って湿度を調整する方式。この空欄では外気冷房が適切。",
+      "say": "アのデシカント空調は、湿り気を吸い取る材料などで湿度を調節します。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。台数制御は負荷に応じ稼働機器数を変える制御。",
+      "say": "ウの台数制御は、負担が小さいときに、動かす機器の数を減らすなどの調節です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。熱回収は排気等から熱を取り出すことで、ここでは熱交換器を停止する場面とは異なる。",
+      "say": "エの熱回収は排気などから熱を取り出して使うことです。本問では外の空気を直接利用します。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄4は、外気冷房です。",
+      "say": "外の空気の状態が冷房に向いているときは、室内の排気から熱を戻さず、外気自体を利用します。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "デシカント空調",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -267,6 +267,33 @@
       "literal": "[4]",
       "meaning": "識別記号",
       "reading": "空欄4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "外気冷房と熱交換の切り替え",
+      "rows": [
+        [
+          "外気の方が低エンタルピー",
+          "熱交換を止める"
+        ],
+        [
+          "冷房",
+          "外気を直接取り入れる"
+        ],
+        [
+          "効果",
+          "冷凍機に任せる負荷を減らす"
+        ]
+      ]
     }
   ]
 }

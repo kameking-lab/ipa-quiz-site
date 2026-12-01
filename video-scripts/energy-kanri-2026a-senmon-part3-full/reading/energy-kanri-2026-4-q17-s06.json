@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。排ガスです。",
+      "say": "正解はイ。廃熱回収率を分ける温度は、排ガスの温度です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "出題時点の法令・判断基準に基づく。",
+      "say": "イの排ガスです。廃熱回収率は、外へ捨てられる熱のうち、どれだけ取り戻せるかを示します。回収する元の排ガスが高温かどうかと、設備の容量などで、基準の区分が変わります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。外気である大気の温度別ではなく、熱回収の対象となる排ガス温度別に規定します。",
+      "say": "アの大気は周りの空気です。ここで熱回収の元になる気体ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。燃焼用空気は熱の受取側となり得るが、この基準の区分に使うのは排ガス温度。",
+      "say": "ウの燃焼用空気は、回収した熱を受けて温められる側です。基準を分ける温度は排ガス側です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。燃料温度ではなく、熱を回収する排ガスの温度による区分。",
+      "say": "エの燃料は燃える前に入れる物質です。出ていく熱を回収する条件は排ガスの温度で見ます。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "出題時点の判断基準の廃熱回収率は、回収可能な熱の条件に関係する排ガス温度と定格容量等に応じて定める。",
+      "say": "廃熱回収を区分するときは、熱の送り先ではなく、回収元の排ガスにどのくらい熱があるかを見ます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "燃料",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -273,6 +273,33 @@
       "literal": "2) ",
       "meaning": "識別記号",
       "reading": "項目2。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "廃熱回収率の基準",
+      "rows": [
+        [
+          "熱の回収元",
+          "炉から出る排ガス"
+        ],
+        [
+          "基準の区分",
+          "排ガス温度と定格容量など"
+        ],
+        [
+          "再利用の例",
+          "回収した熱で燃焼用空気を温める"
+        ]
+      ]
     }
   ]
 }

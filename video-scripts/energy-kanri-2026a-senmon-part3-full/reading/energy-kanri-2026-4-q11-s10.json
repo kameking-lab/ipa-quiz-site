@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。一定値となるです。",
+      "say": "正解はエ。流量測定に使う範囲で、ストローハル数はほぼ一定です。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エス、ティーがほぼ一定の範囲ではブイイコールエフ、ディー割るエス、ティーとなり、渦発生周波数から流速・流量を求められる。",
+      "say": "エの一定値です。ストローハル数は、渦が出る頻度と流速の関係です。この数がほぼ変わらない範囲を使えば、頻度を測り、流速を計算できます。",
       "transform_codes": [
         "formula"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。測定に用いる範囲ではエス、ティーはほぼ一定で、レイノルズ数への比例を利用するのではありません。",
+      "say": "アはレイノルズ数に比例するとしていますが、ここではレイノルズ数が変わってもほぼ一定の範囲を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。レイノルズ数への反比例ではなく、エス、ティーがほぼ一定となる範囲を利用します。",
+      "say": "イはレイノルズ数に反比例するとしていますが、逆数で補正する測り方ではありません。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。エス、ティーがレイノルズ数の2乗に比例することを利用した測定ではありません。",
+      "say": "ウはレイノルズ数の2乗に比例としていますが、観測する渦の頻度は、この範囲では流速にほぼ比例します。",
       "transform_codes": [
         "formula",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄10は、一定値となるです。",
+      "say": "渦を作る物の幅とストローハル数が決まっていれば、渦が出る頻度から流速が分かります。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "レイノルズ数に比例する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "レイノルズ数に反比例する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "レイノルズ数の2乗に比例する",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -282,6 +282,33 @@
       "literal": "/",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "渦流量計が使う一定の比",
+      "rows": [
+        [
+          "物体の幅 d",
+          "一定"
+        ],
+        [
+          "測定範囲",
+          "St はほぼ一定"
+        ],
+        [
+          "計算",
+          "v = fd/St"
+        ]
+      ]
     }
   ]
 }

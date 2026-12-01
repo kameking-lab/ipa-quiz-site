@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。等価むだ時間です。",
+      "say": "正解はオ。操作から反応が始まるまでの遅れを近似した時間は、等価むだ時間です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "接線が時間軸と交わるまでの遅れエルは、制御対象を近似したときの等価むだ時間です。",
+      "say": "オの等価むだ時間です。曲線がいちばん急な所で、その傾きの直線を描きます。その直線が時間軸と交わる所までが、反応の始まりの遅れを表します。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。整定時間は応答が許容範囲に収まるまでの時間。この空欄では等価むだ時間が該当します。",
+      "say": "アの整定時間は、出力が目標付近の許容範囲に入り、落ち着くまでの時間です。",
       "transform_codes": [
         "label"
       ],
@@ -219,7 +219,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。等価サイクル時間は周期的な繰返しに関する時間の呼称で、この応答の接線による時定数ではありません。",
+      "say": "イの等価サイクル時間は、繰り返しに関する時間の呼び方です。今回問うのは最初の遅れです。",
       "transform_codes": [
         "label"
       ],
@@ -229,7 +229,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。等価時定数は応答の接線が時間軸と最終値を横切る間の時間。",
+      "say": "ウの等価時定数は、接線が時間軸と交わってから最終値の高さに達する間の時間です。",
       "transform_codes": [
         "label"
       ],
@@ -239,7 +239,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。等価不感帯は入力が変化しても出力が変わらない幅であり、遅れの時間ではありません。",
+      "say": "エの等価不感帯は、入力を少し変えても出力が変化しない入力の幅を指します。",
       "transform_codes": [
         "label"
       ],
@@ -249,7 +249,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "空欄14は、等価むだ時間です。",
+      "say": "応答曲線の急な部分に接線を引き、その線を前に伸ばして求める遅れが等価むだ時間です。",
       "transform_codes": [],
       "choice_label": "オ"
     }
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "整定時間",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -284,7 +284,7 @@
       "verdict": "incorrect",
       "judgement_span": "等価不感帯",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -354,6 +354,34 @@
       "literal": "T",
       "meaning": "英字・変数",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "compare",
+      "title": "等価むだ時間 L の読み取り",
+      "rows": [
+        [
+          "始点",
+          "入力を変えた時刻"
+        ],
+        [
+          "終点",
+          "応答曲線の接線と時間軸の交点"
+        ],
+        [
+          "時間差",
+          "等価むだ時間 L"
+        ]
+      ]
     }
   ]
 }

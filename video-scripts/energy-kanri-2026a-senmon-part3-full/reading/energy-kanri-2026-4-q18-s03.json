@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ティー、添字1です。",
+      "say": "正解はア。初めの成分割合で沸騰が始まる温度は、ティー1です。",
       "transform_codes": [
         "formula",
         "label"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "初期液組成エックス、エフから温度を上げると、沸点曲線との交点ティー、添字1、で最初に沸騰します。",
+      "say": "アのティー1です。最初の液の組成を保って温度を上げると、液の組成ごとの沸点を示す曲線に達します。そこで最初の蒸気の泡が生じます。",
       "transform_codes": [
         "formula",
         "label"
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ティー、添字2、は蒸留が進んで液組成が低沸点成分に乏しくなった後の温度。",
+      "say": "イのティー2は、沸騰後に、低い温度で気体になりやすい成分が液から減った後の温度です。",
       "transform_codes": [
         "formula",
         "label"
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ティー、添字3、は図の初期液組成エックス、エフに対応する露点曲線側の温度で、初めに沸騰する温度ではありません。",
+      "say": "ウのティー3は、同じ組成の気体から液ができ始める側の曲線で読みます。",
       "transform_codes": [
         "formula",
         "label"
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ティー、添字4、は低沸点成分のモル分率がゼロに近い側の温度で、初期液の沸点ではありません。",
+      "say": "エのティー4は、低い温度で沸く成分がほとんどない端の温度です。最初の混合液の組成とは異なります。",
       "transform_codes": [
         "formula",
         "label"
@@ -244,7 +244,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄3は、ティー、添字1です。",
+      "say": "沸き始めは、蒸留前の液の成分割合に対応する、液側の沸点曲線で読みます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -271,7 +271,7 @@
       "verdict": "incorrect",
       "judgement_span": "T₃",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -386,6 +386,33 @@
       "literal": "₃",
       "meaning": "式・化学式の記号",
       "reading": "、添字3、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "混合液が初めて沸騰する温度",
+      "rows": [
+        [
+          "初めの液の組成",
+          "x_F"
+        ],
+        [
+          "液が沸く側の境界",
+          "沸点曲線"
+        ],
+        [
+          "初めの泡ができる温度",
+          "T₁"
+        ]
+      ]
     }
   ]
 }

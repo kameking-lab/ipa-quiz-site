@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。蒸気です。",
+      "say": "正解はエ。高圧側から外に漏れるおそれがあるのは、蒸気です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "タービン内の高圧蒸気が軸貫通部から外部へ漏れると、仕事に利用できる蒸気を失う。",
+      "say": "エの蒸気です。タービンの中で圧力が外より高い所では、作動流体の蒸気が軸のすき間を通って外へ出ようとします。漏れると回転の力に使える蒸気が減ります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。油の漏れではなく、ケーシング内の高圧蒸気の漏出による損失を問う。",
+      "say": "アの油は主に潤滑などに使います。設問で漏れを防ぐのは内部の高圧の作動流体です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。海水は主に復水器冷却等で扱う流体で、軸封から外部へ漏れる作動流体ではありません。",
+      "say": "イの海水は、たとえば蒸気を冷やして水に戻す装置の冷却に使う場合があります。ここでの内部の流体とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。空気は低圧部へ外部から侵入する側であり、高圧部から漏出する作動流体は蒸気。",
+      "say": "ウの空気は、外の圧力の方が高い軸の部分で内側に入る側です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。冷却水ではなく、タービンの作動流体である蒸気の漏洩を防ぐ。",
+      "say": "オの冷却水は、蒸気の熱を取り除くために別の通路を流れます。",
       "transform_codes": [
         "label"
       ],
@@ -209,7 +209,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄2は、蒸気です。",
+      "say": "圧力が高い方から低い方へ流れるので、高圧部では中の蒸気が外へ向かいます。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "空気",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -291,6 +291,34 @@
       "literal": "1) ",
       "meaning": "識別記号",
       "reading": "項目1。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "高圧側で軸封が抑える流れ",
+      "rows": [
+        [
+          "圧力の関係",
+          "タービン内 ＞ 外気"
+        ],
+        [
+          "流れやすい向き",
+          "内部から外部へ"
+        ],
+        [
+          "流体",
+          "蒸気"
+        ]
+      ]
     }
   ]
 }

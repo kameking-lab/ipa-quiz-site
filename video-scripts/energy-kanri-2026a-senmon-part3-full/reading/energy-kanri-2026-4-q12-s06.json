@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。カスケードです。",
+      "say": "正解はア。1つ目の調節計の出力が2つ目の目標になるのは、カスケード制御です。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "一次調節計の出力を二次調節計の目標値に用いる階層構造はカスケード制御です。",
+      "say": "アのカスケード制御です。たとえば外側の調節計が温度を見て、内側の流量調節計に目標の流量を送ります。役割を2段に分けて、必要な操作を行います。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シーケンスは定められた順序で操作を進める制御。この空欄ではカスケードが該当します。",
+      "say": "イのシーケンスは決めた順番で装置を動かします。調節計2つをこのように組み合わせる意味ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。フィードバックは制御量を測定して目標値との差を修正する制御。",
+      "say": "ウのフィードバックは、測定値を戻して目標との差を直す考え方です。2段の構成を指す名前がカスケードです。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。フィードフォワードは外乱情報から影響が現れる前に操作する制御。",
+      "say": "エのフィードフォワードは、外乱を先に測り、影響が出る前に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。プログラムはあらかじめ定めた目標値の時間変化に追従させる制御。",
+      "say": "オのプログラムは、目標そのものが時刻とともに変わる予定を先に決めます。",
       "transform_codes": [
         "label"
       ],
@@ -231,7 +231,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄6は、カスケードです。",
+      "say": "カスケード制御では、後の調節計が、前の調節計から届いた値を目標として扱います。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "フィードバック",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "フィードフォワード",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "プログラム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -328,6 +328,34 @@
       "literal": "3) ",
       "meaning": "識別記号",
       "reading": "項目3。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "カスケード制御の2段構成",
+      "rows": [
+        [
+          "1次調節計",
+          "主に調整したい値を測って指示を出す"
+        ],
+        [
+          "2次調節計",
+          "その指示を自分の目標値にする"
+        ],
+        [
+          "操作部",
+          "2次調節計の計算に従い動く"
+        ]
+      ]
     }
   ]
 }

@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオ。プログラムです。",
+      "say": "正解はオ。時間に応じて変わる目標に合わせるのは、プログラム制御です。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "時間によって変化する所定の目標値パターンに追従させるのはプログラム制御です。",
+      "say": "オのプログラム制御です。たとえば加熱炉で、設定した時刻ごとに目標温度を上げ、一定時間保つようにします。前もって決めた目標の変化を追います。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。カスケードは一次調節計の出力で二次調節計の目標値を決める制御。この空欄ではプログラムが該当します。",
+      "say": "アのカスケードは、第一の調節計で第二の目標を決める階層の仕組みです。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シーケンスは定められた順序で操作を進める制御。",
+      "say": "イのシーケンス制御では、決めた手順に従って操作を順に進めます。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。フィードバックは制御量を測定して目標値との差を修正する制御。",
+      "say": "ウのフィードバックは、結果を測って目標との差を補う仕組みです。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。フィードフォワードは外乱情報から影響が現れる前に操作する制御。",
+      "say": "エのフィードフォワードは、外乱の影響が出る前に操作を変える方式です。",
       "transform_codes": [
         "label"
       ],
@@ -231,7 +231,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "空欄7は、プログラムです。",
+      "say": "時間によって目標値が変わるよう計画してあり、その予定を追いかけることがプログラム制御の特徴です。",
       "transform_codes": [],
       "choice_label": "オ"
     }
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "カスケード",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "フィードフォワード",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -328,6 +328,34 @@
       "literal": "3) ",
       "meaning": "識別記号",
       "reading": "項目3。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "目標値を時間に合わせて変える",
+      "rows": [
+        [
+          "あらかじめ決めるもの",
+          "時刻ごとの目標値"
+        ],
+        [
+          "運転時",
+          "その時点の目標値に追従"
+        ],
+        [
+          "例",
+          "炉の温度を上げ、一定時間保つ"
+        ]
+      ]
     }
   ]
 }

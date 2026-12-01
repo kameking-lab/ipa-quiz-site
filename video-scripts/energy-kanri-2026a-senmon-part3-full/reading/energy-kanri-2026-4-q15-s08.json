@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。エム、添字エイチ、かけるシー、添字エイチです。",
+      "say": "正解はエ。最大温度差に掛けるのは、高温側の質量流量と比熱の積です。",
       "transform_codes": [
         "formula",
         "label"
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "シー、添字エイチ、より小さいシー、添字シー、だからシー、添字エムアイエヌ、イコールシー、添字エイチ、イコールエム、添字エイチ、シー、添字エイチ。",
+      "say": "エは高温側の質量流量と、高温側の比熱を掛けます。設問では高温側の熱容量流量が低温側より小さいと決まっています。温度が先に限界まで変わるのは高温側なので、その熱容量流量を使います。",
       "transform_codes": [
         "format",
         "formula"
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。低温側の熱容量流量シー、添字シー、だが、原問ではシー、添字エイチ、より小さいシー、添字シー、なので小さいシー、添字エイチ、を使います。",
+      "say": "アは低温側の質量流量と比熱の積です。今回は低温側の積の方が大きいので選びません。",
       "transform_codes": [
         "format",
         "formula",
@@ -214,7 +214,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。低温側流量と高温側比熱を掛けており、どちらの熱容量流量でもない。",
+      "say": "イは低温側の流量と、高温側の比熱を組み合わせています。別の流体の値は掛けません。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。高温側流量と低温側比熱を掛けており、物性と流量の対応が違う。",
+      "say": "ウは高温側の流量と、低温側の比熱を掛けています。いずれも高温側の値でそろえます。",
       "transform_codes": [
         "label"
       ],
@@ -234,7 +234,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "これに入口間の最大温度差を掛ける。",
+      "say": "熱容量流量は、同じ側の質量流量と比熱を掛けた値です。今回はその値が小さい高温側を使います。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "mₕ×c꜀",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -393,6 +393,38 @@
       "literal": "ₘᵢₙ",
       "meaning": "式・化学式の記号",
       "reading": "、添字エムアイエヌ、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "calc",
+      "title": "この設問の最大熱交換量",
+      "rows": [
+        [
+          "条件",
+          "Cₕ ＜ C꜀"
+        ],
+        [
+          "小さい方",
+          "Cₕ = mₕ × cₕ"
+        ],
+        [
+          "上限",
+          "Qₘₐₓ = Cₕ × ΔTₘₐₓ"
+        ]
+      ],
+      "pinned_numbers": [
+        "高温側の熱容量流量が小さい",
+        "ΔTₘₐₓ：両入口の温度差"
+      ],
+      "progressive": true
     }
   ]
 }

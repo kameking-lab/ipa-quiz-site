@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。差圧伝送器です。",
+      "say": "正解はア。2か所の圧力差を信号に変えるのは、差圧伝送器です。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "差圧伝送器はダイアフラム等で差圧を検出して信号に変換し、開平演算や補正を付加して流量等の測定に用いる。",
+      "say": "アの差圧伝送器です。2つの圧力の差でダイアフラムという薄い板がたわみ、その変化を信号にします。流量の計算などに使う信号を、離れた場所へ送れます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ブルドン管圧力計は曲がった管の弾性変形を利用し、ダイアフラム式の高機能な伝送器とは異なる。",
+      "say": "イのブルドン管圧力計は、圧力で曲がった管の形が変わることを利用します。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ベローズ式は蛇腹状の受圧部の伸縮を使うもので、ここで問う差圧検出・演算機能を備える伝送器ではありません。",
+      "say": "ウのベローズ式は、蛇腹の部分が圧力で伸び縮みする量を使います。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。ユー字管圧力計は液柱の高さの差を用い、ダイアフラムの変形や電子演算を使う装置ではありません。",
+      "say": "エのユー字管では、圧力差が液面の高さの差として表れます。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄12は、差圧伝送器です。",
+      "say": "圧力の差を検出して終わるのではなく、その値を信号にして送る点が伝送器の特徴です。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブルドン管圧力計",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベローズ式圧力計",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "U字管圧力計",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -275,6 +275,33 @@
       "literal": "U",
       "meaning": "英字・変数",
       "reading": "ユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "compare",
+      "title": "差圧伝送器で信号ができるまで",
+      "rows": [
+        [
+          "入力",
+          "2か所の圧力"
+        ],
+        [
+          "検出",
+          "薄い受圧板が圧力差でたわむ"
+        ],
+        [
+          "出力",
+          "信号に変換して送る"
+        ]
+      ]
     }
   ]
 }

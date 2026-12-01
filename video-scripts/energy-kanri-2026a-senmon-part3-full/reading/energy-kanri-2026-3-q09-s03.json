@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。部分予混合です。",
+      "say": "正解はイ。燃焼する前に空気の一部だけ混ぜる、部分予混合です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "燃焼用空気の一部を燃料と予混合し、残りを二次空気として取り入れるのが部分予混合燃焼。",
+      "say": "イの部分予混合では、空気の一部だけを、燃料が燃える前に合わせます。残りは燃える場所の周りから受け取ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。拡散燃焼では燃料と空気を火炎で混合するため、予混合気に二次空気を追加するという説明には合わない。",
+      "say": "アの拡散では、燃料と空気は燃える場所で出会って混ざります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。完全予混合は必要な燃焼用空気を事前に混合する方式で、二次空気を必要とする形式とは異なる。",
+      "say": "ウの完全予混合は、燃える前に必要な空気をすべて混ぜます。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄3は、部分予混合です。",
+      "say": "空気を入れる時点に注目します。部分予混合は、燃える前と燃える場所の両方で空気と合わさります。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "拡散",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "完全予混合",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -241,6 +241,32 @@
       "literal": "[4]",
       "meaning": "識別記号",
       "reading": "空欄4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "燃料と空気が混ざる時点",
+      "rows": [
+        [
+          "拡散",
+          "燃える場所で混ざる"
+        ],
+        [
+          "部分予混合",
+          "一部を先に混ぜる"
+        ],
+        [
+          "完全予混合",
+          "必要な空気すべてを先に混ぜる"
+        ]
+      ]
     }
   ]
 }

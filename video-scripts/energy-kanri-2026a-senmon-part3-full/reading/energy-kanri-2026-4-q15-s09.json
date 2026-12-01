@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。括弧、ティー、添字シー2、マイナスティー、添字シー1、括弧閉じです。",
+      "say": "正解はア。低温側が受け取った熱を求めるのは、低温側の出口から入口を引いた温度差です。",
       "transform_codes": [
         "formula",
         "label"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "低温流体の受熱量はその熱容量流量と入口から出口への温度上昇の積、シー、添字シー、括弧、ティー、添字シー2、マイナスティー、添字シー1、括弧閉じです。",
+      "say": "アは、低温側の出口から同じ側の入口を引きます。この流体は熱を受け取り、入口より出口の温度が高くなります。この温度上昇に、その流体の熱容量流量を掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。異なる流体の出口同士の温度差では、低温流体の温度上昇を表さない。",
+      "say": "イは2つの出口同士の差です。低温側が何度上がったかは表せません。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。入口間の最大温度差であり、低温流体の実際の受熱量に使う差ではありません。",
+      "say": "ウは両側の入口の差で、理論上の最大温度差です。",
       "transform_codes": [
         "label"
       ],
@@ -220,7 +220,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。高温側出口と低温側入口の差で、低温流体の温度上昇ではありません。",
+      "say": "エは高温側の出口と低温側の入口を比べています。低温側の実際の出口を使う必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -230,7 +230,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄9は、括弧、ティー、添字シー2、マイナスティー、添字シー1、括弧閉じです。",
+      "say": "実際に受け取った熱は、同じ流体の入口と出口で実際に変わった温度から計算します。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "(Tₕ₁−T꜀₁)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "(Tₕ₂−T꜀₁)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     }
   ],
@@ -394,6 +394,38 @@
       "literal": "−",
       "meaning": "式・化学式の記号",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19"
+      ],
+      "kind": "calc",
+      "title": "低温側が実際に受け取る熱",
+      "rows": [
+        [
+          "温度の上昇",
+          "T꜀₂ − T꜀₁"
+        ],
+        [
+          "熱容量流量",
+          "C꜀ = m꜀ × c꜀"
+        ],
+        [
+          "受け取った熱",
+          "C꜀ × (T꜀₂ − T꜀₁)"
+        ]
+      ],
+      "pinned_numbers": [
+        "低温側が受熱",
+        "添字1：入口、添字2：出口"
+      ],
+      "progressive": true
     }
   ]
 }

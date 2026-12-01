@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。給水です。",
+      "say": "正解はア。蒸気を出す量の変化に合わせて調整するのは、給水です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "蒸気発生量の変動に合わせて給水量を調整し、ドラム水位を適切に保つ必要があります。",
+      "say": "アの給水です。ボイラから出た蒸気は、もとは胴の中の水です。蒸気を多く出すと中の水が減るので、入れる水を調整して水位を保ちます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。周波数は電力系統等の量で、ドラム水位を直接維持する制御ではありません。",
+      "say": "イの周波数は、電気などの信号が1秒に繰り返す回数です。水を補う操作ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。電圧制御ではボイラの水の収支を調整できず、水位維持には給水制御が必要。",
+      "say": "ウの電圧を調節しても、その操作だけでは水の出入りがそろいません。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。炉内圧も管理する量だが、ここではドラム水位の変動に対応する給水制御が該当します。",
+      "say": "エの炉内圧は燃焼ガス側の圧力です。ここでは水をためる胴の水位が対象です。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "空欄7は、給水です。",
+      "say": "ボイラの水位は、蒸気として出る量と、給水として入る量のつり合いで保ちます。",
       "transform_codes": [],
       "choice_label": "ア"
     }
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "電圧",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -293,6 +293,33 @@
       "literal": "③",
       "meaning": "識別記号",
       "reading": "3番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "ドラムの水位を保つ操作",
+      "rows": [
+        [
+          "出ていく量",
+          "蒸気流量"
+        ],
+        [
+          "補う量",
+          "給水流量"
+        ],
+        [
+          "制御したい値",
+          "ドラムの水位"
+        ]
+      ]
     }
   ]
 }

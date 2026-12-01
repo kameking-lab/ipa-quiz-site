@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。空気です。",
+      "say": "正解はイ。電子式と対比するのは、空気圧で信号を送る空気式です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "空気式は空気圧信号を使う伝送方式。",
+      "say": "イの空気です。空気式では、測った量に応じて送り出す空気の圧力を変えます。その信号を受け取る装置が、圧力から測定値を読み取ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。液柱は液面の高さで圧力を測る方式で、この伝送出力の分類ではありません。",
+      "say": "アの液柱は、液の高さの差で圧力を測る考え方です。ここでは遠くへ伝える信号の種類を問います。",
       "transform_codes": [
         "label"
       ],
@@ -213,7 +213,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。水圧による伝送ではなく、空気圧信号を用いる空気式と電子式の区分を問う。",
+      "say": "ウの水圧は、水の圧力です。空気式では気体である空気の圧力を信号にします。",
       "transform_codes": [
         "label"
       ],
@@ -223,7 +223,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。電圧信号は電子式に属するため、電子式に対するもう一方の分類には空気式が入る。",
+      "say": "エの電圧は、電子式で用いる電気の信号です。",
       "transform_codes": [
         "label"
       ],
@@ -233,7 +233,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "電子式より先に実用化された。",
+      "say": "伝送器の方式は、測った値を空気の圧力で送るか、電気の信号で送るかで見分けます。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "電圧",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -337,6 +337,29 @@
       "literal": "ⅱ",
       "meaning": "識別記号",
       "reading": "二"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "伝送器が送る信号",
+      "rows": [
+        [
+          "空気式",
+          "空気の圧力を変えて送る"
+        ],
+        [
+          "電子式",
+          "電圧や電流などの電気信号"
+        ]
+      ]
     }
   ]
 }

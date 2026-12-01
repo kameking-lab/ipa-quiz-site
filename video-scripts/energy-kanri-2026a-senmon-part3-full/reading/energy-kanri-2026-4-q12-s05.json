@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。フィードフォワードです。",
+      "say": "正解はエ。外乱の影響が出る前に操作を変えるのは、フィードフォワード制御です。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "外乱を予測・検出し、制御量が変化する前に操作量を決める方式はフィードフォワード制御です。",
+      "say": "エのフィードフォワードです。外乱は、温度や流量を意図せず変える外からの影響です。影響のもとを先に測り、実際の温度がずれる前に、弁などへの指示を変えます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。カスケードは一次調節計の出力で二次調節計の目標値を決める制御。この空欄ではフィードフォワードが該当します。",
+      "say": "アのカスケード制御は、前の調節計の出力を次の調節計の目標にします。",
       "transform_codes": [
         "label"
       ],
@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。シーケンスは定められた順序で操作を進める制御。",
+      "say": "イのシーケンス制御は、あらかじめ定めた順で作業や操作を進めます。",
       "transform_codes": [
         "label"
       ],
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。フィードバックは制御量を測定して目標値との差を修正する制御。",
+      "say": "ウのフィードバックは、結果を測った後、目標との差を小さくするよう指示を出します。",
       "transform_codes": [
         "label"
       ],
@@ -221,7 +221,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。プログラムはあらかじめ定めた目標値の時間変化に追従させる制御。",
+      "say": "オのプログラム制御は、時間で変わる目標の予定に合わせて制御します。",
       "transform_codes": [
         "label"
       ],
@@ -231,7 +231,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄5は、フィードフォワードです。",
+      "say": "外乱を先に測る方式と、外乱が起こした結果を測ってから直す方式を区別します。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "カスケード",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "プログラム",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s19"
     }
   ],
@@ -328,6 +328,30 @@
       "literal": "3) ",
       "meaning": "識別記号",
       "reading": "項目3。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15",
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "外乱に対する2種類の制御",
+      "rows": [
+        [
+          "フィードフォワード",
+          "外乱を先に検出して調整"
+        ],
+        [
+          "フィードバック",
+          "実際の出力と目標の差を測って調整"
+        ]
+      ]
     }
   ]
 }

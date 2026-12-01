@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ワイ、添字2です。",
+      "say": "正解はエ。ティー1で最初にできる蒸気の組成は、ワイ2です。",
       "transform_codes": [
         "formula",
         "label"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "沸騰開始温度ティー、添字1、から水平に露点曲線へ移ると、蒸気のモル分率はワイ、添字2、となります。",
+      "say": "エのワイ2です。液が沸き始めるティー1では、できる蒸気も同じ温度です。その温度の高さのまま、気体と液体の境を示す露点曲線までたどると、蒸気の組成が読めます。",
       "transform_codes": [
         "formula",
         "label"
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エックス、添字1、はティー、添字2、より高温での液相組成の一つ。この空欄ではワイ、添字2、が適切。",
+      "say": "アのエックス1は液の組成を表す記号です。できた蒸気の組成はワイで表します。",
       "transform_codes": [
         "formula",
         "label"
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。エックス、添字2、は温度ティー、添字2、での液相組成。",
+      "say": "イのエックス2も液体側の組成です。気体側は露点曲線で読みます。",
       "transform_codes": [
         "formula",
         "label"
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。ワイ、添字1、はティー、添字2、と露点曲線との交点に対応する蒸気組成。",
+      "say": "ウのワイ1はティー2での蒸気の組成です。設問は初めに沸くティー1を使います。",
       "transform_codes": [
         "formula",
         "label"
@@ -244,7 +244,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "空欄4は、ワイ、添字2です。",
+      "say": "気体の組成を読むには、液の沸点から同じ温度を保って、気体側の境界へ移ります。",
       "transform_codes": [],
       "choice_label": "エ"
     }
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "x₂",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -271,7 +271,7 @@
       "verdict": "incorrect",
       "judgement_span": "y₁",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s19"
     },
     {
@@ -381,6 +381,33 @@
       "literal": "[6]",
       "meaning": "識別記号",
       "reading": "空欄6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17",
+        "s18",
+        "s19",
+        "s20"
+      ],
+      "kind": "compare",
+      "title": "沸き始めの蒸気の組成",
+      "rows": [
+        [
+          "液が沸き始める温度",
+          "T₁"
+        ],
+        [
+          "同じ温度で読む境界",
+          "露点曲線"
+        ],
+        [
+          "蒸気の組成",
+          "y₂"
+        ]
+      ]
     }
   ]
 }

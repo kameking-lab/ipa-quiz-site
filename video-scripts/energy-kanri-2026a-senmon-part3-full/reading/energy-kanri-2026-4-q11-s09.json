@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エフ、ディー割るブイです。",
+      "say": "正解はイ。渦の周波数に物体の幅を掛け、流速で割るのがストローハル数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ストローハル数はエス、ティーイコールエフ、ディー割るブイ。",
+      "say": "イは周波数と幅を掛けて、流速で割ります。1秒当たりの回数にメートルを掛けると、毎秒何メートルという流速と同じ単位になります。割ると単位が消えます。",
       "transform_codes": [
         "formula"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。エフ、ディー、ブイの次元は括弧、1割るエス、括弧閉じかけるエムかける括弧、エム割るエス、括弧閉じイコール平方メートル毎平方秒となり、無次元数ではありません。",
+      "say": "アは周波数と長さに流速を掛け、長さの2乗を時間の2乗で割った単位が残ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。エフ、ディー割るブイの2乗の次元は秒毎メートルとなり、無次元数ではありません。",
+      "say": "ウは流速の2乗で割るため、長さ当たりの時間の単位が残ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -209,7 +209,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。エフ、ディーの2乗割るブイの2乗の次元はエスとなり、無次元数ではありません。",
+      "say": "エは幅も流速も2乗しています。周波数を掛けると、時間の単位が残ります。",
       "transform_codes": [
         "formula",
         "label"
@@ -220,7 +220,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "周波数かける長さ割る速度なので次元が打ち消される。",
+      "say": "無次元数とは、単位がない数です。式の上下を同じ単位にできるかで、選択肢を確かめられます。",
       "transform_codes": [
         "formula"
       ],
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "fdv",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "fd²/v²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     }
   ],
@@ -371,6 +371,38 @@
       "literal": "÷",
       "meaning": "式・化学式の記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "calc",
+      "title": "ストローハル数の式",
+      "rows": [
+        [
+          "周波数 × 幅",
+          "fd ［m/s］"
+        ],
+        [
+          "流速",
+          "v ［m/s］"
+        ],
+        [
+          "無次元の比",
+          "St = fd/v"
+        ]
+      ],
+      "pinned_numbers": [
+        "f：渦発生の周波数、d：物体の幅",
+        "v：流速"
+      ],
+      "progressive": true
     }
   ]
 }

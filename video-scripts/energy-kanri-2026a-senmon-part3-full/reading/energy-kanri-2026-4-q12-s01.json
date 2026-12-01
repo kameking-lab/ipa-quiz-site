@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。制御演算です。",
+      "say": "正解はイ。装置をどれだけ動かすかを決めるエーは、制御演算部です。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エーは偏差から操作部への出力を決定するため、制御演算部に相当します。",
+      "say": "イの制御演算です。目標と測定値の差を偏差といいます。エーは偏差を受け取り、その差を小さくするよう、弁などに出す指示を計算します。",
       "transform_codes": [
         "label"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。検出は制御量を測定して信号にする働き。この空欄では制御演算が該当します。",
+      "say": "アの検出は、今の値を測って信号にする働きです。",
       "transform_codes": [
         "label"
       ],
@@ -224,7 +224,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。動作は一般的な機器の動きを表す語で、この部分の機能名としては不十分。",
+      "say": "ウの動作は、機器が動くことを広く表します。エーで行うのは指示の計算です。",
       "transform_codes": [
         "label"
       ],
@@ -234,7 +234,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。比較は目標値と測定値を突き合わせて偏差を求める働き。",
+      "say": "エの比較は、目標と測った値を引き算して、偏差を出します。",
       "transform_codes": [
         "label"
       ],
@@ -244,7 +244,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。変換は量や信号の形式を別のものへ変える働き。",
+      "say": "オの変換は、信号の形などを変えることです。エーの役割は操作量を求めることです。",
       "transform_codes": [
         "label"
       ],
@@ -254,7 +254,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。補償は制御系の特性を改善する働き。",
+      "say": "カの補償は、制御の性質を改善する働きです。ここでは指示を計算する部分の名前を問います。",
       "transform_codes": [
         "label"
       ],
@@ -264,7 +264,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "空欄1は、制御演算です。",
+      "say": "偏差を計算する所と、その偏差から実際の操作の指示を作る所を区別します。",
       "transform_codes": [],
       "choice_label": "イ"
     }
@@ -275,7 +275,7 @@
       "verdict": "incorrect",
       "judgement_span": "検出",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -307,7 +307,7 @@
       "verdict": "incorrect",
       "judgement_span": "変換",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -315,7 +315,7 @@
       "verdict": "incorrect",
       "judgement_span": "補償",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     }
   ],
@@ -377,6 +377,35 @@
       "literal": "C",
       "meaning": "英字・変数",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s17",
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "compare",
+      "title": "調節計の制御演算部",
+      "rows": [
+        [
+          "入力",
+          "目標値と測定値の差"
+        ],
+        [
+          "Aの働き",
+          "差を小さくする操作量を計算"
+        ],
+        [
+          "出力先",
+          "弁などの操作部"
+        ]
+      ]
     }
   ]
 }
