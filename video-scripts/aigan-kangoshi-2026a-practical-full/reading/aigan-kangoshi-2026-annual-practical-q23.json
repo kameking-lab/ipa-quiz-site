@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は丸5。採血後の注射針。",
+      "say": "正解は丸5。採血後の注射針です。",
       "transform_codes": [],
       "choice_label": "⑤"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "感染性廃棄物を性状で分けると、黄色は注射針などの鋭利な物の区分です。採血後の注射針は、針が容器を貫通しにくいよう専用の容器に分けます。",
+      "say": "丸5は「採血後の注射針」です。黄色は、針のように鋭くて突き刺さる物の目印です。使用済みの針は、突き抜けにくい専用の容器に入れます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "丸1について。血液は液状なので赤色のマークで区分します。",
+      "say": "丸1は「血液」です。血液のような液体は、赤の区分に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "丸2について。組織片は固形の廃棄物に当たります。",
+      "say": "丸2は「組織」です。動物の組織片は、固形物の区分に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "丸3について。血液が付着したガーゼは固形なので橙色のマークで区分します。",
+      "say": "丸3は「血液が付着したガーゼ」です。ガーゼは固形物なので、オレンジ色の区分です。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "丸4について。感染性のない紙くずは非感染性廃棄物として扱う。",
+      "say": "丸4は「感染性がない紙くず類」です。感染のおそれがない紙くずは、感染性のごみとは分けます。",
       "transform_codes": [
         "label"
       ],
@@ -206,7 +206,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "感染性廃棄物を分けるときは、汚れの有無だけでなく、液体か固形か、鋭利かも見ます。",
+      "say": "感染性のごみは、液体、固形物、針のように突き刺さる物に分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "血液",
       "error_span": "血液",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "組織",
       "error_span": "組織",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "血液が付着したガーゼ",
       "error_span": "血液が付着したガーゼ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "感染性がない紙くず類",
       "error_span": "感染性がない紙くず類",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -266,6 +266,34 @@
     {
       "claim": "感染性廃棄物を性状で分けると、黄色は注射針などの鋭利な物の区分です。採血後の注射針は、針が容器を貫通しにくいよう専用の容器に分けます。",
       "source": "https://www.env.go.jp/content/900534354.pdf#page=23"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "感染性廃棄物と容器の目印",
+      "rows": [
+        [
+          "液体・赤",
+          "血液"
+        ],
+        [
+          "固形・オレンジ",
+          "組織片・血の付いたガーゼ"
+        ],
+        [
+          "鋭利・黄",
+          "使用済みの注射針"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }

@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は丸4。ヘモプラズマ。",
+      "say": "正解は丸4。ヘモプラズマです。",
       "transform_codes": [],
       "choice_label": "④"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "猫のヘモプラズマは赤血球の表面に付着します。設問の赤血球上という位置が、この病原体を選ぶ手掛かりです。",
+      "say": "丸4は「ヘモプラズマ」です。赤血球は酸素を運ぶ血液の細胞です。ヘモプラズマは、猫の赤血球の表面に付く細菌です。設問の「赤血球上」が、表面を指す手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "丸1について。マラリア原虫は血液中では赤血球内に寄生します。",
+      "say": "丸1は「マラリア」です。マラリア原虫は、血液中では赤血球の中に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "丸2について。ジアルジアは小腸に寄生する原虫。",
+      "say": "丸2は「ジアルジア」です。ジアルジアは、小腸にすみつく単細胞の寄生生物です。",
       "transform_codes": [
         "label"
       ],
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "丸3について。トキソプラズマは猫の腸上皮で有性生殖を行います。",
+      "say": "丸3は「トキソプラズマ」です。猫の腸の細胞で増える段階を持つ、単細胞の寄生生物です。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "丸5について。ミクロフィラリアはフィラリア類の幼虫で、血液中では虫体として観察される。",
+      "say": "丸5は「ミクロフィラリア」です。フィラリアと呼ばれる寄生虫の幼虫です。血球に付いた点ではなく、細長い虫の姿で見えます。",
       "transform_codes": [
         "label"
       ],
@@ -206,7 +206,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "血液中の病原体は、赤血球の表面か内部か、あるいは細胞外に見えるかで候補を絞れます。",
+      "say": "血液の標本では、赤血球の表面か、内部か、血球と離れているかを手掛かりにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "マラリア",
       "error_span": "マラリア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "ジアルジア",
       "error_span": "ジアルジア",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "トキソプラズマ",
       "error_span": "トキソプラズマ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -270,6 +270,34 @@
     {
       "claim": "猫のヘモプラズマは赤血球の表面に付着します。設問の赤血球上という位置が、この病原体を選ぶ手掛かりです。",
       "source": "https://pubmed.ncbi.nlm.nih.gov/31453163/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "血液標本での位置",
+      "rows": [
+        [
+          "赤血球の表面",
+          "ヘモプラズマ"
+        ],
+        [
+          "赤血球の中",
+          "マラリア原虫の血中段階"
+        ],
+        [
+          "血球と別に見える虫体",
+          "ミクロフィラリア"
+        ]
+      ],
+      "progressive": false
     }
   ]
 }
