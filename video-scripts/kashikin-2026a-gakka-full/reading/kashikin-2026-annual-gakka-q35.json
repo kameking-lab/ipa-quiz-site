@@ -175,7 +175,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。ビーとディーがそれぞれ二分の一です。",
+      "say": "正解は三番。三番です。子ビーと、認知された子ディーが、二分の一ずつ相続します。",
       "transform_codes": [
         "format",
         "label",
@@ -188,7 +188,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "内縁の配偶者シーは法定相続人ではありません。相続人は、子ビーと、認知された子ディーの二人です。婚姻関係の違いによって子の相続分に差はつかず、それぞれ二分の一です。",
+      "say": "三番は、ビーとディーの二人で半分ずつ相続するという内容です。まず、内縁のシーは婚姻届を出していないので、民法上の配偶者として相続しません。次に、ディーはエーに認知された子なので、ビーと同じ順位の相続人です。二人で相続分を等しく分けます。一番はシーに二分の一、四番はシーに四分の一を割り当てているので、いずれも誤りです。二番はビーに三分の二、ディーに三分の一を割り当てますが、子の相続分にこのような差はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -201,7 +201,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": null,
-      "say": "法定相続分は、まず相続人を確定してから配分します。",
+      "say": "相続人は子二人です。全体を二等分し、ビーもディーも二分の一になります。",
       "transform_codes": [
         "format",
         "label",
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "法定相続分は、Ｂが ４ 分の １ 、Ｃが ２ 分の １ 、Ｄが ４ 分の １ である。",
       "error_span": "法定相続分は、Ｂが ４ 分の １ 、Ｃが ２ 分の １ 、Ｄが ４ 分の １ である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-09"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "法定相続分は、Ｂが ３ 分の ２ 、Ｄが ３ 分の １ である。",
       "error_span": "法定相続分は、Ｂが ３ 分の ２ 、Ｄが ３ 分の １ である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-09"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "法定相続分は、Ｂが ２ 分の １ 、Ｃが ４ 分の １ 、Ｄが ４ 分の １ である。",
       "error_span": "法定相続分は、Ｂが ２ 分の １ 、Ｃが ４ 分の １ 、Ｄが ４ 分の １ である。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-09"
     }
   ],
@@ -310,6 +310,33 @@
       "literal": "～",
       "meaning": "原文のラベル、数値、単位又は書式。対応する原文の範囲を保持して読み替える。",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09"
+      ],
+      "kind": "calc",
+      "title": "法定相続人と取り分",
+      "rows": [
+        [
+          "内縁の配偶者C",
+          "法定相続人に当たらない"
+        ],
+        [
+          "子B・認知された子D",
+          "子2人で等分"
+        ],
+        [
+          "結果",
+          "Bが2分の1、Dも2分の1"
+        ]
+      ],
+      "pinned_numbers": [
+        "法定相続人は子B・子Dの2人",
+        "相続分は2分の1ずつ"
+      ]
     }
   ]
 }

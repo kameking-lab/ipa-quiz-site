@@ -290,7 +290,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。二個です。",
+      "say": "正解は二番。正しい記述はエーとシーの二個です。年率の表示と、サイトと電話番号の表示です。",
       "transform_codes": [
         "format",
         "label",
@@ -303,7 +303,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "適切なのはエーとシー。エーについては、実質年率を百分率で表示するときは少なくとも小数点以下一位まで示す。ビーについては、広告の登録番号は括弧書の更新回数を省略できない。シーについては、登録されたウェブサイトを表示するときも登録された電話番号を併せて表示する。ディーについては、主な返済の例は営業所での掲示事項だが、貸付条件の広告で一律に表示する事項ではない。",
+      "say": "エーは、貸付けの利率を、年率の百分率でどう書くかです。一年分の割合として示し、小数点以下を少なくとも一桁まで表示します。ビーは、登録番号の中の更新回数を省けるとしています。登録番号を表示するなら、そのかっこ付きの部分も省略できません。シーは、登録されたサイトのアドレスを広告に出す場合です。登録された電話番号も一緒に表示します。ディーは、主な返済の例を、広告には必ず載せるという記述です。それは営業所で掲示する項目ですが、この広告の表示事項として一律には求められていません。",
       "transform_codes": [
         "format",
         "label",
@@ -316,7 +316,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": null,
-      "say": "広告の表示事項と営業所の掲示事項を分けて確認します。",
+      "say": "広告に出すものと、営業所で掲示するものを分け、年率や登録番号は省略の条件を確認します。",
       "transform_codes": [
         "format",
         "label",
@@ -332,7 +332,7 @@
       "verdict": "incorrect",
       "judgement_span": "１個",
       "error_span": "１個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -348,7 +348,7 @@
       "verdict": "incorrect",
       "judgement_span": "３個",
       "error_span": "３個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -356,7 +356,7 @@
       "verdict": "incorrect",
       "judgement_span": "４個",
       "error_span": "４個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -479,6 +479,33 @@
       "error_span": "貸金業者が金銭の貸付けの条件について広告をする場合には、主な返済の例について表示しなければならない。",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "貸付条件の広告に出す情報",
+      "rows": [
+        [
+          "利率",
+          "年率を％で、小数点以下1桁以上"
+        ],
+        [
+          "登録番号",
+          "かっこ内の更新回数も表示"
+        ],
+        [
+          "登録サイト",
+          "登録電話番号も一緒に表示"
+        ],
+        [
+          "主な返済の例",
+          "営業所での掲示事項"
+        ]
+      ]
     }
   ]
 }

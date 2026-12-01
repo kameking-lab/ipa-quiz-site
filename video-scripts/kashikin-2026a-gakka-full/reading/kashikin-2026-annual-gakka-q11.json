@@ -338,7 +338,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ビーとディーです。",
+      "say": "正解は四番。適切なのはビーとディーです。交渉の記録と、閲覧を認める範囲についてです。",
       "transform_codes": [
         "format",
         "label",
@@ -351,7 +351,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "適切なのはビーとディー。エーについては、帳簿は主たる営業所に一括するのではなく営業所または事務所ごとに備える。ビーについては、監督指針は契約締結後の債権回収や条件変更などについて交渉の経過を記録することを求める。シーについては、閲覧、謄写を請求できる者は債務者等と代理人に限られず、施行規則で定める利害関係者も含まれる。ディーについては、閲覧等が認められるのは、請求者の利害関係がある帳簿部分に限られる。",
+      "say": "エーは、すべての帳簿を主な営業所だけに置くとしています。貸付けや返済を記録する帳簿は、営業所や事務所ごとに備えます。ビーは、契約後の回収や、条件を変えたときの交渉の経過を記録するという記述です。いつ、誰と、どういうやり取りがあったかを後で確かめるためです。シーは、帳簿を見たり写したりできる人を、借り手とその代理人だけに限っています。法令で定められた、関係のある他の人も請求できます。ディーは、請求した人に関係がある部分だけを見たり写したりできるという記述です。別の人の取引まで自由に見られるわけではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -364,7 +364,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": null,
-      "say": "帳簿は営業所等ごとに備え、閲覧は請求者の利害関係がある部分に限ります。",
+      "say": "帳簿を営業所ごとに備え、誰が見られるかと、どの部分まで見られるかを分けます。",
       "transform_codes": [
         "format",
         "label",
@@ -380,7 +380,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａｃ",
       "error_span": "ａｃ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -388,7 +388,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａｄ",
       "error_span": "ａｄ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -396,7 +396,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂｃ",
       "error_span": "ｂｃ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -522,6 +522,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "貸金業の帳簿",
+      "rows": [
+        [
+          "備付け",
+          "営業所や事務所ごと"
+        ],
+        [
+          "記録",
+          "契約後の回収や条件変更の交渉経過"
+        ],
+        [
+          "閲覧・謄写できる者",
+          "法令で定める利害関係者も含む"
+        ],
+        [
+          "閲覧できる範囲",
+          "本人に利害関係がある部分"
+        ]
+      ]
     }
   ]
 }

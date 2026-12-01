@@ -291,7 +291,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。シーとディーです。",
+      "say": "正解は四番。適切なのはシーとディーです。保証の書面と、電子的に提供する前の承諾についてです。",
       "transform_codes": [
         "format",
         "label",
@@ -304,7 +304,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "適切なのはシーとディー。エーについては、契約締結前の書面の対象から極度方式の個別貸付けは除かれる。ビーについては、極度額が未確定の場合はその旨を示すのであり、未確定なら上限額を記すという規定ではない。シーについては、保証契約締結前には契約の概要と詳細を説明する二種類の書面を同時に交付する。ディーについては、電磁的方法を使うときはその種類と内容をあらかじめ示し、書面または電磁的方法による承諾を得る。",
+      "say": "エーは、決めた限度額内で借りる一回ごとに、契約前の説明書を渡すとしています。極度方式では、限度額を決める基本契約とは別に、個別の貸付けはこの書面を渡す対象から除かれます。ビーは、極度額が未確定なら上限額を書くという記述です。その場合の説明書には、極度額がまだ決まっていないことを示します。シーは、保証人と契約する前に、概要と詳しい内容を同時に渡す記述です。保証人が何を引き受けるか判断できるよう、二種類の書面を渡します。ディーは、紙の代わりに電子で提供する場合です。どの方法で何を渡すかを先に示し、書面か電子的な方法で相手の承諾を得ます。",
       "transform_codes": [
         "format",
         "label",
@@ -317,7 +317,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": null,
-      "say": "締結前の書面は、基本契約、個別貸付け、保証契約で扱いを確認します。",
+      "say": "保証では概要と詳細の両方を渡し、電子で渡すときは、その方法を示して先に承諾を得ます。",
       "transform_codes": [
         "format",
         "label",
@@ -333,7 +333,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａｂ",
       "error_span": "ａｂ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -341,7 +341,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａｃ",
       "error_span": "ａｃ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -349,7 +349,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂｄ",
       "error_span": "ｂｄ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -465,6 +465,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "契約前の説明書",
+      "rows": [
+        [
+          "極度方式の個別貸付け",
+          "この事前交付の対象外"
+        ],
+        [
+          "極度額が未確定",
+          "決まっていない旨を示す"
+        ],
+        [
+          "保証契約",
+          "概要と詳細の2種類を同時に交付"
+        ],
+        [
+          "電子で提供",
+          "方法と内容を示して事前に承諾を得る"
+        ]
+      ]
     }
   ]
 }

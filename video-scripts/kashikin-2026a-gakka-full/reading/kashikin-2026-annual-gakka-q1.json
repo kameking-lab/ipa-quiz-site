@@ -302,7 +302,7 @@
       "id": "reveal-13",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。二個です。",
+      "say": "正解は二番。正しいのはエーとビーの二個です。保証だけを行う場合と、物品取引に付随する貸付けです。",
       "transform_codes": [
         "format",
         "label",
@@ -315,7 +315,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "適切なのはエーとビー。エーについては、保証だけを業として行う者は貸付けや貸借の媒介をしていない。ビーについては、物品取引に付随して物品取引の業者が行う貸付けは除外される。シーについては、貸付けを業とする会社の親子会社従業者への貸付けは、自社の従業者への貸付けの除外に当たらない。ディーについては、金銭の貸借の媒介も業として行えば貸金業に含まれる。",
+      "say": "貸金業は、お金を貸すことや、貸し手と借り手を仲介することを、仕事として行うものです。エーは、貸付けの保証だけを行う場合です。保証する人は、借りた人が返せないときに代わりに返す役割で、貸付けや仲介をしていません。ビーは、物の売買や運送などの取引に付随する貸付けです。物を扱う業者が、その取引に伴って貸す場合は除外されます。シーは、親会社や子会社の従業者に事業として貸す場合です。除外される自社の従業者向けとは範囲が違います。ディーは、金銭の貸し借りを仲介するだけの場合です。業としての仲介も、貸金業に含まれます。",
       "transform_codes": [
         "format",
         "label",
@@ -328,7 +328,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": null,
-      "say": "貸金業は貸付けと貸借の媒介を基本に、法定の除外を確認します。",
+      "say": "貸すこと、貸し借りを仲介すること、代わりに返すことを保証することを、別の役割として見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -344,7 +344,7 @@
       "verdict": "incorrect",
       "judgement_span": "１個",
       "error_span": "１個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -360,7 +360,7 @@
       "verdict": "incorrect",
       "judgement_span": "３個",
       "error_span": "３個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     },
     {
@@ -368,7 +368,7 @@
       "verdict": "incorrect",
       "judgement_span": "４個",
       "error_span": "４個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -476,6 +476,29 @@
       "error_span": "金銭の貸借の媒介のみを業として行うものは、貸金業に該当しない。",
       "reason_mode": "detailed",
       "covered_by": "reason-14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "貸金業に当たるか",
+      "rows": [
+        [
+          "保証だけ",
+          "貸付け・仲介とは別"
+        ],
+        [
+          "物品取引に付随する貸付け",
+          "その物品取引の業者によるものは除外"
+        ],
+        [
+          "貸借の仲介だけ",
+          "業として行えば貸金業"
+        ]
+      ]
     }
   ]
 }

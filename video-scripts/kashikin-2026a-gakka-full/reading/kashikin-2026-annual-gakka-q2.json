@@ -338,7 +338,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ビーとディーです。",
+      "say": "正解は四番。適切なのはビーとディーです。役員の範囲と、広告などで用いる連絡先についてです。",
       "transform_codes": [
         "format",
         "label",
@@ -351,7 +351,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "適切なのはビーとディー。エーについては、自動契約受付機や現金自動設備等も継続して貸付業務を営む施設であれば含まれる。ビーについては、名称にかかわらず所定の実質的支配力を有する者は役員に含まれる。シーについては、業務を統括する者の代行者まで含まれるのは、貸付けに関する業務に従事する使用人が五十人以上の従たる営業所等です。二十人以上ではありません。ディーについては、電話番号、ウェブサイト、メールの登録があり、電話番号は場所を特定する番号等に限られる。",
+      "say": "エーは、自動契約の受付機などを登録する営業所から除くとしています。一定の場所で貸付業務の一部を続けて行う施設なら、機械によるものも含まれます。ビーは、会社でどれだけ決定に関われるかで役員の範囲を決める記述です。肩書が違っても、法令が定める実質的な支配力がある人を含みます。シーは、従たる営業所の貸付担当者が二十人以上なら、所長の代わりを務める人も使用人として記載するとしています。この人数の基準は五十人以上です。ディーは、広告などに出す電話番号、サイト、メールを記載するという記述です。電話番号には場所を特定できるものや、その番号に関係する所定のサービスの番号を使います。",
       "transform_codes": [
         "format",
         "label",
@@ -364,7 +364,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": null,
-      "say": "登録申請書の対象は、形式的な名称だけでなく、施設や支配力の実態も確認します。",
+      "say": "登録の申請では、実際に仕事を行う場所と、その仕事を決める立場の人、使う連絡先を確かめます。",
       "transform_codes": [
         "format",
         "label",
@@ -380,7 +380,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａｃ",
       "error_span": "ａｃ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -388,7 +388,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａｄ",
       "error_span": "ａｄ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -396,7 +396,7 @@
       "verdict": "incorrect",
       "judgement_span": "ｂｃ",
       "error_span": "ｂｃ",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -526,6 +526,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "登録申請書で示す項目",
+      "rows": [
+        [
+          "営業所等",
+          "継続的に業務を行う自動設備も含み得る"
+        ],
+        [
+          "役員",
+          "肩書だけでなく実質的な支配力で判断"
+        ],
+        [
+          "従たる営業所",
+          "担当者50人以上なら権限を代行できる者も対象"
+        ],
+        [
+          "連絡先",
+          "所定の電話番号・サイト・メール"
+        ]
+      ]
     }
   ]
 }

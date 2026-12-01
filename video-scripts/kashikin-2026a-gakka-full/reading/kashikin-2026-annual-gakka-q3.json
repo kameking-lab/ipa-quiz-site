@@ -306,7 +306,7 @@
       "id": "reveal-12",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。一個です。",
+      "say": "正解は一番。適切なのはエーの一個です。商号などの変更は、変更日から二週間以内に届け出ます。",
       "transform_codes": [
         "format",
         "label",
@@ -319,7 +319,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "適切なのはエーの一個です。商号、名称又は氏名の変更は、変更した日から二週間以内に届け出ます。ビーは誤りです。他に営む事業の種類の変更も届出が必要です。シーも誤りです。貸金業の業務の種類として媒介を追加するときも届出が必要です。ディーの電話番号は、変更後ではなく、あらかじめ届け出ます。貸金業法第八条は、変更する事項によって届出の時期を分けています。",
+      "say": "エーは、業者の正式な名前である商号、名称、氏名を変えた場合です。登録した役所に、変えた日から二週間以内に伝えます。ビーは、貸金業とは別に不動産の仲介などを始めても届出は要らないとしています。他に営む事業の種類を変えたことも、届出の対象です。シーは、お金を貸す仕事に、貸し借りの仲介を加えた場合です。貸金業として何を行うかが変わるので、届けます。ディーは、広告で出す営業所の電話番号を変えた後、二週間以内に届けるとしています。この番号を変える場合は、変更する前に届け出ます。",
       "transform_codes": [
         "format",
         "label",
@@ -332,7 +332,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": null,
-      "say": "変更届は、商号等は変更後、営業所の電話番号等は変更前と、対象ごとに時期を確認します。",
+      "say": "事業の内容も届出の対象で、広告で使う電話番号は変更の前に届けます。",
       "transform_codes": [
         "format",
         "label",
@@ -356,7 +356,7 @@
       "verdict": "incorrect",
       "judgement_span": "２個",
       "error_span": "２個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -364,7 +364,7 @@
       "verdict": "incorrect",
       "judgement_span": "３個",
       "error_span": "３個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -372,7 +372,7 @@
       "verdict": "incorrect",
       "judgement_span": "４個",
       "error_span": "４個",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -516,6 +516,29 @@
       "error_span": "貸金業者は、その貸金業の業務に関して広告又は勧誘をする際に表示等をする営業所の電話番号を変更した場合には、当該変更をした日から ２ 週間以内に、その旨を登録行政庁に届け出なければならない。",
       "reason_mode": "detailed",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-13"
+      ],
+      "kind": "table",
+      "title": "何を変えたときに届けるか",
+      "rows": [
+        [
+          "商号・名称・氏名",
+          "変更から2週間以内"
+        ],
+        [
+          "事業の種類や貸金業の業務の種類",
+          "変更を届け出る"
+        ],
+        [
+          "広告等に表示する電話番号",
+          "変更前に届け出る"
+        ]
+      ]
     }
   ]
 }
