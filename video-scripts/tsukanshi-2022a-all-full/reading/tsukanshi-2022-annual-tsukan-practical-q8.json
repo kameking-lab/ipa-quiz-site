@@ -1,0 +1,307 @@
+{
+  "question_id": "tsukanshi-2022-annual-tsukan-practical-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.customs.go.jp/tsukanshi/56_shiken/56jitsumu_mondai.pdf",
+    "answer_url": "https://www.customs.go.jp/tsukanshi/56_shiken/56shiken_seikai.pdf",
+    "law_reference_date": "2022-10-02"
+  },
+  "original": {
+    "prompt": "下表1の3品目について、一の輸入（納税）申告書により申告をし、輸入の許可を受けようとする場合において、当該3品目に係る納付すべき関税、消費税及び地方消費税の額を計算し、これらの合計額をマークしなさい。なお、消費税及び地方消費税の税率は、下表2のとおりとし、軽減税率が適用可能な品目に係る消費税及び地方消費税の額は、軽減税率を用いて計算するものとする。また、当該3品目の中には、消費税法上の一体貨物に該当するものは含まれていないものとする。\n\n（表1）\n\n| 品名 | 課税価格 | 関税率 |\n| --- | --- | --- |\n| オレンジジュース（人の飲用に供されるもの） | 5,126,129円 | 21.3％ |\n| 魚のくず（人の食用に供されないもの） | 2,837,653円 | 無税 |\n| プラスチック製バッグ | 5,000円 | 3.9％ |\n\n（表２）\n\n|  | 標準税率 | 軽減税率 |\n| --- | --- | --- |\n| 消費税率 | 7.8％ | 6.24％ |\n| 地方消費税率 | 2.2％（消費税額の22/78） | 1.76％（消費税額の22/78） |",
+    "conditions": [],
+    "choices": [],
+    "answer_official_label": "1873400"
+  },
+  "ask": {
+    "text": "3品の関税と消費税について、求める合計額はいくらですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。3品の関税と消費税。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下表1の3品目について、一の輸入、納税、申告書により申告をし、輸入の許可を受けようとする場合において、当該3品目に係る納付すべき関税、消費税及び地方消費税の額を計算し、これらの合計額をマークしなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "なお、消費税及び地方消費税の税率は、下表2のとおりとし、軽減税率が適用可能な品目に係る消費税及び地方消費税の額は、軽減税率を用いて計算するものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "また、当該3品目の中には、消費税法上の一体貨物に該当するものは含まれていないものとする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.05",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表1。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.06",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品名、オレンジジュース、人の飲用に供されるもの。課税価格、5126129円。関税率、21点3パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.07",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品名、魚のくず、人の食用に供されないもの。課税価格、2837653円。関税率、無税。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.08",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品名、プラスチック製バッグ。課税価格、5000円。関税率、3点9パーセント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.09",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表2。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.10",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消費税率。標準税率、7点8パーセント。軽減税率、6点24パーセント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.11",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "地方消費税率。標準税率、2点2パーセント、消費税額の78分の22。軽減税率、1点76パーセント、消費税額の78分の22。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3品の関税と消費税について、求める合計額はいくらですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.13",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "正解は1873400円です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "輸入の許可は、税関が貨物を国内に引き取れるよう認めることです。課税価格は、関税を計算する土台になる貨物の価格です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を確認します。課税価格はジュース5126129円。ほかの2品にもそれぞれの価格と関税率があります。飲用のジュースが軽減税率の対象です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.16",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "飲用のオレンジジュースにだけ軽減税率を使います。関税は各品の課税価格の千円未満を切り捨てて計算し、3品合計1092033円の百円未満を切り捨てて1092000円です。消費税は課税価格に百円未満切捨て後の関税を加え、課税標準の千円未満を切り捨てます。各品の計算は6217000円かける6点24パーセント、2837000円かける7点8パーセント、5000円かける7点8パーセントで、合計の百円未満を切り捨てて609600円です。地方消費税は各品の消費税額を百円単位に切り捨てた額に78分の22を掛け、合計で百円未満を切り捨てて171800円となります。3税の合計は1873400円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計算結果は、1873400円です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [],
+  "symbols": [
+    {
+      "literal": "(",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": ",",
+      "meaning": "桁区切り",
+      "reading": ""
+    },
+    {
+      "literal": "1.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "1点"
+    },
+    {
+      "literal": "3.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "3点"
+    },
+    {
+      "literal": "7.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "7点"
+    },
+    {
+      "literal": "6.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "6点"
+    },
+    {
+      "literal": "22/78",
+      "meaning": "分数",
+      "reading": "78分の22"
+    },
+    {
+      "literal": "2.",
+      "meaning": "小数点または小数点を含む番号",
+      "reading": "2点"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.15",
+        "q8.16",
+        "q8.17"
+      ],
+      "kind": "calc",
+      "title": "3品の関税と消費税",
+      "rows": [
+        [
+          "関税",
+          "1,092,000円"
+        ],
+        [
+          "消費税",
+          "609,600円"
+        ],
+        [
+          "地方消費税",
+          "171,800円"
+        ],
+        [
+          "合計",
+          "1,873,400円"
+        ]
+      ],
+      "pinned_numbers": [
+        "ジュース5,126,129円",
+        "軽減消費税率6.24%",
+        "標準消費税率7.8%",
+        "地方消費税22/78"
+      ],
+      "progressive": true
+    }
+  ]
+}
