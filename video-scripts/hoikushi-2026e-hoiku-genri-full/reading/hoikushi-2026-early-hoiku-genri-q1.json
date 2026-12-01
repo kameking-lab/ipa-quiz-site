@@ -172,7 +172,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはばつ、ビーはまる、シーはばつ、ディーはまるです。",
+      "say": "正解は4番。ビーとディーが正しく、エーとシーは誤りです。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーはばつです。指針の原文は、保育所の全体的な計画や、各職員の研修の必要性等を踏まえて、となっており、教育課程、各職員のキャリアパス等、とする部分が誤りです。ビーは原文どおりでまるです。シーはばつです。原文は、当該保育所における保育の課題や各職員のキャリアパス等も見据えて、初任者から管理職員までの職位や職務内容等を踏まえた体系的な研修計画、となっており、中堅職員まで、などとする部分が異なります。ディーは、職員同士が主体的に学び合う姿勢と環境、職場内での研修の充実を述べた原文どおりの記述でまるです。",
+      "say": "ビーは、子どもの人権を守る土台に職員の倫理観や責任の自覚があるという記述です。倫理観とは、仕事で何を大切にするかの判断です。ディーは、職員が普段から学び合い、職場の研修を充実させるという記述です。経験を持ち寄ると園全体の保育を見直せます。エーは、施設長が教育課程などを踏まえて研修の機会を設けるとしています。指針が示すのは、保育所の全体的な計画と職員ごとの研修の必要性です。シーは、研修の対象を中堅職員までとしています。園の保育の課題や職員の将来も考え、初任者から管理職員までを対象に計画します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "職員の研修計画は、保育所の課題やキャリアパスを見据え、初任者から管理職員までを対象にします。",
+      "say": "研修は、園全体の方針と、役割の違う職員それぞれの学びを結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,24 +206,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ×",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ○ Ｄ○",
-      "error_span": "Ａ○ Ｂ× Ｃ○ Ｄ○",
+      "judgement_span": "Ｂ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -238,8 +238,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ○ Ｄ○",
-      "error_span": "Ａ× Ｂ× Ｃ○ Ｄ○",
+      "judgement_span": "Ｃ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -340,6 +340,33 @@
     {
       "claim": "Ａは×です。指針の原文は「保育所の全体的な計画や、各職員の研修の必要性等を踏まえて」となっており、「教育課程」「各職員のキャリアパス等」とする部分が誤りです。Ｂは原文どおりで○です。Ｃは×です。原文は「当該保育所における保育の課題や各職員のキャリアパス等も見据えて、初任者から管理職員までの職位や職務内容等を踏まえた体系的な研修計画」となっており、「中堅職員まで」などとする部分が異なります。Ｄは、職員同士が主体的に学び合う姿勢と環境、職場内での研修の充実を述べた原文どおりの記述で○です。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=00010450&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "職員の資質向上に必要なこと",
+      "rows": [
+        [
+          "B 保育の土台",
+          "人権を尊重する倫理観と責任"
+        ],
+        [
+          "D 職場の学び",
+          "職員が日常的に学び合う"
+        ],
+        [
+          "A 機会の確保",
+          "全体的な計画と職員ごとの必要性"
+        ],
+        [
+          "C 研修計画",
+          "初任者から管理職員まで"
+        ]
+      ],
+      "progressive": true,
+      "caption": "園全体の計画と職員の学びを結び付ける"
     }
   ]
 }

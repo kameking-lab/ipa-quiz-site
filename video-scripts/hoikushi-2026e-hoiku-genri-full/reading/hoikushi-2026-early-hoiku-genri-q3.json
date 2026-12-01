@@ -183,7 +183,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはばつ、ビーはまる、シーはまる、ディーはまる、イーはまるです。",
+      "say": "正解は4番。エーだけが不適切で、ビーからイーまでは適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -194,7 +194,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーは、こども基本法の、こども、が年齢で区切られず、心身の発達の過程にある者と定義されているのでばつです。",
+      "say": "法令によって、同じような言葉でも対象となる人が違います。エーは、こども基本法が20歳未満と定めるという記述です。この法律は心身の発達の過程にある人と定義し、年齢の上限を置いていません。ビーは、幼稚園に入園できる年齢を満3歳から小学校入学前までとする記述です。学校教育法のとおりです。シーは、認定こども園に関する法律の子どもの定義を、小学校入学前までとしています。ディーは、家庭の経済状況などで教育上の差別をしないという教育基本法の原則です。イーは、児童福祉法で満18歳未満を児童と呼ぶという記述です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -206,7 +206,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビー、幼稚園の入園資格、シー、認定こども園法の、子ども、の定義、ディー、教育基本法の教育の機会均等、イー、児童福祉法の、児童、の定義、はいずれも適切でまるです。",
+      "say": "年齢を答える問題では、どの法律が誰を対象にしているかを確認します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -219,24 +219,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ○ Ｄ× Ｅ○",
-      "error_span": "Ａ○ Ｂ○ Ｃ○ Ｄ× Ｅ○",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ○ Ｅ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ○ Ｅ×",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ○ Ｄ× Ｅ×",
-      "error_span": "Ａ○ Ｂ× Ｃ○ Ｄ× Ｅ×",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -251,8 +251,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ× Ｄ○ Ｅ○",
-      "error_span": "Ａ× Ｂ× Ｃ× Ｄ○ Ｅ○",
+      "judgement_span": "Ｂ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -390,5 +390,6 @@
       "claim": "Ａは、こども基本法の「こども」が年齢で区切られず、心身の発達の過程にある者と定義されているので×です。Ｂ（幼稚園の入園資格）、Ｃ（認定こども園法の「子ども」の定義）、Ｄ（教育基本法の教育の機会均等）、Ｅ（児童福祉法の「児童」の定義）はいずれも適切で○です。",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000026"
     }
-  ]
+  ],
+  "visuals": []
 }

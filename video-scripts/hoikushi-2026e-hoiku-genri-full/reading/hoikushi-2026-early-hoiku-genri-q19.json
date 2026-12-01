@@ -225,7 +225,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーはばつ、ビーはまる、シーはばつ、ディーはばつ、イーはまるです。",
+      "say": "正解は3番。職員で対応を考えるビーと、通訳などを使うイーです。",
       "transform_codes": [
         "label",
         "format"
@@ -236,7 +236,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "職員間で情報を共有し共通の対応方針を考えるビーと、通訳や翻訳機を活用して両親の理解を助けるイーは、保護者の状況に配慮した個別の支援として適切です。一律の対応を押し付けるエー、子どもに通訳役を担わせるシー、転園を求めるディーは不適切で、エーはばつ、ビーはまる、シーはばつ、ディーはばつ、イーはまる、となります。",
+      "say": "ビーは、服装や食事についての希望を職員間で共有する対応です。園で方針をそろえると、担当が変わっても一貫した配慮ができます。イーは、通訳や翻訳機で連絡を理解しやすくする対応です。伝えた後に、内容が理解できたかを確かめることも大切です。エーは、家庭の希望を聞き入れず、園の方針に従うよう求めています。まず文化や生活習慣の背景と、具体的に必要な配慮を話し合います。シーは、エフちゃんを普段の連絡役にする対応です。大人同士で確かめる必要がある連絡を、子どもの責任にしてしまいます。ディーは、要望が増えたら転園してもらう対応です。園として調整できることを、先に保護者と検討します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -247,7 +247,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "家庭の文化や希望は職員間で共有し、必要な情報が保護者に伝わる方法を選びます。",
+      "say": "家庭の希望を聞き、職員間で配慮を共有し、保護者本人に伝わる方法で連絡します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -258,16 +258,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ○ Ｅ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ○ Ｅ×",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ× Ｄ× Ｅ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ× Ｄ× Ｅ×",
+      "judgement_span": "Ａ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -282,16 +282,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ○ Ｄ○ Ｅ×",
-      "error_span": "Ａ× Ｂ× Ｃ○ Ｄ○ Ｅ×",
+      "judgement_span": "Ｃ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ○ Ｄ× Ｅ○",
-      "error_span": "Ａ× Ｂ× Ｃ○ Ｄ× Ｅ○",
+      "judgement_span": "Ｃ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -422,6 +422,29 @@
     {
       "claim": "職員間で情報を共有し共通の対応方針を考えるＢと、通訳や翻訳機を活用して両親の理解を助けるＥは、保護者の状況に配慮した個別の支援として適切です。一律の対応を押し付けるＡ、子どもに通訳役を担わせるＣ、転園を求めるＤは不適切で、Ａ×Ｂ○Ｃ×Ｄ×Ｅ○となります。",
       "source": "https://www.cfa.go.jp/assets/contents/node/basic_page/field_ref_resources/eb316dce-fa78-48b4-90cc-da85228387c2/e442d00a/20231013-policies-hoiku-shishin-h30-0000202212.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "文化や言葉に配慮した連絡",
+      "rows": [
+        [
+          "家庭の希望を聞く",
+          "食事や着替えで必要な配慮"
+        ],
+        [
+          "園で方針をそろえる",
+          "職員間で共有して対応"
+        ],
+        [
+          "大人同士で確かめる",
+          "通訳・翻訳で連絡を支援"
+        ]
+      ],
+      "progressive": true,
+      "caption": "本人が理解できる伝え方を選ぶ"
     }
   ]
 }
