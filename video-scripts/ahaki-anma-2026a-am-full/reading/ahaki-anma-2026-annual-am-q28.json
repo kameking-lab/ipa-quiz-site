@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。「心筋は単収縮する」という選択肢です。",
+      "say": "正しいのは二番です。心筋は単収縮を繰り返します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "心筋は不応期が長いため強縮を起こさず、単収縮を繰り返します。",
+      "say": "二番は心筋が単収縮する内容でした。単収縮は一回の刺激に対する一回の縮みです。心筋は刺激を受けつけない時間が長く、縮みが次々に重なる強縮を起こしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番について。骨格筋は意思で動かせる随意筋です。不随意筋ではないので。",
+      "say": "一番は骨格筋が不随意筋という内容でした。骨格を動かす筋は、自分の意思で動かせる随意筋です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番について。横紋構造があるのは骨格筋と心筋です。平滑筋には横紋構造がありません。",
+      "say": "三番は平滑筋に横紋がある内容でした。しま模様の横紋があるのは、骨格筋と心筋です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番について。刺激が連続して加わる強縮では、単収縮が加重されて、単収縮よりも大きな張力が発生します。",
+      "say": "四番は単収縮の方が強い内容でした。刺激を重ねられる筋では、収縮が重なる強縮の方が大きな力を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "心筋は不応期が長く、強縮せずに単収縮を繰り返します。",
+      "say": "心筋では収縮が一つずつ起こるので、拍動の間に緩むことができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,8 +168,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "骨格筋は不随意筋である。",
-      "error_span": "骨格筋は不随意筋である。",
+      "judgement_span": "不随意筋",
+      "error_span": "不随意筋",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
@@ -188,8 +188,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "平滑筋には横紋構造がみられる。",
-      "error_span": "平滑筋には横紋構造がみられる。",
+      "judgement_span": "横紋構造がみられる",
+      "error_span": "横紋構造がみられる",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -198,8 +198,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "単収縮は強縮より大きな張力を発生する。",
-      "error_span": "単収縮は強縮より大きな張力を発生する。",
+      "judgement_span": "単収縮は強縮より大きな張力",
+      "error_span": "単収縮は強縮より大きな張力",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-4"
@@ -226,6 +226,33 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "筋の種類と収縮の違い",
+      "rows": [
+        [
+          "骨格筋",
+          "意思で動かせる・横紋あり"
+        ],
+        [
+          "心筋",
+          "単収縮を繰り返す・横紋あり"
+        ],
+        [
+          "平滑筋",
+          "横紋なし"
+        ]
+      ],
+      "caption": "心筋は強縮せず、単収縮を繰り返す"
     }
   ]
 }

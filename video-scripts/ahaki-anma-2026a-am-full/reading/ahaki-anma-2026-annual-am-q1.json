@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。広域市町村単位です。",
+      "say": "二次医療圏に当たるのは二番です。複数の市町村にまたがる範囲です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二次医療圏は複数の市町村にまたがる広域の圏域です。",
+      "say": "二番は広域市町村単位でした。二次医療圏は、一般的な入院医療などを地域で受けられるように定める範囲です。複数の市町村をまとめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番について。都道府県全体の単位は三次医療圏にあたるもので、二次医療圏ではありません。",
+      "say": "三番は都道府県単位でした。高度で専門的な医療を考える三次医療圏は、原則として都道府県単位です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二次医療圏は、一般的な入院医療を地域で確保するための圏域です。",
+      "say": "二次は複数の市町村をまとめ、三次は原則、都道府県単位と覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,6 +206,27 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "医療を受ける範囲の違い",
+      "rows": [
+        [
+          "2次",
+          "複数の市町村をまとめる"
+        ],
+        [
+          "3次",
+          "原則は都道府県の単位"
+        ]
+      ],
+      "caption": "二次医療圏は広域市町村単位"
     }
   ]
 }

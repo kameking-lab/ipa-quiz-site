@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。男性です。",
+      "say": "危険因子として誤っているのは、三番の男性です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "本症は女性に多く、男性が危険因子とはいえません。したがって「誤っているもの」に当たり、これが。",
+      "say": "三番は男性でした。変形性膝関節症は、膝の軟骨などが傷んで痛みが出る病気で、女性に多く見られます。高齢、体重が重いこと、過去の膝のけがは、いずれも危険因子に挙げられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高齢、肥満、膝の外傷歴は危険因子で、性別では女性に多いとされます。",
+      "say": "年齢、体重、膝のけがの経験は危険因子で、性別では女性に多いと押さえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "高 齢",
-      "error_span": "高 齢",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "summary"
@@ -152,7 +152,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "肥 満",
-      "error_span": "肥 満",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "summary"
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "膝外傷の既往",
-      "error_span": "膝外傷の既往",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "summary"
@@ -199,6 +199,30 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "変形性膝関節症の危険因子",
+      "rows": [
+        [
+          "年齢・体重",
+          "高齢、肥満"
+        ],
+        [
+          "膝の状態",
+          "過去の膝外傷"
+        ],
+        [
+          "性別",
+          "女性に多い"
+        ]
+      ],
+      "caption": "男性を危険因子とする記述が誤り"
     }
   ]
 }

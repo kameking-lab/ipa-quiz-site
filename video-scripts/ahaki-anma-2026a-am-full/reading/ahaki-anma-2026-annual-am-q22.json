@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。「六種の外眼筋によって眼球運動が行われる」という選択肢です。",
+      "say": "正しいのは四番です。眼球を動かす筋は六種類あります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -118,7 +118,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "外眼筋は四種の直筋と二種の斜筋で、合わせて六種です。",
+      "say": "四番は六種類の外眼筋でした。外眼筋は眼球の外について向きを変える筋です。まっすぐ走る四つの直筋と、斜めに走る二つの斜筋があります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番について。眼房水は毛様体、毛様体突起、から分泌されます。角膜上皮からではありません。",
+      "say": "一番は角膜の表面が眼房水を出すという内容でした。眼球の前の部分を満たすこの液は、毛様体で作られます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番について。杆体細胞は暗所での明暗の感知に働きます。色の識別は錐体細胞の働きです。",
+      "say": "二番は杆体で色を見分けるという内容でした。杆体は暗い所で明暗を感じ、色は錐体が見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番について。視神経乳頭は視神経が出る部位で視細胞がなく、盲点にあたります。黄斑は視神経乳頭の外側にあり、その中心の中心窩が最も視力のよい部位です。",
+      "say": "三番は視神経乳頭の中心を黄斑とする内容でした。視神経乳頭は視神経が出る盲点です。細かいものを見る黄斑は別の場所にあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "眼球を動かす筋は、四つの直筋と二つの斜筋です。",
+      "say": "眼球は四つの直筋と二つの斜筋で動き、見る働きは網膜の場所や細胞で分かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,8 +171,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "眼房水は角膜上皮から分泌される。",
-      "error_span": "眼房水は角膜上皮から分泌される。",
+      "judgement_span": "角膜上皮",
+      "error_span": "角膜上皮",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-1"
@@ -181,8 +181,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "網膜の杆体細胞は色識別に働く。",
-      "error_span": "網膜の杆体細胞は色識別に働く。",
+      "judgement_span": "杆体細胞は色識別",
+      "error_span": "杆体細胞は色識別",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-2"
@@ -191,8 +191,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "網膜の視神経乳頭の中心は黄斑である。",
-      "error_span": "網膜の視神経乳頭の中心は黄斑である。",
+      "judgement_span": "視神経乳頭の中心は黄斑",
+      "error_span": "視神経乳頭の中心は黄斑",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-3"
@@ -229,6 +229,37 @@
       "literal": "4",
       "meaning": "公式の選択肢ラベル",
       "reading": "四番"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "眼を動かす筋と見るしくみ",
+      "rows": [
+        [
+          "眼球の運動",
+          "直筋4種・斜筋2種"
+        ],
+        [
+          "眼房水",
+          "毛様体で作る"
+        ],
+        [
+          "明暗と色",
+          "杆体は明暗、錐体は色"
+        ],
+        [
+          "網膜",
+          "視神経乳頭は盲点、黄斑は細かい物を見る"
+        ]
+      ],
+      "caption": "外眼筋は直筋4種と斜筋2種"
     }
   ]
 }
