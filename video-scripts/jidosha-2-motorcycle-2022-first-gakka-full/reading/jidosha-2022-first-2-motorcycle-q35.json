@@ -1,0 +1,261 @@
+{
+  "question_id": "jidosha-2022-first-2-motorcycle-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2022/20221002_kai.pdf"
+  },
+  "original": {
+    "prompt": "エンジン回転速度5,000 min⁻¹、ピストンのストローク65 mmの平均ピストン速度として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1)約5.4 m/s"
+      },
+      {
+        "label_official": "2",
+        "text": "(2)約10.8 m/s"
+      },
+      {
+        "label_official": "3",
+        "text": "(3)約18.1 m/s"
+      },
+      {
+        "label_official": "4",
+        "text": "(4)約21.7 m/s"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エンジン回転速度5,000 min⁻¹について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。エンジン回転速度5,000 min⁻¹。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジン回転速度5000回転毎分、ピストンのストローク65ミリメートルの平均ピストン速度として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。約5.4メートル毎秒。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。約10.8メートル毎秒。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。約18.1メートル毎秒。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。約21.7メートル毎秒。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エンジン回転速度5000回転毎分について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、約10.8メートル毎秒です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "条件を確認します。5000回転毎分。65ミリメートル。2番は「約10.8メートル毎秒」という内容でした。1回転当たりの移動距離は2かける0.065メートル、1秒当たりの回転数は5000わる60なので、これらを掛けると約10.8メートル毎秒になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「約5.4メートル毎秒」という内容でした。5.4メートル毎秒は1回転で片道分しか移動しないとして計算した値です。ピストンは1回転で往復する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「約18.1メートル毎秒」という内容でした。1回転当たりの距離0.13メートルと秒当たり約83.3回転を掛けても、約18.1メートル毎秒にはならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「約21.7メートル毎秒」という内容でした。約21.7メートル毎秒は正しい値の約2倍です。4サイクルでも1回転当たりに進む距離は1往復分です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "(2)約10.8 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1)約5.4 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(3)約18.1 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(4)約21.7 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "エンジン回転速度5,000 min⁻¹",
+      "rows": [
+        [
+          "手順1",
+          "2×0.065 m"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "5,000 min⁻¹"
+        },
+        {
+          "label": "条件2",
+          "value": "65 mm"
+        }
+      ]
+    }
+  ]
+}
