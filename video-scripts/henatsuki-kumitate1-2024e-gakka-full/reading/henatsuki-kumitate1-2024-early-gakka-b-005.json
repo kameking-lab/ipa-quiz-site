@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。空欄エーはアールいち、空欄ビーはアールいちたすアールにです。",
+      "say": "正解はロ。投入直後はアール1、安定後はアール1とアール2の和です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "初期電荷が零のコンデンサシーは、投入直後は短絡とみなせます。並列につながる抵抗アールにを電流が通らないため、端子間はアールいちだけです。直流の定常状態ではシーの枝に電流が流れず、アールいちとアールにが直列になるため、二つの抵抗を足します。",
+      "say": "ロは「投入直後はアール1、安定すればアール1とアール2を足す」でした。コンデンサは電気をためる部品です。初めの電荷がゼロなら、直後はその枝がつながった線のように振る舞い、アール2の両端に電圧がありません。充電が落ち着くと、コンデンサには直流が流れません。そこで電流が通るのは、アール1とアール2が一列に並ぶ経路です。",
       "transform_codes": [
         "formula",
         "label",
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直流回路のコンデンサは、投入直後と定常時とで振る舞いが変わります。",
+      "say": "同じ回路でも、コンデンサが空の直後と、充電後では通り道が変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "A：R₁　B：R₁+R₂",
+      "judgement_span": "B：R₁+R₂",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -279,6 +279,23 @@
       "literal": "+",
       "meaning": "加算",
       "reading": "たす"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "直流回路の投入直後と安定後",
+      "rows": [
+        [
+          "投入した瞬間",
+          "コンデンサを短絡とみなしR₁"
+        ],
+        [
+          "安定した後",
+          "コンデンサに直流は流れずR₁＋R₂"
+        ]
+      ]
     }
   ]
 }

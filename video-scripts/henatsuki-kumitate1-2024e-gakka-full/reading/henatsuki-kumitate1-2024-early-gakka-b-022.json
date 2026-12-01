@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。鉄心用鋼板を曲げや衝撃から守る取扱いです。",
+      "say": "正解はハ。磁気の性質を保つため、鉄心の鋼板を曲げたりぶつけたりしないように扱います。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "曲げや衝撃によるひずみ、損傷は磁気特性に影響するため、丁寧に扱います。",
+      "say": "ハは「鋼板を無理に曲げたり、衝撃で傷めたりしない」でした。磁気を通す鉄心では、鋼板に変形が残ると、磁気の通り方に影響します。組む前から丁寧に扱います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。積層する主な目的はうず電流損の低減であり、損失の種類が違います。",
+      "say": "イは「薄い板を重ねる目的はヒステリシス損を減らすこと」でした。主な目的は、内部を輪のように流れるうず電流を抑えることです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。圧力を増すだけではなく、鉄心特性を損なわない適正な締付けが必要です。",
+      "say": "ロは「騒音は鉄心をもっと強く締めればよい」でした。締めすぎて鋼板に力が残らないよう、適正な締付けにします。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。起こし作業での変形防止や安全な取扱いに関わり、必要性を否定できません。",
+      "say": "ニは「鉄心起こし装置は安全には不要」でした。大きな鉄心を起こす装置は、変形防止と安全な取り扱いの両方に関わります。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鋼板に過大な力をかけず、材料の磁気特性を保つことが大切です。",
+      "say": "鉄心は、積む、締める、起こす、それぞれの工程で鋼板を傷めないようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "変圧器鉄心に薄板を積み重ねて使用する目的は、ヒステリシス損を減少させるためである。",
       "error_span": "変圧器鉄心に薄板を積み重ねて使用する目的は、ヒステリシス損を減少させるためである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -174,13 +174,13 @@
       "verdict": "incorrect",
       "judgement_span": "変圧器の騒音を減ずるには、鉄心の締付け圧力を大きくすればよい。",
       "error_span": "変圧器の騒音を減ずるには、鉄心の締付け圧力を大きくすればよい。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "鉄心用鋼板は、磁気特性が低下するため、無理に曲げたり衝撃を与えて損傷させたりしないように取り扱う。",
+      "judgement_span": "無理に曲げたり衝撃を与えて損傷させたりしない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "鉄心起こし装置は、鉄心に内部歪みを与えないために使用するもので、安全上は必要ない。",
       "error_span": "鉄心起こし装置は、鉄心に内部歪みを与えないために使用するもので、安全上は必要ない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -199,6 +199,32 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "鉄心組立てで鋼板を傷めない",
+      "rows": [
+        [
+          "取扱い",
+          "曲げや衝撃を避ける"
+        ],
+        [
+          "締付け",
+          "適正な力で締める"
+        ],
+        [
+          "起こすとき",
+          "装置を使い、変形と事故を防ぐ"
+        ]
+      ]
     }
   ]
 }

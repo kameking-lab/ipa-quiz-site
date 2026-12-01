@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。同一サイズの異なる端子に同じ工具を使った作業です。",
+      "say": "正解はロ。絶縁被覆付きと裸の端子に、同じ寸法というだけで同じ工具を使うのは誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "端子の構造に応じた専用工具、ダイスを選びます。同じサイズだけを理由に兼用できません。",
+      "say": "ロは「端子が同じサイズなら同じ工具で圧着する」でした。圧着は、端子を押して電線に固定します。被覆のある端子と裸の端子では押す部分の形が違うので、構造に合う工具を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。使用前に油圧工具の状態を点検することは適切です。",
+      "say": "イは「電動油圧工具の油量や油漏れを作業前に確認する」でした。規定の力で押せる状態かを、使う前に確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。設問のアールディー、ひゃくのじゅうにという指定に対応した端子の選定です。",
+      "say": "ハは「アールディー100の12に対応する、断面積100平方ミリメートルと12ミリメートルのねじ、取付穴2つの端子」でした。電線の太さと取付けの条件を、指定に合わせます。",
       "transform_codes": [
         "formula",
         "label"
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。適正な位置に挿入して圧着し、抜けや導体損傷を防ぎます。",
+      "say": "ニは「挿入が浅いと強度不足、深いと破断のおそれ」でした。端子の決められた位置で電線を固定する必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "端子の種類に合う工具を選び、導体を適切な深さまで挿入します。",
+      "say": "圧着の前には、端子に合う工具と、電線を入れる深さを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,8 +175,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "絶縁被覆付圧着端子と裸圧着端子が同一サイズであったため、同じ圧着工具を使用して圧着した。",
-      "error_span": "絶縁被覆付圧着端子と裸圧着端子が同一サイズであったため、同じ圧着工具を使用して圧着した。",
+      "judgement_span": "同じ圧着工具を使用して圧着した",
+      "error_span": "同じ圧着工具を使用して圧着した",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "図面指定に銅線用裸圧着端子がRD100－12とあったので、より線の呼び断面積が100mm²、使用ねじの呼び径が12mm、かつ、取付穴が二つの端子を使用した。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "電線の圧着端子への挿入には適正な挿入深さが必要で、一般に、挿入が浅いと引張強度が不足し、深いと電線が破断するおそれがある。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -217,6 +217,32 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "電線を圧着する前の確認",
+      "rows": [
+        [
+          "工具",
+          "油量と漏れを点検し、端子に合う種類を選ぶ"
+        ],
+        [
+          "端子",
+          "線の断面積・ねじ径・穴数を確認"
+        ],
+        [
+          "電線",
+          "決められた深さまで入れる"
+        ]
+      ]
     }
   ]
 }

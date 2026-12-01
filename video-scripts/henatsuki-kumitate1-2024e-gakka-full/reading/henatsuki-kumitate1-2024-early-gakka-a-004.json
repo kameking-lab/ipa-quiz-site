@@ -102,7 +102,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。低温側からワイ、エー、イー、ビー、エフ、エイチの順です。",
       "transform_codes": [
         "label"
       ],
@@ -112,7 +112,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "掲げられた文字の順序が誤りです。この六つを低温側から並べるとワイ、エー、イー、ビー、エフ、エイチとなります。アルファベット順ではなく各耐熱クラスの関係を確認します。",
+      "say": "ワイ、ビー、イー、エフ、エイチ、エーが低温からの順、という記述でした。耐熱クラスは、絶縁材を連続して使うときの温度の区分です。この6つではエーはワイの次で、ビーはイーの後です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "耐熱クラスは推奨最高連続使用温度で並べます。",
+      "say": "耐熱クラスの文字は、アルファベット順ではなく温度の区分で並べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -140,7 +140,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)によれば、電気絶縁の耐熱クラスの指定文字を、その推奨最高連続使用温度の低い方から高い方へ順に並べたものとして、次の順序は正しい。\n低い ←（推奨最高連続使用温度）→ 高い\nY、B、E、F、H、A",
+      "judgement_span": "Y、B、E、F、H、A",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -181,6 +181,23 @@
       "literal": "A",
       "meaning": "原文の英字表記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "推奨最高連続使用温度の順",
+      "rows": [
+        [
+          "低温側から高温側",
+          "Y → A → E → B → F → H"
+        ],
+        [
+          "注意",
+          "AはYの次、BはEの後"
+        ]
+      ]
     }
   ]
 }

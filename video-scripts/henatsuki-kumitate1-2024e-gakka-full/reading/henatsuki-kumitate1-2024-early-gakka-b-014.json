@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。短絡試験です。",
+      "say": "正解はニ。設問の受入試験に当てはまらないのは、短絡試験です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この設問の分類では短絡試験が該当しません。短絡時の機械的、熱的な強度確認と通常の受入確認を区別します。",
+      "say": "ニは「短絡試験」でした。この設問では、短絡で大きな電流が流れたときの強度を確かめる試験を、通常の受入確認と分けています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。巻線抵抗はこの設問の受入試験項目に含まれます。",
+      "say": "イは「巻線の抵抗測定」でした。巻いた電線の電気の流れにくさを測り、仕様に合うかを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。変圧比、極性、位相変位は受入時の確認項目です。",
+      "say": "ロは「変圧比、極性、位相変位の試験」でした。入力と出力の電圧の関係や、交流の向きとタイミングを確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。無負荷での損失と電流は受入試験項目に含まれます。",
+      "say": "ハは「無負荷損と無負荷電流の測定」でした。出力側に電気を使う機器をつながないときの損失と電流を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通常の特性を確認する受入試験と、短絡に耐える強さの確認を区別します。",
+      "say": "試験の名前だけでなく、通常の受入れで確かめる特性かを規格の分類で見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "変圧比測定、極性試験及び位相変位試験",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -209,6 +209,32 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "変圧器の受入試験で確認する例",
+      "rows": [
+        [
+          "巻線",
+          "抵抗を測定"
+        ],
+        [
+          "入出力",
+          "変圧比・極性・位相変位"
+        ],
+        [
+          "無負荷",
+          "損失と電流"
+        ]
+      ]
     }
   ]
 }

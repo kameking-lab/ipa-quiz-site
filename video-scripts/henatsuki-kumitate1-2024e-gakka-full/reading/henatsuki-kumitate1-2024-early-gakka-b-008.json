@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。硬い材料に対して先端角を大きくする記述です。",
+      "say": "正解はハ。一般に、硬い材料には先端角の大きいドリルを使います。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "一般的には硬い材料には先端角を大きくして刃先の強度を確保します。",
+      "say": "ハは「硬い材料に対して角度を大きくする」でした。先端角は、ドリルの先で両側の刃がなす角です。角が大きいと先端の形が平らに近くなり、刃を支える厚みを確保できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。左右の不対称は切削状態や穴径精度に影響します。",
+      "say": "イは「左右の角度が違っても穴径に影響しない」でした。左右の刃が均等に削らないと、穴の大きさなどに影響します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。材料や用途に応じて先端角を選び、常に百十八度固定ではありません。",
+      "say": "ロは「材料の硬さに関係なく118度」でした。118度はよく使われる角度ですが、材料や用途に合わせて選びます。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -146,7 +146,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "先端角は、加工材料に応じて選定します。",
+      "say": "先端角は材料に合わせ、左右の刃は対称にそろえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "左右対称角度でなくても、穴径の精度には影響しない。",
       "error_span": "左右対称角度でなくても、穴径の精度には影響しない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -165,13 +165,13 @@
       "verdict": "incorrect",
       "judgement_span": "一般に、材料の硬さに関係なく、一定角度118°とする。",
       "error_span": "一般に、材料の硬さに関係なく、一定角度118°とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "一般に、材料が硬いものに対し、角度を大きくする。",
+      "judgement_span": "材料が硬いものに対し、角度を大きくする",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -190,6 +190,31 @@
       "literal": "°",
       "meaning": "数量の単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "table",
+      "title": "ドリル先端の角度で確かめること",
+      "rows": [
+        [
+          "硬い材料",
+          "一般に大きめの角度"
+        ],
+        [
+          "左右の刃",
+          "対称にそろえる"
+        ],
+        [
+          "118°",
+          "用途に関係なく使う固定値ではない"
+        ]
+      ]
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。図ロの記号をヒューズとした組合せです。",
+      "say": "正解はロ。三角形の先に横線のある記号を、ヒューズとする組合せが誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "図ロの下向きの三角形と、その先端に接する横線の組合せは、半導体ダイオードの記号です。ヒューズという名称との対応が誤っています。",
+      "say": "ロは「三角形の先に横線がある記号はヒューズ」でした。この形は、電流を片方向に通しやすいダイオードの記号です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。開いた接点の固定側にバツ印が付いた記号は、遮断器に対応します。",
+      "say": "イは「開いた接点の固定側に交差印がある記号は遮断器」でした。電路を切る遮断器を表します。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。円の中に斜めの交差線が入った記号は、ランプです。",
+      "say": "ハは「円の中に斜めの交差線があるのはランプ」でした。この円と交差線の組で照明を示します。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。手動操作部と接点を組み合わせた記号は、自動復帰する押しボタンスイッチに対応します。",
+      "say": "ニは「操作部と接点を組み合わせた記号は、自動復帰の押しボタン」でした。押した操作をやめると戻るスイッチです。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図記号は、素子の形や操作部と接点の組合せから見分けます。",
+      "say": "電気用図記号は、線が交差するか、円や三角形と組み合わさるかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "図イ：遮断器",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ハ：ランプ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "図ニ：手動操作の押しボタンスイッチ(自動復帰)",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -235,6 +235,36 @@
       "literal": "JIS",
       "meaning": "原文の英字表記",
       "reading": "ジェイアイエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "電気用の図記号と対応",
+      "rows": [
+        [
+          "三角形の先に横線",
+          "ダイオード"
+        ],
+        [
+          "固定側に交差印のある接点",
+          "遮断器"
+        ],
+        [
+          "円の中に斜めの交差線",
+          "ランプ"
+        ],
+        [
+          "手動操作部と接点",
+          "設問では自動復帰の押しボタン"
+        ]
+      ]
     }
   ]
 }

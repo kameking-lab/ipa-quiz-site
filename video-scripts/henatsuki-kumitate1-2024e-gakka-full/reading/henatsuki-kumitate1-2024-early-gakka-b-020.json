@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。一点三ゼロミリメートルです。",
+      "say": "正解はロ。計算上の片側の絶縁厚さは1.30ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "半分ずつ重ねるので、一回巻くと同じ箇所にテープが二層重なります。テープ一枚の厚さゼロ点一三ミリメートルに二を掛け、さらに五回分を掛けると、片側は一点三ゼロミリメートルになります。",
+      "say": "ロの「1.30」が当てはまります。テープは厚さ0.13ミリメートルで、幅の半分を重ねて5回巻きます。半分ずつ重ねると、1回分で同じ所に2層できます。0.13に2を掛けた0.26を、5回分にすると1.30ミリメートルです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ゼロ点六五ミリメートルはテープ一枚の厚さを五倍した値です。重なって二層になる分を数えていません。",
+      "say": "イは「0.65ミリメートル」でした。0.13に5を掛けただけでは、重なって2層になる分を数えていません。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "半分ずつ重ねて巻く場合は、同じ箇所に重なる層の数を数えます。",
+      "say": "重ね巻きの厚さは、回数だけでなく、1回分で重なる層の数も掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.65",
       "error_span": "0.65",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -211,6 +211,36 @@
       "literal": "1/2",
       "meaning": "分数",
       "reading": "二分の一"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1"
+      ],
+      "kind": "calc",
+      "title": "重ね巻きしたテープの片側の厚さ",
+      "rows": [
+        [
+          "半分重ね",
+          "1回分で2層"
+        ],
+        [
+          "1回分",
+          "0.13 mm × 2 ＝ 0.26 mm"
+        ],
+        [
+          "5回分",
+          "0.26 mm × 5 ＝ 1.30 mm"
+        ]
+      ],
+      "pinned_numbers": [
+        "厚さ0.13 mm",
+        "1/2掛け",
+        "5回"
+      ],
+      "progressive": true
     }
   ]
 }

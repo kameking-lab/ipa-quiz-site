@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。鉄心は、少ない励磁電流で磁束を作れる方が望まれます。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "鉄心には損失と振動が少ないことに加え、小さい励磁電流で磁束を作れることが求められます。励磁電流が多い点が望ましい特性と逆です。",
+      "say": "磁束を作るための励磁電流は多い方がよい、という記述でした。励磁電流は、鉄心に磁気を通すための電流です。同じ磁束なら、少ない電流で磁気を通せる方が有利です。損失と振動も少ない方が望まれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄心には少ない励磁電流で磁束を作れる特性が求められます。",
+      "say": "望ましい鉄心の特徴は、損失、振動、必要な励磁電流がいずれも小さいことです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -106,18 +106,39 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "変圧器の鉄心の特性としては、損失が少なく、磁束を作るのに必要な励磁電流が多く振動が少ないことが望ましい。",
-      "error_span": "変圧器の鉄心の特性としては、損失が少なく、磁束を作るのに必要な励磁電流が多く振動が少ないことが望ましい。",
+      "judgement_span": "励磁電流が多く",
+      "error_span": "励磁電流が多く",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "変圧器の鉄心の特性としては、損失が少なく、磁束を作るのに必要な励磁電流が多く振動が少ないことが望ましい。",
+      "judgement_span": "励磁電流が多く",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "鉄心で小さくしたいもの",
+      "rows": [
+        [
+          "損失",
+          "エネルギーの無駄を減らす"
+        ],
+        [
+          "振動",
+          "揺れや音を抑える"
+        ],
+        [
+          "励磁電流",
+          "少ない電流で磁束を作る"
+        ]
+      ]
     }
   ]
 }

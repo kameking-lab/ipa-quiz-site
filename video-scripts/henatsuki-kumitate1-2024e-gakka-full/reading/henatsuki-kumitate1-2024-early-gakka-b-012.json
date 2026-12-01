@@ -125,7 +125,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。二点五ミリメートルです。",
+      "say": "正解はハ。電極のすき間の基準は2.5ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -136,7 +136,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "日本産業規格によるこの試験では、電極間のギャップの基準値は二点五ミリメートル、許容差はプラスマイナスゼロ点ゼロ五ミリメートルです。",
+      "say": "ハの「2.5」が入ります。絶縁破壊電圧試験では、油を挟む2つの電極の間に電圧をかけます。すき間が違えば結果に影響するので、日本産業規格では基準を2.5ミリメートル、許容差をプラスマイナス0.05ミリメートルとします。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試験の電極間隔は、基準値と公差を一組で押さえます。",
+      "say": "すき間の基準値と、ずれてもよい幅は別々に読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -206,6 +206,23 @@
       "literal": "JIS",
       "meaning": "原文の英字表記",
       "reading": "ジェイアイエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "絶縁油の絶縁破壊電圧試験でそろえる寸法",
+      "rows": [
+        [
+          "電極間ギャップ",
+          "2.5 mm"
+        ],
+        [
+          "許容差",
+          "±0.05 mm"
+        ]
+      ]
     }
   ]
 }

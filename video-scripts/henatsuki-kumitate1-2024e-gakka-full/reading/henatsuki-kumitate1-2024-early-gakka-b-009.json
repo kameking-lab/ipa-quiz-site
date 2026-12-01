@@ -111,7 +111,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。十八パーセントのクロムと八パーセントのニッケルを含む合金鋼です。",
+      "say": "正解はイ。18・8は、クロム約18パーセント、ニッケル約8パーセントを表します。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -122,7 +122,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "じゅうはちのはちは代表的なクロム約十八パーセント、ニッケル約八パーセントの組成を表します。",
+      "say": "イは「クロム18パーセントとニッケル8パーセント」でした。合金は複数の成分を混ぜた金属です。18・8という呼び名は、このステンレス鋼で代表的な2つの成分の割合を表します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -134,7 +134,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。処理時間を表す呼び方ではありません。",
+      "say": "ハは「18時間の熱処理と8時間の窒化処理」でした。この数字は処理にかける時間ではなく、材料に含まれる成分の割合です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "じゅうはちのはちという呼び名は、クロムとニッケルのおおよその割合に由来します。",
+      "say": "18・8を読むときは、最初がクロム、次がニッケルの割合です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "18%のクロムと8%のニッケルを含んだ合金鋼である。",
+      "judgement_span": "18%のクロムと8%のニッケル",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -193,6 +193,26 @@
       "literal": "%",
       "meaning": "数量の単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "18-8ステンレス鋼の代表的な組成",
+      "rows": [
+        [
+          "クロム",
+          "約18%"
+        ],
+        [
+          "ニッケル",
+          "約8%"
+        ]
+      ]
     }
   ]
 }

@@ -78,7 +78,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。短絡電流が流れると、軸方向にも半径方向にも大きな力が発生します。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "短絡時には軸方向だけでなく半径方向にも電磁力が働きます。内外の巻線に圧縮、拡張の力が生じるため、半径方向の支持も必要です。",
+      "say": "同心の巻線に大電流が流れても、半径方向には力が発生しない、という記述でした。同心配置では、巻線の筒が内外に重なります。大きな電流が流れると電気と磁気の力が生まれ、筒を軸に沿って動かす力と、内外に押す力が働きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "短絡時の巻線には、軸方向と半径方向の両方に力が働きます。",
+      "say": "巻線の支持では、軸に沿う向きと、筒の中心から外へ向かう向きの両方を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,15 +108,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "同心配置されている2巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
-      "error_span": "同心配置されている2巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
+      "judgement_span": "半径方向には放射状の機械力が発生しない",
+      "error_span": "半径方向には放射状の機械力が発生しない",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "同心配置されている2巻線に、短絡電流のような大電流が流れる場合には、軸方向に大きな機械力が発生するが、半径方向には放射状の機械力が発生しない。",
+      "judgement_span": "半径方向には放射状の機械力が発生しない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -127,6 +127,23 @@
       "literal": "・",
       "meaning": "列挙の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "巻線に生じる機械力の方向",
+      "rows": [
+        [
+          "軸方向",
+          "筒の軸に沿う力"
+        ],
+        [
+          "半径方向",
+          "筒を内側や外側へ押す力"
+        ]
+      ]
     }
   ]
 }

@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。対象の化学物質が環境に出た量や、事業所の外へ移った量を集計して公表します。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ピーアールティーアールは対象化学物質の排出量、移動量を把握し、届出と集計、公表を行う仕組みです。環境中への排出と事業所外への移動を分けて管理します。",
+      "say": "環境への排出と廃棄物などに伴う移動を届け出る、という記述でした。大気、水、土などに出る分は排出です。廃棄物に含まれて外へ運ばれる分は移動です。事業者が把握して届け出て、国が届出や推計をまとめて公表します。",
       "transform_codes": [
         "format",
         "label",
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "環境へ出る量と、廃棄物として事業所外へ移る量を把握します。",
+      "say": "この制度では、環境へ直接出た量と、廃棄物などとして外に移った量を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,7 +110,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "PRTR制度とは、人の健康や生態系に有害なおそれのある化学物質が、事業所から環境(大気・水・土壌)へ排出される量及び廃棄物に含まれて事業所外へ移動する量を、事業者が自ら把握し国に届け出をし、国は届出データや推計に基づき、排出量・移動量を集計・公表する制度である。",
+      "judgement_span": "排出量・移動量を集計・公表",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -118,7 +118,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "PRTR制度とは、人の健康や生態系に有害なおそれのある化学物質が、事業所から環境(大気・水・土壌)へ排出される量及び廃棄物に含まれて事業所外へ移動する量を、事業者が自ら把握し国に届け出をし、国は届出データや推計に基づき、排出量・移動量を集計・公表する制度である。",
+      "judgement_span": "排出量・移動量を集計・公表",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
@@ -140,6 +140,27 @@
     {
       "claim": "環境管理",
       "source": "https://www.meti.go.jp/policy/chemical_management/law/qa/1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "PRTR制度で量を把握する流れ",
+      "rows": [
+        [
+          "事業者",
+          "排出量と移動量を把握して届け出る"
+        ],
+        [
+          "国",
+          "届出と推計に基づき集計"
+        ],
+        [
+          "公表",
+          "集計結果を公開"
+        ]
+      ]
     }
   ]
 }

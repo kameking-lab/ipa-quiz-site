@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。電源を入れるときはメインから、切るときは端末からです。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "設問の操作順序は、投入時に上位の電源から末端へ、停止時に末端から上位へ進めるものです。各段階の状態を確認しながら順に操作します。",
+      "say": "電源の投入はメインから端末へ、切るときは逆、という記述でした。メインは設備全体に電気を送る側です。その下に、電気を使う端末があります。動かすときは供給側を先に用意し、止めるときは使う側から止めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -96,7 +96,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電源投入と停止では、操作順序を反対にします。",
+      "say": "投入と停止では、上位の電源と端末の操作順が逆になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -105,7 +105,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "設備の電源投入の順序はメインスイッチから端末へ行い、切るときは逆に端末からメインスイッチへ行う。",
+      "judgement_span": "メインスイッチから端末へ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -113,10 +113,27 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "設備の電源投入の順序はメインスイッチから端末へ行い、切るときは逆に端末からメインスイッチへ行う。",
+      "judgement_span": "メインスイッチから端末へ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "設備の電源を操作する順番",
+      "rows": [
+        [
+          "投入",
+          "メインスイッチ → 端末"
+        ],
+        [
+          "停止",
+          "端末 → メインスイッチ"
+        ]
+      ]
     }
   ]
 }

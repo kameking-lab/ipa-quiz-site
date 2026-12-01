@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。磁界の方向です。",
+      "say": "正解はロ。左手の人差指は、磁界の向きです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "人差指は磁界、中指は電流、親指は力の方向を示します。",
+      "say": "ロの「磁界の方向」が当てはまります。フレミングの左手の法則では、3本の指で磁界、電流、力の向きを対応させます。人差指を磁界、中指を電流に合わせると、親指の方へ力が働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -124,7 +124,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "親指は力、人差指は磁界、中指は電流を示します。",
+      "say": "人差指で磁界、中指で電流を示し、残った親指で力の向きを読みます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,6 +161,27 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "フレミングの左手の法則",
+      "rows": [
+        [
+          "人差指",
+          "磁界"
+        ],
+        [
+          "中指",
+          "電流"
+        ],
+        [
+          "親指",
+          "電磁力"
+        ]
+      ]
     }
   ]
 }

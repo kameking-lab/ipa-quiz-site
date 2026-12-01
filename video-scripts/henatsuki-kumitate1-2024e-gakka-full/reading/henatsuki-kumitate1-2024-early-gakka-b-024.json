@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。油面高さを注油時の外気温度によって調節する記述です。",
+      "say": "正解はニ。油面は、外気温ではなく油自体の温度に合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "油面調整は外気温度だけで決めず、油温に対応させます。熱膨張する油自体の温度に着目します。",
+      "say": "ニは「注油時の外気温で油面を決める」でした。油が温まると量が同じでも体積が増えます。油と外気は同じ温度とは限らないので、油の温度に対応した高さにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ろ過は油中の粒子状異物等を除く処理です。",
+      "say": "イは「ろ過機で油の中のごみを取る」でした。ろ過は、液に混ざった粒をこし取ることです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。減圧によって溶存ガスや水分を取り除く処理です。",
+      "say": "ロは「真空脱気浄油装置でガスや水を除く」でした。圧力を下げて油に溶けた気体や水分を取り除きます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。内部放電による油の分解で生じたガスは、異常診断の手掛かりになります。",
+      "say": "ハは「放電が起きると水素やメタンなどを検出できる」でした。放電で油が分解してできたガスは、内部異常を調べる手がかりです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "油の体積に影響するのは油自体の温度であり、油面管理も油温を基準にします。",
+      "say": "油を扱うときは、油温で油面を決め、異物やガスはそれぞれ目的に応じて調べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "絶縁油の油ろ過機は、主として油中の塵埃や異物等を取り除くものである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "真空脱気浄油装置は、油中のガスや水分を除去して絶縁油の特性を向上させるものである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -183,14 +183,14 @@
       "verdict": "incorrect",
       "judgement_span": "変圧器内部で油中放電が発生すると、水素(H₂)、メタン(CH₄)、アセチレン(C₂H₂)などの可燃性ガスが検出される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "注油時の外気温度によって調節",
-      "error_span": "注油時の外気温度によって調節",
+      "judgement_span": "注油時の外気温度",
+      "error_span": "注油時の外気温度",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
@@ -210,6 +210,36 @@
       "literal": "C₂H₂",
       "meaning": "化学式",
       "reading": "シーにエイチに"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "table",
+      "title": "変圧器の絶縁油で確認すること",
+      "rows": [
+        [
+          "油面",
+          "外気温より油温に対応させる"
+        ],
+        [
+          "ろ過",
+          "粒状のごみを除く"
+        ],
+        [
+          "真空脱気",
+          "溶けたガスや水分を除く"
+        ],
+        [
+          "ガス分析",
+          "放電などの異常の手がかり"
+        ]
+      ]
     }
   ]
 }

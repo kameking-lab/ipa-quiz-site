@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。同じ基準で比べると、インピーダンスが小さい側が負荷を多く受け持ちます。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "負荷はインピーダンスの小さい側に多く分担されます。同じ基準で比較すると、インピーダンス電圧が高い側ほど負荷分担が大きいとする記述は逆です。",
+      "say": "インピーダンス電圧が高い側ほど負荷の分担が大きい、という記述でした。インピーダンスは交流の流れにくさです。並列につながった装置では、同じ条件なら流れにくさが小さい側に、より多くの電流が流れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -99,7 +99,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二台の負荷分担を考えるときは、インピーダンス電圧を同じ基準で比べます。",
+      "say": "負荷を分けるときは、インピーダンスが大きい側ほど電流が増えるわけではありません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -108,18 +108,35 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "インピーダンス電圧が異なる2台の変圧器を並行(並列)運転する場合には、インピーダンス電圧が高いほうの変圧器の負荷分担が大きくなる。",
-      "error_span": "インピーダンス電圧が異なる2台の変圧器を並行(並列)運転する場合には、インピーダンス電圧が高いほうの変圧器の負荷分担が大きくなる。",
+      "judgement_span": "インピーダンス電圧が高いほうの変圧器の負荷分担が大きくなる",
+      "error_span": "インピーダンス電圧が高いほうの変圧器の負荷分担が大きくなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "インピーダンス電圧が異なる2台の変圧器を並行(並列)運転する場合には、インピーダンス電圧が高いほうの変圧器の負荷分担が大きくなる。",
+      "judgement_span": "インピーダンス電圧が高いほうの変圧器の負荷分担が大きくなる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "並列運転での負荷分担",
+      "rows": [
+        [
+          "インピーダンスが小さい",
+          "電流を多く分担"
+        ],
+        [
+          "インピーダンスが大きい",
+          "電流の分担は少ない"
+        ]
+      ]
     }
   ]
 }
