@@ -1,0 +1,313 @@
+{
+  "question_id": "sc-2025h-am2-q2",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問2。サムル認証。",
+  "original": {
+    "prompt": "シングルサインオンの実装方式の一つである SAML 認証の特徴として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IdP (Identity Provider) が利用者認証を行い、認証成功後に発行されるアサーションを SP (Service Provider) が検証し、問題がなければクライアントはSPにアクセスできるようになる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "Web サーバに導入されたエージェントが認証サーバと連携して利用者認証を行い、クライアントは認証成功後に発行される cookieを使用してSPにアクセスできるようになる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "認証サーバは Kerberos プロトコルを使って利用者認証を行い、クライアントは認証成功後に発行されるチケットを使用してSP にアクセスできるようになる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "リバースプロキシで利用者認証が行われ、クライアントは認証成功後にリバースプロキシ経由でSPにアクセスできるようになる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "シングルサインオンの実装方式の一つである SAML 認証の特徴として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。サムル認証。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シングルサインオンの実装方式の一つであるサムル認証の特徴として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アイディーピー、アイデンティティ、プロバイダ、が利用者認証を行い、認証成功後に発行されるアサーションをエスピー、サービス、プロバイダ、が検証し、問題がなければクライアントはエスピーにアクセスできるようになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ウェブサーバに導入されたエージェントが認証サーバと連携して利用者認証を行い、クライアントは認証成功後に発行されるクッキーを使用してエスピーにアクセスできるようになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。認証サーバはケルベロスプロトコルを使って利用者認証を行い、クライアントは認証成功後に発行されるチケットを使用してエスピーにアクセスできるようになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。リバースプロキシで利用者認証が行われ、クライアントは認証成功後にリバースプロキシ経由でエスピーにアクセスできるようになる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "シングルサインオンの実装方式の一つであるサムル認証の特徴として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "この問は正答照合で据え置きです。問題データの正答はイ、公式解答はアで一致していません。公式の内容を確認すると、アの記述が該当します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アイディーピーが認証し、発行されたアサーションをエスピーが検証するのがサムル認証です。認証の担当と、サービスを提供する担当を分けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。サーバに導入したエージェントと認証サーバを連携させるのは、エージェント方式です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ケルベロスは、認証後に発行されるチケットでサービスを利用する方式です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エ。リバースプロキシ方式は、サービスへのアクセスをプロキシ経由にして、プロキシで認証します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サムルでは、認証結果をアサーションとしてサービス側に伝えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "IdP (Identity Provider) が利用者認証を行い、認証成功後に発行されるアサーションを SP (Service Provider) が検証し、問題がなければクライアントはSPにアクセスできるようになる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "Web サーバに導入されたエージェントが認証サーバと連携して利用者認証を行い、クライアントは認証成功後に発行される cookieを使用してSPにアクセスできるようになる。",
+      "error_span": "Web サーバに導入されたエージェントが認証サーバと連携して利用者認証を行い、クライアントは認証成功後に発行される cookieを使用してSPにアクセスできるようになる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "認証サーバは Kerberos プロトコルを使って利用者認証を行い、クライアントは認証成功後に発行されるチケットを使用してSP にアクセスできるようになる。",
+      "error_span": "認証サーバは Kerberos プロトコルを使って利用者認証を行い、クライアントは認証成功後に発行されるチケットを使用してSP にアクセスできるようになる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ウ"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "リバースプロキシで利用者認証が行われ、クライアントは認証成功後にリバースプロキシ経由でSPにアクセスできるようになる。",
+      "error_span": "リバースプロキシで利用者認証が行われ、クライアントは認証成功後にリバースプロキシ経由でSPにアクセスできるようになる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-エ"
+      ]
+    }
+  ],
+  "answer_discrepancy": {
+    "data_label": "イ",
+    "official_label": "ア",
+    "status": "held",
+    "policy": "オーナー指示によりデータの正答ラベルを据え置く。公式正答との不一致が解消するまで合成・公開しない。"
+  },
+  "symbols": [
+    {
+      "literal": "SAML",
+      "meaning": "原文の用語・略号",
+      "reading": "サムル"
+    },
+    {
+      "literal": "IdP",
+      "meaning": "原文の用語・略号",
+      "reading": "アイディーピー"
+    },
+    {
+      "literal": "Identity",
+      "meaning": "原文の用語・略号",
+      "reading": "アイディーイーエヌティーアイティーワイ"
+    },
+    {
+      "literal": "Provider",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーアールオーブイアイディーイーアール"
+    },
+    {
+      "literal": "SP",
+      "meaning": "原文の用語・略号",
+      "reading": "エスピー"
+    },
+    {
+      "literal": "Service",
+      "meaning": "原文の用語・略号",
+      "reading": "エスイーアールブイアイシーイー"
+    },
+    {
+      "literal": "Provider",
+      "meaning": "原文の用語・略号",
+      "reading": "ピーアールオーブイアイディーイーアール"
+    },
+    {
+      "literal": "SP",
+      "meaning": "原文の用語・略号",
+      "reading": "エスピー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語・略号",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "cookie",
+      "meaning": "原文の用語・略号",
+      "reading": "クッキー"
+    },
+    {
+      "literal": "SP",
+      "meaning": "原文の用語・略号",
+      "reading": "エスピー"
+    },
+    {
+      "literal": "Kerberos",
+      "meaning": "原文の用語・略号",
+      "reading": "ケルベロス"
+    },
+    {
+      "literal": "SP",
+      "meaning": "原文の用語・略号",
+      "reading": "エスピー"
+    },
+    {
+      "literal": "SP",
+      "meaning": "原文の用語・略号",
+      "reading": "エスピー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ]
+}

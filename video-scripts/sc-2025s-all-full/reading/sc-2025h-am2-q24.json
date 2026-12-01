@@ -1,0 +1,203 @@
+{
+  "question_id": "sc-2025h-am2-q24",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問24。サービス可用性。",
+  "original": {
+    "prompt": "サービス提供時間帯が毎日6時~20時のシステムにおいて,ある月の停止時間,修復時間及びシステムメンテナンス時間は次のとおりであった。この月のサービス可用性は何%か。ここで、1か月の稼働日数は30日であって,サービス可用性(%)は小数第2位を四捨五入するものとする。\n\n〔停止時間,修復時間及びシステムメンテナンス時間〕\n・システム障害によるサービス提供時間内の停止時間:7時間\n・システム障害への対処に要したサービス提供時間外の修復時間:3時間\n・サービス提供時間外のシステムメンテナンス時間:8時間",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "95.7"
+      },
+      {
+        "label_official": "イ",
+        "text": "97.6"
+      },
+      {
+        "label_official": "ウ",
+        "text": "98.3"
+      },
+      {
+        "label_official": "エ",
+        "text": "99.0"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "この月のサービス可用性は何パーセントか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。サービス可用性。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービス提供時間帯が毎日6時から20時のシステムにおいて、ある月の停止時間、修復時間及びシステムメンテナンス時間は次のとおりであった。この月のサービス可用性は何パーセントか。ここで、1か月の稼働日数は30日であって、サービス可用性、パーセント、は小数第2位を四捨五入するものとする。〔停止時間、修復時間及びシステムメンテナンス時間〕。・システム障害によるサービス提供時間内の停止時間、7時間。・システム障害への対処に要したサービス提供時間外の修復時間、3時間。・サービス提供時間外のシステムメンテナンス時間、8時間。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。95.7。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。97.6。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。98.3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。99.0。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この月のサービス可用性は何パーセントか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。98.3。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "サービス提供時間は1日14時間、30日で420時間です。そのうち停止した7時間を引くと413時間です。413を420で割って100を掛けると約98.33パーセントで、指定どおり丸めて98.3パーセントになります。提供時間外の修復とメンテナンスは差し引きません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "可用性では、サービスを提供する約束の時間と、その時間内の停止を対応させます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "95.7",
+      "error_span": "95.7",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "97.6",
+      "error_span": "97.6",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "98.3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "99.0",
+      "error_span": "99.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "symbols": [],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ]
+}

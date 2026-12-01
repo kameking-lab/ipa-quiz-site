@@ -1,0 +1,325 @@
+{
+  "question_id": "sc-2025h-am1-q10",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf",
+    "attribution": "出典：IPA 令和7年度春期試験。問題文・選択肢・正答欄は origin/main の問題データを保持。読みと解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "SQL 文に示す参照制約が存在する“商品”表と“受注”表とがある。“商品”表の行を削除したとき、削除した行の商品コードと同じ値の商品コードをもつ“受注”表の行を自動的に削除する SQL文として、aに入れる字句はどれか。〔SQL文〕CREATE TABLE 商品(商品コード CHAR(4) PRIMARY KEY,商品名 VARCHAR(64))CREATE TABLE 受注(受注番号 INTEGER PRIMARY KEY,商品コード CHAR(4),受注個数 INTEGER,納品日 CHAR(8),FOREIGN KEY(商品コード) REFERENCES 商品(商品コード)ON DELETE a)\n\n〔SQL文〕\nCREATE TABLE 商品 (\n  商品コード CHAR(4) PRIMARY KEY,\n  商品名 VARCHAR(64)\n)\n\nCREATE TABLE 受注 (\n  受注番号 INTEGER PRIMARY KEY,\n  商品コード CHAR(4),\n  受注個数 INTEGER,\n  納品日 CHAR(8),\n  FOREIGN KEY (商品コード) REFERENCES 商品(商品コード)\n  ON DELETE [ a ]\n)",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CASCADE"
+      },
+      {
+        "label_official": "イ",
+        "text": "RESTRICT"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SET DEFAULT"
+      },
+      {
+        "label_official": "エ",
+        "text": "SET NULL"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "受注表の行を自動的に削除する指定として、空欄エーに入れる字句はどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。参照制約と行削除。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスキューエル文に示す参照制約が存在する、商品、表と、受注、表とがある。、商品、表の行を削除したとき、削除した行の商品コードと同じ値の商品コードをもつ、受注、表の行を自動的に削除するエスキューエル文として、空欄エーに入れる字句はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスキューエル文を読みます。クリエイトテーブル、商品。開き括弧。商品コード、チャー、括弧4、プライマリーキー。商品名、ブイアールチャー、括弧64。閉じ括弧。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "クリエイトテーブル、受注。開き括弧。受注番号、インテジャー、プライマリーキー。商品コード、チャー、括弧4。受注個数、インテジャー。納品日、チャー、括弧8。フォーリンキー、括弧商品コード、リファレンシズ、商品、括弧商品コード。オンデリート、空欄エー。閉じ括弧。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。カスケード",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。リストリクト",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。セットデフォルト",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。セットヌル",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "受注表の行を自動的に削除する指定として、空欄エーに入れる字句はどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。カスケードです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "親となる商品表の行を削除したとき、それを参照する受注表の行も削除する指定が、オンデリート、カスケードです。削除を関連する行へ連鎖させます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イのリストリクトは、参照する行が残っている場合に親の行の削除を拒否します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウのセットデフォルトは、参照する側の外部キーを既定値へ変更する指定で、行は削除しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エのセットヌルは、外部キーをヌル値へ変更する指定で、行は残します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "参照する行まで削除を連鎖させる指定は、カスケードです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "CASCADE",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "RESTRICT",
+      "error_span": "RESTRICT",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SET DEFAULT",
+      "error_span": "SET DEFAULT",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "SET NULL",
+      "error_span": "SET NULL",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CASCADE",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "カスケード"
+    },
+    {
+      "literal": "RESTRICT",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "リストリクト"
+    },
+    {
+      "literal": "SET DEFAULT",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "セットデフォルト"
+    },
+    {
+      "literal": "SET NULL",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "セットヌル"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "IC",
+      "meaning": "原文の規格・用語・単位の表記",
+      "reading": "アイシー"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の変数又は識別ラベル",
+      "reading": "エー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件、選択肢と計算の出発点",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_qs.pdf"
+    },
+    {
+      "claim": "主催団体が公表した正答。SC正本の正答ラベルと照合。",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_koudo_am1_ans.pdf"
+    },
+    {
+      "claim": "解説で補足した用語・仕様・判断基準",
+      "source": "https://www.postgresql.org/docs/18/ddl-constraints.html#DDL-CONSTRAINTS-FK"
+    }
+  ],
+  "title": "問10。参照制約と行削除。"
+}

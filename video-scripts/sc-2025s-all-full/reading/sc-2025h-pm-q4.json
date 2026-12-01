@@ -1,0 +1,1433 @@
+{
+  "question_id": "sc-2025h-pm-q4",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf",
+    "image_urls": [
+      "/questions/ipa/sc/2025-spring-pm/page-29.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-30.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-31.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-32.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-33.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-34.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-35.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-36.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-37.webp"
+    ],
+    "conditions_origin": "正本data/questionsのimageUrlsが指す公式問題ページを目視照合し、意味単位で読み起こした本文・表・設問。図だけは要点説明。",
+    "answer_kind": "descriptive_model_answer"
+  },
+  "title": "問4。アイティー資産の管理。",
+  "original": {
+    "prompt": "問4 IT資産管理及び脆弱性管理\n\n原本の本文・図表・設問に従って解答してください。",
+    "conditions": [
+      "V社は従業員3000名の製造業で、東京に本社、大阪、名古屋、福岡に支社がある。J事業部、K事業部、情報システム部、以下情シ部、総務部、経理部などから成る。社内システム及びネットワークの運用並びに情報セキュリティ管理は、B部長とS主任を含む情シ部員8名が担当している。",
+      "公開WebサーバはV社製品のキャンペーンなどを紹介する。本社と各支社及びデータセンターの間はUTMのVPN機能で通信する。各支社にはUTMを除いてインターネットからアクセス可能なIT機器はない。表1はIT資産、ドメイン名とIPアドレス、導入ソフトウェア、以下SW、脆弱性の管理の現状である。",
+      "表1、IT資産管理。1。台帳に登録、更新、削除を行う。2。台帳を全社で共有する。3。インターネットからアクセス可能な全てのIT資産を公開IT資産と定義する。4。管理項目は資産ID、資産名称、取得金額、管理部門名、管理者名、公開IT資産かどうかの区分、その他特記事項を含む。公開IT資産にはグローバルIPアドレス、以下GIPとドメイン名も含む。注1、インターネットからその資産へアクセスする時のGIPである。",
+      "5、登録方法。1。情シ部が購入する資産は情シ部が登録する。2。事業部がV社データセンター又はDMZにサーバを設置する場合、情シ部へ設置申請し承認後に設置する。情シ部は承認後台帳に登録する。3。事業部が他社データセンター、クラウドサービス又はレンタルサービスを契約してサーバなどを利用する場合は台帳に登録していない。6。資産は年1回の棚卸しで管理部門が現物確認し、その際台帳を更新する。廃棄も管理部門が実施し台帳を更新する。",
+      "ドメイン名及びIPアドレスの管理。1、V社データセンターと本社で使うもの。1。情シ部が、ブイ、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーというV社ドメインをレジストラW社から取得し、データセンター、DMZなどの公開IT資産に使用する。使用料は情シ部が払う。JPRSの登録者情報の組織名はV社、担当者情報の部署名は情シ部、担当者名はS主任。2。GIPはISPのR社から割当て。使用料は情シ部が回線料と併せて払う。JPNICの登録者情報の組織名はV社、担当者情報の部署名は情シ部、担当者名はS主任。3。事業部がV社データセンター又はDMZに設置する場合は情シ部にIPアドレス使用申請する。4。V社ドメインを使う事業部は情シ部に申請し、情シ部が必要なDNSレコードを登録する。",
+      "2、事業部が他社データセンター、クラウドサービス又はレンタルサービスを契約し、新しいドメインを登録してサーバを利用する場合。1。GIPは各サービス会社の割当てを使用する。2。ドメイン名は各事業部が取得する。なお、全てトップレベルドメインがドット、ジェーピーのものを使用している。",
+      "導入SWの管理。1。PCへの導入SWはIT資産管理ツール、以下AMツールで管理し、台帳には登録せず、PCの資産IDをツールに入力して管理する。2。ビジネス上重要なサーバへの導入SWはAMツールで管理する。重要ではないサーバの導入SWは主なものを台帳のその他特記事項に記入する。脆弱性管理。1。情シ部が毎日ニュースを見てサーバ導入SWの脆弱性情報を確認する。2。話題になった脆弱性情報全てを情シ部が全部門へ連絡する。3。受けた各部門が取捨選択し必要に応じて対応する。",
+      "最近のサイバー攻撃のニュース。1。シーブイイー、ハイフン、20、エックス2個、ハイフン、エックス5個というWebサーバの通信暗号化の脆弱性が公表され、悪用した攻撃で広告代理店に大きな被害が発生。2。著名な会社が1年前、CDN事業者のサービスでWebサーバを立ち上げ、1か月の商品キャンペーンを行った。自社のサブドメインを使い、終了直後に解約したが、今になってそのサブドメインが海外企業の広告サイトに使われていると分かった。3。競合他社で不要なのに公開されたままのWebサーバが改ざんされフィッシングに悪用されていると発覚した。",
+      "経営層は対策の検討と実施を情シ部へ指示した。2についてはV社にも同様のキャンペーン後にCDNを解約した経緯があり、緊急確認して問題が分かり、下線1、図1のサーバの設定を変更した。この事態も踏まえて公開IT資産管理と脆弱性管理を見直すことにした。B部長とS主任は現状を分析して主な目標を表2にまとめた。",
+      "表2、目標。ケー、ハイフン1。公開IT資産を台帳に漏れなく登録し、事業部のクラウド契約の資産などの漏れをなくす。他の具体例は原文で省略。ケー、ハイフン2。情シ部がサーバの導入SWを一元管理する。ケー、ハイフン3。重要な脆弱性を事業部が修正したか情シ部が確認できるようにする。ケー、ハイフン4。利用終了資産に必要な措置を漏れなく行う。",
+      "目標ケー1の実現。事業部への調査依頼を図2にまとめた。図2は依頼の列記です。次の未登録の公開IT資産を調査し一覧を回答すること。一つ、クラウドサービスを契約して利用している公開IT資産。次に空欄エーの公開IT資産。次に空欄ビーの公開IT資産。",
+      "会話です。B部長。依頼だけでは漏れが出そうだ。情シ部も調査すべきだが方法は。S主任。自分でインターネットをスキャンするオンアクセス型と、既に外部に構築されたデータベースを検索する検索エンジン型があります。B部長。どちらがよいか。S主任。オンアクセス型は他社環境に負荷を与える可能性と時間が掛かる点があり、今回は検索エンジン型を使いたいです。B部長。具体的にはどの方法で何が収集できるか。",
+      "S主任。IPアドレス割当てやドメイン名登録の情報をレジストラ又はレジストリに問い合わせる標準プロトコル、空欄シーがRFC3912に定義されています。ブラウザから利用できる無償サービスにはドメイン検索のXサービスとGIP検索のYサービスがあります。ほかに一部有償のZサービスなどがあります。",
+      "表3、Xサービスで検索可能な情報。検索キーワードが組織名なら登録ドメイン名が得られる。注1、入力文字列が組織名とマッチした結果が全て得られる。キーワードがドメイン名なら、組織名、担当者識別番号、管理ネームサーバ名、登録年月日、接続年月日、最終更新日時など。注2、担当者識別番号は一部のドット、ジェーピードメインの場合だけ検索可能。注3、セカンダリDNSなどがある場合、ネームサーバ名は複数得られる。キーワードがネームサーバ名なら、そのIPアドレス、登録年月日、最終更新日時など。キーワードが担当者識別番号なら、担当者名、メールアドレス、部署名、電話番号などが得られる。",
+      "表4、Yサービス。キーワードGIPなら、組織名、GIPの担当者識別番号、ネームサーバ名、割当て年月日、返却年月日、最終更新日時など。キーワードがGIPの担当者識別番号なら、担当者名、メールアドレス、部署名、電話番号など。表5、Zサービス。キーワードがドメイン名、GIP又は組織名なら、GIP、割当て元の事業者名、FQDN、位置情報の国名、都市名、緯度・経度、ポート番号、OS、応答メッセージ情報が得られる。注記1、入力文字列がドメイン名とマッチする結果が全て得られる。注記2、GIPとマッチする結果が全て得られる。注記3、ドメイン名を取得した組織名又はGIPを取得した組織名とマッチした結果が全て得られる。注1、応答メッセージ情報は製品名、バージョン情報、デフォルトパスワードの使用などである。",
+      "B部長。管理すべき公開IT資産をできるだけ多くリストアップしてほしい。S主任。提出リストと突合せできるよう、当社取得のGIP、ドメイン名、GIPの組織名・部署名・担当者名、ドメインの組織名・部署名・担当者名、FQDNを抽出したFリストを作成します。図3が手順です。",
+      "図3は手順の列記なので全項目を読む。手順1。空欄あのサービスで空欄ディーを検索し、空欄イーとエフを得る。手順2の1。手順1を基に空欄いのサービスで空欄ジーを検索し、ジーの組織名及びジーの空欄エイチを得る。手順2の2。その結果を基に同じサービスでジーのエイチを検索し、ジーの部署名と担当者名を得る。手順3の1。手順1を基に空欄うのサービスでエフを検索し、エフの組織名とエフのエイチを得る。手順3の2。その結果を基に同じサービスでエフのエイチを検索し、エフの部署名と担当者名を得る。手順4。得られた結果からFリストをまとめる。注記1、手順2の1から3の2は、手順1の結果のうちドット、ジェーピードメインのものそれぞれについて行う。注記2、手順4はFリストに必要な結果だけを選ぶ。",
+      "V社の管理すべきIT資産の確認と管理の強化。事業部提出一覧と調査結果を突合すると、Fリストだけにあるもの、以下調査漏れが幾つかあった。会話です。B部長。どのような漏れか。S主任。表6のとおりです。事業部は古いケースで調査しきれなかったとの説明でした。",
+      "表6、調査漏れのリスト。列は結果項番、GIP、GIPの部署名、ドメイン名の組織名、FQDN。結果1、GIPは原文で省略、V社G事業部、V社、サブ1、ドット、ブイ、ハイフン、シャ、ハイフン、ジー、ドット、ジェーピー。結果2、GIPは省略、V社H部、P協議会、FQDNは省略。",
+      "S主任。結果1はSSHでは接続できませんでしたが、公開サービスはWebだけが稼働しているようだと、X、Y、Z以外の、下線2、調査から分かりました。G事業部はもう存在せず、調べるとK事業部が業務継承部門です。OSやSWのバージョンも古く、多くの脆弱性が内在するようだと、下線3、別の調査から分かりました。被害を防ぐため、下線4、継続利用する場合としない場合のそれぞれにK事業部が行うべき具体的な対応方法を伝えます。",
+      "脆弱性管理の改善。目標ケー2とケー3の実現を検討し、ケー2はS主任が必要なルールを決めた。ケー3についての会話です。B部長。ケー2が実現したとして、次々発表される脆弱性への優先度などはどう判断するか。S主任。下線5、CVSSの深刻度と、下線6、KEVカタログへの掲載の有無に基づくのがよいです。判断ルールを作成します。B部長。ルールも踏まえケー3を実現するため、下線7、表1の脆弱性管理の改善策を考えてほしい。S主任。分かりました。さらにケー4について利用終了時の措置をまとめた。経営層へ説明し了承を得て、作成したルールに従って運用を開始した。",
+      "設問1。下線1で設定変更したサーバを図1から一つ選び名前を答えよ。また変更内容を30字以内で具体的に答えよ。設問2。目標ケー1について。1。図2の空欄エーとビーの適切な内容をそれぞれ30字以内で答えよ。2。空欄シーの適切な字句を英字10字以内で答えよ。3。図3の空欄あからうの適切な文字をエックス、ワイ、ゼットから選べ。4。図3の空欄ディーからエイチの適切な内容を解答群から記号で答えよ。ア、FQDN。イ、GIP。ウ、GIP割振り元の事業者名。エ、OS。オ、V社。カ、位置情報。キ、担当者識別番号。ク、ドメイン名。ケ、ポート番号。コ、メールアドレス。",
+      "設問3。確認と管理の強化について。1。下線2の調査方法を40字以内で具体的に答えよ。2。下線3の調査方法を40字以内で具体的に答えよ。3。下線4の二つの場合の主な対応方法をそれぞれ35字以内で具体的に答えよ。設問4。脆弱性管理の改善について。1。下線5、CVSSの最新のバージョン番号を4字以内で答えよ。2。下線6、KEVカタログのフルスペルを解答群から記号で答えよ。ア、キー、エクスプロイテッド、バルネラビリティーズ、カタログ。イ、キー、エクスポージャー、バルネラビリティーズ、カタログ。ウ、ノウン、エクスプロイテッド、バルネラビリティーズ、カタログ。エ、ノウン、エクスポージャー、バルネラビリティーズ、カタログ。3。下線6、掲載される脆弱性はどのようなものか。主な掲載条件を20字以内で答えよ。4。下線7、表1の項番1、2の改善策を、項番1は60字以内、項番2は40字以内でそれぞれ具体的に答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": "問４\n\n                       出題趣旨\n 企業で利用しなくなったのに残っていたドメインや公開されたままになっていたWeb サーバを悪用す\nるサイバー攻撃が多発している。\n\n                                         ぜい\n 本問では，ある企業でのIT 資産管理及び脆弱性管理を題材として，未把握の公開IT 資産を発見し，\n管理するマネジメント能力を問う。\n\n\n  設問                解答例・解答の要点                 備考\n\n  設問１  サーバ名 権威DNS サーバ\n\n      変更内容 終了したサブドメインのCNAME レコードを削除する。\n\n 設問２  (1)  a レンタルサービスを契約して利用した                 順不同\n              b 他社データセンターを契約して利用した\n\n         (2)  c  WHOIS\n\n         (3) あ  Z\n\n       い  X\n\n       う  Y\n\n         (4)  d オ\n              e ア\n\n              f イ\n\n              g ク\n\n              h キ\n\n 設問３  (1) ポートスキャンでWeb のポートだけが開いていることを確認する。\n\n         (2) 脆弱性スキャナーを実行して，脆弱性の有無を確認する。\n         (3) する場合  一旦，サービスを停止し，脆弱性を修正後に再開する。\n\n      しない場合 速やかにネットワークから切り離し，機器を廃棄する。\n\n 設問４  (1) 4.0\n\n         (2) ウ\n\n         (3) 実際に悪用された。\n\n         (4) 項番1  情シ部がIT 資産管理台帳にあるSW について，重要な脆弱性情報が\n           発表されていないかを継続的に確認する。\n\n       項番2  該当SW を保有する管理部門に対策の優先度を連絡し，対策実施を確\n           認する。"
+  },
+  "ask": {
+    "text": "各設問で指定された設定変更、調査方法、空欄の適切な内容、改善策を答えよ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。アイティー資産の管理。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイティー資産管理及び脆弱性管理に関する記述です。設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ブイ社は従業員3000名の製造業で、東京に本社、大阪、名古屋、福岡に支社がある。ジェー事業部、ケー事業部、情報システム部、以下情シ部、総務部、経理部などから成る。社内システム及びネットワークの運用並びに情報セキュリティ管理は、ビー部長とエス主任を含む情シ部員8名が担当している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図1はネットワーク構成です。本社のディーエムゼットにはディーエヌエスキャッシュサーバ、権威ディーエヌエスサーバ、公開ウェブサーバ、プロキシサーバ、メールサーバがレイヤー2スイッチにつながり、ユーティーエムの先には会計、人事、ファイルサーバのセグメントとピーシーセグメントがあります。各支社の工場及びピーシーセグメント、データセンターのセグメントも、インターネットとユーティーエムを介して本社と接続されます。メールは電子メール、ユーティーエムは統合脅威管理を表します。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "公開ウェブサーバはブイ社製品のキャンペーンなどを紹介する。本社と各支社及びデータセンターの間はユーティーエムのブイピーエヌ機能で通信する。各支社にはユーティーエムを除いてインターネットからアクセス可能なアイティー機器はない。表1はアイティー資産、ドメイン名とアイピーアドレス、導入ソフトウェア、以下エスダブリュー、脆弱性の管理の現状である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "表1、アイティー資産管理。1。台帳に登録、更新、削除を行う。2。台帳を全社で共有する。3。インターネットからアクセス可能な全てのアイティー資産を公開アイティー資産と定義する。4。管理項目は資産アイディー、資産名称、取得金額、管理部門名、管理者名、公開アイティー資産かどうかの区分、その他特記事項を含む。公開アイティー資産にはグローバルアイピーアドレス、以下ジーアイピーとドメイン名も含む。注1、インターネットからその資産へアクセスする時のジーアイピーである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "5、登録方法。1。情シ部が購入する資産は情シ部が登録する。2。事業部がブイ社データセンター又はディーエムゼットにサーバを設置する場合、情シ部へ設置申請し承認後に設置する。情シ部は承認後台帳に登録する。3。事業部が他社データセンター、クラウドサービス又はレンタルサービスを契約してサーバなどを利用する場合は台帳に登録していない。6。資産は年1回の棚卸しで管理部門が現物確認し、その際台帳を更新する。廃棄も管理部門が実施し台帳を更新する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "ドメイン名及びアイピーアドレスの管理。1、ブイ社データセンターと本社で使うもの。1。情シ部が、ブイ、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーというブイ社ドメインをレジストラダブリュー社から取得し、データセンター、ディーエムゼットなどの公開アイティー資産に使用する。使用料は情シ部が払う。ジェーピーアールエスの登録者情報の組織名はブイ社、担当者情報の部署名は情シ部、担当者名はエス主任。2。ジーアイピーはアイエスピーのアール社から割当て。使用料は情シ部が回線料と併せて払う。ジェーピーニックの登録者情報の組織名はブイ社、担当者情報の部署名は情シ部、担当者名はエス主任。3。事業部がブイ社データセンター又はディーエムゼットに設置する場合は情シ部にアイピーアドレス使用申請する。4。ブイ社ドメインを使う事業部は情シ部に申請し、情シ部が必要なディーエヌエスレコードを登録する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "2、事業部が他社データセンター、クラウドサービス又はレンタルサービスを契約し、新しいドメインを登録してサーバを利用する場合。1。ジーアイピーは各サービス会社の割当てを使用する。2。ドメイン名は各事業部が取得する。なお、全てトップレベルドメインがドット、ジェーピーのものを使用している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "導入エスダブリューの管理。1。ピーシーへの導入エスダブリューはアイティー資産管理ツール、以下エーエムツールで管理し、台帳には登録せず、ピーシーの資産アイディーをツールに入力して管理する。2。ビジネス上重要なサーバへの導入エスダブリューはエーエムツールで管理する。重要ではないサーバの導入エスダブリューは主なものを台帳のその他特記事項に記入する。脆弱性管理。1。情シ部が毎日ニュースを見てサーバ導入エスダブリューの脆弱性情報を確認する。2。話題になった脆弱性情報全てを情シ部が全部門へ連絡する。3。受けた各部門が取捨選択し必要に応じて対応する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "最近のサイバー攻撃のニュース。1。シーブイイー、ハイフン、20、エックス2個、ハイフン、エックス5個というウェブサーバの通信暗号化の脆弱性が公表され、悪用した攻撃で広告代理店に大きな被害が発生。2。著名な会社が1年前、シーディーエヌ事業者のサービスでウェブサーバを立ち上げ、1か月の商品キャンペーンを行った。自社のサブドメインを使い、終了直後に解約したが、今になってそのサブドメインが海外企業の広告サイトに使われていると分かった。3。競合他社で不要なのに公開されたままのウェブサーバが改ざんされフィッシングに悪用されていると発覚した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "経営層は対策の検討と実施を情シ部へ指示した。2についてはブイ社にも同様のキャンペーン後にシーディーエヌを解約した経緯があり、緊急確認して問題が分かり、下線1、図1のサーバの設定を変更した。この事態も踏まえて公開アイティー資産管理と脆弱性管理を見直すことにした。ビー部長とエス主任は現状を分析して主な目標を表2にまとめた。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "表2、目標。ケー、ハイフン1。公開アイティー資産を台帳に漏れなく登録し、事業部のクラウド契約の資産などの漏れをなくす。他の具体例は原文で省略。ケー、ハイフン2。情シ部がサーバの導入エスダブリューを一元管理する。ケー、ハイフン3。重要な脆弱性を事業部が修正したか情シ部が確認できるようにする。ケー、ハイフン4。利用終了資産に必要な措置を漏れなく行う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "目標ケー1の実現。事業部への調査依頼を図2にまとめた。図2、調査依頼です。次の未登録の公開アイティー資産を調査し一覧を回答すること。一つ、クラウドサービスを契約して利用している公開アイティー資産。次に空欄エーの公開アイティー資産。次に空欄ビーの公開アイティー資産。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "会話です。ビー部長。依頼だけでは漏れが出そうだ。情シ部も調査すべきだが方法は。エス主任。自分でインターネットをスキャンするオンアクセス型と、既に外部に構築されたデータベースを検索する検索エンジン型があります。ビー部長。どちらがよいか。エス主任。オンアクセス型は他社環境に負荷を与える可能性と時間が掛かる点があり、今回は検索エンジン型を使いたいです。ビー部長。具体的にはどの方法で何が収集できるか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "エス主任。アイピーアドレス割当てやドメイン名登録の情報をレジストラ又はレジストリに問い合わせる標準プロトコル、空欄シーがアールエフシー3912に定義されています。ブラウザから利用できる無償サービスにはドメイン検索のエックスサービスとジーアイピー検索のワイサービスがあります。ほかに一部有償のゼットサービスなどがあります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-14",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "表3、エックスサービスで検索可能な情報。検索キーワードが組織名なら登録ドメイン名が得られる。注1、入力文字列が組織名とマッチした結果が全て得られる。キーワードがドメイン名なら、組織名、担当者識別番号、管理ネームサーバ名、登録年月日、接続年月日、最終更新日時など。注2、担当者識別番号は一部のドット、ジェーピードメインの場合だけ検索可能。注3、セカンダリディーエヌエスなどがある場合、ネームサーバ名は複数得られる。キーワードがネームサーバ名なら、そのアイピーアドレス、登録年月日、最終更新日時など。キーワードが担当者識別番号なら、担当者名、メールアドレス、部署名、電話番号などが得られる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-15",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "表4、ワイサービス。キーワードジーアイピーなら、組織名、ジーアイピーの担当者識別番号、ネームサーバ名、割当て年月日、返却年月日、最終更新日時など。キーワードがジーアイピーの担当者識別番号なら、担当者名、メールアドレス、部署名、電話番号など。表5、ゼットサービス。キーワードがドメイン名、ジーアイピー又は組織名なら、ジーアイピー、割当て元の事業者名、エフキューディーエヌ、位置情報の国名、都市名、緯度・経度、ポート番号、オーエス、応答メッセージ情報が得られる。注記1、入力文字列がドメイン名とマッチする結果が全て得られる。注記2、ジーアイピーとマッチする結果が全て得られる。注記3、ドメイン名を取得した組織名又はジーアイピーを取得した組織名とマッチした結果が全て得られる。注1、応答メッセージ情報は製品名、バージョン情報、デフォルトパスワードの使用などである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-16",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ビー部長。管理すべき公開アイティー資産をできるだけ多くリストアップしてほしい。エス主任。提出リストと突合せできるよう、当社取得のジーアイピー、ドメイン名、ジーアイピーの組織名・部署名・担当者名、ドメインの組織名・部署名・担当者名、エフキューディーエヌを抽出したエフリストを作成します。図3が手順です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-17",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "図3、エフリストの作成手順です。手順1。空欄あのサービスで空欄ディーを検索し、空欄イーとエフを得る。手順2の1。手順1を基に空欄いのサービスで空欄ジーを検索し、ジーの組織名及びジーの空欄エイチを得る。手順2の2。その結果を基に同じサービスでジーのエイチを検索し、ジーの部署名と担当者名を得る。手順3の1。手順1を基に空欄うのサービスでエフを検索し、エフの組織名とエフのエイチを得る。手順3の2。その結果を基に同じサービスでエフのエイチを検索し、エフの部署名と担当者名を得る。手順4。得られた結果からエフリストをまとめる。注記1、手順2の1から3の2は、手順1の結果のうちドット、ジェーピードメインのものそれぞれについて行う。注記2、手順4はエフリストに必要な結果だけを選ぶ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-18",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "ブイ社の管理すべきアイティー資産の確認と管理の強化。事業部提出一覧と調査結果を突合すると、エフリストだけにあるもの、以下調査漏れが幾つかあった。会話です。ビー部長。どのような漏れか。エス主任。表6のとおりです。事業部は古いケースで調査しきれなかったとの説明でした。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-19",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "表6、調査漏れのリスト。列は結果項番、ジーアイピー、ジーアイピーの部署名、ドメイン名の組織名、エフキューディーエヌ。結果1、ジーアイピーは原文で省略、ブイ社ジー事業部、ブイ社、サブ1、ドット、ブイ、ハイフン、シャ、ハイフン、ジー、ドット、ジェーピー。結果2、ジーアイピーは省略、ブイ社エイチ部、ピー協議会、エフキューディーエヌは省略。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-20",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "エス主任。結果1はエスエスエイチでは接続できませんでしたが、公開サービスはウェブだけが稼働しているようだと、エックス、ワイ、ゼット以外の、下線2、調査から分かりました。ジー事業部はもう存在せず、調べるとケー事業部が業務継承部門です。オーエスやエスダブリューのバージョンも古く、多くの脆弱性が内在するようだと、下線3、別の調査から分かりました。被害を防ぐため、下線4、継続利用する場合としない場合のそれぞれにケー事業部が行うべき具体的な対応方法を伝えます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-21",
+      "role": "condition",
+      "source_ref": "conditions[20]",
+      "say": "脆弱性管理の改善。目標ケー2とケー3の実現を検討し、ケー2はエス主任が必要なルールを決めた。ケー3についての会話です。ビー部長。ケー2が実現したとして、次々発表される脆弱性への優先度などはどう判断するか。エス主任。下線5、シーブイエスエスの深刻度と、下線6、ケーイーブイカタログへの掲載の有無に基づくのがよいです。判断ルールを作成します。ビー部長。ルールも踏まえケー3を実現するため、下線7、表1の脆弱性管理の改善策を考えてほしい。エス主任。分かりました。さらにケー4について利用終了時の措置をまとめた。経営層へ説明し了承を得て、作成したルールに従って運用を開始した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-22",
+      "role": "condition",
+      "source_ref": "conditions[21]",
+      "say": "設問1。下線1で設定変更したサーバを図1から一つ選び名前を答えよ。また変更内容を30字以内で具体的に答えよ。設問2。目標ケー1について。1。図2の空欄エーとビーの適切な内容をそれぞれ30字以内で答えよ。2。空欄シーの適切な字句を英字10字以内で答えよ。3。図3の空欄あからうの適切な文字をエックス、ワイ、ゼットから選べ。4。図3の空欄ディーからエイチの適切な内容を解答群から記号で答えよ。ア、エフキューディーエヌ。イ、ジーアイピー。ウ、ジーアイピー割振り元の事業者名。エ、オーエス。オ、ブイ社。カ、位置情報。キ、担当者識別番号。ク、ドメイン名。ケ、ポート番号。コ、メールアドレス。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-23",
+      "role": "condition",
+      "source_ref": "conditions[22]",
+      "say": "設問3。確認と管理の強化について。1。下線2の調査方法を40字以内で具体的に答えよ。2。下線3の調査方法を40字以内で具体的に答えよ。3。下線4の二つの場合の主な対応方法をそれぞれ35字以内で具体的に答えよ。設問4。脆弱性管理の改善について。1。下線5、シーブイエスエスの最新のバージョン番号を4字以内で答えよ。2。下線6、ケーイーブイカタログのフルスペルを解答群から記号で答えよ。ア、キー、エクスプロイテッド、バルネラビリティーズ、カタログ。イ、キー、エクスポージャー、バルネラビリティーズ、カタログ。ウ、ノウン、エクスプロイテッド、バルネラビリティーズ、カタログ。エ、ノウン、エクスポージャー、バルネラビリティーズ、カタログ。3。下線6、掲載される脆弱性はどのようなものか。主な掲載条件を20字以内で答えよ。4。下線7、表1の項番1、2の改善策を、項番1は60字以内、項番2は40字以内でそれぞれ具体的に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各設問で指定された設定変更、調査方法、空欄の適切な内容、改善策を答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-1",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問1。解答例は、サーバ名は権威ディーエヌエスサーバです。変更内容は、終了したサブドメインのシーエヌエーエムイーレコードを削除することです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "サービスを解約した後も参照が残ると、同じ参照先を第三者が利用するおそれがあります。自社側に残った名前の設定を片付けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-2",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問2、1。解答例は、順不同で、レンタルサービスを契約して利用した、と、他社データセンターを契約して利用した、です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "既に示されたクラウドサービスと合わせて、表1で台帳登録の対象から漏れていた三つの利用形態を埋めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-3",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問2、2。解答例は、フーイズです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "アイピーアドレスの割当てやドメイン名登録の情報を問い合わせるプロトコルです。出題で指定されたアールエフシー3912に対応します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-4",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問2、3。解答例は、空欄あはゼット、いはエックス、うはワイです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "まず組織名からエフキューディーエヌやジーアイピーなどを幅広く集め、ドメイン名の登録情報をエックス、ジーアイピーの登録情報をワイで補います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-5",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問2、4。解答例は、空欄ディーはオ、イーはア、エフはイ、ジーはク、エイチはキです。つまり、ブイ社、エフキューディーエヌ、ジーアイピー、ドメイン名、担当者識別番号です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "組織名で探した結果のエフキューディーエヌを基にドメイン名を検索します。ドメインとジーアイピーの登録情報から担当者識別番号を得て、部署名と担当者名を調べる流れです。ほかの選択肢は、この検索手順の入力や引継ぎ項目には当たりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-6",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問3、1。解答例は、ポートスキャンでウェブのポートだけが開いていることを確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "エスエスエイチで接続できなかったことだけでは、ほかの公開サービスの有無は判断できません。開いているポートを調べて確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-7",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問3、2。解答例は、脆弱性スキャナーを実行して、脆弱性の有無を確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "サービスが動いているかを調べることと、そこに脆弱性があるかを調べることは、目的が異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問3、3。解答例は、継続利用する場合は、一旦サービスを停止し、脆弱性を修正後に再開します。しない場合は、速やかにネットワークから切り離し、機器を廃棄します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "脆弱なまま公開し続けることを避け、必要なサービスは修正して再開し、不要な機器は撤去するという対応です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-9",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問4、1。解答例は、4.0です。これはこの出題に対応する解答です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "公式解答に示された版番号を答えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-10",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問4、2。解答例は、ウ。ノウン、エクスプロイテッド、バルネラビリティーズ、カタログです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ノウンは既知の、エクスプロイテッドは悪用された、という意味です。キーやエクスポージャーを使う他の組合せは、この名称と一致しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-11",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問4、3。解答例は、実際に悪用されたことです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "脆弱性が存在するという情報に加え、現実に悪用された事実が対応の優先順位を考える材料になります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-12",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問4、4。解答例は、項番1は、情シ部がアイティー資産管理台帳にあるエスダブリューについて、重要な脆弱性情報が発表されていないかを継続的に確認することです。項番2は、該当エスダブリューを保有する管理部門に対策の優先度を連絡し、対策実施を確認することです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ニュースで話題になった情報を全部門へ流すだけでは、対象資産の特定も対応の完了確認もできません。台帳に基づく情報収集、対象部門への優先度の連絡、実施確認をつなぎます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "公開資産の把握から、脆弱性への対応と利用終了時の措置まで管理を続けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "cta",
+      "role": "cta",
+      "source_ref": "prompt",
+      "say": "同じ資格を過去問エーアイで解き直せます。リンクは概要欄です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "設問1",
+      "verdict": "model_answer",
+      "judgement_span": "サーバ名は権威DNSサーバです。変更内容は、終了したサブドメインのCNAMEレコードを削除することです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "設問2(1)",
+      "verdict": "model_answer",
+      "judgement_span": "順不同で、レンタルサービスを契約して利用した、と、他社データセンターを契約して利用した、です。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)",
+      "verdict": "model_answer",
+      "judgement_span": "WHOISです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "設問2(3)",
+      "verdict": "model_answer",
+      "judgement_span": "空欄あはゼット、いはエックス、うはワイです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)",
+      "verdict": "model_answer",
+      "judgement_span": "空欄ディーはオ、イーはア、エフはイ、ジーはク、エイチはキです。つまり、V社、FQDN、GIP、ドメイン名、担当者識別番号です。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問3(1)",
+      "verdict": "model_answer",
+      "judgement_span": "ポートスキャンでWebのポートだけが開いていることを確認します。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問3(2)",
+      "verdict": "model_answer",
+      "judgement_span": "脆弱性スキャナーを実行して、脆弱性の有無を確認します。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-7"
+      ]
+    },
+    {
+      "choice_label": "設問3(3)",
+      "verdict": "model_answer",
+      "judgement_span": "継続利用する場合は、一旦サービスを停止し、脆弱性を修正後に再開します。しない場合は、速やかにネットワークから切り離し、機器を廃棄します。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-8"
+      ]
+    },
+    {
+      "choice_label": "設問4(1)",
+      "verdict": "model_answer",
+      "judgement_span": "4.0です。これはこの出題に対応する解答です。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "設問4(2)",
+      "verdict": "model_answer",
+      "judgement_span": "ウ。ノウン、エクスプロイテッド、バルネラビリティーズ、カタログです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "設問4(3)",
+      "verdict": "model_answer",
+      "judgement_span": "実際に悪用されたことです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-11"
+      ]
+    },
+    {
+      "choice_label": "設問4(4)",
+      "verdict": "model_answer",
+      "judgement_span": "項番1は、情シ部がIT資産管理台帳にあるSWについて、重要な脆弱性情報が発表されていないかを継続的に確認することです。項番2は、該当SWを保有する管理部門に対策の優先度を連絡し、対策実施を確認することです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-12"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/ア",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "FQDN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/イ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "GIP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/ウ",
+      "verdict": "incorrect",
+      "judgement_span": "GIP割振り元の事業者名",
+      "error_span": "GIP割振り元の事業者名",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/エ",
+      "verdict": "incorrect",
+      "judgement_span": "OS",
+      "error_span": "OS",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/オ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "V社",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/カ",
+      "verdict": "incorrect",
+      "judgement_span": "位置情報",
+      "error_span": "位置情報",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/キ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "担当者識別番号",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/ク",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "ドメイン名",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/ケ",
+      "verdict": "incorrect",
+      "judgement_span": "ポート番号",
+      "error_span": "ポート番号",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(4)/コ",
+      "verdict": "incorrect",
+      "judgement_span": "メールアドレス",
+      "error_span": "メールアドレス",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問4(2)/ア",
+      "verdict": "incorrect",
+      "judgement_span": "Key Exploited Vulnerabilities Catalog",
+      "error_span": "Key Exploited Vulnerabilities Catalog",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "設問4(2)/イ",
+      "verdict": "incorrect",
+      "judgement_span": "Key Exposure Vulnerabilities Catalog",
+      "error_span": "Key Exposure Vulnerabilities Catalog",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "設問4(2)/ウ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "Known Exploited Vulnerabilities Catalog",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "設問4(2)/エ",
+      "verdict": "incorrect",
+      "judgement_span": "Known Exposure Vulnerabilities Catalog",
+      "error_span": "Known Exposure Vulnerabilities Catalog",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-10"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "description": "図1はネットワーク構成です。本社のDMZにはDNSキャッシュサーバ、権威DNSサーバ、公開Webサーバ、プロキシサーバ、メールサーバがレイヤー2スイッチにつながり、UTMの先には会計、人事、ファイルサーバのセグメントとPCセグメントがあります。各支社の工場及びPCセグメント、データセンターのセグメントも、インターネットとUTMを介して本社と接続されます。メールは電子メール、UTMは統合脅威管理を表します。",
+      "gist_note": ""
+    },
+    {
+      "id": "full-表1-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[2]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    },
+    {
+      "id": "full-表2-9",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[9]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    },
+    {
+      "id": "full-表3-13",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[13]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    },
+    {
+      "id": "full-表4-14",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[14]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    },
+    {
+      "id": "full-図3-16",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[16]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    },
+    {
+      "id": "full-表6-18",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[18]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    }
+  ],
+  "answer_items": [
+    {
+      "subquestion": "設問1",
+      "text": "サーバ名は権威DNSサーバです。変更内容は、終了したサブドメインのCNAMEレコードを削除することです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-1",
+        "reason-1"
+      ]
+    },
+    {
+      "subquestion": "設問2(1)",
+      "text": "順不同で、レンタルサービスを契約して利用した、と、他社データセンターを契約して利用した、です。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-2",
+        "reason-2"
+      ]
+    },
+    {
+      "subquestion": "設問2(2)",
+      "text": "WHOISです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-3",
+        "reason-3"
+      ]
+    },
+    {
+      "subquestion": "設問2(3)",
+      "text": "空欄あはゼット、いはエックス、うはワイです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-4",
+        "reason-4"
+      ]
+    },
+    {
+      "subquestion": "設問2(4)",
+      "text": "空欄ディーはオ、イーはア、エフはイ、ジーはク、エイチはキです。つまり、V社、FQDN、GIP、ドメイン名、担当者識別番号です。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-5",
+        "reason-5"
+      ]
+    },
+    {
+      "subquestion": "設問3(1)",
+      "text": "ポートスキャンでWebのポートだけが開いていることを確認します。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-6",
+        "reason-6"
+      ]
+    },
+    {
+      "subquestion": "設問3(2)",
+      "text": "脆弱性スキャナーを実行して、脆弱性の有無を確認します。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-7",
+        "reason-7"
+      ]
+    },
+    {
+      "subquestion": "設問3(3)",
+      "text": "継続利用する場合は、一旦サービスを停止し、脆弱性を修正後に再開します。しない場合は、速やかにネットワークから切り離し、機器を廃棄します。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-8",
+        "reason-8"
+      ]
+    },
+    {
+      "subquestion": "設問4(1)",
+      "text": "4.0です。これはこの出題に対応する解答です。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-9",
+        "reason-9"
+      ]
+    },
+    {
+      "subquestion": "設問4(2)",
+      "text": "ウ。ノウン、エクスプロイテッド、バルネラビリティーズ、カタログです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-10",
+        "reason-10"
+      ]
+    },
+    {
+      "subquestion": "設問4(3)",
+      "text": "実際に悪用されたことです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-11",
+        "reason-11"
+      ]
+    },
+    {
+      "subquestion": "設問4(4)",
+      "text": "項番1は、情シ部がIT資産管理台帳にあるSWについて、重要な脆弱性情報が発表されていないかを継続的に確認することです。項番2は、該当SWを保有する管理部門に対策の優先度を連絡し、対策実施を確認することです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-12",
+        "reason-12"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "本文、表、組合せ選択肢及び設問条件",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_qs.pdf"
+    },
+    {
+      "claim": "設問別の解答例と解答の要点",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf#page=4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AM",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エーエム"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "CDN",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "シーディーエヌ"
+    },
+    {
+      "literal": "CVSS",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "シーブイエスエス"
+    },
+    {
+      "literal": "DMZ",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ディーエムゼット"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "F",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "FIG",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エフアイジー"
+    },
+    {
+      "literal": "FQDN",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エフキューディーエヌ"
+    },
+    {
+      "literal": "G",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ジー"
+    },
+    {
+      "literal": "GIP",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ジーアイピー"
+    },
+    {
+      "literal": "H",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "ID",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アイディー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "ISP",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アイエスピー"
+    },
+    {
+      "literal": "IT",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アイティー"
+    },
+    {
+      "literal": "J",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "JPNIC",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ジェーピーニック"
+    },
+    {
+      "literal": "JPRS",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ジェーピーアールエス"
+    },
+    {
+      "literal": "K",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ケー"
+    },
+    {
+      "literal": "KEV",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ケーイーブイ"
+    },
+    {
+      "literal": "OS",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "オーエス"
+    },
+    {
+      "literal": "P",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ピー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "R",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アール"
+    },
+    {
+      "literal": "RFC3912",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アールエフシー3912"
+    },
+    {
+      "literal": "S",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "SSH",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エスエスエイチ"
+    },
+    {
+      "literal": "SW",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エスダブリュー"
+    },
+    {
+      "literal": "UTM",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ユーティーエム"
+    },
+    {
+      "literal": "V",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ブイ"
+    },
+    {
+      "literal": "VPN",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ブイピーエヌ"
+    },
+    {
+      "literal": "W",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "X",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "Z",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ゼット"
+    }
+  ],
+  "descriptive_extension": {
+    "reason": "記述式の大問。正本に最上位の選択肢と一つの正答ラベルはない。",
+    "choices": "原文の設問内の解答群はconditionsに全て含める。最上位choicesは空配列。",
+    "answer": "正本のanswer全文はoriginal.answer_official_labelに保持。answer_itemsに設問別の発話を記録。",
+    "prompt": "正本の原本参照案内は、リンク先の本文・図表・設問を実際に読むことで具体化する。"
+  },
+  "embedded_choice_groups": [
+    {
+      "subquestion": "設問2(4)",
+      "choices": [
+        {
+          "label_official": "ア",
+          "text": "FQDN"
+        },
+        {
+          "label_official": "イ",
+          "text": "GIP"
+        },
+        {
+          "label_official": "ウ",
+          "text": "GIP割振り元の事業者名"
+        },
+        {
+          "label_official": "エ",
+          "text": "OS"
+        },
+        {
+          "label_official": "オ",
+          "text": "V社"
+        },
+        {
+          "label_official": "カ",
+          "text": "位置情報"
+        },
+        {
+          "label_official": "キ",
+          "text": "担当者識別番号"
+        },
+        {
+          "label_official": "ク",
+          "text": "ドメイン名"
+        },
+        {
+          "label_official": "ケ",
+          "text": "ポート番号"
+        },
+        {
+          "label_official": "コ",
+          "text": "メールアドレス"
+        }
+      ],
+      "correct_labels_used": [
+        "ア",
+        "イ",
+        "オ",
+        "キ",
+        "ク"
+      ],
+      "source_refs": [
+        "conditions[21]"
+      ]
+    },
+    {
+      "subquestion": "設問4(2)",
+      "choices": [
+        {
+          "label_official": "ア",
+          "text": "Key Exploited Vulnerabilities Catalog"
+        },
+        {
+          "label_official": "イ",
+          "text": "Key Exposure Vulnerabilities Catalog"
+        },
+        {
+          "label_official": "ウ",
+          "text": "Known Exploited Vulnerabilities Catalog"
+        },
+        {
+          "label_official": "エ",
+          "text": "Known Exposure Vulnerabilities Catalog"
+        }
+      ],
+      "correct_labels_used": [
+        "ウ"
+      ],
+      "source_refs": [
+        "conditions[22]"
+      ]
+    }
+  ]
+}

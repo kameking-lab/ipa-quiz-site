@@ -1,0 +1,252 @@
+{
+  "question_id": "sc-2025h-am2-q19",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問19。スパニングツリープロトコル。",
+  "original": {
+    "prompt": "スパニングツリープロトコルの機能を説明したものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。"
+      },
+      {
+        "label_official": "イ",
+        "text": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "スパニングツリープロトコルの機能を説明したものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。スパニングツリープロトコル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スパニングツリープロトコルの機能を説明したものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エムエーシーアドレスを見て、フレームを廃棄するか中継するかを決める。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。一定時間通信が行われていないエムエーシーアドレスを、エムエーシーアドレステーブルから消去する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スパニングツリープロトコルの機能を説明したものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "複数のブリッジ間で情報を交換して、ループのない経路を作ります。障害時には使える経路を選び直します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。アドレスを見た中継、廃棄の判断は、通常のフレーム転送の機能です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。使われていないアドレスの削除は、アドレステーブルのエージングです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。アプリケーションなどに応じて通信を振り分けるのは負荷分散であり、スパニングツリーの機能とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "スパニングツリーは、冗長な接続があってもループを防ぐ仕組みです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。",
+      "error_span": "MAC アドレスを見て、フレームを廃棄するか中継するかを決める。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ア"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。",
+      "error_span": "一定時間通信が行われていない MAC アドレスを、MACアドレステーブルから消去する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
+      "error_span": "経路が複数存在する場合、アプリケーションやアドレスごとに経路を振り分けて、負荷を分散する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ウ"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "複数のブリッジ間で情報を交換し合い、ループ発生の検出や障害発生時の迂回ルート決定を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MAC",
+      "meaning": "原文の用語・略号",
+      "reading": "エムエーシー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "原文の用語・略号",
+      "reading": "エムエーシー"
+    },
+    {
+      "literal": "MAC",
+      "meaning": "原文の用語・略号",
+      "reading": "エムエーシー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    }
+  ]
+}

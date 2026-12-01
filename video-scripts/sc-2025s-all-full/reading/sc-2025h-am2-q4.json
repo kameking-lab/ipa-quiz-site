@@ -1,0 +1,286 @@
+{
+  "question_id": "sc-2025h-am2-q4",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sc_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf",
+    "verified_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+  },
+  "title": "問4。ディーエヌエスの攻撃対策。",
+  "original": {
+    "prompt": "DNSに対するカミンスキー攻撃への対策はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DNS キャッシュサーバと権威 DNS サーバとの計2台の冗長構成とすることによって、過負荷によるサーバダウンのリスクを大幅に低減させる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "SPF を用いて DNS リソースレコードを認証することによって、電子メールの送信元ドメインが詐称されていないかどうかを確認する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SQL 文の組立てにプレースホルダを用いることによって、不正な SQL 文によるDNS リソースレコードの書換えを防ぐ。"
+      },
+      {
+        "label_official": "エ",
+        "text": "問合せ時の送信元ポート番号をランダム化することによって、DNS キャッシュサーバに偽の情報がキャッシュされる確率を大幅に低減させる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "DNSに対するカミンスキー攻撃への対策はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ディーエヌエスの攻撃対策。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスに対するカミンスキー攻撃への対策はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエヌエスキャッシュサーバと権威ディーエヌエスサーバとの計2台の冗長構成とすることによって、過負荷によるサーバダウンのリスクを大幅に低減させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エスピーエフを用いてディーエヌエスリソースレコードを認証することによって、電子メールの送信元ドメインが詐称されていないかどうかを確認する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エスキューエル文の組立てにプレースホルダを用いることによって、不正なエスキューエル文によるディーエヌエスリソースレコードの書換えを防ぐ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。問合せ時の送信元ポート番号をランダム化することによって、ディーエヌエスキャッシュサーバに偽の情報がキャッシュされる確率を大幅に低減させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ディーエヌエスに対するカミンスキー攻撃への対策はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。問合せ時の送信元ポート番号をランダム化することによって、ディーエヌエスキャッシュサーバに偽の情報がキャッシュされる確率を大幅に低減させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-main",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "送信元ポート番号をランダム化すると、偽の応答を成功させるために攻撃者が当てる必要のある組合せが増えます。その結果、偽情報がキャッシュされる確率を低減できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。冗長化は障害や過負荷への備えであり、偽の応答の受入れを防ぐ対策ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。エスピーエフは電子メールの送信ドメイン認証に使います。ディーエヌエス応答自体の正当性を保証する仕組みではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プレースホルダは、命令と値を分けてエスキューエルインジェクションを防ぐ対策です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "偽応答への対策では、応答を受け入れる条件を推測されにくくします。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DNS キャッシュサーバと権威 DNS サーバとの計2台の冗長構成とすることによって、過負荷によるサーバダウンのリスクを大幅に低減させる。",
+      "error_span": "DNS キャッシュサーバと権威 DNS サーバとの計2台の冗長構成とすることによって、過負荷によるサーバダウンのリスクを大幅に低減させる。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ア"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "SPF を用いて DNS リソースレコードを認証することによって、電子メールの送信元ドメインが詐称されていないかどうかを確認する。",
+      "error_span": "SPF を用いて DNS リソースレコードを認証することによって、電子メールの送信元ドメインが詐称されていないかどうかを確認する。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-イ"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SQL 文の組立てにプレースホルダを用いることによって、不正な SQL 文によるDNS リソースレコードの書換えを防ぐ。",
+      "error_span": "SQL 文の組立てにプレースホルダを用いることによって、不正な SQL 文によるDNS リソースレコードの書換えを防ぐ。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-ウ"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "問合せ時の送信元ポート番号をランダム化することによって、DNS キャッシュサーバに偽の情報がキャッシュされる確率を大幅に低減させる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-main"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DNS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "SPF",
+      "meaning": "原文の用語・略号",
+      "reading": "エスピーエフ"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "原文の用語・略号",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "SQL",
+      "meaning": "原文の用語・略号",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "原文の用語・略号",
+      "reading": "ディーエヌエス"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答の判定",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_ans.pdf"
+    },
+    {
+      "claim": "出題の前提・全選択肢",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_am2_qs.pdf"
+    },
+    {
+      "claim": "DNSの問い合わせ元ポートのランダム化による偽応答への耐性。RFC5452, 4.5及び9.2。",
+      "source": "https://www.rfc-editor.org/rfc/rfc5452"
+    }
+  ]
+}

@@ -1,0 +1,1251 @@
+{
+  "question_id": "sc-2025h-pm-q3",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf",
+    "image_urls": [
+      "/questions/ipa/sc/2025-spring-pm/page-20.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-21.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-22.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-23.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-24.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-25.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-26.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-27.webp",
+      "/questions/ipa/sc/2025-spring-pm/page-28.webp"
+    ],
+    "conditions_origin": "正本data/questionsのimageUrlsが指す公式問題ページを目視照合し、意味単位で読み起こした本文・表・設問。図だけは要点説明。",
+    "answer_kind": "descriptive_model_answer"
+  },
+  "title": "問3。スマホアプリの開発。",
+  "original": {
+    "prompt": "問3 スマートフォン用アプリケーションプログラムの開発\n\n原本の本文・図表・設問に従って解答してください。",
+    "conditions": [
+      "A社は撮影機器の販売や写真のプリントサービスを全国200店舗で展開する従業員2000名の企業である。実店舗の運営に加え、インターネットを介して撮影機器を販売するECサイト事業を有する。このたび会員がスマートフォン、以下スマホ用のアプリケーションプログラム、以下スマホアプリを通じて、写真入りのカレンダーなどのグッズ、以下フォトグッズを注文できるEサービスを新規に開始することになった。Eサービス用のFアプリは、国内の主要なスマホOSであるオーエス、ハイフン、アルファと、オーエス、ハイフン、ベータの過去5年以内に正式リリースされたバージョンをサポートする。",
+      "Eサービスの説明。Fアプリとサーバサイドのシステム群で構成する。Fアプリはインターネットを介し、A社Webサーバ及び大手クラウドサービスプロバイダC社のクラウドストレージサービス、以下Cサービスとの間でHTTPSを使用して通信する。A社WebサーバのFQDNは、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーである。フォトグッズ作成用の写真はFアプリからCサービスへアップロードする。図1はネットワーク、図2は機能概要、図3は画面構成、図4は注文処理、図5はCサービスの仕様である。",
+      "図2は機能概要の列記です。1。新規会員登録機能。Eサービスを利用するための登録を行う。2。ログイン機能。会員IDとパスワードでログインする。認証トークンが払い出され、ログアウトまでFアプリに保存される。トークンはA社Webサーバ上で会員のセッションを識別する推測困難な値。注1、ログイン後にFアプリがサーバへHTTPリクエストを送る際、Authorizationヘッダーに指定される。3。フォトグッズ注文機能。Fアプリ上で注文し、ログイン済み会員だけが利用できる。なお、指定したA社の実店舗で受け取ることができる。4。キャンペーン案内機能。キャンペーンのWebページ、以下キャンペーンページを表示する。ログイン済み会員だけが利用できる。応募により割引などに利用可能なクーポンを入手できる。会員には電子メール、以下メールなどで期間限定のキャンペーンを案内する。内容は2週間ごとに更新する。",
+      "図5、Cサービスの仕様。1、概要。1。マルチテナントのストレージサービスである。管理権限をもつ利用者、以下管理者が作成したストレージに、テナントの作成したシステム、以下利用システムからファイルのアップロードとダウンロード、合わせてファイル操作を行う。2。管理者は作成時に任意のストレージ名を設定する。作成するとアクセスキーが発行される。キーはストレージごとに異なる40字の英数字。3。利用システムはURLのパスでファイルを指定する。例えば黒丸3個をストレージ名、黒三角3個をファイル名とすると、スラッシュ、黒丸3個、スラッシュ、黒三角3個を指定する。アップロードはHTTPのPUTメソッド、ダウンロードはGETメソッドを用いる。4。次の方式エー又は方式ビーで操作する。",
+      "2、方式エー。1、説明。HTTPリクエストのAuthorizationヘッダーにアクセスキーを指定する。発行されたキーで対応ストレージ内の全てのファイルを操作できる。正しいキーが指定されない場合、操作は拒否される。2、使用例。アクセスキーを白丸3個として、ストレージ、エービーシー上のファイル、エックスワイゼットをダウンロードする。リクエストラインは、ゲット、スラッシュ、エービーシー、スラッシュ、エックスワイゼット、HTTPバージョン1.1。ヘッダーは、ホスト、コロン、ストレージ、ドット、シー、ハイフン、シャ、ドット、ジェーピー。Authorization、コロン、ベアラー、白丸3個。",
+      "3、方式ビー。1、説明。有効期限Expiresと署名値Signatureをクエリパラメータに付加した署名付きURLを用い、特定ファイルの操作を一時的に可能とする。有効期限はUNIXタイムスタンプ形式で指定する。署名値の生成は次のとおり。手順1。GET又はPUTから始まり、パス中の、スラッシュ、ストレージ名、スラッシュ、ファイル名、クエスチョン、Expires、イコール、有効期限、で終わる文字列を署名対象とする。手順2。アクセスキーを秘密鍵とする。手順3。対象文字列と秘密鍵からエイチマック、シャー256の値を求める。手順4。その値をベース64ユーアールエル、エンコードする。利用システムは生成したURLを操作を許可する利用者に伝える。利用者はそのURLでHTTPリクエストを送って操作できる。期限切れやサーバでの署名検証失敗の場合は拒否される。",
+      "2、使用例。ストレージ、エービーシーのファイル、エックスワイゼットを、署名値を白三角3個としてダウンロードする。日本時間2025年5月30日0時0分0秒、UNIXタイムスタンプ1748530800までの間許可される。リクエストラインは、ゲット、スラッシュ、エービーシー、スラッシュ、エックスワイゼット、クエスチョン、Expires、イコール、1748530800、アンパサンド、Signature、イコール、白三角3個、HTTPバージョン1.1。ホストヘッダーは先ほどと同じストレージ、ドット、シー、ハイフン、シャ、ドット、ジェーピー。",
+      "Eサービスで使うストレージ名は、イー、ハイフン、サービスである。Fアプリは方式エーを利用する。アクセスキーは鍵長256ビットの共通鍵とAES-CBCアルゴリズムで暗号化し、リソースとしてアプリ内に保存する。ストレージ名並びに共通鍵及び初期ベクトルは、コード中に定数として定義する。",
+      "キャンペーン案内機能の実装方法。表示にはスマホOSが提供するWebViewを用いる。アプリ画面の一部にWebページを表示させることができる。キャンペーンページのHTMLをその画面上に表示させる。会員へ送る案内メールにはFアプリで表示するためのURL、以下エフ、ハイフン、ユーアールエルを含める。メールアプリから開くとFアプリが起動してWebViewにページが表示される。キャンペーン応募時のセッション識別はFアプリ内の認証トークンを用いる。",
+      "オーエス、アルファでは、ページ表示後、WebViewの機能でページ上のECMAScriptコードがFアプリのゲットトークン関数を呼び出し、認証トークンをアプリからページへ渡す。オーエス、ベータでは別方式で同機能を実現する。図6のコードは、コンスト、トークン、イコール、エフ、アンダースコア、アップ、ドット、ゲットトークン、開き丸括弧、閉じ丸括弧、セミコロン。",
+      "キャンペーンページ以外から関数を悪用されないよう、関数の内部で図7のように呼出し元ページのURLを確認する。",
+      "図8はエフ、ハイフン、ユーアールエルの例。エフ、ハイフン、アップ、コロン、スラッシュ2個、キャンペーン、クエスチョン、ユーアールエル、イコール、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、キャンペーン、スラッシュ、白四角3個。注記1、エフ、ハイフン、アップはカスタムURLスキーム。注記2、白四角3個はキャンペーンページのURLのパスである。",
+      "Fアプリの脆弱性診断結果。A社は専門会社D社に依頼し診断した。表1を読む。脆弱性1はサーバ証明書の検証不備。HTTPS接続時の検証エラーを無視して通信を続行するため、盗聴や改ざんのおそれがある。盗聴されると、下線1、盗聴した内容からアクセスキーとストレージ名を攻撃者が取得するおそれがある。残りは原文で省略。",
+      "脆弱性2はCサービスのアクセスキーの保護不備。下線2、攻撃者がFアプリから平文のアクセスキーとストレージ名を取得できる。そのキーを用い、下線3、Eサービスの全利用者の写真を不正にダウンロードするおそれがある。残りは原文で省略。脆弱性3はエフ、ハイフン、ユーアールエルの処理のアクセス制御不備。ユーアールエル、クエリパラメータに、下線4、細工したURLを指定すると攻撃者のWebサイトへアクセスし、会員のトークンを取得されるおそれがある。残りは原文で省略。",
+      "脆弱性1。開発チームのUさんはD社のSさんの診断結果報告会に参加し、作り込まれた経緯を説明した。通信内容の異常を調べるため開発用PCでプロキシサーバとして動作する通信解析ツールを利用した。すると証明書検証エラーでアプリとサーバの通信が中断された。インターネットの記事にあった、エラーでも続行する方法を参考にコードを変えたという。図9はツール経由でA社のキャンペーンページにアクセスした際のレイヤー4から7のフローである。",
+      "Uさんはテスト時も通信を正常に続行する方法をチーム内で話し合い、今後開発用スマホに、下線6、必要な設定を行うことにした。加えてオーエス、アルファではテストを行う際だけその設定を有効化する設定をFアプリにも追加した。",
+      "脆弱性2。Sさんは方式ビーを利用し、署名付きURLの生成を図4の空欄アイの時点で行うことを提案した。Uさんは了承した。脆弱性3。UさんとSさんの会話です。Uさん。図7の処理を修正します。Sさん。修正でトークンを盗まれるリスクは回避できます。しかしブラウザと比べると、下線7、フィッシングサイトにアクセスしてしまっても気付くことができないという仕様上の問題点が残ります。気付くことができる機能か、そもそもアクセスできないようにする機能が必要です。Uさん。はい。修正に加え、下線8、フィッシングサイトにアクセスできないようにする機能を実装します。A社は脆弱性を修正しEサービスの提供を開始した。",
+      "設問1。診断結果について。1。下線1のアクセスキー取得方法を具体的に答えよ。2。下線2の取得方法を具体的に答えよ。3。下線3のダウンロード方法を具体的に答えよ。4。下線4の細工したURL例を、攻撃者の取得ドメインが、ケー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーである場合で答えよ。",
+      "設問2。脆弱性1について。1。下線5の証明書のサブジェクト、オルタナティブ、ネームの値を具体的に答えよ。2。図9の空欄エーからエイチに入れる適切な字句を解答群から記号で答えよ。ア、サーティフィケート。イ、サーティフィケート、ベリファイ。ウ、クライアント、ハロー。エ、コネクト、ツールのプライベートIPアドレス、コロン443、HTTPバージョン1.1。オ、コネクト、A社WebサーバのFQDN、コロン443、HTTPバージョン1.1。カ、フィニッシュド。キ、ゲット、スラッシュ、キャンペーン、スラッシュ、白四角3個、HTTPバージョン1.1。ク、HTTPステータスコード101、スイッチング、プロトコルズ。ケ、HTTPステータスコード200、オーケー。コ、サーバ、ハロー。3。下線6の設定内容を具体的に答えよ。",
+      "設問3。空欄アイに入る記号を図4の、あ、から、お、の中から選び答えよ。設問4。脆弱性3について。1。下線7の問題点を20字以内で答えよ。2。下線8で実装する機能を具体的に答えよ。"
+    ],
+    "choices": [],
+    "answer_official_label": "問３\n\n                       出題趣旨\n\n                                                        ぜい\n   JPCERT コーディネーションセンター及びIPA が運営する脆弱性対策情報ポータルサイト“JVN（Japan\n Vulnerability Notes）”には，国内企業が開発したスマートフォンアプリケーションプログラムの脆弱\n性が公表されている。\n 本問では，スマートフォン用アプリケーションプログラムの脆弱性を題材として，脆弱性への対策の\n能力を問う。\n\n\n  設問                解答例・解答の要点                 備考\n\n 設問１  (1) C サービスに送られたHTTP リクエストのAuthorization ヘッダーから取り出\n      す。\n\n         (2) F アプリを解析し，暗号化されたアクセスキー並びに共通鍵及び初期ベクトル\n       を入手し，暗号化されたアクセスキーをAES-CBC で復号する。\n\n         (3) ファイル名に含まれる注文番号を00000001 から順に増やしてダウンロードを\n      試行する。\n\n         (4) ・https://www.a-sha.co.jp.k-sha.co.jp/\n             ・https://www.a-sha.co.jp@k-sha.co.jp/\n            ・https://k-sha.co.jp/\n\n 設問２  (1) www.a-sha.co.jp\n\n         (2)  a オ\n\n              b ケ\n\n              c ウ\n              d コ\n\n              e ア\n\n              f イ\n\n              g カ\n\n              h キ\n\n         (3) 通信解析ツールのプライベート認証局のルート証明書をインストールし，信頼\n      設定を行う。\n\n  設問３     i  (い)\n\n 設問４  (1) URL を確認する手段がない。\n\n         (2) WebView を呼び出す前に，URL の先頭がhttps://www.a-sha.co.jp/であるかを\n      検証する。"
+  },
+  "ask": {
+    "text": "各設問で指定された取得方法、空欄の適切な字句、対策を答えよ。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。スマホアプリの開発。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スマートフォン用アプリケーションプログラムの開発に関する記述です。設問に答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー社は撮影機器の販売や写真のプリントサービスを全国200店舗で展開する従業員2000名の企業である。実店舗の運営に加え、インターネットを介して撮影機器を販売するイーシーサイト事業を有する。このたび会員がスマートフォン、以下スマホ用のアプリケーションプログラム、以下スマホアプリを通じて、写真入りのカレンダーなどのグッズ、以下フォトグッズを注文できるイーサービスを新規に開始することになった。イーサービス用のエフアプリは、国内の主要なスマホオーエスであるオーエス、ハイフン、アルファと、オーエス、ハイフン、ベータの過去5年以内に正式リリースされたバージョンをサポートする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "イーサービスの説明。エフアプリとサーバサイドのシステム群で構成する。エフアプリはインターネットを介し、エー社ウェブサーバ及び大手クラウドサービスプロバイダシー社のクラウドストレージサービス、以下シーサービスとの間でエイチティーティーピーエスを使用して通信する。エー社ウェブサーバのエフキューディーエヌは、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーである。フォトグッズ作成用の写真はエフアプリからシーサービスへアップロードする。図1はネットワーク、図2は機能概要、図3は画面構成、図4は注文処理、図5はシーサービスの仕様である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図1はネットワーク構成です。スマホのエフアプリはインターネット経由でシーサービスに接続し、エー社にはファイアウォールを介して接続します。エー社内ではウェブサーバの先にデータベースサーバがあります。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "図2、機能概要です。1。新規会員登録機能。イーサービスを利用するための登録を行う。2。ログイン機能。会員アイディーとパスワードでログインする。認証トークンが払い出され、ログアウトまでエフアプリに保存される。トークンはエー社ウェブサーバ上で会員のセッションを識別する推測困難な値。注1、ログイン後にエフアプリがサーバへエイチティーティーピーリクエストを送る際、オーソライゼーションヘッダーに指定される。3。フォトグッズ注文機能。エフアプリ上で注文し、ログイン済み会員だけが利用できる。なお、指定したエー社の実店舗で受け取ることができる。4。キャンペーン案内機能。キャンペーンのウェブページ、以下キャンペーンページを表示する。ログイン済み会員だけが利用できる。応募により割引などに利用可能なクーポンを入手できる。会員には電子メール、以下メールなどで期間限定のキャンペーンを案内する。内容は2週間ごとに更新する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2",
+      "role": "figure_overview",
+      "source_ref": "figure-2",
+      "say": "図3は画面遷移です。初期画面には新規会員登録とログイン画面へのボタンがあり、会員アイディーとパスワードの適切な値を入力してログインするとホーム画面へ進みます。ホーム画面のボタンはフォトグッズ注文、キャンペーン案内、ログアウトで、案内ボタンからキャンペーンページを表示する画面に進みます。注記、ページはエイチティーエムエル形式で作成しエー社ウェブサーバへアップロードしておきます。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-3",
+      "role": "figure_overview",
+      "source_ref": "figure-3",
+      "say": "図4はエフアプリ、エー社ウェブサーバ、シーサービスの注文処理です。注文後、サーバの時点あ、注文登録と採番、時点い、注文番号の通知、アプリの時点う、写真を注文番号8桁にドット、ジップを付けた名で圧縮、時点え、シーサービスへのアップロード、シーサービスの時点お、成功通知と進みます。注記、注文番号はゼロゼロゼロゼロゼロゼロゼロいちから始まる十進数の連番です。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "図5、シーサービスの仕様。1、概要。1。マルチテナントのストレージサービスである。管理権限をもつ利用者、以下管理者が作成したストレージに、テナントの作成したシステム、以下利用システムからファイルのアップロードとダウンロード、合わせてファイル操作を行う。2。管理者は作成時に任意のストレージ名を設定する。作成するとアクセスキーが発行される。キーはストレージごとに異なる40字の英数字。3。利用システムはユーアールエルのパスでファイルを指定する。例えば黒丸3個をストレージ名、黒三角3個をファイル名とすると、スラッシュ、黒丸3個、スラッシュ、黒三角3個を指定する。アップロードはエイチティーティーピーのプットメソッド、ダウンロードはゲットメソッドを用いる。4。次の方式エー又は方式ビーで操作する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "2、方式エー。1、説明。エイチティーティーピーリクエストのオーソライゼーションヘッダーにアクセスキーを指定する。発行されたキーで対応ストレージ内の全てのファイルを操作できる。正しいキーが指定されない場合、操作は拒否される。2、使用例。アクセスキーを白丸3個として、ストレージ、エービーシー上のファイル、エックスワイゼットをダウンロードする。リクエストラインは、ゲット、スラッシュ、エービーシー、スラッシュ、エックスワイゼット、エイチティーティーピーバージョン1.1。ヘッダーは、ホスト、コロン、ストレージ、ドット、シー、ハイフン、シャ、ドット、ジェーピー。オーソライゼーション、コロン、ベアラー、白丸3個。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-6",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "3、方式ビー。1、説明。有効期限エクスパイアーズと署名値シグネチャーをクエリパラメータに付加した署名付きユーアールエルを用い、特定ファイルの操作を一時的に可能とする。有効期限はユニックスタイムスタンプ形式で指定する。署名値の生成は次のとおり。手順1。ゲット又はプットから始まり、パス中の、スラッシュ、ストレージ名、スラッシュ、ファイル名、クエスチョン、エクスパイアーズ、イコール、有効期限、で終わる文字列を署名対象とする。手順2。アクセスキーを秘密鍵とする。手順3。対象文字列と秘密鍵からエイチマック、シャー256の値を求める。手順4。その値をベース64ユーアールエル、エンコードする。利用システムは生成したユーアールエルを操作を許可する利用者に伝える。利用者はそのユーアールエルでエイチティーティーピーリクエストを送って操作できる。期限切れやサーバでの署名検証失敗の場合は拒否される。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-7",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "2、使用例。ストレージ、エービーシーのファイル、エックスワイゼットを、署名値を白三角3個としてダウンロードする。日本時間2025年5月30日0時0分0秒、ユニックスタイムスタンプ1748530800までの間許可される。リクエストラインは、ゲット、スラッシュ、エービーシー、スラッシュ、エックスワイゼット、クエスチョン、エクスパイアーズ、イコール、1748530800、アンパサンド、シグネチャー、イコール、白三角3個、エイチティーティーピーバージョン1.1。ホストヘッダーは先ほどと同じストレージ、ドット、シー、ハイフン、シャ、ドット、ジェーピー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-8",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "イーサービスで使うストレージ名は、イー、ハイフン、サービスである。エフアプリは方式エーを利用する。アクセスキーは鍵長256ビットの共通鍵とエーイーエス、シービーシーアルゴリズムで暗号化し、リソースとしてアプリ内に保存する。ストレージ名並びに共通鍵及び初期ベクトルは、コード中に定数として定義する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-9",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "キャンペーン案内機能の実装方法。表示にはスマホオーエスが提供するウェブビューを用いる。アプリ画面の一部にウェブページを表示させることができる。キャンペーンページのエイチティーエムエルをその画面上に表示させる。会員へ送る案内メールにはエフアプリで表示するためのユーアールエル、以下エフ、ハイフン、ユーアールエルを含める。メールアプリから開くとエフアプリが起動してウェブビューにページが表示される。キャンペーン応募時のセッション識別はエフアプリ内の認証トークンを用いる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-10",
+      "role": "condition",
+      "source_ref": "conditions[9]",
+      "say": "オーエス、アルファでは、ページ表示後、ウェブビューの機能でページ上のエクマスクリプトコードがエフアプリのゲットトークン関数を呼び出し、認証トークンをアプリからページへ渡す。オーエス、ベータでは別方式で同機能を実現する。図6のコードは、コンスト、トークン、イコール、エフ、アンダースコア、アップ、ドット、ゲットトークン、開き丸括弧、閉じ丸括弧、セミコロン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-11",
+      "role": "condition",
+      "source_ref": "conditions[10]",
+      "say": "キャンペーンページ以外から関数を悪用されないよう、関数の内部で図7のように呼出し元ページのユーアールエルを確認する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-4",
+      "role": "figure_overview",
+      "source_ref": "figure-4",
+      "say": "図7はゲットトークン関数のフローです。呼出し元のユーアールエルの先頭が、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーであるかを判断し、はいなら認証トークン、いいえなら長さ0の空文字列を返して終了します。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-12",
+      "role": "condition",
+      "source_ref": "conditions[11]",
+      "say": "図8はエフ、ハイフン、ユーアールエルの例。エフ、ハイフン、アップ、コロン、スラッシュ2個、キャンペーン、クエスチョン、ユーアールエル、イコール、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、キャンペーン、スラッシュ、白四角3個。注記1、エフ、ハイフン、アップはカスタムユーアールエルスキーム。注記2、白四角3個はキャンペーンページのユーアールエルのパスである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-13",
+      "role": "condition",
+      "source_ref": "conditions[12]",
+      "say": "エフアプリの脆弱性診断結果。エー社は専門会社ディー社に依頼し診断した。表1を読む。脆弱性1はサーバ証明書の検証不備。エイチティーティーピーエス接続時の検証エラーを無視して通信を続行するため、盗聴や改ざんのおそれがある。盗聴されると、下線1、盗聴した内容からアクセスキーとストレージ名を攻撃者が取得するおそれがある。残りは原文で省略。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-14",
+      "role": "condition",
+      "source_ref": "conditions[13]",
+      "say": "脆弱性2はシーサービスのアクセスキーの保護不備。下線2、攻撃者がエフアプリから平文のアクセスキーとストレージ名を取得できる。そのキーを用い、下線3、イーサービスの全利用者の写真を不正にダウンロードするおそれがある。残りは原文で省略。脆弱性3はエフ、ハイフン、ユーアールエルの処理のアクセス制御不備。ユーアールエル、クエリパラメータに、下線4、細工したユーアールエルを指定すると攻撃者のウェブサイトへアクセスし、会員のトークンを取得されるおそれがある。残りは原文で省略。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-15",
+      "role": "condition",
+      "source_ref": "conditions[14]",
+      "say": "脆弱性1。開発チームのユーさんはディー社のエスさんの診断結果報告会に参加し、作り込まれた経緯を説明した。通信内容の異常を調べるため開発用ピーシーでプロキシサーバとして動作する通信解析ツールを利用した。すると証明書検証エラーでアプリとサーバの通信が中断された。インターネットの記事にあった、エラーでも続行する方法を参考にコードを変えたという。図9はツール経由でエー社のキャンペーンページにアクセスした際のレイヤー4から7のフローである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-5",
+      "role": "figure_overview",
+      "source_ref": "figure-5",
+      "say": "図9はスマホと通信解析ツール間、ツールとエー社ウェブサーバ間に別々のティーシーピー及びティーエルエス接続を設ける流れです。スマホとツールの接続後、スマホから空欄エー、ツールからビー、スマホからシーを送り、ツールが下線5、サーバ証明書を生成します。ツールは空欄ディー、エンクリプテッド、エクステンションズ、空欄イー、エフ、ジーを順にまとめて送り、スマホからジー、続いてエイチを送ります。サーバ側でも同様のハンドシェイク後、ツールからエイチ、応答ビーをスマホへ中継します。注記、ツールのプライベートアイピーアドレスは白丸3個、ドット、白丸3個、ドット、白丸3個、ドット、白丸3個で表す。注1、証明書生成は自身のプライベート認証局機能を用いる。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-16",
+      "role": "condition",
+      "source_ref": "conditions[15]",
+      "say": "ユーさんはテスト時も通信を正常に続行する方法をチーム内で話し合い、今後開発用スマホに、下線6、必要な設定を行うことにした。加えてオーエス、アルファではテストを行う際だけその設定を有効化する設定をエフアプリにも追加した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-17",
+      "role": "condition",
+      "source_ref": "conditions[16]",
+      "say": "脆弱性2。エスさんは方式ビーを利用し、署名付きユーアールエルの生成を図4の空欄アイの時点で行うことを提案した。ユーさんは了承した。脆弱性3。ユーさんとエスさんの会話です。ユーさん。図7の処理を修正します。エスさん。修正でトークンを盗まれるリスクは回避できます。しかしブラウザと比べると、下線7、フィッシングサイトにアクセスしてしまっても気付くことができないという仕様上の問題点が残ります。気付くことができる機能か、そもそもアクセスできないようにする機能が必要です。ユーさん。はい。修正に加え、下線8、フィッシングサイトにアクセスできないようにする機能を実装します。エー社は脆弱性を修正しイーサービスの提供を開始した。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-18",
+      "role": "condition",
+      "source_ref": "conditions[17]",
+      "say": "設問1。診断結果について。1。下線1のアクセスキー取得方法を具体的に答えよ。2。下線2の取得方法を具体的に答えよ。3。下線3のダウンロード方法を具体的に答えよ。4。下線4の細工したユーアールエル例を、攻撃者の取得ドメインが、ケー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーである場合で答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-19",
+      "role": "condition",
+      "source_ref": "conditions[18]",
+      "say": "設問2。脆弱性1について。1。下線5の証明書のサブジェクト、オルタナティブ、ネームの値を具体的に答えよ。2。図9の空欄エーからエイチに入れる適切な字句を解答群から記号で答えよ。ア、サーティフィケート。イ、サーティフィケート、ベリファイ。ウ、クライアント、ハロー。エ、コネクト、ツールのプライベートアイピーアドレス、コロン443、エイチティーティーピーバージョン1.1。オ、コネクト、エー社ウェブサーバのエフキューディーエヌ、コロン443、エイチティーティーピーバージョン1.1。カ、フィニッシュド。キ、ゲット、スラッシュ、キャンペーン、スラッシュ、白四角3個、エイチティーティーピーバージョン1.1。ク、エイチティーティーピーステータスコード101、スイッチング、プロトコルズ。ケ、エイチティーティーピーステータスコード200、オーケー。コ、サーバ、ハロー。3。下線6の設定内容を具体的に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-20",
+      "role": "condition",
+      "source_ref": "conditions[19]",
+      "say": "設問3。空欄アイに入る記号を図4の、あ、から、お、の中から選び答えよ。設問4。脆弱性3について。1。下線7の問題点を20字以内で答えよ。2。下線8で実装する機能を具体的に答えよ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各設問で指定された取得方法、空欄の適切な字句、対策を答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-1",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問1、1。解答例は、シーサービスに送られたエイチティーティーピーリクエストのオーソライゼーションヘッダーから取り出します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "方式エーは、そのヘッダーにアクセスキーを載せて送信する仕様です。暗号化通信が盗聴されれば、リクエスト内のキーを取り出せます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-2",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問1、2。解答例は、エフアプリを解析し、暗号化されたアクセスキー並びに共通鍵及び初期ベクトルを入手し、暗号化されたアクセスキーをエーイーエス、シービーシーで復号します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "暗号化した値と復号に必要な情報が同じアプリ内にあるため、解析者はそれらをそろえて復号できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-3",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問1、3。解答例は、ファイル名に含まれる注文番号を、ゼロゼロゼロゼロゼロゼロゼロいちから順に増やしてダウンロードを試行します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "注文番号は十進数の連番で、方式エーのアクセスキーはストレージ内の全てのファイルを操作できます。この二つの仕様が結び付きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-4",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問1、4。解答例は、例は、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、ドット、ケー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "この例では文字列の先頭が許可文字列と一致しますが、実際のホスト名は攻撃者ドメインの下にあります。ほかに、社名部分の後ろにアットマークを入れる例や、攻撃者ドメインへ直接アクセスさせる例も公式解答に挙がっています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-5",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問2、1。解答例は、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "スマホが本来接続するエー社ウェブサーバの名前に対する証明書として生成するためです。通信解析ツール自身のプライベートアイピーアドレスではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-6",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問2、2。解答例は、空欄エーはオ、ビーはケ、シーはウ、ディーはコ、イーはア、エフはイ、ジーはカ、エイチはキです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-6",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "最初は接続先のエー社ウェブサーバを指定するコネクト要求と200オーケー応答です。その後、クライアントハローとサーバハロー、サーティフィケート、サーティフィケートベリファイ、フィニッシュドというティーエルエスの手順を経て、ゲット要求を送ります。101スイッチングプロトコルズは、この接続要求への応答ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-7",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問2、3。解答例は、通信解析ツールのプライベート認証局のルート証明書をインストールし、信頼設定を行います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-7",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "解析ツールが発行する証明書を、開発用スマホが信頼できるようにします。証明書エラー全般を無視する実装を本番用のアプリに残す方法は避けます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-8",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問3。解答例は、空欄アイは、い、です。注文登録と採番の後、注文番号をエフアプリへ通知する前の時点です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-8",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "サーバ側で注文番号を含む署名付きユーアールエルを生成し、その注文に限ったファイル操作をアプリへ許可します。ストレージ全体のアクセスキーをアプリに渡す必要がなくなります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-9",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問4、1。解答例は、ユーアールエルを確認する手段がないことです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "示されたアプリ画面には、ブラウザのアドレスバーのように遷移先を確認する手段がありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "answer-10",
+      "role": "reveal",
+      "source_ref": "prompt",
+      "say": "設問4、2。解答例は、ウェブビューを呼び出す前に、ユーアールエルの先頭が、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、であるかを検証します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "末尾のスラッシュまで含めて確認し、許可したサーバのパスに限定します。先頭の社名らしい文字列が一致するだけのユーアールエルを許可しません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "秘密情報の置き場所、通信相手の検証、ユーアールエルの検証をそれぞれ確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "設問1(1)",
+      "verdict": "model_answer",
+      "judgement_span": "Cサービスに送られたHTTPリクエストのAuthorizationヘッダーから取り出します。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "設問1(2)",
+      "verdict": "model_answer",
+      "judgement_span": "Fアプリを解析し、暗号化されたアクセスキー並びに共通鍵及び初期ベクトルを入手し、暗号化されたアクセスキーをAES-CBCで復号します。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "設問1(3)",
+      "verdict": "model_answer",
+      "judgement_span": "ファイル名に含まれる注文番号を、00000001から順に増やしてダウンロードを試行します。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "設問1(4)",
+      "verdict": "model_answer",
+      "judgement_span": "例は、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、ドット、ケー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、です。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "設問2(1)",
+      "verdict": "model_answer",
+      "judgement_span": "ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-5"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)",
+      "verdict": "model_answer",
+      "judgement_span": "空欄エーはオ、ビーはケ、シーはウ、ディーはコ、イーはア、エフはイ、ジーはカ、エイチはキです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(3)",
+      "verdict": "model_answer",
+      "judgement_span": "通信解析ツールのプライベート認証局のルート証明書をインストールし、信頼設定を行います。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-7"
+      ]
+    },
+    {
+      "choice_label": "設問3",
+      "verdict": "model_answer",
+      "judgement_span": "空欄アイは、い、です。注文登録と採番の後、注文番号をFアプリへ通知する前の時点です。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-8"
+      ]
+    },
+    {
+      "choice_label": "設問4(1)",
+      "verdict": "model_answer",
+      "judgement_span": "URLを確認する手段がないことです。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-9"
+      ]
+    },
+    {
+      "choice_label": "設問4(2)",
+      "verdict": "model_answer",
+      "judgement_span": "WebViewを呼び出す前に、URLの先頭が、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、であるかを検証します。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-10"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/ア",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "Certificate",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/イ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "Certificate Verify",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/ウ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "Client Hello",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/エ",
+      "verdict": "incorrect",
+      "judgement_span": "CONNECT 通信解析ツールのプライベートIPアドレス:443 HTTP/1.1",
+      "error_span": "CONNECT 通信解析ツールのプライベートIPアドレス:443 HTTP/1.1",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/オ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "CONNECT A社WebサーバのFQDN:443 HTTP/1.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/カ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "Finished",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/キ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "GET /campaign/□□□ HTTP/1.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/ク",
+      "verdict": "incorrect",
+      "judgement_span": "HTTP/1.1 101 Switching Protocols",
+      "error_span": "HTTP/1.1 101 Switching Protocols",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/ケ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "HTTP/1.1 200 OK",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    },
+    {
+      "choice_label": "設問2(2)/コ",
+      "verdict": "used_in_model_answer",
+      "judgement_span": "Server Hello",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-6"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "description": "図1はネットワーク構成です。スマホのFアプリはインターネット経由でCサービスに接続し、A社にはファイアウォールを介して接続します。A社内ではWebサーバの先にデータベースサーバがあります。",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "description": "図3は画面遷移です。初期画面には新規会員登録とログイン画面へのボタンがあり、会員IDとパスワードの適切な値を入力してログインするとホーム画面へ進みます。ホーム画面のボタンはフォトグッズ注文、キャンペーン案内、ログアウトで、案内ボタンからキャンペーンページを表示する画面に進みます。注記、ページはHTML形式で作成しA社Webサーバへアップロードしておきます。",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-3",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "description": "図4はFアプリ、A社Webサーバ、Cサービスの注文処理です。注文後、サーバの時点あ、注文登録と採番、時点い、注文番号の通知、アプリの時点う、写真を注文番号8桁にドット、ジップを付けた名で圧縮、時点え、Cサービスへのアップロード、Cサービスの時点お、成功通知と進みます。注記、注文番号は00000001から始まる十進数の連番です。",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-4",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "description": "図7はゲットトークン関数のフローです。呼出し元のURLの先頭が、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーであるかを判断し、はいなら認証トークン、いいえなら長さ0の空文字列を返して終了します。",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-5",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "description": "図9はスマホと通信解析ツール間、ツールとA社Webサーバ間に別々のTCP及びTLS接続を設ける流れです。スマホとツールの接続後、スマホから空欄エー、ツールからビー、スマホからシーを送り、ツールが下線5、サーバ証明書を生成します。ツールは空欄ディー、エンクリプテッド、エクステンションズ、空欄イー、エフ、ジーを順にまとめて送り、スマホからジー、続いてエイチを送ります。サーバ側でも同様のハンドシェイク後、ツールからエイチ、応答ビーをスマホへ中継します。注記、ツールのプライベートIPアドレスは白丸3個、ドット、白丸3個、ドット、白丸3個、ドット、白丸3個で表す。注1、証明書生成は自身のプライベート認証局機能を用いる。",
+      "gist_note": "空欄の位置と処理順を音だけで追えるように列挙するため、20秒の目安より長い。45秒超は警告扱い。"
+    },
+    {
+      "id": "full-図2-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[2]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    },
+    {
+      "id": "full-図5-3",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[3]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    },
+    {
+      "id": "full-図8-11",
+      "kind": "table",
+      "audio_mode": "full",
+      "source_ref": "conditions[11]",
+      "gist_note": "仕様の箇条書き、表の全行、又は独立したコードを省略せず読む。"
+    }
+  ],
+  "answer_items": [
+    {
+      "subquestion": "設問1(1)",
+      "text": "Cサービスに送られたHTTPリクエストのAuthorizationヘッダーから取り出します。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-1",
+        "reason-1"
+      ]
+    },
+    {
+      "subquestion": "設問1(2)",
+      "text": "Fアプリを解析し、暗号化されたアクセスキー並びに共通鍵及び初期ベクトルを入手し、暗号化されたアクセスキーをAES-CBCで復号します。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-2",
+        "reason-2"
+      ]
+    },
+    {
+      "subquestion": "設問1(3)",
+      "text": "ファイル名に含まれる注文番号を、00000001から順に増やしてダウンロードを試行します。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-3",
+        "reason-3"
+      ]
+    },
+    {
+      "subquestion": "設問1(4)",
+      "text": "例は、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、ドット、ケー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、です。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-4",
+        "reason-4"
+      ]
+    },
+    {
+      "subquestion": "設問2(1)",
+      "text": "ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピーです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-5",
+        "reason-5"
+      ]
+    },
+    {
+      "subquestion": "設問2(2)",
+      "text": "空欄エーはオ、ビーはケ、シーはウ、ディーはコ、イーはア、エフはイ、ジーはカ、エイチはキです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-6",
+        "reason-6"
+      ]
+    },
+    {
+      "subquestion": "設問2(3)",
+      "text": "通信解析ツールのプライベート認証局のルート証明書をインストールし、信頼設定を行います。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-7",
+        "reason-7"
+      ]
+    },
+    {
+      "subquestion": "設問3",
+      "text": "空欄アイは、い、です。注文登録と採番の後、注文番号をFアプリへ通知する前の時点です。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-8",
+        "reason-8"
+      ]
+    },
+    {
+      "subquestion": "設問4(1)",
+      "text": "URLを確認する手段がないことです。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-9",
+        "reason-9"
+      ]
+    },
+    {
+      "subquestion": "設問4(2)",
+      "text": "WebViewを呼び出す前に、URLの先頭が、エイチティーティーピーエス、コロン、スラッシュ2個、ダブリューダブリューダブリュー、ドット、エー、ハイフン、シャ、ドット、シーオー、ドット、ジェーピー、スラッシュ、であるかを検証します。",
+      "source_ref": "original.answer_official_label",
+      "covered_by": [
+        "answer-10",
+        "reason-10"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "本文、表、組合せ選択肢及び設問条件",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_qs.pdf"
+    },
+    {
+      "claim": "設問別の解答例と解答の要点",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sc_pm_ans.pdf#page=3"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "AES-CBC",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エーイーエス、シービーシー"
+    },
+    {
+      "literal": "Authorization",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "オーソライゼーション"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "EC",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "イーシー"
+    },
+    {
+      "literal": "ECMAScript",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エクマスクリプト"
+    },
+    {
+      "literal": "Expires",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エクスパイアーズ"
+    },
+    {
+      "literal": "F",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エフ"
+    },
+    {
+      "literal": "FIG",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エフアイジー"
+    },
+    {
+      "literal": "FQDN",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エフキューディーエヌ"
+    },
+    {
+      "literal": "GET",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ゲット"
+    },
+    {
+      "literal": "HTML",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エイチティーエムエル"
+    },
+    {
+      "literal": "HTTP",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エイチティーティーピー"
+    },
+    {
+      "literal": "HTTPS",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エイチティーティーピーエス"
+    },
+    {
+      "literal": "ID",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アイディー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "OS",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "オーエス"
+    },
+    {
+      "literal": "PC",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "PUT",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "プット"
+    },
+    {
+      "literal": "S",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "Signature",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "シグネチャー"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ティーシーピー"
+    },
+    {
+      "literal": "TLS",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ティーエルエス"
+    },
+    {
+      "literal": "U",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ユー"
+    },
+    {
+      "literal": "UNIX",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ユニックス"
+    },
+    {
+      "literal": "URL",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ユーアールエル"
+    },
+    {
+      "literal": "Web",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "WebView",
+      "meaning": "原文の用語、略号又はラベル",
+      "reading": "ウェブビュー"
+    }
+  ],
+  "descriptive_extension": {
+    "reason": "記述式の大問。正本に最上位の選択肢と一つの正答ラベルはない。",
+    "choices": "原文の設問内の解答群はconditionsに全て含める。最上位choicesは空配列。",
+    "answer": "正本のanswer全文はoriginal.answer_official_labelに保持。answer_itemsに設問別の発話を記録。",
+    "prompt": "正本の原本参照案内は、リンク先の本文・図表・設問を実際に読むことで具体化する。"
+  },
+  "embedded_choice_groups": [
+    {
+      "subquestion": "設問2(2)",
+      "choices": [
+        {
+          "label_official": "ア",
+          "text": "Certificate"
+        },
+        {
+          "label_official": "イ",
+          "text": "Certificate Verify"
+        },
+        {
+          "label_official": "ウ",
+          "text": "Client Hello"
+        },
+        {
+          "label_official": "エ",
+          "text": "CONNECT 通信解析ツールのプライベートIPアドレス:443 HTTP/1.1"
+        },
+        {
+          "label_official": "オ",
+          "text": "CONNECT A社WebサーバのFQDN:443 HTTP/1.1"
+        },
+        {
+          "label_official": "カ",
+          "text": "Finished"
+        },
+        {
+          "label_official": "キ",
+          "text": "GET /campaign/□□□ HTTP/1.1"
+        },
+        {
+          "label_official": "ク",
+          "text": "HTTP/1.1 101 Switching Protocols"
+        },
+        {
+          "label_official": "ケ",
+          "text": "HTTP/1.1 200 OK"
+        },
+        {
+          "label_official": "コ",
+          "text": "Server Hello"
+        }
+      ],
+      "correct_labels_used": [
+        "ア",
+        "イ",
+        "ウ",
+        "オ",
+        "カ",
+        "キ",
+        "ケ",
+        "コ"
+      ],
+      "source_refs": [
+        "conditions[18]"
+      ]
+    }
+  ]
+}
