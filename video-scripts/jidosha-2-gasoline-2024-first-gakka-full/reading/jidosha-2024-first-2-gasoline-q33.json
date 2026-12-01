@@ -1,0 +1,318 @@
+{
+  "question_id": "jidosha-2024-first-2-gasoline-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2g.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す電気回路において、電流計Aが示す電流値として、適切なものは次のうちどれか。ただし、バッテリ、配線等の抵抗はないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2 A"
+      },
+      {
+        "label_official": "2",
+        "text": "4 A"
+      },
+      {
+        "label_official": "3",
+        "text": "6 A"
+      },
+      {
+        "label_official": "4",
+        "text": "12 A"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "並列回路の合計電流について。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。並列回路の合計電流。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図で説明する電気回路において、電流計Aが示す電流値として、適切なものは次のうちどれか。ただし、バッテリ、配線等の抵抗はないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "4オームの抵抗が4本、並列につながっています。電源は12ボルト。電流計Aは電源側の共通の道にあります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、2アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、4アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、6アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、12アンペア。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "並列回路の合計電流について。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q33.10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。12アンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "条件は、電源12ボルト、抵抗4オーム掛ける4本です。どの枝にも12ボルトがかかります。抵抗1本には12を4で割った3アンペアが流れます。4本分の合計は12アンペアです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、12アンペア、という内容でした。4オームの抵抗4本の並列合成抵抗は4オーム割る4イコール1オームです。オームの法則から全電流は12ボルト割る1オームイコール12Aとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2アンペア、という内容でした。各抵抗に同じ12Vがかかり、1枝の電流は3Aです。電流計はすべての枝の合計を測る。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、4アンペア、という内容でした。4オームの抵抗が4本並列なので、合成抵抗は1オームとなり、4Aではない。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、6アンペア、という内容でした。6Aは2枝分の電流です。この回路には等しい電流が流れる枝が4本ある。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.16",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "オームの法則から全電流は12ボルト割る1オームイコール12Aとなる。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "4 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "6 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "12 A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q33.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "原文の表記「Ω」",
+      "reading": "オーム"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "原文の表記「÷」",
+      "reading": "割る"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/questions/jidosha-2-gasoline/2024-first-q33.png"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/jidosha-2-gasoline/2024-first-q33.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.11",
+        "q33.12"
+      ],
+      "kind": "calc",
+      "title": "並列回路の合計電流",
+      "rows": [
+        [
+          "各枝の電流",
+          "12 ÷ 4 ＝ 3 A"
+        ],
+        [
+          "電流計",
+          "3 × 4 ＝ 12 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "電源12 V",
+        "抵抗4 Ω×4本"
+      ],
+      "progressive": true
+    }
+  ]
+}
