@@ -1,0 +1,311 @@
+{
+  "question_id": "tsushin2-2026-late-gakka-q60",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116e_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/11/20261116e_seitou.pdf",
+    "data_path": "data/questions/tsushin2/2026-late.json",
+    "question_number": 60,
+    "pdf_page": 26,
+    "attribution": "出典：一般財団法人全国建設研修センター 令和8年度2級電気通信工事施工管理技術検定 第一次検定（後期） No.60。ルビ・改行・空白を整理し、数字選択肢をア・イ・ウ・エに変換。解説は本サイト作成。"
+  },
+  "original": {
+    "prompt": "品質管理に用いる図表のうち，得られるデータを幾つかの区間に分け，各区間に入るデータの数を数えて棒グラフの形に整理した下図の名称として，適当なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "label_in_data": "ア",
+        "text": "ヒストグラム"
+      },
+      {
+        "label_official": "2",
+        "label_in_data": "イ",
+        "text": "特性要因図"
+      },
+      {
+        "label_official": "3",
+        "label_in_data": "ウ",
+        "text": "管理図"
+      },
+      {
+        "label_official": "4",
+        "label_in_data": "エ",
+        "text": "パレート図"
+      }
+    ],
+    "answer_official_label": "1",
+    "answer_data_label": "ア"
+  },
+  "ask": {
+    "text": "区間ごとのデータ数を棒グラフにした図の名称で、適当なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q60-01-title",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "問60。品質管理の図表。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-q60",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60-03-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-q60",
+      "say": "横に並ぶ区間ごとのデータ数を、隣り合う棒の高さで表した図です。縦軸は度数で、棒は中央付近が高く、両端が低くなっています。",
+      "transform_codes": [
+        "figure",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60-04-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品質管理に用いる図表のうち、得られるデータを幾つかの区間に分け、各区間に入るデータの数を数えて棒グラフの形に整理した図の名称として、適当なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "source_span": "品質管理に用いる図表のうち，得られるデータを幾つかの区間に分け，各区間に入るデータの数を数えて棒グラフの形に整理した下図の名称として，適当なものは次のうちどれか。"
+    },
+    {
+      "id": "q60-05-choice",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ヒストグラム。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q60-06-choice",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特性要因図。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q60-07-choice",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。管理図。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q60-08-choice",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。パレート図。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q60-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "区間ごとのデータ数を棒グラフにした図の名称で、適当なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60-10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ヒストグラムです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q60-11-reason",
+      "role": "reason",
+      "source_ref": "explanations",
+      "say": "データを区間に分け、各区間の度数を隣接する棒で表すのがヒストグラムです。分布の形、中心、ばらつきの様子をつかむために使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q60-12-reason",
+      "role": "reason",
+      "source_ref": "explanations[2]",
+      "say": "2番は、特性要因図は結果と原因の関係を魚の骨のように整理するもので、度数分布ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q60-13-reason",
+      "role": "reason",
+      "source_ref": "explanations[3]",
+      "say": "3番は、管理図は時系列データと管理限界などから工程の状態を見る図である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q60-14-reason",
+      "role": "reason",
+      "source_ref": "explanations[4]",
+      "say": "4番は、パレート図は項目を度数の大きい順に並べ、累積比率などを併せて示す図である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q60-15-summary",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "品質管理の図は、分布、原因、時間変化などの目的で判断します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ヒストグラム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60-11-reason"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "特性要因図",
+      "error_span": "特性要因図",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60-12-reason"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "管理図",
+      "error_span": "管理図",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60-13-reason"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "パレート図",
+      "error_span": "パレート図",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q60-14-reason"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-q60",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "図の細部は省き、種類と接続・軸の関係を説明。",
+      "image_url": "/images/tsushin2/2026-late/q60-figure.png"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "，",
+      "meaning": "原文の記号・単位・識別子または選択肢ラベル",
+      "reading": "、"
+    },
+    {
+      "literal": "選択肢ア",
+      "meaning": "原文の記号・単位・識別子または選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "選択肢イ",
+      "meaning": "原文の記号・単位・識別子または選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "選択肢ウ",
+      "meaning": "原文の記号・単位・識別子または選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "選択肢エ",
+      "meaning": "原文の記号・単位・識別子または選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由と選択肢解説はこの版の問題データの説明に基づく。",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/tsushin2/2026-late.json#tsushin2-2026-late-gakka-q60"
+    }
+  ]
+}
