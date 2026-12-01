@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "好意や信頼などの肯定的な感情を治療者に向けることは、陽性転移の例です。",
+      "say": "1番の好意は、相手を好きだと感じる肯定的な感情です。転移とは、以前の人間関係で抱いた気持ちが治療者に向くことです。好意や信頼が向く例を陽性転移と呼びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。不信は治療者に否定的感情が向けられる陰性転移に該当しうる。",
+      "say": "2番の不信は、相手を信用できないという感情で、陰性転移に当たり得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。敵意は肯定的な関係づくりに向かう感情とは異なり、陰性転移として現れることがあります。",
+      "say": "3番の敵意は、相手を敵のようにとらえる感情で、陰性転移に当たり得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。軽蔑は相手を見下す感情で、治療者に向かう陰性転移の例となりうる。",
+      "say": "4番の軽蔑は、相手を見下す感情で、治療者に向けば陰性転移の例です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "好意や信頼などの肯定的な感情を治療者に向けることは、陽性転移の例です。",
+      "say": "転移の陽性と陰性は、治療者に向かう感情の内容で区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "好 意",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "不 信",
-      "error_span": "不 信",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "敵 意",
-      "error_span": "敵 意",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "軽 蔑",
-      "error_span": "軽 蔑",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "陽性転移と陰性転移",
+      "rows": [
+        [
+          "陽性転移",
+          "好意や信頼"
+        ],
+        [
+          "陰性転移",
+          "不信、敵意、軽蔑など"
+        ]
+      ],
+      "caption": "治療者に向く感情に着目する",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

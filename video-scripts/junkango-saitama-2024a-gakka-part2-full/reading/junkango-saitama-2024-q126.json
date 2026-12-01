@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。毎日体重を測りましょう。",
+      "say": "正解は4番。毎日体重を測ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "毎日同じ条件で体重を測ると、急な体重増加から体液貯留に気づくことができます。",
+      "say": "4番は、毎日の体重測定でした。心不全では、心臓のはたらきが弱って水分が体にたまることがあります。毎日同じ条件で測ると、短い間の体重増加を見つけやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。仰向けで息苦しさが増す場合は、上体を起こすなど呼吸しやすい姿勢に調整します。",
+      "say": "1番は、息苦しいときはあお向け、でした。あお向けで苦しさが増す人は、上半身を起こすなど、呼吸しやすい姿勢に調整します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。うっ血がある場合など、水分量は病状に応じた指示に従い、むやみに増やさない。",
+      "say": "2番は、水分を多めに摂る、でした。水分の量は体にどれだけたまっているかなど、状態に応じて決めます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食塩の摂り過ぎは体液貯留を助長しうるため、指示に沿って摂取量を管理します。",
+      "say": "3番は、塩分は気にしなくてよい、でした。塩分を摂りすぎると水分がたまりやすいので、指示された食塩量を守ります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "毎日同じ条件で体重を測ると、急な体重増加から体液貯留に気づくことができます。",
+      "say": "心不全では、体重を毎日比べ、むくみや息苦しさと合わせて変化を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「苦しいときは仰向けで寝るようにしましょう。」",
-      "error_span": "「苦しいときは仰向けで寝るようにしましょう。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「水分を多めに摂りましょう。」",
-      "error_span": "「水分を多めに摂りましょう。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「塩分は気にしないで食べましょう。」",
-      "error_span": "「塩分は気にしないで食べましょう。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,13 @@
       "judgement_span": "「毎日体重を測りましょう。」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "心不全のセルフケアと栄養管理。",
+      "source": "https://www.j-circ.or.jp/cms/wp-content/uploads/2025/03/JCS2025_Kato.pdf"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。感情や対人関係の不安定さがある。",
+      "say": "正解は3番。感情や対人関係が不安定になることです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "境界性パーソナリティ障害では感情、自己像、対人関係が不安定になり、衝動性を伴うことがあります。",
+      "say": "3番は、感情や人との関係の不安定さでした。境界性パーソナリティ障害では、感情や自分についての見方が大きく変わったり、対人関係が不安定になったりします。衝動的な行動を伴うこともあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。他者の権利を繰り返し無視する特徴は、反社会性パーソナリティ障害でみられる。",
+      "say": "1番は、他の人の権利を無視する、でした。これは反社会性パーソナリティ障害の特徴として挙げられます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。広範な不信や猜疑心は、妄想性パーソナリティ障害の特徴です。",
+      "say": "2番は、広い範囲で周囲を疑い、信用できない、でした。これは妄想性パーソナリティ障害の特徴です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。批判や拒絶を恐れて対人場面を避けるのは、回避性パーソナリティ障害の特徴です。",
+      "say": "4番は、拒まれることを恐れて人との場を避ける、でした。これは回避性パーソナリティ障害の特徴です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "境界性パーソナリティ障害では感情、自己像、対人関係が不安定になり、衝動性を伴うことがあります。",
+      "say": "境界性では、感情や対人関係、自分の見方が不安定になる点に着目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "他人の権利を無視し、侵害する。",
-      "error_span": "他人の権利を無視し、侵害する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "広範な不信感や猜疑心を示す。",
-      "error_span": "広範な不信感や猜疑心を示す。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,46 @@
       "judgement_span": "感情や対人関係の不安定さがある。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "周囲の人々からの拒絶を避け、ひきこもりがちになる。",
-      "error_span": "周囲の人々からの拒絶を避け、ひきこもりがちになる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "パーソナリティ障害の特徴",
+      "rows": [
+        [
+          "境界性",
+          "感情・対人関係・自己像が不安定"
+        ],
+        [
+          "反社会性",
+          "他者の権利を軽視する"
+        ],
+        [
+          "妄想性",
+          "広い範囲で人を信用しにくい"
+        ],
+        [
+          "回避性",
+          "拒絶を恐れて人との場を避ける"
+        ]
+      ],
+      "caption": "どんな変化や困難かを照合する",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

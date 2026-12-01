@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。看護師の自己洞察を深めることができる。",
+      "say": "正解は4番。看護師が自分への理解を深められます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自身の感情や言動を振り返り、患者への関わり方にどのような傾向があるか理解を深めることができます。",
+      "say": "4番は、看護師の自己洞察を深める、でした。自己洞察は、自分がなぜそう感じ、どう行動したかを理解することです。患者とのやり取りを追って、接し方の傾向に気づきます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。プロセスレコードでは、患者との特定の場面を選び、やり取りを詳しく振り返る。",
+      "say": "1番は、一日の関わり全体を振り返る、でした。プロセスレコードでは、振り返りたい特定の場面を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。実際に交わされた言葉や行動をできるだけ具体的に記録し、反応を検討します。",
+      "say": "2番は、言葉を要約する、でした。実際の言葉や動きを具体的に記録して、やり取りを考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。看護師自身がその場で感じたことや考えたことも、振り返りの材料として記録します。",
+      "say": "3番は、看護師が感じたことを書かない、でした。そのときに感じたことや考えたことも、関わり方を考える材料です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "自身の感情や言動を振り返り、患者への関わり方にどのような傾向があるか理解を深めることができます。",
+      "say": "プロセスレコードでは、一つの場面を具体的に振り返り、自分の関わり方を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "患者との1 日の関わりを振り返る。",
-      "error_span": "患者との1 日の関わりを振り返る。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "言葉は要約して記述する。",
-      "error_span": "言葉は要約して記述する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "看護師の感じたことは記述しない。",
-      "error_span": "看護師の感じたことは記述しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,30 @@
       "judgement_span": "看護師の自己洞察を深めることができる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "プロセスレコードの使い方",
+      "rows": [
+        [
+          "場面を選ぶ",
+          "患者との特定のやり取り"
+        ],
+        [
+          "書き出す",
+          "交わした言葉・行動・自分の感情"
+        ],
+        [
+          "振り返る",
+          "接し方の傾向に気づく"
+        ]
+      ],
+      "caption": "自分の関わりを振り返る",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

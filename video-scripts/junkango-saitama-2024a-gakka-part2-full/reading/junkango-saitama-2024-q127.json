@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。授乳後に排気をしない場合は顔を横向きに寝かせる。",
+      "say": "正解は3番。設問では、授乳後にげっぷが出ないとき、顔を横に向ける対応です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "設問は排気できなかった直後の吐乳への配慮を問う。",
+      "say": "3番は、授乳後にげっぷが出なければ顔を横に向ける、でした。設問は、授乳直後に吐き戻さないかを観察する場面です。吐いた乳が口にたまらないようにします。普段の睡眠は、体をあお向けにして、顔が見えるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。母児誤認を防ぐため、母児同室を始めた後も施設の退院時などの手順に従って識別を続ける。",
+      "say": "1番は、母児同室までネームバンドを付ける、でした。母と子を取り違えないよう、同室になった後も、施設の手順に沿って識別します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。柔らかい寝具は顔が埋もれ窒息につながりうるため、平らで硬めの寝具を用います。",
+      "say": "2番は、柔らかい敷布団を使う、でした。顔が沈むと息が妨げられるので、平らで硬めの寝具を使います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。32から35度は沐浴には低めで、湯の温度を確認し、新生児が冷えないようにします。",
+      "say": "4番は、沐浴の湯を三十二度から三十五度にする、でした。赤ちゃんを洗うお湯としては低めで、冷えないよう湯温を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "通常の睡眠時は、医師が別の指示をした場合を除き、体を仰向けに寝かせる。",
+      "say": "授乳直後は吐き戻しを見守り、普段眠る場所は硬く平らな寝具で整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ネームバンドなどの母児標識は母児同室時まで装着する。",
-      "error_span": "ネームバンドなどの母児標識は母児同室時まで装着する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "敷布団は柔らかいものを使用する。",
-      "error_span": "敷布団は柔らかいものを使用する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "授乳後に排気をしない場合は顔を横向きに寝かせる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "沐浴時はぬるめの湯（32～35 ℃）を準備する。",
-      "error_span": "沐浴時はぬるめの湯（32～35 ℃）を準備する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,12 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "乳児の睡眠時のあおむけ寝と硬めで平らな寝具。",
+      "source": "https://www.cfa.go.jp/policies/boshihoken/kenkou/sids"
     }
   ]
 }

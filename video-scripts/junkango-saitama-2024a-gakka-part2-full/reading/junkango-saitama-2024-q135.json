@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。処置後は子どもの感情を表出させる。",
+      "say": "正解は3番。処置の後に、子どもが感情を表せるようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "処置後に感じた怖さや痛みなどを言葉や遊びで表せるよう支援し、できたことを認める。",
+      "say": "3番は、処置後に子どもの感情を表せるようにする、でした。プレパレーションは、子どもが処置を理解し、心の準備をできるよう支えることです。終わってからも、怖さや痛みを言葉や遊びで伝えられるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。幼児にも年齢に合う言葉や人形などを使って事前に説明すると、見通しをもちやすいです。",
+      "say": "1番は、幼児に説明は要らない、でした。分かる言葉や人形を使うと、次に何が起きるかイメージしやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。処置中は安心できる声かけを行い、可能な範囲で本人が協力しやすくします。",
+      "say": "2番は、処置中は話しかけない、でした。年齢に合う声かけで安心し、協力しやすくなることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。安心しやすい環境を整えるため、子どもや処置の内容に応じて絵や遊びを活用します。",
+      "say": "4番は、処置室を飾りのない部屋にする、でした。子どもに合わせ、絵やおもちゃを使って落ち着ける場所を作ります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "処置後に感じた怖さや痛みなどを言葉や遊びで表せるよう支援し、できたことを認める。",
+      "say": "処置前は見通しを伝え、処置中は安心を支え、処置後は感情を表せるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "幼児には事前の説明は必要ない。",
-      "error_span": "幼児には事前の説明は必要ない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "処置中は子どもに話しかけないようにする。",
-      "error_span": "処置中は子どもに話しかけないようにする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "処置後は子どもの感情を表出させる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "処置室の壁面は装飾のないものにする。",
-      "error_span": "処置室の壁面は装飾のないものにする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "処置の前・最中・後の支援",
+      "rows": [
+        [
+          "前",
+          "年齢に合う言葉や人形で説明"
+        ],
+        [
+          "最中",
+          "安心につながる声かけ"
+        ],
+        [
+          "後",
+          "言葉や遊びで感情を表せるようにする"
+        ]
+      ],
+      "caption": "子どもの理解と安心を支える",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

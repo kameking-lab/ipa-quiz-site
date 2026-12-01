@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。難聴が出現する。",
+      "say": "正解は4番。難聴が現れることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "先天性風疹症候群では難聴のほか、白内障や先天性心疾患がみられることがあります。",
+      "say": "4番は、難聴が出る、でした。妊娠中に母親が風疹にかかると、胎児にも感染することがあります。胎児の体が育つ過程が影響を受け、聞こえにくさや白内障、心臓の異常が現れることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。母体が感染した風疹ウイルスが胎盤を介して胎児に感染することで起こります。",
+      "say": "1番は、産道を通るときの感染、でした。先天性風疹症候群では、胎児が胎盤を通じて感染します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。胎児への影響が特に大きいのは臓器が形成される妊娠初期の母体感染です。",
+      "say": "2番は、妊娠三十六週以降の感染、でした。影響が特に出やすいのは、臓器が作られる妊娠の早い時期です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。妊娠前に免疫を確認し、必要なワクチン接種を受けておくことは予防に役立つ。",
+      "say": "3番は、妊娠前のワクチンで予防できない、でした。妊娠前に免疫の状態を調べ、必要な接種を受けることが予防につながります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "先天性風疹症候群では難聴のほか、白内障や先天性心疾患がみられることがあります。",
+      "say": "妊娠初期の風疹は胎盤を通じて胎児に影響するため、妊娠前の予防が大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "産道感染による。",
-      "error_span": "産道感染による。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "母親の妊娠36 週以降の感染で発症する。",
-      "error_span": "母親の妊娠36 週以降の感染で発症する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "妊娠前のワクチン接種では予防できない。",
-      "error_span": "妊娠前のワクチン接種では予防できない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "難聴が出現する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -226,6 +226,34 @@
       "literal": "CRS",
       "meaning": "アルファベットの表記",
       "reading": "シーアールエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "先天性風疹症候群の手がかり",
+      "rows": [
+        [
+          "感染経路",
+          "胎盤を通って母体から胎児へ"
+        ],
+        [
+          "影響を受けやすい時期",
+          "妊娠初期"
+        ],
+        [
+          "主な症状",
+          "難聴・白内障・先天性心疾患"
+        ]
+      ],
+      "caption": "感染の時期・経路・症状で整理",
+      "after_segment": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "先天性風疹症候群の症状と妊娠前の予防。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/kenkou/kekkaku-kansenshou/rubella_qa.html"
     }
   ]
 }

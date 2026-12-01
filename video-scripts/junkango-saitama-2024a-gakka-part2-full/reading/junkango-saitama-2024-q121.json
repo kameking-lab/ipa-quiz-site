@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。老人性白内障は水晶体が混濁する。",
+      "say": "正解は2番。老人性白内障では水晶体が濁ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "白内障では水晶体が混濁し、視力の低下やまぶしさが生じる。",
+      "say": "2番は、加齢に伴う白内障で水晶体が濁る、でした。水晶体は目の中で光を集めるレンズです。濁ると光が通りにくくなり、かすんだり、まぶしく感じたりします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。老視による近見の困難は、一般に40歳代から自覚されることが多い。",
+      "say": "1番は、老視が六十歳代からという説明でした。老視は近くにピントを合わせにくくなる変化で、四十歳代から自覚することがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。緑内障は視神経障害と視野の異常を特徴とし、眼圧が正常範囲の症例もある。",
+      "say": "3番は、緑内障では眼圧が下がる、でした。緑内障では目から脳へ情報を送る視神経が傷みます。眼圧が正常な場合もあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加齢黄斑変性は中心視力を障害し、重い視覚障害の原因になります。",
+      "say": "4番は、加齢黄斑変性が失明の原因にならない、でした。網膜の中央にある黄斑が傷むと、見る範囲の中心が見えにくくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "白内障では水晶体が混濁し、視力の低下やまぶしさが生じる。",
+      "say": "白内障は目のレンズ、緑内障は視神経、加齢黄斑変性は網膜の中央が関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "老視は60 歳代から現れる。",
-      "error_span": "老視は60 歳代から現れる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,54 @@
       "judgement_span": "老人性白内障は水晶体が混濁する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "緑内障は眼圧が下がる。",
-      "error_span": "緑内障は眼圧が下がる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "加齢黄斑変性は失明の原因ではない。",
-      "error_span": "加齢黄斑変性は失明の原因ではない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "視力や見え方が変わる病気",
+      "rows": [
+        [
+          "白内障",
+          "水晶体が濁る"
+        ],
+        [
+          "老視",
+          "近くへのピント調節が難しい"
+        ],
+        [
+          "緑内障",
+          "視神経が傷む"
+        ],
+        [
+          "加齢黄斑変性",
+          "網膜の中心が傷む"
+        ]
+      ],
+      "caption": "目のどこに変化があるかを見る",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }

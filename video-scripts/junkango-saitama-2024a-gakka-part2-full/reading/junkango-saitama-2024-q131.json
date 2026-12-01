@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。卵円孔の閉鎖です。",
+      "say": "正解は3番。卵円孔が機能的に閉じます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肺呼吸開始に伴い左心房圧が右心房圧を上回り、卵円孔が機能的に閉じる。",
+      "say": "3番は、卵円孔が閉じる、でした。卵円孔は、胎児の心臓で右と左の心房をつなぐ穴です。生まれて肺に血が流れると、左心房の圧力が高くなり、穴の弁が閉じます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。生理的黄疸は通常、出生24時間以降に現れ、出生直後の黄疸は原因の評価を要します。",
+      "say": "1番は、生理的黄疸でした。皮膚などが黄色くなる変化で、ふつう出生から二十四時間より後に現れます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。乳児の生理的貧血は出生直後ではなく、生後数週間から数か月の間に現れる。",
+      "say": "2番は、生理的貧血でした。赤血球に関わる変化で、生まれて数週間から数か月たって現れます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。安静時の大泉門の膨隆は頭蓋内圧上昇などを疑う所見で、状態を確認します。",
+      "say": "4番は、大泉門が盛り上がることでした。大泉門は赤ちゃんの頭の骨の間にある柔らかな部分です。安静時に張り出していれば、状態を確かめます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "肺呼吸開始に伴い左心房圧が右心房圧を上回り、卵円孔が機能的に閉じる。",
+      "say": "出生直後は、肺で呼吸が始まると、心臓で血液が通る道も変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "生理的黄疸",
-      "error_span": "生理的黄疸",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "生理的貧血",
-      "error_span": "生理的貧血",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "卵円孔の閉鎖",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "大泉門の膨隆",
-      "error_span": "大泉門の膨隆",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "肺呼吸の開始と卵円孔",
+      "rows": [
+        [
+          "出生前",
+          "卵円孔を血液が通る"
+        ],
+        [
+          "出生直後",
+          "肺へ血液が多く流れる"
+        ],
+        [
+          "心臓",
+          "左心房の圧力が高まり、弁が閉じる"
+        ]
+      ],
+      "caption": "心房の圧力の差が変わる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

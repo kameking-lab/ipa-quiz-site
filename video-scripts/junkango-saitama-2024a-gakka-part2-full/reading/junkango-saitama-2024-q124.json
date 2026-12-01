@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。体圧分散寝具を使用する。",
+      "say": "正解は2番。体圧分散寝具を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "体圧分散寝具は同じ部位への圧力集中を和らげるため、体位変換や皮膚観察とともに用います。",
+      "say": "2番の体圧分散寝具は、体重による圧力を広い範囲に分けます。褥瘡は、同じ所が長く押され、血が届きにくくなってできる皮膚などの傷です。寝具に加え、体位を変え、皮膚を観察します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ブレーデンスケールは点数が低いほど、褥瘡の発生リスクが高いと判定します。",
+      "say": "1番は、ブレーデンスケールの高得点ほど危険という説明でした。褥瘡の起きやすさを判定する尺度で、低いほど危険が大きくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。座位では坐骨や仙骨への圧とずれを防ぐ姿勢やクッションを選び、角度を一律に固定しません。",
+      "say": "3番は、座位を百度から百二十度に保つ、でした。角度は一律にせず、骨が出た場所の圧迫や体のずれを防げる姿勢を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。側臥位では大転子などへの圧を分散しやすい約30度の側臥位などを、患者の状態に合わせて使います。",
+      "say": "4番は、側臥位を六十度とする、でした。側臥位は横向きです。例えば約三十度傾け、体重を広い範囲で支える方法があります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "体圧分散寝具は同じ部位への圧力集中を和らげるため、体位変換や皮膚観察とともに用います。",
+      "say": "褥瘡を防ぐには、同じ場所を長く押したりずらしたりしないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ブレーデンスケールは得点が高いほど、褥瘡発生の危険度は高い。",
-      "error_span": "ブレーデンスケールは得点が高いほど、褥瘡発生の危険度は高い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "体圧分散寝具を使用する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "座位は100～120 度に保持する。",
-      "error_span": "座位は100～120 度に保持する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "側臥位は60 度とする。",
-      "error_span": "側臥位は60 度とする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,38 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "褥瘡の予防とリスク評価",
+      "rows": [
+        [
+          "寝具",
+          "体圧を広い範囲に分ける"
+        ],
+        [
+          "皮膚",
+          "赤みなどを観察"
+        ],
+        [
+          "体位",
+          "状態に合わせて変える"
+        ],
+        [
+          "ブレーデンスケール",
+          "低得点ほどリスクが高い"
+        ]
+      ],
+      "caption": "圧が1か所に集中しないようにする",
+      "after_segment": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "体圧分散寝具と30度側臥位の考え方。",
+      "source": "https://jspu.org/general/prevention/"
     }
   ]
 }

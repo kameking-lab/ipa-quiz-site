@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。退院後に必要な支援を検討し、環境調整を行う。",
+      "say": "正解は4番。退院後に必要な支援を考え、住む場所の環境を整えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "本人と支援者で退院後の暮らしを具体的に考え、日常生活、対人関係や相談体制などを調整します。",
+      "say": "4番は、退院後に必要な支援を検討し、環境を調整する、でした。病院では一人で身の回りのことができますが、人と関わる機会は少なめです。共同生活を始めるので、困ったときに誰に相談するかなどを、本人や支援者と決めておきます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。病院内でエーディーエルが自立していても、共同生活では対人関係や服薬など別の支援が必要なことがあります。",
+      "say": "1番は、日常生活動作が自立しているので退院後も問題ない、でした。場所が変わると人付き合いなど別の課題が出ることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。対人場面の練習には、本人の希望や課題に応じて生活技能訓練などの具体的な支援を選びます。",
+      "say": "2番は、人付き合いの練習に精神分析を導入する、でした。対人関係の練習には、本人の希望に合う生活技能の訓練などを考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。外出や外泊で生活環境を事前に体験すると、本人の不安や必要な支援を把握できることがあります。",
+      "say": "3番は、退院前の外出や外泊をしない、でした。新しい場所を体験すると、必要な支援や本人の不安に気づけます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "本人と支援者で退院後の暮らしを具体的に考え、日常生活、対人関係や相談体制などを調整します。",
+      "say": "退院前に新しい暮らしを具体的に考え、本人と支援者で相談先や支援を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "日常生活動作（ADL）は自立しているため、退院後も問題はないと判断できる。",
-      "error_span": "日常生活動作（ADL）は自立しているため、退院後も問題はないと判断できる。",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "対人関係スキルを身につけるために、精神分析療法の導入を検討する。",
-      "error_span": "対人関係スキルを身につけるために、精神分析療法の導入を検討する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "退院前の外出・外泊は行わない。",
-      "error_span": "退院前の外出・外泊は行わない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "退院後に必要な支援を検討し、環境調整を行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -231,6 +231,29 @@
       "literal": "A",
       "meaning": "アルファベットの表記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "共同生活への退院支援",
+      "rows": [
+        [
+          "確認",
+          "病院でできることと不安を聴く"
+        ],
+        [
+          "体験",
+          "可能なら外出や外泊で暮らしを試す"
+        ],
+        [
+          "調整",
+          "共同生活での支援・相談先を決める"
+        ]
+      ],
+      "caption": "病院と退院先で生活の条件が変わる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

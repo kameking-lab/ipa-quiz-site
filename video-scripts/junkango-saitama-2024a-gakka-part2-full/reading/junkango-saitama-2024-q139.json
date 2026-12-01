@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。補装具が含まれる。",
+      "say": "正解は4番。補装具にかかる費用も給付に含まれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "身体機能を補うための補装具について、購入や修理などの費用を支給する制度があります。",
+      "say": "4番は、補装具が含まれる、でした。補装具は、義足や車いすなど、体のはたらきを補う道具です。制度では、要件を満たす購入や修理などの費用を支給します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。介護給付の支給決定と実施は原則として市町村が担う。",
+      "say": "1番は、介護給付を都道府県が行う、でした。支給の決定は原則として市町村が行います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。障害児も一部のサービスや補装具費支給の対象となります。",
+      "say": "2番は、障害児は対象外、でした。補装具費など、障害児が対象に含まれる制度があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。制度の給付には、障害に係る医療費の負担を軽減する自立支援医療が含まれる。",
+      "say": "3番は、医療は含まれない、でした。医療費の負担を軽くする自立支援医療も給付に入ります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "身体機能を補うための補装具について、購入や修理などの費用を支給する制度があります。",
+      "say": "障害者総合支援法の給付は、介護サービスに加えて、医療や補装具の支援も含みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "介護給付は都道府県が行う。",
-      "error_span": "介護給付は都道府県が行う。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "障害児は対象としない。",
-      "error_span": "障害児は対象としない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "医療は含まれない。",
-      "error_span": "医療は含まれない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,35 @@
       "judgement_span": "補装具が含まれる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "障害者総合支援法の給付",
+      "rows": [
+        [
+          "介護給付",
+          "原則として市町村が支給決定"
+        ],
+        [
+          "自立支援医療",
+          "医療費の負担を軽減"
+        ],
+        [
+          "補装具費",
+          "購入・修理などを支援"
+        ]
+      ],
+      "caption": "生活を支えるサービスや費用",
+      "after_segment": "09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "障害者総合支援法第6条の給付範囲と第76条の補装具費。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=83aa7574"
     }
   ]
 }

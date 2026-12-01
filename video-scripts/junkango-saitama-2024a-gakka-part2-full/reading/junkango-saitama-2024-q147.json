@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。強迫観念、不合理だとわかっている考えが反復的に頭に浮かんでくる。",
+      "say": "正解は3番。強迫観念と、不合理だと分かっていても考えが繰り返し浮かぶ状態の組です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "強迫観念は、本人が不合理だと分かっていても繰り返し浮かび、追い払いにくい考えなどを指します。",
+      "say": "3番は、避けたい考えが何度も頭に浮かぶ、という組でした。これが強迫観念です。たとえば、確認をした後も「鍵を閉め忘れたかもしれない」としつこく浮かびます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。追いかけられていると根拠なく確信するのは被害妄想の例です。関係妄想では無関係な出来事を自分と関係づける。",
+      "say": "2番は、関係妄想と追いかけられるという確信の組でした。追われているという確信は被害妄想の例です。関係妄想では、周囲の言動などが自分に関係していると考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。考えが次々に浮かんで話題が移り多弁になるのは観念奔逸の特徴です。連合弛緩では考え同士の論理的な結び付きが弱くなります。",
+      "say": "4番は、連合弛緩と次々に話す状態の組でした。考えが次々に浮かび話題が移るのは観念奔逸です。連合弛緩では、考え同士のつながりが弱まります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。思考制止は考えの進み方が遅くなる状態で、思考が突然途切れるのは思考途絶です。",
+      "say": "1番は、思考制止と考えが途切れる状態の組でした。突然止まるのは思考途絶で、思考制止は考えが進みにくくなることです。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "強迫観念は、本人が不合理だと分かっていても繰り返し浮かび、追い払いにくい考えなどを指します。",
+      "say": "思考の障害は、考えの内容、速さ、つながり方のどこに変化があるかで見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "思考制止 思考が途切れる。",
-      "error_span": "思考制止 思考が途切れる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "関係妄想 自分が誰かに追いかけられる。",
-      "error_span": "関係妄想 自分が誰かに追いかけられる。",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,46 @@
       "judgement_span": "強迫観念 不合理だとわかっている考えが反復的に頭に浮かんでくる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "連合弛緩 次々と考えが思い浮かんできて多弁になる。",
-      "error_span": "連合弛緩 次々と考えが思い浮かんできて多弁になる。",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "11"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "term_list",
+      "title": "思考の変化を見分ける",
+      "rows": [
+        [
+          "強迫観念",
+          "避けたい考えが何度も浮かぶ"
+        ],
+        [
+          "関係妄想",
+          "周囲の言動などを自分と結び付ける"
+        ],
+        [
+          "連合弛緩",
+          "考え同士のつながりが弱まる"
+        ],
+        [
+          "思考制止",
+          "考えが進みにくい"
+        ]
+      ],
+      "caption": "考えの内容・速さ・つながりを確認",
+      "after_segment": [
+        "09",
+        "10",
+        "11",
+        "12"
+      ]
     }
   ]
 }
