@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。実用新案権ユーに基づいて差止請求権を行使する場合には、実用新案技術評価書を提示して事前に相手方に警告する必要がある。",
+      "say": "正解はイ。実用新案権を行使するときは評価書を示して警告します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "実用新案は実体的な登録要件の審査を経ずに登録されるため、権利行使には実用新案技術評価書を示した警告が必要です。",
+      "say": "イの実用新案権は、特許と違い新規性などの実体審査を経ずに登録されます。差止めを請求する前に、登録された考案を評価した実用新案技術評価書を相手に示して警告します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。商標権による差止請求に事前警告が常に必要との法定要件はありません。",
+      "say": "アの商標権に基づく差止めには、事前警告は法律上の必須条件ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。特許権の差止請求に事前警告を必須とする一律の要件はありません。",
+      "say": "ウの特許権についても、差止めに先立つ警告を必ず行う制度ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "特許、商標の差止請求について同じ一律の前置義務はありません。",
+      "say": "どの権利の行使かを見て、評価書と警告がそろう必要があるかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,8 +170,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "商標権Ｍに基づいて差止請求権を行使する場合には，事前に相手方に警告する必要がある。",
-      "error_span": "商標権Ｍに基づいて差止請求権を行使する場合には，事前に相手方に警告する必要がある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -186,8 +186,8 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "特許権Ｐに基づいて差止請求権を行使する場合には，事前に相手方に警告する必要がある。",
-      "error_span": "特許権Ｐに基づいて差止請求権を行使する場合には，事前に相手方に警告する必要がある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -222,6 +222,24 @@
     {
       "claim": "実用新案は実体的な登録要件の審査を経ずに登録されるため、権利行使には実用新案技術評価書を示した警告が必要です。特許・商標の差止請求について同じ一律の前置義務はありません。",
       "source": "https://laws.e-gov.go.jp/law/334AC0000000123"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "差止請求をする前の警告",
+      "rows": [
+        [
+          "実用新案権",
+          "実用新案技術評価書を示して警告が必要"
+        ],
+        [
+          "商標権・特許権",
+          "事前警告は差止請求の必須要件ではない"
+        ]
+      ],
+      "caption": "実用新案は登録前に実体審査を行わない"
     }
   ]
 }

@@ -160,7 +160,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。出願することはできません。",
+      "say": "正解はイ。エムとエヌの2つの商標を1通で出願することはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "商標登録出願は一つの商標ごとに行います。エムとエヌが類似していても、一つの出願に二つの商標をまとめることはできません。",
+      "say": "イの空欄1は、同じ事務用椅子に使用する別々の商標についてです。1件の出願で扱う商標は1つなので、エムとエヌは別々に出します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -183,7 +183,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。一つの商標に複数の商品を指定する問29には適しますが、二つの商標を一出願にする問28には使えません。",
+      "say": "アは2つをまとめて出願できると答えてしまいます。まとめられるのは、1つの商標に対する商品などの指定です。",
       "transform_codes": [
         "format",
         "label",
@@ -196,7 +196,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。商標が類似していても一商標一出願の原則は変わらず、類似性を条件にまとめることはできません。",
+      "say": "ウの両商標が類似する場合でも、2つを1件で出願はできません。",
       "transform_codes": [
         "format",
         "label",
@@ -209,7 +209,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。出願後に指定商品を追加する補正は要旨の変更となるため、ができます、は問30に適しません。",
+      "say": "エの、ができます、は空欄1の、出願として、に続かず、2つの商標の扱いも示しません。",
       "transform_codes": [
         "format",
         "label",
@@ -222,7 +222,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。指定商品の追加を否定する表現で、問30の文脈に適します。問28、29の、出願として、には接続しません。",
+      "say": "オの、はできません、は商品の追加を問う空欄3に合う語で、空欄1の前の文にはつながりません。",
       "transform_codes": [
         "format",
         "label",
@@ -235,7 +235,7 @@
       "id": "reason-6",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カ。類似商品でも出願後に指定商品を追加して範囲を広げることはできず、この例外はありません。",
+      "say": "カの類似商品についての記述は商品の追加を扱っています。ここは出す商標の個数の話です。",
       "transform_codes": [
         "format",
         "label",
@@ -248,7 +248,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "複数の商品を指定できることとは区別します。",
+      "say": "同じ商品を指定していても、出願は商標ごとに分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -260,8 +260,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "出願することができます",
-      "error_span": "出願することができます",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -276,32 +276,32 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "両者が類似する場合に限り出願することができます",
-      "error_span": "両者が類似する場合に限り出願することができます",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "ができます",
-      "error_span": "ができます",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "はできません",
-      "error_span": "はできません",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "カ",
       "verdict": "incorrect",
       "judgement_span": "その出願に係る指定商品である事務用椅子に類似する商品についてであればできます",
-      "error_span": "その出願に係る指定商品である事務用椅子に類似する商品についてであればできます",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-6"
     }
   ],
@@ -336,6 +336,24 @@
     {
       "claim": "商標登録出願は一つの商標ごとに行います。ＭとＮが類似していても、一つの出願に二つの商標をまとめることはできません。複数の商品を指定できることとは区別します。",
       "source": "https://laws.e-gov.go.jp/law/334AC0000000127"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "空欄1・同じ商品に別の商標を使う",
+      "rows": [
+        [
+          "商標M",
+          "事務用椅子を指定して出願"
+        ],
+        [
+          "商標N",
+          "事務用椅子を指定して別に出願"
+        ]
+      ],
+      "caption": "商品が同じでも商標が2つなら出願は2件"
     }
   ]
 }

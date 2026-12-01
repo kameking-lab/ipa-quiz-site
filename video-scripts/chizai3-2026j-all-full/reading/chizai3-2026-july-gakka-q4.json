@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。意匠権は、登録査定を受けた後、第1年分の登録料を納付し設定登録がなされると発生する。",
+      "say": "正解はウ。登録料を納め、設定登録が済むと意匠権が発生します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "意匠権は設定登録によって発生する。",
+      "say": "ウの意匠権は、製品などのデザインを守る権利です。審査で登録査定を受けた後に最初の年の登録料を納め、意匠登録原簿に登録されると発生します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。意匠権の存続期間の原則は出願日から25年である。設定登録の日から25年とする起算点が誤っている。",
+      "say": "アの25年を数え始める日は設定登録の日ではありません。現行法では出願日です。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。意匠権は登録意匠だけでなく、これに類似する意匠にも効力が及ぶ。物品、形状等がともに類似する本肢を一律に対象外とはできない。",
+      "say": "イは物品も形状なども似ている場合を権利の範囲外としています。この場合は類似の意匠として効力が及び得ます。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "登録査定だけでは発生せず、第1年分の登録料を納付して設定登録されることが必要です。",
+      "say": "権利が生じる日は設定登録の日です。存続期間の起点は出願日です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,16 +170,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "意匠権の存続期間は,設定登録の日から25年で終了する。",
-      "error_span": "意匠権の存続期間は,設定登録の日から25年で終了する。",
-      "reason_mode": "detailed",
+      "error_span": "設定登録の日から",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "意匠権の効力は,実施製品に係る物品が登録意匠に係る物品と類似し,かつ実施製品の形状等が登録意匠に係る形状等と類似する場合には,及ばない。",
-      "error_span": "意匠権の効力は,実施製品に係る物品が登録意匠に係る物品と類似し,かつ実施製品の形状等が登録意匠に係る形状等と類似する場合には,及ばない。",
-      "reason_mode": "detailed",
+      "error_span": "及ばない",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -202,6 +202,28 @@
     {
       "claim": "意匠権は設定登録によって発生する。登録査定だけでは発生せず、第1年分の登録料を納付して設定登録されることが必要です。",
       "source": "https://laws.e-gov.go.jp/law/334AC0000000125"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "現行法の意匠権",
+      "rows": [
+        [
+          "発生",
+          "登録査定 → 1年分の登録料納付 → 設定登録"
+        ],
+        [
+          "期間",
+          "出願日から25年"
+        ],
+        [
+          "効力",
+          "登録意匠と、それに類似する意匠"
+        ]
+      ],
+      "caption": "発生の日と期間を数える起点を確認"
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。優先期間は、実用新案、意匠のいずれについても6カ月である。",
+      "say": "正解はア。実用新案の優先期間は12か月です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "パリ条約4条の優先期間は、特許、実用新案が12か月、意匠、商標が6か月です。",
+      "say": "アでは実用新案も意匠も6か月としています。パリ条約の期間は、実用新案は特許と同じ12か月、意匠は商標と同じ6か月です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。有効な優先権主張があれば、後の出願は、優先権の利益を受ける内容について最初の出願時に出願したのと同様の扱いを受ける。",
+      "say": "イの第2国への優先権主張を期間内に行えば、新規性などは第1国に出願した時点を基準に判断します。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。優先期間はパリ条約4条で定められている。同盟国が独自の事情によってその条約上の期間を短縮してよいという制度ではない。",
+      "say": "ウの優先期間は条約で決まっています。同盟国が都合に合わせて短くすることはできません。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "実用新案も6か月とした点が誤りです。",
+      "say": "最初に出願した日を基準にできるよう、権利の種類ごとに期限を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "choice_label": "ア",
       "verdict": "correct",
       "judgement_span": "優先期間は,実用新案,意匠のいずれについても6カ月である。",
-      "error_span": null,
+      "error_span": "実用新案,意匠のいずれについても6カ月",
       "reason_mode": "detailed",
       "covered_by": "reason"
     },
@@ -178,16 +178,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "パリ条約の同盟国にした最初の第1国出願に基づいて,優先期間内に他の同盟国にパリ条約上の優先権を主張して第2国出願をしたときには,当該第2国出願に係る発明の新規性などの登録要件は,第1国出願の時点で判断される。",
-      "error_span": "パリ条約の同盟国にした最初の第1国出願に基づいて,優先期間内に他の同盟国にパリ条約上の優先権を主張して第2国出願をしたときには,当該第2国出願に係る発明の新規性などの登録要件は,第1国出願の時点で判断される。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "パリ条約に規定された優先期間は,同盟国の事情により短縮することはできない。",
-      "error_span": "パリ条約に規定された優先期間は,同盟国の事情により短縮することはできない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -202,6 +202,24 @@
     {
       "claim": "パリ条約4条の優先期間は、特許・実用新案が12か月、意匠・商標が6か月です。実用新案も6か月とした点が誤りです。",
       "source": "https://www.jpo.go.jp/system/laws/gaikoku/paris/patent/chap1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "パリ条約の優先期間",
+      "rows": [
+        [
+          "特許・実用新案",
+          "12か月"
+        ],
+        [
+          "意匠・商標",
+          "6か月"
+        ]
+      ],
+      "caption": "第1国の出願を基礎に第2国で優先権を主張"
     }
   ]
 }

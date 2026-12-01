@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ワイ社が、模様エーを有する手帳と万年筆を組み合わせて販売している場合。",
+      "say": "正解はイ。同じ模様の手帳を万年筆と組み合わせて売る場合です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "意匠権では模様だけを商品から切り離して判断しません。模様を備える物品と全体の形態の同一、類似を検討します。",
+      "say": "イでは、ワイ社が模様エーを付けた手帳を売っています。万年筆とセットでも、意匠権の対象と同じ種類の手帳を販売している点は変わりません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ボールペンは手帳とは異なる物品であり、同じ模様だけで意匠権が及ぶとはいえません。",
+      "say": "アのボールペンは手帳と物品が異なります。同じ模様だからという理由だけで、手帳の意匠権は及びません。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。手帳の写真を比較広告に載せること自体は、その手帳の製造販売等の実施とは異なります。",
+      "say": "ウの比較広告への写真掲載は、その手帳を製造したり売ったりする行為とは異なります。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "登録意匠に係る手帳を販売する場合が最も直接的です。",
+      "say": "どんな物品に模様が付いていて、その物品をどう扱っているかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,8 +170,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "Ｙ社が，模様Ａを有するボールペンを製造している場合",
-      "error_span": "Ｙ社が，模様Ａを有するボールペンを製造している場合",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -186,8 +186,8 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "Ｙ社が，模様Ａを有する手帳の写真を自社製品との比較広告に掲載している場合",
-      "error_span": "Ｙ社が，模様Ａを有する手帳の写真を自社製品との比較広告に掲載している場合",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -222,6 +222,28 @@
     {
       "claim": "意匠権では模様だけを商品から切り離して判断しません。模様を備える物品と全体の形態の同一・類似を検討します。登録意匠に係る手帳を販売する場合が最も直接的です。",
       "source": "https://laws.e-gov.go.jp/law/334AC0000000125"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "手帳の意匠権を行使できる可能性",
+      "rows": [
+        [
+          "手帳のセット販売",
+          "対象の物品を販売している"
+        ],
+        [
+          "ボールペンの製造",
+          "同じ模様でも対象物品が異なる"
+        ],
+        [
+          "写真の掲載",
+          "手帳を製造・販売する行為とは異なる"
+        ]
+      ],
+      "caption": "模様だけを切り離さず、物品と行為を確認"
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。特許無効審判は、利害関係人でなければ請求することができない。",
+      "say": "正解はウ。特許無効審判を請求できるのは利害関係人です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "特許無効審判は原則として利害関係人が請求する。",
+      "say": "ウの無効審判は、既に登録された特許に無効理由があるとして取り消す判断を求めます。請求は特許により影響を受けるなど、利害関係がある人が行います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。特許権の差止請求等に先立って、常に警告をしなければならないという要件はない。実用新案権の行使時の制度と混同しない。",
+      "say": "アの事前警告は特許の権利行使の必須条件ではありません。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。特許法に商標の不使用取消審判と同じ制度はない。不実施が続けば当然に特許が取り消されるという扱いでもない。",
+      "say": "イの3年以上の不使用による取消しは商標の制度です。特許にはこの審判はありません。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "冒認や共同出願違反等には別の請求人の制限があり、いずれも誰でもよいとはされていない。",
+      "say": "登録された特許の効力を争う手続と、商標の不使用を理由とする手続を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,16 +170,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "特許権者は,警告しなければ,権利行使をすることはできない。",
-      "error_span": "特許権者は,警告しなければ,権利行使をすることはできない。",
-      "reason_mode": "detailed",
+      "error_span": "警告しなければ",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "特許権者が特許発明を継続して3年以上使用していない場合は,特許不使用取消審判を請求することができる。",
-      "error_span": "特許権者が特許発明を継続して3年以上使用していない場合は,特許不使用取消審判を請求することができる。",
-      "reason_mode": "detailed",
+      "error_span": "特許不使用取消審判",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -202,6 +202,24 @@
     {
       "claim": "特許無効審判は原則として利害関係人が請求する。冒認や共同出願違反等には別の請求人の制限があり、いずれも誰でもよいとはされていない。",
       "source": "https://laws.e-gov.go.jp/law/334AC0000000121"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "特許無効審判と商標の不使用取消し",
+      "rows": [
+        [
+          "特許無効審判",
+          "利害関係人が無効理由を主張して請求"
+        ],
+        [
+          "商標の不使用取消し",
+          "国内で3年以上の不使用が問題になる"
+        ]
+      ],
+      "caption": "特許権の行使に事前の警告は必須ではない"
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。日本で一番長い川は信濃川である。という文。",
+      "say": "正解はア。川の長さの順位を伝えるだけの文です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "著作権で保護されるのは思想又は感情を創作的に表現したものです。単なる事実の伝達と創作的表現を区別します。",
+      "say": "アの信濃川が最も長いという一文は、事実を述べています。この文には保護される創作的な表現がありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。即興演奏でも創作的な音楽表現があれば著作物となり、楽譜への固定は必須ではありません。",
+      "say": "イの即興演奏でも、自分で創作した音楽は著作物になります。録音したかどうかで決まりません。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。日本国民の創作した小説は、居住地や公表地が外国であっても保護対象です。",
+      "say": "ウの日本国民の小説は、イタリアで創作して公表したことだけで日本の著作権法の保護から外れません。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "また、日本国民の著作物は海外で作られ公表されても保護対象です。",
+      "say": "事実を述べただけか、何かを自分の工夫で表現したかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,16 +178,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "即興で演奏した楽曲",
-      "error_span": "即興で演奏した楽曲",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "イタリアに居住する日本国民が創作し，イタリアで公表された小説",
-      "error_span": "イタリアに居住する日本国民が創作し，イタリアで公表された小説",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -202,6 +202,28 @@
     {
       "claim": "著作権で保護されるのは思想又は感情を創作的に表現したものです。単なる事実の伝達と創作的表現を区別します。また、日本国民の著作物は海外で作られ公表されても保護対象です。",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "著作物として保護されるか",
+      "rows": [
+        [
+          "信濃川の順位を述べる文",
+          "事実の伝達だけ"
+        ],
+        [
+          "即興の楽曲",
+          "創作した音楽は著作物になり得る"
+        ],
+        [
+          "外国で公表した日本国民の小説",
+          "日本の著作権法の保護対象"
+        ]
+      ],
+      "caption": "表現の創作性と保護を受ける著作物の範囲を確認"
     }
   ]
 }

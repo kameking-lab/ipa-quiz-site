@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。他人の著作物に依拠して、実質的に類似の範囲にある著作物を作成して、無断で利用すると著作権侵害となる。",
+      "say": "正解はウ。他人の創作的な表現に頼って実質的に似た作品を作り、無断で使うと侵害になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "他人の著作物に依拠し、保護される表現に実質的な類似性があるものを無断利用することは、著作権侵害の判断の対象になる。",
+      "say": "ウでは元の作品を参考にしたかと、守られる表現が実質的に似ているかを見ます。偶然似た場合や、考え方だけが同じ場合とは判断が変わります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。著作権侵害については、要件を満たせば不当利得返還請求も考えられる。損害賠償請求だけに救済が限定されるわけではない。",
+      "say": "アの侵害で得た利益は、要件を満たせば損害賠償とは別に不当利得の返還を求める方法があります。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。著作権は創作によって発生し、享有のために登録などの方式を履行する必要はない。",
+      "say": "イの著作権は作者が作品を作ったときに発生します。発生に登録は要りません。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "判断の基準は、著作権の要件です。",
+      "say": "似ている点が守られる表現かと、元の作品に依拠したかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,16 +170,16 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "著作権の侵害行為で被った損害について,損害賠償の請求をすることができるが,不当利得返還請求はできない。",
-      "error_span": "著作権の侵害行為で被った損害について,損害賠償の請求をすることができるが,不当利得返還請求はできない。",
-      "reason_mode": "detailed",
+      "error_span": "不当利得返還請求はできない",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "著作者は,著作物を創作したときに,その著作権を登録しなければならない。",
-      "error_span": "著作者は,著作物を創作したときに,その著作権を登録しなければならない。",
-      "reason_mode": "detailed",
+      "error_span": "登録しなければならない",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -202,6 +202,28 @@
     {
       "claim": "他人の著作物に依拠し、保護される表現に実質的な類似性があるものを無断利用することは、著作権侵害の判断の対象になる。",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "著作権侵害を判断する要素",
+      "rows": [
+        [
+          "依拠",
+          "他人の著作物に基づいて作った"
+        ],
+        [
+          "実質的な類似",
+          "創作的な表現が似ている"
+        ],
+        [
+          "利用",
+          "許諾がなく、権利制限の例外にも当たらない"
+        ]
+      ],
+      "caption": "著作権は登録せずに発生"
     }
   ]
 }

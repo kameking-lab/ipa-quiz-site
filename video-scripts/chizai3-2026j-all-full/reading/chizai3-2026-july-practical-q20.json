@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。甲は乙に対して、品種エーに係る育成者権に基づいて、品種エーの生産販売の差止めを請求することができない。",
+      "say": "正解はイ。甲は乙の設問の生産販売を、育成者権で差し止められません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "種苗法21条1項2号は、登録品種の育成方法について特許権を有する者が、その特許方法で種苗を生産、譲渡する等の行為に育成者権が及ばないと定めています。",
+      "say": "イでは乙が自分の特許となった育成方法で品種エーを生産し、販売しています。種苗法には、この場合の生産や販売に甲の育成者権が及ばないという調整があります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。販売開始と品種登録出願の前後だけではなく、特許方法を利用する者への効力制限が適用されます。",
+      "say": "アは生産販売を始めた日が品種登録出願より後なら差し止められるとします。その順だけで決まらず、乙の特許方法による生産などかを見ます。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。種苗法21条に、特許方法による生産等について育成者権を制限する調整規定があります。",
+      "say": "ウの調整規定がないという記述は違います。種苗法に定めがあります。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "二つの権利の調整規定を適用します。",
+      "say": "品種の権利と、その育成方法の特許が重なるときは、法律の調整を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,8 +170,8 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "乙による品種Ａの生産販売の開始が，甲の品種登録出願の日より後であれば，甲は乙に対して，品種Ａに係る育成者権に基づく権利を行使することができる。",
-      "error_span": "乙による品種Ａの生産販売の開始が，甲の品種登録出願の日より後であれば，甲は乙に対して，品種Ａに係る育成者権に基づく権利を行使することができる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -186,8 +186,8 @@
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "品種Ａに係る特許権と育成者権の両権利について，調整規定は設けられていない。",
-      "error_span": "品種Ａに係る特許権と育成者権の両権利について，調整規定は設けられていない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -207,6 +207,28 @@
     {
       "claim": "種苗法21条1項2号は、登録品種の育成方法について特許権を有する者が、その特許方法で種苗を生産・譲渡する等の行為に育成者権が及ばないと定めています。二つの権利の調整規定を適用します。",
       "source": "https://laws.e-gov.go.jp/law/410AC0000000083"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "育成者権と育成方法の特許",
+      "rows": [
+        [
+          "甲",
+          "品種Aの育成者権を持つ"
+        ],
+        [
+          "乙",
+          "自らが特許を持つ方法で品種Aを生産・販売"
+        ],
+        [
+          "種苗法の調整",
+          "設問の生産・販売に甲の育成者権は及ばない"
+        ]
+      ],
+      "caption": "種苗法第21条第1項第2号"
     }
   ]
 }

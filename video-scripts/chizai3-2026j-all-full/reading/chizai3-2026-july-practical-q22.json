@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エックス社。",
+      "say": "正解はア。映画ビーの著作権者は製作したエックス社です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "映画全体の形成に創作的に寄与する監督等が著作者になりますが、製作参加を映画製作者に約束している場合の著作権は製作者に帰属します。",
+      "say": "アのエックス社は映画の製作を担い、映画全体の創作に関わる監督の乙は同社に製作参加を約束しました。このとき映画の著作権は映画製作者のエックス社に帰属します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。原作者と脚本家はそれぞれの原著作物の権利を持ちますが、それだけで映画ビーの著作権者にはなりません。",
+      "say": "イの甲と丙は原作小説と脚本をそれぞれ担当しました。それだけで完成した映画の著作権者にはなりません。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。乙は監督として著作者になり得ますが、本件の映画の著作権は製作者に帰属します。",
+      "say": "ウの監督の乙は映画の著作者になり得ますが、この設問で映画の著作権を持つのは製作者です。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "著作者と著作権者を分けて判断します。",
+      "say": "映画を創作した著作者と、映画の著作権が帰属する人を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,16 +178,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "甲と丙",
-      "error_span": "甲と丙",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "乙",
-      "error_span": "乙",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -217,6 +217,28 @@
     {
       "claim": "映画全体の形成に創作的に寄与する監督等が著作者になりますが、製作参加を映画製作者に約束している場合の著作権は製作者に帰属します。著作者と著作権者を分けて判断します。",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "映画Bの創作と著作権の帰属",
+      "rows": [
+        [
+          "原作者・脚本家",
+          "小説や脚本を担当"
+        ],
+        [
+          "監督の乙",
+          "映画全体の創作に寄与。X社に製作参加を約束"
+        ],
+        [
+          "X社",
+          "映画の製作者として映画Bの著作権が帰属"
+        ]
+      ],
+      "caption": "設問は著作者ではなく著作権者を問う"
     }
   ]
 }

@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。未成年者が自己の創作した著作物についてライセンス契約を締結するには、法定代理人の同意が必要であり、同意なくしてなされた契約は無効である。",
+      "say": "正解はウ。同意を欠く契約は、原則として取り消せます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "法定代理人の同意を要する未成年者の法律行為は、同意がなければ原則として取り消すことができる。",
+      "say": "ウは未成年者が法定代理人の同意なしで契約した場合です。同意が必要だったとき、契約が最初から当然に無効になるのではなく、取り消すことができます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。錯誤による意思表示は民法95条の要件の下で取り消すことができる。取り消されるまでは効力があり、取消権を行使せず契約上の請求をする選択もできる。",
+      "say": "アの重要な錯誤は、要件を満たせば取り消せます。取り消さず契約に基づいて対価を求めることもできます。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。公序良俗に反する法律行為は民法90条により無効である。当事者が双方とも納得しただけでは、契約の履行を強制できるようにはならない。",
+      "say": "イの社会の基本的な秩序や道徳に反する契約は無効です。当事者が同意しても強制できません。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "初めから当然に無効だとした点が誤りです。",
+      "say": "取消しができる契約と、法律上はじめから効力がない契約を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,23 +170,23 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "特許権を有する者が特許権譲渡契約を締結した際に錯誤に陥っていた場合,当該契約を取り消すことができるほか,取消しを主張しないで譲渡対価を請求することもできる。",
-      "error_span": "特許権を有する者が特許権譲渡契約を締結した際に錯誤に陥っていた場合,当該契約を取り消すことができるほか,取消しを主張しないで譲渡対価を請求することもできる。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "共同開発契約の内容が公序良俗に反する場合,契約当事者双方が契約内容を受容したとしても,契約内容の履行を強制することはできない。",
-      "error_span": "共同開発契約の内容が公序良俗に反する場合,契約当事者双方が契約内容を受容したとしても,契約内容の履行を強制することはできない。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
       "judgement_span": "未成年者が自己の創作した著作物についてライセンス契約を締結するには,法定代理人の同意が必要であり,同意なくしてなされた契約は無効である。",
-      "error_span": null,
+      "error_span": "契約は無効である",
       "reason_mode": "detailed",
       "covered_by": "reason"
     }
@@ -202,6 +202,28 @@
     {
       "claim": "法定代理人の同意を要する未成年者の法律行為は、同意がなければ原則として取り消すことができる。初めから当然に無効だとした点が誤りです。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "契約が効力を失う場合",
+      "rows": [
+        [
+          "同意を欠く未成年者の契約",
+          "原則、取り消せる"
+        ],
+        [
+          "重要な錯誤",
+          "要件を満たせば取り消せる"
+        ],
+        [
+          "公序良俗違反",
+          "無効"
+        ]
+      ],
+      "caption": "取消しが可能なことと無効は区別"
     }
   ]
 }

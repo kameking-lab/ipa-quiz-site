@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。二次的著作物の著作権を譲渡する場合、原著作物の著作権も同時に譲渡しなければならない。",
+      "say": "正解はア。二次的著作物だけの著作権を譲れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "二次的著作物の著作権と原著作物の著作権は別の権利です。",
+      "say": "アは二次的著作物の権利を譲るとき、元の作品の権利も必ず譲るとします。たとえば翻訳文と原作の著作権は別々です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。翻訳、編曲、変形、脚色、映画化等の翻案により創作した著作物が二次的著作物である。",
+      "say": "イの翻訳や編曲、映画化などで独自の創作が加われば、二次的著作物になります。",
       "transform_codes": [
         "format",
         "label",
@@ -145,7 +145,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。二次的著作物の利用には、その著作権者だけでなく、著作権法28条により権利を持つ原著作物の著作者側の許諾も必要となる。",
+      "say": "ウの二次的著作物を利用するときは、原則としてその著作権者と原作の著作権者の両方から許諾を得ます。",
       "transform_codes": [
         "format",
         "label",
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "前者を譲渡するとき、後者の譲渡まで常に必要になるわけではない。",
+      "say": "権利が別々にあることと、作品の利用に両方の許諾が必要になることを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "choice_label": "ア",
       "verdict": "correct",
       "judgement_span": "二次的著作物の著作権を譲渡する場合,原著作物の著作権も同時に譲渡しなければならない。",
-      "error_span": null,
+      "error_span": "原著作物の著作権も同時に譲渡しなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason"
     },
@@ -178,16 +178,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "二次的著作物とは,著作物を翻訳し,編曲し,若しくは変形し,又は脚色し,映画化し,その他翻案することにより創作した著作物をいう。",
-      "error_span": "二次的著作物とは,著作物を翻訳し,編曲し,若しくは変形し,又は脚色し,映画化し,その他翻案することにより創作した著作物をいう。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "二次的著作物を利用する際は,二次的著作物の著作権者だけでなく,原著作物の著作権者の許諾も得る必要がある。",
-      "error_span": "二次的著作物を利用する際は,二次的著作物の著作権者だけでなく,原著作物の著作権者の許諾も得る必要がある。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     }
   ],
@@ -202,6 +202,24 @@
     {
       "claim": "二次的著作物の著作権と原著作物の著作権は別の権利です。前者を譲渡するとき、後者の譲渡まで常に必要になるわけではない。",
       "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "原作と二次的著作物の権利",
+      "rows": [
+        [
+          "譲渡",
+          "二次的著作物の著作権だけを譲渡できる"
+        ],
+        [
+          "利用",
+          "両方の著作権者の許諾が原則必要"
+        ]
+      ],
+      "caption": "翻訳・編曲・映画化などで二次的著作物が生まれる"
     }
   ]
 }
