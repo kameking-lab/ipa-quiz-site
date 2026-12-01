@@ -45,7 +45,7 @@ export const DB_QUESTIONS_2023_AUTUMN_PM1: Question[] = [
       "IPA公式解答例 問1（公式PDF 1ページ）",
       "IPA公式解答例 問1（公式PDF 2ページ）"
     ],
-    "explanation": "候補キーの組合せと部分関数従属性を確認し、社員・組織・所属・役職を分離する。階層化や分納の追加要件では、再帰的な関連、多重度、発注残と入荷実績の保持を対応付ける。解答の関連線とキー表記は公式解答図で照合する。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_ans.pdf)",
+    "explanation": "**設問1　どの値で行を見分けるか**\n同じ社員が複数の組織に所属するので、社員番号だけでは所属の行を見分けられません。社員コードと所属組織コード、または社員コードと所属組織名の組が候補キーです。各欄に値は1つなので第1正規形です。ただし氏名は所属先に関係なく社員コードだけで決まります。上位組織も組織だけで決まるため、社員・組織・所属・役職に分けます。\n\n**設問2・3　分類の階層と分納**\n案件、見積り、発注は別々の段階です。発注するロット数は採用した見積回答の明細に結び付けます。分類に上位分類を記録するには、同じ品目分類表を指す上位分類コードを持たせます。分納とは、発注した品を何回かに分けて受け取ることです。発注明細1件に入荷明細が複数対応します。残りのロット数は発注側に、その回に届いた数は入荷側に記録します。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2023年秋期 データベーススペシャリスト 午後I",
@@ -98,7 +98,7 @@ export const DB_QUESTIONS_2023_AUTUMN_PM1: Question[] = [
       "IPA公式解答例 問2（公式PDF 3ページ）",
       "IPA公式解答例 問2（公式PDF 4ページ）"
     ],
-    "explanation": "現行業務の予約経路と割引券の関係を整理してから、新しいポイント管理をモデルへ加える。SQLは対象会員、割引券の区分と状態を条件へ反映し、ポイント利用は残数があるものを有効期限の近い順に充当する。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_ans.pdf)",
+    "explanation": "**設問1・2　予約と割引券の条件を絞る**\n予約番号は、1回の予約を区別します。同じホテルでも客室の種類や部屋番号で対象が違います。会員が自社サイトで取った宿泊予約を探すときは、宿泊であること、会員番号、予約経路を条件にします。使える割引券を探す際は、その会員の未利用の宿泊割引券だけを選びます。施設向けの券や使用済みの券も混ぜないよう、種類と状態の両方を条件にします。\n\n**設問3　ポイントが増減した記録と、使える残りを分ける**\nポイントの履歴は、いつ、何ポイント増減したかを記録します。残りは期限ごとに管理すれば、何ポイントがいつ消えるか分かります。支払いに使う際は、残りが0より多いものの中から、期限の近い順に使います。遠い期限の分を先に消費して、近い期限の分を失うことを防げます。\n\n[公式問題](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_qs.pdf) / [公式解答例](https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_ans.pdf)",
     "sourcePdfUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_qs.pdf",
     "sourceAnswerUrl": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_pm1_ans.pdf",
     "sourceAttribution": "出典：IPA（独立行政法人情報処理推進機構）2023年秋期 データベーススペシャリスト 午後I",
