@@ -1,0 +1,214 @@
+{
+  "question_id": "pm-2025a-am2-q4",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロジェクトマネジメントにおいて,スコープクリープが発生する原因となり得る事例はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "スコープの大幅な拡大が必要となったので、変更要求の承認を得た。"
+      },
+      {
+        "label_official": "イ",
+        "text": "設計中の機能を拡充するための軽微な変更要求と判断したので、コストや工数を見積もることなく、設計作業を推進した。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プロジェクト初期に定義した成果物及び作業を変更する必要はないが、作業工数の見積りが過小であった。"
+      },
+      {
+        "label_official": "エ",
+        "text": "変更要求によるスコープの拡大を変更管理委員会に諮ったが、承認されなかった。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "プロジェクトマネジメントにおいて、スコープクリープが発生する原因となり得る事例はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。プロジェクトのスコープ。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロジェクトマネジメントにおいて、スコープクリープが発生する原因となり得る事例はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。スコープの大幅な拡大が必要となったので、変更要求の承認を得た。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。設計中の機能を拡充するための軽微な変更要求と判断したので、コストや工数を見積もることなく、設計作業を推進した。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。プロジェクト初期に定義した成果物及び作業を変更する必要はないが、作業工数の見積りが過小であった。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。変更要求によるスコープの拡大を変更管理委員会に諮ったが、承認されなかった。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロジェクトマネジメントにおいて、スコープクリープが発生する原因となり得る事例はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。設計中の機能を拡充するための軽微な変更要求と判断したので、コストや工数を見積もることなく、設計作業を推進したです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "スコープクリープとは、正式な変更管理プロセスを経ずに、プロジェクトの範囲が少しずつ、または暗黙のうちに拡大していく現象を指します。選択肢イのように、軽微な変更と判断してコストや工数の見積もりなしに作業を進めることは、スコープの意図しない拡大を招き、スコープクリープの典型的な原因となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、大幅な拡大であっても、必要な影響を評価し変更要求の承認を受けて扱えば、統制された変更です。スコープクリープは拡大の大きさだけではなく、適切な管理を経ずに範囲が広がる点が問題です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、成果物や作業の範囲が変わらず、最初の工数見積りが小さ過ぎたのであれば、問題は見積り精度です。作業量が予想を超えたことだけで、スコープが無統制に拡大したとはいえません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、変更管理委員会が拡大を承認していないので、その要求を実施しなければ範囲は広がりません。承認を得ずに作業へ取り込むという事実がなく、管理されない拡大の例とはいえません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "スコープクリープとは、正式な変更管理プロセスを経ずに、プロジェクトの範囲が少しずつ、または暗黙のうちに拡大していく現象を指します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "スコープの大幅な拡大が必要となったので、変更要求の承認を得た。",
+      "error_span": "スコープの大幅な拡大が必要となったので、変更要求の承認を得た。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "設計中の機能を拡充するための軽微な変更要求と判断したので、コストや工数を見積もることなく、設計作業を推進した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "プロジェクト初期に定義した成果物及び作業を変更する必要はないが、作業工数の見積りが過小であった。",
+      "error_span": "プロジェクト初期に定義した成果物及び作業を変更する必要はないが、作業工数の見積りが過小であった。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "変更要求によるスコープの拡大を変更管理委員会に諮ったが、承認されなかった。",
+      "error_span": "変更要求によるスコープの拡大を変更管理委員会に諮ったが、承認されなかった。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "question_id": "pm-2025a-am2-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_pm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "バグトラッキングシステムの説明として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ソースコードを画面に表示しながら、プログラムの実行及び中断,変数の値の表示などの、バグの発見を支援する機能を提供する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "テストケース及びテストプログラムの開発を支援して、バグの発見を容易にする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "バグの数とソースプログラムの諸元から,品質管理のためのメトリクスを算定する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "発見されたバグの内容、バグが発生したソフトウェアのバージョンなどを記録し,その修正計画や修正履歴を管理する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "バグトラッキングシステムの説明として、最も適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。バグトラッキングシステム。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バグトラッキングシステムの説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ソースコードを画面に表示しながら、プログラムの実行及び中断、変数の値の表示などの、バグの発見を支援する機能を提供する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。テストケース及びテストプログラムの開発を支援して、バグの発見を容易にする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。バグの数とソースプログラムの諸元から、品質管理のためのメトリクスを算定する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。発見されたバグの内容、バグが発生したソフトウェアのバージョンなどを記録し、その修正計画や修正履歴を管理する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バグトラッキングシステムの説明として、最も適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。発見されたバグの内容、バグが発生したソフトウェアのバージョンなどを記録し、その修正計画や修正履歴を管理するという選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "正解はエです。バグトラッキングシステムは、発見された不具合の内容、再現手順、対象バージョン、担当者、状態、修正履歴などを記録し、解決まで追跡します。報告の重複や修正漏れを防ぎ、対応状況を共有するための仕組みです。アはデバッガ、イはテスト開発支援、ウは品質指標の算定機能の説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、処理を止めたり変数の値を調べたりする機能はデバッガのものです。バグトラッキングでは、発見した不具合への対応を記録します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、テストケースやテスト用のプログラムを作る支援は、テストの準備やバグの検出に使います。対応の担当者や修正状況を追う機能とは役割が異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、バグ件数やプログラムの規模を基に品質指標を集計する機能です。個別のバグについて、報告から修正の完了までを追跡する説明とは異なります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "不具合を実行中に発見する道具と、発見後の対応を管理する仕組みを区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ソースコードを画面に表示しながら、プログラムの実行及び中断,変数の値の表示などの、バグの発見を支援する機能を提供する。",
+      "error_span": "ソースコードを画面に表示しながら、プログラムの実行及び中断,変数の値の表示などの、バグの発見を支援する機能を提供する。",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "テストケース及びテストプログラムの開発を支援して、バグの発見を容易にする。",
+      "error_span": "テストケース及びテストプログラムの開発を支援して、バグの発見を容易にする。",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "バグの数とソースプログラムの諸元から,品質管理のためのメトリクスを算定する。",
+      "error_span": "バグの数とソースプログラムの諸元から,品質管理のためのメトリクスを算定する。",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "発見されたバグの内容、バグが発生したソフトウェアのバージョンなどを記録し,その修正計画や修正履歴を管理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    }
+  ]
+}
