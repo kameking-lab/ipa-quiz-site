@@ -1,0 +1,304 @@
+{
+  "question_id": "hoshasen-1-2025-hourei-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R07_1_hourei.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R07_1seitou.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "廃棄の基準第19条第1項第13号ニにおいて、陽電子断層撮影用放射性同位元素等を、他の物が混入・付着しないよう封及び表示をし、原子数が1を下回ることが確実な期間を超えて管理区域内で保管廃棄する。原子力規制委員会が定めるこの期間はどれか。\n",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "封をした日から起算して7日間とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "封をした日の翌日から起算して7日間とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "封をした日から起算して10日間とする。"
+      },
+      {
+        "label_official": "4",
+        "text": "封をした日の翌日から起算して10日間とする。"
+      },
+      {
+        "label_official": "5",
+        "text": "封をした日から起算して30日間とする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "管理区域について、当てはまるものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問225。管理区域。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "廃棄の基準第19条第1項第13号ニにおいて、陽電子断層撮影用放射性同位元素等を、他の物が混入、付着しないよう封及び表示をし、原子数が1を下回ることが確実な期間を超えて管理区域内で保管廃棄する。原子力規制委員会が定めるこの期間はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。封をした日から起算して7日間とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。封をした日の翌日から起算して7日間とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。封をした日から起算して10日間とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。封をした日の翌日から起算して10日間とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。封をした日から起算して30日間とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "管理区域について、当てはまるものはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、封をした日から起算して7日間とするです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「封をした日から起算して7日間とする」という内容でした。法令所定の期間は封をした日から起算して7日間です。その期間を超えて所定の保管廃棄をする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「封をした日の翌日から起算して7日間とする」という内容でした。翌日起算ではなく封をした日が起算日。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「封をした日から起算して10日間とする」という内容でした。所定期間は10日でなく7日。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「封をした日の翌日から起算して10日間とする」という内容でした。起算日も期間も異なる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「封をした日から起算して30日間とする」という内容でした。所定期間は30日でなく7日。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "封をした日から起算して7日間とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "封をした日の翌日から起算して7日間とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "封をした日から起算して10日間とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "封をした日の翌日から起算して10日間とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "封をした日から起算して30日間とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "管理区域",
+      "rows": [
+        [
+          "封をした日から起算して7日間とする",
+          "法令所定の期間は封をした日から起算して7日間である"
+        ],
+        [
+          "封をした日の翌日から起算して7日間とする",
+          "翌日起算ではなく封をした日が起算日"
+        ],
+        [
+          "封をした日から起算して10日間とする",
+          "所定期間は10日でなく7日"
+        ],
+        [
+          "封をした日の翌日から起算して10日間とする",
+          "起算日も期間も異なる"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,273 @@
+{
+  "question_id": "hoshasen-1-2025-hourei-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R07_1_hourei.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R07_1seitou.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "許可使用者が行う使用施設等の変更で、許可を受けなければならない場合の組合せはどれか。\nA 数量が3テラベクレルを超えない密封された放射性同位元素を地下検層のため事業所外で一時的に使用場所を変更して使用する場合\nB 容量20立方メートルの鉄筋コンクリート製排水浄化槽を同容量のステンレス製に変更する場合\nC 放射線発生装置3台のうち1台の使用の目的を変更する場合\nD 事業所内の独立した2つの廃棄施設のうち一方のみを廃止する場合",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "AとB"
+      },
+      {
+        "label_official": "2",
+        "text": "AとC"
+      },
+      {
+        "label_official": "3",
+        "text": "BとC"
+      },
+      {
+        "label_official": "4",
+        "text": "BとD"
+      },
+      {
+        "label_official": "5",
+        "text": "CとD"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "許可使用者が行う使用施設等の変更で、許可を受けなければならない場合の組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問217。許可使用者が行う使用施設等の変更。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "許可使用者が行う使用施設等の変更で、許可を受けなければならない場合の組合せはどれか。エー 数量が3テラベクレルを超えない密封された放射性同位元素を地下検層のため事業所外で一時的に使用場所を変更して使用する場合。ビー 容量20立方メートルの鉄筋コンクリート製排水浄化槽を同容量のステンレス製に変更する場合。シー 放射線発生装置3台のうち1台の使用の目的を変更する場合。ディー 事業所内の独立した2つの廃棄施設のうち一方のみを廃止する場合。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーとシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーとディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーとディー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "許可使用者が行う使用施設等の変更で、許可を受けなければならない場合の組合せはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、ビーとシーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーとシー」という内容でした。エー、所定条件を満たす地下検層の一時使用は変更許可でなく一時的変更届による。 ビー、同容量でも構造、材料の変更は変更許可の対象。 シー、装置の使用目的の変更は変更許可の対象。 ディー、独立した施設の一部廃止は所定の軽微変更として扱う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーとビー」という内容でした。誤った組合せ。エー、所定条件を満たす地下検層の一時使用は変更許可でなく一時的変更届による。 ビー、同容量でも構造、材料の変更は変更許可の対象。 正しいシーが不足する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エーとシー」という内容でした。誤った組合せ。エー、所定条件を満たす地下検層の一時使用は変更許可でなく一時的変更届による。 シー、装置の使用目的の変更は変更許可の対象。 正しいビーが不足する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビーとディー」という内容でした。誤った組合せ。ビー、同容量でも構造、材料の変更は変更許可の対象。 ディー、独立した施設の一部廃止は所定の軽微変更として扱う。 正しいシーが不足する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「シーとディー」という内容でした。誤った組合せ。シー、装置の使用目的の変更は変更許可の対象。 ディー、独立した施設の一部廃止は所定の軽微変更として扱う。 正しいビーが不足する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "BとC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "AとB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "AとC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "BとD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "CとD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ]
+}

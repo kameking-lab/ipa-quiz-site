@@ -1,0 +1,273 @@
+{
+  "question_id": "hoshasen-1-2025-hourei-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R07_1_hourei.pdf",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R07_1seitou.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "許可使用者が備えるべき帳簿に記載しなければならない事項の細目として、放射性同位元素等規制法上定められているものの組合せは、次のうちどれか。\nA 受入れ又は払出しに係る放射性同位元素等の種類及び数量\nB 使用（詰替えを除く。）に係る放射性同位元素の種類及び数量\nC 保管を委託した放射性同位元素の種類及び数量\nD 廃棄を委託した放射性同位元素又は放射性同位元素によって汚染された物の種類及び数量",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ABDのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "ABのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "ACのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "CDのみ"
+      },
+      {
+        "label_official": "5",
+        "text": "BCDのみ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "放射性同位元素等規制法の許可使用者について、当てはまる組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問229。許可使用者。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "許可使用者が備えるべき帳簿に記載しなければならない事項の細目として、放射性同位元素等規制法上定められているものの組合せは、次のうちどれか。エー 受入れ又は払出しに係る放射性同位元素等の種類及び数量。ビー 使用、詰替えを除く。に係る放射性同位元素の種類及び数量。シー 保管を委託した放射性同位元素の種類及び数量。ディー 廃棄を委託した放射性同位元素又は放射性同位元素によって汚染された物の種類及び数量。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー、ビー、ディーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー、ビーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー、シーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シー、ディーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ビー、シー、ディーのみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放射性同位元素等規制法の許可使用者について、当てはまる組合せはどれですか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、エー、ビーのみです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エー、ビーのみ」という内容でした。エー、受入れ、払出しの種類及び数量は記録事項。 ビー、使用した核種と数量は記録事項。 シー、保管委託の当該細目は届出販売業者、賃貸業者に係る規定との混同。 ディー、許可使用者については廃棄の種類、数量等を記録するが、提示する廃棄委託の細目は販売、賃貸業者に係る規定と混同している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー、ビー、ディーのみ」という内容でした。誤った組合せ。エー、受入れ、払出しの種類及び数量は記録事項。 ビー、使用した核種と数量は記録事項。 ディー、許可使用者については廃棄の種類、数量等を記録するが、提示する廃棄委託の細目は販売、賃貸業者に係る規定と混同している。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エー、シーのみ」という内容でした。誤った組合せ。エー、受入れ、払出しの種類及び数量は記録事項。 シー、保管委託の当該細目は届出販売業者、賃貸業者に係る規定との混同。 正しいビーが不足する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シー、ディーのみ」という内容でした。誤った組合せ。シー、保管委託の当該細目は届出販売業者、賃貸業者に係る規定との混同。 ディー、許可使用者については廃棄の種類、数量等を記録するが、提示する廃棄委託の細目は販売、賃貸業者に係る規定と混同している。 正しいエー、ビーが不足する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「ビー、シー、ディーのみ」という内容でした。誤った組合せ。ビー、使用した核種と数量は記録事項。 シー、保管委託の当該細目は届出販売業者、賃貸業者に係る規定との混同。 ディー、許可使用者については廃棄の種類、数量等を記録するが、提示する廃棄委託の細目は販売、賃貸業者に係る規定と混同している。 正しいエーが不足する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ABのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ABDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ACのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "CDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "BCDのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ]
+}
