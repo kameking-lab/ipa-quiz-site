@@ -1,0 +1,289 @@
+{
+  "question_id": "rinsho-kensagishi-2025-annual-pm-q89",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "有効期間が最も短いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "赤血球液"
+      },
+      {
+        "label_official": "2",
+        "text": "血小板濃厚液"
+      },
+      {
+        "label_official": "3",
+        "text": "新鮮凍結血漿"
+      },
+      {
+        "label_official": "4",
+        "text": "アルブミン製剤"
+      },
+      {
+        "label_official": "5",
+        "text": "グロブリン製剤"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "有効期間が最も短いのはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q89.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問89。有効期間が最も短いの。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q89.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "有効期間が最も短いのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q89.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。赤血球液。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q89.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。血小板濃厚液。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q89.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。新鮮凍結血漿。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q89.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アルブミン製剤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q89.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。グロブリン製剤。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q89.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "有効期間が最も短いのはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q89.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。血小板濃厚液です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q89.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、血小板濃厚液という内容でした。正しい選択肢です。血小板濃厚液は有効期間が数日程度の製剤です。製剤改訂による日数の違いがあっても、本問の比較では最も短いものです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q89.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、赤血球液という内容でした。赤血球液の有効期間は血小板製剤より長く、提示された製剤の中で最も短いものとしては選びません。血小板とは保存条件も異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q89.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、新鮮凍結血漿という内容でした。新鮮凍結血漿は凍結して保存する製剤で、未解凍時の有効期間は血小板製剤より長いものです。解凍後の使用条件とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q89.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、アルブミン製剤という内容でした。アルブミン製剤は血漿分画製剤で、未開封時の有効期間は血小板濃厚液のような数日単位のものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q89.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、グロブリン製剤という内容でした。グロブリン製剤も血漿分画製剤で、血小板濃厚液より長い有効期間があります。開封や調製後の取扱い条件とは区別します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q89.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "製剤改訂による日数の違いがあっても、本問の比較では最も短いものです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "赤血球液",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q89.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "血小板濃厚液",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q89.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "新鮮凍結血漿",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q89.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アルブミン製剤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q89.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "グロブリン製剤",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q89.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q89.10",
+        "q89.11",
+        "q89.12",
+        "q89.13"
+      ],
+      "kind": "compare",
+      "title": "有効期間が最も短いの",
+      "rows": [
+        [
+          "2番",
+          "正しい選択肢です"
+        ],
+        [
+          "1番",
+          "赤血球液の有効期間は血小板製剤より長く、提示された製剤の中で最も短いものとしては選びません"
+        ],
+        [
+          "3番",
+          "新鮮凍結血漿は凍結して保存する製剤で、未解凍時の有効期間は血小板製剤より長いものです"
+        ],
+        [
+          "4番",
+          "アルブミン製剤は血漿分画製剤で、未開封時の有効期間は血小板濃厚液のような数日単位のものではありません"
+        ]
+      ],
+      "active": {
+        "q89.10": 0,
+        "q89.11": 1,
+        "q89.12": 2,
+        "q89.13": 3
+      }
+    }
+  ]
+}

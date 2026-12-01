@@ -1,0 +1,325 @@
+{
+  "question_id": "rinsho-kensagishi-2025-annual-pm-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "上腹部の単純CT 画像（第12 胸椎の高さの横断面）とその模式図（別冊No. 10）を\n別に示す。\n　矢印で示す臓器はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "胃"
+      },
+      {
+        "label_official": "2",
+        "text": "肝　臓"
+      },
+      {
+        "label_official": "3",
+        "text": "心　臓"
+      },
+      {
+        "label_official": "4",
+        "text": "脾　臓"
+      },
+      {
+        "label_official": "5",
+        "text": "大動脈"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "矢印で示す臓器はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q49.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。臨床検査の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "上腹部の単純CT 画像、第12 胸椎の高さの横断面、とその模式図、別冊No。 10、を。別に示す。矢印で示す臓器はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "症例や対象の様子が画像で示されています。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。胃。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。肝 臓。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。心 臓。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。脾 臓。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。大動脈。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q49.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "矢印で示す臓器はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。肝 臓です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q49.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、肝 臓という内容でした。肝臓は右上腹部の広い範囲を占める実質臓器です。画像左側の矢印が肝臓の内部を示しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q49.13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、胃という内容でした。胃は上腹部の患者左側を中心に位置する中空臓器で、内腔のガスなどが手掛かりです。右側の大きな実質臓器を指す矢印とは一致しません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q49.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、心 臓という内容でした。心臓は胸郭内にあり、本図の矢印が示す上腹部の大きな実質臓器ではありません。断面の高さと横隔膜との位置関係も考えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q49.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、脾 臓という内容でした。脾臓は患者左上腹部、画像右側に位置します。患者右側の矢印が示す臓器とは反対側です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q49.16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、大動脈という内容でした。大動脈は椎体の前方にみえる比較的小さな円形の血管です。矢印の大きな実質臓器とは形も位置も異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q49.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "画像左側の矢印が肝臓の内部を示しています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "胃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "肝　臓",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "心　臓",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "脾　臓",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "大動脈",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q49.16"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/exams/rinsho-kensagishi/partial75-20261011/71-pm-no10.png"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "症例や対象の様子が画像で示されています。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49.12",
+        "q49.13",
+        "q49.14",
+        "q49.15"
+      ],
+      "kind": "compare",
+      "title": "臨床検査の基礎",
+      "rows": [
+        [
+          "2番",
+          "肝臓は右上腹部の広い範囲を占める実質臓器です"
+        ],
+        [
+          "1番",
+          "胃は上腹部の患者左側を中心に位置する中空臓器で、内腔のガスなどが手掛かりです"
+        ],
+        [
+          "3番",
+          "心臓は胸郭内にあり、本図の矢印が示す上腹部の大きな実質臓器ではありません"
+        ],
+        [
+          "4番",
+          "脾臓は患者左上腹部、画像右側に位置します"
+        ]
+      ],
+      "active": {
+        "q49.12": 0,
+        "q49.13": 1,
+        "q49.14": 2,
+        "q49.15": 3
+      }
+    }
+  ]
+}

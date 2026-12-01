@@ -1,0 +1,297 @@
+{
+  "question_id": "rinsho-kensagishi-2025-annual-pm-q60",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-07seitou.pdf"
+  },
+  "original": {
+    "prompt": "末梢血検査で赤血球数200 万/μL、ヘモグロビン濃度7.5 g/dL、ヘマトクリット値24.0％を認めた。原因の特定に有用な検査項目はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉛"
+      },
+      {
+        "label_official": "2",
+        "text": "葉　酸"
+      },
+      {
+        "label_official": "3",
+        "text": "フェリチン"
+      },
+      {
+        "label_official": "4",
+        "text": "エリスロポエチン"
+      },
+      {
+        "label_official": "5",
+        "text": "セルロプラスミン"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "原因の特定に有用な検査項目はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q60.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問60。臨床検査の基礎。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "末梢血検査で赤血球数200 万スラッシュマイクロL、ヘモグロビン濃度7.5グラム毎dL、ヘマトクリット値24.0パーセントを認めた。原因の特定に有用な検査項目はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉛。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q60.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。葉 酸。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q60.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フェリチン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q60.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エリスロポエチン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q60.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。セルロプラスミン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q60.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "原因の特定に有用な検査項目はどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。葉 酸です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q60.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。7.5グラム、24.0パーセント。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、葉 酸という内容でした。正しい選択肢です。MCVが120fLと大球性を示すため、巨赤芽球性貧血の原因となる葉酸欠乏を検討する検査が有用です。数値だけで原因を確定はしません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q60.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、鉛という内容でした。鉛の測定は鉛ばく露などを疑う場合に有用ですが、本問の大球性を示す赤血球指数から最優先に対応する検査ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q60.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、フェリチンという内容でした。フェリチンは貯蔵鉄の評価に利用され、鉄欠乏性貧血では小球性が典型的です。本問の大球性の原因検討に直接対応する選択肢は葉酸です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q60.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、エリスロポエチンという内容でした。エリスロポエチンは赤血球産生に関係しますが、示された赤血球指数の大球性から葉酸欠乏を検討する本問の選択肢とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q60.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、セルロプラスミンという内容でした。セルロプラスミンは銅代謝などの評価に関係します。本問のMCVから示される大球性貧血の原因を検討する選択肢としては葉酸を選びます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q60.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "数値だけで原因を確定はしません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉛",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q60.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "葉　酸",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q60.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フェリチン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q60.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エリスロポエチン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q60.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "セルロプラスミン",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q60.15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "5 g",
+      "meaning": "数値と単位",
+      "reading": "5グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q60.10",
+        "q60.11",
+        "q60.16"
+      ],
+      "kind": "calc",
+      "title": "臨床検査の基礎",
+      "rows": [
+        [
+          "計算 1",
+          "MCVはヘマトクリット値24.0%×10÷赤血球数200万/μLを100万単位で表した2.00から、120fLと計算できます"
+        ]
+      ],
+      "pinned_numbers": [
+        "7.5 g",
+        "24.0%"
+      ],
+      "progressive": false
+    }
+  ]
+}
