@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。開店前の打ち合わせで情報を共有してから客を迎えます。",
       "transform_codes": [
         "format"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "開店前のミーティングやブリーフィングでは、予約、担当、料理の変更などを共有する。客を迎える前に必要な準備と情報確認を済ませ、案内や提供を滞りなく行うためです。",
+      "say": "ミーティングやブリーフィングを開店前に行う、という文でした。ブリーフィングは、要点を短く伝える打ち合わせです。予約席や担当、料理の変更などを伝えて、案内や提供をそろえます。",
       "transform_codes": [
         "format"
       ],
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "予約状況や担当、料理の変更点は、開店前にスタッフ同士で共有します。",
+      "say": "客を迎える準備には、席の用意と担当同士の情報共有があります。",
       "transform_codes": [
         "format"
       ],
@@ -111,7 +111,7 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "客席案内において、お客を迎えるにあたっては、開店前にミーティングまたはブリーフィングを行い、諸準備を完了してお客を迎える。",
+      "judgement_span": "開店前にミーティングまたはブリーフィング",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -119,8 +119,8 @@
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "客席案内において、お客を迎えるにあたっては、開店前にミーティングまたはブリーフィングを行い、諸準備を完了してお客を迎える。",
-      "error_span": "誤",
+      "judgement_span": "開店前にミーティングまたはブリーフィング",
+      "error_span": "開店前にミーティングまたはブリーフィング",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -135,6 +135,29 @@
       "literal": "誤",
       "meaning": "真偽法の解答欄",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "開店前の打ち合わせ",
+      "rows": [
+        [
+          "予約",
+          "来店時刻と席を確認"
+        ],
+        [
+          "担当",
+          "案内や配膳の役割を共有"
+        ],
+        [
+          "変更",
+          "料理や提供条件を確認"
+        ]
+      ],
+      "caption": "認識をそろえてから開店",
+      "progressive": true
     }
   ]
 }

@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。献立を選んでいる客には、少し下がって待ちます。",
       "transform_codes": [
         "format"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "メニューを見て選んでいる客へ、すぐに注文を迫るのは適切ではありません。いったん少し下がって待機し、客の様子や合図を見て注文を受けられるようにする。",
+      "say": "メニューを見始めてすぐに決まらなければ、少し脇に下がるという文でした。そばで注文を待ち続けると、客は急いで決めようとします。少し離れ、様子や合図を見て戻ります。",
       "transform_codes": [
         "format"
       ],
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "客が選んでいる間は、合図があれば応じられる姿勢で待ちます。",
+      "say": "客が選ぶ時間を確保しつつ、呼ばれたら対応できる位置で待ちます。",
       "transform_codes": [
         "format"
       ],
@@ -111,7 +111,7 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "注文の受け方として、お客がメニューを見始めてすぐに注文が決まらない場合は、少し脇に下がり、待機の姿勢をとる。",
+      "judgement_span": "少し脇に下がり、待機の姿勢をとる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -119,8 +119,8 @@
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "注文の受け方として、お客がメニューを見始めてすぐに注文が決まらない場合は、少し脇に下がり、待機の姿勢をとる。",
-      "error_span": "誤",
+      "judgement_span": "少し脇に下がり、待機の姿勢をとる",
+      "error_span": "少し脇に下がり、待機の姿勢をとる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -135,6 +135,29 @@
       "literal": "誤",
       "meaning": "真偽法の解答欄",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "注文がまだ決まらないとき",
+      "rows": [
+        [
+          "確認",
+          "客がメニューを選んでいる"
+        ],
+        [
+          "待機",
+          "少し脇に下がる"
+        ],
+        [
+          "再開",
+          "客の様子や合図を見て戻る"
+        ]
+      ],
+      "caption": "急かさず、呼ばれたら対応",
+      "progressive": true
     }
   ]
 }

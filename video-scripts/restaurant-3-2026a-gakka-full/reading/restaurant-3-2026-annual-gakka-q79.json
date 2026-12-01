@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。連続式が従来の甲類、単式が従来の乙類です。",
       "transform_codes": [
         "format"
       ],
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "酒税法では、焼酎を製法により連続式蒸留焼酎と単式蒸留焼酎に分けます。連続式が従来の甲類、単式が従来の乙類に当たります。",
+      "say": "酒税法が焼酎を連続式と単式に分ける、という文でした。蒸留は、加熱して出た蒸気からアルコール分を集める工程です。この工程を連続式の設備で行うか、単式の設備で行うかで名前が変わります。",
       "transform_codes": [
         "format"
       ],
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "従来の甲類・乙類は、蒸留方法による現在の品目名と対応させます。",
+      "say": "この焼酎の区分では、甲と乙を製法に結びつけます。",
       "transform_codes": [
         "format"
       ],
@@ -112,7 +112,7 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "焼酎は日本の酒税法による製法上の分類により、連続式蒸留焼酎（甲類焼酎）と単式蒸留焼酎（乙類焼酎）の２種類に分けられる。",
+      "judgement_span": "連続式蒸留焼酎（甲類焼酎）と単式蒸留焼酎（乙類焼酎）",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -120,8 +120,8 @@
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "焼酎は日本の酒税法による製法上の分類により、連続式蒸留焼酎（甲類焼酎）と単式蒸留焼酎（乙類焼酎）の２種類に分けられる。",
-      "error_span": "誤",
+      "judgement_span": "連続式蒸留焼酎（甲類焼酎）と単式蒸留焼酎（乙類焼酎）",
+      "error_span": "連続式蒸留焼酎（甲類焼酎）と単式蒸留焼酎（乙類焼酎）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -142,6 +142,24 @@
     {
       "claim": "従来の甲類・乙類は、蒸留方法による現在の品目名と対応させます。",
       "source": "https://www.nta.go.jp/taxes/sake/shiori-gaikyo/shiori/2025/pdf/0008.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "酒税法の焼酎2区分",
+      "rows": [
+        [
+          "連続式蒸留焼酎",
+          "従来の甲類"
+        ],
+        [
+          "単式蒸留焼酎",
+          "従来の乙類"
+        ]
+      ],
+      "caption": "区分の基準は蒸留方式"
     }
   ]
 }
