@@ -1,0 +1,265 @@
+{
+  "question_id": "st-2023h-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_st_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "SCOR (Supply Chain Operations Reference model) で定義している SCM に関する実行プロセスのうち、自社にとってのSource に当たるものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "資材などの購入"
+      },
+      {
+        "label_official": "イ",
+        "text": "受注と納入"
+      },
+      {
+        "label_official": "ウ",
+        "text": "納入後に発生する作業"
+      },
+      {
+        "label_official": "エ",
+        "text": "プロダクトの生産、サービスの実施"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ce model、で定義している SCM に関する実行プロセスのうち、自社にとってのSource に当たるものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。情報戦略。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "SCOR 、Supply Chain Operations Reference model、で定義している SCM に関する実行プロセスのうち、自社にとってのSource に当たるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。資材などの購入。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。受注と納入。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。納入後に発生する作業。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。プロダクトの生産、サービスの実施。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ce model、で定義している SCM に関する実行プロセスのうち、自社にとってのSource に当たるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は選択肢ア。「資材などの購入」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「資材などの購入」という内容でした。正しいです。SCORモデルのSourceプロセスは、資材やサービスの調達に関する活動を指します。具体的には、サプライヤーの選定、契約、発注、受領などが含まれます。選択肢アの、資材などの購入、がこれに該当します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「受注と納入」という内容でした。誤りです。本問が前提とする旧SCORモデルでは、受注と納入はDeliverのプロセスです。Sourceは自社が必要とする資材などを外部から調達するプロセスなので、購入が該当します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「納入後に発生する作業」という内容でした。誤りです。納入後の返品に対応する作業などはReturnのプロセスに関わります。Sourceは自社に必要な物やサービスを調達する過程であり、納入後の作業ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「プロダクトの生産、サービスの実施」という内容でした。誤りです。本問が前提とする旧SCORモデルでは、製品の生産やサービスの実施はMakeのプロセスです。自社にとってのSourceは、その実施に必要な資材などを調達するプロセスを指します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q1.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "選択肢アの、資材などの購入、がこれに該当します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "資材などの購入",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "受注と納入",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "納入後に発生する作業",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "プロダクトの生産、サービスの実施",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.09",
+        "q1.10",
+        "q1.11",
+        "q1.12"
+      ],
+      "kind": "compare",
+      "title": "情報戦略",
+      "rows": [
+        [
+          "ア",
+          "正しいです"
+        ],
+        [
+          "イ",
+          "本問が前提とする旧SCORモデルでは、受注と納入はDeliverのプロセスです"
+        ],
+        [
+          "ウ",
+          "納入後の返品に対応する作業などはReturnのプロセスに関わります"
+        ],
+        [
+          "エ",
+          "本問が前提とする旧SCORモデルでは、製品の生産やサービスの実施はMakeのプロセスです"
+        ]
+      ],
+      "active": {
+        "q1.09": 0,
+        "q1.10": 1,
+        "q1.11": 2,
+        "q1.12": 3
+      }
+    }
+  ]
+}
