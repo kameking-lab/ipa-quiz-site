@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。根本原因の特定です。",
+      "say": "正解はア。問題管理では、トラブルが起きる根本の理由を探します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "問題管理は、インシデントの原因や潜在的な原因を管理し、再発を防ぐ活動です。その中心となるのが根本原因の特定です。",
+      "say": "アは、根本原因の特定、でした。同じ障害が何度も起きるとき、目の前の復旧だけでは再発します。原因を特定し、繰り返さないようにするのが問題管理です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "サービス要求の優先度付けは、利用者からのサービス要求を処理する活動です。障害の根本原因を追究する活動とは異なります。",
+      "say": "イは、サービス要求の優先度を付ける、でした。利用者の依頼を扱う活動です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "変更要求の記録は、システムやサービスへの変更を管理するための活動です。",
+      "say": "ウは、変更要求の記録、でした。システムを変更するときの申請を管理する活動です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "リリースの検証は、リリースする内容を確かめる活動です。",
+      "say": "エは、リリースの検証、でした。配布する変更が期待どおりか確かめる活動です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "問題管理は、根本原因に働きかけて再発を防ぎます。",
+      "say": "障害から元に戻す活動に加え、原因を見つけて再発に備えるのが問題管理です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,6 +239,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問20"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "サービスを管理する活動",
+      "rows": [
+        [
+          "問題管理",
+          "障害などの原因を見つけ、再発を防ぐ"
+        ],
+        [
+          "サービス要求管理",
+          "利用者の依頼を受けて処理する"
+        ],
+        [
+          "変更・リリース管理",
+          "変更を管理し、リリースを検証する"
+        ]
+      ],
+      "caption": "根本原因を探す活動が問題管理"
     }
   ]
 }

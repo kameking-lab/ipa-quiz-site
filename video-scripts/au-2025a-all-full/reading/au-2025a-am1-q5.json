@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。長期的な監視によって、将来を含めて応答時間を維持するという説明です。",
+      "say": "正解はイ。将来も必要な応答時間を守れるよう、現在の応答を長期に監視します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "キャパシティプランニングでは、現在の性能や資源の使用状況を継続的に測り、将来の需要を予測して必要な処理能力を計画します。長期的に応答時間を維持するというイが適切です。",
+      "say": "イは、今の応答時間を調べ、長く観察して将来も維持する、でした。利用者が増えたら必要な処理能力も増えます。変化を追って、機器や回線を増やす時期を前もって考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、現在のボトルネックに対処する性能改善です。目の前のボトルネックだけでは、将来の需要への備えにはなりません。",
+      "say": "アは、最も遅くしている部分だけを直す、でした。目の前の詰まりを取る対応です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは今ある資源の能力を引き出すチューニングです。必要な資源量を将来に向けて計画する活動と区別します。",
+      "say": "ウは、今ある機器などを調整し、処理できる量を増やす、でした。現在の構成から性能を引き出すための作業です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは原因を資源の過剰使用と決めつけ、特定の資源だけを対象にしています。将来の需要に見合う能力を総合的に計画する必要があります。",
+      "say": "エは、特定の資源を有効に使う、でした。将来必要な能力を見積もるには、利用量や応答の見通しも必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "将来の需要を見込み、必要な処理能力を計画します。",
+      "say": "キャパシティプランニングは、必要な処理能力を将来にわたって用意する計画です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,6 +239,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "timeline",
+      "title": "処理能力を将来まで確保",
+      "rows": [
+        [
+          "今",
+          "応答時間や利用の量を測る"
+        ],
+        [
+          "見通し",
+          "利用者や処理量の増え方を予測"
+        ],
+        [
+          "計画",
+          "必要になる能力と増強時期を決める"
+        ]
+      ],
+      "caption": "応答が悪くなる前に必要な能力を用意する"
     }
   ]
 }

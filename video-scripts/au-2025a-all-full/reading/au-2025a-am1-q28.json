@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "計画層",
       "error_span": "計画層",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -62,7 +62,7 @@
       "verdict": "incorrect",
       "judgement_span": "制御層",
       "error_span": "制御層",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "計画層・実行層・制御層",
       "error_span": "計画層・実行層・制御層",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。実行層です。",
+      "say": "正解はイ。製造の進み具合を管理する実行層です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エムイーエスは製造実行システムです。計画に基づいて現場の工程や製造を管理するため、実行層に位置します。",
+      "say": "イは、実行層でした。エムイーエスは、いつ何を作るかという計画を受け、現場で作業を指示し、進み具合や出来上がった数を記録します。アの計画層は全体の計画を作り、ウの制御層は個々の機械を動かします。エの三層をまとめたものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "エムイーエスは、計画と機器制御の間にある実行層で働きます。",
+      "say": "上の層が決めた計画を工場の現場で進めるところが、エムイーエスの役割です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -218,6 +218,28 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問28"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "生産システムの3つの層",
+      "rows": [
+        [
+          "計画層",
+          "何をどれだけ作るか決める"
+        ],
+        [
+          "実行層",
+          "MESで作業を指示し、進捗や実績を管理"
+        ],
+        [
+          "制御層",
+          "機械や装置を動かす"
+        ]
+      ],
+      "caption": "実行層が計画と機械の制御をつなぐ"
     }
   ]
 }

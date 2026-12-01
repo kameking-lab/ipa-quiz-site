@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ソフトウェア受入れテストです。",
+      "say": "正解はア。顧客と一緒に確認するのは、ソフトウェア受入れテストです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "顧客とともに、利害関係者の要件に合い、実際の利用に適するかを確認するのが、ソフトウェア受入れテストです。",
+      "say": "アは、ソフトウェア受入れテストでした。完成した機能を顧客と一緒に使い、仕事の要求を満たし、実際の利用に合うかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ソフトウェア検証は、指定された要求事項が満たされたかを確認する活動です。顧客による受入れのためのテストという名称と区別します。",
+      "say": "イは、ソフトウェア検証でした。作ったものが定めた仕様を満たすかを確認する活動です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "適格性確認テストは、規定されたソフトウェアの要求を満たすかを確認するテストです。顧客とともに利用に適するかを確信するという問いでは、受入れテストを選びます。",
+      "say": "ウは、ソフトウェア適格性確認テストでした。完成したソフトが、定めたソフトウェア要件を満たすかを確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ファズテストは、予期しないデータなどを与えて不具合を探すテストです。顧客の受入れ判断を目的とした名称ではありません。",
+      "say": "エは、ファズテストでした。通常と異なる入力などを使い、異常に対して安全に動くか調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "顧客とともに利用への適合を確かめるのが、受入れテストです。",
+      "say": "受入れテストは、提供するソフトを顧客と確かめ、利用に適しているか判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -256,6 +256,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問23"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "何を確認するテストか",
+      "rows": [
+        [
+          "受入れテスト",
+          "顧客と利用目的・利害関係者の要求を確認"
+        ],
+        [
+          "検証・適格性確認",
+          "決めた仕様やソフトウェア要件を確認"
+        ],
+        [
+          "ファズテスト",
+          "想定外の入力などに対する動作を確認"
+        ]
+      ],
+      "caption": "「顧客とともに」が受入れテストの手掛かり"
     }
   ]
 }

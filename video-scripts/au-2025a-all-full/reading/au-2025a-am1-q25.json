@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "キャッシュフローの時間的価値が考慮されている。",
       "error_span": "キャッシュフローの時間的価値が考慮されている。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "投資回収後のキャッシュフローも考慮されている。",
       "error_span": "投資回収後のキャッシュフローも考慮されている。",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。投資金額の回収期間の長さによって評価する手法です。",
+      "say": "正解はウ。投資に使った金額を何年で回収できるかで評価します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ピービーピー法は回収期間法です。投資額を回収するまでの期間で評価します。通常の回収期間法は、時間価値の割引や、回収後のキャッシュフローを評価に含めません。",
+      "say": "ウは、投資金額の回収期間で評価する、でした。例えば新しい機器を買ったら、毎年の現金の増加を足して、最初の出費を取り返せるまでの年数を調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エヌピーブイ法やアイアールアール法は、将来のキャッシュフローを現在の価値に換算して評価します。回収期間だけで判断する方法とは異なります。",
+      "say": "エは、割引率で将来の金額を換算する、でした。設問の通常のピービーピー法ではその換算をしないので、アのように時間的な価値は考慮しません。イの回収後に得るお金も、回収期間には入りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "回収までの期間を見るのが、ピービーピー法です。",
+      "say": "ピービーピー法が見ているのは、最初の出費と、そこまで現金が戻る時期です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -234,6 +234,31 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問25"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "PBP法で何を見るか",
+      "rows": [
+        [
+          "回収まで",
+          "現金の増加を足し、出費に達する時期を見る"
+        ],
+        [
+          "回収した後",
+          "その後の現金収支は回収期間に含めない"
+        ],
+        [
+          "割引率",
+          "通常のPBP法では使わない"
+        ]
+      ],
+      "caption": "回収にかかる期間で投資を比較"
     }
   ]
 }

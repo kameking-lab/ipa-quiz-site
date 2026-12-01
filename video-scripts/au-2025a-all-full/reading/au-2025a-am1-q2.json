@@ -186,7 +186,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。実際に間違いであるデータのうち、誤って正しいと予測したデータの割合です。",
+      "say": "正解はイ。実際は間違いなのに、正しいと予測した割合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "偽陽性率は、実際には間違いであるデータを分母とし、そのうち誤って正しいと予測したデータを分子にします。予測結果で分母を選ばないことがポイントです。",
+      "say": "イは、実際に間違いである中から、正しいと予測した割合、でした。ここでは、正しいと予測することが陽性です。偽陽性は、間違いを正しいと判定した例です。偽陽性率の分母は、実際に間違いだった例の数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、間違いと予測した集団を分母にしています。実際に間違いである集団を分母にする偽陽性率とは異なります。",
+      "say": "アは、間違いと予測した中に実際は正しいものがある割合、でした。分母が予測で選んだ集団で、実際の間違い全体ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは実際の陰性を正しく陰性と判断した割合で、偽陽性率と合わせると一になります。",
+      "say": "ウは、間違いを正しく間違いと予測した割合、でした。分母は同じですが、数えるのは誤判定ではなく正しく除外できた例です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは全データを分母にした誤分類の割合です。陰性だけを分母にする指標とは区別します。",
+      "say": "エは、全データの誤判定の割合、でした。どちらの向きの誤りも含み、分母はデータ全体です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "偽陽性率は、実際の陰性のうち、陽性と誤判定した割合です。",
+      "say": "偽陽性率は、実際に間違いだった例のうち、正しいと誤判定した割合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -265,6 +265,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "table",
+      "title": "実際に間違いだった例を取り出す",
+      "rows": [
+        [
+          "「正しい」と予測",
+          "誤って通した例。偽陽性率の分子"
+        ],
+        [
+          "「間違い」と予測",
+          "正しく除外した例"
+        ],
+        [
+          "両方の合計",
+          "実際に間違いだった例。偽陽性率の分母"
+        ]
+      ],
+      "caption": "分母を「実際に間違い」に固定して考える"
     }
   ]
 }

@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "識別,検知,分析,対応,是正",
       "error_span": "識別,検知,分析,対応,是正",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -62,7 +62,7 @@
       "verdict": "incorrect",
       "judgement_span": "防御,検知,分析,対応,復旧",
       "error_span": "防御,検知,分析,対応,復旧",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "防御,分析,対応,復旧,是正",
       "error_span": "防御,分析,対応,復旧,是正",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。識別、防御、検知、対応、復旧です。",
+      "say": "正解はイ。識別、防御、検知、対応、復旧の5つです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "この規格で使う五つの属性値は、識別、防御、検知、対応、復旧です。何を守るかを把握し、守り、異常を見つけ、対処し、元の状態に戻すという対応で捉えます。",
+      "say": "イは、識別、防御、検知、対応、復旧、でした。何を守るかを把握し、守るための手を打ちます。異常を見つけたら問題に対処し、業務を元に戻します。ア、ウ、エに出てくる分析や是正も実際の作業では行いますが、規格に並ぶ五つの属性の名前は、イの組合せです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "この問の五つの属性値は、識別、防御、検知、対応、復旧です。",
+      "say": "この規格の五つの言葉は、対象を把握してから、異常への対応と復旧へ進む流れを表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,6 +223,32 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問18"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "timeline",
+      "title": "JIS Q 27002のサイバーセキュリティ概念",
+      "rows": [
+        [
+          "識別・防御",
+          "守る対象を把握し、保護する"
+        ],
+        [
+          "検知",
+          "異常が起きたことを見つける"
+        ],
+        [
+          "対応",
+          "被害が広がらないよう処置する"
+        ],
+        [
+          "復旧",
+          "再び使える状態へ戻す"
+        ]
+      ],
+      "caption": "設問で定められた5つの属性を確かめる"
     }
   ]
 }

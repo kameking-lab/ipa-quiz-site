@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。コードサイニング証明書です。",
+      "say": "正解はウ。コードサイニング証明書で発行元を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "コードサイニング証明書は、ソフトウェアに付けるデジタル署名の発行元確認に用います。署名の検証で、発行元と署名後の改ざんの有無を確認します。",
+      "say": "ウは、コードサイニング証明書、でした。ソフトウェアの配布者はプログラムにデジタル署名を付けます。受け取った側は、証明書で発行元を、署名で署名後に書き換えられていないかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "イーブイエスエスエル証明書は、組織の実在性などを厳格に確認して発行されるウェブサーバ向けの証明書です。",
+      "say": "アは、イーブイエスエスエル証明書、でした。ウェブサイトを運営する組織の情報を厳格に確認した種類です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "クライアント証明書は、サービスへ接続する利用者や端末側の認証に用います。",
+      "say": "イは、クライアント証明書、でした。サーバーに接続する利用者などを確認するために使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "サーバ証明書は、通信相手のサーバを認証するためのものです。ソフトウェアの発行元を証明する用途と区別します。",
+      "say": "エは、サーバー証明書、でした。つなごうとするウェブサーバーなどの身元を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "ソフトウェアの署名には、コードサイニング証明書を使います。",
+      "say": "証明したい対象がプログラムの発行元なら、コードサイニング証明書を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "証明書で確かめる対象",
+      "rows": [
+        [
+          "コードサイニング",
+          "ソフトウェアを発行した相手"
+        ],
+        [
+          "クライアント",
+          "サービスを使う利用者など"
+        ],
+        [
+          "サーバー・EV",
+          "接続先のサーバーやその運営組織"
+        ]
+      ],
+      "caption": "ソフトウェアの配布と通信相手の認証を区別"
     }
   ]
 }

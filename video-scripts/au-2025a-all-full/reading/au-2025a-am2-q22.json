@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。エヌティーピーです。",
+      "say": "正解はイ。時刻を合わせるエヌティーピーです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エヌティーピーは、機器の時刻を同期するためのプロトコルで、ユーディーピーを使います。",
+      "say": "イは、エヌティーピーでした。ネットワーク上の機器の時刻をそろえるために使います。接続を確立せずにデータを送るユーディーピーの上で時刻の情報をやり取りします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "エフティーピーは、ファイルを転送するプロトコルで、ティーシーピーを使います。",
+      "say": "アは、エフティーピーでした。ファイルの転送に使い、ティーシーピーで通信します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ポップスリーは、メールを受信するためのプロトコルで、ティーシーピーを使います。",
+      "say": "ウは、ポップスリーでした。メールをサーバーから受け取るための約束で、ティーシーピーを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "テルネットは、遠隔の端末操作を行うプロトコルで、ティーシーピーを使います。",
+      "say": "エは、テルネットでした。離れた機器を端末から操作するための方式で、ティーシーピーを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "この四つのうち、ユーディーピーを使うのはエヌティーピーです。",
+      "say": "エヌティーピーは時刻を合わせる用途で、ユーディーピーを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -282,6 +282,37 @@
     {
       "claim": "NTP、FTP、POP3、TELNETのトランスポート",
       "source": "https://www.rfc-editor.org/rfc/rfc854"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "table",
+      "title": "通信の役割と運び方",
+      "rows": [
+        [
+          "NTP",
+          "時刻を合わせる：UDP"
+        ],
+        [
+          "FTP",
+          "ファイルを転送：TCP"
+        ],
+        [
+          "POP3",
+          "メールを受信：TCP"
+        ],
+        [
+          "TELNET",
+          "遠隔から端末操作：TCP"
+        ]
+      ],
+      "caption": "TCPとUDPは、アプリのデータを運ぶ方式"
     }
   ]
 }

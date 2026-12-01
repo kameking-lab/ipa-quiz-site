@@ -50,7 +50,7 @@
       "verdict": "incorrect",
       "judgement_span": "3,750,000",
       "error_span": "3,750,000",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -70,7 +70,7 @@
       "verdict": "incorrect",
       "judgement_span": "16,250,000",
       "error_span": "16,250,000",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -80,7 +80,7 @@
       "verdict": "incorrect",
       "judgement_span": "18,750,000",
       "error_span": "18,750,000",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -238,7 +238,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。7500000円です。",
+      "say": "正解はイ。利益は最大750万円です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -249,7 +249,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "製品エーの一個当たりの限界利益は三万円から一万八千円を引いた一万二千円。機械一時間当たりでは千五百円です。製品ビーは一万五千円を十二時間で割り、千二百五十円です。時間当たりの利益が高いエーだけを作ると、限界利益は一万五千時間掛ける千五百円で二千二百五十万円。固定費の千五百万円を引くと、七百五十万円になります。",
+      "say": "条件は、機械が1万5000時間使え、固定費は1500万円です。エーは売値3万円から変動費1万8000円を引くと、1個で1万2000円です。8時間で作れるので、1時間で1500円です。ビーは2万5000円から1万円を引き、12時間で割ると、1時間で1250円です。時間当たりで利益が高いエーだけを作ります。1500円に1万5000時間を掛けて、固定費を引くと、イの750万円です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -260,7 +260,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "機械一時間当たりの限界利益を比べ、最後に固定費を引きます。",
+      "say": "時間が限られているときは、1個当たりでなく機械を使う1時間当たりに直して比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -288,6 +288,45 @@
     {
       "claim": "originalにない表を全行補完。A:販売単価30000円、変動費18000円/個、製造時間8時間/個。B:25000円、10000円/個、12時間/個。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf#page=16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "機械1時間当たりの利益を比較",
+      "rows": [
+        [
+          "製品A",
+          "(30,000 − 18,000) ÷ 8 ＝ 1,500円/h"
+        ],
+        [
+          "製品B",
+          "(25,000 − 10,000) ÷ 12 ＝ 1,250円/h"
+        ],
+        [
+          "機械を全てAに使う",
+          "1,500 × 15,000 ＝ 22,500,000円"
+        ],
+        [
+          "最大利益",
+          "22,500,000 − 15,000,000 ＝ 7,500,000円"
+        ]
+      ],
+      "caption": "制約は機械の時間。固定費は最後に1回引く",
+      "pinned_numbers": [
+        "機械 15,000時間",
+        "固定費 15,000,000円",
+        "A 単価30,000円・変動費18,000円・8時間",
+        "B 単価25,000円・変動費10,000円・12時間"
+      ],
+      "progressive": true
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q29.png"
     }
   ]
 }

@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。認証情報に加え、属性情報と認可情報を異なるドメインに伝達する仕様です。",
+      "say": "正解はエ。認証の結果や権限などを、別のドメインのサービスに伝える仕様です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "サムルは、異なるドメインの間で認証情報、属性情報、認可情報をやり取りするための仕様です。別のサービスへ認証結果を伝える際などに用いられます。",
+      "say": "エは、認証、属性、認可の情報を異なるドメインに渡す、でした。認証は本人確認、属性は所属などの情報、認可は何を許すかです。サムルでその情報を渡すと、別のサービスでも本人確認の結果を利用できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アはウェブサービスの情報を公開し、検索可能にする仕組みの説明です。利用者の認証情報の伝達とは異なります。",
+      "say": "アは、ウェブサービスの機能を公開し、検索できるようにする、でした。サービスを探す仕組みで、本人確認の情報を渡す用途とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは電子メールの保護を扱う仕様です。ドメイン間で認証結果を交換する仕様ではありません。",
+      "say": "イは、メールを読み取りや改ざんから保護する、でした。メールを暗号化したり署名したりするエスマイムの用途です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウはデジタル署名の鍵情報の管理を扱っています。認証や属性を伝達するというサムルの目的とは異なります。",
+      "say": "ウは、デジタル署名で使う鍵の情報を管理する、でした。鍵の管理を扱う仕様です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "認証、属性、認可の情報をドメイン間で伝えるのが、サムルです。",
+      "say": "サムルで、ある組織の本人確認の結果や利用者の情報を、別のサービスでも使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "steps",
+      "title": "SAMLで本人確認の結果を渡す",
+      "rows": [
+        [
+          "認証",
+          "本人かどうかを確かめる"
+        ],
+        [
+          "情報を渡す",
+          "認証結果や所属・許可の情報を伝える"
+        ],
+        [
+          "サービス",
+          "受け取った情報を基に利用を判断"
+        ]
+      ],
+      "caption": "ドメインをまたいで情報をやり取りする"
     }
   ]
 }

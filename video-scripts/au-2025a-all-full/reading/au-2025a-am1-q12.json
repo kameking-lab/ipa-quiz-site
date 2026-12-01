@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。オーエスの脆弱性を悪用し、攻撃ツールを実行させる行為です。",
+      "say": "正解はイ。システムの弱点が悪用された段階を指します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エクスプロイトは、脆弱性を悪用して攻撃のコードを実行させる段階です。オーエスの脆弱性を使うイが当てはまります。",
+      "say": "イは、パソコンの基本ソフトの弱点を悪用される、でした。キルチェーンは、被害に至る流れを分けて理解するためのモデルです。エクスプロイトは、弱点が実際に悪用された段階です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは標的に関する情報を集める偵察の段階です。",
+      "say": "アは、対象の組織について調べる、でした。被害が発生する前の偵察の段階です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは侵入後に目的の情報を盗み出す活動です。侵入のきっかけとなる脆弱性の悪用とは段階が異なります。",
+      "say": "ウは、秘密の情報が取り出される、でした。情報を奪うという最終目的に当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エはマルウェアを標的へ届ける配送の段階です。届くことと、脆弱性が悪用されて実行されることを区別します。",
+      "say": "エは、悪意ある添付ファイルが届く、でした。届いた段階を配送と呼び、実際に弱点を悪用された段階と分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "脆弱性の悪用が、エクスプロイトの段階です。",
+      "say": "防御では、危険なものが届いた段階と、弱点が実際に悪用された段階を分けて調査します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,37 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "term_list",
+      "title": "被害調査で区別する段階",
+      "rows": [
+        [
+          "偵察",
+          "組織についての調査"
+        ],
+        [
+          "配送",
+          "危険な添付ファイルなどが届く"
+        ],
+        [
+          "エクスプロイト",
+          "システムの弱点が悪用される"
+        ],
+        [
+          "目的の実行",
+          "情報の持出しなどの被害"
+        ]
+      ],
+      "caption": "確認した事実を段階ごとに区別する"
     }
   ]
 }

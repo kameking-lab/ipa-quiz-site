@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。性能は低下しても、構成を縮小して運転を続けられるようにする設計です。",
+      "say": "正解はウ。一部が壊れたとき、性能を下げても動かし続ける設計です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "フェールソフトは、障害が起きても機能や性能を縮小して、運転を続ける考え方です。停止することと、縮小して継続することを区別します。",
+      "say": "ウは、壊れた装置を外して、少ない構成で運転を続ける、でした。フェールソフトでは、例えば一台が壊れたら、残る機器で提供できる機能を続けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは停電しても安全に停止するための備えです。縮小した構成で運転を続ける例ではありません。",
+      "say": "アは、停電しても手順どおりに停止する、でした。短時間電気を供給し、安全に停止させます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは障害時に安全側へ移るフェールセーフです。安全のための停止と、縮退して継続することを区別します。",
+      "say": "イは、障害があると暴走を防いで停止する、でした。危険を避けるよう停止させるフェールセーフの考え方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは誤操作を防ぐフールプルーフです。障害発生後の継続方法とは異なります。",
+      "say": "エは、人が誤った操作をできないようにする、でした。入力を制限するなど、はじめからミスを防ぐ設計です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "フェールソフトは、性能や構成を縮小して運転を継続します。",
+      "say": "フェールソフトでは、全てを止めず、使える部分で運転を続けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -246,6 +246,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "異常や誤操作に備える考え方",
+      "rows": [
+        [
+          "フェールソフト",
+          "能力や機能を減らして運転を継続"
+        ],
+        [
+          "フェールセーフ",
+          "異常時に安全な状態へ移す"
+        ],
+        [
+          "誤操作の防止",
+          "誤った入力が起きにくいようにする"
+        ]
+      ],
+      "caption": "障害があっても動き続ける選択肢がフェールソフト"
     }
   ]
 }

@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。プログラム作成における上位者によるロジックのレビューです。",
+      "say": "正解はエ。プログラムを作るとき、上位者が処理の仕方を確認する活動です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "全般統制は、開発や運用など、情報システムの基盤となる管理を扱います。プログラム開発時のロジックレビューは、開発の品質を確保する全般統制です。",
+      "say": "エは、プログラムのロジックを上位者が確認する、でした。ロジックは、データをどの条件でどう処理するかという仕組みです。開発時のチェックにより、業務を支えるアイティーの変更が適切に管理されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "給与の出力情報の受渡し管理は、給与業務の処理に組み込まれた業務処理統制です。",
+      "say": "アは、給与情報を誰に渡したかを記録する、でした。給与という特定の業務の出力を守っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "コントロールトータルは、合計値などを照合して業務データの正確性や網羅性を確かめる、業務処理統制です。",
+      "say": "イは、給与で入力した金額の合計を照合する、でした。入力の間違いや漏れを見つける処理です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "商品コードの実在性チェックも、特定の業務の入力を検証する業務処理統制です。",
+      "say": "ウは、入力した商品コードが実在するか確かめる、でした。商品を扱う具体的な業務の入力を守っています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "開発プロセスを管理するレビューは、アイティー全般統制です。",
+      "say": "開発や変更を管理する共通の仕組みは、アイティーに係る全般統制です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -246,6 +246,29 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "compare",
+      "title": "全般統制と業務処理統制",
+      "rows": [
+        [
+          "全般統制",
+          "開発や変更など、ITの仕組みを共通に管理"
+        ],
+        [
+          "業務処理統制",
+          "給与や商品などの入力・処理・出力を管理"
+        ]
+      ],
+      "caption": "プログラムのレビューは開発時の共通統制"
     }
   ]
 }

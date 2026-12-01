@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ビューの列名は、基の表と異なる名称で定義することができるという記述です。",
+      "say": "正解はア。ビューでは、元の表と違う列名を付けられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ビューは問い合わせで定義する仮想的な表です。列に別名を付けられるので、基の表と異なる列名にすることができます。",
+      "say": "アは、元の表とは別の名前で列を定義できる、でした。ビューは、表のデータを条件に沿って見せる仕組みです。例えば、商品名の列を、画面用に品名という列名で見せられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "行も条件で絞り込めます。列の選択だけに限定されません。",
+      "say": "イは、列は選べるが行は選べない、でした。価格が一定以上の商品だけに絞るように、行も条件で選べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "結合したビューを更新できるかは、結合の条件などによります。どのような結合でも更新できるわけではありません。",
+      "say": "ウは、表を結合したビューを常に更新できる、でした。どの元の行を変えるか決まらない結合もあり、更新できるかは定義によります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "和両立な表を和集合でまとめた問い合わせから、ビューを定義することもできます。",
+      "say": "エは、同じ形の表を合わせる和集合を使えない、でした。列の数や型などが合う表なら、和集合を使った結果をビューにできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "ビューの列名は、基の表の列名と別に定義できます。",
+      "say": "ビューでは列名を付け替えたり、行を絞ったりして、使う人が必要な形で見せられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,6 +239,37 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "table",
+      "title": "ビューでできる操作",
+      "rows": [
+        [
+          "列名",
+          "元の表と異なる名前で表示"
+        ],
+        [
+          "行",
+          "条件を満たすものを表示"
+        ],
+        [
+          "組合せ",
+          "条件が合えば表の結合や和集合も使える"
+        ],
+        [
+          "更新",
+          "元の表に反映できるかは定義による"
+        ]
+      ],
+      "caption": "表示できることと、元の表を更新できることは別"
     }
   ]
 }

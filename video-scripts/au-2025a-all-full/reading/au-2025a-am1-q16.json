@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。オブジェクト図です。",
+      "say": "正解はイ。オブジェクト図は、具体的な一つ一つの対象の関係を表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "オブジェクト図は、ある時点で存在するインスタンスと、インスタンス同士の関係を表します。",
+      "say": "イは、オブジェクト図でした。インスタンスとは、設計を基に実際に作った一つの対象です。例えば人物という種類から作った山田さんと鈴木さんの関係を、ある時点の状態として表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アクティビティ図は、処理や活動の流れを表します。",
+      "say": "アは、アクティビティ図でした。先に何を行い、次に何をするかという作業の流れを表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "コンポーネント図は、ソフトウェアの構成要素とその依存関係を表します。",
+      "say": "ウは、コンポーネント図でした。システムを構成する部品と、部品間の依存を示します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ユースケース図は、利用者などのアクターと、システムが提供する機能との関係を表します。",
+      "say": "エは、ユースケース図でした。誰がシステムを使って、どんなことをしたいかを表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "インスタンス間の関係を表すのはオブジェクト図です。",
+      "say": "オブジェクト図の対象は、種類の定義から実際に作った具体的なものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -246,6 +246,37 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "UMLの図が表すもの",
+      "rows": [
+        [
+          "オブジェクト図",
+          "実際の個体と関係"
+        ],
+        [
+          "アクティビティ図",
+          "作業の流れ"
+        ],
+        [
+          "コンポーネント図",
+          "システムの部品と依存"
+        ],
+        [
+          "ユースケース図",
+          "利用者と利用目的"
+        ]
+      ],
+      "caption": "登場するものが具体的な個体ならオブジェクト図"
     }
   ]
 }

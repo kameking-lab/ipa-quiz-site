@@ -214,7 +214,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。障害がなければ、いつかは全てのノードに更新結果が反映されるという記述です。",
+      "say": "正解はイ。障害がなければ、更新はいずれ全ての機器に届きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ベース特性では、更新が直ちに全ノードへ行き渡ることまでは要求せず、最終的に整合した状態になる結果整合性を扱います。そのため、障害がなければいつかは反映されるイが適切です。",
+      "say": "イは、更新がいつか全てのノードに反映される、でした。ノードはデータを持つ一つずつの機器です。最初は保存した機器と、まだ受け取っていない機器があっても、更新が伝われば同じ内容になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,7 +236,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "二相コミットで全ノードを同期させることは、ベース特性の必須条件ではありません。即時の一貫性を維持する仕組みと、結果整合性を区別します。",
+      "say": "アは、2相コミットで全てに反映する、でした。この仕組みでは、全体がそろってから更新を確定する処理が必須ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,7 +247,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "更新の伝わる速さに差がある間は、同じ主キーでもノードによって異なる値を返すことがあります。",
+      "say": "ウは、同時に問い合わせると全てが同じ結果を返す、でした。更新の途中には、先に受け取った機器とまだの機器があり得ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,7 +258,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ネットワーク分断が起きたら一律に要求を受け付けなくなる、という性質ではありません。",
+      "say": "エは、回線が分かれると要求の受付を止める、でした。ベースの考え方では、利用できる範囲でサービスを続けることを重視します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -269,7 +269,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "結果整合性は、即時の一致ではなく、最終的な一致です。",
+      "say": "更新は同時でなくても、伝わり終われば各ノードが同じ内容になります。これを結果整合性といいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -298,6 +298,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "timeline",
+      "title": "更新が各機器に伝わるまで",
+      "rows": [
+        [
+          "更新直後",
+          "1台が新しい値を持つ"
+        ],
+        [
+          "伝達中",
+          "機器によって見える値が違う場合がある"
+        ],
+        [
+          "伝達後",
+          "障害がなければ全ての機器に反映"
+        ]
+      ],
+      "caption": "BASEは利用できることを重視し、最終的に値がそろう"
     }
   ]
 }

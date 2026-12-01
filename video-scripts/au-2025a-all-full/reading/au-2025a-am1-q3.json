@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "m+\nn\nm",
       "error_span": "m+\nn\nm",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -62,7 +62,7 @@
       "verdict": "incorrect",
       "judgement_span": "n\nm",
       "error_span": "n\nm",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "n\n2m",
       "error_span": "n\n2m",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -237,7 +237,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。二分のエム、足す、二倍のエム分のエヌです。",
+      "say": "正解はイ。平均比較回数は、およそエムの半分と、ブロック数の半分の合計です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -248,7 +248,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ブロック数はエヌをエムで割った個数です。ブロックを探す平均比較回数は、エヌを二倍のエムで割った回数。さらにブロック内を探す平均比較回数、エムを二で割った回数を加えます。",
+      "say": "条件は、全部でエヌ個、1ブロックにエム個、エヌはエムの倍数です。目的の値は必ず中にあります。先頭からブロックの末尾を比べるので、平均でブロック数の約半分を見ます。ブロック数はエヌをエムで割った値です。次に選んだブロック内を先頭から比べるので、平均でエムの約半分を見ます。イは、この二段階を足しています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -259,7 +259,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "ブロックの探索とブロック内の探索の、二つの比較回数を足します。",
+      "say": "先に入っているブロックを探し、その後に中を探します。比べる回数は、両方を足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -292,6 +292,45 @@
     {
       "claim": "データで欠落した分子・分母を原典照合。ア m+n/m、イ m/2+n/(2m)、ウ n/m、エ n/(2m)。originalはそのまま保持しchoiceのsayに全式を読む。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "ブロック単位とブロック内の2段階",
+      "rows": [
+        [
+          "ブロック数",
+          "n ÷ m"
+        ],
+        [
+          "ブロックの探索",
+          "平均は約 n ÷ (2m) 回"
+        ],
+        [
+          "中の探索",
+          "平均は約 m ÷ 2 回"
+        ],
+        [
+          "合計",
+          "m/2 ＋ n/(2m) 回"
+        ]
+      ],
+      "caption": "選択肢では端数に当たる定数を省いて近似している",
+      "pinned_numbers": [
+        "全体 n個",
+        "1ブロック m個",
+        "n は m の倍数",
+        "目的のデータは表にある"
+      ],
+      "progressive": true
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q3.png"
     }
   ]
 }

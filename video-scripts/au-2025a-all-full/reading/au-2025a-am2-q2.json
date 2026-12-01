@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。あるべきビジネスモデルと業務プロセスの実現を示す、客観的な情報の提供を確認する観点です。",
+      "say": "正解はエ。稼働したシステムが、目指す業務を実現した証拠を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "稼働後は、単に要件どおり作ったかだけでなく、実際にあるべき業務やビジネスモデルが実現したかを確かめます。実現状況を示す客観的な情報が必要です。",
+      "say": "エは、あるべき事業の仕組みや業務を実現したと分かる情報が出ているか、でした。稼働後評価では、例えば業務の実績や作業時間の記録を使い、運用を始めた後に目的を果たせているか見ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、実現可能性や効果を事前に分析するときの確認事項です。稼働後に実際の効果を評価する段階と区別します。",
+      "say": "アは、実現できるかと効果を検討し、経営者に報告したか、でした。主に作ることを決める前の確認です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "業務要件が満たされているかは、実装したシステムの受入れなどで確かめる事項です。稼働後のビジネス上の実現状況まで見る必要があります。",
+      "say": "イは、組み立てたシステムが業務の要求を満たすか、でした。受入れ時に確認する内容です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "システム要件を満たすことだけでは、業務上の効果を実現したかまでは判断できません。",
+      "say": "ウは、組み立てたシステムがシステム要件を満たすか、でした。完成した機能を要求と照らす試験の観点です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "稼働後評価では、実際の業務で目的が実現したかを確かめます。",
+      "say": "稼働後は、実際に動かした結果から、目指した業務ができているかを判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -243,6 +243,33 @@
     {
       "claim": "稼働後評価と報告",
       "source": "https://www.meti.go.jp/policy/netsecurity/sys-kansa/sys-kanri-2023.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "timeline",
+      "title": "稼働の前後で確認すること",
+      "rows": [
+        [
+          "計画",
+          "実現の可能性や見込む効果を分析"
+        ],
+        [
+          "試験・受入れ",
+          "組み立てたシステムを要件と照合"
+        ],
+        [
+          "稼働後評価",
+          "業務の目標を実現した証拠を確認"
+        ]
+      ],
+      "caption": "運用開始後の実績を基に評価し、報告する"
     }
   ]
 }

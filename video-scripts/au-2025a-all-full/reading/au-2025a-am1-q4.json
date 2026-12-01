@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。ブイエルアイダブリューです。",
+      "say": "正解はエ。ブイエルアイダブリューでは、同時にできる動作をコンパイラーがまとめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ブイエルアイダブリューは、同時実行できる動作の組合せをコンパイラが決め、長い一つの命令にまとめる方式です。",
+      "say": "エは、ブイエルアイダブリュー、でした。コンパイラーは、プログラムを機械の命令に直します。互いの結果に依存しない動作を見つけ、同時に実行する組として一つにまとめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "シスクは、複雑で多様な命令をもつ命令セットの考え方です。コンパイラが複数の動作を一つの長い命令にまとめることを指す名称ではありません。",
+      "say": "アは、シスクでした。複雑な命令を備える方針です。同時に行う動作をコンパイル時にまとめるという定義とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "エムアイエムディーは、複数の命令列で複数のデータを処理する並列処理方式の分類です。",
+      "say": "イは、エムアイエムディー、でした。複数の処理装置が、それぞれ別の命令で別のデータを扱う分類です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "リスクは、命令を単純化する命令セットの考え方です。",
+      "say": "ウは、リスクでした。単純な命令を中心にした設計方針です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "コンパイラが並列に実行する動作をまとめる方式が、ブイエルアイダブリューです。",
+      "say": "命令を実行する前に、コンパイラーが同時実行の組を決めるのが手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -261,6 +261,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "steps",
+      "title": "VLIWで同時実行する命令を作る",
+      "rows": [
+        [
+          "命令に変換",
+          "コンパイラーが処理を調べる"
+        ],
+        [
+          "動作を選ぶ",
+          "互いの結果を待たない動作を選ぶ"
+        ],
+        [
+          "まとめて実行",
+          "複数の動作を1つの長い命令に載せる"
+        ]
+      ],
+      "caption": "組合せを決めるのは実行前のコンパイル時"
     }
   ]
 }

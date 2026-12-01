@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "第1ライン: 外部監査人, 第2ライン: 内部監査部門, 第3ライン: 取締役会",
       "error_span": "第1ライン: 外部監査人, 第2ライン: 内部監査部門, 第3ライン: 取締役会",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -62,7 +62,7 @@
       "verdict": "incorrect",
       "judgement_span": "第1ライン: 内部監査部門, 第2ライン: 取締役会, 第3ライン: 外部監査人",
       "error_span": "第1ライン: 内部監査部門, 第2ライン: 取締役会, 第3ライン: 外部監査人",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "第1ライン: リスク管理部門, 第2ライン: 内部監査部門, 第3ライン: 取締役会",
       "error_span": "第1ライン: リスク管理部門, 第2ライン: 内部監査部門, 第3ライン: 取締役会",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -186,7 +186,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。第一ラインが営業部門、第二ラインがリスク管理部門、第三ラインが内部監査部門という組合せです。",
+      "say": "正解はア。第1ラインは営業部門、第2はリスク管理部門、第3は内部監査部門です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "第一ラインは営業などの業務執行部門が自らリスクを管理します。第二ラインはリスク管理部門などが支援や牽制を行います。第三ラインは内部監査が独立して評価します。",
+      "say": "アは、営業、リスク管理、内部監査の順でした。第1は、商品を売るなどの仕事を行い、そこで起きる危険に対処します。第2は、その仕事を支え、危険が管理されているか見ます。第3は、前の二つが機能しているかを独立して調べます。イ、ウ、エが挙げる取締役会や外部監査人には、経営の監督や外からの確認という別の役割があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "業務執行、リスク管理の支援、内部監査という役割を区別します。",
+      "say": "業務を行う部門、管理を支える部門、独立して確かめる部門の順に考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,6 +220,28 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問8"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "内部統制の3線モデル",
+      "rows": [
+        [
+          "第1ライン",
+          "営業などが業務を行い、リスクに対処"
+        ],
+        [
+          "第2ライン",
+          "リスク管理部門が支援し、監視"
+        ],
+        [
+          "第3ライン",
+          "内部監査部門が独立して点検"
+        ]
+      ],
+      "caption": "取締役会の監督や外部監査の働きも、3つの役割とは区別する"
     }
   ]
 }

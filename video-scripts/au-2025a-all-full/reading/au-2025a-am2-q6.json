@@ -186,7 +186,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエ。テストでのソフトウェア及びデータへのアクセスを、読出し専用に限定することです。",
+      "say": "正解はエ。動いているシステムを調べるときは、ソフトやデータを読み出すだけにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "読出し専用なら、監査のテストによるソフトウェアやデータの変更を防ぎ、運用への影響を小さくできます。",
+      "say": "エは、調べるときは読み出し専用にする、でした。監査で誤ってデータや設定を書き換えると、毎日の仕事に影響します。読み出しに限ると、調査による変更を防ぎやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "監査用のアクセスも監視し、記録する必要があります。監査という理由でログの対象外にはしません。",
+      "say": "アは、監査アクセスを監視や記録の対象から外す、でした。監査目的でも、何をしたかの記録は残します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "アクセスについては、運用担当者だけに限定せず、適切な管理者などとの同意が必要です。",
+      "say": "イは、運用担当者だけの同意を得る、でした。アクセスの範囲や手続について、権限を持つ関係者と合意します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -230,7 +230,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "可用性に影響するおそれのあるテストは、利用者への影響を避けるよう営業時間外などに調整します。",
+      "say": "ウは、システムが止まるおそれのある検査を営業時間中に行う、でした。利用者の仕事への影響が小さくなる時間を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -241,7 +241,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "監査のアクセスは読出し専用を基本とし、運用への影響を抑えます。",
+      "say": "本番環境の監査では、読み出し専用のアクセスとし、普段の業務への影響を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -270,6 +270,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-イ",
+        "reason-ウ"
+      ],
+      "kind": "steps",
+      "title": "稼働中のシステムを安全に監査",
+      "rows": [
+        [
+          "事前",
+          "関係者と対象・権限・時間に合意"
+        ],
+        [
+          "アクセス",
+          "ソフトウェア・データは読み出し専用"
+        ],
+        [
+          "記録",
+          "アクセスと実施した作業を記録"
+        ]
+      ],
+      "caption": "調査のために本番データや設定を変更しない"
     }
   ]
 }

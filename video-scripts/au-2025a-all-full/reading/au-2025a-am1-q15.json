@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。ディーキムです。",
+      "say": "正解はア。ディーキムでは、メールの署名を受信側で確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ディーキムは、送信側メールサーバが署名をヘッダーに付け、受信側が公開鍵で検証する仕組みです。送信ドメインと、署名対象部分の改ざんの有無を確かめます。",
+      "say": "アは、ディーキムでした。送信側のメールサーバーが署名を付け、受信側が送信元ドメインの公開鍵で確かめます。署名対象が途中で書き換わっていれば、正しい署名として確かめられません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "オーピーにじゅうごビーは、送信に使う二十五番ポートの通信を制限し、不正なメール送信を抑える対策です。",
+      "say": "イは、オーピー25ビー、でした。利用者が外部のメールサーバーへ直接送る通信を制限します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "エスマイムは、利用者のメールの暗号化や電子署名に用いる仕組みです。送信ドメインのメールサーバが署名する方式と区別します。",
+      "say": "ウは、エスマイム、でした。送信者側で電子メールの内容を暗号化したり、署名したりできます。ディーキムのようなドメイン単位のサーバー署名とは用途が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エスピーエフは、送信元のアイピーアドレスが、そのドメインから送信を許可されたものかを確認します。メール本文への署名検証とは異なります。",
+      "say": "エは、エスピーエフ、でした。メールを送ったサーバーが、そのドメインから送信を許されたものかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "メールサーバが署名し、受信側が検証するのがディーキムです。",
+      "say": "署名付きのメールをドメインの公開鍵で検証する手掛かりから、ディーキムと分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -277,6 +277,33 @@
     {
       "claim": "メール認証・署名と送信制限の区別",
       "source": "https://www.rfc-editor.org/rfc/rfc8551"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "steps",
+      "title": "DKIMでメールの署名を確認",
+      "rows": [
+        [
+          "送信",
+          "送信側メールサーバーがヘッダーに署名を付ける"
+        ],
+        [
+          "受信",
+          "送信元ドメインの公開鍵を参照"
+        ],
+        [
+          "検証",
+          "署名対象が正しいかを確認"
+        ]
+      ],
+      "caption": "SPFが確かめるのは送信を許されたサーバーかどうか"
     }
   ]
 }

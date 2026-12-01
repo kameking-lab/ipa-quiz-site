@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "33",
       "error_span": "33",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -62,7 +62,7 @@
       "verdict": "incorrect",
       "judgement_span": "67",
       "error_span": "67",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "80",
       "error_span": "80",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -267,7 +267,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。50パーセントです。",
+      "say": "正解はイ。利用率が50パーセントになると、平均待ち時間がティー秒に達します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -278,7 +278,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "平均待ち時間は、平均処理時間に、利用率を一から利用率を引いた値で割った比を掛けたものです。待ち時間が処理時間以上になる境目では、この比が一になります。利用率は二分の一、つまり五十パーセントです。",
+      "say": "条件は、窓口が一つで、伝票1件の平均処理時間がティー秒です。この待ち行列モデルでは、利用率を、1から利用率を引いた数で割ります。それにティー秒を掛けると平均待ち時間です。ティー秒以上になるには、この比が1以上必要です。利用率が0.5のとき、分子と分母が同じになり、初めて1になります。イの50パーセントです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -289,7 +289,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "利用率が五十パーセントになると、平均待ち時間と平均処理時間が等しくなります。",
+      "say": "平均して処理にかかる時間と同じ長さを待つ境目は、利用率が半分のときです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -323,6 +323,34 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "平均待ち時間がT秒に達する境目",
+      "rows": [
+        [
+          "平均待ち時間",
+          "T × 利用率 ÷ (1 − 利用率)"
+        ],
+        [
+          "等しくなるとき",
+          "利用率 ＝ 1 − 利用率"
+        ],
+        [
+          "境目",
+          "利用率 ＝ 0.5 ＝ 50%"
+        ]
+      ],
+      "caption": "利用率が上がると分子が増え、分母は減る",
+      "pinned_numbers": [
+        "窓口 1つ",
+        "1件の平均処理時間 T秒",
+        "平均待ち時間 T秒以上"
+      ],
+      "progressive": true
     }
   ]
 }

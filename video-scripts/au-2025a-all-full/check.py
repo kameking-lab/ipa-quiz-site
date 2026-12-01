@@ -17,6 +17,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 REPO = ROOT.parents[1]
+REVISION_BASELINE = 'b8dec90a0f5a4827b7d5310843a4f2707a8fa932'
 ROLES = {'title','figure_notice','prompt','condition','figure_overview','choice','ask',
          'reveal','reason','summary','recap','opening_note','cta'}
 TRANSFORMS = {'format','label','number_unit','formula','figure','oral_reference','oral_syntax'}
@@ -61,6 +62,7 @@ def main():
     check({p.stem for p in (ROOT/'reading').glob('*.json')} == set(expected), 'files_exactly_match_unit')
     check(bool(manifest['created_at']) and re.fullmatch('[0-9a-f]{40}', rev), 'manifest_required')
     official_map = manifest['official_answer_labels']
+    held = {entry['question_id']: entry for entry in manifest['held']}
     for qid in expected:
         per = {}
         q = source[qid]
@@ -71,7 +73,8 @@ def main():
             check(False, 'json_parse', qid, str(exc))
             continue
         def c(ok, name, detail=None):
-            per[name] = check(ok, name, qid, detail)
+            passed = check(ok, name, qid, detail)
+            per[name] = per.get(name, True) and passed
         c(all(d.get(k) for k in ['question_id','source_revision','source','original','ask','segments','explanations']), 'required_top_level')
         c(d['question_id'] == qid and d['source_revision'] == rev, 'id_and_revision')
         c(all(d['source'].get(k) for k in ['paper_url','answer_url']), 'required_source')
@@ -136,11 +139,43 @@ def main():
         c(not any(re.search('3秒|三秒|考える時間|考えてください',s['say']) for s in segments), 'no_waiting_cue')
         c(all(s['role']!='opening_note' or qid==expected[0] for s in segments) and
           all(s['role']!='cta' or qid==expected[-1] for s in segments), 'opening_and_cta_placement')
-        results.append({'question_id':qid,'checks':per, 'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
+        editable = {'reveal', 'reason', 'summary'}
+        def protected(doc):
+            return {key: ([dict(seg, say=None) if seg['role'] in editable else seg for seg in value]
+                          if key == 'segments' else value)
+                    for key, value in doc.items() if key not in {'explanations', 'visuals', 'original_pages', 'imageUrls'}}
+
+        prior = json.loads(show(REVISION_BASELINE, path.relative_to(REPO).as_posix()))
+        if qid in held:
+            c(d == prior and held[qid]['data_label'] == q['answer'] and held[qid]['official_label'] == official and q['answer'] != official, 'held_document_preserved')
+        else:
+            c(data_match, 'eligible_answer_labels_match')
+            c(protected(prior) == protected(d), 'protected_reading')
+            unchanged = [a['id'] for a, b in zip(segments, prior['segments']) if a['role'] in editable and a['say'] == b['say']]
+            c(not unchanged, 'post_answer_revised', unchanged)
+            images = q.get('imageUrls') or []
+            c(d.get('imageUrls', []) == images and all((REPO / 'public' / url.lstrip('/')).is_file() for url in images), 'original_image_urls')
+        visuals = d.get('visuals', [])
+        available = {seg['id'] for seg in segments if seg['role'] in {'reason', 'summary', 'recap'}}
+        used = set()
+        for slide in visuals:
+            targets = slide['after_segment']
+            targets = set(targets if isinstance(targets, list) else [targets])
+            c(targets and targets <= available and used.isdisjoint(targets)
+              and 1 <= len(slide['rows']) <= 4 and all(len(row) >= 2 and all(row) for row in slide['rows']), 'visuals_structure')
+            used.update(targets)
+        if qid in {f'au-2025a-am1-q{n}' for n in (1, 3, 7, 10, 19, 29)}:
+            c(any(v.get('pinned_numbers') for v in visuals), 'calculation_pins')
+        if qid in {f'au-2025a-am1-q{n}' for n in (3, 7, 29)}:
+            c(any(f['kind'] == 'figure' and (ROOT / f['path']).is_file() for f in d.get('original_pages', [])), 'official_figure_available')
+        status = 'FAIL' if any(r.get('question_id') == qid for r in failures) else 'HELD' if qid in held else 'PASS'
+        results.append({'question_id':qid,'status':status,'checks':per,'sha256':hashlib.sha256(path.read_bytes()).hexdigest()})
     counts = Counter(k for r in results for k,v in r['checks'].items() if v)
     report = {'unitId':manifest['unitId'],'checked_at':datetime.now(timezone.utc).isoformat(),
               'source_revision':rev,'brief_revision':manifest['brief_revision'],
-              'status':'FAIL' if failures else ('PASS_WITH_SOURCE_DISCREPANCY' if warnings else 'PASS'),
+              'status':'FAIL' if failures else ('PASS_WITH_HELD' if held else 'PASS'),
+              'revision_baseline':REVISION_BASELINE,'held':manifest['held'],
+              'counts':dict(Counter(r['status'] for r in results)),
               'question_count':len(results),'failure_count':len(failures),'warning_count':len(warnings),
               'pass_counts':dict(counts),'failures':failures,'warnings':warnings,
               'limitations':['source_refの網羅は確認するが意味の完全一致を自動証明するものではない。',

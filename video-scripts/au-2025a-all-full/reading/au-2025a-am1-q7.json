@@ -222,7 +222,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。エーと、ビーの否定の、論理積です。",
+      "say": "正解はア。今回が1で、前回が0のときだけ、押されたと分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -233,7 +233,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "放された状態から押された状態への変化では、今回のエーが一、前回のビーがゼロです。エーと、ビーの否定が、ともに一になる論理積を選びます。",
+      "say": "条件は、放した状態が0、押した状態が1、エーは今回、ビーは前回です。アは、エーとビーの否定の論理積、でした。否定は0と1を入れ替えます。論理積は両方が1なら成り立つので、今回は1、前回は0という組だけを検出できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -244,7 +244,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは今回がゼロ、前回が一となる場合です。押された状態から放された状態への変化を検出します。",
+      "say": "イは、今回の値を否定し、前回の値と論理積を取る、でした。前回は1で今回は0、つまりボタンを放した瞬間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -255,7 +255,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは論理和なので、今回が一か、前回がゼロなら成立します。変化していない場合にも一となり、押された瞬間に限定できません。",
+      "say": "ウは、エーとビーの否定の論理和、でした。片方だけが1でも成り立つので、例えば押し続けている場合まで含みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,7 +266,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エも論理和で、今回がゼロか、前回が一なら成立します。求める状態変化を表していません。",
+      "say": "エは、エーの否定とビーの論理和、でした。放したままでも前半が1になり、押した瞬間を検出できません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -277,7 +277,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "押された瞬間は、今回が一、前回がゼロです。",
+      "say": "押した瞬間には、今回が押されていて、前回は放されていたという二つの条件がそろいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -320,6 +320,45 @@
     {
       "claim": "ア a AND NOT b、イ NOT a AND b、ウ a OR NOT b、エ NOT a OR b。原典で否定の対象を確認。本文の上線記号も発話で補完。originalは保持。",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_qs.pdf#page=6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "table",
+      "title": "スイッチを押した瞬間の判定",
+      "rows": [
+        [
+          "前回 b",
+          "0：放されていた → NOT b は1"
+        ],
+        [
+          "今回 a",
+          "1：押されている"
+        ],
+        [
+          "判定",
+          "a AND NOT b が1になる"
+        ]
+      ],
+      "caption": "論理積なので、2つの条件が両方そろったときだけ",
+      "pinned_numbers": [
+        "放された状態 0",
+        "押された状態 1",
+        "a 今回・b 前回"
+      ],
+      "progressive": true
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q7.png"
     }
   ]
 }

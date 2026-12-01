@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。インターネットから内部の公開ウェブサーバへの通信を中継するという説明です。",
+      "say": "正解はア。外から公開ウェブサーバーへ向かう通信を中継します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "リバースプロキシは、公開サーバ側の窓口として外部からの要求を受け、内部のウェブサーバへ中継します。",
+      "say": "アは、インターネットから公開ウェブサーバーへの中継、でした。利用者の要求を代理で受け、内部のサーバーに届けるのがリバースプロキシです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-イ",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "攻撃を検知するのは侵入検知の役割です。通信の中継そのものとは異なります。",
+      "say": "イは、外からの通信を監視し、攻撃を検知する、でした。監視する仕組みの説明で、要求を受け取って受け渡す役割とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "仮想的な専用ネットワークを作るのは、ブイピーエヌの説明です。",
+      "say": "ウは、仮想的な専用ネットワークを作る、でした。これはブイピーエヌの働きです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "内部の端末から外部への通信を代理するのは、通常のフォワードプロキシです。代理する側の向きで区別します。",
+      "say": "エは、内部のパソコンから外への中継、でした。出ていく通信を代理するフォワードプロキシに当たります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "リバースプロキシは、サーバへ向かう通信を代理で受けます。",
+      "say": "リバースプロキシはサーバー側の前に立ち、フォワードプロキシは利用者の側に立ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,29 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "プロキシが代理する通信",
+      "rows": [
+        [
+          "リバース",
+          "外の利用者 → 公開サーバーへの要求"
+        ],
+        [
+          "フォワード",
+          "組織内の利用者 → インターネットへの要求"
+        ]
+      ],
+      "caption": "要求を代理する側が違う"
     }
   ]
 }

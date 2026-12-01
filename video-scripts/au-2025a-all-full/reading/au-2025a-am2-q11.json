@@ -214,7 +214,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。レッドマインです。",
+      "say": "正解はイ。チケットで仕事の進み具合を管理できるのはレッドマインです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "レッドマインは、作業をチケットとして記録し、状態や担当を管理できます。課題の起票から解決までのワークフローに利用できます。",
+      "say": "イは、レッドマインでした。チケットとは一つの仕事を記録したカードです。担当者や期限、調査中や完了といった状態を記録して、複数の人で進み具合を追います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,7 +236,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ジェンキンスは、ビルドやテストなどの処理を自動化するためのツールです。",
+      "say": "アは、ジェンキンスでした。プログラムを組み立てたり、テストを自動で動かしたりします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,7 +247,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "セレニウムは、ウェブブラウザの操作を自動化してテストするためのツールです。",
+      "say": "ウは、セレニウムでした。ブラウザーを人が操作する代わりに自動で動かして、ウェブ画面をテストできます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -258,7 +258,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ザビックスは、サーバやネットワークなどの状態を監視するツールです。",
+      "say": "エは、ザビックスでした。サーバーやネットワークを監視し、異常を知らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -269,7 +269,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "チケットで作業の状態を追う管理ツールが、レッドマインです。",
+      "say": "チケットを作り、調査から完了まで状態を追う目的にはレッドマインを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -329,6 +329,37 @@
     {
       "claim": "各OSSの用途の区別",
       "source": "https://www.zabbix.com/documentation/current/en/manual/introduction/about"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "compare",
+      "title": "4つのオープンソースの役割",
+      "rows": [
+        [
+          "Redmine",
+          "チケットで仕事や障害の対応を管理"
+        ],
+        [
+          "Jenkins",
+          "ビルド・テストなどを自動実行"
+        ],
+        [
+          "Selenium",
+          "ブラウザーの操作を自動化"
+        ],
+        [
+          "Zabbix",
+          "サーバーやネットワークを監視"
+        ]
+      ],
+      "caption": "何を管理し、何を自動化するのかで区別"
     }
   ]
 }

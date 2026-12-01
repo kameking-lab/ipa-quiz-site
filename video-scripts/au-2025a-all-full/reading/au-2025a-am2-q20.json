@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。利用状況の可視化によって、許可を得ずクラウドを利用している者を特定できるという説明です。",
+      "say": "正解はイ。従業員がどのクラウドを使っているかを把握し、無許可の利用を見つけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -183,7 +183,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "キャスビーは、クラウドを利用する組織側で利用状況の可視化や制御に使います。可視化によって、許可を得ていないクラウド利用を見つけられます。",
+      "say": "イは、利用者側の管理者が、クラウドの利用を見えるようにして無許可の利用を特定する、でした。キャスビーは、組織と外部のクラウドの間で、利用状況を確認したり、会社のルールを適用したりする仕組みです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,7 +194,7 @@
       "id": "reason-ア",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アはクラウド自体の脆弱性診断です。従業員がどのクラウドを使うかを可視化する用途とは異なります。",
+      "say": "アは、使っているクラウドの弱点を診断する、でした。サービスの弱点を点検する用途とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -205,7 +205,7 @@
       "id": "reason-ウ",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウはサービス提供者側の可用性対策です。利用組織側でクラウドへのアクセスを管理する役割と区別します。",
+      "say": "ウは、クラウド運営側でサービス妨害の被害を抑える、でした。運営側の回線などを守る対策です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -216,7 +216,7 @@
       "id": "reason-エ",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "入退室管理は施設の物理的な対策です。クラウドへのアクセスを管理するキャスビーの用途ではありません。",
+      "say": "エは、施設の入退室を管理する、でした。管理するのは建物に入る人で、クラウドの使い方とは異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "キャスビーで利用状況を可視化し、無許可のクラウド利用を把握します。",
+      "say": "キャスビーを使うと、組織の人がどのクラウドを利用しているかを把握し、利用ルールを適用できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,33 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_au_am2_ans.pdf#問20"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-main",
+        "reason-ア",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "steps",
+      "title": "CASBでクラウド利用を管理",
+      "rows": [
+        [
+          "見えるようにする",
+          "従業員のクラウド利用を把握"
+        ],
+        [
+          "照合",
+          "組織が許可しているサービスと比べる"
+        ],
+        [
+          "対処",
+          "無許可の利用を見つけ、ルールを適用"
+        ]
+      ],
+      "caption": "サービスを利用する組織側での管理"
     }
   ]
 }

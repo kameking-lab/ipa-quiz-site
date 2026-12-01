@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "200",
       "error_span": "200",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "250",
       "error_span": "250",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "700",
       "error_span": "700",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -284,7 +284,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。450万円です。",
+      "say": "正解はウ。予定より人件費が450万円増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -295,7 +295,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "八月と九月に四人が抜けるため、八人月が不足します。引継ぎで元の四人も半月開発をしないため、さらに二人月が不足します。合計十人月を残る二か月で補うには五人必要です。五人を二点五か月雇う費用は千二百五十万円。離脱する四人の二か月分、八百万円を差し引くと、増加は四百五十万円です。",
+      "say": "条件は、4人が8月と9月に離れ、7月の半月は引継ぎで開発できません。新旧とも、仕事の速さは同じです。人件費は1人が1か月働くごとに100万円で、引継ぎにも掛かります。作業量は、離脱で8人月、引継ぎで2人月減ります。8月と9月の2か月で10人月を補うには、新しく5人必要です。5人は半月の引継ぎを含め、2.5か月在籍します。その1250万円から、離脱で浮く800万円を引くと、ウの450万円です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -306,7 +306,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "増員費用から離脱者の費用減を引き、引継ぎ中の費用も数えます。",
+      "say": "開発ができる時間で人数を決め、人件費には開発をしない引継ぎの期間も含めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -325,6 +325,38 @@
       "literal": "・",
       "meaning": "箇条書きの先頭又は並列語句の区切り",
       "reading": "文や語句の切れ目として読む"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "開発作業の不足と人件費の増加",
+      "rows": [
+        [
+          "不足する作業",
+          "4 × 2 ＋ 4 × 0.5 ＝ 10人月"
+        ],
+        [
+          "追加人数",
+          "10人月 ÷ 2か月 ＝ 5人"
+        ],
+        [
+          "増える人件費",
+          "5 × 2.5 × 100 ＝ 1,250万円"
+        ],
+        [
+          "差し引き",
+          "1,250 − 4 × 2 × 100 ＝ 450万円"
+        ]
+      ],
+      "caption": "引継ぎ中は開発作業なし。両者に人件費は発生",
+      "pinned_numbers": [
+        "離脱 4人・2か月",
+        "引継ぎ 0.5か月",
+        "1人月 100万円"
+      ],
+      "progressive": true
     }
   ]
 }

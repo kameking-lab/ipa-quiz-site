@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "10",
       "error_span": "10",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -52,7 +52,7 @@
       "verdict": "incorrect",
       "judgement_span": "80",
       "error_span": "80",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -72,7 +72,7 @@
       "verdict": "incorrect",
       "judgement_span": "800",
       "error_span": "800",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-main"
       ]
@@ -214,7 +214,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。100個です。",
+      "say": "正解はウ。送信するパケットは100個です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "千二百五十バイトは一万ビットです。一パケットの送信時間は、毎秒百メガビットでは零点一ミリ秒、毎秒一ギガビットでは零点零一ミリ秒です。送信間隔は両方で等しいため差には影響せず、一個につき零点零九ミリ秒の差です。九ミリ秒をこれで割ると百個になります。",
+      "say": "条件は、1個1250バイト、回線が毎秒100メガビットと1ギガビットで、全体の差が9ミリ秒です。送信間隔はどちらも1ミリ秒なので、差を取ると打ち消されます。1250バイトは1万ビットです。1個を送るのに、遅い回線は0.1ミリ秒、速い回線は0.01ミリ秒です。差は0.09ミリ秒です。9を0.09で割ると、ウの100個です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,7 +236,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "共通の送信間隔は相殺し、一パケットの時間差から個数を求めます。",
+      "say": "パケットの個数は、全体の時間差を1個を送る時間の差で割って求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,6 +275,39 @@
     {
       "claim": "正解のラベルと選択肢の判定",
       "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_koudo_am1_ans.pdf#問10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "パケット1個の送信時間を比較",
+      "rows": [
+        [
+          "データ量",
+          "1,250 × 8 ＝ 10,000ビット"
+        ],
+        [
+          "1個の送信時間",
+          "100 Mbit/sは0.1 ms、1 Gbit/sは0.01 ms"
+        ],
+        [
+          "1個当たりの差",
+          "0.1 − 0.01 ＝ 0.09 ms"
+        ],
+        [
+          "個数",
+          "9 ÷ 0.09 ＝ 100個"
+        ]
+      ],
+      "caption": "同じ回数ある1 msの送信間隔は差を取ると消える",
+      "pinned_numbers": [
+        "パケット 1,250バイト",
+        "100 Mbit/s・1 Gbit/s",
+        "送信間隔は各1 ms",
+        "全体の差 9 ms"
+      ],
+      "progressive": true
     }
   ]
 }
