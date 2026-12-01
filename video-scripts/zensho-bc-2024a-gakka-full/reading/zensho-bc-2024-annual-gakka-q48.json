@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。マイナンバーカードです。",
+      "say": "正解はイ。12桁の個人番号と顔写真が載るマイナンバーカードです。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "設問の12桁の個人番号と顔写真を載せた証明書は、マイナンバーカード。",
+      "say": "イのマイナンバーカードは、公的な身分証明書です。個人番号は、住民に割り当てられた12桁の番号です。カードには顔写真もあり、本人かどうかを確かめるときに使えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。デビットカードは支払いに使うカードで、個人番号を示す証明書は別にあります。",
+      "say": "エのデビットカードは、代金を支払うときに使うカードです。個人番号を示す証明書とは用途が違います。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "顔写真と12桁の個人番号が、この証明書を見分ける手掛かりです。",
+      "say": "カードの用途を見ると、顔写真で本人を確かめるものと、支払いに使うものを分けられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "judgement_span": "マイナンバーカード",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "ウ",
@@ -193,6 +193,23 @@
       "literal": "SD",
       "meaning": "略号または識別ラベル",
       "reading": "エス・ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "カードの主な用途",
+      "rows": [
+        [
+          "マイナンバーカード",
+          "本人の確認・12桁の個人番号"
+        ],
+        [
+          "デビットカード",
+          "買い物の支払い"
+        ]
+      ]
     }
   ]
 }

@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。専門の担当者や上司に交代してもらったりすると、客はたらい回しにされていると感じてしまう。",
+      "say": "正解はイ。苦情を最初に受けた人が、いつも1人で対応するという説明です。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "自分の判断で解決できない苦情は、経緯を共有して専門担当者や上司につなぐ。",
+      "say": "イは、たらい回しを避けるため、最初の担当者が1人で応対する案でした。自分では判断できないときは、経緯を専門の担当者や上司に伝えて引き継ぎます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。できることとできないことを明確に伝えると、際限なく期待を持たせることを防げます。",
+      "say": "ウは、できることとできないことをはっきり伝えるという説明でした。曖昧に引き受けると、相手は実現できない対応も受けられると思ってしまいます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。話を遮らずに聞くと、相手の不満の原因と事実関係を把握しやすくなります。",
+      "say": "アは、話を遮らず、まず事実をつかむという話でした。順番に聞くと、何が起き、相手が何に困っているかが分かります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "引き継ぐときは、客が同じ説明を繰り返さずに済むようにします。",
+      "say": "苦情の対応を引き継ぐときは、客に同じ説明を繰り返させないよう経緯を共有します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "相手が話している最中に話に割って入ったりすると，客は否定されていると感じて感情的になりやすい。まずは，聞くことに徹して事実を正確に把握する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -167,7 +167,7 @@
       "judgement_span": "一人で対応する",
       "error_span": "一人で対応する",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
@@ -184,6 +184,27 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "苦情を受けたら",
+      "rows": [
+        [
+          "話を聞く",
+          "何が起きたか確かめる"
+        ],
+        [
+          "対応を判断",
+          "できることを明確にする"
+        ],
+        [
+          "引き継ぐ",
+          "必要なら経緯を共有"
+        ]
+      ]
     }
   ]
 }

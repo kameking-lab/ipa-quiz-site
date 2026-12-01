@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はエ。早めに開封してもらいたい重要なメールには、件名の先頭に至急、重要などを加えると目につきやすくわかりやすくなる。",
+      "say": "正解はエ。急いで読んでほしいメールには、件名の先頭に至急や重要と入れます。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "重要度や緊急度を件名の冒頭に示すと、受信者が優先して開くべきメールを見分けやすい。",
+      "say": "エは、急いで開いてほしいとき、件名の先頭に至急や重要を加える案でした。受け取る人は本文を開く前に、どのメールを優先するか判断できます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。部署と名前を名乗ると、受信者が担当者を照合しやすくなります。",
+      "say": "ウは、アドレスで分かるので部署名や名前は不要だという話でした。本文でも名乗れば、誰が担当しているかが確実に伝わります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "件名を読んだ段階で、読む順番が分かるようにします。",
+      "say": "忙しい人が一覧で判断できるよう、件名に用件と優先度を示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "アドレスを見れば誰が送信してきたかすぐわかるので，担当部署はもちろん，名前も名乗る必要はない。",
       "error_span": "アドレスを見れば誰が送信してきたかすぐわかるので，担当部署はもちろん，名前も名乗る必要はない。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -176,7 +176,7 @@
       "judgement_span": "早めに開封してもらいたい重要なメールには，件名の先頭に「至急」，「重要」などを加えると目につきやすくわかりやすくなる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     }
   ],
   "symbols": [
@@ -189,6 +189,23 @@
       "literal": "〇〇",
       "meaning": "例示の伏せ字",
       "reading": "まるまる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "社内メールで先に伝える情報",
+      "rows": [
+        [
+          "件名",
+          "用件と必要に応じて至急・重要"
+        ],
+        [
+          "本文",
+          "部署と名前"
+        ]
+      ]
     }
   ]
 }

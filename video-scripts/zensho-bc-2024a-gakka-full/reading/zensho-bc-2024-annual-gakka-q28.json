@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はア。ゆとりを持たせた計画だと時間に無駄ができ、仕事の効率が悪くなるため、仕事と仕事の間に空いた時間がないように計画を立てるとよい。",
+      "say": "正解はア。仕事の間に空き時間がないよう予定を立てるという案です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "予定には、仕事の遅れや突発的な依頼に対応できる余裕を取る。",
+      "say": "アは、効率を上げるために仕事と仕事の間を空けないという話でした。予想より長くかかる仕事や、急な依頼が入ることもあります。予定に少し余裕を作ると、その時間で対応できます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。共有の予定表は、一人が変更した予定を他の関係者にも伝えやすくします。",
+      "say": "イは、グループウェアで予定の変更を共有する案でした。グループウェアは、職場で予定などを共同管理できる道具です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "空き時間をすべてなくす計画は見直しにくい。",
+      "say": "空き時間を入れておくと、1件の遅れが後の予定すべてに広がるのを防げます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,14 +152,14 @@
       "judgement_span": "空いた時間がないように",
       "error_span": "空いた時間がないように",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "グループウェアを用いると，スケジュールに変更があってもすぐに社内で情報を共有することができる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -177,6 +177,23 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "予定の立て方",
+      "rows": [
+        [
+          "予定を詰める",
+          "遅れが次の仕事に響く"
+        ],
+        [
+          "余裕を入れる",
+          "遅れや急な依頼に対応できる"
+        ]
+      ]
     }
   ]
 }

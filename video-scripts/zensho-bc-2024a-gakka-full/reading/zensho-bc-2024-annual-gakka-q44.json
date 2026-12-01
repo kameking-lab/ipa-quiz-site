@@ -520,7 +520,7 @@
       "id": "s46",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "入荷後に連絡すると申し出れば、客は商品が届いたことを確認してから来店できる。",
+      "say": "アは、商品が店に届き次第、お客さん本人に連絡すると申し出る例でした。客は、品物があると分かってから店へ行けます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -528,7 +528,7 @@
       "id": "s47",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。店内アナウンスでは、来店前の客へ到着を知らせられません。",
+      "say": "イは、商品が届いたら毎日店内で放送する案でした。店内放送は、まだ来店していない客に届きません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -536,7 +536,7 @@
       "id": "s48",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "客に連絡する時点を、商品の入荷時と具体的に示します。",
+      "say": "品切れの客には、次にいつ来ればよいかを判断できる情報を届けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -548,14 +548,14 @@
       "judgement_span": "商品が入荷し次第，ご連絡を差し上げますが",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s45"
+      "covered_by": "s46"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "お客様がいらしたときに分かるように，届き次第，毎日何度も店内アナウンスをいたしますが",
       "error_span": "お客様がいらしたときに分かるように，届き次第，毎日何度も店内アナウンスをいたしますが",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s47"
     },
     {
@@ -620,6 +620,23 @@
       "literal": "④",
       "meaning": "穴埋め箇所",
       "reading": "空欄4、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s46",
+      "kind": "compare",
+      "title": "入荷の知らせ方",
+      "rows": [
+        [
+          "本人に連絡",
+          "来店前に分かる"
+        ],
+        [
+          "店内放送",
+          "店にいる人に届く"
+        ]
+      ]
     }
   ]
 }

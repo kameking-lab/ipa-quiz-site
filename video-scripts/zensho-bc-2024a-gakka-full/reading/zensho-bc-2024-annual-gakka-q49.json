@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はエ。親展の位置は切手の下ではなく、切手と郵便番号の間に書く。",
+      "say": "正解はエ。親展を切手の下から郵便番号との間へ移す、という直し方です。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "封筒の表面の親展表示は切手の下にある。",
+      "say": "エは、親展を切手と郵便番号の間へ移す案でした。親展とは、宛名に書いた本人に開けてほしいという意味です。この縦書きの封筒では、切手の下に書く位置で合っています。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。会社や部署だけに宛てる場合は御中、個人名に宛てる場合は様を使います。",
+      "say": "イは、個人宛の御中を様に直すという案でした。部署までしか書かないなら御中を使います。その中の特定の人に送るなら様を使います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "切手と郵便番号の間に移す必要があるとする肢が不適切。",
+      "say": "封筒では、誰に宛てるかで敬称を選び、受取人本人に開けてほしいときは親展と書きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "個人宛なので，「御中」ではなく，「様」と書く。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -206,7 +206,7 @@
       "judgement_span": "切手と郵便番号の間に書く",
       "error_span": "切手と郵便番号の間に書く",
       "reason_mode": "detailed",
-      "covered_by": "s11"
+      "covered_by": "s12"
     }
   ],
   "figures": [
@@ -215,6 +215,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "image_url": "/questions/zensho-bc/2024-14-q49.webp"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "封筒に書く言葉",
+      "rows": [
+        [
+          "会社や部署が宛先",
+          "御中"
+        ],
+        [
+          "個人が宛先",
+          "様"
+        ],
+        [
+          "本人だけに開封を頼む",
+          "親展"
+        ]
+      ]
     }
   ]
 }

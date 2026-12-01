@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はエ。出入口が中央にある場合は、入って正面に向かって左側が上座、右側が下座である。",
+      "say": "正解はエ。入口が中央なら必ず左が上座になるという説明です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "上座・下座は出入口との位置関係や椅子の配置で判断する。",
+      "say": "エは、入口が中央なら入って左が上座、右が下座という話でした。上座とは、客や目上の人に勧める席です。左右だけで決めず、出入口からの距離や椅子の配置を確かめます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。案内役から席を指定された場合は、指定された席に座ります。",
+      "say": "イは、案内役に席を指定されたらそこに座るという話でした。案内する側が部屋のつくりや来客の状況を考えて席を決めています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "入口が中央にあるだけで左右を固定する肢が不適切。",
+      "say": "上座は、入口との距離や部屋のつくりで考え、指定があれば案内に従います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "案内人に席を指定されたときは，上座・下座に関わらず，勧められた席に座る。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -176,7 +176,24 @@
       "judgement_span": "左側が上座，右側が下座",
       "error_span": "左側が上座，右側が下座",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "勧める席を考える",
+      "rows": [
+        [
+          "指定がある",
+          "案内された席に座る"
+        ],
+        [
+          "指定がない",
+          "入口との距離や椅子の配置を確認"
+        ]
+      ]
     }
   ]
 }

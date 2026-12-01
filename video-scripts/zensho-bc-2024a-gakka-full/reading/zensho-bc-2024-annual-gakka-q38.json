@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。起承転結という文章構成で作成する。ビジネスでの文書はすべて結論を最後にすることが基本である。",
+      "say": "正解はイ。すべてのビジネス文書で結論を最後にするという決め方です。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ビジネス文書では要件や結論を先に示す構成も使う。",
+      "say": "イは、話が順に展開する起承転結を使い、結論を必ず最後に置くという案でした。仕事の文書では、読み手が最初に要件を知る必要があります。たとえば会議の案内なら、日時や出欠の依頼が先に分かると便利です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。以下は境界の値を含み、未満は含みません。",
+      "say": "ウは、以下と未満の意味を混同しないという話でした。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "数量や金額で使うときは区別します。",
+      "say": "10以下なら10を含みます。10未満なら10を含みません。数量や金額の条件が変わるので書き分けます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "結論は必ず最後とする点が不適切。",
+      "say": "文書を受け取る人が、目的と必要な対応をすぐ分かる順に書きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "judgement_span": "すべて結論を最後にする",
       "error_span": "すべて結論を最後にする",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
@@ -184,6 +184,23 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "数の範囲の書き分け",
+      "rows": [
+        [
+          "10以下",
+          "10を含む"
+        ],
+        [
+          "10未満",
+          "10を含まない"
+        ]
+      ]
     }
   ]
 }

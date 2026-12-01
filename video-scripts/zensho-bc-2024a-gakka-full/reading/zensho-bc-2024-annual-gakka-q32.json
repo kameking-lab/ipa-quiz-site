@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。一定数以上の事例やサンプルなどを観察し、収集したデータから仮説を立て、結論を導く方法である。",
+      "say": "正解はイ。観察した事例の共通点から仮説や結論を導く方法です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "帰納法では、観察した個別の事例に見られる共通点をもとに仮説や結論を導く。",
+      "say": "イは、いくつかの事例やデータを観察して仮説を立てる説明でした。仮説は、まだ確かめ切っていない考えです。帰納法では、例えば複数の店で同じ傾向が見られたことから、地域全体にもその傾向があるか考えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。大前提と小前提から結論を導くのは、演繹法の考え方です。",
+      "say": "アは、大前提と小前提を組み合わせて結論を出す方法でした。一般的なルールと個別の事実から結論を出す演繹法です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。漏れと重複をなくすのは、要素を分類するときの基準です。",
+      "say": "ウは、必要な要素を漏れなく、重複なく集める方法でした。これは分類を整理する考え方です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "帰納法は個々の観察から、より一般的な結論へ進む考え方です。",
+      "say": "帰納法は事例から一般的な見方を考え、演繹法は一般的なルールを個別の事例に当てはめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "大前提とする条件があり，そこに小前提をつけ加えることで，説得力のある結論を導き出す方法である。",
       "error_span": "大前提とする条件があり，そこに小前提をつけ加えることで，説得力のある結論を導き出す方法である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -168,14 +168,14 @@
       "judgement_span": "一定数以上の事例やサンプルなどを観察し，収集したデータから仮説を立て，結論を導く方法である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "物事を考える際に，必要な要素を網羅しつつも，それらが重複しないようにする考え方である。",
       "error_span": "物事を考える際に，必要な要素を網羅しつつも，それらが重複しないようにする考え方である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -185,6 +185,23 @@
       "error_span": "前提となるルールに，目の前で起きている物事を当てはめ，「当てはまるかどうか」で結論を出す方法である。",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "考えを導く方向",
+      "rows": [
+        [
+          "帰納法",
+          "個別の事例 → 共通する傾向"
+        ],
+        [
+          "演繹法",
+          "一般のルール → 個別の結論"
+        ]
+      ]
     }
   ]
 }

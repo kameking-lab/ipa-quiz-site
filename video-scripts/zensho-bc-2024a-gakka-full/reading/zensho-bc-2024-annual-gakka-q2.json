@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。ズボンは折り目がついており、膝の生地が伸びていないものがよい。",
+      "say": "正解はウ。折り目が整い、膝の生地が伸びていないズボンです。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "折り目や膝の生地の状態は、着用時に整って見えるかの判断材料になる。",
+      "say": "ウは、折り目があり、膝が伸びていないズボンを選ぶという話でした。膝はよく曲げるので、生地が伸びやすい場所です。膝が出たままだと、服の形が崩れて見えます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。ネクタイを締めたときは、襟元の第一ボタンを留めて整えます。",
+      "say": "アは、ネクタイをしていても襟元の第1ボタンを開けるという話でした。ネクタイを締めるときはボタンを留めて襟を整えます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。スーツの袖口からワイシャツが少し見える着方が一般的です。",
+      "say": "エは、シャツの袖口を上着に隠すという話でした。スーツでは、シャツの袖口が少し見える着方が一般的です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "着る前に、ズボンの折り目と、膝の伸びを確認します。",
+      "say": "服を整えるときは、着る前に襟元、袖口、ズボンの膝まで確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "ワイシャツの第一ボタンを締めると苦しそうに見えるので，ネクタイをしている時は開けておいてよい。",
       "error_span": "ワイシャツの第一ボタンを締めると苦しそうに見えるので，ネクタイをしている時は開けておいてよい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -176,15 +176,36 @@
       "judgement_span": "ズボンは折り目がついており，膝の生地が伸びていないものがよい。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "汚れてしまわないように，ワイシャツの袖口はスーツから出ないようにする。",
       "error_span": "汚れてしまわないように，ワイシャツの袖口はスーツから出ないようにする。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "スーツを着たときの確認",
+      "rows": [
+        [
+          "襟元",
+          "ネクタイを締めるときは第1ボタンを留める"
+        ],
+        [
+          "袖口",
+          "シャツが少し見える"
+        ],
+        [
+          "ズボン",
+          "折り目と膝の生地を確認"
+        ]
+      ]
     }
   ]
 }

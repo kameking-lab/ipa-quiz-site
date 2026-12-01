@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。発言者名は個人情報となるため記録しない。ただし、発言内容は詳細に記録する。",
+      "say": "正解はウ。議事録で、発言した人の名前を記録しないという説明です。",
       "transform_codes": [
         "format",
         "label"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "発言内容と発言者の対応が分かるように記録する。",
+      "say": "ウは、発言だけを詳しく記録し、発言者の名前は書かないという案でした。議事録は、会議で話し合ったことや決めたことの記録です。誰の発言か分かれば、あとで確認できます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。決定事項と担当、期限を残しておくと、会議後に実行の進み具合を確認できます。",
+      "say": "エは、決定事項と担当者、日程を箇条書きにするという話でした。会議後に、誰がいつまでに何をするか確認できます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "発言者名を一律に書かないとする点が不適切。",
+      "say": "議事録は、何を話したかに加え、誰が発言し、誰がいつ実行するかを残します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "judgement_span": "発言者名は個人情報となるため記録しない",
       "error_span": "発言者名は個人情報となるため記録しない",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
@@ -176,6 +176,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "議事録に残すこと",
+      "rows": [
+        [
+          "発言",
+          "誰が何を言ったか"
+        ],
+        [
+          "決定",
+          "何を決めたか"
+        ],
+        [
+          "実行",
+          "担当者と期限"
+        ]
+      ]
     }
   ]
 }

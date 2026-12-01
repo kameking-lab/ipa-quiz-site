@@ -518,7 +518,7 @@
       "id": "s46",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。担当者は取扱商品の日々の在庫管理を行い、欠品がないようにする。",
+      "say": "正解はウ。取扱商品の在庫を毎日確かめ、品切れを防ぎます。",
       "transform_codes": [
         "format",
         "label"
@@ -529,7 +529,7 @@
       "id": "s47",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "担当者が日々の在庫を確かめて補充すれば、客が来店してから品切れを知る事態を減らせます。",
+      "say": "ウは、担当者が商品の在庫を日々管理するという案でした。在庫は、すぐに売れるよう店に用意している商品です。残りが少ない段階で補充すれば、客が来てから品切れに気づく事例を減らせます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -537,7 +537,7 @@
       "id": "s48",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。入荷を約束する前に、仕入れ先へ在庫と納期を確認します。",
+      "say": "イは、仕入れ先に確かめず、近日中に入ると約束する例でした。予定が決まっていなければ約束どおりに入荷しないことがあるので、先に納期を確認します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -545,7 +545,7 @@
       "id": "s49",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "日々在庫を把握しておくと、売り切れの予防と正確な案内に役立ちます。",
+      "say": "売り場の在庫は店が管理し、入荷の約束は確認してから伝えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -564,7 +564,7 @@
       "verdict": "incorrect",
       "judgement_span": "確認はせずに近日中に入荷すると確約して，客を納得させてから商品を注文する。",
       "error_span": "確認はせずに近日中に入荷すると確約して，客を納得させてから商品を注文する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s48"
     },
     {
@@ -573,7 +573,7 @@
       "judgement_span": "担当者は取扱商品の日々の在庫管理を行い，欠品がないようにする。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s46"
+      "covered_by": "s47"
     },
     {
       "choice_label": "エ",
@@ -629,6 +629,27 @@
       "literal": "下線部③",
       "meaning": "指定された下線部",
       "reading": "印の3の部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s47",
+      "kind": "steps",
+      "title": "品切れを減らす",
+      "rows": [
+        [
+          "日々確認",
+          "在庫の残量を把握"
+        ],
+        [
+          "補充",
+          "なくなる前に手配"
+        ],
+        [
+          "案内",
+          "入荷予定は確認して伝える"
+        ]
+      ]
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はア。応接室などへの誘導は、ドアが外開きの時は客を先に入室させ、ドアが内開きの時は自分が先に入室し客を招き入れる。",
+      "say": "正解はア。外開きなら客が先、内開きなら案内する人が先に入ります。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ドアの開く向きに応じて、客が通りやすい順番で入室する。",
+      "say": "アは、ドアの外開きと内開きで順番を変える例でした。外側に開くなら、案内役が外でドアを支え、客を先に通せます。内側に開くなら、案内役が先に中へ入り、客を招き入れます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。廊下では、客が迷わないように少し前を歩いて進行方向を示します。",
+      "say": "イは、背中を見せないよう客の真横を歩くという話でした。案内役が少し前を歩けば、客は曲がる場所や進む方向が分かります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "案内役は、扉で客の進路をふさがない位置を取ります。",
+      "say": "案内の順番は、客が次に進む方向を分かりやすくし、通りやすくするために決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,14 +152,14 @@
       "judgement_span": "応接室などへの誘導は，ドアが外開きの時は客を先に入室させ，ドアが内開きの時は自分が先に入室し客を招き入れる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "客と一緒に廊下を歩くときは，自分の背中が客の視界に入らないように，横に並ぶとよい。",
       "error_span": "客と一緒に廊下を歩くときは，自分の背中が客の視界に入らないように，横に並ぶとよい。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -177,6 +177,23 @@
       "error_span": "得意先や長年の取引先との関係はとても重要なので，受付では，約束がなくても他の客より優先して案内する。",
       "reason_mode": "omitted_trivial",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ドアの開き方と入室順",
+      "rows": [
+        [
+          "外開き",
+          "客が先に入る"
+        ],
+        [
+          "内開き",
+          "案内役が先に入り客を招く"
+        ]
+      ]
     }
   ]
 }

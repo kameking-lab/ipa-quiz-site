@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。呼び出し音が鳴り、受話器をとったとき、もしもし、全商商事株式会社のまるまるです。",
+      "say": "正解はウ。会社の電話に出るとき、もしもし、から始める例です。",
       "transform_codes": [
         "format",
         "label"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "受電時は挨拶して社名などを名乗る。",
+      "say": "ウは、受話器を取って、もしもし、と言ってから名乗る例でした。会社の電話では、お電話ありがとうございます、などのあいさつをして、社名などを名乗ります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。担当者が不在なら、伝言を預かるかどうかを相手に尋ねます。",
+      "say": "イは、担当者が不在なら、伝言を承るか相手に尋ねる例でした。相手が伝言を希望すれば、用件を預かって担当者に伝えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "もしもしで応対を始める例が不適切。",
+      "say": "会社の電話では、最初のひと言で、どこにつながったかを相手に伝えます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "担当者が不在のとき，「もしよろしければ伝言を承りますが」",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "judgement_span": "もしもし",
       "error_span": "もしもし",
       "reason_mode": "detailed",
-      "covered_by": "s08"
+      "covered_by": "s09"
     },
     {
       "choice_label": "エ",
@@ -186,6 +186,23 @@
       "literal": "◯◯",
       "meaning": "例示の伏せ字",
       "reading": "まるまる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "会社の電話を受ける",
+      "rows": [
+        [
+          "最初",
+          "あいさつと社名"
+        ],
+        [
+          "担当者が不在",
+          "伝言を預かるか確認"
+        ]
+      ]
     }
   ]
 }
