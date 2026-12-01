@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。胆汁はアルカリ性で、蛋白質を分解するトリプシンなどの消化酵素を含んでいるです。",
+      "say": "正解は3番。胆汁にトリプシンなどの消化酵素が含まれる、という記述が誤りです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "胆汁は消化酵素を含みません。トリプシンは膵液に由来する蛋白質分解酵素です。",
+      "say": "3番は、胆汁にトリプシンが含まれるという記述です。消化酵素は食べ物を小さな成分に分けます。トリプシンは膵液の酵素で、たんぱく質を分解します。胆汁にはこのような酵素がなく、脂肪を細かな粒にして消化を助けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、小腸で吸収されたブドウ糖やアミノ酸は、門脈を経て肝臓へ運ばれます。",
+      "say": "1番は、ブドウ糖とアミノ酸が門脈を通るという記述です。小腸の絨毛は、栄養を吸収する小さな突起です。栄養は突起の中の細い血管に入り、肝臓へ向かう門脈に集まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、無機塩やビタミン類は、消化酵素で分解してから吸収する栄養素ではありません。",
+      "say": "2番の無機塩やビタミンは、消化酵素で分解する段階を経ずに吸収されます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、胃酸によってペプシノーゲンがペプシンとなり、蛋白質の消化に働きます。",
+      "say": "4番は、胃酸の働きでペプシンができるという記述です。分泌された直後のペプシノーゲンは、まだ酵素として働きません。胃の中で酸に触れると、たんぱく質を切るペプシンになります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、胃から届く酸性の消化物は、十二指腸でアルカリ性の膵液により中和されます。",
+      "say": "5番は、十二指腸でアルカリ性の膵液が酸を中和するという記述です。十二指腸は胃の先にある小腸の入口です。そこに膵液が加わり、胃から流れてきた消化物の酸性が弱まります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -167,7 +167,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "胆汁と膵液は、消化における役割が異なります。",
+      "say": "脂肪を細かく分ける胆汁と、酵素を運ぶ膵液を区別しましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -176,9 +176,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ブドウ糖とアミノ酸は、小腸の絨毛の毛細血管に吸収され、門脈を通って肝臓に運ばれる。",
+      "judgement_span": "門脈を通って肝臓に運ばれる",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -186,7 +186,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "無機塩及びビタミン類は、酵素による分解を受けないでそのまま吸収される。",
+      "judgement_span": "酵素による分解を受けないで",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -196,8 +196,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "胆汁はアルカリ性で、蛋白質を分解するトリプシンなどの消化酵素を含んでいる。",
-      "error_span": "胆汁はアルカリ性で、蛋白質を分解するトリプシンなどの消化酵素を含んでいる。",
+      "judgement_span": "トリプシンなどの消化酵素を含んでいる",
+      "error_span": "トリプシンなどの消化酵素を含んでいる",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -206,9 +206,9 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ペプシノーゲンは、胃酸によってペプシンという消化酵素になり、蛋白質を分解する。",
+      "judgement_span": "胃酸によってペプシン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -216,9 +216,9 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "十二指腸に胃から酸性の消化物が入ってくると、アルカリ性の膵液が分泌され、酸を中和する。",
+      "judgement_span": "アルカリ性の膵液が分泌され、酸を中和する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -232,6 +232,24 @@
     {
       "claim": "消化器系の解説に関係する規定・資料",
       "source": "https://www.mhlw.go.jp/bunya/iyakuhin/ippanyou/pdf/shiken_h26_141111_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "胆汁と膵液",
+      "rows": [
+        [
+          "胆汁",
+          "脂肪を細かな粒にする"
+        ],
+        [
+          "膵液",
+          "消化酵素を運ぶ"
+        ]
+      ],
+      "caption": "トリプシンを運ぶのは膵液"
     }
   ]
 }

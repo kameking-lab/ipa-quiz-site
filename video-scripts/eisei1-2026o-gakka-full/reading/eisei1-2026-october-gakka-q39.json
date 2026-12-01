@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。発汗とは、水分が皮膚から蒸発する現象をいい、不感蒸泄とは、水分が呼気により失われる現象をいうという選択肢です。",
+      "say": "正解は2番。発汗を単なる皮膚からの蒸発とし、不感蒸泄を呼気だけに限った記述が誤りです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "不感蒸泄には皮膚からの蒸発も含まれます。発汗と皮膚からの蒸発を同一視しないことが要点です。",
+      "say": "2番は、発汗を皮膚からの蒸発、不感蒸泄を吐く息だけとしています。発汗は汗腺から汗が出ることです。不感蒸泄は、気付かないうちに水分が失われることです。吐く息だけでなく、汗をかいていないときの皮膚からも水分は蒸発します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、暑い環境で出た汗が蒸発するとき、気化熱として体の熱が奪われます。",
+      "say": "1番は、汗の蒸発で体から逃げる熱が増えるという記述です。水が液体から気体になるには熱が要ります。その熱を皮膚から受け取るので、汗が蒸発すると体が冷えます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、外部の変化に対し、体内の状態を一定に維持しようとする性質が恒常性です。",
+      "say": "3番の恒常性は、外の温度などが変わっても、体の中を一定に保とうとする働きです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、体温調節の中枢は、間脳の視床下部にあります。呼吸中枢とは区別します。",
+      "say": "4番の視床下部は、体温の変化に合わせて発汗などを調節する脳の部分です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この設問の計算条件では、100ジーの水分の蒸発による放熱が体温約1度分に相当します。",
+      "say": "5番は、体重70キログラムの人から水分100グラムが蒸発する場合です。水1グラムの蒸発で失う熱を約2点4キロジュールとします。100を掛けると、失う熱は約240キロジュールです。体1キログラムを1度下げるのに約3点5キロジュールが必要だとします。体重70を掛けると、全身では1度あたり約245キロジュールです。240を245で割ると、下がる温度は約1度です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "汗によって失う水分とは別に、皮膚や呼気から気付かないうちに水分が失われます。",
+      "say": "汗腺が汗を出すことと、気付かないうちに水分が蒸発することを区別しましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,9 +181,9 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "暑熱な環境においては、汗腺の働きが活発になって発汗をうながし、汗の水分の蒸発に伴う熱の放散が増加する。",
+      "judgement_span": "汗の水分の蒸発に伴う熱の放散が増加する",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -191,8 +191,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "発汗とは、水分が皮膚から蒸発する現象をいい、不感蒸泄とは、水分が呼気により失われる現象をいう。",
-      "error_span": "発汗とは、水分が皮膚から蒸発する現象をいい、不感蒸泄とは、水分が呼気により失われる現象をいう。",
+      "judgement_span": "発汗とは、水分が皮膚から蒸発する現象をいい、不感蒸泄とは、水分が呼気により失われる現象をいう",
+      "error_span": "発汗とは、水分が皮膚から蒸発する現象をいい、不感蒸泄とは、水分が呼気により失われる現象をいう",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -201,7 +201,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "体温調節にみられるように、外部環境などが変化しても身体内部の状態を一定に保とうとする性質を恒常性(ホメオスタシス)という。",
+      "judgement_span": "身体内部の状態を一定に保とうとする性質",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -211,7 +211,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "体温調節中枢は、間脳の視床下部にある。",
+      "judgement_span": "間脳の視床下部",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -221,7 +221,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "計算上、100ｇの水分が体重70㎏の人の体表面から蒸発すると、気化熱が奪われ、体温が約１℃下がる。",
+      "judgement_span": "100ｇの水分が体重70㎏の人の体表面から蒸発",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -233,6 +233,10 @@
     {
       "claim": "体温調節の解説に関係する規定・資料",
       "source": "https://www.exam.or.jp/lckohyo/"
+    },
+    {
+      "claim": "蒸発による放熱と全身の熱容量に用いた概算値",
+      "source": "https://www.nationalacademies.org/read/10925/chapter/6"
     }
   ],
   "symbols": [
@@ -250,6 +254,49 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "発汗と不感蒸泄",
+      "rows": [
+        [
+          "発汗",
+          "汗腺が汗を出す"
+        ],
+        [
+          "不感蒸泄",
+          "皮膚と呼気から水分が失われる"
+        ]
+      ],
+      "caption": "皮膚から蒸発する水分には汗以外もある"
+    },
+    {
+      "after_segment": "s14",
+      "kind": "calc",
+      "title": "水の蒸発による体温の変化",
+      "rows": [
+        [
+          "蒸発で失う熱",
+          "100 g × 2.4 kJ/g ≈ 240 kJ"
+        ],
+        [
+          "体全体の熱容量",
+          "70 kg × 3.5 kJ/(kg·℃) ≈ 245 kJ/℃"
+        ],
+        [
+          "下がる温度",
+          "240 kJ ÷ 245 kJ/℃ ≈ 1 ℃"
+        ]
+      ],
+      "caption": "蒸発で失う熱を全身を1 ℃下げる熱で割る",
+      "progressive": true,
+      "pinned_numbers": [
+        "100 g（蒸発する水分）",
+        "70 kg（体重）"
+      ]
     }
   ]
 }

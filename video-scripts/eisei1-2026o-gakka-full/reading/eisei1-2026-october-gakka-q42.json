@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、5番。空欄エー、抗原 。空欄ビー、体液性 。空欄シー、免疫グロブリンです。",
+      "say": "正解は5番。エーは抗原、ビーは体液性、シーは免疫グロブリンです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーは抗原、ビーは体液性、シーは免疫グロブリンで、三つとも対応します。",
+      "say": "5番は、抗原、体液性、免疫グロブリンの組合せです。抗原は、体の防御の目印になるものです。血液などの体液中で抗体が働く仕組みを、体液性免疫と呼びます。その抗体は免疫グロブリンというたんぱく質です。特定の抗原に結び付き、働きを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、抗体が特異的に結合する対象は抗原で、抗体は免疫グロブリンです。",
+      "say": "1番は化学物質とアルブミンを選んでいますが、抗体が結合する対象の名前は抗原で、抗体自体は免疫グロブリンです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーは体液性です。抗体を作る免疫を細胞性とする点も一致しません。",
+      "say": "2番は化学物質と細胞性を選んでいます。抗体が見分けて結び付く相手は抗原です。細胞性免疫では、ティー細胞などの細胞が中心となって働きます。抗体を中心に考えるこの問いには、体液性が入ります。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、抗原、体液性は合っていますが、抗体をアルブミンとする点が違います。",
+      "say": "3番は抗体の名前をアルブミンとしています。アルブミンも血液中にあるたんぱく質です。ただし、その主な仕事の一つは物質を運ぶことで、抗原に特異的に結び付く抗体は免疫グロブリンです。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、抗原は合っていますが、ビーは体液性、シーは免疫グロブリンです。",
+      "say": "4番の細胞性とアルブミンの組合せでは、体液性免疫で働く抗体が免疫グロブリンだという対応が成り立ちません。",
       "transform_codes": [
         "label"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抗体の種類を問われたら、抗原との特異的な結合と体液性免疫を結び付けましょう。",
+      "say": "体液性免疫では、免疫グロブリンという抗体が特定の抗原に結び付きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,9 +215,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "化学物質 ／ 細胞性 ／ 免疫グロブリン",
-      "error_span": "化学物質 ／ 細胞性 ／ 免疫グロブリン",
-      "reason_mode": "brief",
+      "judgement_span": "化学物質 ／ 細胞性",
+      "error_span": "化学物質 ／ 細胞性",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -225,9 +225,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "抗原 ／ 体液性 ／ アルブミン",
-      "error_span": "抗原 ／ 体液性 ／ アルブミン",
-      "reason_mode": "brief",
+      "judgement_span": "アルブミン",
+      "error_span": "アルブミン",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -235,8 +235,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "抗原 ／ 細胞性 ／ アルブミン",
-      "error_span": "抗原 ／ 細胞性 ／ アルブミン",
+      "judgement_span": "細胞性 ／ アルブミン",
+      "error_span": "細胞性 ／ アルブミン",
       "reason_mode": "brief",
       "covered_by": [
         "s15"
@@ -299,6 +299,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "抗体を説明する3つの語",
+      "rows": [
+        [
+          "A 結合する相手",
+          "抗原"
+        ],
+        [
+          "B 防御の仕組み",
+          "体液性免疫"
+        ],
+        [
+          "C 抗体の種類",
+          "免疫グロブリン"
+        ]
+      ],
+      "caption": "何に結び付き、どこで働くかを整理する"
     }
   ]
 }
