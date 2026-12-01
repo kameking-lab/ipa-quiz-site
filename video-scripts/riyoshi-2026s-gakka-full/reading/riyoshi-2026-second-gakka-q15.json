@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は2番。事業系一般廃棄物を都道府県の責任で処理するという記述です。",
+      "say": "正解は2番。事業系一般廃棄物は都道府県の責任で処理する、が誤りです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -127,7 +127,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。誤りです。事業系一般廃棄物の処理責任が都道府県にあるとする点が誤りで、これが正解の選択肢です。",
+      "say": "2番は事業系一般廃棄物の処理を都道府県の責任としました。事業者は、自分の事業で出した廃棄物を適正に処理する責任を負います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。正しい記述です。家庭から出る一般廃棄物は、市町村が処理の責任を負います。",
+      "say": "1番の家庭から出る一般廃棄物は、市町村が処理の責任を負います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。正しい記述です。産業廃棄物は、排出した事業者が自らの責任で処理します。",
+      "say": "3番の産業廃棄物は、それを出した事業者が処理の責任を負います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。正しい記述です。廃棄物を未処理のまま埋め立てると、ハエやネズミなどの衛生害虫・害獣が発生して問題になることがあります。",
+      "say": "4番の廃棄物をそのまま埋める場合は、ハエやネズミが増えるなど衛生上の問題が生じ得ます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "事業活動に伴う廃棄物は、まず排出した事業者に処理責任があります。",
+      "say": "廃棄物はどこから出たかと、誰に処理責任があるかを組で確認します。",
       "transform_codes": [
         "format"
       ],
@@ -184,13 +184,13 @@
       "verdict": "incorrect",
       "judgement_span": "家庭系一般廃棄物は、市町村の責任で処理を行う。",
       "error_span": "家庭系一般廃棄物は、市町村の責任で処理を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "事業系一般廃棄物は、都道府県の責任で処理を行う。",
+      "judgement_span": "都道府県の責任",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "産業廃棄物は、事業主の責任で処理を行う。",
       "error_span": "産業廃棄物は、事業主の責任で処理を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -208,8 +208,35 @@
       "verdict": "incorrect",
       "judgement_span": "廃棄物をそのまま埋め立てると、ハエやネズミの発生が問題となることがある。",
       "error_span": "廃棄物をそのまま埋め立てると、ハエやネズミの発生が問題となることがある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "廃棄物処理の責任",
+      "rows": [
+        [
+          "家庭系一般廃棄物",
+          "市町村"
+        ],
+        [
+          "事業系一般廃棄物",
+          "排出した事業者に適正処理の責任"
+        ],
+        [
+          "産業廃棄物",
+          "排出した事業者"
+        ]
+      ],
+      "caption": "事業系一般廃棄物を都道府県の責任としない"
     }
   ]
 }

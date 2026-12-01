@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。他の従事者が美容師の資格を有しなくても同じ場所で重複開設できるとする記述です。",
+      "say": "正解は3番。管理理容師だけが両方の免許を持てばよい、が誤りです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。重複開設の資格要件は管理理容師だけに限られません。施術者全員が理容師・美容師双方の資格を有する必要があります。",
+      "say": "3番は管理理容師だけ美容師でも重複開設できるという文です。同じ場所を理容所と美容所の両方にするには、施術する人全員が両方の資格を持つ必要があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。理容師法第11条第1項により、開設しようとする者はあらかじめ都道府県知事等へ届け出ます。",
+      "say": "1番の営業前の開設届は、都道府県知事などに出します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。施行規則第19条第2項により、従事する理容師について結核・皮膚疾患その他厚生労働大臣の指定する伝染性疾病の有無に関する医師の診断書を添付します。",
+      "say": "2番の医師の診断書は、働く理容師に法令で指定する伝染性の病気があるかを知らせる書類です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。理容師法第11条第2項により、届出事項に変更が生じたときは速やかに届け出ます。",
+      "say": "4番は届出事項の変更後です。開設の届出には、その後の変更も速やかに知らせます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "重複開設の要件を確認するときは、従事する人全員の資格に着目します。",
+      "say": "重複開設では、条件の対象が誰かを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "理容所を開設しようとする者は、営業を開始する前に都道府県知事等に開設の届出をしなければならない。",
       "error_span": "理容所を開設しようとする者は、営業を開始する前に都道府県知事等に開設の届出をしなければならない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -193,13 +193,13 @@
       "verdict": "incorrect",
       "judgement_span": "理容所の開設届には、従事する理容師について、指定された伝染性疾病の有無に関する医師の診断書を添えなければならない。",
       "error_span": "理容所の開設届には、従事する理容師について、指定された伝染性疾病の有無に関する医師の診断書を添えなければならない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "管理理容師が美容師の資格を有する場合には、従事する他の理容師が美容師の資格を有しなくても、同一の場所で理容所及び美容所の重複開設が認められる。",
+      "judgement_span": "従事する他の理容師が美容師の資格を有しなくても",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -225,6 +225,37 @@
     {
       "claim": "重複開設の要件を確認するときは、従事する人全員の資格に着目します。",
       "source": "https://www.hokeniryo.metro.tokyo.lg.jp/documents/d/hokeniryo/riyousyo_biyousyo_tyoufuku_tebiki-r5-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "理容所の開設で確認すること",
+      "rows": [
+        [
+          "開設届",
+          "営業前に提出"
+        ],
+        [
+          "診断書",
+          "指定された疾病の有無を添付"
+        ],
+        [
+          "重複開設",
+          "施術者全員が両方の資格を持つ"
+        ],
+        [
+          "届出の変更",
+          "変更後速やかに提出"
+        ]
+      ],
+      "caption": "管理理容師だけでは条件を満たさない"
     }
   ]
 }

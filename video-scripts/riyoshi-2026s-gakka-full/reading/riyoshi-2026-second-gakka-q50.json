@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は4番。各色相を10段階に分けると5番目が代表色相になるという記述です。",
+      "say": "正解は4番。1から10に分けた色相の5番目が代表です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -127,7 +127,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。正しいです。各色相を1から10に細分化し、5番目を代表色相とします。",
+      "say": "4番は各色相を1から10に分け、5番を選ぶという文です。色相とは赤や黄などの色みです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。誤りです。灰色と白はどちらも無彩色で、彩度はありません。違いは明度です。",
+      "say": "1番の灰色と白は無彩色で、違いは鮮やかさではなく明るさです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。誤りです。純色は各色相の中で彩度が最も高い色です。明度が最も高い色ではありません。",
+      "say": "2番は純色が最も明るいという文です。純色で高いのは鮮やかさを表す彩度です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。誤りです。マンセルの基本色相は赤・黄・緑・青・紫の5色です。3色ではありません。",
+      "say": "3番の基本色相は3色ではなく、赤、黄、緑、青、紫の5色です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "色相は色み、明度は明るさ、彩度は鮮やかさの指標です。",
+      "say": "色相は色み、明度は明るさ、彩度は鮮やかさです。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "灰色と白は、彩度が異なる。",
       "error_span": "灰色と白は、彩度が異なる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "色相環の基本となる色は、赤・黄・緑の3色である。",
       "error_span": "色相環の基本となる色は、赤・黄・緑の3色である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -217,6 +217,37 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-4",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "term_list",
+      "title": "マンセル表色系",
+      "rows": [
+        [
+          "色相",
+          "色み。1〜10の5番が代表"
+        ],
+        [
+          "明度",
+          "白と灰色で異なる明るさ"
+        ],
+        [
+          "彩度",
+          "純色で最も高い鮮やかさ"
+        ],
+        [
+          "基本色相",
+          "赤・黄・緑・青・紫の5色"
+        ]
+      ],
+      "caption": "3つの尺度を区別"
     }
   ]
 }

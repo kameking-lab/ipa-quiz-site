@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は1番。心筋です。",
+      "say": "正解は1番。心臓を動かす心筋です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -119,7 +119,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。心筋は横紋筋で、自律神経、交感神経・副交感神経の支配を受けます。",
+      "say": "1番の心筋には、顕微鏡で縞に見える横紋があります。拍動の速さなどは、意識せず働く自律神経が調整します。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。上肢の骨格筋は横紋筋ですが、体性神経、運動神経の支配を受ける随意筋です。",
+      "say": "2番の上肢の骨格筋は横紋筋ですが、腕を動かす体性神経の支配を受けます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。体幹の骨格筋も横紋筋ですが、体性神経、運動神経の支配を受けます。",
+      "say": "3番の体幹の骨格筋も、姿勢などを調整する体性神経の支配を受けます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。血管の平滑筋は自律神経の支配を受けますが、横紋筋ではなく平滑筋です。",
+      "say": "4番の血管の平滑筋は自律神経が関わりますが、横紋はありません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "横紋がある筋でも、心筋と骨格筋では神経支配が異なります。",
+      "say": "筋肉は顕微鏡で見える構造と、働きを調整する神経を両方確認します。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "上肢の骨格筋",
       "error_span": "上肢の骨格筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "体幹の骨格筋",
       "error_span": "体幹の骨格筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -200,8 +200,35 @@
       "verdict": "incorrect",
       "judgement_span": "血管の平滑筋",
       "error_span": "血管の平滑筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "筋肉の構造と神経",
+      "rows": [
+        [
+          "心筋",
+          "横紋あり・自律神経が調整"
+        ],
+        [
+          "上肢・体幹の骨格筋",
+          "横紋あり・体性神経"
+        ],
+        [
+          "血管の平滑筋",
+          "横紋なし・自律神経"
+        ]
+      ],
+      "caption": "2条件がそろうのは心筋"
     }
   ]
 }

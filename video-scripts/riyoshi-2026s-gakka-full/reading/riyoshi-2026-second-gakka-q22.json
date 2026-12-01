@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。消毒薬水溶液の温度は低いほど効果が高いという記述です。",
+      "say": "正解は3番。消毒薬の水溶液は低温ほど効く、が誤りです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -127,7 +127,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。誤った記述なので、これが正解です。一般に消毒薬水溶液は温度が高いほど効果が高くなります。",
+      "say": "3番は水で薄めた消毒薬は温度が低いほど効果が高いという文です。一般には、製品が指定する使用条件で薬の反応は温度が高い方が進みやすくなります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。正しい記述です。蒸気消毒は煮沸消毒より長い時間を要します。",
+      "say": "1番の蒸気消毒は、基準上、煮沸より長い処理時間を使います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。正しい記述です。消毒薬の反応は水分のある状態で進み、乾燥した状態では進行しにくくなります。",
+      "say": "2番は薬の反応が乾くと進みにくいという文です。必要な時間、器具が薬と接触していることが大切です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。正しい記述です。同じ時間・温度なら、湿熱は乾熱より殺菌効果が高くなります。",
+      "say": "4番は同条件なら湿熱が乾熱より効くという文です。水分を含む熱は消毒の働きが強くなります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "消毒の効果は、薬剤の温度や濃度、接触時間の条件に左右されます。",
+      "say": "消毒では温度、時間、水分を別々の条件として確認します。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "蒸気消毒は、煮沸消毒より長い時間を要する。",
       "error_span": "蒸気消毒は、煮沸消毒より長い時間を要する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -198,7 +198,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "消毒薬水溶液の温度は、低いほど効果が高い。",
+      "judgement_span": "低いほど効果が高い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -210,6 +210,37 @@
       "error_span": "同じ時間と温度であれば、湿熱の方が乾熱より効果が高い。",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "消毒の条件",
+      "rows": [
+        [
+          "薬液の温度",
+          "一般に反応は高い方が進みやすい"
+        ],
+        [
+          "蒸気と煮沸",
+          "蒸気の方が基準時間は長い"
+        ],
+        [
+          "乾燥",
+          "薬液の反応が進みにくい"
+        ],
+        [
+          "同じ時間・温度",
+          "湿熱の方が乾熱より有効"
+        ]
+      ],
+      "caption": "方法ごとの使用条件を守る"
     }
   ]
 }

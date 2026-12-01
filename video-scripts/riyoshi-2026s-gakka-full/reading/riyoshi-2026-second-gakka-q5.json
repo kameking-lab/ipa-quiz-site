@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は1番。理容師の免許を受けずに理容の業を行った場合です。",
+      "say": "正解は1番。無免許で理容の業を行うと、罰金の対象になります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -120,7 +120,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。無免許営業は第6条違反で、第15条第1号により30万円以下の罰金に処せられることがあります。",
+      "say": "1番は免許なしで営業した場合です。理容師法は無免許営業を禁じており、違反すると30万円以下の罰金があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -131,7 +131,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。第10条第2項では、伝染性疾病により就業が公衆衛生上不適当な場合、期間を定めた業務停止の対象となります。この事情自体に第15条の罰金が規定されているわけではありません。",
+      "say": "2番の伝染性の病気で就業が不適当な場合は、業務停止の対象です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -142,7 +142,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。第9条の衛生措置に違反した理容師は、第10条第2項の業務停止の対象です。衛生措置を講じなかったこと自体は第15条の罰金の列挙事項ではありません。",
+      "say": "3番の必要な衛生措置をしなかった理容師も、業務停止の対象です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -153,7 +153,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。第10条第3項は業務停止処分に違反した者の免許を取り消すことができると定めています。本肢の行為自体は第15条の罰金の列挙事項ではありません。",
+      "say": "4番の業務停止に従わなかった理容師には、免許を取り消す場合があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -164,7 +164,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "無免許営業は刑事罰の対象となります。",
+      "say": "罰金、業務停止、免許取消しをそれぞれの行為に当てはめます。",
       "transform_codes": [
         "format"
       ],
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "理容師が伝染性の疾病にかかり、その就業が公衆衛生上不適当と認められる場合",
       "error_span": "理容師が伝染性の疾病にかかり、その就業が公衆衛生上不適当と認められる場合",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "理容師が理容師法等で定める衛生上必要な措置を講じなかった場合",
       "error_span": "理容師が理容師法等で定める衛生上必要な措置を講じなかった場合",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "理容師が業務停止処分に違反した場合",
       "error_span": "理容師が業務停止処分に違反した場合",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -209,6 +209,37 @@
     {
       "claim": "無免許営業は刑事罰の対象となります。",
       "source": "https://laws.e-gov.go.jp/api/2/law_data/322AC0000000234?asof=2026-09-06"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "理容師法の処分",
+      "rows": [
+        [
+          "無免許営業",
+          "30万円以下の罰金"
+        ],
+        [
+          "公衆衛生上不適当な就業",
+          "業務停止"
+        ],
+        [
+          "衛生措置違反",
+          "業務停止"
+        ],
+        [
+          "業務停止処分違反",
+          "免許取消しの対象"
+        ]
+      ],
+      "caption": "罰金を問う問題"
     }
   ]
 }

@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。介護給付のほかに予防給付や市町村特別給付があるという記述です。",
+      "say": "正解は3番。介護給付のほか、予防給付と市町村特別給付があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -128,7 +128,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。正しい記述です。給付は介護給付、予防給付、市町村特別給付の3種類です。",
+      "say": "3番は介護保険の給付の種類です。必要な介護を受ける介護給付に加え、予防給付や市町村が定める特別給付もあります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。保険者は市町村、特別区を含むです。国ではありません。",
+      "say": "1番は保険者を国としました。保険を運営する市町村と特別区が保険者です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。被保険者は、65歳以上の第1号被保険者と、40歳以上65歳未満の医療保険加入者である第2号被保険者です。20歳以上のすべての国民ではありません。",
+      "say": "2番は20歳以上の全員を加入者としました。65歳以上と、40歳以上65歳未満の医療保険加入者が対象です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。利用者負担は原則1割です。一定以上の所得がある人は2割または3割になります。一律3割ではありません。",
+      "say": "4番は利用時に一律3割としました。原則1割で、所得により2割または3割です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "介護保険には、要介護者への給付に加え、予防や市町村独自の給付があります。",
+      "say": "介護保険は運営、加入、給付、自己負担の条件を分けて整理します。",
       "transform_codes": [
         "format"
       ],
@@ -211,6 +211,37 @@
       "error_span": "介護保険の利用者の負担割合は、一律3割である。",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "介護保険制度の条件",
+      "rows": [
+        [
+          "給付",
+          "介護給付・予防給付・市町村特別給付"
+        ],
+        [
+          "保険者",
+          "市町村・特別区"
+        ],
+        [
+          "加入者",
+          "65歳以上、または40〜64歳の医療保険加入者"
+        ],
+        [
+          "自己負担",
+          "原則1割、所得により2〜3割"
+        ]
+      ],
+      "caption": "国が保険者ではない"
     }
   ]
 }

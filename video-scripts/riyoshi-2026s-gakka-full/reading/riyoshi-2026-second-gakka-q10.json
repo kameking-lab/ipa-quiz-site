@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は1番。所定労働時間の長さにかかわらず被保険者になるという記述です。",
+      "say": "正解は1番。所定労働時間にかかわらず加入する、が誤りです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。誤りです。所定労働時間が短い人は被保険者にならないことがあります。原則として週20時間以上などの要件を満たす必要があります。",
+      "say": "1番は働く時間の長さを問わず加入するという文です。所定労働時間は契約上の労働時間です。試験時点では、原則週20時間以上などの加入条件があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。正しい記述です。自己都合退職でも、被保険者期間などの要件を満たせば基本手当は支給されます。ただし給付制限などの扱いが異なる場合があります。",
+      "say": "2番の自己都合退職でも、加入期間などの条件を満たせば失業時の基本手当を受けられます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -150,7 +150,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。正しい記述です。65歳以上の被保険者、高年齢被保険者が失業した場合は、基本手当ではなく一時金の高年齢求職者給付金が支給されます。",
+      "say": "3番の65歳以上で離職した場合には、条件を満たせば高年齢求職者給付金を受けられます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。正しい記述です。育児休業中は、一定の要件を満たせば雇用保険から育児休業給付が支給されます。",
+      "say": "4番の育児休業中も、条件を満たせば育児休業給付を受けられます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "適用事業に勤めていても、所定労働時間などの要件を確認します。",
+      "say": "雇用保険は、加入する条件と給付ごとの条件を確認します。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "雇用保険の適用事業に雇用される者は所定労働時間の長さにかかわらず、被保険者となる。",
+      "judgement_span": "所定労働時間の長さにかかわらず",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "自己都合で離職し失業した場合には、一定の要件を満たせば基本手当が支給される。",
       "error_span": "自己都合で離職し失業した場合には、一定の要件を満たせば基本手当が支給される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "65歳以上の被保険者が離職し失業した場合には、一定の要件を満たせば高年齢求職者給付金が支給される。",
       "error_span": "65歳以上の被保険者が離職し失業した場合には、一定の要件を満たせば高年齢求職者給付金が支給される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -209,8 +209,39 @@
       "verdict": "incorrect",
       "judgement_span": "育児休業中は、一定の要件を満たせば育児休業給付が支給される。",
       "error_span": "育児休業中は、一定の要件を満たせば育児休業給付が支給される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "table",
+      "title": "雇用保険の加入と給付",
+      "rows": [
+        [
+          "加入の条件の例",
+          "原則週20時間以上（試験時点）"
+        ],
+        [
+          "自己都合退職",
+          "条件を満たせば基本手当"
+        ],
+        [
+          "65歳以上の離職",
+          "高年齢求職者給付金の対象になり得る"
+        ],
+        [
+          "育児休業中",
+          "育児休業給付の対象になり得る"
+        ]
+      ],
+      "caption": "加入と給付は別の条件"
     }
   ]
 }

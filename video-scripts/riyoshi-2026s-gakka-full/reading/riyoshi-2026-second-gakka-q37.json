@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は1番。ベンガラをベニバナ由来とする記述です。",
+      "say": "正解は1番。ベンガラはベニバナから得られる、が誤りです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -127,7 +127,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。誤り、正解。ベンガラは酸化鉄系の無機赤色顔料であり、ベニバナの花由来の色素ではありません。",
+      "say": "1番はベンガラを花由来の赤色色素としました。ベンガラは赤い酸化鉄で、物に色を付ける顔料です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。酸化鉄は着色原料として使われ、黄色、黄酸化鉄、赤色、ベンガラ、黒色、黒酸化鉄があります。",
+      "say": "2番の酸化鉄には黄、赤、黒の顔料があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。酸化チタンは隠ぺい力の高い白色顔料で、ファンデーション類に配合されます。",
+      "say": "3番の酸化チタンは白い顔料です。地の色を覆う力があり、ファンデーションに使います。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。タール色素はメイクアップ用香粧品に使われるが、法令で定められた色素の中から選んで用いる必要があります。",
+      "say": "4番のタール色素は人工的に作る色素です。化粧品では、法令で認められた色素から選びます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "色が似ていても、無機顔料と植物由来の色素では原料が異なります。",
+      "say": "赤い色材は、植物由来か鉱物系かを材料から見分けます。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ベンガラは、ベニバナの花から得られる赤色色素である。",
+      "judgement_span": "ベニバナの花",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化鉄は着色原料で、黄色、赤色、黒色がある。",
       "error_span": "酸化鉄は着色原料で、黄色、赤色、黒色がある。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -210,6 +210,37 @@
       "error_span": "有機合成色素(タール色素)は、メイクアップ用香粧品に用いられるが、法令で定められた色素から選択しなければならない。",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "化粧品の色材",
+      "rows": [
+        [
+          "ベンガラ",
+          "赤色の酸化鉄"
+        ],
+        [
+          "酸化鉄系",
+          "黄・赤・黒の顔料"
+        ],
+        [
+          "酸化チタン",
+          "白い顔料"
+        ],
+        [
+          "タール色素",
+          "法令で認められたものを使用"
+        ]
+      ],
+      "caption": "色と材料を確認"
     }
   ]
 }

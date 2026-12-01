@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は2番。丹毒。病原体は、溶血性レンサ球菌です。",
+      "say": "正解は2番。丹毒と溶血性レンサ球菌です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -119,7 +119,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。正しい組合せです。丹毒の病原体は溶血性レンサ球菌です。",
+      "say": "2番の丹毒は、皮膚が赤く腫れる感染症です。原因となる細菌に溶血性レンサ球菌があります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。誤りです。癜風はマラセチア属、癜風菌、などの真菌によるものです。白癬菌は、いわゆる水虫などの白癬の原因菌です。",
+      "say": "1番の癜風はマラセチアと呼ばれる真菌が原因です。白癬菌は水虫などを起こします。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。誤りです。水痘の原因は水痘・帯状疱疹ウイルスです。単純疱疹ウイルスは単純疱疹、ヘルペスの原因です。",
+      "say": "3番の水痘、つまり水ぼうそうは、水痘・帯状疱疹ウイルスで起きます。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。誤りです。疥癬の原因はヒゼンダニ、疥癬虫です。トコジラミは別の害虫です。",
+      "say": "4番の疥癬はヒゼンダニによる皮膚の病気です。トコジラミとは別です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "症状が皮膚に表れても、関わる病原体の種類は疾患によって異なります。",
+      "say": "皮膚の病気の名前は、原因の細菌、真菌、ウイルスなどと組にします。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "水痘 ――― 単純性疱疹ウイルス",
       "error_span": "水痘 ――― 単純性疱疹ウイルス",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -202,6 +202,37 @@
       "error_span": "疥癬 ――― トコジラミ",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "皮膚疾患と原因",
+      "rows": [
+        [
+          "丹毒",
+          "溶血性レンサ球菌"
+        ],
+        [
+          "癜風",
+          "マラセチア"
+        ],
+        [
+          "水痘",
+          "水痘・帯状疱疹ウイルス"
+        ],
+        [
+          "疥癬",
+          "ヒゼンダニ"
+        ]
+      ],
+      "caption": "原因の種類も確認"
     }
   ]
 }

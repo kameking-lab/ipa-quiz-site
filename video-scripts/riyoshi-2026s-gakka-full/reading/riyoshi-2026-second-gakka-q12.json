@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は2番。前立腺がんです。",
+      "say": "正解は2番。選ぶのは前立腺がんです。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -119,7 +119,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。糖尿病の合併症に該当しません。前立腺がんは典型的な合併症に含まれないため、これが正解です。",
+      "say": "2番の前立腺がんは、前立腺にできるがんです。糖尿病が進んだときに起きる代表的な合併症には入りません。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -130,7 +130,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。心筋梗塞は、動脈硬化の進行による大血管障害として糖尿病の合併症に含まれます。",
+      "say": "1番の心筋梗塞は、心臓を養う血管が詰まる病気です。糖尿病で血管の傷みが進むと起こりやすくなります。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。末梢神経障害は、糖尿病の細小血管障害、神経障害で、代表的な合併症です。",
+      "say": "3番の末梢神経障害は、手足などの神経が傷んでしびれることがある合併症です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -152,7 +152,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。腎機能障害は、糖尿病腎症として代表的な合併症です。",
+      "say": "4番の腎機能障害は、血液から不要な物を取り除く腎臓の働きが落ちる合併症です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -163,7 +163,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "糖尿病の代表的な細小血管障害は、神経、網膜、腎臓に現れます。",
+      "say": "代表的な合併症は、血管、神経、腎臓などへの影響で整理します。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "末梢神経障害",
       "error_span": "末梢神経障害",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -200,8 +200,39 @@
       "verdict": "incorrect",
       "judgement_span": "腎機能障害",
       "error_span": "腎機能障害",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "糖尿病の合併症",
+      "rows": [
+        [
+          "血管",
+          "心筋梗塞"
+        ],
+        [
+          "神経",
+          "末梢神経障害"
+        ],
+        [
+          "腎臓",
+          "腎機能障害"
+        ],
+        [
+          "この分類に入らない",
+          "前立腺がん"
+        ]
+      ],
+      "caption": "影響を受ける部位で整理"
     }
   ]
 }

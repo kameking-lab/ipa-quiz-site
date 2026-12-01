@@ -116,7 +116,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は3番。燕尾服は夜の正式礼装であるという記述です。",
+      "say": "正解は3番。燕尾服は夜の正式礼装です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -127,7 +127,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": null,
-      "say": "3番。燕尾服は夜の正式礼装です。",
+      "say": "3番の燕尾服は、上着の後ろが鳥の尾のように分かれます。夜に着る正式礼装です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "1番。メスジャケットは夜の略式礼装であり、昼間の正式礼装ではありません。",
+      "say": "1番のメスジャケットは、夜の略式礼装です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": null,
-      "say": "2番。モーニングコートは昼間の正式礼装であり、略式礼装ではありません。",
+      "say": "2番のモーニングコートは、昼の正式礼装です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": null,
-      "say": "4番。ディレクターズスーツは昼間の略式礼装であり、夜の略式礼装ではありません。",
+      "say": "4番のディレクターズスーツは、昼の略式礼装です。",
       "transform_codes": [
         "number_unit",
         "format"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "洋装の礼装は、時間帯と格式の組合せで選びます。",
+      "say": "礼装は着る時間と、正式か略式かを組にします。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "メスジャケットは、昼間の正式礼装である。",
       "error_span": "メスジャケットは、昼間の正式礼装である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "モーニングコートは、昼間の略式礼装である。",
       "error_span": "モーニングコートは、昼間の略式礼装である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -208,8 +208,39 @@
       "verdict": "incorrect",
       "judgement_span": "ディレクターズスーツは、夜の略式礼装である。",
       "error_span": "ディレクターズスーツは、夜の略式礼装である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-3",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "男性の洋装礼装",
+      "rows": [
+        [
+          "夜・正式",
+          "燕尾服"
+        ],
+        [
+          "夜・略式",
+          "メスジャケット"
+        ],
+        [
+          "昼・正式",
+          "モーニングコート"
+        ],
+        [
+          "昼・略式",
+          "ディレクターズスーツ"
+        ]
+      ],
+      "caption": "時間帯と格式で選ぶ"
     }
   ]
 }
