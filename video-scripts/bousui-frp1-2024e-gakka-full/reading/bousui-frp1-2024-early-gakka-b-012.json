@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。平場に塗布した後、立上り面に塗布する。",
+      "say": "正解はハ。平場を先に塗るという順序が不適切です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "立上り面を先に施工します。平場を先とする順序が不適切です。",
+      "say": "ハは「水平な平場の後に、縦の立上り面を塗る」で、順序が逆です。先に立上りを塗れば、その作業で床側に落ちた液も、平場を塗るときに均しやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。沈降した成分を均一にする処置は適切です。",
+      "say": "イの「沈んだ成分を混ぜる」は適切です。均一にしてから塗れば、場所によって成分が偏るのを抑えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。溜まりやむらを避けることは適切な施工上の注意です。",
+      "say": "ロの「液だまりを作らずむらなく塗る」は適切です。場所による塗膜の厚さの差を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。後工程までの接着可能時間を考慮した範囲設定は適切です。",
+      "say": "ニの「接着可能時間内に次を塗れる範囲だけ下塗りする」は適切です。時間を過ぎて次の樹脂を付けると、十分接着しないおそれがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "プライマーは先に立上り面、次に平場の順で塗布します。",
+      "say": "立上りから平場へ進み、次の樹脂を塗るまでの時間も管理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "プライマーの缶に沈降している成分がある場合は、塗布する前に缶をよく振って、沈降している成分をかくはんする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -185,14 +185,14 @@
       "verdict": "incorrect",
       "judgement_span": "塗布面にプライマーの溜まりができないように、むらなく塗布する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "平場に塗布した後、立上り面に塗布する。",
-      "error_span": "平場に塗布した後、立上り面に塗布する。",
+      "judgement_span": "平場に塗布した後、立上り面に塗布する",
+      "error_span": "平場に塗布した後、立上り面に塗布する",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "プライマーの塗布範囲は、塗布したプライマーの接着可能時間内に防水用ポリエステル樹脂が塗布できる範囲とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -210,6 +210,27 @@
       "literal": "FRP",
       "meaning": "略語・型番または文字ラベル",
       "reading": "エフアールピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "プライマーを塗る順序",
+      "rows": [
+        [
+          "立上り面",
+          "先に縦の面"
+        ],
+        [
+          "平場",
+          "次に床の面"
+        ],
+        [
+          "範囲",
+          "次の樹脂を接着可能時間内に塗れる所"
+        ]
+      ]
     }
   ]
 }

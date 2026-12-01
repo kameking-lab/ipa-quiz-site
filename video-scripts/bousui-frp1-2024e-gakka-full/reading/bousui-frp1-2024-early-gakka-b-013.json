@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。防水層の施工時に、防水用ポリエステル樹脂の塗りむらがあったです。",
+      "say": "正解はイ。下の防水層を塗ったときの樹脂のむらです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "防水層自体の塗りむらは、この設問では層間剥離の直接原因に当たりません。",
+      "say": "イは「防水層の施工時に樹脂の塗りむらがあった」でした。剥離とは、ここでは仕上塗りが下の防水層からはがれることです。塗りむらは防水層自体の厚さなどに関わり、2層を付ける面の剥離の直接原因とは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。施工間隔が長過ぎると層間の接着に影響します。",
+      "say": "ロの「防水層から仕上げまで時間を空け過ぎた」場合は、仕上げが付きにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。表面の水分は接着を妨げ、剥離の原因になります。",
+      "say": "ハの「防水層の表面に水が付いたまま塗った」場合は、間に水が入って密着を妨げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。表面の汚れは仕上塗り層の接着を妨げます。",
+      "say": "ニの「表面の汚れが残った」場合も、汚れが間に入って接着を妨げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "防水層の施工むらと、仕上塗り層が層間で剥がれる直接の原因を区別します。",
+      "say": "仕上塗りがはがれたときは、仕上げを塗る時点の防水層表面の状態を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,9 +175,9 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "防水層の施工時に、防水用ポリエステル樹脂の塗りむらがあった。",
-      "error_span": "防水層の施工時に、防水用ポリエステル樹脂の塗りむらがあった。",
-      "reason_mode": "brief",
+      "judgement_span": "防水用ポリエステル樹脂の塗りむら",
+      "error_span": "防水用ポリエステル樹脂の塗りむら",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
@@ -210,6 +210,23 @@
       "literal": "FRP",
       "meaning": "略語・型番または文字ラベル",
       "reading": "エフアールピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "防水層と仕上塗りの不具合",
+      "rows": [
+        [
+          "防水層自体",
+          "樹脂の塗りむら"
+        ],
+        [
+          "層同士の接着",
+          "時間の空け過ぎ・水分・汚れ"
+        ]
+      ]
     }
   ]
 }

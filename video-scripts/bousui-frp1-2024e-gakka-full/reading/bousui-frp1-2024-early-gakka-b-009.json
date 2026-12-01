@@ -131,7 +131,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。0.8から2.0です。",
+      "say": "正解はハ。0.8から2.0パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "問題で引用されるジャスの添加量は0.8から2.0パーセントです。",
+      "say": "ハの「0.8から2.0」が、設問で引用する建築工事標準仕様書の範囲です。硬化剤は、ポリエステル樹脂を固める反応を進めます。この割合は、用いる樹脂の量を基準にしています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。この設問の添加量より少ない範囲です。",
+      "say": "イの「0.1から0.2」は、設問で示す下限より小さい範囲です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。この設問の添加量より少ない範囲です。",
+      "say": "ロの「0.3から0.6」も、下限の0.8に達しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。この設問で示される添加量の範囲を上回ります。",
+      "say": "ニの「2.5から4.0」は、上限の2.0より大きい範囲です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "硬化剤の添加量は、防水用ポリエステル樹脂に対する割合で読みます。",
+      "say": "百分率を読むときは、何を基準にした割合かも確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "verdict": "correct",
       "judgement_span": "0.8～2.0",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -254,6 +254,23 @@
     {
       "claim": "硬化剤の添加量の判定に用いた規定または規格。",
       "source": "https://www.aij.or.jp/books/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "硬化剤の添加量",
+      "rows": [
+        [
+          "比べる基準",
+          "防水用ポリエステル樹脂"
+        ],
+        [
+          "設問の範囲",
+          "0.8～2.0 %"
+        ]
+      ]
     }
   ]
 }

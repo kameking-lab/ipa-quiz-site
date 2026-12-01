@@ -82,7 +82,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。バーチャート工程表では、工事ごとの作業期間を横棒で表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "作業項目ごとに横棒で期間を示すのがバーチャートです。棒の始点と終点から開始、終了を読み取れます。",
+      "say": "「横線で施工の開始と終了の月日を示す」とありました。工程表とは、どの作業をいつ行うかの予定表です。日付を横に並べ、作業ごとに棒を引きます。左端が開始日で、右端が終了日です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "作業期間と作業項目を一覧で確認できます。",
+      "say": "横棒の両端を見れば、各作業をいつからいつまで行うか分かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -114,7 +114,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "バーチャート工程表は、各施工ごとに横線で施工の開始・終了の月日を示したものである。",
+      "judgement_span": "横線で施工の開始・終了の月日",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -122,7 +122,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "バーチャート工程表は、各施工ごとに横線で施工の開始・終了の月日を示したものである。",
+      "judgement_span": "横線で施工の開始・終了の月日",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -138,6 +138,27 @@
       "literal": "×",
       "meaning": "真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "timeline",
+      "title": "工程表の横棒を読む",
+      "rows": [
+        [
+          "左端",
+          "開始日"
+        ],
+        [
+          "棒の途中",
+          "作業する期間"
+        ],
+        [
+          "右端",
+          "終了日"
+        ]
+      ]
     }
   ]
 }

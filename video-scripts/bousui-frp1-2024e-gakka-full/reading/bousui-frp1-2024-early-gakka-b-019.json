@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。コンクリートの打継部は、ひび割れが発生しやすいです。",
+      "say": "正解はハ。コンクリートの打継部ではひび割れが生じやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "打継部はコンクリートの連続性が変わり、ひび割れが発生しやすい箇所です。",
+      "say": "ハの「打継部はひび割れやすい」が適切です。打継部は、先に流したコンクリートと後で流したものが接する境目です。同時に固まった部分ほど一体になりにくく、ひび割れを点検する場所です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。下面を覆うデッキプレートがあると、下面から水分が抜けにくくなります。",
+      "say": "イの「デッキプレート型枠の場合は乾燥しやすい」は誤りです。金属板が下面を覆うので、下面から水分が抜けにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。埋込み配管があることを、ひび割れを防ぐ条件にはできません。",
+      "say": "ロの「配管を埋めるとひび割れが起きにくい」は誤りです。管の場所では、コンクリートが連続する厚さが小さくなることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。下面の断熱材は下面からの乾燥を妨げるため、記述は不適切です。",
+      "say": "ニの「下に断熱材があると乾きやすい」は誤りです。下面を覆う材料があり、下への乾燥は進みにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "コンクリートを別の時点で打ち込んだ境は、ひび割れを点検する箇所です。",
+      "say": "ひび割れは境目や埋込み部を確認し、乾燥は水分が抜ける面を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,34 +174,55 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "デッキプレート型枠に打ち込まれた場合は、乾燥しやすい。",
-      "error_span": "デッキプレート型枠に打ち込まれた場合は、乾燥しやすい。",
-      "reason_mode": "brief",
+      "judgement_span": "乾燥しやすい",
+      "error_span": "乾燥しやすい",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "スラブ内に配管が打ち込まれている場合は、ひび割れが発生しにくい。",
-      "error_span": "スラブ内に配管が打ち込まれている場合は、ひび割れが発生しにくい。",
-      "reason_mode": "brief",
+      "judgement_span": "ひび割れが発生しにくい",
+      "error_span": "ひび割れが発生しにくい",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "コンクリートの打継部は、ひび割れが発生しやすい。",
+      "judgement_span": "打継部は、ひび割れが発生しやすい",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s09"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "スラブ下に断熱材がある場合は、乾燥しやすい。",
-      "error_span": "スラブ下に断熱材がある場合は、乾燥しやすい。",
-      "reason_mode": "brief",
+      "judgement_span": "乾燥しやすい",
+      "error_span": "乾燥しやすい",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "床スラブの状態を確認",
+      "rows": [
+        [
+          "打継部",
+          "打設時期の異なる境で割れやすい"
+        ],
+        [
+          "埋込み管",
+          "連続するコンクリートの厚さが減る場合がある"
+        ],
+        [
+          "覆われた下面",
+          "水分が逃げにくい"
+        ]
+      ]
     }
   ]
 }
