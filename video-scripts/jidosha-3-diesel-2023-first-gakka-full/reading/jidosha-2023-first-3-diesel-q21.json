@@ -1,0 +1,269 @@
+{
+  "question_id": "jidosha-2023-first-3-diesel-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20231002_3d.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2023/20231002_kai.pdf"
+  },
+  "original": {
+    "prompt": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。ただし、円周率は3.14として計算しなさい。\n\nシリンダ内径：80mm\nピストンのストローク：130mm\n燃焼室容積：62.8cm³",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "(1) 9.4"
+      },
+      {
+        "label_official": "2",
+        "text": "(2) 11.4"
+      },
+      {
+        "label_official": "3",
+        "text": "(3) 16.9"
+      },
+      {
+        "label_official": "4",
+        "text": "(4) 17.9"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。ただし、円周率は3.14として計算しなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。諸元のエンジンの圧縮比。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。ただし、円周率は3.14として計算しなさい。シリンダ内径、80ミリメートル。ピストンのストローク、130ミリメートル。燃焼室容積、62.8立方センチメートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。9.4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。11.4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16.9。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。17.9。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次に示す諸元のエンジンの圧縮比について、適切なものは次のうちどれか。ただし、円周率は3.14として計算しなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、11.4です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "条件を確認します。80ミリメートル。130ミリメートル。62.8立方センチメートル。圧縮比とは、ピストンが動く前後で空気の体積がどれだけ変わるかを示す比です。2番は「11.4」という内容でした。行程容積は3.14かける4の2乗かける13イコール653.12立方センチメートルである。圧縮比は、653.12たす62.8、わる62.8イコール11.4となる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「9.4」という内容でした。シリンダ内径8センチメートル、ストローク13センチメートルから、行程容積は653.12立方センチメートルとなる。圧縮比の分子にはこの行程容積に燃焼室容積を加えた値を使う。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「16.9」という内容でした。シリンダの断面積は、内径80ミリメートルを半径40ミリメートルに換算して求める。指定の寸法を用いた行程容積と燃焼室容積からは16.9にならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「17.9」という内容でした。圧縮比は燃焼室容積62.8立方センチメートルに行程容積653.12立方センチメートルを足した全容積を、燃焼室容積だけで割った値です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "(2) 11.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "(1) 9.4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "(3) 16.9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "(4) 17.9",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "諸元のエンジンの圧縮比",
+      "rows": [
+        [
+          "手順1",
+          "3.14×4²×13＝653.12cm³"
+        ],
+        [
+          "手順2",
+          "653.12＋62.8)÷62.8＝11.4"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        {
+          "label": "条件1",
+          "value": "80 mm"
+        },
+        {
+          "label": "条件2",
+          "value": "130 mm"
+        },
+        {
+          "label": "条件3",
+          "value": "62.8 cm³"
+        }
+      ]
+    }
+  ]
+}
