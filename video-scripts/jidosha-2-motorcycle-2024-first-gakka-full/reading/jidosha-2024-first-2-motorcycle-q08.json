@@ -1,0 +1,268 @@
+{
+  "question_id": "jidosha-2024-first-2-motorcycle-q08",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2n.pdf#page=4",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "図に示す4サイクル・エンジンのバルブ・タイミング・ダイヤグラムにおいて、下表に示す諸元のオーバラップの角度として、適切なものは次のうちどれか。インテーク・バルブの開いている角度は252°、エキゾースト・バルブの開いている角度は249°。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "5°"
+      },
+      {
+        "label_official": "2",
+        "text": "21°"
+      },
+      {
+        "label_official": "3",
+        "text": "35°"
+      },
+      {
+        "label_official": "4",
+        "text": "42°"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "バルブ、タイミングについて、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。バルブ・タイミング。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す4サイクル、エンジンのバルブ、タイミング、ダイヤグラムにおいて、下表に示す諸元のオーバラップの角度として、適切なものは次のうちどれか。インテーク、バルブの開いている角度は252度、エキゾースト、バルブの開いている角度は249度。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "吸気弁は上死点の手前で開き、下死点を47度過ぎて閉じます。排気弁は下死点の52度手前で開き、上死点を過ぎて閉じます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。5度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。21度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。35度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。42度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バルブ、タイミングについて、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。42度です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、42度、という内容でした。条件は、252度、249度、47度、52度、180度です。オーバラップとは吸気弁と排気弁が同時に開いている間です。上死点から下死点までは180度。吸気弁は252ひく180ひく47で上死点の25度前に開きます。排気弁は249ひく180ひく52で上死点の17度後に閉じます。25度と17度を足して42度です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "上死点の前後で、両方の弁が開いている角度を足します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "5°",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "21°",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "35°",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "42°",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°",
+      "meaning": "数値の単位",
+      "reading": "度"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "吸気弁は上死点の手前で開き、下死点を47度過ぎて閉じます。排気弁は下死点の52度手前で開き、上死点を過ぎて閉じます。"
+    }
+  ],
+  "imageUrls": [
+    "/automotive/de80910c0c0215d7397b810719d85d71f9d6f4f98042efb848f25b0248485f8e.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "バルブ・タイミングの計算",
+      "pinned_numbers": [
+        "252°",
+        "249°",
+        "47°",
+        "52°",
+        "180°"
+      ],
+      "rows": [
+        [
+          "条件",
+          "252°、249°、47°"
+        ],
+        [
+          "式 1",
+          "252° − 180° − 47° = 25°"
+        ],
+        [
+          "式 2",
+          "249° − 180° − 52° = 17°"
+        ],
+        [
+          "式 3",
+          "25° + 17° = 42°"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,233 @@
+{
+  "question_id": "jidosha-2024-first-2-motorcycle-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2n.pdf#page=10",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "タイヤの寿命に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "適正空気圧に対して空気圧を20％過多にしたときのタイヤの寿命は、適正空気圧に対して空気圧を40％不足にしたときのタイヤの寿命より短い。"
+      },
+      {
+        "label_official": "2",
+        "text": "気温や路面温度が高い場合、タイヤのたわみが生じにくくなるのでタイヤの温度が上昇し寿命が短くなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "速度が高くなると単位時間当たりのたわみ回数が増加するので発熱量も増大し、タイヤの主成分であるゴムに悪影響を及ぼし寿命を短くする。"
+      },
+      {
+        "label_official": "4",
+        "text": "ネガティブ比とは、トレッド溝の面積比をいい、未舗装路用タイヤはネガティブ比を小さくして、悪路におけるグリップ性能や泥はけ性を高めている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "タイヤの寿命に関する記述として、適切なものは次のうちどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。タイヤの寿命。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "タイヤの寿命に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。適正空気圧に対して空気圧を20パーセント過多にしたときのタイヤの寿命は、適正空気圧に対して空気圧を40パーセント不足にしたときのタイヤの寿命より短い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。気温や路面温度が高い場合、タイヤのたわみが生じにくくなるのでタイヤの温度が上昇し寿命が短くなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。速度が高くなると単位時間当たりのたわみ回数が増加するので発熱量も増大し、タイヤの主成分であるゴムに悪影響を及ぼし寿命を短くする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ネガティブ比とは、トレッド溝の面積比をいい、未舗装路用タイヤはネガティブ比を小さくして、悪路におけるグリップ性能や泥はけ性を高めている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "タイヤの寿命に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。速度が高くなると単位時間当たりのたわみ回数が増加するので発熱量も増大し、タイヤの主成分であるゴムに悪影響を及ぼし寿命を短くする、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、速度が高くなると単位時間当たりのたわみ回数が増加するので発熱量も増大し、という内容でした。高速になるほど変形が短時間に繰り返され、発熱の増加によってゴムの劣化や摩耗が進みやすくなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、適正空気圧に対して空気圧を20パーセント過多にしたときのタイヤの寿命は、という内容でした。40パーセントの空気圧不足ではたわみや発熱が大きく、20パーセントの過多より寿命を縮める影響が大きい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、気温や路面温度が高い場合、タイヤのたわみが生じにくくなるのでタイヤの温度が上昇し寿命が短くなる、という内容でした。高い外気温や路面温度はタイヤの放熱に不利に働く。たわみが生じにくくなることが温度上昇の理由ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ネガティブ比とは、トレッド溝の面積比をいい、未舗装路用タイヤはネガティブ比を小さくして、という内容でした。未舗装路用は溝の割合であるネガティブ比を大きくして、泥の排出や悪路でのグリップを確保する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "高速になるほど変形が短時間に繰り返され、発熱の増加によってゴムの劣化や摩耗が進みやすくなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "適正空気圧に対して空気圧を20％過多にしたときのタイヤの寿命は、適正空気圧に対して空気圧を40％不足にしたときのタイヤの寿命より短い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "気温や路面温度が高い場合、タイヤのたわみが生じにくくなるのでタイヤの温度が上昇し寿命が短くなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "速度が高くなると単位時間当たりのたわみ回数が増加するので発熱量も増大し、タイヤの主成分であるゴムに悪影響を及ぼし寿命を短くする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ネガティブ比とは、トレッド溝の面積比をいい、未舗装路用タイヤはネガティブ比を小さくして、悪路におけるグリップ性能や泥はけ性を高めている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ]
+}

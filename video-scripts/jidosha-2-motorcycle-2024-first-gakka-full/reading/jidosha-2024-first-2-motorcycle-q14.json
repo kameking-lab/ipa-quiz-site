@@ -1,0 +1,296 @@
+{
+  "question_id": "jidosha-2024-first-2-motorcycle-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_2n.pdf#page=6",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20241006_kai.pdf"
+  },
+  "original": {
+    "prompt": "エンジン・オイルの消費量が多い場合の診断に関する次の文章の（イ）と（ロ）に当てはまるものとして、下の組み合わせのうち、適切なものはどれか。［車上での診断として、圧縮圧力が規定値より低い場合、低い気筒のスパーク・プラグの取り付け穴からエンジン・オイルを1 cm³～2 cm³注入し、再度測定した圧縮圧力が（イ）場合はオイル（ロ）が原因と考えられる。］",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（イ）低くなった ／（ロ）下がり"
+      },
+      {
+        "label_official": "2",
+        "text": "（イ）高くなった ／（ロ）上がり"
+      },
+      {
+        "label_official": "3",
+        "text": "（イ）変わらない ／（ロ）上がり"
+      },
+      {
+        "label_official": "4",
+        "text": "（イ）高くなった ／（ロ）下がり"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "圧縮圧力診断について、適切な組み合わせを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。圧縮圧力診断。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エンジン、オイルの消費量が多い場合の診断に関する次の文章の空欄イと空欄ロに当てはまるものとして、選択肢の組み合わせのうち、適切なものはどれか。車上での診断として、圧縮圧力が規定値より低い場合、低い気筒のスパーク、プラグの取り付け穴からエンジン、オイルを1立方センチメートルから2立方センチメートル注入し、再度測定した圧縮圧力が空欄イ場合はオイル、ロ、が原因と考えられる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。空欄イ低くなった、空欄ロ下がり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空欄イ高くなった、空欄ロ上がり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。空欄イ変わらない、空欄ロ上がり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。空欄イ高くなった、空欄ロ下がり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "圧縮圧力診断について、適切な組み合わせを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。空欄イ高くなった、空欄ロ上がりです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、空欄イ高くなった、空欄ロ上がり、という内容でした。シリンダは、ピストンが往復する筒です。油膜でピストンとシリンダ間の気密が一時的に回復して圧力が上がるなら、リング周辺から油が燃焼室へ上がる経路が疑われる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、空欄イ低くなった、空欄ロ下がり、という内容でした。油を注入して圧力が上昇するかを判定する試験であり、圧力が下がることをオイル下がりの判定根拠にはしない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、空欄イ変わらない、空欄ロ上がり、という内容でした。圧力が変化しない場合は、油が届くリングまわりよりもバルブの当たり面などからの漏れを疑う。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、空欄イ高くなった、空欄ロ下がり、という内容でした。圧力の上昇はリング周辺の気密改善を示す。バルブ軸側からのオイル下がりを示す反応ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "油膜でピストンとシリンダ間の気密が一時的に回復して圧力が上がるなら、リング周辺から油が燃焼室へ上がる経路が疑われる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）低くなった ／（ロ）下がり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "（イ）高くなった ／（ロ）上がり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）変わらない ／（ロ）上がり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（イ）高くなった ／（ロ）下がり",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm³",
+      "meaning": "数値の単位",
+      "reading": "立方センチメートル"
+    },
+    {
+      "literal": "(イ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "(ロ)",
+      "meaning": "穴埋めの位置",
+      "reading": "空欄ロ"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "/",
+      "meaning": "項目区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "圧縮圧力診断",
+      "rows": [
+        [
+          "シリンダ",
+          "ピストンが往復する筒"
+        ]
+      ]
+    }
+  ]
+}
