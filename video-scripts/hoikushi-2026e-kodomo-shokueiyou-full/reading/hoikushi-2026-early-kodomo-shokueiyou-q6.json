@@ -256,7 +256,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。さつまいもは根、ブロッコリーは花とつぼみ、トマトは実、キャベツは葉、じゃがいもは地下の茎の組み合わせです。",
+      "say": "正解は2番。さつまいもは根、ブロッコリーは花やつぼみ、トマトは実、キャベツは葉、じゃがいもは地下の茎です。",
       "transform_codes": [
         "label"
       ],
@@ -266,7 +266,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "さつまいもは根、イ、ブロッコリーは花、つぼみ、ウ、トマトは実、ア、キャベツは葉、エ、じゃがいもは地下の茎、塊茎、オ、を食べています。すべて正しく対応しています。",
+      "say": "2番は、見た目が似ているいもでも、植物のどこがふくらんだかを分けています。さつまいもは根が太ったものです。じゃがいもは、地中を伸びた茎の先がふくらんだものです。残りは、ブロッコリーが開く前の花の集まり、トマトは花の後に育つ実、キャベツは重なった葉を食べています。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -277,7 +277,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "地中で育ついもでも、さつまいもは根、じゃがいもは地下の茎を食べます。",
+      "say": "地面の下にあるだけでは根とは限らず、じゃがいもは地下の茎です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -288,8 +288,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：ア　Ｂ：イ　Ｃ：ウ　Ｄ：エ　Ｅ：オ",
-      "error_span": "Ａ：ア　Ｂ：イ　Ｃ：ウ　Ｄ：エ　Ｅ：オ",
+      "judgement_span": "Ａ：ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -304,24 +304,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：イ　Ｂ：エ　Ｃ：ウ　Ｄ：オ　Ｅ：ア",
-      "error_span": "Ａ：イ　Ｂ：エ　Ｃ：ウ　Ｄ：オ　Ｅ：ア",
+      "judgement_span": "Ｂ：エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：オ　Ｂ：イ　Ｃ：ア　Ｄ：ウ　Ｅ：エ",
-      "error_span": "Ａ：オ　Ｂ：イ　Ｃ：ア　Ｄ：ウ　Ｅ：エ",
+      "judgement_span": "Ａ：オ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：オ　Ｂ：ウ　Ｃ：ア　Ｄ：エ　Ｅ：イ",
-      "error_span": "Ａ：オ　Ｂ：ウ　Ｃ：ア　Ｄ：エ　Ｅ：イ",
+      "judgement_span": "Ｅ：イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -386,6 +386,33 @@
       "literal": "オ",
       "meaning": "記述のラベル",
       "reading": "オ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "野菜やいもの食べる部分",
+      "rows": [
+        [
+          "さつまいも／じゃがいも",
+          "根／地下の茎"
+        ],
+        [
+          "ブロッコリー",
+          "花・つぼみ"
+        ],
+        [
+          "トマト",
+          "実"
+        ],
+        [
+          "キャベツ",
+          "葉"
+        ]
+      ],
+      "progressive": true,
+      "caption": "地中で育ついもも根と茎に分かれる"
     }
   ]
 }

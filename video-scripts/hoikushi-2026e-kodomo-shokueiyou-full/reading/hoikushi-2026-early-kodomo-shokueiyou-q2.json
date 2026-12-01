@@ -235,7 +235,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはビタミンケー、ビーはビタミンエー、シーは亜鉛、ディーはビタミンディーの組み合わせです。",
+      "say": "正解は4番。血液が固まる働きはビタミンケー、暗い所での見え方はビタミンエー、味覚は亜鉛、骨の成長はビタミンディーです。",
       "transform_codes": [
         "label"
       ],
@@ -245,7 +245,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーの血液凝固の遅延はビタミンケー、エ、ビーの夜盲症はビタミンエー、イ、シーの味覚障害は亜鉛、ア、ディーのくる病はビタミンディー、ウ、の欠乏で起こります。すべて正しく対応しています。",
+      "say": "エーは、血が固まるまで時間がかかることです。血を固める仕組みに必要なビタミンケーが不足して起こります。ビーの夜盲症は、暗い所でものが見えにくくなることです。目が光を感じるのに役立つビタミンエーが不足しています。シーの味覚障害は、味を感じにくくなるなどの変化です。味を感じる仕組みに必要な亜鉛の不足で起こることがあります。ディーのくる病では、育っている骨が十分に硬くなりません。カルシウムの吸収を助けるビタミンディーの不足が一因です。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -257,7 +257,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "欠乏症は、血液凝固、暗い場所での視力、味覚、骨の成長など、栄養素の働きと結びつきます。",
+      "say": "体のどの働きに変化が出るかを手がかりに、不足した栄養素を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -268,24 +268,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：ア　Ｂ：イ　Ｃ：ウ　Ｄ：エ",
-      "error_span": "Ａ：ア　Ｂ：イ　Ｃ：ウ　Ｄ：エ",
+      "judgement_span": "Ａ：ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：イ　Ｂ：ウ　Ｃ：エ　Ｄ：ア",
-      "error_span": "Ａ：イ　Ｂ：ウ　Ｃ：エ　Ｄ：ア",
+      "judgement_span": "Ｂ：ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：イ　Ｂ：エ　Ｃ：ウ　Ｄ：ア",
-      "error_span": "Ａ：イ　Ｂ：エ　Ｃ：ウ　Ｄ：ア",
+      "judgement_span": "Ｃ：ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -300,8 +300,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：エ　Ｂ：ウ　Ｃ：ア　Ｄ：イ",
-      "error_span": "Ａ：エ　Ｂ：ウ　Ｃ：ア　Ｄ：イ",
+      "judgement_span": "Ｂ：ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -381,6 +381,33 @@
       "literal": "C",
       "meaning": "英字の表記",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "栄養素が不足したときに出る症状",
+      "rows": [
+        [
+          "ビタミンK",
+          "血液が固まりにくい"
+        ],
+        [
+          "ビタミンA",
+          "暗い所で見えにくい"
+        ],
+        [
+          "亜鉛",
+          "味が分かりにくいなどの変化"
+        ],
+        [
+          "ビタミンD",
+          "骨の硬さが不足する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "症状を栄養素の働きと結び付ける"
     }
   ]
 }

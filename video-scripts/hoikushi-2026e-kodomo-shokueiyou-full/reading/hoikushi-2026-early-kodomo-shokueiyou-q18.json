@@ -173,7 +173,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エーはまる、ビーはまる、シーはばつ、ディーはまるです。",
+      "say": "正解は2番。かむ力に合わせるエー、パサつきに注意するビー、とろみを使うディーが適切です。",
       "transform_codes": [
         "label",
         "format"
@@ -184,7 +184,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーはまるです。咀しゃく機能に合わせてソフト食やきざみ食にする配慮が必要です。ビーもまるです。パサパサしたものは口の中でまとまりにくく、飲み込みにくいからです。シーはばつです。さらさらした水分はむしろ誤嚥しやすいからです。ディーはまるです。とろみ調整食品でとろみをつけると、飲み込みやすくなります。",
+      "say": "エーは、子どものかむ力に合わせて、軟らかさや大きさを調整する記述です。細かくするとかえって散りやすい場合があるので、本人の状態に合わせます。ビーは、パサパサしたものは飲み込みにくいという記述です。口の中でまとまりにくいからです。ディーは、とろみで飲み込みやすくする場合があるという記述です。液体が急にのどへ流れ込むのを抑えられます。シーは、さらさらした水分は飲み込みやすいとしています。飲み込む動きを合わせにくい場合、さらさらした液体は気道に入ることがあります。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -195,7 +195,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食材のまとまりやすさや水分のとろみは、子どもの咀しゃくと嚥下の状態に合わせます。",
+      "say": "食事の形やとろみは、子どもが口の中でまとめ、飲み込めるかを見て調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,8 +206,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
-      "error_span": "Ａ○ Ｂ○ Ｃ○ Ｄ×",
+      "judgement_span": "Ｃ○",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -222,24 +222,24 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ○ Ｂ× Ｃ× Ｄ×",
-      "error_span": "Ａ○ Ｂ× Ｃ× Ｄ×",
+      "judgement_span": "Ｂ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ○ Ｄ×",
-      "error_span": "Ａ× Ｂ× Ｃ○ Ｄ×",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ× Ｂ× Ｃ× Ｄ○",
-      "error_span": "Ａ× Ｂ× Ｃ× Ｄ○",
+      "judgement_span": "Ａ×",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -334,6 +334,33 @@
       "literal": "D",
       "meaning": "英字の表記",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "かむ・飲み込む力に合わせた食事",
+      "rows": [
+        [
+          "食べ物の形",
+          "かむ力に合わせて軟らかさなどを調整"
+        ],
+        [
+          "パサつく食品",
+          "口の中でまとまりにくい"
+        ],
+        [
+          "さらさらの液体",
+          "のどに流れ込むのが速い"
+        ],
+        [
+          "とろみ",
+          "必要に応じて流れ方を遅くする"
+        ]
+      ],
+      "progressive": true,
+      "caption": "口の中でのまとまりと流れ方に注目"
     }
   ]
 }

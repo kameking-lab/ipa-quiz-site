@@ -165,7 +165,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。10倍がゆ、全がゆ、軟飯、ご飯の順です。",
+      "say": "正解は4番。水が多い順に、10倍がゆ、全がゆ、軟飯、ご飯です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水の量が多い順は、10倍がゆ、約10倍、から、全がゆ、約5倍、から、軟飯、約2から3倍、から、ご飯、約1点二から1点五倍、です。したがってビーから、エーから、ディーから、シーが正しい順です。",
+      "say": "4番は、同じ量の米を炊くとき、水を最も多く使うものから並べています。ビーの10倍がゆは水が米の約10倍です。エーの全がゆは米の約5倍です。ディーの軟飯はご飯より水を多く使い、かみやすい柔らかさにします。シーのご飯は、四つの中で米に対する水が最も少なくなります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -188,7 +188,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ量の米に対して、水が多いほど仕上がりがやわらかくなります。",
+      "say": "この問題では、米の量をそろえて比べると、おかゆ、軟飯、ご飯の順に水が少なくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,24 +199,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ→Ｂ→Ｃ→Ｄ",
-      "error_span": "Ａ→Ｂ→Ｃ→Ｄ",
+      "judgement_span": "Ａ→Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ→Ｂ→Ｄ→Ｃ",
-      "error_span": "Ａ→Ｂ→Ｄ→Ｃ",
+      "judgement_span": "Ａ→Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ｂ→Ａ→Ｃ→Ｄ",
-      "error_span": "Ｂ→Ａ→Ｃ→Ｄ",
+      "judgement_span": "Ｃ→Ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -231,8 +231,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ｄ→Ｂ→Ａ→Ｃ",
-      "error_span": "Ｄ→Ｂ→Ａ→Ｃ",
+      "judgement_span": "Ｄ→Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -302,6 +302,33 @@
       "literal": "→",
       "meaning": "米に対する水の量が多い順",
       "reading": "次に"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "同じ量の米に対する水の多さ",
+      "rows": [
+        [
+          "10倍がゆ",
+          "水が最も多い"
+        ],
+        [
+          "全がゆ",
+          "10倍がゆより少ない"
+        ],
+        [
+          "軟飯",
+          "ご飯より水が多い"
+        ],
+        [
+          "ご飯",
+          "4つの中で水が最も少ない"
+        ]
+      ],
+      "progressive": true,
+      "caption": "米の量をそろえて比較"
     }
   ]
 }

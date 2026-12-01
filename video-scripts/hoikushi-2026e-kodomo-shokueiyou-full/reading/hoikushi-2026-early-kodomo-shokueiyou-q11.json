@@ -169,7 +169,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エーの学校給食の目標と、ディーの地場産物の活用に関する記述の組み合わせです。",
+      "say": "正解は3番。学校給食法の目標を述べたエーと、地場産物の活用を述べたディーです。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーは正しい記述です。学校給食法の、学校給食の目標、の一つに、適切な栄養の摂取による健康の保持増進を図ること、があります。ディーも正しい記述です。第4次食育推進基本計画では、学校給食で地場産物を活用した取組等を増やすことが目標になっています。",
+      "say": "エーは、学校給食で適切な栄養を取り、健康を保ち高めるという記述です。学校給食法が示す目標にあります。ディーは、給食でその地域で採れた食材を使う取り組みを増やすという記述です。第4次食育推進基本計画に挙げられています。ビーは、栄養教諭制度が2020年4月に始まったとしています。食について指導する栄養教諭の制度は、2005年度に始まりました。シーは、葉酸を推奨量の50パーセントに設定したという記述です。設問が指定する基準では、半分を目安にしているのはカルシウムです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -191,7 +191,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビー、制度の開始年が誤り、とシー、50パーセントとされるのはカルシウム、は誤りなので、正答はエーとディーの組み合わせです。",
+      "say": "学校給食の法律、栄養教諭の制度、栄養の摂取基準は、対応する資料を区別します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -205,16 +205,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ　Ｂ",
-      "error_span": "Ａ　Ｂ",
+      "judgement_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ　Ｃ",
-      "error_span": "Ａ　Ｃ",
+      "judgement_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -229,16 +229,16 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "Ｂ　Ｃ",
-      "error_span": "Ｂ　Ｃ",
+      "judgement_span": "Ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ｃ　Ｄ",
-      "error_span": "Ｃ　Ｄ",
+      "judgement_span": "Ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -311,6 +311,33 @@
     {
       "claim": "Ａは正しい記述です。学校給食法の「学校給食の目標」の一つに「適切な栄養の摂取による健康の保持増進を図ること」があります。Ｄも正しい記述です。第4次食育推進基本計画では、学校給食で地場産物を活用した取組等を増やすことが目標になっています。Ｂ（制度の開始年が誤り）とＣ（50％とされるのはカルシウム）は誤りなので、正答はＡとＤの組み合わせです。",
       "source": "https://www.maff.go.jp/j/syokuiku/wpaper/r3/r3_h/book/part2/chap2/b2_c2_2_02.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "学校給食に関わる制度と目標",
+      "rows": [
+        [
+          "学校給食法",
+          "適切な栄養で健康を保ち高める"
+        ],
+        [
+          "第4次食育推進基本計画",
+          "給食で地場産物を活用する取り組み"
+        ],
+        [
+          "栄養教諭制度",
+          "2005年度開始"
+        ],
+        [
+          "2018年改正の基準",
+          "カルシウムは推奨量の50％が目安"
+        ]
+      ],
+      "progressive": true,
+      "caption": "資料と当時の基準を対応付ける"
     }
   ]
 }

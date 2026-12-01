@@ -253,7 +253,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。粘着、離乳食完了期、かみ砕く、という組み合わせです。",
+      "say": "正解は4番。粘着性、離乳食完了期、かみ砕く力です。",
       "transform_codes": [
         "label"
       ],
@@ -263,7 +263,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "事務連絡では、避ける食べ物の性質として、球形、かたい、粘着性が高い、が示されています。りんごは、どうしても食べさせる場合は離乳食完了期までは加熱して与えるとされています。また、こどもは奥歯が生えそろわず、かみ砕く力や飲み込む力が十分でないと説明されています。したがってエー、イ、粘着、ビー、カ、離乳食完了期、シー、キ、かみ砕く、の組み合わせが正答です。",
+      "say": "エーは、粘着性の高い食べ物を避けるという記述です。粘りがあり、のどに付いて取りにくくなることがあります。ビーは、りんごをやむを得ず出す場合に加熱する時期です。通知では、離乳食完了期までは加熱するとしています。シーは、子どものかみ砕く力です。奥歯がそろう前は、食べ物を十分に細かくしてから飲み込むことが難しいためです。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -275,7 +275,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "窒息防止では、子どもの発達と、食べ物の形、かたさ、粘着性を確かめます。",
+      "say": "窒息を防ぐには、丸さ、硬さ、粘りを確かめ、かむ力や飲み込む力に合う形で出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -286,24 +286,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：ア　Ｂ：エ　Ｃ：キ",
-      "error_span": "Ａ：ア　Ｂ：エ　Ｃ：キ",
+      "judgement_span": "Ａ：ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：ア　Ｂ：カ　Ｃ：ク",
-      "error_span": "Ａ：ア　Ｂ：カ　Ｃ：ク",
+      "judgement_span": "Ａ：ア",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：イ　Ｂ：オ　Ｃ：キ",
-      "error_span": "Ａ：イ　Ｂ：オ　Ｃ：キ",
+      "judgement_span": "Ｂ：オ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -318,8 +318,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "Ａ：ウ　Ｂ：オ　Ｃ：ク",
-      "error_span": "Ａ：ウ　Ｂ：オ　Ｃ：ク",
+      "judgement_span": "Ａ：ウ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -394,6 +394,29 @@
     {
       "claim": "事務連絡では、避ける食べ物の性質として「球形・かたい・粘着性が高い」が示されています。りんごは、どうしても食べさせる場合は離乳食完了期までは加熱して与えるとされています。また、こどもは奥歯が生えそろわず、かみ砕く力や飲み込む力が十分でないと説明されています。したがってＡ：イ（粘着）、Ｂ：カ（離乳食完了期）、Ｃ：キ（かみ砕く）の組み合わせが正答です。",
       "source": "https://www.kigyounaihoiku.jp/wp-content/uploads/2025/01/20250128-01-notice.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "食品を出す前に確認する点",
+      "rows": [
+        [
+          "避ける性質",
+          "球形、硬い、粘着性が高い"
+        ],
+        [
+          "りんごをやむを得ず出す場合",
+          "離乳食完了期までは加熱"
+        ],
+        [
+          "子どもの発達",
+          "奥歯がそろう前はかみ砕く力が弱い"
+        ]
+      ],
+      "progressive": true,
+      "caption": "子どものかむ力と食べ物の性質を照合"
     }
   ]
 }
