@@ -42,7 +42,7 @@
       "id": "q60.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問60。第74回。",
+      "say": "問60。静脈からの造影剤の経路。",
       "transform_codes": [
         "label"
       ],
@@ -162,6 +162,16 @@
     {
       "id": "q60.10",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "造影剤は、検査画像で血管や臓器を見分けやすくする薬です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q60.11",
+      "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「右心室」という内容でした。肘静脈からの血液は、上大静脈を経て右心房から右心室へ進み、その後肺動脈へ流れる。選択肢の中で最初に到達するのは右心室であり、肺を通る前後の経路を区別する。",
       "transform_codes": [
@@ -171,7 +181,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q60.11",
+      "id": "q60.12",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「左心室」という内容でした。肺循環を経た後に到達する。",
@@ -182,7 +192,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q60.12",
+      "id": "q60.13",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「大動脈」という内容でした。左心室からの流出先で、到達は後になる。",
@@ -193,7 +203,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q60.13",
+      "id": "q60.14",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「肺静脈」という内容でした。肺を通過した血液が心臓へ戻る経路である。",
@@ -204,7 +214,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q60.14",
+      "id": "q60.15",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「肺動脈」という内容でした。右心室からの流出先で、右心室より後になる。",
@@ -215,7 +225,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q60.15",
+      "id": "q60.16",
       "role": "summary",
       "source_ref": "prompt",
       "say": "肘静脈からの血液は、上大静脈を経て右心房から右心室へ進み、その後肺動脈へ流れる。",
@@ -232,7 +242,7 @@
       "judgement_span": "右心室",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q60.10"
+      "covered_by": "q60.11"
     },
     {
       "choice_label": "2",
@@ -240,7 +250,7 @@
       "judgement_span": "左心室",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q60.11"
+      "covered_by": "q60.12"
     },
     {
       "choice_label": "3",
@@ -248,7 +258,7 @@
       "judgement_span": "大動脈",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q60.12"
+      "covered_by": "q60.13"
     },
     {
       "choice_label": "4",
@@ -256,7 +266,7 @@
       "judgement_span": "肺静脈",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q60.13"
+      "covered_by": "q60.14"
     },
     {
       "choice_label": "5",
@@ -264,20 +274,20 @@
       "judgement_span": "肺動脈",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q60.14"
+      "covered_by": "q60.15"
     }
   ],
   "visuals": [
     {
       "after_segment": [
-        "q60.10",
         "q60.11",
         "q60.12",
         "q60.13",
-        "q60.14"
+        "q60.14",
+        "q60.15"
       ],
       "kind": "compare",
-      "title": "第74回",
+      "title": "静脈からの造影剤の経路",
       "rows": [
         [
           "1番",
@@ -301,11 +311,11 @@
         ]
       ],
       "active": {
-        "q60.10": 0,
-        "q60.11": 1,
-        "q60.12": 2,
-        "q60.13": 3,
-        "q60.14": 4
+        "q60.11": 0,
+        "q60.12": 1,
+        "q60.13": 2,
+        "q60.14": 3,
+        "q60.15": 4
       }
     }
   ]

@@ -42,7 +42,7 @@
       "id": "q81.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問81。第74回。",
+      "say": "問81。計数管の数え落とし。",
       "transform_codes": [
         "label"
       ],
@@ -176,6 +176,16 @@
     {
       "id": "q81.11",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。分解時間200 マイクロエス、観測値15,000 cpm。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.12",
+      "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「5」という内容でした。15000cpmを毎秒に直すと250cps。観測計数率と分解時間の積は250かける200かける10のマイナス6乗イコール0.05で、数え落としの割合は5パーセントになる。秒と分の単位をそろえることが要点である。",
       "transform_codes": [
@@ -185,7 +195,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q81.12",
+      "id": "q81.13",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「1」という内容でした。観測計数率と分解時間の積から得る割合ではない。",
@@ -196,7 +206,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q81.13",
+      "id": "q81.14",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「2」という内容でした。秒への換算を含めると、この割合にはならない。",
@@ -207,7 +217,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q81.14",
+      "id": "q81.15",
       "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「3」という内容でした。計数率250cpsと分解時間から得る値とは異なる。",
@@ -218,7 +228,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q81.15",
+      "id": "q81.16",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「4」という内容でした。数え落としの割合を少なく見積もっている。",
@@ -229,7 +239,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q81.16",
+      "id": "q81.17",
       "role": "summary",
       "source_ref": "prompt",
       "say": "15000cpmを毎秒に直すと250cps。",
@@ -246,7 +256,7 @@
       "judgement_span": "1",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q81.12"
+      "covered_by": "q81.13"
     },
     {
       "choice_label": "2",
@@ -254,7 +264,7 @@
       "judgement_span": "2",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q81.13"
+      "covered_by": "q81.14"
     },
     {
       "choice_label": "3",
@@ -262,7 +272,7 @@
       "judgement_span": "3",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q81.14"
+      "covered_by": "q81.15"
     },
     {
       "choice_label": "4",
@@ -270,7 +280,7 @@
       "judgement_span": "4",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q81.15"
+      "covered_by": "q81.16"
     },
     {
       "choice_label": "5",
@@ -278,7 +288,7 @@
       "judgement_span": "5",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q81.11"
+      "covered_by": "q81.12"
     }
   ],
   "visuals": [
@@ -288,39 +298,30 @@
         "q81.12",
         "q81.13",
         "q81.14",
-        "q81.15"
+        "q81.15",
+        "q81.16",
+        "q81.17"
       ],
-      "kind": "compare",
-      "title": "第74回",
+      "kind": "calc",
+      "title": "計数管の数え落とし",
       "rows": [
         [
-          "5番",
-          "15000cpmを毎秒に直すと250cps"
+          "毎秒の計数",
+          "15,000 ÷ 60 ＝ 250 cps"
         ],
         [
-          "1番",
-          "観測計数率と分解時間の積から得る割合ではない"
+          "数え落とす割合",
+          "250 × 200 × 10⁻⁶ ＝ 0.05"
         ],
         [
-          "2番",
-          "秒への換算を含めると、この割合にはならない"
-        ],
-        [
-          "3番",
-          "計数率250cpsと分解時間から得る値とは異なる"
-        ],
-        [
-          "4番",
-          "数え落としの割合を少なく見積もっている"
+          "割合を％に",
+          "5%"
         ]
       ],
-      "active": {
-        "q81.11": 0,
-        "q81.12": 1,
-        "q81.13": 2,
-        "q81.14": 3,
-        "q81.15": 4
-      }
+      "pinned_numbers": [
+        "分解時間200 μs",
+        "観測値15,000 cpm"
+      ]
     }
   ],
   "symbols": [

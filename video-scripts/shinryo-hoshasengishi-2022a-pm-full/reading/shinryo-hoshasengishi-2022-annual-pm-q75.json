@@ -42,7 +42,7 @@
       "id": "q75.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問75。第74回。",
+      "say": "問75。直列増幅器の電圧利得。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "q75.07",
       "role": "figure_overview",
       "source_ref": "figure1",
-      "say": "2つの増幅器を直列に接続した回路を図に示す。",
+      "say": "電圧信号が2つの増幅器を順に通ります。初めの入力は0.2ミリボルト、最後の出力は0.2ボルトです。1段目で10倍になります。",
       "transform_codes": [
         "figure"
       ],
@@ -222,6 +222,16 @@
     {
       "id": "q75.15",
       "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を整理します。入力0.2 mV、出力0.2ボルト、1段目の増幅度10。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.16",
+      "role": "reason",
       "source_ref": "choices[3]",
       "say": "3番は「40」という内容でした。全体の電圧増幅度は0.2ボルト割る0.ブイ2エムイコール1000。第1段の増幅度10を除くと第2段は100で、電圧利得は20ログ10、100、イコール40dBとなる。単位をそろえてから計算する。",
       "transform_codes": [
@@ -231,7 +241,7 @@
       "choice_label": "3"
     },
     {
-      "id": "q75.16",
+      "id": "q75.17",
       "role": "reason",
       "source_ref": "choices[1]",
       "say": "1番は「10」という内容でした。第2段の電圧増幅度100に対応する利得ではない。",
@@ -242,7 +252,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q75.17",
+      "id": "q75.18",
       "role": "reason",
       "source_ref": "choices[2]",
       "say": "2番は「20」という内容でした。電圧増幅度10に対応し、全体から第1段を除いた値と異なる。",
@@ -253,7 +263,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q75.18",
+      "id": "q75.19",
       "role": "reason",
       "source_ref": "choices[4]",
       "say": "4番は「50」という内容でした。求めた増幅度を電圧利得へ換算すると一致しない。",
@@ -264,7 +274,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q75.19",
+      "id": "q75.20",
       "role": "reason",
       "source_ref": "choices[5]",
       "say": "5番は「60」という内容でした。全体の増幅度1000に対応し、第2段だけの利得ではない。",
@@ -275,7 +285,7 @@
       "choice_label": "5"
     },
     {
-      "id": "q75.20",
+      "id": "q75.21",
       "role": "summary",
       "source_ref": "prompt",
       "say": "全体の電圧増幅度は0.2ボルト割る0.ブイ2エムイコール1000。",
@@ -292,7 +302,7 @@
       "judgement_span": "10",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.16"
+      "covered_by": "q75.17"
     },
     {
       "choice_label": "2",
@@ -300,7 +310,7 @@
       "judgement_span": "20",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.17"
+      "covered_by": "q75.18"
     },
     {
       "choice_label": "3",
@@ -308,7 +318,7 @@
       "judgement_span": "40",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.15"
+      "covered_by": "q75.16"
     },
     {
       "choice_label": "4",
@@ -316,7 +326,7 @@
       "judgement_span": "50",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.18"
+      "covered_by": "q75.19"
     },
     {
       "choice_label": "5",
@@ -324,7 +334,7 @@
       "judgement_span": "60",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q75.19"
+      "covered_by": "q75.20"
     }
   ],
   "visuals": [
@@ -334,39 +344,31 @@
         "q75.16",
         "q75.17",
         "q75.18",
-        "q75.19"
+        "q75.19",
+        "q75.20",
+        "q75.21"
       ],
-      "kind": "compare",
-      "title": "第74回",
+      "kind": "calc",
+      "title": "直列増幅器の電圧利得",
       "rows": [
         [
-          "3番",
-          "全体の電圧増幅度は0.2ボルト割る0.ブイ2エムイコール1000"
+          "全体の増幅度",
+          "0.2 ÷ 0.0002 ＝ 1,000"
         ],
         [
-          "1番",
-          "第2段の電圧増幅度100に対応する利得ではない"
+          "2段目の増幅度",
+          "1,000 ÷ 10 ＝ 100"
         ],
         [
-          "2番",
-          "電圧増幅度10に対応し、全体から第1段を除いた値と異なる"
-        ],
-        [
-          "4番",
-          "求めた増幅度を電圧利得へ換算すると一致しない"
-        ],
-        [
-          "5番",
-          "全体の増幅度1000に対応し、第2段だけの利得ではない"
+          "電圧利得",
+          "20 log₁₀(100) ＝ 40 dB"
         ]
       ],
-      "active": {
-        "q75.15": 0,
-        "q75.16": 1,
-        "q75.17": 2,
-        "q75.18": 3,
-        "q75.19": 4
-      }
+      "pinned_numbers": [
+        "入力0.2 mV",
+        "出力0.2 V",
+        "1段目の増幅度10"
+      ]
     }
   ],
   "figures": [
@@ -374,7 +376,7 @@
       "id": "figure1",
       "kind": "diagram",
       "audio_mode": "overview",
-      "gist_note": "2つの増幅器を直列に接続した回路を図に示す。",
+      "gist_note": "電圧信号が2つの増幅器を順に通ります。初めの入力は0.2ミリボルト、最後の出力は0.2ボルトです。1段目で10倍になります。",
       "imageUrls": [
         "https://kakomon-ai.jp/questions/radiology-plan5-qc8/74-pm-q075-original.webp"
       ]
