@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。圧力調整器の圧力計の目盛りは、大気圧を0として大気圧との差圧を示しており、絶対圧力と呼ばれているという記述です。",
+      "say": "正解は5番。大気圧をゼロとする目盛りを絶対圧力と呼ぶ、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "大気圧を基準の0とした圧力はゲージ圧力です。絶対圧力は完全真空を0とするので区別します。",
+      "say": "5番は、周りの空気の圧力をゼロにした値を絶対圧力と述べています。大気圧との差を示す値は、ゲージ圧力です。絶対圧力では、気体がまったくない真空をゼロにします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -140,7 +140,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ゲージ圧力と絶対圧力は、基準の違う圧力表示です。",
+      "say": "1番は、圧力調整器の役割を、減圧して圧力を保つことと述べています。容器から出た高い圧力を下げ、出口側で必要な圧力を保つ器具です。圧力を示す計器と、圧力を変える調整器を区別します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -148,7 +148,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力計の値を読むときは、何をゼロとするかを確認します。",
+      "say": "圧力の表示を見たら、周囲の大気と真空のどちらが目盛りのゼロかを確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "圧力調整器は、ガスの減圧及び圧力保持のために用いられる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -200,6 +200,23 @@
       "literal": "LP",
       "meaning": "略語または識別子",
       "reading": "エルピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "圧力を表すときのゼロ",
+      "rows": [
+        [
+          "ゲージ圧力",
+          "大気圧が0"
+        ],
+        [
+          "絶対圧力",
+          "完全真空が0"
+        ]
+      ]
     }
   ]
 }

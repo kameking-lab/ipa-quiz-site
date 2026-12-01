@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。引火点が常温よりかなり高い作動油です。",
+      "say": "正解は3番。引火点の高い油が残る装置は、切断しても危険が少ない、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "高引火点の油でも切断の高温で可燃性の蒸気等を生じます。残留油がある装置の火災・爆発危険が小さいとはいえません。",
+      "say": "3番は、常温より引火点が高い油なら、ガス切断の火災の危険は小さいと述べています。引火点は、液体から出た蒸気に火が付く目安の温度です。切断する部分は常温よりはるかに熱くなります。油が残っていると、蒸気が出て火災や爆発につながるおそれがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "引火点が高い残留油も、切断時の加熱による火災につながり得ます。",
+      "say": "ガス切断の危険は、常温の状態と、作業で熱くなったときの状態の両方から判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,6 +186,23 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "装置に残った油と引火点",
+      "rows": [
+        [
+          "常温での性質",
+          "引火点が高い油は蒸気に火が付きにくい"
+        ],
+        [
+          "切断時の高温",
+          "可燃性の蒸気が出るおそれ"
+        ]
+      ]
     }
   ]
 }

@@ -119,7 +119,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ガス容器を取り替えという記述です。",
+      "say": "正解は4番。圧力を調整した後、高圧側を閉じて二次側へ送る、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "二次側へガスを送るには高圧側からの供給も確保する必要があります。圧力調整後に高圧ストップ弁を閉じるという手順が不適切です。",
+      "say": "4番は、調整が済んだら高圧側を閉めると述べています。マニホールドは、複数の容器のガスを集める管です。高圧の一次側から圧力を下げ、二次側へガスを送ります。高圧側を閉じると、二次側へ送るガスの入口が遮られてしまいます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -137,7 +137,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "マニホールドでは一次側から二次側への流れを追います。",
+      "say": "集合装置では、容器から出たガスが、圧力を下げる部分を経て二次側へ流れます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,6 +182,28 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "集合装置のガスの通り道",
+      "rows": [
+        [
+          "一次側",
+          "容器からガスを集める"
+        ],
+        [
+          "圧力調整器",
+          "送るガスを減圧する"
+        ],
+        [
+          "二次側",
+          "減圧したガスを供給する"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }
