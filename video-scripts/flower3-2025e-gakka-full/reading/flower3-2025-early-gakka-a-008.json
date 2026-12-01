@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。テープを巻いたワイヤが必須という部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "フローラルテープを巻いたワイヤに限らず、花束の大きさや茎に合わせて結束材を選べます。",
+      "say": "テープを巻いた針金で花束を結ばなければならない、という記述でした。結束は、束ねた茎が離れないように留めることです。必要なのは、花束を崩さず、茎を傷めない材料です。花束の太さや茎の硬さに合わせて選べます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "束がほどけず、茎を傷めにくい材料を選びます。",
+      "say": "花束の結束材は、束の太さと茎への負担を考えて選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,23 @@
       "error_span": "使用しなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "花束の結束材",
+      "rows": [
+        [
+          "束の太さ",
+          "緩まない材料を選ぶ"
+        ],
+        [
+          "茎の硬さ",
+          "傷めない留め方にする"
+        ]
+      ]
     }
   ]
 }

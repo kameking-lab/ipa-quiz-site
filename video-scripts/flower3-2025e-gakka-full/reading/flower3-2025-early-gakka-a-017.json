@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。リンゴが最適という部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "フルーツのポマンダーで、リンゴを最も適した土台とする記述は誤りです。材料を選ぶときは、果実の性質と製作方法を合わせて考えます。",
+      "say": "リンゴが果物のポマンダーに最適だ、という記述でした。ポマンダーは、香りを楽しむ飾りです。果物を使う代表的な作り方では、オレンジにクローブという香辛料を挿します。リンゴを最適とする説明は、この代表的な作り方に合いません。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "果実を土台にできるかと、最も適しているかは別の判断です。",
+      "say": "果物で作るポマンダーでは、オレンジとクローブの組合せが代表的です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,29 @@
       "error_span": "リンゴが最も適している",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "果物のポマンダーにはオレンジにクローブを挿す作り方がある。",
+      "source": "https://extension.arizona.edu/publication/oranges-southern-arizona"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "果物のポマンダー",
+      "rows": [
+        [
+          "土台",
+          "オレンジ"
+        ],
+        [
+          "香りを添える材料",
+          "クローブ"
+        ]
+      ]
     }
   ]
 }

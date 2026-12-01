@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。遺伝子組換えが最多という部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "花の品種改良に遺伝子組換えという方法はありますが、この方法が最も多く行われているという記述は誤りです。",
+      "say": "花の改良で遺伝子組換えが最も多い、という記述でした。品種改良は、色や形など、望む特徴を持つ植物を作ることです。主流は、性質の違う親を掛け合わせる交雑育種です。生まれた中から、望む性質を持つものを選びます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "方法としての可否と、実際の使用頻度を分けて考えます。",
+      "say": "品種改良の主流は、親を掛け合わせて子から選ぶ交雑育種です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,33 @@
       "error_span": "最も行われている方法は、遺伝子組換え",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "品種改良の主流は、性質の異なる品種を掛け合わせる交雑育種。",
+      "source": "https://www.affrc.maff.go.jp/docs/hinsyu/attach/pdf/hinsyu_kaihatu-5.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "交雑育種の流れ",
+      "rows": [
+        [
+          "親を選ぶ",
+          "性質の異なる品種"
+        ],
+        [
+          "掛け合わせる",
+          "両方の親から性質を受け継ぐ"
+        ],
+        [
+          "子から選ぶ",
+          "望む性質を持つ株"
+        ]
+      ]
     }
   ]
 }

@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。暖かい場所ほど長もちするという部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "色付いたつぼみを暖かい場所に置くと、開花が進みやすくなります。暖かい場所ほど花が長くもつとはいえません。",
+      "say": "つぼみが色づいた鉢を暖かい場所に置くと長もちする、という記述でした。色が出たつぼみは、これから花が開く段階です。暖かいと花が開くまでの変化が早く進みます。早く開くことは、長く楽しめることとは別です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "陳列場所の温度で、花が開く速さが変わります。",
+      "say": "色づいたつぼみを長く見せるには、花が開く速さを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,23 @@
       "error_span": "日が当たる暖かい場所に陳列すると、花が長もちする",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "色づいたチューリップ",
+      "rows": [
+        [
+          "暖かい場所",
+          "開花が進みやすい"
+        ],
+        [
+          "長もち",
+          "花の進み具合を見て置き場所を決める"
+        ]
+      ]
     }
   ]
 }

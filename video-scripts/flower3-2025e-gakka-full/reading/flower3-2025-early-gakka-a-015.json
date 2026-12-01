@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。座った人の目の高さで視線が遮られます。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "着席した人の目線と同じ高さに花を置くと、向かい合う人の視線が遮られます。",
+      "say": "着席した人の目線と同じ高さに花を置く、という記述でした。テーブル中央には、向かい合う人の視線が通ります。その高さに花があると、相手の顔が隠れます。花を低く作れば、花の上から相手の顔が見えます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "卓上装花の高さは、向かい合って会話しやすいかで判断します。",
+      "say": "食卓の花は、座った人どうしの目線が通る高さにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,23 @@
       "error_span": "着席時の目線と同じ高さ",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "着席時の視線",
+      "rows": [
+        [
+          "目と同じ高さ",
+          "向かいの顔が隠れる"
+        ],
+        [
+          "低く飾る",
+          "花の上から顔が見える"
+        ]
+      ]
     }
   ]
 }

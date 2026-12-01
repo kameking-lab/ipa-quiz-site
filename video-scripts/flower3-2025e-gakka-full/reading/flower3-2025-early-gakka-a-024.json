@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。グラジオラスはアヤメ科です。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "グラジオラスはアヤメ科です。花の見た目が華やかでも、それだけでバラ科には分類できません。",
+      "say": "グラジオラスはバラ科だ、という記述でした。科は、近い関係にある植物をまとめたグループです。グラジオラスはアヤメ科に入ります。華やかに咲くという印象で、バラ科と判断することはできません。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "グラジオラスはアヤメ科に属します。",
+      "say": "グラジオラスは、名前とアヤメ科の組を覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,23 @@
       "error_span": "バラ科",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "グラジオラスの分類",
+      "rows": [
+        [
+          "植物名",
+          "グラジオラス"
+        ],
+        [
+          "科",
+          "アヤメ科"
+        ]
+      ]
     }
   ]
 }

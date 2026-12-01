@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。方向を表すという説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "トライアンギュラーは、アレンジメントの輪郭が三角形になる形態の名前です。",
+      "say": "トライアンギュラーは方向を示す、という記述でした。花の作品には、花が向く方向と、全体の外側が作る輪郭があります。トライアンギュラーが表すのは、全体を三角形に見せる輪郭です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "花材をどちらに向けるかではなく、作品全体の輪郭を表します。",
+      "say": "トライアンギュラーは全体の輪郭が三角形になる形です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -119,7 +119,7 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "方向を示す",
+      "judgement_span": "方向を示す用語",
       "error_span": "正しい（○）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
@@ -127,10 +127,27 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "方向を示す",
+      "judgement_span": "方向を示す用語",
       "error_span": "方向を示す",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "作品の輪郭と花材の向き",
+      "rows": [
+        [
+          "トライアンギュラー",
+          "全体の輪郭が三角形"
+        ],
+        [
+          "花材の方向",
+          "花や枝が向く方"
+        ]
+      ]
     }
   ]
 }

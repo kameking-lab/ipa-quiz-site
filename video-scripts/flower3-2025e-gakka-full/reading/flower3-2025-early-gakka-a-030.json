@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。刃物は清潔にして切れ味を保ちます。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "刃こぼれや錆を点検し、汚れを落として切れ味を保ちます。よく手入れした刃は、作業の安全と花材の切り口の状態にも関わります。",
+      "say": "はさみやナイフの汚れやさびに気を配る、という記述でした。傷んだ刃は、茎を切るときに余計な力がいります。汚れを落とし、刃の欠けやさびを点検します。刃をよい状態にすると、花材を切りやすく、作業も安全になります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "刃物は清潔さと切れ味の両方を保ちます。",
+      "say": "刃の清潔さと切れ味を保つことが、花材と作業者の両方を守ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -119,7 +119,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ハサミやナイフは、常に、刃こぼれ、汚れ、錆などに気を配って清潔にし、切れ味を保つように手入れをしておく。",
+      "judgement_span": "清潔にし、切れ味を保つ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason"
@@ -127,10 +127,27 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "ハサミやナイフは、常に、刃こぼれ、汚れ、錆などに気を配って清潔にし、切れ味を保つように手入れをしておく。",
+      "judgement_span": "清潔にし、切れ味を保つ",
       "error_span": "誤り（×）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "刃物の手入れ",
+      "rows": [
+        [
+          "点検",
+          "刃こぼれ・汚れ・さび"
+        ],
+        [
+          "目的",
+          "軽い力で花材をきれいに切る"
+        ]
+      ]
     }
   ]
 }

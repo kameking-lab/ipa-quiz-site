@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。日本が発祥という記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "日本でも母の日にカーネーションを贈りますが、この風習は日本で始まったものではありません。",
+      "say": "母の日のカーネーションは日本で始まった、という記述でした。発祥とは、その習わしが最初に始まった場所です。アメリカでは、初期の母の日に白いカーネーションが贈られました。現在の日本でよく見かけることと、始まった場所は別です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "風習が広まった国と、始まった国は別に考えます。",
+      "say": "母の日とカーネーションを結び付けた習わしは、アメリカから広まりました。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,29 @@
       "error_span": "日本が発祥",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "米国の母の日の初期の式典で、アンナ・ジャービスが白いカーネーションを贈った。",
+      "source": "https://www.nps.gov/people/anna-maria-jarvis.htm"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "風習の広まりと発祥",
+      "rows": [
+        [
+          "アメリカ",
+          "初期の母の日に白いカーネーション"
+        ],
+        [
+          "日本",
+          "贈る風習が広まった"
+        ]
+      ]
     }
   ]
 }

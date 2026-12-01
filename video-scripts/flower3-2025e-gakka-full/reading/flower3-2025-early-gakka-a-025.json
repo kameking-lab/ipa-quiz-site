@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。チューリップはユリ科です。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "チューリップはユリ科に属する球根植物です。キキョウ科という記述が誤りです。",
+      "say": "チューリップはキキョウ科だ、という記述でした。植物の科は、見た目だけでなく植物どうしの関係で分けます。チューリップは、同じ科にユリを含むユリ科です。キキョウ科という組合せが誤りです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "チューリップはユリ科と覚えましょう。",
+      "say": "チューリップは、ユリ科に属する球根植物です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,23 @@
       "error_span": "キキョウ科",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "チューリップの分類",
+      "rows": [
+        [
+          "植物名",
+          "チューリップ"
+        ],
+        [
+          "科",
+          "ユリ科"
+        ]
+      ]
     }
   ]
 }

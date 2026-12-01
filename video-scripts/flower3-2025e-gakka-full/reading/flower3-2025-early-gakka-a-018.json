@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。色移りへの配慮は必要で、使用は禁止されていません。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "染料の色移りには配慮が必要ですが、プリザーブドフラワーはブーケやブートニアにも使用できます。",
+      "say": "染料が移りやすいので花飾りに使ってはいけない、という記述でした。プリザーブドフラワーは、見た目を長く保つ加工をした花です。服などに触れる花飾りでは色移りに気を付けます。色が移るおそれがあることと、使えないことは別です。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "色移りへの注意と、使用の可否を区別しましょう。",
+      "say": "ブーケやブートニアにも、色移りに配慮して使用できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -131,6 +131,23 @@
       "error_span": "使用してはならない",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "プリザーブドフラワー",
+      "rows": [
+        [
+          "用途",
+          "ブーケやブートニアに使える"
+        ],
+        [
+          "配慮",
+          "衣服などへの色移り"
+        ]
+      ]
     }
   ]
 }

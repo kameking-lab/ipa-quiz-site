@@ -92,7 +92,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。生花には作る前の吸水が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "コサージに仕立てた後は花に水を吸わせにくいので、加工前に十分な吸水が必要です。",
+      "say": "コサージに使う生花は先に水を吸わせる、という記述でした。コサージは、服などに着ける小さな花飾りです。作ると茎が短くなり、飾りを着けたまま水には挿せません。加工前の吸水で、使う間にしおれにくくします。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -110,7 +110,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鮮度を保つため、水揚げを先に済ませます。",
+      "say": "作ってから水を足しにくい花飾りは、加工前に十分吸水させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -119,7 +119,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "コサージに使用する草花の生花には、前もって十分な吸水が必要である。",
+      "judgement_span": "前もって十分な吸水",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason"
@@ -127,10 +127,27 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "コサージに使用する草花の生花には、前もって十分な吸水が必要である。",
+      "judgement_span": "前もって十分な吸水",
       "error_span": "誤り（×）",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "コサージを作る順序",
+      "rows": [
+        [
+          "加工前",
+          "茎から水を吸わせる"
+        ],
+        [
+          "完成後",
+          "飾りにした茎へ水を足しにくい"
+        ]
+      ]
     }
   ]
 }

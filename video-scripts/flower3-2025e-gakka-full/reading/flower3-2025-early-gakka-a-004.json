@@ -99,7 +99,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りのある記述です。",
+      "say": "正解はばつ。百八十度に限るという部分が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -109,7 +109,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "バスケットでも、どこに置き、どの方向から見るかに合わせて展開を決めます。百八十度に限る決まりはありません。",
+      "say": "かごの花は必ず百八十度に展開する、という記述でした。展開とは、花をどの方向まで広げて見せるかです。壁際なら前からの見え方を考えます。部屋の中央なら、後ろからも見る人がいます。置く場所が変われば、花を広げる範囲も変わります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -117,7 +117,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "器の種類だけで作品の展開は決まりません。",
+      "say": "かごの形だけで決めず、どの方向から見られるかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -138,6 +138,23 @@
       "error_span": "180°でなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "作品を置く場所",
+      "rows": [
+        [
+          "壁際",
+          "前からの見え方を考える"
+        ],
+        [
+          "部屋の中央",
+          "後ろからも見られる"
+        ]
+      ]
     }
   ]
 }
