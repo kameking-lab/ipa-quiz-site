@@ -1,0 +1,309 @@
+{
+  "question_id": "kaijo-hoan-gakko-2026-annual-kiso-special-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018469.pdf#page=18",
+    "answer_url": "https://www.jinji.go.jp/content/000018469.pdf#page=36",
+    "attribution": "出典：人事院「2026年度 海上保安学校学生採用試験（特別） 基礎能力試験」No. 15。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "A～Gの7人がタクシーに乗るため、4人と3人の2グループに分かれることになった。このとき、AとBが異なるグループになる組合せは何通りか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10通り"
+      },
+      {
+        "label_official": "2",
+        "text": "15通り"
+      },
+      {
+        "label_official": "3",
+        "text": "20通り"
+      },
+      {
+        "label_official": "4",
+        "text": "30通り"
+      },
+      {
+        "label_official": "5",
+        "text": "35通り"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "組合せの組合せとして、当てはまるものはどれか。一つ選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。組合せ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからジーの7人がタクシーに乗るため、4人と3人の2グループに分かれることになった。このとき、エーとビーが異なるグループになる組合せは何通りか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。35通り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "組合せの組合せとして、当てはまるものはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーとビーが別々になる分け方は20通りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "7人を4人組と3人組に分けます。エーとビーは別の組なので、4人組にこの2人の片方だけを入れます。まずエーが入るとします。残りの3人は、エーとビーを除いた5人から選びます。5人から3人を選ぶ方法は、5かける4かける3を、同じ3人の並び方6で割って10通りです。ビーを4人組にする場合も10通りです。合計20通りです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は10通りです。これはエーが4人組に入る場合だけです。ビーが入る場合も同じ数あります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の15通りは、エーとビーを同じ組にする分け方です。今回は2人が違う組になる場合を数えます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は30通りです。4人組にエーが入るか、ビーが入るかの2通りです。残りの選び方はそれぞれ10通りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の35通りは、誰と誰が同じ組かを問わず、7人から4人を選んだ場合の数です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人数が違う組に分けるので、4人組だけを決めれば、3人組は自動的に決まります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10通り",
+      "error_span": "10通り",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "15通り",
+      "error_span": "15通り",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20通り",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30通り",
+      "error_span": "30通り",
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "35通り",
+      "error_span": "35通り",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字または変数の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字または変数の読み",
+      "reading": "ジー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または変数の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "～",
+      "meaning": "音声での表記",
+      "reading": "から"
+    },
+    {
+      "literal": "₅C₃",
+      "meaning": "組合せ",
+      "reading": "5個から3個を選ぶ組合せの数"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係の記号",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "片方だけを4人組に入れる",
+      "rows": [
+        [
+          "Aが入る場合",
+          "残る5人から3人を選んで10通り"
+        ],
+        [
+          "Bが入る場合",
+          "残る5人から3人を選んで10通り"
+        ],
+        [
+          "合計",
+          "10＋10＝20通り"
+        ]
+      ],
+      "caption": "4人組を決めれば3人組も決まる",
+      "pinned_numbers": [
+        "人数 7人",
+        "4人組と3人組",
+        "AとBは別の組"
+      ],
+      "progressive": true
+    }
+  ]
+}

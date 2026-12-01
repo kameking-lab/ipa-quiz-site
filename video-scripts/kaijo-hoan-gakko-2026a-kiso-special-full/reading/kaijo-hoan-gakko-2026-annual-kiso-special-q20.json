@@ -1,0 +1,358 @@
+{
+  "question_id": "kaijo-hoan-gakko-2026-annual-kiso-special-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018469.pdf#page=23",
+    "answer_url": "https://www.jinji.go.jp/content/000018469.pdf#page=36",
+    "attribution": "出典：人事院「2026年度 海上保安学校学生採用試験（特別） 基礎能力試験」No. 20。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "表は、2021～2025年における、あるテーマパークへの来園者が、五つのキャラクターA～Eのうち最も好きなものに投票した結果を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2022年におけるBの得票数は、同年の投票数の合計の4割を超えている。"
+      },
+      {
+        "label_official": "2",
+        "text": "2024年におけるDの得票数の対前年増加率は、同年のAのそれより大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "2021～2025年の5年間の投票数の合計は、15,000票を上回っている。"
+      },
+      {
+        "label_official": "4",
+        "text": "2021～2025年の5年間の得票数の合計は、DよりもBの方が2,500票以上多い。"
+      },
+      {
+        "label_official": "5",
+        "text": "2021～2025年において、BとEの合計の得票数は毎年一貫して増加している。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "5年分の得票数から確実にいえることとして、最も妥当なのはどれか。一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。キャラクターの得票数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表は、2021から2025年における、あるテーマパークへの来園者が、五つのキャラクターエーからイーのうち最も好きなものに投票した結果を示したものである。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "単位は票です。2021年、2022年、2023年、2024年、2025年の順に読みます。エーは248、386、329、482、373。ビーは581、601、672、701、741。シーは423、466、543、621、572。ディーは340、210、196、337、334。イーは393、409、438、411、365です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2022年におけるビーの得票数は、同年の投票数の合計の4割を超えている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2024年におけるディーの得票数の対前年増加率は、同年のエーのそれより大きい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2021から2025年の5年間の投票数の合計は、15000票を上回っている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2021から2025年の5年間の得票数の合計は、ディーよりもビーの方が2500票以上多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2021から2025年において、ビーとイーの合計の得票数は毎年一貫して増加している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5年分の得票数から確実にいえることとして、最も妥当なのはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。2024年の得票数は、エーよりディーの方が高い割合で伸びました。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2024年のエーとディーの伸び率の比較です。エーは前年の329票から482票、ディーは前年196票から337票です。エーは153票増えました。153をもとの329で割ると約47パーセントです。ディーは141票増えました。141をもとの196で割ると約72パーセントです。増えた票の数はエーの方が多くても、もとに対する割合はディーの方が高くなります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2022年のビーの票が4割を超えたとしています。合計2,072票のうち601票なので、約29パーセントです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、5年間の合計が15,000票を超えたとしています。年ごとの得票を全て足すと11,172票です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、5年分でビーがディーより2,500票以上多いとしています。ビーの3,296票からディーの1,417票を引くと1,879票です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番はビーとイーの合計が毎年増えたとしています。2024年は1,112票、2025年は1,106票で、6票減っています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "票の増え方を比べるときは、増えた票をそれぞれの前年の票数で割ります。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2022年におけるBの得票数は、同年の投票数の合計の4割を超えている。",
+      "error_span": "2022年におけるBの得票数は、同年の投票数の合計の4割を超えている。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2024年におけるDの得票数の対前年増加率は、同年のAのそれより大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2021～2025年の5年間の投票数の合計は、15,000票を上回っている。",
+      "error_span": "2021～2025年の5年間の投票数の合計は、15,000票を上回っている。",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2021～2025年の5年間の得票数の合計は、DよりもBの方が2,500票以上多い。",
+      "error_span": "2021～2025年の5年間の得票数の合計は、DよりもBの方が2,500票以上多い。",
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2021～2025年において、BとEの合計の得票数は毎年一貫して増加している。",
+      "error_span": "2021～2025年において、BとEの合計の得票数は毎年一貫して増加している。",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字または変数の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字または変数の読み",
+      "reading": "イー"
+    },
+    {
+      "literal": "～",
+      "meaning": "音声での表記",
+      "reading": "から"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または変数の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字または変数の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "(337−196)",
+      "meaning": "式の括弧",
+      "reading": "かっこ337−196、かっこ閉じ"
+    },
+    {
+      "literal": "(482−329)",
+      "meaning": "式の括弧",
+      "reading": "かっこ482−329、かっこ閉じ"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・関係の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・関係の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "%",
+      "meaning": "音声での表記",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "前年を基準に伸び率を比べる",
+      "rows": [
+        [
+          "A",
+          "(482−329)÷329 ≈ 47%"
+        ],
+        [
+          "D",
+          "(337−196)÷196 ≈ 72%"
+        ],
+        [
+          "比較",
+          "増加票数はAが多いが、増加率はDが高い"
+        ]
+      ],
+      "caption": "分母にはそれぞれの2023年の票を使う",
+      "pinned_numbers": [
+        "A：2023年329票 → 2024年482票",
+        "D：2023年196票 → 2024年337票"
+      ],
+      "progressive": true
+    }
+  ]
+}

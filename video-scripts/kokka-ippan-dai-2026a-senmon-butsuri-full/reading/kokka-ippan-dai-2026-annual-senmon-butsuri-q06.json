@@ -1,0 +1,329 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-butsuri-q06",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018481.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000018481.pdf#page=47"
+  },
+  "original": {
+    "prompt": "xyz空間の微分可能なベクトル場 A＝(A_x, A_y, A_z) を考える。∇・(∇×A) と等価なものを与える式はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "−A"
+      },
+      {
+        "label_official": "3",
+        "text": "∇・A"
+      },
+      {
+        "label_official": "4",
+        "text": "∇²A"
+      },
+      {
+        "label_official": "5",
+        "text": "∇(∇・A)−∇²A"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ナブラの外積と内積を含む式と等価なものはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。ベクトル解析。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックス、ワイ、ゼット空間の微分可能なベクトル場エーを考えます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーの成分は、添字エックス、添字ワイ、添字ゼットのエーです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ナブラと、ナブラとエーの外積との内積に等価なものを与える式はどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。マイナスエー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ナブラとエーの内積。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ナブラの2乗をエーに作用させた式。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ナブラとエーの内積にナブラを作用させた項から、ナブラの2乗をエーに作用させた項を引く式。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ナブラの外積と内積を含む式と等価なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ベクトル場の回転の発散はゼロです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "ベクトル場は、場所ごとに向きと大きさを持つ矢印の集まりです。回転は矢印がどちらへ渦を巻くか、発散は周りへ出ていく量の差を表します。回転の発散を成分に分けると、同じ成分を2つの方向で順に微分する項が並びます。例えば、エーのゼット成分を先にワイ、次にエックスで微分する項があります。逆順で微分した項には、マイナスが付きます。連続に2回微分できる通常の条件では値が等しく、すべてが打ち消し合うためゼロです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "微分の順序を入れ替えても値が同じなら、正負が逆の項が打ち消し合います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "−A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "∇・A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "∇²A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "∇(∇・A)−∇²A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "_z",
+      "meaning": "添字",
+      "reading": "添字ゼット"
+    },
+    {
+      "literal": "x",
+      "meaning": "英字の記号または略語",
+      "reading": "エックス"
+    },
+    {
+      "literal": "y",
+      "meaning": "英字の記号または略語",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "−",
+      "meaning": "減算または負号",
+      "reading": "ひく"
+    },
+    {
+      "literal": "∂",
+      "meaning": "偏微分",
+      "reading": "ラウンド"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "∇",
+      "meaning": "ベクトル微分演算子",
+      "reading": "ナブラ"
+    },
+    {
+      "literal": "²",
+      "meaning": "べき指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "掛け算",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "微分する順序だけが違う項が消える",
+      "rows": [
+        [
+          "正の項",
+          "∂ₓ∂ᵧA_z"
+        ],
+        [
+          "負の項",
+          "−∂ᵧ∂ₓA_z"
+        ],
+        [
+          "他の成分も同様",
+          "∇·(∇×A)＝0"
+        ]
+      ],
+      "caption": "2階の混合微分の順序を入れ替えられる場合",
+      "pinned_numbers": [
+        "ベクトル場 A＝(Aₓ, Aᵧ, A_z)",
+        "求める量 ∇·(∇×A)"
+      ],
+      "progressive": true
+    }
+  ]
+}

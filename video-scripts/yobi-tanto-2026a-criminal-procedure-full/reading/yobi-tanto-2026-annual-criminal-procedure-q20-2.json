@@ -1,0 +1,198 @@
+{
+  "question_id": "yobi-tanto-2026-annual-criminal-procedure-q20-2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001466959.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001467796.pdf",
+    "law_reference_date": "2026-07-19"
+  },
+  "original": {
+    "prompt": "警察官職務執行法上の職務質問に関する次のアからオまでの各記述のうち、正しいものには１を、誤っているものには２を選びなさい。ただし、判例がある場合には、それに照らして考えるものとする。\n\nイ．警察官は、犯罪を犯したと疑うに足りる相当な理由がある者だけではなく、既に行われた犯罪について知っていると認められる者に対しても、職務質問を行うことができる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "警察官職務執行法上の職務質問。正しいなら1番、誤っているなら2番。どちらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20の2。警察官の職務質問。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "警察官職務執行法上の職務質問に関する次のアからオまでの各記述のうち、正しいものには1を、誤っているものには2を選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、判例がある場合には、それに照らして考えるものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "警察官は、犯罪を犯したと疑うに足りる相当な理由がある者だけではなく、既に行われた犯罪について知っていると認められる者に対しても、職務質問を行うことができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "警察官職務執行法上の職務質問。正しいなら1番、誤っているなら2番。どちらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。事件のことを知っていると認められる人にも、職務質問ができます。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "イは、すでに起きた犯罪について事情を知る人にも、警察官が質問できるという記述です。職務質問は、疑われている本人だけを対象にした仕組みではありません。例えば、現場の様子を見ていたと認められる人にも、事情を聞けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "職務質問の対象には、犯罪を疑われる人と、犯罪の事情を知っていると認められる人が含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "既に行われた犯罪について知っていると認められる者",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "既に行われた犯罪について知っていると認められる者",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "職務質問を受ける人",
+      "rows": [
+        [
+          "疑われる人",
+          "犯罪に関わったと疑う相当な理由がある"
+        ],
+        [
+          "事情を知る人",
+          "犯罪について知っていると認められる"
+        ]
+      ],
+      "caption": "本人が犯罪を疑われているとは限らない"
+    }
+  ]
+}

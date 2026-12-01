@@ -1,0 +1,163 @@
+{
+  "question_id": "shiho-tanto-2026-annual-constitution-q20-1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.moj.go.jp/content/001466994.pdf",
+    "answer_url": "https://www.moj.go.jp/content/001468205.pdf",
+    "law_reference_date": "2026-07-19",
+    "attribution": "出典：法務省 令和8年司法試験 短答式試験問題（憲法）第20問・同正解及び配点。問題文は公式PDFから文字起こしし、解答欄ごとに設問を分けて表示。解説は過去問AIの独自作成。",
+    "official_question_label": "第20問［No.38］"
+  },
+  "original": {
+    "prompt": "憲法改正に関する次のアからウまでの各記述について、ｂの見解がａの見解の根拠となっている場合には１を、そうでない場合には２を選びなさい。\n\nア．ａ．憲法の定める改正手続に従いさえすれば、いかなる内容の改正を行うことも法的に可能である。\nｂ．憲法典における規定は、その内容にかかわらず、全て同一の法価値と形式的効力を有する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "根拠となっている"
+      },
+      {
+        "label_official": "2",
+        "text": "根拠となっていない"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "憲法改正について、ビーの見解がエーの見解の根拠となる場合は1番、そうでない場合は2番を選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20の1。憲法改正。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "憲法改正に関する次に読む記述について、ビーの見解がエーの見解の根拠となっている場合には1を、そうでない場合には2を選びなさい。ア。エー。憲法の定める改正手続に従いさえすれば、いかなる内容の改正を行うことも法的に可能である。ビー。憲法典における規定は、その内容にかかわらず、全て同一の法価値と形式的効力を有する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。根拠となっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。根拠となっていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "憲法改正について、ビーの見解がエーの見解の根拠となる場合は1番、そうでない場合は2番を選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。根拠となっている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "根拠となっている。エーは、改正手続に従えばいかなる内容の改正も可能とする改正無限界説です。憲法典の規定はすべて同一の法価値と形式的効力を有し、規定間に上下の序列はないとするビーからは、改正手続によっても変更できない根本規範を観念できないことになるから、ビーは無限界説の根拠となります。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "記述ア、根拠となっている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "根拠となっている",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "根拠となっていない",
+      "error_span": "根拠となっていない",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "記述のラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "b",
+      "meaning": "記述のラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "b",
+      "meaning": "英字または変数の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "英字または変数の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "：",
+      "meaning": "音声での表記",
+      "reading": "、"
+    }
+  ]
+}

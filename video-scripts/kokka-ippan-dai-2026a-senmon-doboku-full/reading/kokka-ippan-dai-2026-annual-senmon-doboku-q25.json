@@ -1,0 +1,407 @@
+{
+  "question_id": "kokka-ippan-dai-2026-annual-senmon-doboku-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018479.pdf#page=24",
+    "answer_url": "https://www.jinji.go.jp/content/000018479.pdf#page=34"
+  },
+  "original": {
+    "prompt": "図のように、水路床が水平な広幅矩形断面水路に水が流れている。水路中に、奥行き方向に一様な形状の障害物が固定されているとき、障害物から水に加わる単位幅当たりの力Fとして最も妥当なのはどれか。\nただし、Fは左向きを正とし、水の密度をρ、重力加速度の大きさをg、単位幅当たりの流量をq、断面Ⅰでの水深をh₁、断面Ⅱでの水深をh₂とする。また、底面摩擦は無視するものとし、断面Ⅰ、Ⅱは障害物から十分に離れており、それぞれの断面における水圧分布は静水圧分布に従うものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ρq²(h₂－h₁)/(h₁h₂)－ρg(h₂－h₁)"
+      },
+      {
+        "label_official": "2",
+        "text": "－ρq²(h₂－h₁)/(h₁h₂)"
+      },
+      {
+        "label_official": "3",
+        "text": "ρq²(h₂－h₁)/(h₁h₂)"
+      },
+      {
+        "label_official": "4",
+        "text": "ρq²(h₁－h₂)/(h₁h₂)－(1/2)ρg(h₂²－h₁²)"
+      },
+      {
+        "label_official": "5",
+        "text": "ρq²(h₂－h₁)/(h₁h₂)－(1/2)ρg(h₂²－h₁²)"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "障害物から水に加わる単位幅当たりの力として最も妥当なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。水路内の障害物への力。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水路床が水平な広幅矩形断面水路に水が流れている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水路中に、奥行き方向に一様な形状の障害物が固定されているとき、障害物から水に加わる単位幅当たりの力エフとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、エフは左向きを正とし、水の密度をロー、重力加速度の大きさをジー、単位幅当たりの流量をキュー、断面1での水深をエイチ添字1、断面2での水深をエイチ添字2とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "また、底面摩擦は無視するものとし、断面1、2は障害物から十分に離れており、それぞれの断面における水圧分布は静水圧分布に従うものとする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "水は左から右へ流れ、水平な水路の底に障害物があります。障害物の上流が断面1、下流が断面2で、水深は順にエイチ添字1、エイチ添字2です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ローかけるキューの2乗かける、エイチ添字2からエイチ添字1を引いた差を分子とし、エイチ添字1かけるエイチ添字2を分母とする分数から、ローかけるジーかける、エイチ添字2からエイチ添字1を引いた差を引く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ローかけるキューの2乗かける、エイチ添字2からエイチ添字1を引いた差を分子とし、エイチ添字1かけるエイチ添字2を分母とする分数にマイナスを付けた値。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ローかけるキューの2乗かける、エイチ添字2からエイチ添字1を引いた差を分子とし、エイチ添字1かけるエイチ添字2を分母とする分数。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ローかけるキューの2乗かける、エイチ添字1からエイチ添字2を引いた差を分子とし、エイチ添字1かけるエイチ添字2を分母とする分数から、2分の1かけるローかけるジーかける、エイチ添字2の2乗からエイチ添字1の2乗を引いた差を引く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ローかけるキューの2乗かける、エイチ添字2からエイチ添字1を引いた差を分子とし、エイチ添字1かけるエイチ添字2を分母とする分数から、2分の1かけるローかけるジーかける、エイチ添字2の2乗からエイチ添字1の2乗を引いた差を引く。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "障害物から水に加わる単位幅当たりの力として最も妥当なのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。流れの運動量と、前後の水圧の差を合わせた式です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "障害物から水にかかる力エフは、左向きを正とします。水は左から右へ流れます。条件は、上流の水深がエイチ1、下流がエイチ2です。幅1メートル分の流量をキュー、水の密度をローとします。流れの速さは、上流ならキューをエイチ1で割り、下流ならキューをエイチ2で割ります。右向きの運動量の変化は、ローとキューの積に、下流と上流の速さの差を掛けたものです。水圧は、表面でゼロ、底で最大になる三角形の分布です。水圧を足した力は、ローとジーと水深の2乗を掛け、2で割ります。上流の水圧は右、下流の水圧とエフは左に効きます。右向きで式を作り、エフについて解くと、上流と下流の水圧の差から運動量の変化を引いた値です。この符号と水深の2乗の項に合うのは5番です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "水が障害物を越えるときは、前後の圧力だけでなく、流れる速さの変化も考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ρq²(h₂－h₁)/(h₁h₂)－ρg(h₂－h₁)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "－ρq²(h₂－h₁)/(h₁h₂)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ρq²(h₂－h₁)/(h₁h₂)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ρq²(h₁－h₂)/(h₁h₂)－(1/2)ρg(h₂²－h₁²)",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "ρq²(h₂－h₁)/(h₁h₂)－(1/2)ρg(h₂²－h₁²)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Ⅰ",
+      "meaning": "ローマ数字",
+      "reading": "1"
+    },
+    {
+      "literal": "Ⅱ",
+      "meaning": "ローマ数字",
+      "reading": "2"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添字",
+      "reading": "添字1"
+    },
+    {
+      "literal": "₂",
+      "meaning": "添字",
+      "reading": "添字2"
+    },
+    {
+      "literal": "ρ",
+      "meaning": "数式で用いるギリシャ文字",
+      "reading": "ロー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字の記号または略語",
+      "reading": "エフ"
+    },
+    {
+      "literal": "g",
+      "meaning": "英字の記号または略語",
+      "reading": "ジー"
+    },
+    {
+      "literal": "q",
+      "meaning": "英字の記号または略語",
+      "reading": "キュー"
+    },
+    {
+      "literal": "h",
+      "meaning": "英字の記号または略語",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字の記号または略語",
+      "reading": "ピー"
+    },
+    {
+      "literal": "/",
+      "meaning": "文脈に応じた除算や区切り",
+      "reading": "割る"
+    },
+    {
+      "literal": "²",
+      "meaning": "べき指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "gh",
+      "meaning": "英字の記号または略語",
+      "reading": "ジーエイチ"
+    },
+    {
+      "literal": "-",
+      "meaning": "ハイフンまたは減算",
+      "reading": "ひく"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "障害物が水に加える力",
+      "rows": [
+        [
+          "流速",
+          "上流 v₁＝q/h₁、下流 v₂＝q/h₂"
+        ],
+        [
+          "断面の水圧の合力",
+          "F₁＝ρgh₁²/2、F₂＝ρgh₂²/2"
+        ],
+        [
+          "右向き正のつり合い",
+          "F₁ − F₂ − F ＝ ρq(v₂ − v₁)"
+        ],
+        [
+          "左向きの力F",
+          "ρq²(h₂−h₁)/(h₁h₂) − ρg(h₂²−h₁²)/2"
+        ]
+      ],
+      "caption": "Fは左向きと定義。右向きの式では−F",
+      "pinned_numbers": [
+        "流量 q／単位幅",
+        "上流の水深 h₁、下流 h₂",
+        "水の密度 ρ、重力加速度 g",
+        "底面摩擦は無視"
+      ],
+      "progressive": true
+    }
+  ]
+}

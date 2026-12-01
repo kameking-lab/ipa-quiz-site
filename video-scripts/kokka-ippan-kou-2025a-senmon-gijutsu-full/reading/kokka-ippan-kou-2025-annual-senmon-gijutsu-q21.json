@@ -1,0 +1,324 @@
+{
+  "question_id": "kokka-ippan-kou-2025-annual-senmon-gijutsu-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016210.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000016210.pdf#page=62",
+    "attribution": "出典：人事院「2025年度 国家公務員採用一般職試験（高卒者試験） 技術区分 専門試験（多肢選択式）」No. 21。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "図のような回路において、中央の導線に流れる電流の大きさIとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.50 A"
+      },
+      {
+        "label_official": "2",
+        "text": "0.67 A"
+      },
+      {
+        "label_official": "3",
+        "text": "1.0 A"
+      },
+      {
+        "label_official": "4",
+        "text": "1.3 A"
+      },
+      {
+        "label_official": "5",
+        "text": "2.0 A"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "回路において、中央の導線に流れる電流の大きさアイとして最も妥当なのはどれか。一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。三枝の回路。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-1",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "回路において、中央の導線に流れる電流の大きさアイとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "同じ上下の接点を三本の枝が結びます。左右の枝にはそれぞれ、上から10オームの抵抗、上側を正とする10ボルトの電源が直列に並び、中央の枝には5オームの抵抗があり、電流アイの向きは下向きです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0点50アンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0点67アンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1点0アンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1点3アンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2点0アンペア。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "回路において、中央の導線に流れる電流の大きさアイとして最も妥当なのはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1点0アンペアです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "左右の枝は対称で、それぞれ2分のアイを供給する。片側の電源と中央の抵抗を一周すると10イコール10、2分のアイ、プラス5アイなのでアイイコール1点0アンペアです。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。0点50アンペアは左右の10オームの枝それぞれから中央に向かう電流です。中央は両方から電流を受けるので、その2倍になる。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。中央を流れる電流を求めるとき、左右の電源を直列に足すことはできません。同じ10ボルトで内部に10オームを持つ二つの枝を並列に合わせると、等価な抵抗は5オームになる。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。アイイコール1点3アンペアなら中央の電圧は6点5ボルトとなります。左右から0点35アンペアずつしか流れ込まず、中央の電流と一致しない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。2点0アンペアなら中央の抵抗だけで10ボルトの電圧降下が生じる。左右の10オームの抵抗に電流を流すにはそれらの電圧降下も必要なので、この値ではつり合わない。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "左右の枝は対称で、それぞれ2分のアイを供給する。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.50 A",
+      "error_span": "0.50 A",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.67 A",
+      "error_span": "0.67 A",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1.0 A",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.3 A",
+      "error_span": "1.3 A",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2.0 A",
+      "error_span": "2.0 A",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "I",
+      "meaning": "英字または変数の読み",
+      "reading": "アイ"
+    },
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "I/2",
+      "meaning": "分数",
+      "reading": "2分のI"
+    },
+    {
+      "literal": "(2分のI)",
+      "meaning": "補足の区切り",
+      "reading": "、2分のI、"
+    },
+    {
+      "literal": "+",
+      "meaning": "正号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "Ω",
+      "meaning": "単位",
+      "reading": "オーム"
+    },
+    {
+      "literal": "V",
+      "meaning": "単位",
+      "reading": "ボルト"
+    }
+  ]
+}

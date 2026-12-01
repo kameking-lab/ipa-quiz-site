@@ -1,0 +1,154 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1308",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=20",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。\n\n割賦販売法では、アクワイアラーには、クレジットカード取引がマンスリークリア方式かどうかを問わず、加盟店契約の締結に先立つ加盟申込店に対する調査や加盟店に対する定期的又は必要に応じた調査を行うことが義務づけられている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "〇",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "〇"
+  },
+  "ask": {
+    "text": "割賦販売法。正しければまる、誤っていればばつ。どちらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14の8。カード加盟店の調査。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "割賦販売法では、アクワイアラーには、クレジットカード取引がマンスリークリア方式かどうかを問わず、加盟店契約の締結に先立つ加盟申込店に対する調査や加盟店に対する定期的又は必要に応じた調査を行うことが義務づけられている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[〇]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "割賦販売法。正しければまる、誤っていればばつ。どちらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[〇]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[〇]",
+      "say": "加盟店調査の義務は翌月一括払いでも及び、マンスリークリアだから対象外とはなりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[〇]",
+      "say": "翌月一括払いかどうかにかかわらず、アクワイアラーには加盟店の調査が求められます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "〇",
+      "verdict": "correct",
+      "judgement_span": "割賦販売法では、アクワイアラーには、クレジットカード取引がマンスリークリア方式かどうかを問わず、加盟店契約の締結に先立つ加盟申込店に対する調査や加盟店に対する定期的又は必要に応じた調査を行うことが義務づけられている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "割賦販売法では、アクワイアラーには、クレジットカード取引がマンスリークリア方式かどうかを問わず、加盟店契約の締結に先立つ加盟申込店に対する調査や加盟店に対する定期的又は必要に応じた調査を行うことが義務づけられている。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ]
+}

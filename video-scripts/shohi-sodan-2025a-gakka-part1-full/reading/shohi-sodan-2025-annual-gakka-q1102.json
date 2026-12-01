@@ -1,0 +1,180 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q1102",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=17",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。 ※以下は、特定商取引法に関する問題である。\n\n事業者によって路上で呼び止められ、喫茶店に同行させられて、その場で商品の売買契約をした消費者は、訪問販売の「特定顧客」に該当する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "〇",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "特定商取引法。正しければまる、誤っていればばつ。どちらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12の2。特定顧客の範囲。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下は、特定商取引法に関する問題である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事業者によって路上で呼び止められ、喫茶店に同行させられて、その場で商品の売買契約をした消費者は、訪問販売の、特定顧客、に該当する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[〇]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "特定商取引法。正しければまる、誤っていればばつ。どちらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤っています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "公式正答はばつ。特商法第2条第1項第2号の特定顧客は、路上で呼び止めて営業所等へ同行させた者等をいう。本問は営業所等ではない喫茶店で契約したため、同項第1号の訪問販売に該当する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[×]",
+      "say": "キャッチセールスであれば常に特定顧客となるわけではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "〇",
+      "verdict": "incorrect",
+      "judgement_span": "事業者によって路上で呼び止められ、喫茶店に同行させられて、その場で商品の売買契約をした消費者は、訪問販売の「特定顧客」に該当する。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "事業者によって路上で呼び止められ、喫茶店に同行させられて、その場で商品の売買契約をした消費者は、訪問販売の「特定顧客」に該当する。",
+      "error_span": "事業者によって路上で呼び止められ、喫茶店に同行させられて、その場で商品の売買契約をした消費者は、訪問販売の「特定顧客」に該当する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "誤りを示す記号",
+      "reading": "ばつ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式正答は×。特商法第２条第１項第２号の特定顧客は、路上で呼び止めて営業所等へ同行させた者等をいう。本問は営業所等ではない喫茶店で契約したため、同項第１号の訪問販売に該当する。キャッチセールスであれば常に特定顧客となるわけではない。",
+      "source": "https://www.no-trouble.caa.go.jp/pdf/20201224ra02.pdf"
+    }
+  ]
+}

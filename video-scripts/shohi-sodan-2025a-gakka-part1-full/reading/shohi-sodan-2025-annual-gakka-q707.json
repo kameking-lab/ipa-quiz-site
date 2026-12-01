@@ -1,0 +1,154 @@
+{
+  "question_id": "shohi-sodan-2025-annual-gakka-q707",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=12",
+    "answer_url": "https://www.kokusen.go.jp/shikaku/pdf/25shiken_mondai.pdf#page=34",
+    "law_reference_date": "2025-05-01"
+  },
+  "original": {
+    "prompt": "次の各文章が、正しければ○、誤っていれば×を解答用紙の解答欄にマークしなさい。\n\nチケット不正転売禁止法によれば、特定興行入場券の不正転売とは、興行主に事前の同意を得ずに反復継続の意思をもって行う有償譲渡であって、興行主等の販売価格を超える価格で特定興行入場券を転売することである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "〇",
+        "text": "○（正しい）"
+      },
+      {
+        "label_official": "×",
+        "text": "×（誤っている）"
+      }
+    ],
+    "answer_official_label": "〇"
+  },
+  "ask": {
+    "text": "チケット不正転売禁止法。正しければまる、誤っていればばつ。どちらか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8の7。興行入場券の転売。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の各文章が、正しければまる、誤っていればばつを選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "チケット不正転売禁止法によれば、特定興行入場券の不正転売とは、興行主に事前の同意を得ずに反復継続の意思をもって行う有償譲渡であって、興行主等の販売価格を超える価格で特定興行入場券を転売することである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[〇]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤っている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "チケット不正転売禁止法。正しければまる、誤っていればばつ。どちらか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[〇]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[〇]",
+      "say": "法の要件を満たす入場券について、興行主の同意なく販売価格を超えて業として転売する行為が不正転売となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "〇"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "choices[〇]",
+      "say": "特定興行入場券の不正転売では、事前同意、反復継続の意思、販売価格との関係が要件です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "〇",
+      "verdict": "correct",
+      "judgement_span": "チケット不正転売禁止法によれば、特定興行入場券の不正転売とは、興行主に事前の同意を得ずに反復継続の意思をもって行う有償譲渡であって、興行主等の販売価格を超える価格で特定興行入場券を転売することである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "チケット不正転売禁止法によれば、特定興行入場券の不正転売とは、興行主に事前の同意を得ずに反復継続の意思をもって行う有償譲渡であって、興行主等の販売価格を超える価格で特定興行入場券を転売することである。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    }
+  ]
+}

@@ -1,0 +1,210 @@
+{
+  "question_id": "chizai2-2026-07-12-practical-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_2Q_j.pdf",
+    "answer_url": "https://www.kentei-info-ip-edu.org/library/pdf/260712_2Q_j.pdf",
+    "law_reference_date": "2026-01-01",
+    "attribution": "知的財産教育協会 第54回 知的財産管理技能検定2級 実技 問11"
+  },
+  "original": {
+    "prompt": "問11\n 発言2について,適切と考えられる場合は「○」を,不適切と考えられる場合は「×」を,選\nびなさい。",
+    "conditions": [
+      "3 テレビ局X社の法務部の部員甲が,発言1~2をしている。\n発言1 「X社が制作し放送したアニメ作品Aが,ネットユーザー乙によって,動画投稿サイト\n     に,誰の許諾も得ずに投稿されています。アニメ作品Aには,映像制作会社Y社が制\n     作した劇場用映画の映像が,Y社の許諾の下に1分ほど部分使用されています。乙の\n     行為は,Y社が有する権利を侵害しています。」\n発言2 「X社が動画サイトにアップロードしたドキュメント番組Bを,ネットユーザー丙が,\n     個人的に視聴する目的で録音及び録画をしました。このドキュメント番組Bには,レ\n     コード製作者W社が発行したCDの音楽がタイトル画面のテーマ曲として用いられて\n     います。丙の行為は,W社が有する権利を侵害しています。」\n 以上を前提として,問9~問12に答えなさい。"
+    ],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "○"
+      },
+      {
+        "label_official": "×",
+        "text": "×"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "発言2は適切でしょうか。適切と考えられる場合はまる、不適切ならばつを選びなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。動画の録画と著作権。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "事例3。テレビ局エックス社の法務部の部員甲が、発言1から2をしている。発言1、エックス社が制作し放送したアニメ作品エーが、ネットユーザー乙によって、動画投稿サイトに、誰の許諾も得ずに投稿されています。アニメ作品エーには、映像制作会社ワイ社が制作した劇場用映画の映像が、ワイ社の許諾の下に1分ほど部分使用されています。乙の行為は、ワイ社が有する権利を侵害しています。発言2、エックス社が動画サイトにアップロードしたドキュメント番組ビーを、ネットユーザー丙が、個人的に視聴する目的で録音及び録画をしました。このドキュメント番組ビーには、レコード製作者ダブリュー社が発行したシー、ディーの音楽がタイトル画面のテーマ曲として用いられています。丙の行為は、ダブリュー社が有する権利を侵害しています。以上を前提として、問9から問12に答えなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "発言2について、適切と考えられる場合は、まる、を、不適切と考えられる場合は、ばつ、を、選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。適切と考えられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。不適切と考えられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "発言2は適切でしょうか。適切と考えられる場合はまる、不適切ならばつを選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。不適切と考えられる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "個人的に利用するための複製であり、問題文に違法配信の認識や技術的保護手段の回避等の例外除外事情はありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正規にアップロードされた番組を丙が個人的視聴用に録音と録画する本件は、私的複製の例外が問題となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "○",
+      "error_span": "○",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "×",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "英字または変数の読み",
+      "reading": "エックス"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または変数の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "Y",
+      "meaning": "英字または変数の読み",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または変数の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "W",
+      "meaning": "英字または変数の読み",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "CD",
+      "meaning": "英字または変数の読み",
+      "reading": "シー、ディー"
+    },
+    {
+      "literal": "~",
+      "meaning": "音声での表記",
+      "reading": "から"
+    },
+    {
+      "literal": "×",
+      "meaning": "正誤の記号",
+      "reading": "ばつ"
+    },
+    {
+      "literal": "○",
+      "meaning": "音声での表記",
+      "reading": "まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "正誤の記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "・",
+      "meaning": "音声での表記",
+      "reading": "と"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "著作権法30条・102条",
+      "source": "https://laws.e-gov.go.jp/law/345AC0000000048"
+    }
+  ]
+}

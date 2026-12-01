@@ -1,0 +1,326 @@
+{
+  "question_id": "kaijo-hoan-gakko-2026-annual-kiso-special-q17",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000018469.pdf#page=20",
+    "answer_url": "https://www.jinji.go.jp/content/000018469.pdf#page=36",
+    "attribution": "出典：人事院「2026年度 海上保安学校学生採用試験（特別） 基礎能力試験」No. 17。解説は過去問AIの独自作成。"
+  },
+  "original": {
+    "prompt": "二つの数とその間に含まれる全ての整数の積を求める操作を⊗の記号を用いて表す。例えば、4⊗1＝24（＝4×3×2×1）である。\nまた、二つの数の平均を求める操作を☆の記号を用いて表す。例えば、10☆20＝15（＝(10＋20)÷2）である。\nこのとき、{(2⊗6) ● 140}☆80＝50における●の記号が示す操作として最も妥当なのは次のうちではどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "二つの数とその間に含まれる全ての整数の和を求める。"
+      },
+      {
+        "label_official": "2",
+        "text": "二つの数の差を10で割ったものを求める。"
+      },
+      {
+        "label_official": "3",
+        "text": "二つの数のうち小さい方を求める。"
+      },
+      {
+        "label_official": "4",
+        "text": "二つの数の最小公倍数を求める。"
+      },
+      {
+        "label_official": "5",
+        "text": "二つの数の最大公約数を求める。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "記号で表した演算について、最も妥当なものはどれか。一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。記号で表した演算。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "二つの数とその間に含まれる全ての整数の積を求める操作を⊗の記号を用いて表す。例えば、4⊗1イコール24かっこイコール4かける3かける2かける1、かっこ閉じである。また、二つの数の平均を求める操作を☆の記号を用いて表す。例えば、10☆20イコール15かっこイコールかっこ10プラス20、かっこ閉じ割る2、かっこ閉じである。このとき、2⊗6、黒丸140、☆80イコール50における黒丸の記号が示す操作として最も妥当なのは次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。二つの数とその間に含まれる全ての整数の和を求める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。二つの数の差を10で割ったものを求める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。二つの数のうち小さい方を求める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。二つの数の最小公倍数を求める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。二つの数の最大公約数を求める。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記号で表した演算について、最も妥当なものはどれか。一つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。黒い丸は、2つの整数の最大公約数を求める操作です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "2から6までの整数を全部掛けます。2かける3かける4かける5かける6で720です。黒い丸は、720と140に対して何かをします。その結果と80の平均が50です。2つを足すと平均の2倍の100なので、黒い丸の結果は100引く80で20です。720を140で割ると、5倍で700、残りは20です。140は20で割り切れるので、両方を割り切れる最も大きい数は20です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、140から720までを全部足す操作です。140だけですでに20より大きいので、平均は50になりません。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、720から140を引き、差を10で割ります。580を10で割って58なので、必要な20とは違います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、小さい方を取る操作です。720と140の小さい方は140で、80との平均は110になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、両方の倍数のうちいちばん小さい数を取ります。その数は720以上です。必要な20にはなりません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最後の平均が50になるために、黒い丸の計算がいくつになるべきかを逆算します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "二つの数とその間に含まれる全ての整数の和を求める。",
+      "error_span": "二つの数とその間に含まれる全ての整数の和を求める。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "二つの数の差を10で割ったものを求める。",
+      "error_span": "二つの数の差を10で割ったものを求める。",
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "二つの数のうち小さい方を求める。",
+      "error_span": "二つの数のうち小さい方を求める。",
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "二つの数の最小公倍数を求める。",
+      "error_span": "二つの数の最小公倍数を求める。",
+      "reason_mode": "brief",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "二つの数の最大公約数を求める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（=4×3×2×1）",
+      "meaning": "式の括弧",
+      "reading": "かっこ=4×3×2×1、かっこ閉じ"
+    },
+    {
+      "literal": "(10+20)",
+      "meaning": "式の括弧",
+      "reading": "かっこ10+20、かっこ閉じ"
+    },
+    {
+      "literal": "(2⊗6)",
+      "meaning": "補足の区切り",
+      "reading": "、2⊗6、"
+    },
+    {
+      "literal": "（=かっこ10+20、かっこ閉じ÷2）",
+      "meaning": "式の括弧",
+      "reading": "かっこ=かっこ10+20、かっこ閉じ÷2、かっこ閉じ"
+    },
+    {
+      "literal": "{、2⊗6、 ● 140}",
+      "meaning": "補足の区切り",
+      "reading": "、、2⊗6、 ● 140、"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・関係の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・関係の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "●",
+      "meaning": "音声での表記",
+      "reading": "黒丸"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "平均から黒い丸の値を逆算",
+      "rows": [
+        [
+          "積を求める",
+          "2×3×4×5×6＝720"
+        ],
+        [
+          "平均の条件",
+          "(黒い丸の結果＋80)÷2＝50"
+        ],
+        [
+          "必要な値",
+          "50×2−80＝20"
+        ],
+        [
+          "最大公約数",
+          "720＝140×5＋20、140＝20×7"
+        ]
+      ],
+      "caption": "黒い丸は最大公約数を求める操作",
+      "pinned_numbers": [
+        "積の範囲 2〜6",
+        "もう1つの整数 140",
+        "平均する相手 80、結果 50"
+      ],
+      "progressive": true
+    }
+  ]
+}
