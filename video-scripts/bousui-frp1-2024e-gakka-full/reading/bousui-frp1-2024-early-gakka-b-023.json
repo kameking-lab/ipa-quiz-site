@@ -1,0 +1,228 @@
+{
+  "question_id": "bousui-frp1-2024-early-gakka-b-023",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88FRP%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=7",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B68-%E9%98%B2%E6%B0%B4%E6%96%BD%E5%B7%A5%EF%BC%88%EF%BC%A6%EF%BC%B2%EF%BC%B0%E9%98%B2%E6%B0%B4%E5%B7%A5%E4%BA%8B%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（ ）内に当てはまる語句として、適切なものはどれか。",
+    "conditions": [
+      "防水用ポリエステル樹脂は、現場施工での作業性を考慮し、季節に応じて粘度及び（ ）が調整された冬季用、春秋用、夏季用の3タイプがある。"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "比重"
+      },
+      {
+        "label_official": "ロ",
+        "text": "色"
+      },
+      {
+        "label_official": "ハ",
+        "text": "硬化時間"
+      },
+      {
+        "label_official": "ニ",
+        "text": "臭気"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "防水用ポリエステル樹脂は季節に応じ、粘度と何を調整するか。適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。季節別の防水用樹脂。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄に当てはまる語句として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "防水用ポリエステル樹脂は、現場施工での作業性を考慮し、季節に応じて粘度及び空欄が調整された冬季用、春秋用、夏季用の3タイプがある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。比重。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。色。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。硬化時間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。臭気。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "防水用ポリエステル樹脂は季節に応じ、粘度と何を調整するか。適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。硬化時間です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "気温によって硬化反応が変わるため、粘度と硬化時間を季節に合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。季節別の施工性の調整で、この設問が問うものは比重ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロについて。色ではなく、硬化の進み方を表す項目が問われています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニについて。臭気はこの設問の季節別調整項目ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "choices[ハ]",
+      "say": "気温が変わると、作業時の粘り方と固まるまでの時間にも影響します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "比重",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "色",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "硬化時間",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "臭気",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ ）",
+      "meaning": "穴埋め",
+      "reading": "空欄"
+    }
+  ]
+}
