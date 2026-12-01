@@ -33,7 +33,7 @@
     "answer_official_label": "ア"
   },
   "ask": {
-    "text": "解答欄11に入る最も適切なものを一つ選んでください。",
+    "text": "解答欄11に入る最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -52,7 +52,7 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "9番 燃料としてエー重油を使用している、ある自家用火力発電所の発電端熱効率が38パーセントである。この発電所で100 ジーダブリュー·エイチの電力量を得るには空欄11かける104乗空欄kLのエー重油が必要である。ここで、エー重油の発熱量を39.1 ジージェー割るkLとする。",
+      "say": "9番 燃料としてエー重油を使用している、ある自家用火力発電所の発電端熱効率が38パーセントである。この発電所で100ギガワット時の電力量を得るには空欄11かける10の4乗キロリットルのエー重油が必要である。ここで、エー重油の発熱量を1キロリットル当たり39.1ギガジュールとする。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -161,7 +161,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算の条件を確認します。1日、38パーセントです。",
+      "say": "発電する電力量は100ギガワット時です。熱効率は38パーセントで、重油1キロリットルから39.1ギガジュールの熱が得られます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは「2.4」という内容でした。100 GWhイコール360000 ジージェー。必要量イコール360000割る、0.38かける39.1、およそ24230 kLイコール2.4かける104乗 kL。",
+      "say": "アは「2.4」という内容でした。1ギガワット時は3600ギガジュールです。よって発電する電気は36万ギガジュールです。熱のうち電気になるのは0.38の割合なので、まず36万を0.38で割ります。その熱を得る重油の量は、さらに39.1で割って求めます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -180,43 +180,10 @@
       "choice_label": "ア"
     },
     {
-      "id": "s13",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは「5.2」という内容でした。5.2かける104乗 kLは必要量約2.42かける104乗 kLより多い。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "ウは「6.7」という内容でした。6.7かける104乗 kLは出力熱量を効率0.38で割った燃料必要量と一致しない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ウ"
-    },
-    {
-      "id": "s15",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "エは「8.6」という内容でした。8.6かける104乗 kLは必要量約2.42かける104乗 kLより大きすぎる。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "エ"
-    },
-    {
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "100 GWhイコール360000 ジージェー。",
+      "say": "重油は約2.4かける10の4乗キロリットル必要です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -238,24 +205,24 @@
       "verdict": "incorrect",
       "judgement_span": "5.2",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "s13"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "6.7",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "8.6",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "s15"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -344,26 +311,27 @@
     {
       "after_segment": "s12",
       "kind": "calc",
-      "title": "エネルギー管理技術の基礎",
+      "title": "発電に必要な重油の量",
       "rows": [
         [
-          "条件1",
-          "1日"
+          "電力量を換算",
+          "100 × 3,600 = 360,000 GJ"
         ],
         [
-          "条件2",
-          "38％"
+          "重油の体積",
+          "360,000 ÷ 0.38 ÷ 39.1 ≈ 24,229 kL"
         ],
         [
-          "計算結果",
-          "2.4"
+          "選択肢の単位",
+          "約2.4 × 10⁴ kL"
         ]
       ],
       "pinned_numbers": [
-        "1日",
-        "38％"
+        "発電量 100 GW·h",
+        "熱効率 38%",
+        "発熱量 39.1 GJ/kL"
       ],
-      "caption": "条件から答えを求める"
+      "caption": "重油は約2.4かける10の4乗キロリットル必要です。"
     }
   ]
 }

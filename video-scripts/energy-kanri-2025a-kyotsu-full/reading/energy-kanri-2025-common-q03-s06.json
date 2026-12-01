@@ -33,7 +33,7 @@
     "answer_official_label": "ウ"
   },
   "ask": {
-    "text": "解答欄6に入る最も適切なものを一つ選んでください。",
+    "text": "解答欄6に入る最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -52,7 +52,7 @@
       "id": "s02",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "4番 炉壁内面温度が880度である加熱炉の炉壁外面温度を80度以下としたい。熱伝導率が温度によらず0.2ワット割る、エム·ケー、で一定な炉壁材を使用することとし、炉壁の通過熱流束を640ワット割る平方メートルとすると、炉壁外面温度が80度となる炉壁材の厚さは、空欄6かける102乗ミリメートルとなり、これ以上の厚さにする必要がある。",
+      "say": "4番 炉壁内面温度が880度である加熱炉の炉壁外面温度を80度以下としたい。熱伝導率が温度によらず0.2ワット割る、エム·ケー、で一定な炉壁材を使用することとし、炉壁の通過熱流束を640ワット割る平方メートルとすると、炉壁外面温度が80度となる炉壁材の厚さは、空欄6かける10の2乗ミリメートルとなり、これ以上の厚さにする必要がある。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -161,7 +161,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算の条件を確認します。1日、880度、80度です。",
+      "say": "炉の壁は、内側880度、外側80度で考えます。熱伝導率は毎メートル毎ケルビン0.2ワットです。1平方メートル当たり640ワットの熱が通ります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「2.5」という内容でした。フーリエの法則から厚さイコール0.2かける、880引く80、割る640イコール0.25メートルイコール2.5かける102乗 mm。",
+      "say": "ウは「2.5」という内容でした。熱伝導率は、材料の熱の通しやすさです。同じ材料と厚さなら温度差が大きいほど熱が多く通ります。温度差は880引く80で800度です。厚さは、0.2に800を掛け、通過する熱の640で割ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -180,43 +180,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "s13",
-      "role": "reason",
-      "source_ref": "choices[ア]",
-      "say": "アは「1.6」という内容でした。160ミリメートルなら熱流束は0.2かける800割る0.16イコール1000ワット割る平方メートルで、与えられた640と合わない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ア"
-    },
-    {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは「2.0」という内容でした。200ミリメートルなら熱流束は800ワット割る平方メートルとなる。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "s15",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "エは「3.2」という内容でした。320ミリメートルなら熱流束は500ワット割る平方メートルとなり、80度となる境界厚さではない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "エ"
-    },
-    {
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フーリエの法則から厚さイコール0.2かける、880引く80、割る640イコール0.25メートルイコール2.5かける102乗 mm。",
+      "say": "厚さは0.25メートルです。2.5かける10の2乗ミリメートルなので、2.5を選びます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -238,24 +205,24 @@
       "verdict": "incorrect",
       "judgement_span": "1.6",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s13"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "2.0",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "3.2",
       "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": "s15"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
     }
   ],
   "symbols": [
@@ -344,31 +311,26 @@
     {
       "after_segment": "s12",
       "kind": "calc",
-      "title": "エネルギー管理技術の基礎",
+      "title": "加熱炉の壁の厚さ",
       "rows": [
         [
-          "条件1",
-          "1日"
+          "内外の温度差",
+          "880 − 80 = 800 K"
         ],
         [
-          "条件2",
-          "880℃"
+          "壁の厚さ",
+          "0.2 × 800 ÷ 640 = 0.25 m"
         ],
         [
-          "条件3",
-          "80℃"
-        ],
-        [
-          "計算結果",
-          "2.5"
+          "選択肢の単位",
+          "250 mm = 2.5 × 10² mm"
         ]
       ],
       "pinned_numbers": [
-        "1日",
-        "880℃",
-        "80℃"
-      ],
-      "caption": "条件から答えを求める"
+        "内面 880℃・外面 80℃",
+        "熱伝導率 0.2 W/(m·K)",
+        "熱流束 640 W/m²"
+      ]
     }
   ]
 }
