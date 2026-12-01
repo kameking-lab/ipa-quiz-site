@@ -29,7 +29,7 @@
     "answer_official_label": "ニ"
   },
   "ask": {
-    "text": "並歯の標準平歯車で、歯先円直径が一番大きいものはどれか。一つ選んでください。",
+    "text": "並歯の標準平歯車で、歯先円直径が一番大きいものはどれか。1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -201,7 +201,12 @@
   ],
   "visuals": [
     {
-      "after_segment": "reason-answer",
+      "after_segment": [
+        "reason-answer",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
       "kind": "calc",
       "title": "標準平歯車の歯先円直径",
       "rows": [
@@ -223,16 +228,21 @@
         ]
       ],
       "pinned_numbers": [
-        "モジュール 1",
-        "2",
-        "3",
-        "4 mm",
-        "対応する歯数 60",
-        "30",
-        "20",
-        "15枚"
+        [
+          "イ・ロ",
+          "1 mm / 60枚、2 mm / 30枚"
+        ],
+        [
+          "ハ・ニ",
+          "3 mm / 20枚、4 mm / 15枚"
+        ]
       ],
-      "progressive": true
+      "active": {
+        "reason-answer": 3,
+        "reason-1": 0,
+        "reason-2": 1,
+        "reason-3": 2
+      }
     }
   ]
 }
