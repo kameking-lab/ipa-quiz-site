@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。殺虫剤です。",
+      "say": "正解は1番。カルタップの用途は殺虫剤です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "カルタップは、作物を害する昆虫を防除する殺虫剤として用いられます。",
+      "say": "1番は「殺虫剤」でした。殺虫剤は、作物などの害虫を抑えるために使います。雑草を抑える除草剤、病原菌による病害を防ぐ殺菌剤とは対象が異なります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "殺虫剤、殺菌剤、除草剤は、それぞれ防除する対象が異なります。",
+      "say": "カルタップは、害虫を防ぐ農薬として分類します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -157,7 +157,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "除草剤",
-      "error_span": "除草剤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "殺鼠剤",
-      "error_span": "殺鼠剤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -173,7 +173,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "植物成長調整剤",
-      "error_span": "植物成長調整剤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -183,6 +183,28 @@
       "literal": "( ④ )",
       "meaning": "空欄のラベル",
       "reading": "空欄4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "農薬の用途の確認",
+      "rows": [
+        [
+          "殺虫剤",
+          "害虫を防除する"
+        ],
+        [
+          "除草剤",
+          "雑草を防除する"
+        ],
+        [
+          "殺菌剤",
+          "病原菌による病害を防ぐ"
+        ]
+      ],
+      "caption": "対象を用途名から区別する"
     }
   ]
 }

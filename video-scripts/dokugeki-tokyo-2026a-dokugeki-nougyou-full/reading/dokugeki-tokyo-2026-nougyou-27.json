@@ -118,7 +118,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。45グラムです。",
+      "say": "正解は2番。冷やすと出てくる硝酸ナトリウムは45グラムです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "60度では水100グラムと溶質124グラムを合わせて224グラムです。280グラムの溶液には、この1点25倍の水125グラムが含まれます。水100グラム当たりの溶解量は124から88に減るので、差の36グラムに1点25を掛けた45グラムが析出します。",
+      "say": "2番は「45グラム」でした。条件は60度の飽和水溶液280グラムを20度に冷やします。溶解度は水100グラム当たり、60度で124グラム、20度では88グラムです。60度では水100グラムから溶液224グラムができます。280グラムはその1点ニーゴ倍なので、水は125グラムです。水100グラム当たりの差は36グラムで、1点ニーゴ倍すると45グラムです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -139,7 +139,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "析出量を求めるときは、溶液全体の質量から水の質量を切り分けます。",
+      "say": "溶解度は溶液全体でなく、水の量を基準にして計算します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -152,7 +152,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "２０ ｇ",
-      "error_span": "２０ ｇ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "１１０ ｇ",
-      "error_span": "１１０ ｇ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "１５５ ｇ",
-      "error_span": "１５５ ｇ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -186,6 +186,33 @@
       "literal": "g",
       "meaning": "計量単位",
       "reading": "グラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "水溶液を冷やすと出る結晶",
+      "rows": [
+        [
+          "水の量",
+          "280 × 100 ÷ 224 ＝ 125 g"
+        ],
+        [
+          "水100 g当たりの差",
+          "124 − 88 ＝ 36 g"
+        ],
+        [
+          "結晶の質量",
+          "36 × 125 ÷ 100 ＝ 45 g"
+        ]
+      ],
+      "caption": "溶解度の基準は水100 g",
+      "pinned_numbers": [
+        "60℃ → 20℃",
+        "溶液 280 g",
+        "水 100 g あたり 124 g → 88 g"
+      ]
     }
   ]
 }

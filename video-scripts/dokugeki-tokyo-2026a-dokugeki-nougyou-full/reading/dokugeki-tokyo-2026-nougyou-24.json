@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1番、ホールピペット、2番、コニカルビーカー、3番、ビュレットです。",
+      "say": "正解は1番。ホールピペット、コニカルビーカー、ビュレットの順です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一定の体積を正確に取るにはホールピペットを使います。滴定を行う容器はコニカルビーカーで、加えた塩酸の量はビュレットで量ります。",
+      "say": "1番は「ホールピペットで量り、コニカルビーカーに入れ、ビュレットから液を加える」でした。ホールピペットは決まった体積を正確に取る道具です。ビーカーが反応させる容器で、ビュレットの目盛りから加えた体積を測ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一定量をホールピペットで取り、コニカルビーカーで反応させる。",
+      "say": "滴定では、最初に取る液を量る器具と、後から加えた液を量る器具が違います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -157,7 +157,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "①：ホールピペット ／ ②：メスフラスコ ／ ③：分液ろうと",
-      "error_span": "①：ホールピペット ／ ②：メスフラスコ ／ ③：分液ろうと",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "①：駒込ピペット ／ ②：メスフラスコ ／ ③：ビュレット",
-      "error_span": "①：駒込ピペット ／ ②：メスフラスコ ／ ③：ビュレット",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -173,7 +173,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "①：駒込ピペット ／ ②：コニカルビーカー ／ ③：分液ろうと",
-      "error_span": "①：駒込ピペット ／ ②：コニカルビーカー ／ ③：分液ろうと",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -228,6 +228,28 @@
       "literal": ":",
       "meaning": "ラベル又は記述の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "steps",
+      "title": "中和滴定で使う器具",
+      "rows": [
+        [
+          "ホールピペット",
+          "決まった体積を取る"
+        ],
+        [
+          "コニカルビーカー",
+          "液を受けて反応させる"
+        ],
+        [
+          "ビュレット",
+          "加えた液の体積を読む"
+        ]
+      ],
+      "caption": "体積を量る場面を区別"
     }
   ]
 }

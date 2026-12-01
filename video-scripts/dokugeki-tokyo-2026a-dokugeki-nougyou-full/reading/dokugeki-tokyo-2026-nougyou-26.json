@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーはマイナス1、ビーはプラス6、シーは0です。",
+      "say": "正解は1番。酸化数は、エーがマイナス1、ビーがプラス6、シーが0です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "過酸化水素の酸素は、過酸化物なのでマイナス1です。二クロム酸イオンは全体でマイナス2で、酸素7個は合わせてマイナス14です。クロム2個の合計はプラス12なので、1個はプラス6です。単体の塩素は0です。",
+      "say": "1番は「過酸化水素の酸素がマイナス1、二クロム酸イオンのクロムがプラス6、単体の塩素が0」でした。過酸化物の酸素にはマイナス1の規則を使います。二クロム酸イオン全体はマイナス2で、酸素7個の合計はマイナス14です。残りのプラス12をクロム2個で分けます。単体の塩素の酸化数は0です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -135,7 +135,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "酸化数の合計は、分子なら0、イオンなら全体の電荷に一致します。",
+      "say": "イオンでは酸化数の合計を全体の電荷にそろえ、単体は0とします。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：－１ ／ ｂ：＋３ ／ ｃ：－１",
-      "error_span": "ａ：－１ ／ ｂ：＋３ ／ ｃ：－１",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -164,7 +164,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ：－２ ／ ｂ：＋３ ／ ｃ：０",
-      "error_span": "ａ：－２ ／ ｂ：＋３ ／ ｃ：０",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：－２ ／ ｂ：＋６ ／ ｃ：－１",
-      "error_span": "ａ：－２ ／ ｂ：＋６ ／ ｃ：－１",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -182,6 +182,33 @@
       "literal": "Cr₂O₇²⁻",
       "meaning": "二クロム酸イオンの式と電荷",
       "reading": "シーアール2オー7、電荷はマイナス2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "calc",
+      "title": "酸化数の求め方",
+      "rows": [
+        [
+          "過酸化水素の酸素",
+          "−1"
+        ],
+        [
+          "二クロム酸イオンのクロム",
+          "(−2 − (−14)) ÷ 2 ＝ ＋6"
+        ],
+        [
+          "単体の塩素",
+          "0"
+        ]
+      ],
+      "caption": "イオン全体の電荷と酸化数の合計が一致",
+      "pinned_numbers": [
+        "酸素 −2",
+        "酸素原子の個数",
+        "イオン全体の電荷"
+      ]
     }
   ]
 }

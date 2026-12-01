@@ -139,7 +139,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、クロルピクリン、ビー、イソキサチオン、シー、ジクワット、ディー、燐化亜鉛です。",
+      "say": "正解は1番。エーがクロルピクリン、ビーがイソキサチオン、シーがジクワット、ディーがリン化亜鉛です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーは土壌燻蒸剤のクロルピクリン、ビーは有機燐系殺虫剤のイソキサチオンです。シーは水に溶けやすい除草剤のジクワット、ディーは結晶性粉末の殺鼠剤、燐化亜鉛です。",
+      "say": "1番は「クロルピクリン、イソキサチオン、ジクワット、リン化亜鉛」の並びでした。エーは土壌の処理、ビーは有機リン系の殺虫剤、シーは除草剤、ディーは殺鼠剤という用途が手がかりです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "性状と用途の両方が一致する組合せを選びます。",
+      "say": "容器ごとの記述は、見た目に加えて用途を照らすと区別できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Ａ：ジクワット ／ Ｂ：燐化亜鉛 ／ Ｃ：クロルピクリン ／ Ｄ：イソキサチオン",
-      "error_span": "Ａ：ジクワット ／ Ｂ：燐化亜鉛 ／ Ｃ：クロルピクリン ／ Ｄ：イソキサチオン",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -188,7 +188,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Ａ：クロルピクリン ／ Ｂ：燐化亜鉛 ／ Ｃ：ジクワット ／ Ｄ：イソキサチオン",
-      "error_span": "Ａ：クロルピクリン ／ Ｂ：燐化亜鉛 ／ Ｃ：ジクワット ／ Ｄ：イソキサチオン",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -196,7 +196,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Ａ：ジクワット ／ Ｂ：イソキサチオン ／ Ｃ：クロルピクリン ／ Ｄ：燐化亜鉛",
-      "error_span": "Ａ：ジクワット ／ Ｂ：イソキサチオン ／ Ｃ：クロルピクリン ／ Ｄ：燐化亜鉛",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -261,6 +261,32 @@
       "literal": "/",
       "meaning": "並列する項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "4つの容器の用途の手がかり",
+      "rows": [
+        [
+          "A クロルピクリン",
+          "土壌燻蒸剤"
+        ],
+        [
+          "B イソキサチオン",
+          "有機リン系の殺虫剤"
+        ],
+        [
+          "C ジクワット",
+          "除草剤"
+        ],
+        [
+          "D リン化亜鉛",
+          "殺鼠剤"
+        ]
+      ],
+      "caption": "性状と用途を照らす"
     }
   ]
 }

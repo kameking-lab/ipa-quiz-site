@@ -117,7 +117,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2パーセント以下を含有するものを除き、劇物です。",
+      "say": "正解は4番。カルタップの製剤は劇物で、2パーセント以下を含むものは指定から除かれます。",
       "transform_codes": [
         "label"
       ],
@@ -127,7 +127,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "毒物及び劇物指定令では、カルタップの含有製剤は劇物で、カルタップを2パーセント以下含有するものが除外されます。",
+      "say": "4番は「2パーセント以下を除いて劇物」でした。「以下」には2パーセントちょうども入ります。判定に使うのはカルタップの含有率です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。濃度によって毒物と劇物に分ける扱いではなく、劇物からの除外である。",
+      "say": "2番は「含有率によって毒物と劇物に分かれる」でした。この問の規定は、劇物から除く条件を述べています。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "指定を判断するには、法令上の規制区分と含有率の除外条件の両方を見ます。",
+      "say": "2パーセント以下が指定から除かれるという境界を読み取ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "毒物",
-      "error_span": "毒物",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -170,15 +170,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "２％を超えて含有するものは毒物、２％以下を含有するものは劇物",
-      "error_span": "２％を超えて含有するものは毒物、２％以下を含有するものは劇物",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "劇物",
-      "error_span": "劇物",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -201,6 +201,24 @@
       "literal": "%",
       "meaning": "計量単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "compare",
+      "title": "カルタップ製剤の劇物指定",
+      "rows": [
+        [
+          "2%以下",
+          "指定から除外"
+        ],
+        [
+          "2%を超える",
+          "劇物に該当"
+        ]
+      ],
+      "caption": "2%ちょうどは「以下」に入る"
     }
   ]
 }

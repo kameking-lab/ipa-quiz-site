@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エー、誤、ビーは正しい、シーは正しい、ディーは誤りです。",
+      "say": "正解は3番。製造業の更新と一般販売業者に関する記述は正しく、輸入業の更新と販売業の申請先の記述は誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-8",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エーの記述は誤りです。輸入業の更新は5年ごとである。ビーの記述は正しいです。製造業の更新は5年ごとである。シーの記述は正しいです。一般販売業者は特定毒物研究者に対し、法の定める範囲で販売できる。ディーの記述は誤りです。店舗所在地の行政庁への申請であり、厚生労働大臣宛てではない。",
+      "say": "3番は「エーとディーが誤り、ビーとシーが正しい」でした。輸入業と製造業は5年ごとに更新します。一般販売業者は、特定毒物研究者への販売に関する法定の規定に従います。販売店舗の申請は所在地を管轄する行政庁に行い、厚生労働大臣宛てではありません。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "製造業と輸入業は5年で更新する。",
+      "say": "営業の登録は、業種ごとに更新期間と申請先を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤 ／ ｄ：誤",
-      "error_span": "ａ：正 ／ ｂ：正 ／ ｃ：誤 ／ ｄ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -156,7 +156,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正 ／ ｄ：誤",
-      "error_span": "ａ：正 ／ ｂ：誤 ／ ｃ：正 ／ ｄ：誤",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正 ／ ｄ：正",
-      "error_span": "ａ：誤 ／ ｂ：誤 ／ ｃ：正 ／ ｄ：正",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-8"
     }
@@ -256,6 +256,28 @@
     {
       "claim": "ａの記述は誤りです。輸入業の更新は5年ごとである）。ｂの記述は正しいです。製造業の更新は5年ごとである）。ｃの記述は正しいです。一般販売業者は特定毒物研究者に対し、法の定める範囲で販売できる）。ｄの記述は誤りです。店舗所在地の行政庁への申請であり、厚生労働大臣宛てではない）。",
       "source": "https://laws.e-gov.go.jp/law/326M50000100004"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-8",
+      "kind": "table",
+      "title": "毒物・劇物の営業登録",
+      "rows": [
+        [
+          "輸入業・製造業",
+          "5年ごとに更新"
+        ],
+        [
+          "販売店舗",
+          "所在地を管轄する行政庁へ申請"
+        ],
+        [
+          "取引の相手方",
+          "登録の種類などを法令で確認"
+        ]
+      ],
+      "caption": "手続と相手方の規定を確認"
     }
   ]
 }
