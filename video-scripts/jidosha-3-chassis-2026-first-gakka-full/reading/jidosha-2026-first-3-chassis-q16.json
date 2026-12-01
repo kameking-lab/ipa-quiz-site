@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できるという選択肢です。",
+      "say": "正解は3番。強化ガラスが割れても視界を保てるとした点が不適切です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "強化ガラスは割れて細片となり、視界を確保し続ける説明は誤り。",
+      "say": "3番は、急冷で強くしたガラスが割れても飛び散りにくく、視界を保つとしています。強化ガラスは、割れると全体が細かな粒になります。破片が中間膜に付いて形を保ちやすいのは、合わせガラスの特徴です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、浸透探傷は表面亀裂の検出に使う。",
+      "say": "1番の染色浸透探傷は、表面に開いた亀裂に色の付いた液を入れ、場所を見つける試験です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、中間膜を挟む構造が合わせガラスである。",
+      "say": "2番の合わせガラスでは、中間の樹脂膜が、割れたガラスの破片を留めます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ソリッド、カラーは光輝材を含まない単色塗料である。",
+      "say": "4番のソリッド・カラーは、光を反射するアルミ粉やマイカを含まない単色の塗料です。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "強化ガラスは割れて細片となり、視界を確保し続ける説明は誤り。",
+      "say": "強化ガラスは割れると細かくなり、合わせガラスは中間膜が破片を留めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -159,7 +159,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "染色浸透探傷試験は、フレームの亀裂の点検方法の一つである。",
+      "judgement_span": "染色浸透探傷試験",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -169,7 +169,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "合わせガラスは、2枚以上の板ガラスの間に薄い合成樹脂膜を張り合わせたガラスである。",
+      "judgement_span": "2枚以上の板ガラスの間に薄い合成樹脂膜",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -179,8 +179,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できる。",
-      "error_span": "強化ガラスは、急冷強化処理により強度を向上させたもので、割れても飛散しにくく視界も確保できる。",
+      "judgement_span": "割れても飛散しにくく視界も確保できる",
+      "error_span": "割れても飛散しにくく視界も確保できる",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -189,7 +189,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ボデーの塗装に使用するソリッド・カラーは、アルミ粉やマイカ（雲母）を含まない色目が単一な塗料である。",
+      "judgement_span": "アルミ粉やマイカ（雲母）を含まない",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -202,6 +202,24 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "自動車用ガラスが割れた場合",
+      "rows": [
+        [
+          "強化ガラス",
+          "細かい粒になる"
+        ],
+        [
+          "合わせガラス",
+          "樹脂の中間膜が破片を留める"
+        ]
+      ],
+      "caption": "割れた後の状態で区別"
     }
   ]
 }

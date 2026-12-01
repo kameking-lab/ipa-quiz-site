@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。リヤ、アクスル、シャフトは、ホイールが取り付けられた状態でも取り外すことができるという選択肢です。",
+      "say": "正解は3番。全浮動式では、ホイールを付けたままアクスル・シャフトを外せます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "シャフトは駆動力を伝え、ホイールを残して抜ける。",
+      "say": "3番は、車輪を残したまま軸を取り出せるという説明です。ホイールはハブという中心部に付き、ハブを軸受とハウジングが支えます。別のアクスル・シャフトは、後輪を回す力を伝えます。そのためシャフトと車輪を別々に扱えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図の全浮動式は主に大型車に用いられる。",
+      "say": "1番は小型車を挙げていますが、車輪の荷重と駆動の力を分ける全浮動式は主に大型車で使われます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、荷重はハブとアクスル、ハウジングで受ける。",
+      "say": "2番は軸が車の重さを受けるとしていますが、この構造で重さを支えるのはハブやハウジングです。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、図は半浮動式ではなく全浮動式である。",
+      "say": "4番の半浮動式では軸も荷重を受けます。設問の全浮動式は、軸の役割が駆動力の伝達です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "シャフトは駆動力を伝え、ホイールを残して抜ける。",
+      "say": "全浮動式は、車重を支える部分と、車輪へ回転を伝える軸を分けた構造です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -179,8 +179,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "主に乗用車や小型トラックなどに用いられる。",
-      "error_span": "主に乗用車や小型トラックなどに用いられる。",
+      "judgement_span": "主に乗用車や小型トラック",
+      "error_span": "主に乗用車や小型トラック",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -189,8 +189,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "自動車の荷重は、リヤ・アクスル・シャフトで支えられる。",
-      "error_span": "自動車の荷重は、リヤ・アクスル・シャフトで支えられる。",
+      "judgement_span": "荷重は、リヤ・アクスル・シャフトで支えられる",
+      "error_span": "荷重は、リヤ・アクスル・シャフトで支えられる",
       "reason_mode": "brief",
       "covered_by": [
         "s13"
@@ -199,7 +199,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "リヤ・アクスル・シャフトは、ホイールが取り付けられた状態でも取り外すことができる。",
+      "judgement_span": "ホイールが取り付けられた状態でも取り外す",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -209,8 +209,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "リヤ・アクスル・シャフトの外端部位は、半浮動式により荷重を支えている。",
-      "error_span": "リヤ・アクスル・シャフトの外端部位は、半浮動式により荷重を支えている。",
+      "judgement_span": "半浮動式により荷重を支えている",
+      "error_span": "半浮動式により荷重を支えている",
       "reason_mode": "brief",
       "covered_by": [
         "s14"
@@ -231,5 +231,26 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "全浮動式の荷重と駆動力",
+      "rows": [
+        [
+          "ハブ・ハウジング",
+          "車の荷重を支える"
+        ],
+        [
+          "アクスル・シャフト",
+          "車輪へ駆動力を伝える"
+        ]
+      ],
+      "caption": "ホイールを残して軸を外せる"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q08.png"
   ]
 }

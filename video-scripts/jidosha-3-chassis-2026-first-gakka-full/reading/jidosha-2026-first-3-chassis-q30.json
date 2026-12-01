@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。毎分60回以上120回以下の一定の周期で点滅するものであることという選択肢です。",
+      "say": "正解は2番。方向指示器は毎分60回以上120回以下で、一定の周期で点滅します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -115,7 +115,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "60から120回割る分が基準である。",
+      "say": "2番は、ウインカーが1分間に60回から120回まで、同じ間隔で点滅するという記述です。60回ちょうども120回ちょうども含みます。点滅そのものの間隔がそろっていることも条件です。",
       "transform_codes": [
         "formula"
       ],
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、下限は50回でなく60回である。",
+      "say": "1番の120回は合いますが、毎分50回を下限にすると規定の毎分60回より少なくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、下限50回、上限100回とも基準と異なる。",
+      "say": "3番は下限を毎分50回、上限を毎分100回とし、どちらも規定の範囲と異なります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、上限は100回ではなく120回である。",
+      "say": "4番の60回は合いますが、上限は毎分100回までではなく120回までです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "60から120回割る分が基準である。",
+      "say": "方向指示器は、一定の間隔で毎分60回から120回まで点滅します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -161,8 +161,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "毎分50回以上120回以下の一定の周期で点滅するものであること。",
-      "error_span": "毎分50回以上120回以下の一定の周期で点滅するものであること。",
+      "judgement_span": "毎分50回以上120回以下",
+      "error_span": "毎分50回以上120回以下",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -171,7 +171,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "毎分60回以上120回以下の一定の周期で点滅するものであること。",
+      "judgement_span": "毎分60回以上120回以下の一定の周期",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -181,8 +181,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "毎分50回以上100回以下の一定の周期で点滅するものであること。",
-      "error_span": "毎分50回以上100回以下の一定の周期で点滅するものであること。",
+      "judgement_span": "毎分50回以上100回以下",
+      "error_span": "毎分50回以上100回以下",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -191,8 +191,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "毎分60回以上100回以下の一定の周期で点滅するものであること。",
-      "error_span": "毎分60回以上100回以下の一定の周期で点滅するものであること。",
+      "judgement_span": "毎分60回以上100回以下",
+      "error_span": "毎分60回以上100回以下",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -209,6 +209,28 @@
       "literal": "～",
       "meaning": "範囲の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "方向指示器の点滅回数",
+      "rows": [
+        [
+          "下限",
+          "毎分60回以上"
+        ],
+        [
+          "上限",
+          "毎分120回以下"
+        ],
+        [
+          "周期",
+          "一定"
+        ]
+      ],
+      "caption": "両端の回数も基準に含む"
     }
   ]
 }

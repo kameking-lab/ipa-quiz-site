@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。サブ、バス、ラインは、1本の通信線で構築されているです。",
+      "say": "正解は3番。サブ・バス・ラインを通信線1本とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "サブ、バスも1本ではなく2本の通信線を用いる。",
+      "say": "3番は枝に当たるサブ・バス・ラインを通信線1本としています。設問のキャン通信は、2本の線の電圧の差で信号を読みます。幹線だけでなく、その方式でつながる枝線も2本を使います。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、メーン、バスは2線と両端の終端抵抗で構成する。",
+      "say": "1番は、幹線がキャン・エイチとキャン・エルの2本と、両端の抵抗でできるという説明です。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、多重通信で配線を減らせる。",
+      "say": "2番の配線を減らせる理由は、同じ通信線を複数の電子機器で使えるからです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、終端抵抗は信号反射を抑え通信を安定させる。",
+      "say": "4番の終端抵抗は、線の端で信号が跳ね返って波形が乱れるのを抑えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サブ、バスも1本ではなく2本の通信線を用いる。",
+      "say": "ツイスト・ペアのキャン通信では、幹線も枝線も2本の組で信号を送ります。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "メーン・バス・ラインは、CAN-HとCAN-Lの通信線と2個の終端抵抗で構成されている。",
+      "judgement_span": "CAN-HとCAN-Lの通信線と2個の終端抵抗",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -177,7 +177,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ワイヤ・ハーネスの削減及び電子制御機器の小型化が図れる。",
+      "judgement_span": "ワイヤ・ハーネスの削減",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -187,8 +187,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "サブ・バス・ラインは、1本の通信線で構築されている。",
-      "error_span": "サブ・バス・ラインは、1本の通信線で構築されている。",
+      "judgement_span": "1本の通信線で構築",
+      "error_span": "1本の通信線で構築",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -197,7 +197,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "メーン・バス・ラインに使用している終端抵抗は、通信信号を安定化させるために用いられている。",
+      "judgement_span": "通信信号を安定化させる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -230,6 +230,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "ツイスト・ペアのCAN通信",
+      "rows": [
+        [
+          "幹線",
+          "CAN-HとCAN-L・両端に終端抵抗"
+        ],
+        [
+          "枝線",
+          "同じく通信線2本"
+        ],
+        [
+          "信号",
+          "2本の電圧の差を使う"
+        ]
+      ],
+      "caption": "枝線を1本とすると誤り"
     }
   ]
 }

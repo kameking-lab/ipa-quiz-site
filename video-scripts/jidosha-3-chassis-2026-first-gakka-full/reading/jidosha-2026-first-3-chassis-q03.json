@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。空車状態とは、燃料、潤滑油、冷却水などを全量搭載し、運行に必要な装備をした状態をいうという選択肢です。",
+      "say": "正解は4番。空車状態は、走るのに必要な液類と装備をそろえた状態です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "運行に必要な液類と装備を備える説明である。",
+      "say": "4番は、燃料や油、冷却水を規定の全量載せ、装備も整えた空車の説明です。空車でも、走るために必要なものは車に含めます。そこへ乗員や荷物を加える前の状態です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、加速の仕方により加速抵抗は変わる。",
+      "say": "1番の加速抵抗は速さを変えるときに必要になる力で、急に加速するかゆっくり加速するかで変わります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、走行抵抗には勾配抵抗も含まれる。",
+      "say": "2番は坂の勾配を除いていますが、上り坂が急なほど重力に逆らって進む力が必要です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、自動車総質量には乗員に加えて最大積載量を含める。",
+      "say": "3番は乗車定員の分だけを空車に加えています。自動車総質量には、さらに最大積載量、つまり積んでよい荷物の最大の質量も加えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "運行に必要な液類と装備を備える説明である。",
+      "say": "空車の質量と、自動車総質量に加わる乗員や荷物の質量を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,8 +157,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "加速抵抗は、運転者の運転技術（操作）による差は発生しない。",
-      "error_span": "加速抵抗は、運転者の運転技術（操作）による差は発生しない。",
+      "judgement_span": "運転者の運転技術（操作）による差は発生しない",
+      "error_span": "運転者の運転技術（操作）による差は発生しない",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -167,8 +167,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "走行抵抗は、車速が増すごとに大きくなるが、勾配の大きさは影響しない。",
-      "error_span": "走行抵抗は、車速が増すごとに大きくなるが、勾配の大きさは影響しない。",
+      "judgement_span": "勾配の大きさは影響しない",
+      "error_span": "勾配の大きさは影響しない",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -177,9 +177,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "自動車総質量とは、空車状態の自動車に乗車定員の人員が乗車したときの質量をいう。",
-      "error_span": "自動車総質量とは、空車状態の自動車に乗車定員の人員が乗車したときの質量をいう。",
-      "reason_mode": "brief",
+      "judgement_span": "乗車定員の人員が乗車したときの質量",
+      "error_span": "乗車定員の人員が乗車したときの質量",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -187,12 +187,30 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "空車状態とは、燃料、潤滑油、冷却水などを全量搭載し、運行に必要な装備をした状態をいう。",
+      "judgement_span": "燃料、潤滑油、冷却水などを全量搭載",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "空車と自動車総質量",
+      "rows": [
+        [
+          "空車",
+          "燃料などと走行装備を含む"
+        ],
+        [
+          "自動車総質量",
+          "空車に乗車定員と最大積載量を加える"
+        ]
+      ],
+      "caption": "空車でも走行に必要な液類は搭載"
     }
   ]
 }

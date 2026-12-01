@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。完全に充電された状態での正極板の活物質は、硫酸鉛になるという選択肢です。",
+      "say": "正解は2番。満充電時の正極板を硫酸鉛とした点が不適切です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "満充電の正極は二酸化鉛である。",
+      "say": "2番は、電気をいっぱいにためた正極板が硫酸鉛になるとしています。活物質とは、電気を出したりためたりするときに反応する物質です。完全充電の正極板は二酸化鉛です。使って放電するにつれ、正極にも硫酸鉛ができます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、放電で硫酸が消費され比重は下がる。",
+      "say": "1番では放電で硫酸が反応に使われます。液が薄くなるので、同じ体積の液の重さも下がります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -132,7 +132,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、低温では反応が鈍り、取り出せる容量が変わる。",
+      "say": "3番は、温度によって化学反応の進みやすさが変わり、取り出せる電気量も変わる説明です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -140,7 +140,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、満充電時の比重の目安を示す。",
+      "say": "4番の1点280は、この設問で扱う満充電の電解液を20度に換算した比重です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "満充電の正極は二酸化鉛である。",
+      "say": "正極板は満充電で二酸化鉛、放電すると硫酸鉛が増え、電解液は薄くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "放電すると、電解液の比重は低くなる。",
+      "judgement_span": "放電すると、電解液の比重は低くなる",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -167,8 +167,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "完全に充電された状態での正極板の活物質は、硫酸鉛になる。",
-      "error_span": "完全に充電された状態での正極板の活物質は、硫酸鉛になる。",
+      "judgement_span": "正極板の活物質は、硫酸鉛",
+      "error_span": "正極板の活物質は、硫酸鉛",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -177,7 +177,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "取り出すことのできる電気量は、電解液の温度によって左右する。",
+      "judgement_span": "電解液の温度によって左右する",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -187,7 +187,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "電解液の比重は、バッテリが完全充電状態のとき液温20℃に換算して1.280である。",
+      "judgement_span": "液温20℃に換算して1.280",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -200,6 +200,28 @@
       "literal": "℃",
       "meaning": "単位",
       "reading": "度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "鉛バッテリの充電と放電",
+      "rows": [
+        [
+          "満充電の正極板",
+          "二酸化鉛"
+        ],
+        [
+          "放電後の正極板",
+          "硫酸鉛ができる"
+        ],
+        [
+          "放電中の電解液",
+          "硫酸を使い比重が下がる"
+        ]
+      ],
+      "caption": "正極板の物質は充電の状態で変わる"
     }
   ]
 }

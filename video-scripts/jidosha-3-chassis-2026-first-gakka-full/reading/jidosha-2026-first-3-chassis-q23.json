@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。15オームです。",
+      "say": "正解は4番。抵抗アールいちは15オームです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "アール、添字1、イコールアール、添字2、イコール2かける7.5イコール15オーム。",
+      "say": "4番の15オームは、並列につながった抵抗1本の値です。電源は24ボルト、全体の電流は3点2アンペアです。2本の抵抗は同じ値なので、電流は3点2を2で割った1点6アンペアずつ流れます。並列では各抵抗に24ボルトがかかります。24を1点6で割ると、1本あたり15オームです。",
       "transform_codes": [
         "formula",
         "label",
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0.13オームは電圧を電流で割った結果ではない。",
+      "say": "1番の0点13オームは、24ボルトで1点6アンペア流れる抵抗として小さすぎます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、0.26オームも回路全体の合成抵抗7.5オームより小さすぎる。",
+      "say": "2番の0点26オームも、2本を合わせた抵抗の7点5オームより小さいので、1本の値になりません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、7.5オームは並列全体の合成抵抗で、アール、添字1、単体ではない。",
+      "say": "3番の7点5オームは、24を全電流3点2で割った並列全体の抵抗です。",
       "transform_codes": [
         "formula",
         "label",
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アール、添字1、イコールアール、添字2、イコール2かける7.5イコール15オーム。",
+      "say": "並列の2本が同じ抵抗なら、電圧はそれぞれ同じで、電流は半分ずつに分かれます。",
       "transform_codes": [
         "formula",
         "label",
@@ -278,5 +278,36 @@
       "meaning": "添字",
       "reading": "、添字2、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "同じ抵抗2本の並列回路",
+      "rows": [
+        [
+          "全体の電流",
+          "3.2 A"
+        ],
+        [
+          "1本に流れる電流",
+          "3.2 ÷ 2 = 1.6 A"
+        ],
+        [
+          "1本の抵抗",
+          "24 V ÷ 1.6 A = 15 Ω"
+        ]
+      ],
+      "caption": "並列なので各抵抗に24 Vがかかる",
+      "progressive": true,
+      "pinned_numbers": [
+        "24 V（電源）",
+        "3.2 A（全電流）",
+        "R₁とR₂は等しい"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q23.png"
   ]
 }

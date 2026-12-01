@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。動力部は、一般にベーン型のオイル、ポンプが用いられているです。",
+      "say": "正解は4番。油圧式パワー・ステアリングの動力部には、一般にベーン型ポンプを使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ベーン型ポンプを用いる説明が正しい。",
+      "say": "4番のベーン型ポンプは、回転部の羽根を使って油を送ります。羽根と側面の間の部屋が広がって油を吸い込み、狭くなって油を押し出します。送った油の力でハンドルの操作を助けます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、リリーフ、バルブは最高圧力を制御する。",
+      "say": "1番のリリーフ・バルブは、流れる量より、油の圧力が高くなり過ぎないようにする弁です。",
       "transform_codes": [
         "format"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、本問で扱う一般的な点検条件は、エンジンをアイドリング状態にしてリザーブ、タンクのフルード量を規定範囲と照合する方法であり、エンジン停止後、とした点が異なる。ただし実車では停止後に点検する指定の車種もあるため、すべての油圧式パワー、ステアリングに同じ条件を強制せず、その車種の整備要領に従う。",
+      "say": "2番はエンジン停止後の点検を一般としています。本問の方式ではアイドリング時に液量を確認します。実車では車種ごとに指定された条件を使います。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、コントロール、バルブはシリンダへの油路を切り替える。",
+      "say": "3番のコントロール・バルブは、ハンドルを回す向きに応じ、油を送り込むシリンダ側を切り替えます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ベーン型ポンプを用いる説明が正しい。",
+      "say": "ベーン型ポンプで油を送り、弁で圧力や油の行き先を調整します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,8 +166,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "プレッシャ・リリーフ・バルブは、オイルの最高流量を制御している。",
-      "error_span": "プレッシャ・リリーフ・バルブは、オイルの最高流量を制御している。",
+      "judgement_span": "オイルの最高流量を制御",
+      "error_span": "オイルの最高流量を制御",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -176,8 +176,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "リザーブ・タンクのフルード量の点検は、一般にエンジン停止後に確認する。",
-      "error_span": "リザーブ・タンクのフルード量の点検は、一般にエンジン停止後に確認する。",
+      "judgement_span": "一般にエンジン停止後に確認する",
+      "error_span": "一般にエンジン停止後に確認する",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -186,8 +186,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "コントロール・バルブは、オイル・ポンプへの油路を開閉する部分である。",
-      "error_span": "コントロール・バルブは、オイル・ポンプへの油路を開閉する部分である。",
+      "judgement_span": "オイル・ポンプへの油路を開閉",
+      "error_span": "オイル・ポンプへの油路を開閉",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -196,7 +196,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "動力部は、一般にベーン型のオイル・ポンプが用いられている。",
+      "judgement_span": "ベーン型のオイル・ポンプ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -209,6 +209,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "油圧パワーステアリングの役割",
+      "rows": [
+        [
+          "ベーン型ポンプ",
+          "羽根で油を送る"
+        ],
+        [
+          "リリーフ・バルブ",
+          "圧力の上限を抑える"
+        ],
+        [
+          "コントロール・バルブ",
+          "シリンダへ油を送る側を切り替える"
+        ]
+      ],
+      "caption": "流量、圧力、油の行き先を区別"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、3番。冷媒を低温、低圧の霧状にするという選択肢です。",
+      "say": "正解は3番。膨張弁で冷媒を低温・低圧の霧状にします。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "減圧後の低温、低圧の霧状冷媒である。",
+      "say": "3番は、膨張弁の後の冷媒が低温で低圧の霧になる、という記述です。冷媒は熱を運ぶ液体や気体です。高い圧力の液が狭い弁を通ると、圧力が下がります。一部が気体になり、細かな液が混じる冷たい霧状になります。",
       "transform_codes": [
         "format"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、低温になるが高圧ではない。",
+      "say": "1番の低温という向きは合いますが、膨張弁で下がるのは温度と圧力の両方です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、高温、高圧のガスを作るのはコンプレッサ側である。",
+      "say": "2番の高温・高圧のガスは、冷媒を圧縮するコンプレッサの出口側の状態です。",
       "transform_codes": [
         "format"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、高温、高圧の液化はコンデンサ側の働きである。",
+      "say": "4番の高圧の液体は、圧縮後のガスを冷やすコンデンサの出口側で得ます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "減圧後の低温、低圧の霧状冷媒である。",
+      "say": "冷媒は、膨張弁で圧力が下がって低温の霧状になります。",
       "transform_codes": [
         "format"
       ],
@@ -168,8 +168,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "冷媒を低温・高圧のガスにする。",
-      "error_span": "冷媒を低温・高圧のガスにする。",
+      "judgement_span": "低温・高圧のガス",
+      "error_span": "低温・高圧のガス",
       "reason_mode": "brief",
       "covered_by": [
         "s10"
@@ -178,8 +178,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "冷媒を高温・高圧のガスにする。",
-      "error_span": "冷媒を高温・高圧のガスにする。",
+      "judgement_span": "高温・高圧のガス",
+      "error_span": "高温・高圧のガス",
       "reason_mode": "brief",
       "covered_by": [
         "s11"
@@ -188,7 +188,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "冷媒を低温・低圧の霧状にする。",
+      "judgement_span": "低温・低圧の霧状",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -198,8 +198,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "冷媒を高温・高圧の液体にする。",
-      "error_span": "冷媒を高温・高圧の液体にする。",
+      "judgement_span": "高温・高圧の液体",
+      "error_span": "高温・高圧の液体",
       "reason_mode": "brief",
       "covered_by": [
         "s12"
@@ -211,6 +211,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "timeline",
+      "title": "冷房装置の冷媒の変化",
+      "rows": [
+        [
+          "圧縮機",
+          "高温高圧の気体"
+        ],
+        [
+          "コンデンサ",
+          "放熱して高圧の液になる"
+        ],
+        [
+          "膨張弁",
+          "圧力を下げて低温の霧になる"
+        ]
+      ],
+      "caption": "冷媒の圧力を下げるのが膨張弁"
     }
   ]
 }

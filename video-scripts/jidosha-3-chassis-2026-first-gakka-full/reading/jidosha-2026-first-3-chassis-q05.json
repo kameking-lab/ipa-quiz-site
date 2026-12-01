@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。入力をビー、出力をエーとしてシーを固定した場合、エーの回転は増速されるです。",
+      "say": "正解は1番。外側の歯車から入力し中央を固定すると、キャリヤの回り方は遅くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "キャリヤエーはリングビーより遅く回り、増速ではない。",
+      "say": "1番は、ビーへ力を入れ、シーを固定するとエーの回転が速まるとしています。ビーは外側の内歯車、シーは中心の歯車です。中心が止まると、その周りを小歯車が回りながら進みます。支えのエーは、この小歯車と一緒に進み、ビーより遅く回ります。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ビーは内歯車、シーは太陽歯車である。",
+      "say": "2番は、外側のビーが内側に歯を持ち、中心のシーが太陽歯車だという正しい説明です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、キャリヤ固定時、サンとリングは逆方向に回る。",
+      "say": "3番はキャリヤを固定します。小歯車は位置を変えず回るので、中央のシーと外側のビーは互いに逆方向へ回ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ディーは遊星ピニオン、エーはキャリヤである。",
+      "say": "4番のディーは中心の周りを移動できる小歯車で、エーはその軸を支える部品です。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "キャリヤエーはリングビーより遅く回り、増速ではない。",
+      "say": "遊星歯車では、どこを固定し、どこから回転を入れて取り出すかを順に確認します。",
       "transform_codes": [
         "label"
       ],
@@ -185,8 +185,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "入力をB、出力をAとしてCを固定した場合、Aの回転は増速される。",
-      "error_span": "入力をB、出力をAとしてCを固定した場合、Aの回転は増速される。",
+      "judgement_span": "Aの回転は増速される",
+      "error_span": "Aの回転は増速される",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -195,7 +195,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "Bはインターナル・ギヤで、Cはサン・ギヤである。",
+      "judgement_span": "Bはインターナル・ギヤで、Cはサン・ギヤ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -205,7 +205,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "入力をC、出力をBとしてAを固定した場合、Bの回転はCの回転に対して逆方向となる。",
+      "judgement_span": "Bの回転はCの回転に対して逆方向",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -215,7 +215,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "Dはプラネタリ・ピニオンで、Aはプラネタリ・キャリヤである。",
+      "judgement_span": "Dはプラネタリ・ピニオンで、Aはプラネタリ・キャリヤ",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -257,5 +257,30 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "遊星歯車の部品と条件",
+      "rows": [
+        [
+          "B 内歯車",
+          "入力"
+        ],
+        [
+          "C 太陽歯車",
+          "固定"
+        ],
+        [
+          "A キャリヤ",
+          "出力・Bより遅い"
+        ]
+      ],
+      "caption": "DはAに支えられる小歯車"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q05.png"
   ]
 }

@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。浮動型キャリパは、ディスクの両側にピストンがある構造であるという選択肢です。",
+      "say": "正解は4番。浮動型キャリパのピストンは、一般にディスクの片側にあります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "浮動型は片側ピストンでキャリパが動く。",
+      "say": "4番は、浮動型に両側のピストンがあるとしています。キャリパは、回る円板を摩擦材ではさむ装置です。浮動型では片側のピストンが押した反作用で本体がすべり、反対のパッドも円板を押します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ディスクの振れは引きずりに関係する。",
+      "say": "1番は、回る円板が左右に振れる量を測る点検で、引きずりの原因を調べる場合に使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、パッド摩耗でピストンが出るとタンク液面は下がる。",
+      "say": "2番ではパッドの摩耗分だけピストンが前に出て、回路に入る液が増えるのでタンクの液面が下がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、高沸点はベーパ、ロック防止に必要である。",
+      "say": "3番の高い沸点は、液が気泡になり、踏んだ力が伝わりにくくなるのを防ぐために必要です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "浮動型は片側ピストンでキャリパが動く。",
+      "say": "浮動型は片側のピストンと、横に動く本体の両方でブレーキをかけます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ブレーキの引きずりの点検では、ディスクの振れを測定する場合がある。",
+      "judgement_span": "ディスクの振れを測定する場合",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -170,7 +170,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "リザーブ・タンクのブレーキ液面は、ブレーキ・パッドが摩耗すると低下する。",
+      "judgement_span": "ブレーキ・パッドが摩耗すると低下する",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -180,7 +180,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ブレーキ液の性質は、沸点が十分に高くベーパ・ロックを起こしにくいことが要求される。",
+      "judgement_span": "沸点が十分に高くベーパ・ロックを起こしにくい",
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
@@ -190,8 +190,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "浮動型キャリパは、ディスクの両側にピストンがある構造である。",
-      "error_span": "浮動型キャリパは、ディスクの両側にピストンがある構造である。",
+      "judgement_span": "ディスクの両側にピストンがある",
+      "error_span": "ディスクの両側にピストンがある",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -203,6 +203,28 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "浮動型キャリパの動き",
+      "rows": [
+        [
+          "油圧",
+          "片側のピストンが押す"
+        ],
+        [
+          "反作用",
+          "キャリパ本体が横へ動く"
+        ],
+        [
+          "制動",
+          "反対側のパッドも円板を押す"
+        ]
+      ],
+      "caption": "ピストンは片側にある"
     }
   ]
 }

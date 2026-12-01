@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。1575 ニュートンメートルです。",
+      "say": "正解は4番。歯車ディーのトルクは1575ニュートンメートルです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "300かける60割る20かける42割る24イコール1575 ニュートンメートル。",
+      "say": "4番の1575ニュートンメートルは、2段の歯数比を掛けて求めます。エーは20歯、ビーは60歯です。シーは24歯、ディーは42歯です。入力は300ニュートンメートルです。1段目は60割る20で3倍、ビーは900です。ビーとシーは同じ軸なので、シーも900です。2段目で42を24で割った1点75倍を掛けると1575です。",
       "transform_codes": [
         "formula"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、歯数比を逆に扱うと過小になる。",
+      "say": "1番の57は2段とも歯数比を逆にしたときの値で、大きい歯車で回す力が増える関係に合いません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2段の歯数比を正しく掛けていない。",
+      "say": "2番の357は、1段目で300が900になり、2段目でも増える条件に合いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ビー割るエーの比だけでは900 ニュートンメートルで、シー割るディー段も必要である。",
+      "say": "3番の630はビーの900より小さく、シーからより歯数の多いディーを回すときの値になりません。",
       "transform_codes": [
         "formula",
         "label"
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "300かける60割る20かける42割る24イコール1575ニュートン、エム。",
+      "say": "各段で受ける歯車の歯数を入力側の歯数で割り、トルクに順に掛けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -283,5 +283,37 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "2段の歯車で増えるトルク",
+      "rows": [
+        [
+          "1段目",
+          "300 × 60 ÷ 20 = 900 N·m"
+        ],
+        [
+          "同じ軸",
+          "BからCへ900 N·m"
+        ],
+        [
+          "2段目",
+          "900 × 42 ÷ 24 = 1,575 N·m"
+        ]
+      ],
+      "caption": "歯数の多い歯車へ回転を伝えるとトルクが増える",
+      "progressive": true,
+      "pinned_numbers": [
+        "300 N·m（Aの入力）",
+        "A 20歯・B 60歯",
+        "C 24歯・D 42歯",
+        "伝達損失なし"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q21.png"
   ]
 }

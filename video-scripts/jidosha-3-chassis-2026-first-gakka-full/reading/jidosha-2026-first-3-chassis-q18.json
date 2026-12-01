@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、1番。ランプのアース回路の接触不良です。",
+      "say": "正解は1番。ランプのアース回路の接触不良が考えられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アース回路の抵抗で6ボルトが失われ、ランプが暗くなる。",
+      "say": "1番は、ランプから電源のマイナスへ戻るアースの接触不良です。電源は12ボルトです。スイッチを入れた状態で、エーとビーは0、シーとディーは6ボルトです。シーはランプの両端、ディーはアース側を測ります。戻り道に抵抗があるとそこで6ボルトを失い、ランプにかかる電圧が6ボルトだけになるので暗くなります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ヒューズ端子不良なら上流側で電圧降下が出る。",
+      "say": "2番の端子の接触不良なら、ヒューズの前後を測るビーに電圧の差が出ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、コイル断線ならリレーが作動せずランプは点かない。",
+      "say": "3番のコイルが切れると、リレーが接点を閉じられず、ランプに電気が流れません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、接点不良ならリレー部に電圧降下が現れる。",
+      "say": "4番の接点に余計な抵抗があれば、リレーの接点前後を測るエーで電圧の差が出ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アース回路の抵抗で6ボルトが失われ、ランプが暗くなる。",
+      "say": "電圧が余計に落ちている区間を探すと、接触不良の場所を判別できます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -256,5 +256,35 @@
       "meaning": "単位",
       "reading": "ボルト"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "ランプ回路の電圧の内訳",
+      "rows": [
+        [
+          "A・B",
+          "0 V・リレー接点とヒューズ"
+        ],
+        [
+          "C",
+          "6 V・ランプの両端"
+        ],
+        [
+          "D",
+          "6 V・アース側で失われる"
+        ]
+      ],
+      "caption": "12 Vのうち6 Vしかランプにかからない",
+      "pinned_numbers": [
+        "12 V（電源）",
+        "A・B 0 V",
+        "C・D 6 V"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q18.png"
   ]
 }

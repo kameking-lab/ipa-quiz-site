@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、2番。トレッド部です。",
+      "say": "正解は2番。路面に接する外側の帯はトレッド部です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "エーは接地面のトレッド部である。",
+      "say": "2番のトレッド部は、タイヤが道路に直接触れる部分です。表面には溝があり、走行時に路面をつかみます。タイヤの輪を切った断面では、路面側の幅広い帯に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ビード部はリムに密着する内周側である。",
+      "say": "1番のビード部は、タイヤをホイールのリムへ固定するための内周の縁です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ショルダ部はトレッドと側面の境界付近である。",
+      "say": "3番のショルダ部は、接地面が横の側面へ曲がる、肩に当たる位置です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、サイド、ウォール部はタイヤの側面である。",
+      "say": "4番のサイド・ウォール部は、トレッドの肩からホイール側へつながる横の面です。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーは接地面のトレッド部である。",
+      "say": "トレッドは路面への接地部、ビードはホイールに留まる縁です。",
       "transform_codes": [
         "label"
       ],
@@ -239,5 +239,45 @@
       "meaning": "式・表記の記号",
       "reading": "、"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "タイヤ断面の部位",
+      "rows": [
+        [
+          "トレッド",
+          "路面と接する外側の帯"
+        ],
+        [
+          "ビード",
+          "リムに留まる内周の縁"
+        ],
+        [
+          "ショルダ",
+          "トレッドから側面へ曲がる肩"
+        ],
+        [
+          "サイド・ウォール",
+          "タイヤの横の面"
+        ]
+      ],
+      "caption": "接地面がAのトレッド",
+      "active": {
+        "s11": 0,
+        "s12": 1,
+        "s13": 2,
+        "s14": 3
+      }
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/refs/heads/cx/rev34-20261201/video-scripts/jidosha-3-chassis-2026-first-gakka-full/figures/q11.png"
   ]
 }

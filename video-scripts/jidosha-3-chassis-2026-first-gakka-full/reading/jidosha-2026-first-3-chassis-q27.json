@@ -109,7 +109,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解は、4番。パスカル、パスカルです。",
+      "say": "正解は4番。圧力の単位はパスカルです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "パスカルは圧力の単位である。",
+      "say": "4番のパスカルは、面積あたりに働く力を表します。1平方メートルの面を1ニュートンで押すと、圧力は1パスカルです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エヌは力の単位である。",
+      "say": "1番のニュートンは力の単位です。これを面積で割ると圧力の単位になります。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ニュートンメートルはトルクや仕事の単位である。",
+      "say": "2番のニュートンメートルは力に距離を掛ける単位で、例えば回す力の大きさに使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ダブリューは仕事率の単位である。",
+      "say": "3番のワットは、1秒あたりにする仕事などの大きさを表す仕事率の単位です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧力の単位の条件と用語の対応を確認しましょう。",
+      "say": "圧力は力を面積で割った量なので、パスカルで表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -227,6 +227,43 @@
       "literal": "・",
       "meaning": "式・表記の記号",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "量と単位を対応させる",
+      "rows": [
+        [
+          "圧力",
+          "Pa・面積あたりの力"
+        ],
+        [
+          "力",
+          "N"
+        ],
+        [
+          "トルク",
+          "N·m"
+        ],
+        [
+          "仕事率",
+          "W"
+        ]
+      ],
+      "caption": "1 Pa = 1 N/m²",
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2,
+        "s12": 3
+      }
     }
   ]
 }
