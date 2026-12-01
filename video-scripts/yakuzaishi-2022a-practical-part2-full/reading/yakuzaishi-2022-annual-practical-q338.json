@@ -1,0 +1,333 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q338",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915531.pdf#page=56",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "薬剤師が訪室し、母親に服薬指導を実施することになった。服薬指導する内容として、適切なのはどれか。2つ選べ。",
+    "conditions": [
+      "10 歳男児。体重30 kg。1 週間前より微熱と咳嗽があり、近医を受診した。感冒との診断を受け、咳止めと解熱剤を処方されて帰宅した。2 、3 日前より咳嗽と喀痰が次第に強くなり、微熱も持続するため再度受診し胸部レントゲン検査を実施したところ炎症所見が観察され、大学病院へ搬送入院となった。入院後PCR 検査の結果、マイコプラズマ肺炎の診断を受けた。以下が入院日の処方である。\n\n（処方1 ）\nクラリスロマイシンシロップ用10％ 1 回1.0 g（1 日3.0 g）\n1 日3 回　朝昼夕食後　3 日分\n（処方2 ）\nカルボシステインドライシロップ用50％ 1 回0.6 g（1 日1.8 g）\n1 日3 回　朝昼夕食後　3 日分\n（処方3 ）\nサルブタモール硫酸塩吸入液0.5％ 1 回0.3 mL（1 日1.8 mL）\n1 日6 回　4 時間毎　ネブライザー吸入"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "処方1 を内服する場合、水で飲めない場合にはジュースやヨーグルトでもよい。"
+      },
+      {
+        "label_official": "2",
+        "text": "処方1 と処方2 を一緒に内服すると苦味が強くなる可能性があるため、間隔をあけて飲ませる。"
+      },
+      {
+        "label_official": "3",
+        "text": "処方2 は、痰が出なくなったら中止してもよい。"
+      },
+      {
+        "label_official": "4",
+        "text": "処方3 を吸入中は、顔色や呼吸の様子に注意を払い、気分が悪くなったり呼吸が苦しくなったりしたら中止する。"
+      },
+      {
+        "label_official": "5",
+        "text": "処方3 の1 回の吸入終了後も、咳がひどいようであれば、直ちに2 回分吸入を実施してもよい。"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "実務について、適切なものを2つ選んでください。",
+    "direction": "correct",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q338.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問338。実務。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q338.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "10 歳男児。体重30 キログラム。1 週間前より微熱と咳嗽があり、近医を受診した。感冒との診断を受け、咳止めと解熱剤を処方されて帰宅した。2、3 日前より咳嗽と喀痰が次第に強くなり、微熱も持続するため再度受診し胸部レントゲン検査を実施したところ炎症所見が観察され、大学病院へ搬送入院となった。入院後ピー シー アール 検査の結果、マイコプラズマ肺炎の診断を受けた。以下が入院日の処方である。丸括弧開き、処方1、丸括弧閉じ、クラリスロマイシンシロップ用10、パーセント、1 回1.0 グラム、丸括弧開き、1 日3.0 グラム、丸括弧閉じ、1 日3 回 朝昼夕食後 3 日分、丸括弧開き、処方2、丸括弧閉じ、カルボシステインドライシロップ用50、パーセント、1 回0.6 グラム、丸括弧開き、1 日1.8 グラム、丸括弧閉じ、1 日3 回 朝昼夕食後 3 日分、丸括弧開き、処方3、丸括弧閉じ、サルブタモール硫酸塩吸入液0.5、パーセント、1 回0.3 ミリリットル、丸括弧開き、1 日1.8 ミリリットル、丸括弧閉じ、1 日6 回 4 時間毎 ネブライザー吸入。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q338.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬剤師が訪室し、母親に服薬指導を実施することになった。服薬指導する内容として、適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q338.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。処方1 を内服する場合、水で飲めない場合にはジュースやヨーグルトでもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q338.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。処方1 と処方2 を一緒に内服すると苦味が強くなる可能性があるため、間隔をあけて飲ませる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q338.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。処方2 は、痰が出なくなったら中止してもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q338.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。処方3 を吸入中は、顔色や呼吸の様子に注意を払い、気分が悪くなったり呼吸が苦しくなったりしたら中止する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q338.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。処方3 の1 回の吸入終了後も、咳がひどいようであれば、直ちに2 回分吸入を実施してもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q338.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実務について、適切なものを2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q338.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、処方1 と処方2 を一緒に内服すると苦味が強くなる可能性があるため、間隔をあけて飲ませる。4番、処方3 を吸入中は、顔色や呼吸の様子に注意を払い、気分が悪くなったり呼吸が苦しくなったりしたら中止するです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q338.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、処方1 と処方2 を一緒に内服すると苦味が強くなる可能性があるため、間隔をあけて飲ませる。2種類のシロップを一緒に服用すると苦味が強まることがあるので、同時に混ぜない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q338.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、処方3 を吸入中は、顔色や呼吸の様子に注意を払い、気分が悪くなったり呼吸が苦しくなったりしたら中止する。顔色や呼吸を観察し、吸入中に呼吸が悪化するなどの異常があれば中止します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q338.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、処方1 を内服する場合、水で飲めない場合にはジュースやヨーグルトでもよい。酸性の飲食物と混ぜると苦味を感じやすくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q338.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、処方2 は、痰が出なくなったら中止してもよい。去痰薬も含め、処方を患者の家族だけで中止するよう指導しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q338.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、処方3 の1 回の吸入終了後も、咳がひどいようであれば、直ちに2 回分吸入を実施してもよい。咳を理由に指示量の2回分を直ちに追加しません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q338.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クラリスロマイシンの苦味が強まる組合せと、サルブタモール吸入中の異常に注意します。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "処方1 を内服する場合、水で飲めない場合にはジュースやヨーグルトでもよい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "処方1 と処方2 を一緒に内服すると苦味が強くなる可能性があるため、間隔をあけて飲ませる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "処方2 は、痰が出なくなったら中止してもよい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "処方3 を吸入中は、顔色や呼吸の様子に注意を払い、気分が悪くなったり呼吸が苦しくなったりしたら中止する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "処方3 の1 回の吸入終了後も、咳がひどいようであれば、直ちに2 回分吸入を実施してもよい",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q338.c11",
+        "q338.c12"
+      ],
+      "kind": "table",
+      "title": "実務",
+      "rows": [
+        [
+          "2番",
+          "2種類のシロップを一緒に服用すると苦味が強まることがあるので、同時に混ぜない"
+        ],
+        [
+          "4番",
+          "顔色や呼吸を観察し、吸入中に呼吸が悪化するなどの異常があれば中止する"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・表記の記号",
+      "reading": "パーセント"
+    }
+  ]
+}

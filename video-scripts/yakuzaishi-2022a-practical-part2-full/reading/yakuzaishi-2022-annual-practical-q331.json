@@ -1,0 +1,364 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q331",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915531.pdf#page=49",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "以下の記述のうち、適切でないのはどれか。1つ選べ。",
+    "conditions": [
+      "63 歳男性。体重58 kg。頻脈性不整脈を契機に発症したうっ血性心不全に対し、先月より開始した処方1 に処方2 が今回追加されることとなり、3 日後と8 日後の診察が予約された。処方2 開始当日朝の検査値等は以下のとおりであった。\n\n（処方1 ）\nピルシカイニド塩酸塩カプセル50 mg 1 回1 錠（1 日3 錠）\n1 日3 回　朝昼夕食後　30 日分\n（処方2 ）\nジゴキシン錠0.25 mg 1 回1 錠（1 日1 錠）\nスピロノラクトン錠25 mg 1 回1 錠（1 日1 錠）\n1 日1 回　朝食後　　　30 日分\n\n（検査値及び所見）\n血清中ピルシカイニド濃度0.5 µg/mL、クレアチニンクリアランス90 mL/min、K 4.0 mEq/L、血圧140/92 mmHg、心電図異常なし\n\nピルシカイニド、ジゴキシンの有効血中濃度域は、それぞれ0.2～0.9 µg/mL、0.5～1.5 ng/mL、本患者における消失半減期はそれぞれ5 時間、36 時間とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ジゴキシン追加にあたり、患者の消化器症状に注意する。"
+      },
+      {
+        "label_official": "2",
+        "text": "3 日後の診察時にジゴキシンの治療薬物モニタリング（TDM）を実施する。"
+      },
+      {
+        "label_official": "3",
+        "text": "スピロノラクトンが併用されているためジゴキシンの血中濃度上昇に注意を払う。"
+      },
+      {
+        "label_official": "4",
+        "text": "ピルシカイニドのTDM は月に1 回程度とする。"
+      },
+      {
+        "label_official": "5",
+        "text": "血清カリウム濃度の上昇に注意する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "実務について、適切でないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q331.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問331。実務。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q331.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "63 歳男性。体重58 キログラム。頻脈性不整脈を契機に発症したうっ血性心不全に対し、先月より開始した処方1 に処方2 が今回追加されることとなり、3 日後と8 日後の診察が予約された。処方2 開始当日朝の検査値等は以下のとおりであった。丸括弧開き、処方1、丸括弧閉じ、ピルシカイニド塩酸塩カプセル50 ミリグラム 1 回1 錠、丸括弧開き、1 日3 錠、丸括弧閉じ、1 日3 回 朝昼夕食後 30 日分、丸括弧開き、処方2、丸括弧閉じ、ジゴキシン錠0.25 ミリグラム 1 回1 錠、丸括弧開き、1 日1 錠、丸括弧閉じ、スピロノラクトン錠25 ミリグラム 1 回1 錠、丸括弧開き、1 日1 錠、丸括弧閉じ、1 日1 回 朝食後 30 日分。丸括弧開き、検査値及び所見、丸括弧閉じ、血清中ピルシカイニド濃度0.5、ミュー、グラム毎ミリリットル、クレアチニンクリアランス90 ミリリットル毎分、ケー 4.0 ミリ当量、スラッシュ、エル、血圧92分の140 mmHg、心電図異常なし。ピルシカイニド、ジゴキシンの有効血中濃度域は、それぞれ0.2、から、0.9、ミュー、グラム毎ミリリットル、0.5、から、1.5 ng、スラッシュ、mL、本患者における消失半減期はそれぞれ5 時間、36 時間とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q331.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "以下の記述のうち、適切でないのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q331.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ジゴキシン追加にあたり、患者の消化器症状に注意する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q331.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3 日後の診察時にジゴキシンの治療薬物モニタリング、ティー ディー エム、を実施する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q331.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。スピロノラクトンが併用されているためジゴキシンの血中濃度上昇に注意を払う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q331.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ピルシカイニドのティー ディー エム は月に1 回程度とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q331.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。血清カリウム濃度の上昇に注意する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q331.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "実務について、適切でないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q331.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、3 日後の診察時にジゴキシンの治療薬物モニタリング、ティー ディー エム、を実施するです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q331.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、3 日後の診察時にジゴキシンの治療薬物モニタリング、ティー ディー エム、を実施する。3日目は定常状態に達していない。設問の2回の診察日のうち、8日目が定常状態に近い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q331.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、ジゴキシン追加にあたり、患者の消化器症状に注意する。消化器症状はジゴキシンの有害反応を考える手掛かりになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q331.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、スピロノラクトンが併用されているためジゴキシンの血中濃度上昇に注意を払う。スピロノラクトン併用時はジゴキシンの血中濃度に注意します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q331.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、ピルシカイニドのティー ディー エム は月に1 回程度とする。設問では用量変更がなく既に1か月使用しているため、3日後のジゴキシン測定と区別します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q331.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、血清カリウム濃度の上昇に注意する。スピロノラクトンはカリウムを保持するため、血清カリウムを確認します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q331.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "設問の2回の診察日のうち、8日目が定常状態に近い。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ジゴキシン追加にあたり、患者の消化器症状に注意する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3 日後の診察時にジゴキシンの治療薬物モニタリング（TDM）を実施する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "スピロノラクトンが併用されているためジゴキシンの血中濃度上昇に注意を払う",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ピルシカイニドのTDM は月に1 回程度とする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "血清カリウム濃度の上昇に注意する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q331.c11",
+        "q331.c12",
+        "q331.c13"
+      ],
+      "kind": "compare",
+      "title": "実務",
+      "rows": [
+        [
+          "2番 3 日後の診察時にジゴキシンの治療薬物モニ",
+          "3日目は定常状態に達していない"
+        ],
+        [
+          "1番 ジゴキシン追加にあたり",
+          "消化器症状はジゴキシンの有害反応を考える手掛かりになる"
+        ],
+        [
+          "3番 スピロノラクトンが併用されているためジゴキ",
+          "スピロノラクトン併用時はジゴキシンの血中濃度に注意する"
+        ]
+      ],
+      "active": {
+        "q331.c11": 0,
+        "q331.c12": 1,
+        "q331.c13": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "mL/min",
+      "meaning": "単位",
+      "reading": "ミリリットル毎分"
+    },
+    {
+      "literal": "mEq",
+      "meaning": "単位",
+      "reading": "ミリ当量"
+    },
+    {
+      "literal": "g/mL",
+      "meaning": "単位",
+      "reading": "グラム毎ミリリットル"
+    },
+    {
+      "literal": "140/92",
+      "meaning": "分数",
+      "reading": "92分の140"
+    },
+    {
+      "literal": "μ",
+      "meaning": "演算・表記の記号",
+      "reading": "ミュー"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "~",
+      "meaning": "演算・表記の記号",
+      "reading": "から"
+    }
+  ]
+}

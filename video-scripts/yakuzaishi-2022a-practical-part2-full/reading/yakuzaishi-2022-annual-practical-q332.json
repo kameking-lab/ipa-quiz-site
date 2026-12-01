@@ -1,0 +1,311 @@
+{
+  "question_id": "yakuzaishi-2022-annual-practical-q332",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915531.pdf#page=50",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "外来化学療法室の担当薬剤師が2 コース目の治療開始前に患者と面談し、1 コース目終了後の有害反応として、確認すべき症状はどれか。2つ選べ。",
+    "conditions": [
+      "43 歳女性。入院精査の結果、右乳がんのため、術前化学療法としてAC 療法が開始となった。\n\n（AC 療法）\nドキソルビシン塩酸塩シクロホスファミド注射液3 週間に1 回点滴投与\n\n（支持療法）\n以下の3 剤を抗がん薬投与前に点滴静注ホスアプレピタント注射液デキサメタゾンリン酸エステルナトリウム注射液グラニセトロン塩酸塩注射液"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "口内炎"
+      },
+      {
+        "label_official": "2",
+        "text": "霧視"
+      },
+      {
+        "label_official": "3",
+        "text": "爪囲炎"
+      },
+      {
+        "label_official": "4",
+        "text": "嘔気"
+      },
+      {
+        "label_official": "5",
+        "text": "皮膚の乾燥"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "術前化学療法について、当てはまるものを2つ選んでください。",
+    "direction": "other",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q332.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問332。術前化学療法。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q332.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "43 歳女性。入院精査の結果、右乳がんのため、術前化学療法としてエー シー 療法が開始となった。エー シー 療法、ドキソルビシン塩酸塩シクロホスファミド注射液3 週間に1 回点滴投与。支持療法、以下の3 剤を抗がん薬投与前に点滴静注ホスアプレピタント注射液デキサメタゾンリン酸エステルナトリウム注射液グラニセトロン塩酸塩注射液。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q332.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "外来化学療法室の担当薬剤師が2 コース目の治療開始前に患者と面談し、1 コース目終了後の有害反応として、確認すべき症状はどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q332.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。口内炎。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q332.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。霧視。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q332.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。爪囲炎。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q332.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。嘔気。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q332.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。皮膚の乾燥。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q332.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "術前化学療法について、当てはまるものを2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q332.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、口内炎。4番、嘔気です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q332.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、口内炎。エー シー療法の次コース前には、口内炎と悪心の有無を確認して前回の有害反応を評価します。粘膜障害による口内炎は食事や水分摂取に影響し得る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q332.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、嘔気。悪心は予防的に制吐薬を投与していても生じ得る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q332.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、霧視。このレジメンでまず確認する代表的な症状には入らない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q332.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、爪囲炎。爪囲炎はこのエー シー療法で設問が優先する症状ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q332.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、皮膚の乾燥。皮膚乾燥より、粘膜障害と悪心の聞き取りを優先します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q332.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "粘膜障害による口内炎は食事や水分摂取に影響し得る。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "口内炎",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "霧視",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "爪囲炎",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "嘔気",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "皮膚の乾燥",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q332.c11",
+        "q332.c12"
+      ],
+      "kind": "table",
+      "title": "術前化学療法",
+      "rows": [
+        [
+          "1番",
+          "AC療法の次コース前には、口内炎と悪心の有無を確認して前回の有害反応を評価する"
+        ],
+        [
+          "4番",
+          "悪心は予防的に制吐薬を投与していても生じ得る"
+        ]
+      ]
+    }
+  ]
+}
