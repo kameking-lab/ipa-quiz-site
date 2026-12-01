@@ -153,7 +153,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。215の肢です。",
+      "say": "正解は5番。二酸化炭素にして約二百十五万トンです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "100万トンに1トン当たり24.2ギガジュールを掛けると2420万ギガジュールです。",
+      "say": "五番は約二百十五万トンです。石炭は百万トンで、一トンの発熱量は二十四点二ギガジュールです。掛け合わせると二千四百二十万ギガジュールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "これに炭素排出係数0.0242を掛けると炭素は58.564万トンです。",
+      "say": "一ギガジュール当たりの炭素は零点零二四二トンです。これを総発熱量に掛けると、炭素は五十八万五千六百四十トンです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "二酸化炭素に換算するため44を12で割った比を掛けると約214.7万トンになります。",
+      "say": "炭素の質量に、二酸化炭素と炭素の質量の比、十二分の四十四を掛けると、約二百十五万トンになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "熱量から炭素の質量を求め、分子量と原子量の比で二酸化炭素の質量に換算します。",
+      "say": "発熱量から炭素の量を出し、最後に酸素を含めた二酸化炭素の質量へ換算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -240,7 +240,7 @@
       "judgement_span": "215",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     }
   ],
   "symbols": [
@@ -263,6 +263,50 @@
       "literal": "(C)",
       "meaning": "穴埋めの欄",
       "reading": "空欄シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "石炭から出る二酸化炭素",
+      "rows": [
+        [
+          "総発熱量",
+          "1,000,000 × 24.2 → 24,200,000 GJ"
+        ],
+        [
+          "炭素",
+          "24,200,000 × 0.0242 → 585,640 t"
+        ],
+        [
+          "二酸化炭素",
+          "585,640 × 44 ÷ 12 → 約215万t"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "石炭",
+          "100万t"
+        ],
+        [
+          "発熱量",
+          "24.2 GJ/t"
+        ],
+        [
+          "炭素排出係数",
+          "0.0242 t-C/GJ"
+        ],
+        [
+          "分子量・原子量",
+          "44・12"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

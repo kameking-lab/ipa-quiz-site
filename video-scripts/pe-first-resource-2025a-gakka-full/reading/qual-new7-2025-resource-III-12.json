@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は3番。0.52の肢です。",
+      "say": "正解は3番。毎秒約零点五二立方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "集水面積10ヘクタールは10万平方メートル、降雨強度25ミリメートル毎時は0.025メートル毎時です。",
+      "say": "三番は毎秒約零点五二立方メートルです。面積は十ヘクタールで十万平方メートルです。雨の強さは毎時二十五ミリメートルで、毎時零点零二五メートルに直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "これらに流出係数0.75を掛けると1875立方メートル毎時で、3600で割ると約0.52立方メートル毎秒です。",
+      "say": "掛け合わせて毎時二千五百立方メートルです。流れ出る割合の零点七五を掛けて毎時千八百七十五立方メートルになり、三千六百で割って毎秒の値を出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "流出係数を掛けてから、毎時の流量を毎秒の流量に換算します。",
+      "say": "まず雨全体の体積を出し、流れ出る分だけを取り、最後に秒の単位へ直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "judgement_span": "0.52",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "④",
@@ -244,6 +244,45 @@
       "literal": "m³/s",
       "meaning": "原文の式・単位・略語の読み",
       "reading": "立方メートル毎秒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "calc",
+      "title": "採掘場から流れる水",
+      "rows": [
+        [
+          "雨の体積",
+          "100,000 × 0.025 → 毎時2,500 m³"
+        ],
+        [
+          "流出量",
+          "2,500 × 0.75 → 毎時1,875 m³"
+        ],
+        [
+          "秒へ換算",
+          "1,875 ÷ 3,600 → 約0.52 m³/s"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "集水面積",
+          "10 ha"
+        ],
+        [
+          "降雨強度",
+          "25 mm/h"
+        ],
+        [
+          "流出係数",
+          "0.75"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

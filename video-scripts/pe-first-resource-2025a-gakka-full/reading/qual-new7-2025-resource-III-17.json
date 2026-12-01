@@ -175,7 +175,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。分子が小文字のシーかける、かっこ小文字のエフひく小文字のティー。分母が小文字のエフかける、かっこ小文字のシーひく小文字のティーの肢です。",
+      "say": "正解は4番。分子は濃縮物の品位かける、供給と残渣の品位の差。分母は供給の品位かける、濃縮物と残渣の品位の差です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -187,7 +187,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "全量の式から残渣の量を、フィードの量から濃縮物の量を引いた値として、成分の式に代入します。",
+      "say": "四番は、濃縮物に集まった目的の成分を、供給した目的の成分で割る式です。全体量は、濃縮物の量と残った物の量に分かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "濃縮物の歩留まりは、フィードの品位ひく残渣の品位を、濃縮物の品位ひく残渣の品位で割った値です。",
+      "say": "目的の成分の量も、二つの流れに分かれます。この二つのつり合いを使うと、製品全体の歩留まりは、供給と残った物の品位の差を、濃縮物と残った物の品位の差で割った値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "この歩留まりに、フィードの品位に対する濃縮物の品位の比を掛けると、4番の式になります。",
+      "say": "品位とは中身に占める目的成分の割合です。歩留まりに、濃縮物の品位を供給の品位で割った比を掛けて、目的の成分の回収率にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。フィードの重量に対する濃縮物の重量の比です。成分の品位の比をさらに掛ける必要があります。",
+      "say": "一番は品位の差から製品の全体量の割合を求めています。目的の成分だけを数えるには品位の比を掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -228,7 +228,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。濃縮物とフィードの量比なので、濃縮物の歩留まりに当たります。",
+      "say": "二番の重量比は、入った全体と、得られた全体を比べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。濃縮物とフィードに含まれる着目成分以外の量を比べています。",
+      "say": "三番は、一から品位を引いた値を使うので、目的以外の成分を比べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -250,7 +250,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。着目成分の品位そのものの代わりに、1から品位を引いた値を使っているため、着目成分の回収率にはなりません。",
+      "say": "五番も、品位の代わりに一から引いた値を使い、目的の成分を直接数えていません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -261,7 +261,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "成分回収率は全体の歩留まりと品位の比を掛けて求めます。",
+      "say": "製品全体の歩留まりを出してから、製品と供給の中の目的成分の濃さを比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -299,7 +299,7 @@
       "judgement_span": "c(f−t)/[f(c−t)]",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -383,5 +383,52 @@
       "kind": "formula",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "目的成分の回収率",
+      "rows": [
+        [
+          "量のつり合い",
+          "F ＝ C ＋ T"
+        ],
+        [
+          "成分のつり合い",
+          "Ff ＝ Cc ＋ Tt"
+        ],
+        [
+          "重量の歩留まり",
+          "C/F ＝ (f−t)/(c−t)"
+        ],
+        [
+          "回収率",
+          "(C/F) × (c/f)"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "供給量・品位",
+          "F・f"
+        ],
+        [
+          "濃縮物量・品位",
+          "C・c"
+        ],
+        [
+          "残渣量・品位",
+          "T・t"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-resource-2025/445f446e600c6c16aa2a.png"
   ]
 }

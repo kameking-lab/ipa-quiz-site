@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。機械や生産システムに関して、故障やトラブルの発生頻度を下げ信頼性を向上させることで安全性の確保を図ることをフェールセーフというの肢です。",
+      "say": "正解は5番。故障を減らして信頼性を上げることを、フェールセーフとした五番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "誤りは故障を減らすことをフェールセーフと呼ぶ点。",
+      "say": "五番は、故障が起こらないようにすることを、フェールセーフと呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "フェールセーフは故障しても安全側へ移行する設計。",
+      "say": "フェールセーフは、故障が起きた後も、安全な状態になるようにする設計です。たとえば、安全を確認できなければ機械を止めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "故障しにくさ、信頼性、とは区別する。",
+      "say": "故障の起こりにくさは信頼性で考え、起きた後の動きと区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。保護機能が必要時に働くように維持する活動であり、安全管理に含まれる。",
+      "say": "一番は、安全装置が必要なときに動くよう、日頃から点検などで機能を保つ説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。安全条件の成立を運転許可条件とする相互拘束の説明として適切。",
+      "say": "二番は、安全条件を満たしたときだけ動く仕組みです。機械の扉が閉じるまで動かない例があります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。意図しない再始動を防ぐため、電源復帰だけでは動かないようにする。",
+      "say": "三番は、停電から電気が戻っただけで意図せず動き出すのを防ぎます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -201,7 +201,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "4番。安全が確認できない場合に自動運転を止める構成は、作業者の判断への依存を減らす。",
+      "say": "四番は、安全を確かめられないとき、自動運転を止める説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "故障しにくい設計と、故障したとき安全になる設計は別の概念。",
+      "say": "故障を起こりにくくすることと、故障が起きたときに安全側へ動くことは、別の対策です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -258,7 +258,32 @@
       "judgement_span": "機械や生産システムに関して、故障やトラブルの発生頻度を下げ信頼性を向上させることで安全性の確保を図ることをフェールセーフという。",
       "error_span": "機械や生産システムに関して、故障やトラブルの発生頻度を下げ信頼性を向上させることで安全性の確保を図ることをフェールセーフという。",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "compare",
+      "title": "安全設計で見る時点",
+      "rows": [
+        [
+          "信頼性",
+          "故障が起こりにくい"
+        ],
+        [
+          "フェールセーフ",
+          "故障時に安全な状態へ"
+        ],
+        [
+          "再始動防止",
+          "電源復帰だけでは動かさない"
+        ]
+      ]
     }
   ]
 }

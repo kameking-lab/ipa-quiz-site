@@ -202,7 +202,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[⑤]",
-      "say": "正解は5番。233かける10の6乗 立方メートルの肢です。",
+      "say": "正解は5番。はじめのガスは、約二億三千三百万立方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -215,7 +215,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "初期の貯留層圧力28.0をガスの圧縮係数0.80で割ると35です。",
+      "say": "五番は約二億三千三百万立方メートルです。最初の圧力二十八を、ガスの圧縮の係数、零点八で割ると三十五です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -225,7 +225,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "累計生産量2000万立方メートルのときは、圧力24.0を圧縮係数0.75で割ると32です。",
+      "say": "二千万立方メートルを取り出した後は、圧力二十四を係数の零点七五で割るので三十二です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -235,7 +235,7 @@
       "id": "reason-correct-3",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "圧力と圧縮係数の比の相対的な減り方は35分の3なので、2000万を35分の3で割ると、約2億3300万立方メートルです。",
+      "say": "補正した圧力が減った分は、三十五に対して三です。二千万がもとの量の三十五分の三なら、二千万をその割合で割って、もとの量を求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -245,7 +245,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[⑤]",
-      "say": "物質収支式では、圧縮係数で補正した圧力の比から累計生産量の割合を求めます。",
+      "say": "圧力をガスの圧縮係数で割って比較し、取り出した割合から、はじめの量を逆算します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -291,7 +291,7 @@
       "judgement_span": "233×10⁶ m³",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     }
   ],
   "symbols": [
@@ -352,5 +352,52 @@
       "kind": "formula",
       "audio_mode": "full"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2",
+        "reason-correct-3"
+      ],
+      "kind": "calc",
+      "title": "ガスのはじめの量を逆算",
+      "rows": [
+        [
+          "生産前",
+          "28.0 ÷ 0.80 → 35"
+        ],
+        [
+          "生産後",
+          "24.0 ÷ 0.75 → 32"
+        ],
+        [
+          "取り出した割合",
+          "(35 − 32) ÷ 35"
+        ],
+        [
+          "はじめの量",
+          "2,000万 ÷ (3/35) → 約2億3,300万 m³"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "最初の圧力・係数",
+          "28.0・0.80"
+        ],
+        [
+          "生産後の圧力・係数",
+          "24.0・0.75"
+        ],
+        [
+          "累計生産",
+          "2,000万 m³"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/exam-library/pe-first-resource-2025/a23c7bdb47c97bea1bb4.png"
   ]
 }
