@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。ひとよりで素線の一割以上が切れていたら使えません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -91,7 +91,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "クレーン等安全規則第二百十五条では、ワイヤロープ一よりの素線のうち、フィラ線を除いて十パーセント以上が切断しているものの玉掛けへの使用を禁止しています。",
+      "say": "ひとよりの素線が十パーセント以上切れているロープは玉掛けに使えない、という記述でした。素線はロープを作る一本一本の細い線です。クレーン等安全規則は、ロープ全体の平均ではなく、ひとよりの区間で判断します。詰め物のフィラ線を除き、十パーセントちょうども使用禁止です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -101,7 +101,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "断線率は、ワイヤロープのひとよりに含まれる素線数を基準に判定します。",
+      "say": "玉掛け用のロープは、ひとよりの区間に何本の素線切れがあるかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -112,7 +112,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "労働安全衛生法関係法令によると、ワイヤロープひとよりの間において、素線の数の10 %以上の素線が切断しているものは、クレーンの玉掛け作業に使用してはならない。",
+      "judgement_span": "10 %以上の素線が切断",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
@@ -122,7 +122,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "労働安全衛生法関係法令によると、ワイヤロープひとよりの間において、素線の数の10 %以上の素線が切断しているものは、クレーンの玉掛け作業に使用してはならない。",
+      "judgement_span": "10 %以上の素線が切断",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -151,6 +151,27 @@
       "literal": "誤り（×）",
       "meaning": "真偽法の解答記号",
       "reading": "ばつ、誤り。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "素線切れと玉掛け用ロープ",
+      "rows": [
+        [
+          "判定の区間",
+          "ロープのひとより"
+        ],
+        [
+          "数えない線",
+          "フィラ線"
+        ],
+        [
+          "使用禁止",
+          "10%以上の素線切れ"
+        ]
+      ]
     }
   ]
 }
