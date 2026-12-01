@@ -1,0 +1,317 @@
+{
+  "question_id": "kaijo-hoan-gakko-2023-annual-gakka-butsuri-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010553.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000010553.pdf"
+  },
+  "original": {
+    "prompt": "船Aは東向きに10 m/sの速さで進み、船Bは北向きに10 m/sの速さで進んでいる。Aから見たBが進む向きと速さとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "北東向きに10 m/s"
+      },
+      {
+        "label_official": "2",
+        "text": "北東向きに14 m/s"
+      },
+      {
+        "label_official": "3",
+        "text": "南東向きに14 m/s"
+      },
+      {
+        "label_official": "4",
+        "text": "北西向きに10 m/s"
+      },
+      {
+        "label_official": "5",
+        "text": "北西向きに14 m/s"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "Aから見たBが進む向きと速さとして最も妥当なのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。相対速度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "船エーは東向きに10メートルを割る、エスの速さで進み、船ビーは北向きに10メートルを割る、エスの速さで進んでいる。エーから見たビーが進む向きと速さとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。北東向きに10メートルを割る、エス。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。北東向きに14メートルを割る、エス。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。南東向きに14メートルを割る、エス。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。北西向きに10メートルを割る、エス。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。北西向きに14メートルを割る、エス。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーから見たビーが進む向きと速さとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番、北西向きに14メートルを割る、エスです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、北西向きに14メートルを割る、エス、という内容でした。条件を整理します。船エーは東向き10メートルを割る、エス。船ビーは北向き10メートルを割る、エス。エーから見た方向の成分は、西向き10メートルを割る、エス、北向き10メートルを割る、エス。合成した速さは、10ルート2およそ14メートルを割る、エス。進む向きは、北西。エーを基準にすると、ビーは西向きと北向きにそれぞれ10メートルを割る、エスの成分を持つ。したがって、北西向きで速さは10ルート2およそ等しい14メートルを割る、エスとなる。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、北東向きに10メートルを割る、エス、という内容でした。ビーの北向きの速度からエーの東向きの速度を引くため、東西成分は西向きになる。速さには南北成分と東西成分の両方が効く。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、北東向きに14メートルを割る、エス、という内容でした。14メートルを割る、エスは二つの速度成分から求められるが、ビーの速度からエーの東向き速度を引くので合成の向きは西に傾く。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、南東向きに14メートルを割る、エス、という内容でした。南東向きになるのはエーの速度からビーの速度を引いた場合で、ビーから見たエーの相対速度です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、北西向きに10メートルを割る、エス、という内容でした。北西向きは正しいが、北と西の各成分が10メートルを割る、エスなので、速さを一方の成分の大きさ10メートルを割る、エスだけでは表せない。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[5]",
+      "say": "したがって、北西向きで速さは10ルート2およそ等しい14メートルを割る、エスとなる。",
+      "transform_codes": [
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "北西向きに14 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "北東向きに10 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "北東向きに14 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "南東向きに14 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "北西向きに10 m/s",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "s",
+      "meaning": "英字ラベル",
+      "reading": "エス"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字ラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "≈",
+      "meaning": "式または設問内の記号",
+      "reading": "およそ"
+    },
+    {
+      "literal": "√",
+      "meaning": "式または設問内の記号",
+      "reading": "ルート"
+    },
+    {
+      "literal": "≒",
+      "meaning": "演算・対応を示す記号",
+      "reading": "およそ等しい"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-5",
+      "kind": "calc",
+      "title": "相対速度",
+      "rows": [
+        [
+          "Aから見た方向の成分",
+          "西向き10 m/s、北向き10 m/s"
+        ],
+        [
+          "合成した速さ",
+          "10√2 ≈ 14 m/s"
+        ],
+        [
+          "進む向き",
+          "北西"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "船A",
+          "東向き10 m/s"
+        ],
+        [
+          "船B",
+          "北向き10 m/s"
+        ]
+      ]
+    }
+  ]
+}
