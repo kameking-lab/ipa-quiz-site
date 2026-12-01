@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー。静脈還流量の減少です。",
+      "say": "正解はビー。心臓へ戻る静脈血が減ります。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "水平位から急に起立すると下肢に血液が貯留し静脈還流量が減る。心拍出量と脳血流が一過性に下がり立ちくらみを起こす。",
+      "say": "寝ていた状態から立つと、重力で下半身に血液がたまります。心臓へ戻る血液が減り、脳への血流も一時的に減って立ちくらみが起きます。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。筋収縮力の急な低下が通常の起立性立ちくらみの主因ではない。",
+      "say": "エーの筋肉の収縮力の低下より、立った瞬間の血液の分布の変化が原因です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。体位変化で体液浸透圧が急低下するわけではない。",
+      "say": "シーの浸透圧は、水とそこに溶けた物の割合に関係します。立った瞬間に急低下する値ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。酸素飽和度が急に低下することは主因ではない。",
+      "say": "ディーは血液中の酸素の割合の低下です。ここでは脳へ行く血の量が一時的に減ります。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。内リンパ液の異常は回転性めまいなどで考える。",
+      "say": "イーの内リンパ液の異常では、耳の奥の平衡感覚が乱れ、回るようなめまいを考えます。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "心拍出量と脳血流が一過性に下がり立ちくらみを起こす。",
+      "say": "急に立つと脚に血液がたまり、脳に流れる血液が一時的に減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "筋収縮力の低下",
-      "error_span": "筋収縮力の低下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "体液の浸透圧の低下",
-      "error_span": "体液の浸透圧の低下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "動脈血酸素飽和度の低下",
-      "error_span": "動脈血酸素飽和度の低下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -222,9 +222,36 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "前庭器官の内リンパ液の増加",
-      "error_span": "前庭器官の内リンパ液の増加",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "起立時の立ちくらみ",
+      "rows": [
+        [
+          "立ち上がる",
+          "脚に血液が集まる"
+        ],
+        [
+          "静脈還流",
+          "心臓に戻る血液が減る"
+        ],
+        [
+          "脳",
+          "血流が一時的に減る"
+        ]
+      ]
     }
   ]
 }

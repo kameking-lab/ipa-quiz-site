@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、イー。結核。流行性耳下腺炎です。",
+      "say": "正解はエーとイー。結核と流行性耳下腺炎です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "結核のビーシージーと流行性耳下腺炎ワクチンは生ワクチンで、弱毒化した病原体を用いる。",
+      "say": "生ワクチンは、病気を起こす力を弱めたものを使います。エーの結核のビーシージーと、イーの流行性耳下腺炎のワクチンが当てはまります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。狂犬病ワクチンは不活化ワクチンである。",
+      "say": "ビーの狂犬病では、増える能力を失わせた不活化ワクチンを使います。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。破傷風にはトキソイドを用いる。",
+      "say": "シーの破傷風は、無毒化した毒素を使うトキソイドです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。日本脳炎ワクチンは不活化ワクチンである。",
+      "say": "ディーの日本脳炎では、不活化ワクチンを使います。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "結核のビーシージーと流行性耳下腺炎ワクチンは生ワクチンで、弱毒化した病原体を用いる。",
+      "say": "ワクチンの種類は、何を使って免疫に病気の目印を覚えさせるかで分かれます。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -201,7 +201,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "狂犬病",
-      "error_span": "狂犬病",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -209,7 +209,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "破傷風",
-      "error_span": "破傷風",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "日本脳炎",
-      "error_span": "日本脳炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -235,6 +235,32 @@
       "literal": "BCG",
       "meaning": "英字の読み",
       "reading": "ビーシージー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "ワクチンの種類",
+      "rows": [
+        [
+          "生",
+          "結核・流行性耳下腺炎"
+        ],
+        [
+          "不活化",
+          "狂犬病・日本脳炎"
+        ],
+        [
+          "トキソイド",
+          "破傷風"
+        ]
+      ]
     }
   ]
 }

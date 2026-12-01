@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー。圧迫法です。",
+      "say": "正解はエー。出血部を押さえる圧迫法です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "圧迫止血は出血部位を押さえて一時的に血流を止め、確実な止血処置までの時間を確保する方法である。結紮、焼灼、縫合などは血管や組織を処理する永久的止血法に分類される。",
+      "say": "圧迫法は、出血している場所に圧をかけて血を止めます。押さえ続けている間の対応なので、一時的止血法に入ります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。結紮は血管を糸などで縛る確実な止血法である。",
+      "say": "ビーの結紮では出血している血管を糸などで縛ります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。焼灼は熱で血管、組織を凝固させる止血法である。",
+      "say": "シーの焼灼では熱で組織を凝固させ、出血を止めます。",
       "transform_codes": [
         "label",
         "format"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。捻転は小血管をねじって閉塞させる処置である。",
+      "say": "ディーの捻転では、小さな血管をねじって閉じます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。縫合は創部や出血点を閉鎖して止血する処置である。",
+      "say": "イーの縫合では、傷や出血している場所を縫って閉じます。",
       "transform_codes": [
         "label"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "結紮、焼灼、縫合などは血管や組織を処理する永久的止血法に分類される。",
+      "say": "圧迫は、出血点を押さえて流れを抑え、次の処置までの時間を確保します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -202,7 +202,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "結紮法",
-      "error_span": "結紮法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -210,7 +210,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "焼灼法",
-      "error_span": "焼灼法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -218,7 +218,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "捻転法",
-      "error_span": "捻転法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -226,9 +226,36 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "縫合法",
-      "error_span": "縫合法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "止血法の違い",
+      "rows": [
+        [
+          "一時的",
+          "圧迫"
+        ],
+        [
+          "血管を閉じる",
+          "結紮・捻転"
+        ],
+        [
+          "組織を処理する",
+          "焼灼・縫合"
+        ]
+      ]
     }
   ]
 }

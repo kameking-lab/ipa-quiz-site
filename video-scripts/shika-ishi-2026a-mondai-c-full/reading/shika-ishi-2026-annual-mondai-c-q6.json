@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。上気道閉塞の防止です。",
+      "say": "正解はディー。空気の通り道が塞がるのを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "回復体位は呼吸のある意識障害者を横向きにして気道を保つ体位であり、舌根沈下や分泌物による上気道閉塞を防ぐ。呼吸、意識を回復させる治療そのものではない。",
+      "say": "回復体位では体を横向きにします。舌がのどの奥に落ち込んだり、口の中の液体が気道へ流れたりしにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。体位のみで血圧を回復させることが主目的ではない。",
+      "say": "エーの血圧の回復を目的にとる体位ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。自発呼吸がない場合は心肺蘇生の対象であり、回復体位で呼吸を再開させるわけではない。",
+      "say": "ビーの自発呼吸の再開ではありません。正常な呼吸がなければ心肺蘇生を行います。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。回復体位は意識を回復させるためのものではない。",
+      "say": "シーの意識を取り戻す処置とは役割が異なり、気道が塞がるのを防ぎます。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。逆流、嘔吐物の誤嚥リスク軽減には役立つが、胃内容物の逆流自体を防ぐわけではない。",
+      "say": "イーの胃からの逆流自体は止めません。吐いた物が口から外へ出やすくなります。",
       "transform_codes": [
         "label",
         "format"
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "呼吸、意識を回復させる治療そのものではない。",
+      "say": "自分で呼吸している意識のない人では、横向きにして気道を保ちます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -194,7 +194,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "血圧の回復",
-      "error_span": "血圧の回復",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -202,7 +202,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "自発呼吸の再開",
-      "error_span": "自発呼吸の再開",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -210,7 +210,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "意識レベルの回復",
-      "error_span": "意識レベルの回復",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -225,10 +225,37 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "胃内容物の逆流防止",
-      "error_span": "胃内容物の逆流防止",
+      "judgement_span": "逆流防止",
+      "error_span": "逆流防止",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "回復体位で空気の通り道を守る",
+      "rows": [
+        [
+          "対象",
+          "意識がなく正常な呼吸がある"
+        ],
+        [
+          "横向き",
+          "舌の落ち込みを抑える"
+        ],
+        [
+          "排出",
+          "口の中の液が外へ出やすい"
+        ]
+      ]
     }
   ]
 }

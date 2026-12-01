@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、シー。特別支援学校、学校教育法。介護老人福祉施設、介護保険法です。",
+      "say": "正解はビーとシー。特別支援学校は学校教育法、介護老人福祉施設は介護保険法です。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "特別支援学校は学校教育法の学校であり、介護老人福祉施設は介護保険法に基づく介護保険施設である。施設名と設置、運営の根拠法を対応させる。",
+      "say": "ビーの特別支援学校は、学校の種類の一つです。シーの介護老人福祉施設は、介護保険が適用される施設の一つです。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。周産期母子医療センターは医療提供体制、事業に関する制度で、児童福祉法を直接の根拠とする組み合わせではない。",
+      "say": "イーの周産期母子医療センターは、妊娠や出産前後の医療体制に関わる制度です。",
       "transform_codes": [
         "label",
         "format"
@@ -165,7 +165,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。保育所の根拠は児童福祉法で、母子保健法ではない。",
+      "say": "エーの保育所は、子どもを預かる施設として児童福祉法に規定されます。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。口腔保健支援センターは歯科口腔保健の推進に関する法律に基づく。",
+      "say": "ディーの口腔保健支援センターは、歯科口腔保健の推進に関する法律に基づきます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "施設名と設置、運営の根拠法を対応させる。",
+      "say": "施設が学校、介護、児童福祉のどの制度に属するかを考えます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -197,8 +197,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "保育所 ― 母子保健法",
-      "error_span": "保育所 ― 母子保健法",
+      "judgement_span": "母子保健法",
+      "error_span": "母子保健法",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -221,18 +221,48 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "口腔保健支援センター ― 地域保健法",
-      "error_span": "口腔保健支援センター ― 地域保健法",
+      "judgement_span": "地域保健法",
+      "error_span": "地域保健法",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "周産期母子医療センター ― 児童福祉法",
-      "error_span": "周産期母子医療センター ― 児童福祉法",
+      "judgement_span": "児童福祉法",
+      "error_span": "児童福祉法",
       "reason_mode": "detailed",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "施設と根拠法",
+      "rows": [
+        [
+          "特別支援学校",
+          "学校教育法"
+        ],
+        [
+          "介護老人福祉施設",
+          "介護保険法"
+        ],
+        [
+          "保育所",
+          "児童福祉法"
+        ],
+        [
+          "口腔保健支援センター",
+          "歯科口腔保健の推進に関する法律"
+        ]
+      ]
     }
   ]
 }

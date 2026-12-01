@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。テンションリッジです。",
+      "say": "正解はイー。口呼吸でテンションリッジが見られます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "慢性的な口呼吸では歯肉が乾燥し、前歯部の口唇側歯肉にテンションリッジと呼ぶ肥厚性の隆起を生じ得る。",
+      "say": "空気が口を通り続けると、前歯の唇に面した歯ぐきが乾燥して刺激を受けます。そこにできる帯状の盛り上がりがテンションリッジです。",
       "transform_codes": [],
       "choice_label": "e"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。舌の圧痕は舌が歯列に押し付けられる状態や舌の腫大などで見られる。",
+      "say": "エーの舌の圧痕は、舌が歯に押し付けられて側面に歯の跡が残ったものです。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。歯肉クレフトは辺縁歯肉の裂溝状陥凹で、口呼吸特有の所見ではない。",
+      "say": "ビーの歯肉クレフトは、歯ぐきの縁に細い切れ込みがある状態です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。フェストゥーンは辺縁歯肉のロール状肥厚で、テンションリッジとは区別する。",
+      "say": "シーのフェストゥーンは、歯ぐきの縁そのものがロール状に厚くなった所見です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。アブフラクションは咬合力による歯頸部の楔状欠損を指す。",
+      "say": "ディーのアブフラクションは、かむ力などに関連して歯の根元に生じるくさび形の欠けです。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "慢性的な口呼吸では歯肉が乾燥し、前歯部の口唇側歯肉にテンションリッジと呼ぶ肥厚性の隆起を生じ得る。",
+      "say": "口を開けて呼吸する習慣が続くと、前歯近くの歯ぐきが乾いて盛り上がることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "舌の圧痕",
-      "error_span": "舌の圧痕",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "歯肉クレフト",
-      "error_span": "歯肉クレフト",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -206,7 +206,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "フェストゥーン",
-      "error_span": "フェストゥーン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -214,7 +214,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "アブフラクション",
-      "error_span": "アブフラクション",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -225,6 +225,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "歯肉と歯の所見",
+      "rows": [
+        [
+          "テンションリッジ",
+          "口呼吸で歯肉に帯状の隆起"
+        ],
+        [
+          "歯肉クレフト",
+          "歯肉の切れ込み"
+        ],
+        [
+          "アブフラクション",
+          "歯の根元の欠け"
+        ]
+      ]
     }
   ]
 }

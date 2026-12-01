@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー、と、イー。下顎正中の左側偏位。左側歯列の交叉咬合です。",
+      "say": "正解はディーとイー。下あごの中心が左へずれ、左側で交叉咬合が起こります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "左関節突起が骨折、脱臼して患側下顎枝の高さが短縮すると、閉口時に下顎正中は左へ偏り、左側歯列の交叉咬合が生じ得る。咬合異常の向きから患側を判断する。",
+      "say": "左の骨片が関節から外れると、左の下顎枝が短くなります。ディーのように下あごの中心が左へ寄り、イーのように左の歯列で上下の横の位置が逆にかみ合います。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。骨片呼吸は胸郭損傷でみられる奇異性運動を指し、関節突起骨折の所見ではない。",
+      "say": "エーの骨片呼吸は、ここで問う片側の関節突起骨折の咬合の所見ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。前歯部開咬は両側関節突起骨折で典型的で、片側骨折の代表所見ではない。",
+      "say": "ビーの前歯部開咬は、前歯が上下で触れない状態です。両側の関節突起骨折で典型的です。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。下顎枝短縮に伴う早期接触は患側の左側に生じやすく、右側ではない。",
+      "say": "シーは右の奥歯が先に当たるとしています。片側で高さが短くなると、折れた左の奥歯が先に当たりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "咬合異常の向きから患側を判断する。",
+      "say": "片側の関節突起が折れると、下あごは高さが短くなった側へずれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "骨片呼吸",
-      "error_span": "骨片呼吸",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -199,15 +199,15 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "前歯部開咬",
-      "error_span": "前歯部開咬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "右側臼歯部早期接触",
-      "error_span": "右側臼歯部早期接触",
+      "judgement_span": "右側",
+      "error_span": "右側",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -226,6 +226,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "左の関節突起が骨折すると",
+      "rows": [
+        [
+          "左下顎枝",
+          "高さが短くなる"
+        ],
+        [
+          "下顎の正中",
+          "左へずれる"
+        ],
+        [
+          "左の歯列",
+          "交叉咬合"
+        ]
+      ]
     }
   ]
 }

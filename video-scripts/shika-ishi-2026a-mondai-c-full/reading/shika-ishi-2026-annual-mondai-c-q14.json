@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。歯科医師法です。",
+      "say": "正解はディー。歯科医師法が免許の取消しを定めています。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "歯科医師免許の取消しと業務停止を含む歯科医師の身分、免許制度は歯科医師法に規定される。",
+      "say": "歯科医師法は、歯科医師になるための資格や免許について決めています。免許の取消しや業務停止も、この法律に規定されています。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。刑法は犯罪と刑罰の一般法であり、歯科医師免許取消しの直接の根拠法ではない。",
+      "say": "エーの刑法は、犯罪に当たる行為や刑罰について定めています。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。医療法は医療提供施設や医療提供体制などを規定する。",
+      "say": "ビーの医療法は、病院や診療所など、医療を届ける仕組みを定めています。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。健康保険法は保険給付、被保険者などを規定する。",
+      "say": "シーの健康保険法は、保険を受ける人や医療費の給付などを定めています。",
       "transform_codes": [
         "label",
         "format"
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。地域保健法は保健所等を含む地域保健体制を規定する。",
+      "say": "イーの地域保健法は、保健所など地域の保健活動の仕組みを定めています。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "歯科医師免許の取消しと業務停止を含む歯科医師の身分、免許制度は歯科医師法に規定される。",
+      "say": "免許の交付や取消しを調べるときは、歯科医師の資格を定める法律を見ます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -195,7 +195,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "刑　法",
-      "error_span": "刑　法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -203,7 +203,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "医療法",
-      "error_span": "医療法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -211,7 +211,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "健康保険法",
-      "error_span": "健康保険法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,9 +227,40 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "地域保健法",
-      "error_span": "地域保健法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "法律が扱う範囲",
+      "rows": [
+        [
+          "歯科医師法",
+          "歯科医師免許と処分"
+        ],
+        [
+          "医療法",
+          "医療提供の体制"
+        ],
+        [
+          "健康保険法",
+          "保険の給付"
+        ],
+        [
+          "地域保健法",
+          "保健所など"
+        ]
+      ]
     }
   ]
 }

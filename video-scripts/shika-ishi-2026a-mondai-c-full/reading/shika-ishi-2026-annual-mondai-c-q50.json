@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー、と、イー。気管支炎、亜硫酸ガス。悪性胸膜中皮腫、アスベストです。",
+      "say": "正解はシーとイー。亜硫酸ガスで気管支炎、アスベストで悪性胸膜中皮腫が起こり得ます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "亜硫酸ガスは気道粘膜を刺激して気管支炎を起こし得る。アスベスト曝露は長い潜伏期間を経て悪性胸膜中皮腫の原因となる。",
+      "say": "シーの亜硫酸ガスは、息をする通り道の粘膜を刺激します。イーのアスベストの繊維を吸い込むと、長い年月を経て肺を包む膜にがんができることがあります。",
       "transform_codes": [],
       "choice_label": [
         "c",
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。カドミウムの代表的健康影響は腎障害、骨軟化症である。",
+      "say": "エーはカドミウムを胃潰瘍と結び付けています。代表的な影響は腎臓や、骨が軟らかくなることです。",
       "transform_codes": [
         "label",
         "format"
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。運動失調はメチル水銀曝露で知られ、窒素酸化物の代表所見ではない。",
+      "say": "ビーの運動失調は、手足の動きなどを調整しにくい状態です。窒素酸化物より、メチル水銀の代表的な影響です。",
       "transform_codes": [
         "label"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。メチル水銀は中枢神経障害を起こす。骨軟化症はカドミウムで問題となる。",
+      "say": "ディーの骨軟化症はカドミウムで問題になります。メチル水銀は神経を傷つけます。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "アスベスト曝露は長い潜伏期間を経て悪性胸膜中皮腫の原因となる。",
+      "say": "汚染物質が主に傷つける場所と、長く経ってから出る病気を結び付けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,16 +194,16 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "胃潰瘍 ― カドミウム",
-      "error_span": "胃潰瘍 ― カドミウム",
+      "judgement_span": "胃潰瘍",
+      "error_span": "胃潰瘍",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "運動失調 ― 窒素酸化物",
-      "error_span": "運動失調 ― 窒素酸化物",
+      "judgement_span": "運動失調",
+      "error_span": "運動失調",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -218,8 +218,8 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "骨軟化症 ― メチル水銀",
-      "error_span": "骨軟化症 ― メチル水銀",
+      "judgement_span": "骨軟化症",
+      "error_span": "骨軟化症",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -230,6 +230,36 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "環境汚染物質と健康への影響",
+      "rows": [
+        [
+          "亜硫酸ガス",
+          "気管支炎"
+        ],
+        [
+          "アスベスト",
+          "悪性胸膜中皮腫"
+        ],
+        [
+          "カドミウム",
+          "腎障害・骨軟化症"
+        ],
+        [
+          "メチル水銀",
+          "神経の障害"
+        ]
+      ]
     }
   ]
 }

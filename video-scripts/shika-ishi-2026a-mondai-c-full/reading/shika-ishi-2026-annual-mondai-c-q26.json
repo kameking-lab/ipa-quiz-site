@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はビー、と、イー。エックス線の照射範囲を絞って撮影します。エックス線画像から得られる情報で正確な診断が出来ます。",
+      "say": "正解はビーとイー。照射する範囲を絞ることと、診断に役立つことを伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "被曝を懸念する患者には照射野の限定など具体的な防護策と、診断上の利益を説明する。被曝ゼロや撮影しなければ治療不能という断定は避ける。",
+      "say": "ビーでは、必要な場所だけにエックス線を当てると説明します。イーでは、目で見えない歯の内部や根の周りの情報を得られると説明します。",
       "transform_codes": [],
       "choice_label": [
         "b",
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。画像なしでは一切治療できないと断定せず、必要性と代替、延期の可否を症例ごとに説明する。",
+      "say": "エーの画像がないと治療できないという断定では、必要性や代わりの方法を患者が判断できません。",
       "transform_codes": [
         "label",
         "format"
@@ -164,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。防護エプロンを用いても照射部位の被曝はゼロにならない。",
+      "say": "シーは防護エプロンで被ばくがなくなるとしています。エックス線が当たる場所は被ばくします。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。理由なく線量を通常より下げると診断に必要な画質を損ない再撮影につながる。",
+      "say": "ディーの通常より線量を減らす約束は、画質が落ちて再撮影になる場合があります。診断に必要な量を使います。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "被曝ゼロや撮影しなければ治療不能という断定は避ける。",
+      "say": "撮影が心配な患者には、被ばくを抑える工夫と、画像から得られる診断上の利益を説明します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,8 +195,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「エックス線画像がないと治療は行えません」",
-      "error_span": "「エックス線画像がないと治療は行えません」",
+      "judgement_span": "治療は行えません",
+      "error_span": "治療は行えません",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -211,8 +211,8 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「防護エプロンをするので被曝はありません」",
-      "error_span": "「防護エプロンをするので被曝はありません」",
+      "judgement_span": "被曝はありません",
+      "error_span": "被曝はありません",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -220,7 +220,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "「通常よりエックス線の量を少なくして撮影します」",
-      "error_span": "「通常よりエックス線の量を少なくして撮影します」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -231,6 +231,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "X線撮影の説明",
+      "rows": [
+        [
+          "被ばく対策",
+          "照射範囲を絞る"
+        ],
+        [
+          "診断の利益",
+          "目で見えない情報を得る"
+        ]
+      ]
     }
   ]
 }

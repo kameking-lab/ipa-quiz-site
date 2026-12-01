@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、ビー。触診。温度診です。",
+      "say": "正解はエーとビー。触診と温度診で痛みを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "象牙質知覚過敏は露出象牙質への触刺激や冷刺激で短く鋭い痛みを生じる。触診と温度診が症状の再現に有効で、齲蝕、歯髄炎などは別途除外する。",
+      "say": "エーで露出した象牙質に軽く触れ、ビーで冷たい刺激を加えます。短く鋭く痛み、刺激を取ると治まる反応が手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。透照診は亀裂や歯冠部透過像の評価に用い、知覚過敏の痛みの再現には直接結び付かない。",
+      "say": "シーの透照診は、光を歯に通してひびなどを見つけます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。レーザー蛍光強度測定は主に齲蝕診断に使う。",
+      "say": "ディーのレーザー蛍光測定は、主に虫歯の手がかりを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。オーシーティーは歯の微細構造、亀裂等の観察には使えるが、知覚過敏の症状評価の第一選択ではない。",
+      "say": "イーの光干渉断層画像診断は、歯の細かな構造を画像で調べます。刺激で痛みが出るかを直接見る検査ではありません。",
       "transform_codes": [
         "label",
         "format"
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "触診と温度診が症状の再現に有効で、齲蝕、歯髄炎などは別途除外する。",
+      "say": "露出した象牙質に触れたり冷やしたりしたときの、短い痛みを再現します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -211,7 +211,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "透照診",
-      "error_span": "透照診",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -219,7 +219,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "レーザー蛍光強度測定",
-      "error_span": "レーザー蛍光強度測定",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -227,7 +227,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "光干渉断層画像診断法〈OCT 法〉",
-      "error_span": "光干渉断層画像診断法〈OCT 法〉",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     }
@@ -237,6 +237,32 @@
       "literal": "OCT",
       "meaning": "英字の読み",
       "reading": "オーシーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "象牙質知覚過敏の診断",
+      "rows": [
+        [
+          "触診・温度診",
+          "痛みを再現する"
+        ],
+        [
+          "手がかり",
+          "短く鋭い痛み"
+        ],
+        [
+          "透照診・OCT",
+          "構造を調べる"
+        ]
+      ]
     }
   ]
 }
