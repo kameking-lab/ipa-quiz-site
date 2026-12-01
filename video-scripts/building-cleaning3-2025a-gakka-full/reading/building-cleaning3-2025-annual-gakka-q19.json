@@ -80,7 +80,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": null,
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。中身の分からない薬品は勝手に処分しません。",
       "transform_codes": [
         "format"
       ],
@@ -90,7 +90,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": null,
-      "say": "内容不明の薬品は、危険性や適正な処理方法を判断できません。むやみに混ぜたり流したりせず、管理者へ確認する。",
+      "say": "成分が不明な薬品をみだりに処分しない、という文でした。中身が分からなければ、混ぜたり流したりしたときの危険も判断できません。容器を確認し、管理者に知らせて処分方法を確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -100,7 +100,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "中身が確認できない薬品は、性質と処分方法を管理者に確認します。",
+      "say": "薬品の廃棄は、中身と処分方法を確認してから行います。",
       "transform_codes": [
         "format"
       ],
@@ -111,7 +111,7 @@
     {
       "choice_label": "正",
       "verdict": "correct",
-      "judgement_span": "成分内容が不明な薬品は、みだりに処分しない。",
+      "judgement_span": "成分内容が不明な薬品",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -119,8 +119,8 @@
     {
       "choice_label": "誤",
       "verdict": "incorrect",
-      "judgement_span": "成分内容が不明な薬品は、みだりに処分しない。",
-      "error_span": "誤り（誤）",
+      "judgement_span": "成分内容が不明な薬品",
+      "error_span": "成分内容が不明な薬品",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -135,6 +135,29 @@
       "literal": "誤",
       "meaning": "真偽法の解答欄",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "成分不明の薬品を見つけたら",
+      "rows": [
+        [
+          "維持",
+          "勝手に混ぜたり流したりしない"
+        ],
+        [
+          "連絡",
+          "管理者に知らせる"
+        ],
+        [
+          "判断",
+          "成分と処分方法を確認する"
+        ]
+      ],
+      "caption": "中身を確かめてから処分",
+      "progressive": true
     }
   ]
 }
