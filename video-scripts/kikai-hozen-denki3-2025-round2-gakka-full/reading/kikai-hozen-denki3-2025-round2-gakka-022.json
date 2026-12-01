@@ -1,0 +1,232 @@
+{
+  "question_id": "kikai-hozen-denki3-2025-round2-gakka-022",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_3kyu_denki_mondai_2.pdf#page=4",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_3kyu_denki_kaitou_2.pdf"
+  },
+  "original": {
+    "prompt": "1秒間に1Cの電荷が通過するとき、電流の大きさは、1Aである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "記述の内容は正しいですか、誤っていますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。電気系保全法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1秒間に1シーの電荷が通過するとき、電流の大きさは、1アンペアである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q22.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q22.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "記述の内容は正しいですか、誤っていますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q22.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算に使う条件を整理します。1秒、1アンペア。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.08",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述は、1秒間に1シーの電荷が通過するとき、電流の大きさは、1アンペアである、という内容でした。電流は単位時間に通過する電荷量で、アイ イコール キュー 割る ティーです。1シーが1秒間に通過すると1シー 割る エス イコール 1アンペアになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q22.09",
+      "role": "summary",
+      "source_ref": "choices[○]",
+      "say": "1シーが1秒間に通過すると1シー 割る エス イコール 1アンペアになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.08"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q22.08"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "単位",
+      "reading": "アンペア"
+    },
+    {
+      "literal": "C",
+      "meaning": "文字の読み方",
+      "reading": "シー"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・範囲・記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算または単位当たり",
+      "reading": "割る"
+    },
+    {
+      "literal": "I",
+      "meaning": "文字の読み方",
+      "reading": "アイ"
+    },
+    {
+      "literal": "Q",
+      "meaning": "文字の読み方",
+      "reading": "キュー"
+    },
+    {
+      "literal": "t",
+      "meaning": "文字の読み方",
+      "reading": "ティー"
+    },
+    {
+      "literal": "s",
+      "meaning": "文字の読み方",
+      "reading": "エス"
+    },
+    {
+      "literal": "「",
+      "meaning": "書式",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "書式",
+      "reading": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.07",
+        "q22.08"
+      ],
+      "kind": "calc",
+      "title": "電気系保全法の計算",
+      "rows": [
+        [
+          "手順1",
+          "1Cが1秒間に通過すると1C/s=1Aになります"
+        ]
+      ],
+      "progressive": false,
+      "caption": "1Cが1秒間に通過すると1C/s=1Aになります",
+      "pinned_numbers": [
+        "1秒",
+        "1A"
+      ]
+    }
+  ]
+}
