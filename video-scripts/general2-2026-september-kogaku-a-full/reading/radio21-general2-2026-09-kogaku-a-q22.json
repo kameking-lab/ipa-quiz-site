@@ -254,7 +254,7 @@
       "id": "reveal-17",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解です。空欄アは、一番、振幅。空欄イは、二番、二倍。空欄ウは、八番、量子化。空欄エは、四番、多く。空欄オは、十番、低域フィルタ、エル・ピー・エフ。",
+      "say": "正解は、アが一番の振幅、イが二番の二倍、ウが八番の量子化、エが四番の多く、オが十番の低域フィルタです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -266,7 +266,7 @@
       "id": "reason-18",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "標本化では時間ごとの振幅を取り、標本化周波数は信号の最高周波数の二倍以上が必要です。振幅を離散値に丸めるのが量子化で、段階が少ないほど丸めの誤差が増えます。復号後は低域フィルタで元の信号の帯域を取り出します。",
+      "say": "波をデジタルで扱うには、時刻ごとの高さを数で表します。アの振幅はその高さで、決まった時間間隔で読み取ります。再現するには、出題の条件ではイの最高周波数の二倍以上で標本を取ります。ウの量子化は、読み取った高さを、あらかじめ決めた高さへ丸めることです。エのように段階が少ないほど、丸めで出る雑音が多くなります。復号後はオの低域フィルタで、高い周波数の余分な成分を除き、元の信号の帯域を取り出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -277,7 +277,7 @@
       "id": "summary-19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "サンプルを取る間隔と、振幅を丸める段階数は別の条件です。",
+      "say": "標本化は時刻を区切る操作で、量子化は高さを段階に分ける操作です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -321,8 +321,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "高域フィルタ（HPF）",
-      "error_span": "高域フィルタ（HPF）",
+      "judgement_span": "HPF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-18"
     },
@@ -385,6 +385,32 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q22-source.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-18",
+      "kind": "steps",
+      "title": "アナログの波を数にして戻す手順",
+      "rows": [
+        [
+          "標本化",
+          "決まった時間間隔で振幅を取る"
+        ],
+        [
+          "標本化周波数",
+          "出題の条件は最高周波数の2倍以上"
+        ],
+        [
+          "量子化",
+          "振幅を所定の段階に丸める"
+        ],
+        [
+          "復号後",
+          "低域フィルタで元の帯域を取り出す"
+        ]
+      ],
+      "caption": "時刻の間隔と振幅の段階を区別"
     }
   ]
 }

@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。ゼロ又はパイラジアン、二ビットです。",
+      "say": "正解は一番。第一経路の位相はゼロかパイ、一つのシンボルは二ビットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ビー、ピー、エス、ケーの一方の経路では、一ビットをゼロ又はパイの二つの位相で表します。二分のパイだけずらしたもう一つの経路と合成すると独立に二つずつ選べるため、位相は四通り、情報は二ビットです。",
+      "say": "シンボルは、波が一回に示す状態です。一番の第一経路は、ゼロとパイの二つの位相で一ビットを表します。第二経路は搬送波を二分のパイずらしてから使うので、第二経路も二つの向きから独立に選べます。二通りずつを組み合わせると、合成波は四通りの位相になります。二ビットの並びも四通りなので、一つのシンボルで二ビット送れます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -174,7 +174,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "四つの状態で表せる情報量は、二ビットです。",
+      "say": "直角にずらした二つの経路が、それぞれ一ビットずつを持ち、合成波で二ビットを表します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -194,16 +194,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "0又はπ、4",
-      "error_span": "0又はπ、4",
+      "judgement_span": "4",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "0又はπ/2、2",
-      "error_span": "0又はπ/2、2",
+      "judgement_span": "π/2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -259,6 +259,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q06-source.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "QPSKが2ビットを表せる理由",
+      "rows": [
+        [
+          "第1経路",
+          "0 または π rad"
+        ],
+        [
+          "第2経路",
+          "π/2 または 3π/2 rad"
+        ],
+        [
+          "合成",
+          "2 × 2 ＝ 4通りの位相 → 2ビット"
+        ]
+      ],
+      "caption": "2本の経路で位相を独立に選ぶ"
     }
   ]
 }

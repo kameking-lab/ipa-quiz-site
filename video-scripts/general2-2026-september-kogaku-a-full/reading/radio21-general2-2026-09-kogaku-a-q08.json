@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。低く、音声帯域外、低周波です。",
+      "say": "正解は一番。入力が低くなったとき、音声帯域外の雑音を使って低周波増幅器への入力を止めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "入力が設定値より低いと復調後の雑音が目立ちます。音声帯域外の雑音を取り出して整流し、その電圧を使って低周波増幅器への入力を遮断すると、音声出力に大きな雑音が出るのを防げます。",
+      "say": "スケルチは、信号が弱いときに耳に入る雑音を止める仕組みです。一番では、受信信号が設定値より低くなると、音声の周波数範囲の外にある雑音を取り出します。整流とは、波を一方向の電圧に直すことです。その電圧を合図に、音声を扱う低周波増幅器の入口を閉じ、出力を消します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スケルチは、信号が弱いときの耳障りな雑音を抑える回路です。",
+      "say": "スケルチは音声帯域外の雑音を手掛かりに、音声を増幅する手前で信号を遮ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,8 +160,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "低く、音声帯域内、高周波",
-      "error_span": "低く、音声帯域内、高周波",
+      "judgement_span": "音声帯域内",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -197,6 +197,28 @@
       "literal": "E",
       "meaning": "英字の変数・ラベル・略号",
       "reading": "イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "FM受信機のスケルチ",
+      "rows": [
+        [
+          "信号が弱い",
+          "検波後に雑音が目立つ"
+        ],
+        [
+          "判定",
+          "音声帯域外の雑音を整流"
+        ],
+        [
+          "遮断",
+          "低周波増幅器の入力を止める"
+        ]
+      ],
+      "caption": "音声の手前で出力を止める"
     }
   ]
 }

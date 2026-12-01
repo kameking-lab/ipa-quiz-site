@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。四個、十二時間です。",
+      "say": "正解は二番。衛星は少なくとも四個必要で、衛星の公転はおよそ十二時間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "未知数は三つの位置座標と受信機の時計誤差の四つなので、少なくとも四衛星からの測距が必要です。ジーピーエス衛星の軌道周期は約十二時間です。",
+      "say": "測位とは、受信機が自分の位置を求めることです。二番で四個の衛星が要るのは、三つの位置座標と、受信機の時計のずれを同時に求めるからです。衛星一個から一つの距離の手掛かりを得るので、四つの未知量には少なくとも四個が要ります。二番の十二時間は、ジー・ピー・エス衛星自身が地球を一周する時間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三次元測位では位置の三成分に加え、受信機の時計誤差も求めます。",
+      "say": "三次元の位置は三つの数、時計のずれは一つの数なので、手掛かりは少なくとも四つ必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,8 +152,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "4、24時間",
-      "error_span": "4、24時間",
+      "judgement_span": "24時間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -168,8 +168,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "2、24時間",
-      "error_span": "2、24時間",
+      "judgement_span": "2",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -192,6 +192,32 @@
       "literal": "GPS",
       "meaning": "英字の変数・ラベル・略号",
       "reading": "ジー・ピー・エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "GPSの衛星数と公転周期",
+      "rows": [
+        [
+          "位置の未知量",
+          "3個"
+        ],
+        [
+          "時計の未知量",
+          "1個"
+        ],
+        [
+          "最低限の衛星数",
+          "4個"
+        ],
+        [
+          "衛星の公転周期",
+          "約12時間"
+        ]
+      ],
+      "caption": "位置の座標と時計のずれを同時に求める"
     }
   ]
 }

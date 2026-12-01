@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。九千六百ビット毎秒です。",
+      "say": "正解は三番。必要な通信速度は、最低でも毎秒九千六百ビットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "一文字は七足す一で八ビットです。七万二千文字を六十秒で送ると、一秒当たり千二百文字です。千二百に八を掛けると九千六百ビット毎秒です。",
+      "say": "三番は、一秒で何ビット送るかを求めた値です。条件は、一文字が七ビット、誤りに気付くために足すパリティが一ビット、一分で最大七万二千文字です。まず七に一を足して、一文字八ビットにします。七万二千を六十秒で割ると、一秒で千二百文字です。一文字の八ビットを掛けると、一秒で九千六百ビットです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一文字のビット数には、誤り検出のために加えたビットも含めます。",
+      "say": "一文字のビットにはパリティも足し、一分の文字数を一秒当たりに直します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,8 +160,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "8,400 bps",
-      "error_span": "8,400 bps",
+      "judgement_span": "8,400",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -180,6 +180,34 @@
       "error_span": "12,800 bps",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "1秒当たりの通信速度を求める",
+      "rows": [
+        [
+          "1文字の大きさ",
+          "7 ＋ 1 ＝ 8ビット"
+        ],
+        [
+          "1秒の文字数",
+          "72,000 ÷ 60 ＝ 1,200文字"
+        ],
+        [
+          "必要な通信速度",
+          "1,200 × 8 ＝ 9,600 bps"
+        ]
+      ],
+      "caption": "1分は60秒",
+      "pinned_numbers": [
+        "文字 7ビット",
+        "パリティ 1ビット",
+        "72,000文字/分"
+      ],
+      "progressive": true
     }
   ]
 }

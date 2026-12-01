@@ -138,7 +138,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。安定抵抗の電流は、負荷電流が増加すると増加します、という記述です。",
+      "say": "正解は四番。負荷の電流が増えると、安定抵抗を通る電流も増える、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "入力電圧と出力電圧の差が一定なので、安定抵抗の電流は一定です。負荷電流が増えた分だけツェナー電流が減ります。ツェナーダイオードの最大消費電力は電圧と最大電流の積で、設問の値なら一ワットです。",
+      "say": "定電圧回路は、負荷を変えても出力の電圧を保ちます。四番は、負荷の電流が増えると、安定抵抗を通る電流も増えるとしています。安定抵抗の両端の電圧は、一定の入力と出力の差なので、そこを流れる電流は一定です。負荷へ流れる分が増えると、ツェナー側へ流れる分は同じだけ減ります。二番では電圧十ボルトに最大電流ゼロ点一アンペアを掛けるので、一ワットを超える許容損失が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入力と出力が一定なら、直列の安定抵抗には一定の電流が流れます。",
+      "say": "安定抵抗の電流は変わらず、負荷とツェナーに分かれる電流の割合が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "I_L が大きいほど D_Z で消費される電力は小さくなる。",
+      "judgement_span": "小さくなる",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
@@ -180,7 +180,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ツェナー電圧が10 V、I_Z の最大値が0.1 Aのとき、許容損失が1 Wより大きい D_Z が必要である。",
+      "judgement_span": "1 Wより大きい",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
@@ -196,8 +196,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "I_S は、I_L が増加すると増加する。",
-      "error_span": "I_S は、I_L が増加すると増加する。",
+      "judgement_span": "I_S は、I_L が増加すると増加",
+      "error_span": "I_S は、I_L が増加すると増加",
       "reason_mode": "detailed",
       "covered_by": "reason-11"
     }
@@ -215,6 +215,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q12-source.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "calc",
+      "title": "定電圧回路の電流と消費電力",
+      "rows": [
+        [
+          "電流の分配",
+          "Iₛ ＝ Iₗ ＋ I𝓏"
+        ],
+        [
+          "負荷電流が増加",
+          "ツェナー電流が同じだけ減少"
+        ],
+        [
+          "最大消費電力",
+          "10 V × 0.1 A ＝ 1 W"
+        ]
+      ],
+      "caption": "安定抵抗の電流は一定",
+      "pinned_numbers": [
+        "ツェナー電圧 10 V",
+        "最大ツェナー電流 0.1 A"
+      ],
+      "progressive": true
     }
   ]
 }

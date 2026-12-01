@@ -138,7 +138,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。影響されない、高い、高くです。",
+      "say": "正解は二番。検流計の特性に影響されず精度は高く、入力の周波数が高くなると精度が下がります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ブリッジで見るのは検流計の電流がゼロになる平衡点なので、検流計の入力インピーダンスや指示の非直線性の影響を受けず、高精度です。周波数が高くなると漂遊容量や残留インダクタンスの影響が増し、精度が低下します。",
+      "say": "ブリッジ法は、二つの枝の途中の電圧を比べる方法です。二番のように、検流計で測るのは、針が動かなくなる平衡点です。針の動きの大きさを読まないので、計器の特性に左右されにくく、高い精度が得られます。ただし周波数が高いと、配線の間にあるわずかな容量や、部品に残るコイルの性質が効きやすくなり、精度が下がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "平衡を見つける測定と、検流計の指示の大きさを読む測定を区別します。",
+      "say": "ブリッジ法は電流の大きさではなくゼロになる点を使い、高周波では部品や配線の影響を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,8 +172,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "影響されない、高い、低く",
-      "error_span": "影響されない、高い、低く",
+      "judgement_span": "低く",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -196,8 +196,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "影響される、低い、高く",
-      "error_span": "影響される、低い、高く",
+      "judgement_span": "影響される",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }

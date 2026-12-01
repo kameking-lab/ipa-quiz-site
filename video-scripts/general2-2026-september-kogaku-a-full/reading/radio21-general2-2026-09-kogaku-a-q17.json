@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。エーエスディーイー、マルチラテレーションシステム、エーエスアール、二千七百から二千九百メガヘルツです。",
+      "say": "正解は一番。エー・エス・ディー・イー、マルチラテレーション、エー・エス・アール、二千七百から二千九百メガヘルツです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "飛行場面の航空機や車両を監視する一次レーダーがエーエスディーイーです。死角はトランスポンダの信号を複数地点で受けるマルチラテレーションで補います。空港周辺空域の進入、出発管制には二千七百から二千九百メガヘルツ帯のエーエスアールが使われます。",
+      "say": "一番では、空港の地上と周りの空域を分けて監視します。エー・エス・ディー・イーは、滑走路や誘導路の機体と車両を監視します。その死角を補うマルチラテレーションは、機体が送った電波を複数の場所で受け、到着時刻の差で位置を求めます。エー・エス・アールは、空港周辺の空を見て、進入や出発を管制します。周波数は二千七百から二千九百メガヘルツ帯です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "飛行場の地上と空港周辺の空域では、対象となる範囲が違います。",
+      "say": "地上はエー・エス・ディー・イー、空港周辺の上空はエー・エス・アールで監視します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -153,7 +153,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ASDE、マルチラテレーションシステム、ASR、2,700–2,900 MHz",
+      "judgement_span": "ASDE、マルチラテレーションシステム、ASR",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-9"
@@ -161,16 +161,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "ASDE、空地データリンクシステム、ASR、24,000–35,000 MHz",
-      "error_span": "ASDE、空地データリンクシステム、ASR、24,000–35,000 MHz",
+      "judgement_span": "空地データリンクシステム",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ASR、マルチラテレーションシステム、ARSR、2,700–2,900 MHz",
-      "error_span": "ASR、マルチラテレーションシステム、ARSR、2,700–2,900 MHz",
+      "judgement_span": "ARSR",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -193,6 +193,28 @@
       "literal": "・",
       "meaning": "中点",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "空港の地上と周辺空域の監視",
+      "rows": [
+        [
+          "地上",
+          "ASDEが滑走路・誘導路を監視"
+        ],
+        [
+          "地上での死角",
+          "マルチラテレーションで補う"
+        ],
+        [
+          "周辺空域",
+          "ASR、2,700～2,900 MHz"
+        ]
+      ],
+      "caption": "監視する場所で装置が異なる"
     }
   ]
 }

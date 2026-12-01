@@ -149,7 +149,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。容量一を容量の和で割る式と、容量一が容量二よりはるかに小さいという条件です。",
+      "say": "正解は一番。容量一を二つの容量の和で割り、容量一が容量二よりずっと小さい場合を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出力はコンデンサ二の両端から取るので、分圧比の分子はコンデンサ二のインピーダンスです。両方の容量の逆数を使う式を整理すると、容量一を容量の和で割った値になります。容量一が十分小さければ分母はほぼ容量二です。",
+      "say": "コンデンサの交流に対する流れにくさは、静電容量の逆数に比例します。一番の出力は二番目のコンデンサから取ります。二番目の流れにくさを二つの合計で割り、式全体に容量一と容量二の積を掛けると、容量一を容量の和で割る形になります。容量一が容量二よりずっと小さければ、和はほぼ容量二です。そこで比は容量一を容量二で割った値に近づきます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "コンデンサのインピーダンスは静電容量に反比例します。",
+      "say": "出力はコンデンサ二から取りますが、容量が逆数で効くため、整理した分圧比の分子は容量一です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -191,16 +191,16 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "C₁/(C₁+C₂)、C₁≫C₂",
-      "error_span": "C₁/(C₁+C₂)、C₁≫C₂",
+      "judgement_span": "C₁≫C₂",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "C₂/(C₁+C₂)、C₁≪C₂",
-      "error_span": "C₂/(C₁+C₂)、C₁≪C₂",
+      "judgement_span": "C₂/(C₁+C₂)",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -251,6 +251,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q14-source.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "steps",
+      "title": "コンデンサ2個の分圧比",
+      "rows": [
+        [
+          "出力を取る場所",
+          "コンデンサ2の両端"
+        ],
+        [
+          "分圧比",
+          "(1/C₂) ÷ (1/C₁＋1/C₂) ＝ C₁/(C₁＋C₂)"
+        ],
+        [
+          "C₁が十分小さい",
+          "C₁＋C₂ ≈ C₂"
+        ]
+      ],
+      "caption": "交流の流れにくさは容量の逆数に比例"
     }
   ]
 }

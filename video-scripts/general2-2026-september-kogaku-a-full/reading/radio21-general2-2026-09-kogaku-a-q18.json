@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。ガードタイム、プリアサイメントです。",
+      "say": "正解は三番。ガードタイムと、プリアサイメントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "時分割では時間で各局の信号を分けるため、信号の間にガードタイムを設けます。周波数の間隔を空けるガードバンドとは役割が異なります。事前割当がプリアサイメントで、必要に応じて割り当てる方式がデマンドアサイメントです。",
+      "say": "時分割とは、複数の局が同じ回線を、時間をずらして使うことです。三番のガードタイムは、前の局の信号と次の局の信号が重ならないように設ける時間のすきまです。一番や二番のガードバンドは、周波数のすきまです。三番のプリアサイメントは、使う回線を事前に割り当てる方式です。四番のデマンドアサイメントでは、使う必要が生じてから割り当てます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "送る時間を区切る仕組みと、局ごとに回線を割り当てる仕組みを分けて考えます。",
+      "say": "ガードタイムは送信時間の間隔で、プリアサイメントは回線を事前に割り当てる方式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -152,8 +152,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "ガードバンド、プリアサイメント",
-      "error_span": "ガードバンド、プリアサイメント",
+      "judgement_span": "ガードバンド",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -176,8 +176,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "ガードタイム、デマンドアサイメント",
-      "error_span": "ガードタイム、デマンドアサイメント",
+      "judgement_span": "デマンドアサイメント",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -187,6 +187,32 @@
       "literal": "TDMA",
       "meaning": "英字の変数・ラベル・略号",
       "reading": "ティー・ディー・エム・エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "時間の間隔と回線の割当て",
+      "rows": [
+        [
+          "ガードタイム",
+          "時間にすきまを設ける"
+        ],
+        [
+          "ガードバンド",
+          "周波数にすきまを設ける"
+        ],
+        [
+          "プリアサイメント",
+          "回線を事前に割り当てる"
+        ],
+        [
+          "デマンドアサイメント",
+          "要求に応じて割り当てる"
+        ]
+      ],
+      "caption": "似た用語を目的で整理"
     }
   ]
 }

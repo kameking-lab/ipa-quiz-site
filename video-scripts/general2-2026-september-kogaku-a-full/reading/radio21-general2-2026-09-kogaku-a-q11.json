@@ -122,7 +122,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。百二十一点五メガヘルツの電波で標識までの距離を検出できる、という記述です。",
+      "say": "正解は四番。百二十一点五メガヘルツを受信して、標識までの距離を測るという記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -133,7 +133,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "百二十一点五メガヘルツの信号は、捜索機が電波の来る方向を追って標識へ近づくために使います。この信号を受信するだけで距離を測る機能ではありません。中軌道衛星の位置特定では、複数の衛星で受信した信号の到達時間や周波数の差と、衛星の軌道情報を使います。",
+      "say": "衛星イーパブは、遭難した場所を知らせる無線標識です。四番の百二十一点五メガヘルツは、捜索機が電波の来る向きを追って標識へ近づくための信号です。受信するだけで標識までの距離を測るわけではありません。二番の衛星による位置推定は別の仕組みで、受信した時刻や周波数の違いと衛星の軌道情報を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -144,7 +144,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "衛星での位置特定と、現場で電波の方向を追うことは別の機能です。",
+      "say": "衛星は遭難位置の推定に使い、捜索現場では標識から来る電波の方向を追います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -164,7 +164,7 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "中軌道衛星を利用したシステムでは、受信信号の周波数変位や到達時間と衛星の軌道情報から、衛星EPIRBの位置を求めることができる。",
+      "judgement_span": "到達時間",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
@@ -180,8 +180,8 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "捜索救助を行う航空機は、衛星EPIRBから送信される121.5 MHzの電波を受信することにより、衛星EPIRBまでの距離を検出することができる。",
-      "error_span": "捜索救助を行う航空機は、衛星EPIRBから送信される121.5 MHzの電波を受信することにより、衛星EPIRBまでの距離を検出することができる。",
+      "judgement_span": "距離を検出",
+      "error_span": "距離を検出",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     }
@@ -201,6 +201,24 @@
       "literal": "MHz",
       "meaning": "単位",
       "reading": "メガヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "非常用標識の位置を調べる2つの仕組み",
+      "rows": [
+        [
+          "衛星で受信",
+          "到達時刻や周波数の違いから位置を推定"
+        ],
+        [
+          "捜索機で121.5 MHzを受信",
+          "電波が来る向きを追う"
+        ]
+      ],
+      "caption": "衛星による位置推定と現場での方向探知"
     }
   ]
 }

@@ -150,7 +150,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。十の七乗です。",
+      "say": "正解は二番。電圧の真数利得は十の七乗倍です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "直列の各段の電圧利得をデシベルで足します。二十、五、七十、マイナス五、五十を足すと百四十デシベル。電圧比は十の、百四十を二十で割った指数の乗なので、十の七乗です。",
+      "say": "真数利得は、出力電圧が入力の何倍かを表す数です。二番は十の七乗倍です。各段の条件は、二十、五、七十、マイナス五、五十デシベルです。倍率なら段ごとに掛けますが、対数であるデシベルなら足せます。合計は百四十デシベルです。電圧の倍率へ戻すときは、百四十を二十で割って七を求め、十の七乗にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電圧利得を真数に戻すときは、デシベルの合計を二十で割った値が指数になります。",
+      "say": "電圧利得はデシベルを全部足し、合計を二十で割った値を十の指数にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "10¹⁴",
-      "error_span": "10¹⁴",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -243,6 +243,32 @@
       "kind": "table",
       "audio_mode": "full",
       "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q07-source.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "calc",
+      "title": "総合電圧利得を倍率に直す",
+      "rows": [
+        [
+          "各段の合計",
+          "20 ＋ 5 ＋ 70 − 5 ＋ 50 ＝ 140 dB"
+        ],
+        [
+          "指数",
+          "140 ÷ 20 ＝ 7"
+        ],
+        [
+          "真数",
+          "10⁷ 倍"
+        ]
+      ],
+      "caption": "電圧のデシベル換算では20で割る",
+      "pinned_numbers": [
+        "各段 20 dB・5 dB・70 dB・−5 dB・50 dB"
+      ],
+      "progressive": true
     }
   ]
 }

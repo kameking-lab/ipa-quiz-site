@@ -140,7 +140,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。高い、高域です。",
+      "say": "正解は四番。周波数が高いほど雑音が大きくなり、劣化しやすいのは高域です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "高い周波数ほど復調雑音のエネルギーが大きくなり、音声信号のエネルギーは小さくなる傾向があるので、高域の信号対雑音比が劣化します。そこで送信時に高域を強調し、受信時に逆の特性で高域を減衰させて音声を元に戻します。",
+      "say": "信号対雑音比は、聞きたい音が雑音に比べてどれだけ大きいかを表します。四番の高域では、復調後の雑音が増え、音声の成分は弱くなります。送る前に高い音を強め、受信してから逆に弱めます。元の音声は元の大きさに近づき、その間に加わった高域の雑音も弱まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "送信での強調と受信での低減は、逆の特性を組み合わせます。",
+      "say": "送信前に高域を持ち上げ、受信後に同じように下げることで、高域の雑音を減らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -174,8 +174,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "低い、高域",
-      "error_span": "低い、高域",
+      "judgement_span": "低い",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -190,8 +190,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "高い、低域",
-      "error_span": "高い、低域",
+      "judgement_span": "低域",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -214,6 +214,28 @@
       "literal": "FM方式では復調したときの雑音のエネルギーは、周波数が空欄 A ほど大きくなる。音声信号のエネルギーは一般に周波数が空欄 A ほど小さくなるため、空欄 B の信号対雑音比（S/N）が劣化する。",
       "meaning": "問題文に含まれる式・単位",
       "reading": "エフエム方式では復調後の雑音のエネルギーは、周波数が空欄エーほど大きくなります。音声信号のエネルギーは一般に周波数が空欄エーほど小さくなるため、空欄ビーの信号対雑音比が劣化します。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "FMの高音域の雑音を抑える",
+      "rows": [
+        [
+          "送信前",
+          "高域を強調する"
+        ],
+        [
+          "受信して復調",
+          "高域に雑音が加わる"
+        ],
+        [
+          "受信後",
+          "高域を弱めて音声を元に戻す"
+        ]
+      ],
+      "caption": "送信と受信で逆の処理"
     }
   ]
 }

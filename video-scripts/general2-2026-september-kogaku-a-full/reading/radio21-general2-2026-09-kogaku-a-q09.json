@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。同一方位、同一距離です。",
+      "say": "正解は三番。距離を比べるときは同じ方位、方位を比べるときは同じ距離です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "距離だけの差を判定するには、二つの物標を同じ方位に置きます。方位だけの差を測るには、二つの物標をレーダーから同じ距離に置きます。一方の量をそろえると、もう一方の分解能を測れます。",
+      "say": "分解能は、近い二つの物体を、別々のものとして見分ける力です。三番では、距離を見分けるとき、二つを同じ方向に置いて奥行きだけを変えます。方位を見分ける場合は、同じ距離に置いて角度だけを変えます。比べている量以外をそろえると、何が見分けられる限界か分かります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "距離分解能は奥行き、方位分解能は角度の違いを分ける能力です。",
+      "say": "奥行きを比べるときは角度をそろえ、角度を比べるときは奥行きをそろえます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -151,8 +151,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "異なる方位、同一距離",
-      "error_span": "異なる方位、同一距離",
+      "judgement_span": "異なる方位",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -175,10 +175,28 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "同一方位、異なる距離",
-      "error_span": "同一方位、異なる距離",
+      "judgement_span": "異なる距離",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "レーダーの分解能を比べる条件",
+      "rows": [
+        [
+          "距離分解能",
+          "同じ方位で距離を変える"
+        ],
+        [
+          "方位分解能",
+          "同じ距離で方位角を変える"
+        ]
+      ],
+      "caption": "比較しない量をそろえる"
     }
   ]
 }

@@ -138,7 +138,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。出力電力を直流入力電力で割り、百を掛けたパーセント値です。",
+      "say": "正解は一番。出力電力を直流入力電力で割ってから、百を掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "効率は、供給した直流電力のうち出力として利用できる割合です。出力電力を直流入力電力で割り、パーセントにするため百を掛けます。四番の式は出力にならなかった割合です。",
+      "say": "効率は、入れたもののうち、役に立つ出力になった割合です。一番の分子は取り出した出力電力、分母は供給した直流電力です。二つを割って百を掛けるとパーセントになります。四番は、入力から出力を引いています。その差を入力で割った値は、出力にならなかった割合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "効率の分母には供給した電力を置きます。",
+      "say": "電力効率は出力を入力で割り、損失の割合は入力と出力の差を入力で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -172,7 +172,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "(P_O/P_DC)×100 %",
+      "judgement_span": "P_O/P_DC",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-11"
@@ -196,8 +196,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "{(P_DC−P_O)/P_DC}×100 %",
-      "error_span": "{(P_DC−P_O)/P_DC}×100 %",
+      "judgement_span": "P_DC−P_O",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -230,6 +230,24 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q04-source.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "compare",
+      "title": "出力と損失の割合",
+      "rows": [
+        [
+          "電力効率",
+          "出力電力 ÷ 直流入力電力 × 100％"
+        ],
+        [
+          "損失の割合",
+          "(直流入力電力 − 出力電力) ÷ 直流入力電力 × 100％"
+        ]
+      ],
+      "caption": "どちらも分母は直流入力電力"
     }
   ]
 }

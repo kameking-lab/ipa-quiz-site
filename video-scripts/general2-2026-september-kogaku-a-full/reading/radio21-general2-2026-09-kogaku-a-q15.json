@@ -140,7 +140,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。アール・エフ減衰器、検波器、電圧同調形局部発振器です。",
+      "say": "正解は三番。高周波減衰器、検波器、電圧同調形局部発振器の組み合わせです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "入力ではアールエフ減衰器で信号レベルを調整します。中間周波増幅の後は検波器で信号の振幅を取り出します。掃引信号は電圧同調形の局部発振器を動かし、混合器が調べる周波数を順に切り替えます。",
+      "say": "スペクトルアナライザは、どの周波数にどれだけ信号があるかを測ります。三番のアール・エフ減衰器は、入力信号を弱めて、後ろの段が大き過ぎる信号で飽和するのを防ぎます。電圧同調形局部発振器は、電圧で周波数を変える部品です。順に周波数を変える掃引で、調べたい成分が一つずつ中間周波数に移ります。検波器が成分の強さを取り出し、画面の周波数と対応させます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "掃引に合わせて調べる周波数が動き、検波した振幅を表示します。",
+      "say": "局部発振器が調べる周波数を切り替え、検波器がその成分の強さを取り出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -175,8 +175,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "クロック同期回路、検波器、電圧同調形局部発振器",
-      "error_span": "クロック同期回路、検波器、電圧同調形局部発振器",
+      "judgement_span": "クロック同期回路",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     },
@@ -199,8 +199,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "RF減衰器、振幅制限器、整合器",
-      "error_span": "RF減衰器、振幅制限器、整合器",
+      "judgement_span": "振幅制限器",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-11"
     }
@@ -218,6 +218,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "source_url": "/questions/general2/2026/radio21-general2-2026-09-kogaku-a-q15-source.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-11",
+      "kind": "steps",
+      "title": "スペクトルアナライザの信号の流れ",
+      "rows": [
+        [
+          "入力",
+          "RF減衰器でレベルを調整"
+        ],
+        [
+          "掃引と周波数変換",
+          "局部発振を変え、成分を順に通す"
+        ],
+        [
+          "検波",
+          "各成分の強さを取り出す"
+        ]
+      ],
+      "caption": "周波数を順に切り替えて成分の強さを測る"
     }
   ]
 }

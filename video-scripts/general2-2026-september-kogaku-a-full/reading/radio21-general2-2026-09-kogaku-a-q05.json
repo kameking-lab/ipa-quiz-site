@@ -122,7 +122,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。四千九百十キロヘルツです。",
+      "say": "正解は四番。影像周波数は四千九百十キロヘルツです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "局部発振周波数は四千に四百五十五を足した四千四百五十五キロヘルツです。局部発振の反対側にも、同じ差の四百五十五キロヘルツで中間周波数を生む信号があります。したがって影像は四千九百十キロヘルツです。",
+      "say": "影像波は、目的の電波と同じ中間周波数に変換されてしまう別の電波です。四番は四千九百十キロヘルツです。条件は受信周波数が四千、中間が四百五十五キロヘルツです。局部発振器は受信より高いので、足して四千四百五十五です。混合器が使うのは二つの周波数の差です。局部発振より四百五十五高い電波でも同じ差になります。さらに足して四千九百十キロヘルツです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "受信波と影像波は、局部発振周波数を挟んで両側に来ます。",
+      "say": "受信波と影像波は、局部発振を中心に、中間周波数と同じ距離だけ離れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -173,8 +173,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "4,455 kHz",
-      "error_span": "4,455 kHz",
+      "judgement_span": "4,455",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -192,6 +192,30 @@
       "literal": "kHz",
       "meaning": "単位",
       "reading": "キロヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "calc",
+      "title": "受信波と影像波の位置",
+      "rows": [
+        [
+          "局部発振",
+          "4,000 ＋ 455 ＝ 4,455 kHz"
+        ],
+        [
+          "影像周波数",
+          "4,455 ＋ 455 ＝ 4,910 kHz"
+        ]
+      ],
+      "caption": "局部発振との差が両側で455 kHz",
+      "pinned_numbers": [
+        "受信波 4,000 kHz",
+        "中間周波数 455 kHz",
+        "局部発振は高い側"
+      ],
+      "progressive": true
     }
   ]
 }

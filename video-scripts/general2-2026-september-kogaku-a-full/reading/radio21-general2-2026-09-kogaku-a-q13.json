@@ -122,7 +122,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。メモリ効果、三点六ボルト、大きくです。",
+      "say": "正解は二番。メモリ効果は極めて少なく、一つのセルで約三点六ボルト、高温では容量劣化が大きくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -134,7 +134,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "リチウムイオン電池ではニッケルカドミウム電池に比べ、メモリ効果が極めて少なく、単セルの電圧は通常三点六ボルト程度です。完全充電のまま高温で保管すると容量劣化は大きくなります。",
+      "say": "メモリ効果は、浅い放電を繰り返すと、一時的に使える容量が小さく見える現象です。二番のリチウムイオン電池は、ニッケルカドミウム電池に比べてこの影響が極めて少ない電池です。電池の最小単位のセルは通常約三点六ボルトです。満充電で高温のまま置くと、ためておける電気の量の低下が進みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "満充電で高温の状態を続けると、容量が劣化しやすくなります。",
+      "say": "メモリ効果が少ないことと、満充電で高温に置くと劣化することは、別の性質です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -157,8 +157,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "メモリ効果、1.2 V、小さく",
-      "error_span": "メモリ効果、1.2 V、小さく",
+      "judgement_span": "1.2 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     },
@@ -181,8 +181,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "サイクル劣化、3.6 V、小さく",
-      "error_span": "サイクル劣化、3.6 V、小さく",
+      "judgement_span": "小さく",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-9"
     }
@@ -197,6 +197,28 @@
       "literal": "V",
       "meaning": "単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "リチウムイオン二次電池の性質",
+      "rows": [
+        [
+          "メモリ効果",
+          "極めて少ない"
+        ],
+        [
+          "単セル電圧",
+          "約3.6 V"
+        ],
+        [
+          "満充電での高温貯蔵",
+          "容量劣化が大きくなる"
+        ]
+      ],
+      "caption": "充電の癖と保管による劣化を区別"
     }
   ]
 }

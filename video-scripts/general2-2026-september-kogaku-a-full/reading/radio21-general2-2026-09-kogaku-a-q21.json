@@ -236,7 +236,7 @@
       "id": "reveal-15",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解です。空欄アは、一番、方位。空欄イは、七番、距離。空欄ウは、八番、超短波、ブイ・エイチ・エフ。空欄エは、九番、極超短波、ユー・エイチ・エフ。空欄オは、五番、必要がある。",
+      "say": "正解は、アが一番の方位、イが七番の距離、ウが八番の超短波、エが九番の極超短波、オが五番の必要がある、です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -248,7 +248,7 @@
       "id": "reason-16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ブイオーアールは地上局から見た方位を与え、超短波を使います。ディーエムイーは距離を測り、極超短波を使います。機上装置から質問電波を発射し、地上局の応答が戻るまでの時間から距離を求めます。",
+      "say": "アの方位は、地上局から見て機体がどの方向にいるかです。ブイ・オー・アールが、ウの超短波を使って知らせます。イの距離は、地上局から機体までの長さです。ディー・エム・イーが、エの極超短波を使って測ります。機体が質問の電波を送り、返事が届くまでの時間で距離が分かります。そこでオは、機上装置から電波を発射する必要がある、となります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -259,7 +259,7 @@
       "id": "summary-17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "航空機は、方位と距離の両方を使って位置を求めます。",
+      "say": "地上局から見た方位と距離が分かれば、機体の位置を絞り込めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -287,8 +287,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "短波（HF）",
-      "error_span": "短波（HF）",
+      "judgement_span": "HF",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-16"
     },
@@ -379,6 +379,24 @@
       "literal": "UHF",
       "meaning": "英字の変数・ラベル・略号",
       "reading": "ユー・エイチ・エフ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-16",
+      "kind": "compare",
+      "title": "航空機の方位と距離を調べる装置",
+      "rows": [
+        [
+          "VOR",
+          "方位／超短波 VHF"
+        ],
+        [
+          "DME",
+          "距離／極超短波 UHF／機体から質問を送信"
+        ]
+      ],
+      "caption": "方向と長さを別々に求める"
     }
   ]
 }
