@@ -1,0 +1,307 @@
+{
+  "question_id": "shino-kunrenshi-2024-annual-pm-q33",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-10b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-10seitou.pdf"
+  },
+  "original": {
+    "prompt": "Teller acuity card の測定単位はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "dB"
+      },
+      {
+        "label_official": "2",
+        "text": "Hz"
+      },
+      {
+        "label_official": "3",
+        "text": "asb"
+      },
+      {
+        "label_official": "4",
+        "text": "mmHg"
+      },
+      {
+        "label_official": "5",
+        "text": "cycles/degree"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "テラー acuity card の測定単位はどれか。1つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q33.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問33。眼の機能と検査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "テラー acuity card の測定単位はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。dB。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。Hz。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。アポスチルブ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。mmHg。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1度あたりの周期。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q33.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "テラー acuity card の測定単位はどれか。1つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は、5番、1度あたりの周期。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q33.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "空間周波数。一定の範囲に明暗の縞が何組あるかを表す量です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q33.11",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、サイクル毎degreeという内容でした。正しい選択肢です。縞視標の細かさは視角1度あたりの縞の本数、1度あたりの周期で表します。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q33.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、dBという内容でした。dB は感度や音圧の単位で、視野検査の閾値などに使います。縞視力の単位ではないので誤りです。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q33.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、Hzという内容でした。Hz は時間周波数の単位で、フリッカ検査などで使います。テラー acuity card は空間周波数を扱うので誤りです。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q33.14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、asbという内容でした。アポスチルブ、アポスチルブ、は輝度の単位です。視力の単位ではないので誤りです。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q33.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、mmHgという内容でした。mmHg は眼圧や血圧の単位です。視力とは関係がないので誤りです。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q33.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "テラー acuity card は、縞視標を使って乳幼児の視力を測る方法です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "dB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Hz",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "asb",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q33.14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "mmHg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q33.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "cycles/degree",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q33.11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q33.11",
+        "q33.12",
+        "q33.13",
+        "q33.14"
+      ],
+      "kind": "compare",
+      "title": "眼の機能と検査",
+      "rows": [
+        [
+          "5番",
+          "正しい選択肢です"
+        ],
+        [
+          "1番",
+          "dB は感度や音圧の単位で、視野検査の閾値などに使います"
+        ],
+        [
+          "2番",
+          "Hz は時間周波数の単位で、フリッカ検査などで使います"
+        ],
+        [
+          "3番",
+          "asb(アポスチルブ)は輝度の単位です"
+        ]
+      ],
+      "active": {
+        "q33.11": 0,
+        "q33.12": 1,
+        "q33.13": 2,
+        "q33.14": 3
+      }
+    }
+  ]
+}
