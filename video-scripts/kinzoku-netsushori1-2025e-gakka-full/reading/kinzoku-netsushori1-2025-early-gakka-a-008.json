@@ -76,7 +76,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。比例動作だけでは、温度が落ち着いた後も設定との差が残ることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -86,7 +86,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "比例動作だけの制御では、設定値からの定常偏差が残る場合があります。",
+      "say": "「比例動作なら炉温は必ず設定値と同じになる」とありました。比例動作は、目標と今の温度の差に応じて加熱を加減する方法です。炉から熱が逃げ続けると、ある程度の差がある位置で加熱と放熱がつり合う場合があります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -94,7 +94,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "常に設定温度と一致するとはいえません。",
+      "say": "温度の上昇が止まることと、設定した温度に正確に一致することは別です。",
       "transform_codes": [],
       "choice_label": "×"
     }
@@ -103,15 +103,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "熱処理炉の炉温制御を比例動作で行う場合、昇温終了後の炉温は、常に設定温度と等しくなる。",
-      "error_span": "熱処理炉の炉温制御を比例動作で行う場合、昇温終了後の炉温は、常に設定温度と等しくなる。",
+      "judgement_span": "常に設定温度と等しくなる",
+      "error_span": "常に設定温度と等しくなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "熱処理炉の炉温制御を比例動作で行う場合、昇温終了後の炉温は、常に設定温度と等しくなる。",
+      "judgement_span": "常に設定温度と等しくなる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -127,6 +127,23 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "炉温が落ち着くとき",
+      "rows": [
+        [
+          "設定値",
+          "目標の温度"
+        ],
+        [
+          "実際の炉温",
+          "比例動作だけでは差が残る場合がある"
+        ]
+      ]
     }
   ]
 }

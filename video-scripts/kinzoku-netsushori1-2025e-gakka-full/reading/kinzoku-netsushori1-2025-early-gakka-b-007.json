@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。耐火モルタルは、炉壁の断熱材としても用いられる、という記述です。",
+      "say": "正解はニ。耐火モルタルを炉壁の断熱材とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "けい酸を多く含む酸性耐火材についての正しい説明です。ロは、アルミナを主成分とする中性耐火材についての正しい説明です。ハは、マグネシアを主成分とする塩基性耐火材についての正しい説明です。ニは、耐火モルタルは耐火れんがの接合、目地などに用いる材料です。",
+      "say": "ニの「耐火モルタルは炉壁を断熱する材料」は誤りです。耐火モルタルは、熱に耐えるれんがの継ぎ目などをつなぐ材料です。熱を外に逃がさない断熱材とは目的が違います。",
       "transform_codes": [
         "format",
         "label"
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。けい酸を多く含む酸性耐火材についての正しい説明です。",
+      "say": "イの「酸性耐火材にけい酸が多い」は適切です。酸性側の成分として区別します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。アルミナを主成分とする中性耐火材についての正しい説明です。",
+      "say": "ロの「中性耐火材はアルミナが主成分」は、ここに挙げる中性側の例です。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。マグネシアを主成分とする塩基性耐火材についての正しい説明です。",
+      "say": "ハの「塩基性耐火材はマグネシアが主成分」は適切です。塩基性側の成分を使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "炉壁の断熱材とする記述が誤りです。",
+      "say": "炉に使う材料は、熱に耐えることに加え、つなぐのか熱を通さないのかで選びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸性耐火材は、けい酸を多量に含む。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "塩基性耐火材は、マグネシアを主成分とする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -198,6 +198,27 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "耐火材を分ける主な成分",
+      "rows": [
+        [
+          "酸性",
+          "けい酸"
+        ],
+        [
+          "中性",
+          "アルミナ"
+        ],
+        [
+          "塩基性",
+          "マグネシア"
+        ]
+      ]
     }
   ]
 }

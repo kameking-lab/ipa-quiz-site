@@ -104,7 +104,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。表面近傍に引張残留応力が生じる、という記述です。",
+      "say": "正解はハ。表面に残る力を、引張りとした点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -114,7 +114,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "疲労強度の向上はショットピーニングの効果の一つです。ロは、表面への衝撃によって加工硬化が起こります。ハは、表面近傍には圧縮側の残留応力を与えます。引張残留応力とする点が誤りです。",
+      "say": "ハの「表面に引張残留応力が生じる」は逆です。ショットピーニングは、小さな粒を表面へ当てる処理です。当てた場所には、表面を押す向きの圧縮残留応力が残ります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。疲労強度の向上はショットピーニングの効果の一つです。",
+      "say": "イの「疲労強度が上がる」は適切です。力が何度もかかって割れることを抑えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。表面への衝撃によって加工硬化が起こります。",
+      "say": "ロの「表面付近が加工硬化する」は、粒の衝撃で金属が変形し、硬くなることです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。残留オーステナイトの一部の変態も、設問では正しい効果として扱われています。",
+      "say": "ニの「残留オーステナイトの一部がマルテンサイトになる」は、衝撃を受けた表面で起きる組織の変化です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -148,7 +148,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ニは、残留オーステナイトの一部の変態も、設問では正しい効果として扱われています。",
+      "say": "粒を当てた表面で残る力は、引き離す向きではなく押し縮める向きです。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "verdict": "incorrect",
       "judgement_span": "疲労強度が向上する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -175,8 +175,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "表面近傍に引張残留応力が生じる。",
-      "error_span": "表面近傍に引張残留応力が生じる。",
+      "judgement_span": "引張残留応力",
+      "error_span": "引張残留応力",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "表面近傍の残留オーステナイトの一部をマルテンサイトに変態させる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -194,6 +194,27 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "steps",
+      "title": "ショットピーニングの表面",
+      "rows": [
+        [
+          "粒を当てる",
+          "表面が変形する"
+        ],
+        [
+          "表面に残る力",
+          "圧縮側"
+        ],
+        [
+          "繰り返しの力",
+          "割れにくくする"
+        ]
+      ]
     }
   ]
 }

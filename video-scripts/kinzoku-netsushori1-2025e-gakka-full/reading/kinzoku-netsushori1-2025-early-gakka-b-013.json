@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。粒度番号が3未満の鋼を粗粒鋼、3以上の鋼を細粒鋼と呼ぶ、という記述です。",
+      "say": "正解はロ。粗粒鋼と細粒鋼の境を粒度番号3とした記述です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "フェライト結晶粒の対象を述べた正しい肢です。ロは、粗粒鋼と細粒鋼の境は粒度番号5です。粒度番号3を境にする記述が誤りです。ハは、視野間の粒度差による混粒の判定についての正しい記述です。",
+      "say": "ロの「3未満が粗粒、3以上が細粒」は誤りです。粒度番号は、鋼の中の結晶の粒の細かさを表します。番号が大きいほど細かな粒です。設問の分類は、番号5を境に分けます。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。フェライト結晶粒の対象を述べた正しい肢です。",
+      "say": "イの「フェライト粒は通常、炭素0.25パーセント以下の炭素鋼など」は、測定する材料の条件です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -137,7 +137,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。視野間の粒度差による混粒の判定についての正しい記述です。",
+      "say": "ハの「視野の間で番号が3以上違う」は、場所で粒の大きさに差がある混粒の判定です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。倍率の補正と粒度番号の関係として正しい記述です。",
+      "say": "ニの「倍率を2倍にすると粒度番号が2大きくなる」は、標準図との比較で倍率を補正する関係です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ニは、倍率の補正と粒度番号の関係として正しい記述です。",
+      "say": "粗粒と細粒を分ける番号と、混粒を判定する番号の差を区別します。",
       "transform_codes": [
         "label"
       ],
@@ -172,8 +172,8 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "粒度番号が3未満の鋼を粗粒鋼、3以上の鋼を細粒鋼と呼ぶ。",
-      "error_span": "粒度番号が3未満の鋼を粗粒鋼、3以上の鋼を細粒鋼と呼ぶ。",
+      "judgement_span": "3未満の鋼を粗粒鋼、3以上の鋼を細粒鋼",
+      "error_span": "3未満の鋼を粗粒鋼、3以上の鋼を細粒鋼",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     },
@@ -234,6 +234,23 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "粒度番号の2つの見方",
+      "rows": [
+        [
+          "粗粒・細粒",
+          "番号5を境に分ける"
+        ],
+        [
+          "混粒",
+          "視野間で番号が3以上異なる"
+        ]
+      ]
     }
   ]
 }

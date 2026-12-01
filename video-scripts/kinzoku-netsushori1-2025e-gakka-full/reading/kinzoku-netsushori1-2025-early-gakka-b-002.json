@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。エフイーとシーの原子比が3対1の鉄炭化物で、シーの質量パーセントは約6.7パーセントである、という記述です。",
+      "say": "正解はハ。セメンタイトは鉄と炭素の原子数が3対1で、炭素は質量の約6.7パーセントです。",
       "transform_codes": [
         "formula",
         "label",
@@ -119,7 +119,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "セメンタイトの生成を包晶反応で説明する記述が誤りです。ロは、セメンタイトの磁気変態温度として約780度は適切ではありません。ハは、エフイー下付き3シーという組成から、鉄と炭素の原子比は3対1となり、炭素の質量割合は約6.7パーセントです。",
+      "say": "ハの「原子の数は鉄3、炭素1で、炭素の質量割合は約6.7パーセント」が合います。条件は、鉄原子が3個、炭素原子が1個です。原子の重さを鉄は約56、炭素は約12として比べます。全体は56を3倍して12を足した180です。炭素の12を180で割り、百分率にすると約6.7です。",
       "transform_codes": [
         "formula",
         "label",
@@ -131,7 +131,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。セメンタイトの生成を包晶反応で説明する記述が誤りです。",
+      "say": "イの「包晶反応で生じる」は誤りです。包晶反応は、液体と固体が反応し、別の固体ができる変化です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。セメンタイトの磁気変態温度として約780度は適切ではありません。",
+      "say": "ロの「約780度で磁気変態」は、セメンタイトの磁気が変化する温度ではありません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。セメンタイトを面心立方格子とする記述が誤りです。",
+      "say": "ニの「面心立方格子」は誤りです。セメンタイトは、ガンマ鉄と同じ原子の並びではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -157,7 +157,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ニは、セメンタイトを面心立方格子とする記述が誤りです。",
+      "say": "原子が4個中1個でも、炭素は鉄より軽いので質量の4分の1にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "包晶反応によって生じる炭化物である。",
       "error_span": "包晶反応によって生じる炭化物である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "約780℃で磁気変態が発生する。",
       "error_span": "約780℃で磁気変態が発生する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "結晶構造は面心立方格子である。",
       "error_span": "結晶構造は面心立方格子である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -228,6 +228,33 @@
       "literal": "₃",
       "meaning": "下付きの添字",
       "reading": "下付き3"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "calc",
+      "title": "セメンタイトの炭素の質量割合",
+      "rows": [
+        [
+          "原子の数",
+          "鉄3個・炭素1個"
+        ],
+        [
+          "全体の相対質量",
+          "56 × 3 ＋ 12 ＝ 180"
+        ],
+        [
+          "炭素の割合",
+          "12 ÷ 180 × 100 ≈ 6.7 %"
+        ]
+      ],
+      "pinned_numbers": [
+        "鉄3個",
+        "炭素1個",
+        "相対原子質量 鉄約56・炭素約12"
+      ],
+      "progressive": true
     }
   ]
 }

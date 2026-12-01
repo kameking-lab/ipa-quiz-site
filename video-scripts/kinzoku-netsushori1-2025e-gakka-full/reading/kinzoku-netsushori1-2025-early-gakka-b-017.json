@@ -106,7 +106,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。エックスバーとアール管理図では、一つの群の計数値データを用いる、という記述です。",
+      "say": "正解はニ。エックスバーとアールの管理図で、計数値を使うとした点が誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "群平均を用いて工程水準を評価する正しい説明です。ロは、範囲アールを用い、ばらつきを評価する正しい説明です。ハは、サンプルサイズが一定のときの不適合品数を扱う説明です。ニは、エックスバーとアール管理図は計量値データを扱います。",
+      "say": "ニの「群の計数値データ」は誤りです。計数値は不良品の個数のように数えた値です。この図は、長さなどを測った計量値から、群の平均と、最大から最小までの幅を求めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。群平均を用いて工程水準を評価する正しい説明です。",
+      "say": "イの「エックスバーは群の平均で工程水準を見る」は適切です。値の中心の変化が分かります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。範囲アールを用い、ばらつきを評価する正しい説明です。",
+      "say": "ロの「アールでばらつきを見る」は、最大と最小の差が変わるかを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。サンプルサイズが一定のときの不適合品数を扱う説明です。",
+      "say": "ハの「エヌピーは同じ数ずつ調べて不適合品数を見る」は、条件を満たさない品の個数を数えます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "計数値データとする部分が誤りです。",
+      "say": "測った値の平均や幅を使う図と、個数を数える図を分けて考えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "X̄管理図では、群の平均値X̄を用いて工程水準を評価できる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -187,8 +187,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "X̄－R管理図では、一つの群の計数値データを用いる。",
-      "error_span": "X̄－R管理図では、一つの群の計数値データを用いる。",
+      "judgement_span": "一つの群の計数値データを用いる",
+      "error_span": "一つの群の計数値データを用いる",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }
@@ -223,6 +223,27 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "管理図に記録する量",
+      "rows": [
+        [
+          "X̄",
+          "群の平均"
+        ],
+        [
+          "R",
+          "群の最大値と最小値の差"
+        ],
+        [
+          "np",
+          "一定数を調べたときの不適合品数"
+        ]
+      ]
     }
   ]
 }

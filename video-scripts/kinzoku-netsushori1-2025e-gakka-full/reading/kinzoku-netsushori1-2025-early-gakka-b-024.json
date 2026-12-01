@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はろ。エムエス点直下まで冷却し、冷媒から引き上げ、空冷する、という記述です。",
+      "say": "正解はロ。エムエス点のすぐ下から、空気で冷やす方法に切り替えます。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "加熱温度を上げることは、焼割れ防止策として適切ではありません。ロは、エムエス点直下から空冷に切り替える方法が、設問の焼割れ防止手段として適切です。ハは、保持時間を延長することを、焼割れ防止の基本策とはしません。",
+      "say": "ロの「エムエス点の直下で冷媒から出して空冷」が適切です。エムエス点は硬い組織ができ始める温度です。変化が始まった後にゆっくり冷やすと、部分ごとの冷え方の差が大きくなりにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。加熱温度を上げることは、焼割れ防止策として適切ではありません。",
+      "say": "イの「加熱温度を30度上げる」は、割れを防ぐための基本の手段ではありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。保持時間を延長することを、焼割れ防止の基本策とはしません。",
+      "say": "ハの「加熱したまま置く時間を延ばす」も、急に冷える段階の割れを防ぐ対策とは違います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。焼戻しまで長く放置することは、焼割れ防止策として不適切です。",
+      "say": "ニの「焼戻すまでの時間を長くする」は、内部の力が残った状態で長く置くので適切ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "ニは、焼戻しまで長く放置することは、焼割れ防止策として不適切です。",
+      "say": "焼割れは、組織が変わる温度の近くで、冷え方をどれだけそろえるかが関係します。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "Ms点直下まで冷却し、冷媒から引き上げ、空冷する。",
+      "judgement_span": "Ms点直下まで冷却し、冷媒から引き上げ、空冷する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -205,6 +205,23 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "timeline",
+      "title": "設問の焼割れ対策",
+      "rows": [
+        [
+          "Ms点直下まで",
+          "冷媒で冷やす"
+        ],
+        [
+          "そこから",
+          "空冷へ切り替える"
+        ]
+      ]
     }
   ]
 }

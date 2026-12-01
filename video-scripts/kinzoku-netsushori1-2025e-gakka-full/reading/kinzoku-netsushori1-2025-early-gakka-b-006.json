@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。高周波焼入れでは、周波数が高くなるほど硬化層深さは深くなる、という記述です。",
+      "say": "正解はニ。高周波焼入れで、周波数を上げるほど硬化層が深くなるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "吸熱型変成ガスの原料に関する正しい説明です。ロは、グロー放電を利用する点が、プラズマ窒化の特徴です。ハは、ガス軟窒化に用いる雰囲気の例として正しい記述です。ニは、周波数が高いほど加熱は表面に集中し、硬化層は一般に浅くなります。",
+      "say": "ニは「周波数が高いほど深く硬くなる」でした。高周波焼入れは、速く変化する電気で鋼を加熱して冷やします。周波数を上げると、一般に熱が表面へ集まり、硬くなる深さは浅くなります。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。吸熱型変成ガスの原料に関する正しい説明です。",
+      "say": "イの「ガス浸炭用の変成ガスの原料は炭化水素ガス」は適切です。浸炭は表面に炭素を入れる処理です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。グロー放電を利用する点が、プラズマ窒化の特徴です。",
+      "say": "ロの「プラズマ窒化はグロー放電を利用」は適切です。気体の放電を利用して表面を処理します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。ガス軟窒化に用いる雰囲気の例として正しい記述です。",
+      "say": "ハの「ガス軟窒化には変成ガスとアンモニアなどを用いる」は、表面に窒素などを入れるガスの例です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "深くなる、が逆です。",
+      "say": "高周波の加熱は周波数が高いほど表面に集まるため、硬い層は浅くなります。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "verdict": "incorrect",
       "judgement_span": "ガス浸炭に用いる吸熱型変成ガスの原料は、炭化水素ガスである。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "プラズマ窒化は、グロー放電を利用した方法である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -184,8 +184,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "高周波焼入れでは、周波数が高くなるほど硬化層深さは深くなる。",
-      "error_span": "高周波焼入れでは、周波数が高くなるほど硬化層深さは深くなる。",
+      "judgement_span": "周波数が高くなるほど硬化層深さは深くなる",
+      "error_span": "周波数が高くなるほど硬化層深さは深くなる",
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
     }
@@ -220,6 +220,23 @@
       "literal": "」",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "compare",
+      "title": "高周波焼入れで周波数を上げる",
+      "rows": [
+        [
+          "熱の入り方",
+          "表面に集中しやすい"
+        ],
+        [
+          "硬化層",
+          "一般に浅くなる"
+        ]
+      ]
     }
   ]
 }

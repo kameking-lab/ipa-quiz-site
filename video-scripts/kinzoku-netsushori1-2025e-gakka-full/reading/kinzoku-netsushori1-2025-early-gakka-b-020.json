@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はは。空欄1は、800度から880度で徐冷、空欄2は1150度です。",
+      "say": "正解はハ。焼なましは800から880度で徐冷、低めの焼入れは約1,150度です。",
       "transform_codes": [
         "label"
       ],
@@ -119,7 +119,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "焼なまし、低めの焼入れの温度の組合せが、設問の鋼種に合いません。ロは、設問の二つの温度に合う組合せではありません。ハは、焼なまし800から880度で徐冷、低めの焼入れ約1150度の組合せが適切です。",
+      "say": "ハの「800から880度で徐冷、約1,150度」が、エスケーエイチ51についての組合せです。徐冷はゆっくり冷やすことです。焼なましと、ねばりを得るために温度を下げた焼入れでは、温度が違います。",
       "transform_codes": [
         "format",
         "formula",
@@ -132,7 +132,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。焼なまし、低めの焼入れの温度の組合せが、設問の鋼種に合いません。",
+      "say": "イの「680から710度と880度」は、両方とも設問より低い組合せです。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。設問の二つの温度に合う組合せではありません。",
+      "say": "ロの「730から780度と950度」も、この鋼の2つの条件には届きません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "に。焼なまし温度も低めの焼入温度も、設問の組合せより高温側です。",
+      "say": "ニの「910から980度と1,250度」は、両方とも設問の目安より高くなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "ニは、焼なまし温度も低めの焼入温度も、設問の組合せより高温側です。",
+      "say": "温度を比べるときは、最初が焼なましで、次が低めの焼入れです。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "①680〜710 徐冷　②880",
       "error_span": "①680〜710 徐冷　②880",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -269,6 +269,23 @@
       "literal": "・",
       "meaning": "区切りの表記",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "SKH51の熱処理温度",
+      "rows": [
+        [
+          "焼なまし",
+          "800～880 ℃、徐冷"
+        ],
+        [
+          "低めの焼入れ",
+          "約1,150 ℃"
+        ]
+      ]
     }
   ]
 }

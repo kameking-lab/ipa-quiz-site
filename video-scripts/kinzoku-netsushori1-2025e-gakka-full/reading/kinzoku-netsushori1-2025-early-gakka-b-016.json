@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はに。ヒストグラムです。",
+      "say": "正解はニ。範囲を区切り、測定値の数を四角の面積で表すヒストグラムです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "工程の時間的変化などを管理する図で、階級ごとの長方形を並べる図ではありません。ロは、分布の形を表しますが、設問の度数分布の作図名ではありません。ハは、特性とその要因との関係を整理する図です。",
+      "say": "ニの「ヒストグラム」は、値の範囲をいくつかの区間に分け、各区間に入った数を面積で示す図です。区間の幅が違っても、四角形の面積が件数に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "い。工程の時間的変化などを管理する図で、階級ごとの長方形を並べる図ではありません。",
+      "say": "イの「管理図」は、時間とともに工程の状態が変わらないかを見る図です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -136,7 +136,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ろ。分布の形を表しますが、設問の度数分布の作図名ではありません。",
+      "say": "ロの「正規分布図」は、中心の周りに広がる釣り鐘形の分布を示すものです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -144,7 +144,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "は。特性とその要因との関係を整理する図です。",
+      "say": "ハの「特性要因図」は、起こった結果にどんな原因が関係するか整理します。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "ニは、測定値を区間に分け、度数を長方形で示す図はヒストグラムです。",
+      "say": "測定した値がどの範囲に多く集まるかを見るときは、ヒストグラムを使います。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "管理図",
       "error_span": "管理図",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -198,6 +198,27 @@
       "literal": ":",
       "meaning": "ラベルの後の区切り",
       "reading": "は、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "品質管理の図の目的",
+      "rows": [
+        [
+          "ヒストグラム",
+          "値の散らばりを区間別に見る"
+        ],
+        [
+          "管理図",
+          "工程の時間的な変化を見る"
+        ],
+        [
+          "特性要因図",
+          "結果と原因を整理する"
+        ]
+      ]
     }
   ]
 }

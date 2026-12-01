@@ -79,7 +79,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。鋼の脱炭層深さは、設問の4種類に分けます。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "設問は脱炭層深さの四つの区分を列挙しています。",
+      "say": "「全脱炭、フェライト脱炭、特定残炭率脱炭、実用脱炭の4種類」とありました。脱炭は、加熱などで鋼の表面から炭素が失われることです。深さをどこまで測るかは、炭素の残り方や組織の境、実用上の条件などの基準で変わります。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -97,7 +97,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "公式正答はまるで、名称と測定対象を区別して覚える問題です。",
+      "say": "同じ鋼の表面でも、どの基準で脱炭の終わりを決めるかによって深さが違います。",
       "transform_codes": [
         "label"
       ],
@@ -108,7 +108,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "日本産業規格(JIS)の「鋼の脱炭層深さ測定方法」では、脱炭層深さについて、全脱炭層深さ、フェライト脱炭層深さ、特定残炭率脱炭層深さ及び実用脱炭層深さの4種類が規定されている。",
+      "judgement_span": "全脱炭層深さ、フェライト脱炭層深さ、特定残炭率脱炭層深さ及び実用脱炭層深さ",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-correct"
@@ -116,7 +116,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "日本産業規格(JIS)の「鋼の脱炭層深さ測定方法」では、脱炭層深さについて、全脱炭層深さ、フェライト脱炭層深さ、特定残炭率脱炭層深さ及び実用脱炭層深さの4種類が規定されている。",
+      "judgement_span": "全脱炭層深さ、フェライト脱炭層深さ、特定残炭率脱炭層深さ及び実用脱炭層深さ",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-correct"
@@ -157,6 +157,31 @@
       "literal": "×",
       "meaning": "正誤法の公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-correct",
+      "kind": "table",
+      "title": "脱炭層深さの区分",
+      "rows": [
+        [
+          "全脱炭層",
+          "炭素の低下が見られる範囲"
+        ],
+        [
+          "フェライト脱炭層",
+          "フェライトだけになる層"
+        ],
+        [
+          "特定残炭率脱炭層",
+          "指定の残炭率を基準"
+        ],
+        [
+          "実用脱炭層",
+          "実用上の基準で判定"
+        ]
+      ]
     }
   ]
 }
