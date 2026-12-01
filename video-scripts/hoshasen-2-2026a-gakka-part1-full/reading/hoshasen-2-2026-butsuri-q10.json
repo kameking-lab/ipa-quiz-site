@@ -1,0 +1,269 @@
+{
+  "question_id": "hoshasen-2-2026-butsuri-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.nustec.or.jp/syunin/pdf/R08_2_butsurikagakuseibutsu.pdf#page=5",
+    "answer_url": "https://www.nustec.or.jp/syunin/pdf/R08_2seitou.pdf#page=3"
+  },
+  "original": {
+    "prompt": "試料からの放射線を100秒間測定したところ、3.6×10⁴カウントが得られた。一方、バックグラウンドは200秒間の測定で1.6×10⁴カウントであった。正味の計数率の不確かさ（標準偏差）[cps] として最も近い値は、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.5"
+      },
+      {
+        "label_official": "2",
+        "text": "0.75"
+      },
+      {
+        "label_official": "3",
+        "text": "1.0"
+      },
+      {
+        "label_official": "4",
+        "text": "2.0"
+      },
+      {
+        "label_official": "5",
+        "text": "3.0"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "計数統計について、最も近いものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問10。計数統計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "試料からの放射線を100秒間測定したところ、3.6かける10の4乗カウントが得られた。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "一方、バックグラウンドは200秒間の測定で1.6かける10の4乗カウントであった。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正味の計数率の不確かさ、標準偏差、毎秒カウント、として最も近い値は、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.75。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3.0。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計数統計について、最も近いものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2.0です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ポアソン計数では計数エヌの分散はエヌ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "独立な試料・背景を時間で割って差し引く場合、分散はエヌ添字秒毎トン添字平方秒プラスエヌ、添字ビー割るティー、添字ビーの2乗を足し合わせる。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.5",
+      "error_span": "0.5",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.75",
+      "error_span": "0.75",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": "1.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3.0",
+      "error_span": "3.0",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "⁴",
+      "meaning": "式・化学式の記号",
+      "reading": "の4乗"
+    },
+    {
+      "literal": "×",
+      "meaning": "式・化学式の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "cps",
+      "meaning": "物理量の単位",
+      "reading": "毎秒カウント"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・変数",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "s/t",
+      "meaning": "単位とその指数",
+      "reading": "秒毎トン"
+    },
+    {
+      "literal": "s²",
+      "meaning": "物理量の単位",
+      "reading": "平方秒"
+    },
+    {
+      "literal": "N_b",
+      "meaning": "式・化学式の記号",
+      "reading": "エヌ、添字ビー"
+    },
+    {
+      "literal": "t_b",
+      "meaning": "式・化学式の記号",
+      "reading": "ティー、添字ビー"
+    },
+    {
+      "literal": "²",
+      "meaning": "式・化学式の記号",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "+",
+      "meaning": "式・化学式の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・化学式の記号",
+      "reading": "割る"
+    }
+  ]
+}
