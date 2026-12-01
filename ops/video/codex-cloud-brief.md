@@ -113,3 +113,9 @@ R5 reading JSON のトップレベルに任意の `visuals` 配列を置く。`s
 2. ops/video/codex-cloud-tasks.json の自分のタスク名の exams（examCode・channel・existingUnits）を見る。各試験について、origin/main の data/questions にあって existingUnits に無い年度・回・区分を新しい順に探し、1回分（その年度・回の公開問題ひとまとまり）を1 unit にする。unitId は既存の命名（例 `<examCode>-<年度コード>-<区分>-full`）にそろえ、manifest に channel・questionIds（data の順）・公式URL（sourcePdfUrl）を書く。
 3. A・A2・A3 のとおり台本を作る（中学生向け・各選択肢の振り返り・計算は pinned_numbers・算用数字・visuals）。公式正答と食い違う問は held。
 4. unit ごとにコミットして `cx/<タスク名>-20261201` に push。1試験につき古い順に最大3回分まで、全試験を回る。止まらず最後まで。最後に作った unit の一覧を units-<タスク名>.json として push。
+
+
+## F. 欠けている問題の洗い出しと補充（タスク名 inv01 / fill01〜）
+オーナー方針：動画は1資格1年度まるごと。過去問AI（kakomon-ai.jp）のデータが抜粋になっている回は、先にサイトのデータを補充してから動画にする。
+- inv01（洗い出し）：`git fetch origin ops/video-script-brief main` し、ops/video/cloud-units.json と cx/old*-20261201 の units-*.json の全 unit について、origin/main の data/questions の問番号が公式のその回の全問（公式PDF・正答表で問数を確認）をそろえているか調べる。欠けている unit ごとに {unitId, examCode, 公式の問数, データの問数, 欠けている問番号, 公式PDF URL, 欠けている理由の推定（図・著作権表示・取り込み漏れ等）} を ops/video/partial-inventory.json に書き、ブランチ `cx/inv01-20261201` に push。最後に件数の要約。
+- fill01〜（補充）：partial-inventory.json の担当分について、公式PDFから欠けている問を data/questions の既存の形式どおりに追加する（問題文・選択肢・公式正答・出典 sourcePdfUrl・解説は A2 の考え方で中学生にも分かるように）。図が必要な問は図を再描画して収録（文字を画像に置き換えない）。著作権上の掲載不可の表示がある試験は追加せず理由を記録。`pnpm validate:questions --exam=<exam>` と関連テストを通し、`cx/<タスク名>-20261201` に push。PR は作らない（Claude がまとめて公開する）。
