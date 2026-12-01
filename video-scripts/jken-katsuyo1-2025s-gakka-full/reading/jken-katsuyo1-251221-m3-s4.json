@@ -1,0 +1,356 @@
+{
+  "question_id": "jken-katsuyo1-251221-m3-s4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/251221_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/251221_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "問題3の解答欄(4)に答えてください。共通の問題文と解答群は次のとおりです。",
+    "conditions": [
+      "問題3 次のネットワークの利用に関する記述を読み，各設問に答えよ。\n\n\n      社内ネットワークでは，IP アドレスの設計ミスや誤設定による通信トラブルを防ぐ\n  ための知識が求められる。\n\n\n ＜設問１＞       次の IP アドレスに関する記述中の                  に入れるべき適切な字句を解\n  答群から選べ。\n\n\n      J 社のネットワーク構成は下図のとおりである。\n\n\n       インターネット\n\n  J社\n\n      ファイアウォール\n\n\n                        Web サーバ          DNS サーバ        メールサーバ\n            ルータ\n\n\n\n\n                  PC    PC   ・・・    PC          PC\n\n\n\n                       図 J 社のネットワーク構成図\n\n\n      J 社ではクラスレスのアドレス設計で各 PC を接続する社内ネットワークを構築し\n  ている。このネットワークにおいてサブネットマスクを 192.168.1.0/27 と設定した\n  場合，利用可能な IP アドレスの最大数は            (1)         である。また，このネットワーク\n  に接続する PC に設定できる IP アドレスには              (2)    がある。\n      次に，LAN 内の接続状況を整理するために，LAN 内のすべての PC の IP アドレスを\n  手動にて再設定したところ，特定の PC においてインターネットへの接続ができない\n  トラブルが発生した。LAN 内の他の PC に問題が発生していないことを踏まえると\n      (3)   可能性がある。\n      ネットワーク内に設定する PC の IP アドレスは，               (4)   を使用し動的にアドレ\n  ス設定することにより，IP アドレスの重複設定を防ぐことができる。\n\n\n\n\n\n\n          (1) の解答群\n           ア．30             イ．32     ウ．62            エ．64\n\n\n          (2) の解答群\n           ア．192.168.1.0             イ．192.168.1.2\n           ウ．192.168.1.31            エ．192.168.5.2\n\n\n          (3) の解答群\n           ア．特定の PC に設定した IP アドレスが重複している\n           イ．ルータの IP アドレスの設定が誤っている\n           ウ．ルータの LAN ケーブルが接続されていない\n\n\n          (4) の解答群\n           ア．DHCP                    イ．DNS\n           ウ．フィルタリング                 エ．ルーティング\n\n\n\n         ＜設問２＞      次のサーバに関する記述中の               に入れるべき適切な字句を解答群\n          から選べ。\n\n\n           サーバは Web サーバや DNS サーバなどさまざまなものがあり，セキュリティや役割\n          に応じたネットワークの分離が重要である。外部公開が前提である Web サーバや DNS\n          サーバは DMZ に設置されることが一般的である。一方，社内の機密データを扱う DB\n          サーバは       (5)   に設置される。\n           DMZ に配置された Web サーバが外部から HTTP 通信を受け付けるためには         (6)\n           番ポートを開放する必要がある。また，同じ DMZ に配置された DNS サーバの主な役\n          割は   (7)     と IP アドレスの相互変換である。\n\n\n          (5) ，(7) の解答群\n           ア．ドメイン名                   イ．プライベート IP アドレス\n           ウ．メールアドレス                 エ．社外 LAN\n           オ．社内 LAN\n\n\n          (6) の解答群\n           ア．21             イ．25     ウ．80            エ．443"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DHCP"
+      },
+      {
+        "label_official": "イ",
+        "text": "DNS"
+      },
+      {
+        "label_official": "ウ",
+        "text": "フィルタリング"
+      },
+      {
+        "label_official": "エ",
+        "text": "ルーティング"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "問題3の解答欄4に当てはまる選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。ネットワークの利用。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題3の解答欄4に当てはまる選択肢を選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題3次のネットワークの利用に関する記述を読み、各設問に答えよ。社内ネットワークでは、アイピーアドレスの設計ミスや誤設定による通信トラブルを防ぐための知識が求められる。設問1。次のアイピーアドレスに関する記述中の、に入れるべき適切な字句を解答群から選べ。ジェー社のネットワーク構成は下図のとおりである。インターネット。ジェー社。ファイアウォール。ウェブサーバ、ディーエヌエスサーバ、メールサーバルータ。ピーシー、ピーシー、ピーシー、ピーシー。図ジェー社のネットワーク構成図。ジェー社ではクラスレスのアドレス設計で各ピーシーを接続する社内ネットワークを構築している。このネットワークにおいてサブネットマスクを192.168.1.27分の0と設定した場合、利用可能なアイピーアドレスの最大数は、解答欄1、である。また、このネットワークに接続するピーシーに設定できるアイピーアドレスには、解答欄2、がある。次に、ラン内の接続状況を整理するために、ラン内のすべてのピーシーのアイピーアドレスを手動にて再設定したところ、特定のピーシーにおいてインターネットへの接続ができないトラブルが発生した。ラン内の他のピーシーに問題が発生していないことを踏まえると。解答欄3、可能性がある。ネットワーク内に設定するピーシーのアイピーアドレスは、解答欄4、を使用し動的にアドレス設定することにより、アイピーアドレスの重複設定を防ぐことができる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "ネットワークの利用の図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ディーエイチシーピー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ディーエヌエス。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。フィルタリング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ルーティング。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題3の解答欄4に当てはまる選択肢を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ディーエイチシーピーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ディーエイチシーピー、という内容でした。動的なアイピー割当てはディーエイチシーピー。ディーエイチシーピーは端末へアイピー設定を動的に割り当てる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ディーエヌエス、という内容でした。アイピーアドレスは、通信相手を区別するための番号です。ディーエヌエスはドメイン名をアイピーアドレス等へ変換する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、フィルタリング、という内容でした。フィルタリングは通信の許可、拒否を制御する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-エ",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ルーティング、という内容でした。ルーティングはパケットの転送経路を選択する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "ディーエイチシーピーは端末へアイピー設定を動的に割り当てる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "DHCP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DNS",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "フィルタリング",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ルーティング",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-エ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "0/27",
+      "meaning": "分数",
+      "reading": "27分の0"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄1"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄2"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄3"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄4"
+    },
+    {
+      "literal": "Web",
+      "meaning": "略語の読み",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "LAN",
+      "meaning": "略語の読み",
+      "reading": "ラン"
+    },
+    {
+      "literal": "DNS",
+      "meaning": "略語の読み",
+      "reading": "ディーエヌエス"
+    },
+    {
+      "literal": "IP",
+      "meaning": "略語の読み",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字または略語",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "PC",
+      "meaning": "英字または略語",
+      "reading": "ピーシー"
+    },
+    {
+      "literal": "DHCP",
+      "meaning": "英字または略語",
+      "reading": "ディーエイチシーピー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "ネットワークの利用の図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jken-katsuyo1/251221-p7-vector.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-answer",
+        "reason-イ",
+        "reason-ウ",
+        "reason-エ"
+      ],
+      "kind": "term_list",
+      "title": "ネットワークの利用",
+      "rows": [
+        [
+          "IPアドレス",
+          "通信相手を区別するための番号"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,584 @@
+{
+  "question_id": "jken-katsuyo1-251221-m6-s2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/251221_mondaijk01.pdf",
+    "answer_url": "https://www.jken.sgec.or.jp/common/pdf/past_test/251221_kaitojk01.pdf"
+  },
+  "original": {
+    "prompt": "問題6の解答欄(2)に答えてください。共通の問題文と解答群は次のとおりです。",
+    "conditions": [
+      "問題6 この問題で使用する表計算ソフトの仕様を読み，各設問に答えよ。\n\n\n      この問題で使用する表計算ソフトの仕様は下記のとおりである。\n  AVERAGE 関数\n      指定した範囲に含まれる数値の平均値を返す。\n      書式：AVERAGE(範囲)\n\n\n  CONCATENATE 関数\n      複数の文字列を結合して１つにまとめた文字列を返す。\n      書式：CONCATENATE(文字列１, 文字列２, …)\n\n\n  COUNTIF 関数\n      指定した範囲に含まれるセルのうち，条件に一致するセルの個数を返す。\n      書式：COUNTIF(範囲，条件)\n\n\n  INDEX関数\n      範囲の左上端から行と列をそれぞれ1，2，…と数え，範囲に含まれる行位置と列\n      位置で指定したセルの値を返す。\n      書式：INDEX(範囲, 行位置, 列位置)\n\n\n  MATCH関数\n      検査範囲から検査値が存在するセルの相対的な位置を返す。位置は1から始まる\n      相対的な値である。検査範囲は1行または1列である。検査の型は，検査値と等し\n      い最初の値を検索する場合は0，検査値以下の最大の値を検索する場合は1，検査\n      値以上の最小の値を検索する場合は-1を指定する。\n      書式：MATCH(検査値, 検査範囲, 検査の型)\n\n\n  ROUNDUP 関数\n      指定した桁で値を切り上げる。桁数が正の数であれば小数点以下，負の数であ\n      れば小数点以上の桁になる。例えば，１にすると小数点以下第2位以下の桁を切\n      り上げて小数点以下第１位までを表示し，-1にすると１の位以下の桁を切り上\n      げる。\n      書式：ROUNDUP(値，桁数)\n\n\n  SUM 関数\n      指定した範囲に含まれる数値の合計値を返す。\n      書式：SUM(範囲)\n\n\n\n\n\n\n          SUMPRODUCT 関数\n              同じ行数と列数をもつ２つの範囲において，相対位置が同じ要素同士の積を計\n              算してその合計を返す。\n              書式：SUMPRODUCT(範囲１, 範囲２)\n\n\n          式\n              ＝に続いて計算式や関数などを入力する。\n\n\n          セル番地の絶対参照\n              セル番地に＄を付けることで，絶対番地（絶対参照）を表す。\n\n\n          別シートの参照\n              シート名に「！」を付けてセル位置を指定することにより，別のシートを参照で\n              きる。 例：シート名「集計」のセルA1を参照する場合は，\n                                         「集計!A1」と記述する。\n\n\n           Ｊ大学で情報の講座を担当しているＸ先生は，受講している 20 名の学生が提出し\n          たレポートの評価を表計算ソフトで管理している。今期の授業が終了したので，Ｘ先\n          生はレポートの評価と筆記試験の評価を合わせた成績を計算して大学の教務部へ提\n          出しなければならない。\n\n\n         ［レポートシートについて］\n           Ｘ先生は「レポート」シートに提出されたレポートの評価をまとめている。今期は\n          ３つ出題しており，最高を 5，最低を 1 とした５段階評価で入力した。なお，レポー\n          トを提出していない場合は未入力である。シートの 21 行までデータを入力した。\n\n                           学籍番号     氏名   No1 No2 No3\n\n\n\n\n                             図１   「レポート」シート\n\n\n         ＜設問１＞     次の「レポート」シートの集計に関する記述中の              □   に入れるべき\n          適切な字句を解答群から選べ。\n\n\n           「レポート」シートの F 列に，3 つのレポートの評価を平均して 20 倍した値を表示\n          する。ただし，未提出のレポートは 0 点として計算し，小数点以下は切り上げる。\n           その後，レポート評価の高い学生を調べたいので点数の降順に並べ替えた。\n\n\n\n\n        図２    レポート点を計算して並べ替えた「レポート」シート\n\n\n ・セル F2 に次の式を入力した。この式は，セル F3～F21 に複写する。\n  ＝   (1)\n\n\n (1) の解答群\n  ア．ROUNDUP(AVERAGE(C$2:E$2) * 20, 0)\n  イ．ROUNDUP(AVERAGE(C3:E2), 0) * 20\n  ウ．ROUNDUP(SUM(C2:E2) / 3, 0)\n  エ．ROUNDUP(SUM(C2:E2) / 3 * 20, 0)\n\n\n\n［定期試験シートについて］\n  期の中で定 期試験（中 間試験と期 末試験）を 行った。Ｘ 先生の定期 試験では Web\n フォームを利用して学生に解答を入力させた。Web フォームには配点と正解を設定す\n ると自動採点する機能があり，Ｘ先生はその結果をダウンロードして「定期試験」シー\n トに入力した。定期試験は受講生全員が解答しており，41 行まで入力してある。なお，\n ダウンロードしたデータの並びは解答を受け付けた順に並んでおり，区分は 1 が中間\n 試験，2 が期末試験である。\n  また，後の処理でデータを検索するために区分と学籍番号を結合した値を D 列に表\n 示する。セル D2 に「＝CONCATENATE(C2, A2)」を入力した。この式は，セル D3～D41\n に複写する。\n\n\n\n\n                      図３    「定期試験」シート\n\n\n\n\n\n\n         ＜設問２＞       次の「評価」シートの作成に関する記述中の                       □   に入れるべき適切\n          な字句を解答群から選べ。\n\n\n           レポート評価と定期試験の結果をまとめた「評価」シートを作成する。\n\n\n\n\n                                        図４   「評価」シート\n\n\n          ・A 列の学籍番号と B 列の氏名は，\n                            「レポート」シートから複写して学籍番号の昇順に\n           並べ替えた。\n          ・C 列は「レポート」シートの点数を参照して表示する。セル C3 に次の式を入力した。\n           この式は，セル C4～C22 まで複写する。\n           ＝INDEX(     (2)     , MATCH(A3,    (3)   , 0) ,1)\n\n\n          ・D 列の試験区分１の点数は，「定期試験」シートを参照して表示する。セル D3 に次\n           の式を入力した。この式は，セル D4～D22 およびセル E3～E22 に複写する。\n           ＝INDEX(     (4)     , MATCH(CONCATENATE(D$2, $A3),   (5)   , 0), 1)\n\n\n          ・F 列の総合点は，レポート，中間（試験区分が 1），期末（試験区分が 2）の各点数\n           に重みを掛けたものを合計して表示する。重みはセル I2～K2 に格納している。例え\n           ば，学籍番号 S01002 の学生は 94×0.4＋80×0.4＋90×0.2＝87.6 となり，小数点以\n           下を切り上げて 88 となる。セル F3 に次の式を入力した。この式は，セル F4～F22\n           に複写する。\n           ＝ROUNDUP(     (6)     , 0)\n\n\n          (2) ，(3) の解答群\n           ア．レポート!A$2:A$21                          イ．レポート!$A2:$A21\n           ウ．レポート!$A2:A$21                          エ．レポート!F$2:F$21\n           オ．レポート!$F2:$F21                          カ．レポート!$F2:F$21\n\n\n          (4) ，(5) の解答群\n           ア．定期試験!$B$2:$B$41                        イ．定期試験!$B2:$B41\n           ウ．定期試験!B$2:B$41                          エ．定期試験!$D$2:$D$41\n           オ．定期試験!$D2:$D41                          カ．定期試験!D$2:D$41\n\n\n\n\n (6) の解答群\n  ア．SUMPRODUCT(C$3:E$3, I$2:K$2)      イ．SUMPRODUCT(C$3:E$3, I2:K2)\n  ウ．SUMPRODUCT(C3:E3, I$2:K$2)        エ．SUMPRODUCT(C3:E3, I2:K2)\n\n\n\n＜設問３＞    次の「集計」シートの作成に関する記述中の                     □   に入れるべき適切\n な字句を解答群から選べ。\n\n\n  「評価」シートの総合点をもとに，成績表に表示する評価値ごとの人数を集計した\n 「集計」シートを作成する。成績表の評価値は，90 点以上が S ランク，80 点以上 89\n 点以下が A ランク，70 点以上 79 点以下が B ランク，60 点以上 69 点以下が C ランク，\n 60 点未満が D ランクである。\n\n\n\n\n                        図５       「集計」シート\n\n\n ・A 列にはランク，B 列と C 列には，ランクごとの最小点と最大点を入力した。\n\n\n ・セル D2 に S ランクの人数を表示するため次の式を入力した。\n  ＝   (7)\n\n\n ・セル D3 に A ランクの人数を求めるため次の式を入力した。この式は，セル D4～D6\n  に複写する。\n  ＝   (8)\n\n\n (7) の解答群\n  ア．COUNTIF(評価!F3:F22, \">90\")         イ．COUNTIF(評価!F3:F22, \">=90\")\n  ウ．COUNTIF(評価!F3:F22, \"<100\")        エ．COUNTIF(評価!F3:F22, \"<=100\")\n\n\n (8) の解答群\n  ア．COUNTIF(評価!F$3:F$22, CONCATENATE(\"<\", B3)) - SUM(D$2:D2)\n  イ．COUNTIF(評価!F$3:F$22, CONCATENATE(\"<\", C3)) - SUM(D$2:D2)\n  ウ．COUNTIF(評価!F$3:F$22, CONCATENATE(\">=\", B3)) - SUM(D$2:D2)\n  エ．COUNTIF(評価!F$3:F$22, CONCATENATE(\">=\", C3)) - SUM(D$2:D2)"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "レポート!A$2:A$21"
+      },
+      {
+        "label_official": "イ",
+        "text": "レポート!$A2:$A21"
+      },
+      {
+        "label_official": "ウ",
+        "text": "レポート!$A2:A$21"
+      },
+      {
+        "label_official": "エ",
+        "text": "レポート!F$2:F$21"
+      },
+      {
+        "label_official": "オ",
+        "text": "レポート!$F2:$F21"
+      },
+      {
+        "label_official": "カ",
+        "text": "レポート!$F2:F$21"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "問題6の解答欄2に当てはまる選択肢を一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問36。「レポート」シートの集計。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問題6の解答欄2に当てはまる選択肢を選べ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "問題6この問題で使用する表計算ソフトの仕様を読み、各設問に答えよ。この問題で使用する表計算ソフトの仕様は下記のとおりである。エーブイイーアールエージーイー関数指定した範囲に含まれる数値の平均値を返す。書式、エーブイイーアールエージーイー、範囲。シーオーエヌシーエーティーイーエヌエーティーイー関数複数の文字列を結合して1つにまとめた文字列を返す。書式、シーオーエヌシーエーティーイーエヌエーティーイー、文字列1、文字列2。シーオーユーエヌティーアイエフ関数指定した範囲に含まれるセルのうち、条件に一致するセルの個数を返す。書式、シーオーユーエヌティーアイエフ、範囲、条件。アイエヌディーイーエックス関数範囲の左上端から行と列をそれぞれ1、2、と数え、範囲に含まれる行位置と列位置で指定したセルの値を返す。書式、アイエヌディーイーエックス、範囲、行位置、列位置。エムエーティーシーエイチ関数検査範囲から検査値が存在するセルの相対的な位置を返す。位置は1から始まる相対的な値である。検査範囲は1行または1列である。検査の型は、検査値と等しい最初の値を検索する場合は0、検査値以下の最大の値を検索する場合は1、検査値以上の最小の値を検索する場合は、1を指定する。書式、エムエーティーシーエイチ、検査値、検査範囲、検査の型。アールオーユーエヌディーユーピー関数指定した桁で値を切り上げる。桁数が正の数であれば小数点以下、負の数であれば小数点以上の桁になる。例えば、1にすると小数点以下第2位以下の桁を切り上げて小数点以下第1位までを表示し、マイナス1にすると1の位以下の桁を切り上げる。書式、アールオーユーエヌディーユーピー、値、桁数。エスユーエム関数指定した範囲に含まれる数値の合計値を返す。書式、エスユーエム、範囲。エスユーエムピーアールオーディーユーシーティー関数同じ行数と列数をもつ2つの範囲において、相対位置が同じ要素同士の積を計算してその合計を返す。書式、エスユーエムピーアールオーディーユーシーティー、範囲1、範囲2。式。に等しいに続いて計算式や関数などを入力する。セル番地の絶対参照セル番地にドルを付けることで、絶対番地、絶対参照、を表す。別シートの参照シート名に。を付けてセル位置を指定することにより、別のシートを参照できる。例、シート名集計のセルエー1を参照する場合は。集計。エー1と記述する。ジェー大学で情報の講座を担当しているエックス先生は、受講している20名の学生が提出したレポートの評価を表計算ソフトで管理している。今期の授業が終了したので、エックス先生はレポートの評価と筆記試験の評価を合わせた成績を計算して大学の教務部へ提出しなければならない。レポートシートについて。エックス先生はレポートシートに提出されたレポートの評価をまとめている。今期は。3つ出題しており、最高を5、最低を1とした5段階評価で入力した。なお、レポートを提出していない場合は未入力である。シートの21行までデータを入力した。学籍番号、氏名、No1No2No3。図1、レポートシート。設問2。次の評価シートの作成に関する記述中の、空欄、に入れるべき適切な字句を解答群から選べ。レポート評価と定期試験の結果をまとめた評価シートを作成する。図4、評価シート。エー列の学籍番号とビー列の氏名は。レポートシートから複写して学籍番号の昇順に並べ替えた。シー列はレポートシートの点数を参照して表示する。セルシー3に次の式を入力した。この式は、セルシー4からシー22まで複写する。に等しいアイエヌディーイーエックス、解答欄2、エムエーティーシーエイチ、エー3、解答欄3、0、1。ディー列の試験区分1の点数は、定期試験シートを参照して表示する。セルディー3に次の式を入力した。この式は、セルディー4からディー22およびセルイー3からイー22に複写する。に等しいアイエヌディーイーエックス、解答欄4、エムエーティーシーエイチ、シーオーエヌシーエーティーイーエヌエーティーイー、ディードル2、ドルエー3、解答欄5、0、1。エフ列の総合点は、レポート、中間、試験区分が1、期末、試験区分が2、の各点数に重みを掛けたものを合計して表示する。重みはセルアイ2からケー2に格納している。例えば、学籍番号エス01002の学生は94かける0.4プラス80かける0.4プラス90かける0.2に等しい87.6となり、小数点以下を切り上げて88となる。セルエフ3に次の式を入力した。この式は、セルエフ4からエフ22。に複写する。に等しいアールオーユーエヌディーユーピー、解答欄6、0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "レポートシートの集計の図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-ア",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。レポート。エードル2、エードル21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-イ",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。レポート。ドルエー2、ドルエー21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-ウ",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。レポート。ドルエー2、エードル21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-エ",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。レポート。エフドル2、エフドル21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "choice-オ",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ。レポート。ドルエフ2、ドルエフ21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "choice-カ",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ。レポート。ドルエフ2、エフドル21。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問題6の解答欄2に当てはまる選択肢を一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。レポート。エフドル2、エフドル21です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、レポート。エフドル2、エフドル21、という内容でした。条件は、1行、1列、20名、21行、20倍です。アイエヌディーイーエックスの対象は評価点のエフ列。評価点列エフの全データ範囲を下方向へずらさず参照できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "reason-ア",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、レポート。エードル2、エードル21、という内容でした。学籍番号列エーの全データ範囲を下方向へずらさずに検索できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-イ",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、レポート。ドルエー2、ドルエー21、という内容でした。行番号が固定されず、下への複写で検索対象がずれる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-ウ",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、レポート。ドルエー2、エードル21、という内容でした。開始行が固定されず範囲が変わる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "reason-オ",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは、レポート。ドルエフ2、ドルエフ21、という内容でした。エフ列の範囲の行が固定されていない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "reason-カ",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは、レポート。ドルエフ2、エフドル21、という内容でした。開始行が固定されていない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "評価点列エフの全データ範囲を下方向へずらさず参照できます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "レポート!A$2:A$21",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ア"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "レポート!$A2:$A21",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-イ"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "レポート!$A2:A$21",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-ウ"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "レポート!F$2:F$21",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "レポート!$F2:$F21",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-オ"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "レポート!$F2:F$21",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-カ"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(2)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄2"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄3"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄4"
+    },
+    {
+      "literal": "(5)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄5"
+    },
+    {
+      "literal": "(6)",
+      "meaning": "解答欄番号",
+      "reading": "解答欄6"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の数",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または端子の極性",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    },
+    {
+      "literal": "~",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "□",
+      "meaning": "空欄記号",
+      "reading": "空欄"
+    },
+    {
+      "literal": ":",
+      "meaning": "項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "…",
+      "meaning": "省略または項目区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "$",
+      "meaning": "ドルまたはセルの固定",
+      "reading": "ドル"
+    },
+    {
+      "literal": "「",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用の区切り",
+      "reading": ""
+    },
+    {
+      "literal": "(",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足や式の範囲",
+      "reading": "、"
+    },
+    {
+      "literal": "[",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "]",
+      "meaning": "範囲の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "-",
+      "meaning": "区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "AVERAGE",
+      "meaning": "英字または略語",
+      "reading": "エーブイイーアールエージーイー"
+    },
+    {
+      "literal": "CONCATENATE",
+      "meaning": "英字または略語",
+      "reading": "シーオーエヌシーエーティーイーエヌエーティーイー"
+    },
+    {
+      "literal": "COUNTIF",
+      "meaning": "英字または略語",
+      "reading": "シーオーユーエヌティーアイエフ"
+    },
+    {
+      "literal": "INDEX",
+      "meaning": "英字または略語",
+      "reading": "アイエヌディーイーエックス"
+    },
+    {
+      "literal": "MATCH",
+      "meaning": "英字または略語",
+      "reading": "エムエーティーシーエイチ"
+    },
+    {
+      "literal": "ROUNDUP",
+      "meaning": "英字または略語",
+      "reading": "アールオーユーエヌディーユーピー"
+    },
+    {
+      "literal": "SUM",
+      "meaning": "英字または略語",
+      "reading": "エスユーエム"
+    },
+    {
+      "literal": "SUMPRODUCT",
+      "meaning": "英字または略語",
+      "reading": "エスユーエムピーアールオーディーユーシーティー"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字または略語",
+      "reading": "エー"
+    },
+    {
+      "literal": "J",
+      "meaning": "英字または略語",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "X",
+      "meaning": "英字または略語",
+      "reading": "エックス"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字または略語",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字または略語",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字または略語",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字または略語",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "英字または略語",
+      "reading": "エフ"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字または略語",
+      "reading": "アイ"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字または略語",
+      "reading": "ケー"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字または略語",
+      "reading": "エス"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "「レポート」シートの集計の図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/jken-katsuyo1/251221-p14-figure1.png",
+    "/images/questions/jken-katsuyo1/251221-p15-figure1.png",
+    "/images/questions/jken-katsuyo1/251221-p15-figure2.png",
+    "/images/questions/jken-katsuyo1/251221-p16-figure1.png",
+    "/images/questions/jken-katsuyo1/251221-p17-figure1.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "「レポート」シートの集計の計算",
+      "pinned_numbers": [
+        "1 行",
+        "1 列",
+        "20 名",
+        "21 行",
+        "20 倍",
+        "0 点",
+        "89 点",
+        "79 点"
+      ],
+      "rows": [
+        [
+          "条件",
+          "1 行、1 列、20 名"
+        ],
+        [
+          "結果",
+          "レポート!F$2:F$21"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
