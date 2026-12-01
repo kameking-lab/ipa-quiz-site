@@ -122,7 +122,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ボイラーを輸入した者は、原則として、構造検査を受けなければならない、という記述です。",
+      "say": "正解は1番。輸入した人が構造検査を受けるという記述が、法令上適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "輸入したボイラーは原則として使用検査の対象となる。国内製造時の構造検査と区別する。",
+      "say": "1番は、ボイラーを輸入した人が構造検査を受けるとしています。構造検査は、国内で製造したボイラーの構造などを確認する検査です。輸入したボイラーは、原則として使用検査の対象です。2番の落成検査は設置された状態の確認で、合格などの要件を満たすと検査証が交付されます。3番は検査証を更新する際の性能検査です。4番は検査証の期間が原則1年で、性能検査によって期間を調整できるという内容です。5番のように使用を廃止したものを再び設置する場合も、使用検査を受けます。",
       "transform_codes": [
         "format"
       ],
@@ -142,7 +142,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "落成検査、性能検査、使用検査は、それぞれ対象となる段階が異なる。",
+      "say": "輸入や廃止後の再設置は使用検査、検査証の更新は性能検査と、場面で見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,8 +151,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ボイラーを輸入した者は、原則として、構造検査を受けなければならない",
-      "error_span": null,
+      "judgement_span": "構造検査",
+      "error_span": "構造検査",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -160,7 +160,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "落成検査に合格したボイラー又は所轄労働基準監督署長が落成検査の必要がないと認めたボイラーについては、ボイラー検査証が交付される",
-      "error_span": "落成検査に合格したボイラー又は所轄労働基準監督署長が落成検査の必要がないと認めたボイラーについては、ボイラー検査証が交付される",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ボイラー検査証の有効期間の更新を受けようとする者は、原則として登録性能検査機関が行う性能検査を受けなければならない",
-      "error_span": "ボイラー検査証の有効期間の更新を受けようとする者は、原則として登録性能検査機関が行う性能検査を受けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ボイラー検査証の有効期間は、原則として１年であるが、登録性能検査機関は、性能検査の結果により１年未満又は１年を超え２年以内の期間を定めて更新することができる",
-      "error_span": "ボイラー検査証の有効期間は、原則として１年であるが、登録性能検査機関は、性能検査の結果により１年未満又は１年を超え２年以内の期間を定めて更新することができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -184,15 +184,41 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "使用を廃止したボイラーを再び設置しようとする者は、使用検査を受けなければならない",
-      "error_span": "使用を廃止したボイラーを再び設置しようとする者は、使用検査を受けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
   ],
   "evidence": [
     {
-      "claim": "輸入したボイラーは原則として使用検査の対象となる。 国内製造時の構造検査と区別する。",
+      "claim": "ボイラー及び圧力容器安全規則の構造検査、使用検査、落成検査、検査証及び性能検査。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "場面で見分ける検査",
+      "rows": [
+        [
+          "国内で製造",
+          "構造検査"
+        ],
+        [
+          "輸入・廃止後の再設置",
+          "使用検査"
+        ],
+        [
+          "設置した状態の確認",
+          "落成検査"
+        ],
+        [
+          "検査証の更新",
+          "性能検査"
+        ]
+      ],
+      "caption": "どの段階の検査かを確認"
     }
   ]
 }

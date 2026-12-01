@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。煙管や水管の取付部からボイラー水の漏れが生じていた場合です。",
+      "say": "正解は3番。管の取付部からボイラー水が漏れることは、内面腐食の原因に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "管の取付部から漏れたボイラー水は外面腐食の原因になる。内面腐食は溶存酸素、不十分な保存、酸洗浄の不備、残留応力等との関連を調べる。",
+      "say": "3番は管を取り付けた所からボイラー水が外へ漏れるという内容です。外へ出た水は、外の面をぬらして傷めるので、外面腐食の原因です。1番の残留応力とは加工や溶接のあと材料に残る力です。この力がある所は腐食の影響を受けることがあります。2番の保存剤が薄すぎる場合は、休止中に水と触れる内面が守られません。4番の溶存酸素は、水に溶けている酸素で、内面を傷める原因になります。5番の酸洗浄で不手際があると、洗浄液が接した内面に影響が出ることがあります。",
       "transform_codes": [
         "format"
       ],
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "水の漏れが発生する位置と、腐食が進む面の内外を対応させて判断します。",
+      "say": "腐食を見分けるときは、原因となる水や薬品が設備のどちら側に触れたかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "材料の成形加工や溶接加工による残留応力が生じていた場合",
-      "error_span": "材料の成形加工や溶接加工による残留応力が生じていた場合",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -161,15 +161,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "満水保存法で保存剤の濃度が低すぎた場合",
-      "error_span": "満水保存法で保存剤の濃度が低すぎた場合",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "煙管や水管の取付部からボイラー水の漏れが生じていた場合",
-      "error_span": null,
+      "judgement_span": "ボイラー水の漏れ",
+      "error_span": "ボイラー水の漏れ",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "給水中に溶存酸素が含まれていた場合",
-      "error_span": "給水中に溶存酸素が含まれていた場合",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -185,9 +185,27 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "酸洗浄に不手際があった場合",
-      "error_span": "酸洗浄に不手際があった場合",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "腐食した面と原因",
+      "rows": [
+        [
+          "内面",
+          "残留応力・不十分な保存・溶存酸素・洗浄不良"
+        ],
+        [
+          "外面",
+          "管の取付部から外へ漏れた水"
+        ]
+      ],
+      "caption": "水が触れた側を考える"
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。鏡板は、鋼板を切断後に常温で曲げローラによって成形し、その後、胴に取り付ける端面には、必要な開先加工を行っておくです。",
+      "say": "正解は3番。鏡板を常温で曲げローラによって成形する、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "鏡板は一般に加熱してプレスなどで成形する。",
+      "say": "3番は、胴の端をふさぐ鏡板を、切った鋼板から常温の曲げローラで成形するとしています。鏡板ではふくらみがある形を作るので、一般に加熱して型で押すプレスなどで成形します。2番のローラは、平らな板を丸めて円筒形の胴を作る話です。1番のころ広げ法は、管の端を広げて取り付ける方法です。4番では、水管を曲げても、つぶれて断面が変わらないようにします。5番では、円筒形にした炉筒に特殊なローラで波形を付けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "平板を常温で曲げローラにかけるという胴板の製作に近い説明を、鏡板の成形に当てはめている点が誤り。",
+      "say": "円筒形の胴とふくらみのある鏡板では、部材の形に応じて成形方法が異なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "管ステーの取り付けは、ころ広げ法によるが、溶接により取り付けることができる",
-      "error_span": "管ステーの取り付けは、ころ広げ法によるが、溶接により取り付けることができる",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,15 +156,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "胴板の曲げ加工は、板厚が38㎜程度までの鋼板は、曲げローラで、それ以上の厚みがある鋼板は、水圧プレスで加工する",
-      "error_span": "胴板の曲げ加工は、板厚が38㎜程度までの鋼板は、曲げローラで、それ以上の厚みがある鋼板は、水圧プレスで加工する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "鏡板は、鋼板を切断後に常温で曲げローラによって成形し、その後、胴に取り付ける端面には、必要な開先加工を行っておく",
-      "error_span": null,
+      "judgement_span": "常温で曲げローラによって成形",
+      "error_span": "常温で曲げローラによって成形",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水管ボイラーの水管の管曲げ加工は、管曲げ後も断面が真円となるようにする",
-      "error_span": "水管ボイラーの水管の管曲げ加工は、管曲げ後も断面が真円となるようにする",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,7 +180,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "波形炉筒は、厚板でない場合には、鋼板を円筒形としたものを、特殊ロール機を用いて波形に成形する",
-      "error_span": "波形炉筒は、厚板でない場合には、鋼板を円筒形としたものを、特殊ロール機を用いて波形に成形する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -195,6 +195,16 @@
       "literal": "mm",
       "meaning": "単位・略語・記号",
       "reading": "ミリメートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "鏡板は一般に加熱してプレスなどで成形",
+      "error_span": "常温で曲げローラによって成形"
     }
   ]
 }

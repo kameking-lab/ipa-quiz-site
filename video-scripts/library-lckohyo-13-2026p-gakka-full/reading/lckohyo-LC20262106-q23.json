@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。鋼種の規格の名称は、圧力配管用炭素鋼鋼管。鋼種の記号は、エスティーピーティーです。",
+      "say": "正解は4番。圧力配管用炭素鋼鋼管とエスティーピーティーの組み合わせが適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "圧力配管用炭素鋼鋼管の記号はエスティーピージーである。エスティーピーティーは高温配管用炭素鋼鋼管を表す。鋼種の用途と記号の組合せを区別する。設問は、用途の名称と材料記号の組合せが不適切なものを選びます。",
+      "say": "4番は、圧力配管に使う炭素鋼の管に、エスティーピーティーという記号を当てています。圧力配管用の記号はエスティーピージーです。末尾がティーの方は高温配管用なので、用途と記号が合いません。1番のエスビーはボイラーや圧力容器用の鋼板、2番のエスエムは溶接構造用の圧延鋼材です。3番のエスティーエスは高圧配管用の鋼管、5番のエスティービーエーはボイラーや熱交換器用の合金鋼鋼管です。",
       "transform_codes": [
         "label",
         "format"
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "圧力配管用と高温配管用の二つの用途を、記号の末尾まで照合してください。",
+      "say": "圧力配管用と高温配管用は、記号の最後がジーかティーかで区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ボイラ及び圧力容器用炭素鋼及びモリブデン鋼鋼板\nSB",
-      "error_span": "ボイラ及び圧力容器用炭素鋼及びモリブデン鋼鋼板\nSB",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -171,7 +171,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "溶接構造用圧延鋼材\nSM",
-      "error_span": "溶接構造用圧延鋼材\nSM",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -179,15 +179,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "高圧配管用炭素鋼鋼管\nSTS",
-      "error_span": "高圧配管用炭素鋼鋼管\nSTS",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "圧力配管用炭素鋼鋼管\nSTPT",
-      "error_span": null,
+      "judgement_span": "STPT",
+      "error_span": "STPT",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ボイラ・熱交換器用合金鋼鋼管\nSTBA",
-      "error_span": "ボイラ・熱交換器用合金鋼鋼管\nSTBA",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -250,6 +250,34 @@
       "literal": "STPG",
       "meaning": "変数・略語・ラベル",
       "reading": "エスティーピージー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "鋼管の記号と用途",
+      "rows": [
+        [
+          "STPG",
+          "圧力配管用炭素鋼鋼管"
+        ],
+        [
+          "STPT",
+          "高温配管用炭素鋼鋼管"
+        ],
+        [
+          "STS",
+          "高圧配管用炭素鋼鋼管"
+        ]
+      ],
+      "caption": "圧力・高温・高圧で記号が異なる"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "圧力配管用炭素鋼鋼管、 高温配管用炭素鋼鋼管、高圧配管用炭素鋼鋼管のJISはそれぞれG 3454、G 3456、G 3455。",
+      "source": "https://www.jisc.go.jp/app/jis/general/GnrJISSearch.html"
     }
   ]
 }

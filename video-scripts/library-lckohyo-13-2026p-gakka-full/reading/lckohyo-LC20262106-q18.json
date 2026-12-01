@@ -121,7 +121,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ボイラー室には、ボイラー検査証並びにボイラー取扱者全員の資格及び氏名を見やすい箇所に表示しなければならない、という記述です。",
+      "say": "正解は2番。取扱者全員の資格と氏名を表示するという定めは、ありません。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "表示する職名・氏名はボイラー取扱作業主任者のものであり、取扱者全員の資格と氏名を表示するという規定ではない。",
+      "say": "2番は、ボイラー検査証とともに、取扱者全員の資格と氏名を表示するという内容です。法令で氏名などを関係者に周知する対象は、作業を指揮するボイラー取扱作業主任者です。全員の資格と氏名を表示するとの定めとは違います。1番は関係者以外の立入りを禁じ、その旨を表示する規定です。3番は、れんが積みと本体に隙間ができたときに直す規定です。4番は、必要なときを除いて引火しやすい物を持ち込ませないという規定です。5番は、主任者が燃焼の状態を確認できるようにする規定です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -139,7 +139,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "立入禁止、防火、燃焼監視等の管理事項も確認する。",
+      "say": "ボイラー室の表示は、立入禁止の掲示と、作業主任者の氏名などの周知を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -149,14 +149,14 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ボイラー室その他のボイラー設置場所には、関係者以外の者がみだりに立ち入ることを禁止し、かつ、その旨を見やすい箇所に表示しなければならない",
-      "error_span": "ボイラー室その他のボイラー設置場所には、関係者以外の者がみだりに立ち入ることを禁止し、かつ、その旨を見やすい箇所に表示しなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ボイラー室には、ボイラー検査証並びにボイラー取扱者全員の資格及び氏名を見やすい箇所に表示しなければならない",
+      "judgement_span": "ボイラー取扱者全員の資格及び氏名",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-10"
@@ -165,7 +165,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ボイラーとれんが積みとの間に隙間が生じたときは、すみやかに補修しなければならない",
-      "error_span": "ボイラーとれんが積みとの間に隙間が生じたときは、すみやかに補修しなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -173,7 +173,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ボイラー室には、必要がある場合のほか、引火しやすいものを持ち込ませてはならない",
-      "error_span": "ボイラー室には、必要がある場合のほか、引火しやすいものを持ち込ませてはならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "煙突からの排ガスの排出状況を観測するための窓をボイラー室に設置する等、ボイラー取扱作業主任者が燃焼が正常に行われていることを容易に監視することができる措置を講じなければならない",
-      "error_span": "煙突からの排ガスの排出状況を観測するための窓をボイラー室に設置する等、ボイラー取扱作業主任者が燃焼が正常に行われていることを容易に監視することができる措置を講じなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -190,6 +190,16 @@
     {
       "claim": "表示する職名・氏名はボイラー取扱作業主任者のものであり、取扱者全員の資格と氏名を表示するという規定ではない。",
       "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "全員ではなく、作業主任者の氏名などを周知",
+      "error_span": "ボイラー取扱者全員の資格及び氏名"
     }
   ]
 }

@@ -151,7 +151,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーは、押込通風。ビーは、誘引通風。シーは、平衡通風です。",
+      "say": "正解は4番。エーは押込通風、ビーは誘引通風、シーは平衡通風です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーは押込通風、ビーは誘引通風、シーは平衡通風。炉の上流の送風機で押す方式、煙道側で吸い出す方式、その両方を用いる方式を図のファン位置で見分ける。エーは入口側、ビーは煙道側、シーはその両方にファンが描かれています。",
+      "say": "4番は三つの通風方式をファンの位置で見分けています。エーは燃焼する場所より手前にファンがあり、空気を押し込む押込通風です。ビーは排ガス側にあり、煙を引いて空気を流す誘引通風です。シーは入口側と出口側を両方使う平衡通風です。1番と2番は入口のエーを誘引通風としますが、入口から空気を押す方式です。3番は出口側だけのビーを平衡通風としますが、両側がそろうのはシーです。5番は入口側だけのエーを平衡通風としています。",
       "transform_codes": [
         "label",
         "format"
@@ -172,7 +172,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ファンが入口、出口、両方のどこにあるかで人工通風の方式を区別します。",
+      "say": "送風機が入口側だけなら押込、出口側だけなら誘引、両側なら平衡通風です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -182,7 +182,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "誘引通風、平衡通風、押込通風",
-      "error_span": "誘引通風、平衡通風、押込通風",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "誘引通風、押込通風、平衡通風",
-      "error_span": "誘引通風、押込通風、平衡通風",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -198,7 +198,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "押込通風、平衡通風、誘引通風",
-      "error_span": "押込通風、平衡通風、誘引通風",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "平衡通風、押込通風、誘引通風",
-      "error_span": "平衡通風、押込通風、誘引通風",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-12"
     }
@@ -260,6 +260,28 @@
       "source_images": [
         "/exam-library/lckohyo-LC20262106/text-q25-p15-fig1.webp"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-12",
+      "kind": "compare",
+      "title": "送風機の位置で見分ける人工通風",
+      "rows": [
+        [
+          "A｜入口側",
+          "押込通風"
+        ],
+        [
+          "B｜排ガス側",
+          "誘引通風"
+        ],
+        [
+          "C｜入口側と排ガス側",
+          "平衡通風"
+        ]
+      ],
+      "caption": "送風機がどこにあるかで判断"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。水圧試験で異状が認められなかった場合には、ボイラーへの悪影響を軽減させるため、圧力は速やかに降下させるです。",
+      "say": "正解は5番。異状がなければ水圧をすばやく下げる、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "水圧試験の昇圧も降圧も徐々に行い、急激な圧力変動を避ける。",
+      "say": "5番は、水圧試験で異状がなければ、圧力を速やかに下げるとしています。水圧試験では、水を使って容器に圧力をかけ、異状がないかを調べます。圧力を急に変えると設備に負担がかかるため、異状がなかったときも徐々に下げます。1番はねじ込み形の弁を外して穴をふさぐ準備です。2番は弁のばねを締め付けて機能を押さえ込まないという注意です。3番では試験用圧力計を本体に付けて、圧力を測ります。4番では水を入れる前に空気の出口を開け、他の止め弁を閉めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -136,7 +136,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "安全弁をばねの締付けで無理に密閉すると弁を損傷するため、所定の方法で試験の準備をする。",
+      "say": "水圧試験では、圧力を上げるときも下げるときも、ゆっくり変化させます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -146,7 +146,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "水圧試験の準備では、ねじ込み形の安全弁及び逃がし弁は、ねじ込み部から取り外してプラグでふさぐ",
-      "error_span": "水圧試験の準備では、ねじ込み形の安全弁及び逃がし弁は、ねじ込み部から取り外してプラグでふさぐ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -154,7 +154,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "水圧試験の準備では、ばね安全弁は、ばねを締め付けて密閉してはならない",
-      "error_span": "水圧試験の準備では、ばね安全弁は、ばねを締め付けて密閉してはならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -162,7 +162,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "水圧試験の準備では、水圧試験用の圧力計は、ボイラー本体に直接取り付ける",
-      "error_span": "水圧試験の準備では、水圧試験用の圧力計は、ボイラー本体に直接取り付ける",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -170,17 +170,27 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "水圧試験の準備では、水を張る前に、空気抜弁を開き、他の止め弁を完全に閉止する",
-      "error_span": "水圧試験の準備では、水を張る前に、空気抜弁を開き、他の止め弁を完全に閉止する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "水圧試験で異状が認められなかった場合には、ボイラーへの悪影響を軽減させるため、圧力は速やかに降下させる",
-      "error_span": null,
+      "judgement_span": "圧力は速やかに降下させる",
+      "error_span": "圧力は速やかに降下させる",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "試験圧力は徐々に下げる",
+      "error_span": "圧力は速やかに降下させる"
     }
   ]
 }

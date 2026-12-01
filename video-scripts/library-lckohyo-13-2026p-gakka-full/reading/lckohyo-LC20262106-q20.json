@@ -125,7 +125,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。給水が、水道その他圧力を有する水源から供給される場合には、この水源からの管を逃がし管に取り付けなければならない、という記述です。",
+      "say": "正解は4番。圧力のある水源からの給水管を、逃がし管につなぐという記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "圧力を有する水源からの給水管は返り管に取り付ける。",
+      "say": "4番は、水道など圧力がある水源の給水を、逃がし管につなぐとしています。逃がし管は、設備内の水や蒸気を逃がすための管です。規格では、圧力のある水源から来る管を返り管に取り付けます。1番は温水設備で、水の高さや圧力を本体近くで確かめる規定です。2番は一定の圧力を超える温水ボイラーで、温度を制御する規定です。3番の験水コックは、開けたときに出るものから水の位置を確かめます。5番は蒸気ボイラーの圧力計の目盛りの上限範囲の話です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -143,7 +143,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "逃がし管は安全のための圧力放出の経路なので、給水の接続先と混同しない。",
+      "say": "鋳鉄製ボイラーの給水では、圧力のある水源からの管を返り管につなぐ規定を押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -153,7 +153,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "温水ボイラーには、ボイラーの本体又は温水の出口付近に水高計又は圧力計を取り付けなければならない",
-      "error_span": "温水ボイラーには、ボイラーの本体又は温水の出口付近に水高計又は圧力計を取り付けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -161,7 +161,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "温水ボイラーで圧力が0.3ＭPaを超えるものには、温水温度が120℃を超えないように温水温度自動制御装置を設けなければならない",
-      "error_span": "温水ボイラーで圧力が0.3ＭPaを超えるものには、温水温度が120℃を超えないように温水温度自動制御装置を設けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -169,15 +169,15 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ガラス水面計でない他の水面測定装置として験水コックを設ける場合は、ガラス水面計のガラス管取付位置と同等の高さの範囲において２個以上取り付けなければならない",
-      "error_span": "ガラス水面計でない他の水面測定装置として験水コックを設ける場合は、ガラス水面計のガラス管取付位置と同等の高さの範囲において２個以上取り付けなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "給水が、水道その他圧力を有する水源から供給される場合には、この水源からの管を逃がし管に取り付けなければならない",
-      "error_span": null,
+      "judgement_span": "逃がし管に取り付けなければならない",
+      "error_span": "逃がし管に取り付けなければならない",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "蒸気ボイラーに取り付ける圧力計の目盛盤の最大指示値は、最高使用圧力の1.5倍以上３倍以下の圧力でなければならない",
-      "error_span": "蒸気ボイラーに取り付ける圧力計の目盛盤の最大指示値は、最高使用圧力の1.5倍以上３倍以下の圧力でなければならない",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     }
@@ -204,8 +204,18 @@
   ],
   "evidence": [
     {
-      "claim": "圧力を有する水源からの給水管は返り管に取り付ける。",
-      "source": "https://laws.e-gov.go.jp/law/347M50002000033"
+      "claim": "鋳鉄製ボイラーの給水に関するボイラー構造規格第100条。",
+      "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74aa4863&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "圧力のある水源からの管は返り管に取り付ける",
+      "error_span": "逃がし管に取り付けなければならない"
     }
   ]
 }

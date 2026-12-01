@@ -118,7 +118,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。コックは分解せずに、内部を圧力のある水又は空気を通して掃除する、という記述です。",
+      "say": "正解は3番。コックを分解せずに掃除する、という記述が適切ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "コックは分解して清掃・点検する。組み立てたまま流体を通すだけでは内部の汚れや損傷を十分確認できない。",
+      "say": "3番は、流れを開け閉めするコックを分解せず、水や空気を通して掃除するという内容です。その方法だけでは、中に残った汚れや部品の傷を見つけにくいので、コックは分解して清掃と点検をします。1番は、調節器とコック、サイホン管を取り外す準備です。2番は、曲がったサイホン管の中に水や空気を通して掃除する方法です。4番のベローズとダイヤフラムは、圧力で動く部品で、割れや漏れを調べます。5番では、電気を切り替えるスイッチのレバーや取り付けを点検します。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "圧力伝達部の閉塞や漏れは制御不良につながる。",
+      "say": "サイホン管の通水清掃と、可動部があるコックの分解点検を区別しましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -148,7 +148,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "圧力調節器、コック及びサイホン管を取り外す",
-      "error_span": "圧力調節器、コック及びサイホン管を取り外す",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -156,15 +156,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "サイホン管の内部は、圧力のある水又は空気を通して掃除する",
-      "error_span": "サイホン管の内部は、圧力のある水又は空気を通して掃除する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "コックは分解せずに、内部を圧力のある水又は空気を通して掃除する",
-      "error_span": null,
+      "judgement_span": "コックは分解せずに",
+      "error_span": "コックは分解せずに",
       "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "圧力調節器のベローズ、ダイヤフラムのき裂や漏れの有無を点検する",
-      "error_span": "圧力調節器のベローズ、ダイヤフラムのき裂や漏れの有無を点検する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
     },
@@ -180,9 +180,19 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "マイクロスイッチは、レバーの曲がりの有無及び取付け状態を点検する",
-      "error_span": "マイクロスイッチは、レバーの曲がりの有無及び取付け状態を点検する",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "誤りの箇所",
+      "rows": [],
+      "caption": "コックは分解して清掃・点検",
+      "error_span": "コックは分解せずに"
     }
   ]
 }
