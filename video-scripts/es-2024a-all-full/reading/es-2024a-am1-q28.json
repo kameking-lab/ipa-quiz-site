@@ -1,0 +1,235 @@
+{
+  "question_id": "es-2024a-am1-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "構成表の製品Aを300個出荷しようとするとき、部品bの正味所要量は何個か。ここで、A, a, b, c の在庫量は在庫表のとおりとする。また、他の仕掛残,注文残,引当残などはないものとする。\n〔構成表〕A1個にa3個・b2個・c0個を使用する。a1個にb1個・c2個を使用する。\n〔在庫表：個〕A＝100、a＝100、b＝300、c＝400。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "200"
+      },
+      {
+        "label_official": "イ",
+        "text": "600"
+      },
+      {
+        "label_official": "ウ",
+        "text": "900"
+      },
+      {
+        "label_official": "エ",
+        "text": "1,500"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "また、他の仕掛残、注文残、引当残などはないものとする。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。経営戦略。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "構成表の製品エーを300個出荷しようとするとき、部品ビーの正味所要量は何個か。ここで、エー、 エー、 ビー、 シー の在庫量は在庫表のとおりとする。また、他の仕掛残、注文残、引当残などはないものとする。 〔構成表〕エー1個にエー3個、ビー2個、シー0個を使用する。エー1個にビー1個、シー2個を使用する。 〔在庫表、個〕エーイコール100、エーイコール100、ビーイコール300、シーイコール400。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、200。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、600。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、900。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、1,500。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "また、他の仕掛残、注文残、引当残などはないものとする。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。600です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「600」という内容でした。まず製品エーは300個出荷するうち100個の在庫を使うため、新たな製造は200個です。そのためのエーは200かける3イコール600個必要ですが、在庫100個を引いて500個製造します。ビーはエーの製造に直接200かける2イコール400個、エーの製造に500かける1イコール500個必要なので総所要量は900個です。ここからビー自身の在庫300個を引くと正味所要量は600個となり、イが正解です。完成品や中間部品の在庫を先に差し引き、下位部品へ順に展開することで二重計上を防ぎます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まず製品エーは300個出荷するうち100個の在庫を使うため、新たな製造は200個です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "600",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "900",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "1,500",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "c",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "経営戦略",
+      "rows": [
+        [
+          "判断のポイント",
+          "まず製品Aは300個出荷するうち100個の在庫を使うため、新たな製造は200個です"
+        ]
+      ],
+      "caption": "まず製品Aは300個出荷するうち100個の在庫を使うため、新たな製造は200個です"
+    }
+  ]
+}

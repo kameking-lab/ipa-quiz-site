@@ -1,0 +1,300 @@
+{
+  "question_id": "eisei1-2024-published-gakka-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://web.archive.org/web/20250119004700id_/https://www.exam.or.jp/wp-content/uploads/2024/08/LC20241114.pdf",
+    "answer_url": "https://web.archive.org/web/20250119004700id_/https://www.exam.or.jp/wp-content/uploads/2024/08/LC20241114.pdf"
+  },
+  "original": {
+    "prompt": "次のAからDの業務について、労働基準法に基づく時間外労働に関する協定を締結し、これを所轄労働基準監督署長に届け出た場合においても、労働時間の延長が1日2時間を超えてはならないものの組合せは(1)~(5)のうちどれか。\nA 病原体によって汚染された物を取り扱う業務\nB 鋼材やくず鉄を入れてある船倉の内部における業務\nC 多量の低温物体を取り扱う業務\nD 重量物の取扱い等重激なる業務",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A,B"
+      },
+      {
+        "label_official": "2",
+        "text": "A,C"
+      },
+      {
+        "label_official": "3",
+        "text": "B,C"
+      },
+      {
+        "label_official": "4",
+        "text": "B,D"
+      },
+      {
+        "label_official": "5",
+        "text": "C,D"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "当てはまる組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。AからDの業務。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のエーからディーの業務について、労働基準法に基づく時間外労働に関する協定を締結し、これを所轄労働基準監督署長に届け出た場合においても、労働時間の延長が1日2時間を超えてはならないものの組合せは1番から5番のうちどれか。 エー 病原体によって汚染された物を取り扱う業務 ビー 鋼材やくず鉄を入れてある船倉の内部における業務 シー 多量の低温物体を取り扱う業務 ディー 重量物の取扱い等重激なる業務。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ビー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまる組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。シー、ディーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「シー、ディー」という内容でした。多量の低温物体を取り扱う業務シーおよび重量物の取扱い等の重激業務ディーでは、協定があっても1日2時間を超えて延長できない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー、ビー」という内容でした。エーとビーはいずれもこの1日2時間の上限を適用する業務として列挙されていない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エー、シー」という内容でした。多量の低温物体を扱うシーは対象だが、病原体に汚染された物の取扱いというエーは該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビー、シー」という内容でした。シーは対象だが、鋼材等を入れた船倉の中で働くというビーはこの制限に該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ビー、ディー」という内容でした。重量物を扱う重激業務ディーは対象だが、船倉内の作業ビーは該当しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "多量の低温物体を取り扱う業務シーおよび重量物の取扱い等の重激業務ディーでは、協定があっても1日2時間を超えて延長できない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "C,D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A,B",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A,C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B,C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "B,D",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "AからDの業務",
+      "rows": [
+        [
+          "判断のポイント",
+          "協定があっても1日2時間を超えて延長できない"
+        ]
+      ],
+      "caption": "協定があっても1日2時間を超えて延長できない"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "C,D",
+      "source": "https://web.archive.org/web/20250119073601id_/https://www.exam.or.jp/lckohyo/"
+    }
+  ]
+}

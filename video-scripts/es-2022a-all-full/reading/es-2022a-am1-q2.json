@@ -1,0 +1,210 @@
+{
+  "question_id": "es-2022a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "AIにおける過学習の説明として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "エーアイにおける過学習の説明として、最も適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。AI。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーアイにおける過学習の説明として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーアイにおける過学習の説明として、最も適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がるです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる」という内容でした。過学習は、訓練データの特徴だけでなく偶然のばらつきやノイズにも強く適合し、未知のデータへの汎化性能が低くなる状態です。訓練データでは高精度なのに、未使用の検証データなどでは精度が下がるイが該当します。学習済みの知識を別領域に活用するアは転移学習、誤差を出力側から伝えて重みを調整するウは誤差逆伝播の説明です。エは報酬を用いた学習について述べていますが、過学習を表す現象ではありません。訓練精度だけで性能を判断しないことが重要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "過学習は、訓練データの特徴だけでなく偶然のばらつきやノイズにも強く適合し、未知のデータへの汎化性能が低くなる状態です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "学習に使った訓練データに対しては精度が高い結果となる一方で、未知のデータに対しては精度が下がる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ある領域で学習した学習済みモデルを、別の領域に再利用することによって、効率的に学習させる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "期待している結果とは掛け離れている場合に、結果側から逆方向に学習させて、その差を少なくする。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "膨大な訓練データを学習させても効果が得られない場合に、学習目標として成功と判断するための報酬を与えることによって、何が成功か分かるようにする。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "AI",
+      "meaning": "エーアイ",
+      "reading": "エーアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "AI",
+      "rows": [
+        [
+          "判断のポイント",
+          "訓練データの特徴だけでなく偶然のばらつきやノイズにも強く適合し、未知のデータへの汎化性能が低くなる状態です"
+        ]
+      ],
+      "caption": "訓練データの特徴だけでなく偶然のばらつきやノイズにも強く適合し、未知のデータへの汎化性能が低くなる状態です"
+    }
+  ]
+}

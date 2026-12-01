@@ -1,0 +1,220 @@
+{
+  "question_id": "es-2024a-am1-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "化粧品の製造を行っているA社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。\n**顧客**\n| 顧客 ID | 氏名 | 性別 | 生年月日 |\n|---|---|---|---|\n**販売代理店別日別販売**\n| 販売代理店 ID | 日付 | 商品 ID | 販売数量 |\n|---|---|---|---|\n**商品購入**\n| 顧客 ID | 販売代理店 ID | 商品 ID | 購入数量 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "商品ごとの販売数量の日別差異"
+      },
+      {
+        "label_official": "イ",
+        "text": "性別ごとの売れ筋商品"
+      },
+      {
+        "label_official": "ウ",
+        "text": "販売代理店ごとの購入者数の日別差異"
+      },
+      {
+        "label_official": "エ",
+        "text": "販売代理店ごとの売れ筋商品"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "これらの表を用いるだけでは得ることのできない情報はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。データベース。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "化粧品の製造を行っているエー社では、販売代理店を通じて商品販売を行っている。今後の販売戦略に活用するために、次の三つの表を設計した。これらの表を用いるだけでは得ることのできない情報はどれか。 かけるかける顧客かけるかける 表の項目は、顧客 アイディー、氏名、性別、生年月日です。 かけるかける販売代理店別日別販売かけるかける 顧客 アイディーは、販売代理店 アイディー。氏名は、日付。性別は、商品 アイディー。生年月日は、販売数量。 かけるかける商品購入かけるかける 顧客 アイディーは、顧客 アイディー。氏名は、販売代理店 アイディー。性別は、商品 アイディー。生年月日は、購入数量。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、商品ごとの販売数量の日別差異。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、性別ごとの売れ筋商品。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、販売代理店ごとの購入者数の日別差異。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、販売代理店ごとの売れ筋商品。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "これらの表を用いるだけでは得ることのできない情報はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。販売代理店ごとの購入者数の日別差異です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「販売代理店ごとの購入者数の日別差異」という内容でした。「販売代理店ごとの購入者数の日別差異」を得るためには、各販売代理店で「誰が、顧客アイディー、」いつ、日付、「購入したか」という情報が必要です。「商品購入」表には「顧客アイディー」と「販売代理店アイディー」はありますが「日付」情報がなく、「販売代理店別日別販売」表には「販売代理店アイディー」と「日付」はありますが「顧客アイディー」情報がありません。そのため、これらのテーブルを結合しても、販売代理店ごとのユニークな購入者数を日別に追跡し、その差異を計算することはできません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各販売代理店で「誰が、顧客アイディー、」いつ、日付、「購入したか」という情報が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "販売代理店ごとの購入者数の日別差異",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "商品ごとの販売数量の日別差異",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "性別ごとの売れ筋商品",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "販売代理店ごとの売れ筋商品",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "*",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "ID",
+      "meaning": "アイディー",
+      "reading": "アイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "データベース",
+      "rows": [
+        [
+          "判断のポイント",
+          "各販売代理店で「誰が（顧客ID）」いつ（日付）「購入したか」という情報が必要です"
+        ]
+      ],
+      "caption": "各販売代理店で「誰が（顧客ID）」いつ（日付）「購入したか」という情報が必要です"
+    }
+  ]
+}

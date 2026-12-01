@@ -1,0 +1,316 @@
+{
+  "question_id": "fe-2023cbt-kamoku-b-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_fe_kamoku_b_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の記述中の空欄に入れる正しい答えを，解答群の中から選べ。ここで，配列の要素番号は1から始まる。\n\n関数addは，引数で指定された正の整数valueを大域の整数型の配列hashArrayに格納する。格納できた場合はtrueを返し，格納できなかった場合はfalseを返す。ここで，整数valueをhashArrayのどの要素に格納すべきかを，関数calcHash1及びcalcHash2を利用して決める。\n\n手続testは，関数addを呼び出して，hashArrayに正の整数を格納する。手続testの処理が終了した直後のhashArrayの内容は，空欄である。\n\n〔プログラム〕\n```text\n大域: 整数型の配列: hashArray\n\n○論理型: add(整数型: value)\n  整数型: i ← calcHash1(value)\n  if (hashArray[i] ＝ －1)\n    hashArray[i] ← value\n    return true\n  else\n    i ← calcHash2(value)\n    if (hashArray[i] ＝ －1)\n      hashArray[i] ← value\n      return true\n    endif\n  endif\n  return false\n\n○整数型: calcHash1(整数型: value)\n  return (value mod hashArrayの要素数) ＋ 1\n\n○整数型: calcHash2(整数型: value)\n  return ((value ＋ 3) mod hashArrayの要素数) ＋ 1\n\n○test()\n  hashArray ← {5個の －1}\n  add(3)\n  add(18)\n  add(11)\n```",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "{－1, 3, －1, 18, 11}"
+      },
+      {
+        "label_official": "イ",
+        "text": "{－1, 11, －1, 3, －1}"
+      },
+      {
+        "label_official": "ウ",
+        "text": "{－1, 11, －1, 18, －1}"
+      },
+      {
+        "label_official": "エ",
+        "text": "{－1, 18, －1, 3, 11}"
+      },
+      {
+        "label_official": "オ",
+        "text": "{－1, 18, 11, 3, －1}"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。アルゴリズムとプログラミング。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述中の空欄に入れる正しい答えを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。 関数addは、引数で指定された正の整数valueを大域の整数型の配列hashArrayに格納する。格納できた場合はtrueを返し、格納できなかった場合はfalseを返す。ここで、整数valueをhashArrayのどの要素に格納すべきかを、関数calcHash1およびcalcHash2を利用して決める。 手続testは、関数addを呼び出して、hashArrayに正の整数を格納する。手続testの処理が終了した直後のhashArrayの内容は、空欄である。 空欄プログラム 大域: 整数型の配列: hashArray 論理型: add、括弧の始め、整数型: value、括弧の終わり、 整数型: アイ に代入する値は、 calcHash1、括弧の始め、value、括弧の終わり、 if、括弧の始め、hashArrayの要素番号、アイ、の値 イコール 引く1、括弧の終わり、 hashArrayの要素番号、アイ、の値 に代入する値は、 value return true else アイ に代入する値は、 calcHash2、括弧の始め、value、括弧の終わり、 if、括弧の始め、hashArrayの要素番号、アイ、の値 イコール 引く1、括弧の終わり、 hashArrayの要素番号、アイ、の値 に代入する値は、 value return true endif endif return false 整数型: calcHash1、括弧の始め、整数型: value、括弧の終わり、 return、括弧の始め、value mod hashArrayの要素数、括弧の終わり、 足す 1 整数型: calcHash2、括弧の始め、整数型: value、括弧の終わり、 return 、value 足す 3、 mod hashArrayの要素数、 足す 1 まるtest空欄 hashArray に代入する値は、 並びの始め、5個の 引く1、並びの終わり add3番 add、括弧の始め、18、括弧の終わり、 add、括弧の始め、11、括弧の終わり。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "2023年度 基本情報技術者 科目ビー 問4 擬似言語の共通記述形式、公式ピーディーエフ 2ページ。2023年度 基本情報技術者 科目ビー 問4 擬似言語の共通記述形式、公式ピーディーエフ 3ページ。2023年度 基本情報技術者 科目ビー 問4 問題、プログラム、解答群、公式ピーディーエフ 8ページ。2023年度 基本情報技術者 科目ビー 問4 問題、プログラム、解答群、公式ピーディーエフ 9ページ。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、並びの始め、－1、 3、 －1、 18、 11、並びの終わり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、並びの始め、－1、 11、 －1、 3、 －1、並びの終わり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、並びの始め、－1、 11、 －1、 18、 －1、並びの終わり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、並びの始め、－1、 18、 －1、 3、 11、並びの終わり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ、並びの始め、－1、 18、 11、 3、 －1、並びの終わり。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。並びの始め、－1、 18、 －1、 3、 11、並びの終わりです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「並びの始め、－1、 18、 －1、 3、 11、並びの終わり」という内容でした。配列の要素数は5なので、3の第1候補は、3 mod 5、足す1イコール4となり、hashArrayの要素番号、4、の値へ3を格納する。18の第1候補も4だが既に使用されているため、第2候補の、18足す3、 mod 5、足す1イコール2へ18を格納する。11の第1候補は、11 mod 5、足す1イコール2で、ここも既に使用されている。そこで第2候補の、11足す3、 mod 5、足す1イコール5へ11を格納する。最終状態は並びの始め、－1、 18、 －1、 3、 11、並びの終わりとなり、正解はエである。衝突時には次の空き要素を順に探すのではなく、calcHash2が返す位置だけを調べる。この手続固有の衝突処理を、一般的な線形探索と混同しないことがポイントになる。出典、アイピーエー公式問題。公式解答例。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "配列の要素数は5なので、3の第1候補は、3 mod 5、足す1イコール4となり、hashArrayの要素番号、4、の値へ3を格納する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "{－1, 18, －1, 3, 11}",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "{－1, 3, －1, 18, 11}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "{－1, 11, －1, 3, －1}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "{－1, 11, －1, 18, －1}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "{－1, 18, 11, 3, －1}",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "()",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "〔プログラム〕",
+      "meaning": "空欄プログラム",
+      "reading": "空欄プログラム"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "○",
+      "meaning": "まる",
+      "reading": "まる"
+    },
+    {
+      "literal": "－",
+      "meaning": "引く",
+      "reading": "引く"
+    },
+    {
+      "literal": "i",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "PDF",
+      "meaning": "ピーディーエフ",
+      "reading": "ピーディーエフ"
+    },
+    {
+      "literal": "IPA",
+      "meaning": "アイピーエー",
+      "reading": "アイピーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "アルゴリズムとプログラミング",
+      "rows": [
+        [
+          "判断のポイント",
+          "配列の要素数は5なので、3の第1候補は(3 mod 5)＋1＝4となり、hashArray[4]へ3を格納する"
+        ]
+      ],
+      "caption": "配列の要素数は5なので、3の第1候補は(3 mod 5)＋1＝4となり、hashArray[4]へ3を格納する"
+    }
+  ],
+  "imageUrls": [
+    "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p2.webp",
+    "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p3.webp",
+    "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p8.webp",
+    "/questions/ipa-plan5-qb8/2023r05_fe_kamoku_b-p9.webp"
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2023年度 基本情報技術者 科目B 問4 擬似言語の共通記述形式（公式PDF 2ページ）。2023年度 基本情報技術者 科目B 問4 擬似言語の共通記述形式（公式PDF 3ページ）。2023年度 基本情報技術者 科目B 問4 問題・プログラム・解答群（公式PDF 8ページ）。2023年度 基本情報技術者 科目B 問4 問題・プログラム・解答群（公式PDF 9ページ）。"
+    }
+  ]
+}

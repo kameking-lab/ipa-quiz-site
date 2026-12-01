@@ -1,0 +1,268 @@
+{
+  "question_id": "es-2022a-am2-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の状態遷移に従って動作する組込みシステムがある。最初の状態がS0の場合に、最後の状態がS4になるイベントの発生順序はどれか。\n\n| 現在の状態 | a | b | c | d |\n| --- | --- | --- | --- | --- |\n| S0 | S1 | S0 | S0 | S0 |\n| S1 | S2 | S3 | S0 | S0 |\n| S2 | S2 | S2 | S2 | S0 |\n| S3 | S3 | S4 | S4 | S3 |\n| S4 | S0 | S4 | S3 | S3 |\n\n表の各セルは、列のイベントが発生したときの遷移先を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a → b → c → d → a"
+      },
+      {
+        "label_official": "イ",
+        "text": "b → c → d → a → b"
+      },
+      {
+        "label_official": "ウ",
+        "text": "c → d → a → b → c"
+      },
+      {
+        "label_official": "エ",
+        "text": "d → a → b → c → d"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "最初の状態がエス0の場合に、最後の状態がエス4になるイベントの発生順序はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。組込みシステム。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の状態遷移に従って動作する組込みシステムがある。最初の状態がエス0の場合に、最後の状態がエス4になるイベントの発生順序はどれか。 表の項目は、現在の状態、エー、ビー、シー、ディーです。 現在の状態は、エス0。エーは、エス1。ビーは、エス0。シーは、エス0。ディーは、エス0。 現在の状態は、エス1。エーは、エス2。ビーは、エス3。シーは、エス0。ディーは、エス0。 現在の状態は、エス2。エーは、エス2。ビーは、エス2。シーは、エス2。ディーは、エス0。 現在の状態は、エス3。エーは、エス3。ビーは、エス4。シーは、エス4。ディーは、エス3。 現在の状態は、エス4。エーは、エス0。ビーは、エス4。シーは、エス3。ディーは、エス3。 表の各セルは、列のイベントが発生したときの遷移先を表す。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー 、次に、 ビー 、次に、 シー 、次に、 ディー 、次に、 エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ビー 、次に、 シー 、次に、 ディー 、次に、 エー 、次に、 ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、シー 、次に、 ディー 、次に、 エー 、次に、 ビー 、次に、 シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ディー 、次に、 エー 、次に、 ビー 、次に、 シー 、次に、 ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "最初の状態がエス0の場合に、最後の状態がエス4になるイベントの発生順序はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。シー 、次に、 ディー 、次に、 エー 、次に、 ビー 、次に、 シーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「シー 、次に、 ディー 、次に、 エー 、次に、 ビー 、次に、 シー」という内容でした。エス0でシーとディーを受けてもエス0のままです。続くエーでエス1、ビーでエス3、最後のシーでエス4へ遷移するので、指定された終了状態に到達します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー 、次に、 ビー 、次に、 シー 、次に、 ディー 、次に、 エー」という内容でした。エス0から順にエス1、エス3、エス4、エス3、エス3へ移ります。最後のエーではエス3にとどまるため、目標のエス4には到達しないイベント列です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「ビー 、次に、 シー 、次に、 ディー 、次に、 エー 、次に、 ビー」という内容でした。最初のビー、シー、ディーではエス0のままです。その後エーでエス1、ビーでエス3へ移るので、最後の状態はエス3となり、求めるエス4ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ディー 、次に、 エー 、次に、 ビー 、次に、 シー 、次に、 ディー」という内容でした。エス0でディーを受けても変わらず、エーでエス1、ビーでエス3、シーでエス4になります。しかし最後のディーでエス3へ戻るため、終了状態はエス4ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "イベントを一つずつ適用すると、シーでエス0にとどまり、ディーでもエス0にとどまり、エーでエス1へ、ビーでエス3へ、最後のシーでエス4へ遷移します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "c → d → a → b → c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a → b → c → d → a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "b → c → d → a → b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "d → a → b → c → d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "エス",
+      "reading": "エス"
+    },
+    {
+      "literal": "a",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "d",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "組込みシステム",
+      "rows": [
+        [
+          "判断のポイント",
+          "Ｓ０でｃとｄを受けてもＳ０のままです"
+        ]
+      ],
+      "caption": "Ｓ０でｃとｄを受けてもＳ０のままです"
+    }
+  ]
+}

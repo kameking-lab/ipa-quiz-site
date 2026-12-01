@@ -1,0 +1,355 @@
+{
+  "question_id": "fe-2025cbt-kamoku-b-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_b_ans.pdf"
+  },
+  "original": {
+    "prompt": "問2 次のプログラム中の に入れる正しい答えを,解答群の中から選べ。\n関数 change は,10より大きい整数を引数 n で受け取り,1円玉,5円玉,10 円玉を使ってちょうどn円にする組合せの総数を返す。\n例えば,12 円にする組合せは,次のように数えられる。10 円玉を使わない場合には、1円玉と5円玉だけでちょうど12円にすることになる。その組合せは,使える5円玉の枚数が0以上(12 ÷ 5 の商)以下なので,(12 ÷ 5 の商)+ 1 = 3通りある。同様に、10円玉を1枚使う場合には,1円玉と5円玉だけでちょうど2円にする ことになり,その組合せは(2 ÷ 5 の商)+ 1 = 1 通りある。10 円玉を 2枚以上使う組合せはない。よって,1円玉,5 円玉,10 円玉を使ってちょうど 12 円にする組合せは,3 + 1 = 4通りである。\n[プログラム]\n○整数型:change(整数型:n)\n整数型:count ← 0\n整数型: rest ← n\nwhile (\n)\n count ← count + (rest ÷ 5 の商) + 1\n rest ← rest - 10\nendwhile\nreturn count",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "rest ≥ 0"
+      },
+      {
+        "label_official": "イ",
+        "text": "rest ≥ 5"
+      },
+      {
+        "label_official": "ウ",
+        "text": "rest ≥ 10"
+      },
+      {
+        "label_official": "エ",
+        "text": "rest > 0"
+      },
+      {
+        "label_official": "オ",
+        "text": "rest > 5"
+      },
+      {
+        "label_official": "カ",
+        "text": "rest > 10"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "問2 次のプログラム中の に入れる正しい答えを、解答群の中から選べ。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。アルゴリズムとプログラミング。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問2 次のプログラム中の に入れる正しい答えを、解答群の中から選べ。 関数 change は、10より大きい整数を引数 エヌ で受け取り、1円玉、5円玉、10 円玉を使ってちょうどエヌ円にする組合せの総数を返す。 例えば、12 円にする組合せは、次のように数えられる。10 円玉を使わない場合には、1円玉と5円玉だけでちょうど12円にすることになる。その組合せは、使える5円玉の枚数が0以上、12 割る 5 の商、以下なので、12 割る 5 の商、足す 1 イコール 3通りある。同様に、10円玉を1枚使う場合には、1円玉と5円玉だけでちょうど2円にする ことになり、その組合せは、2 割る 5 の商、足す 1 イコール 1 通りある。10 円玉を 2枚以上使う組合せはない。よって、1円玉、5 円玉、10 円玉を使ってちょうど 12 円にする組合せは、3 足す 1 イコール 4通りである。 空欄プログラム 整数型:change、整数型:エヌ、 整数型:count に代入する値は、 0 整数型: rest に代入する値は、 エヌ while 空欄 count に代入する値は、 count 足す 、rest 割る 5 の商、 足す 1 rest に代入する値は、 rest マイナス10 endwhile return count。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、rest 以上 0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、rest 以上 5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、rest 以上 10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、restは0より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[オ]",
+      "say": "オ、restは5より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[カ]",
+      "say": "カ、restは10より大きい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "問2 次のプログラム中の に入れる正しい答えを、解答群の中から選べ。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。rest 以上 0です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「rest 以上 0」という内容でした。restイコール0でも10円玉だけでちょうど払う1通りがあり、負になったら止めるのでrest以上0。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「rest 以上 5」という内容でした。restが1から4円でも1円玉だけで払う1通りがあるため、rest以上5では漏れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「rest 以上 10」という内容でした。restが0から9円でも1円玉、5円玉による組合せがあるため、rest以上10では漏れる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「restは0より大きい」という内容でした。restイコール0の回を実行せず、エヌが10の倍数のとき10円玉だけの組合せを落とす。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[オ]",
+      "say": "オは「restは5より大きい」という内容でした。restが1から5円の回を省く。例えばrestイコール2なら1円玉2枚の1通りがある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "オ"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[カ]",
+      "say": "カは「restは10より大きい」という内容でした。restが1から10円の回を省く。例えばrestイコール10なら複数の組合せがある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "カ"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正答はア、`rest 以上 0`、です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "rest ≥ 0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "rest ≥ 5",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "rest ≥ 10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "rest > 0",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "オ",
+      "verdict": "incorrect",
+      "judgement_span": "rest > 5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "カ",
+      "verdict": "incorrect",
+      "judgement_span": "rest > 10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(\n)",
+      "meaning": "空欄",
+      "reading": "空欄"
+    },
+    {
+      "literal": "[プログラム]",
+      "meaning": "空欄プログラム",
+      "reading": "空欄プログラム"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "n",
+      "meaning": "エヌ",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "≥",
+      "meaning": "以上",
+      "reading": "以上"
+    },
+    {
+      "literal": ">",
+      "meaning": "より大きい",
+      "reading": "より大きい"
+    },
+    {
+      "literal": "～",
+      "meaning": "から",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "アルゴリズムとプログラミング",
+      "rows": [
+        [
+          "判断のポイント",
+          "rest=0でも10円玉だけでちょうど払う1通りがあり、負になったら止めるのでrest≥0"
+        ]
+      ],
+      "caption": "rest=0でも10円玉だけでちょうど払う1通りがあり、負になったら止めるのでrest≥0"
+    }
+  ]
+}

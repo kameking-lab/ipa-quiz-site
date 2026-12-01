@@ -1,0 +1,287 @@
+{
+  "question_id": "es-2022a-am1-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "図は、実施する三つのアクティビティについて、プレシデンスダイアグラム法を用いて、依存関係及び必要な作業日数を示したものである。全ての作業を完了するための所要日数は最少で何日か。\n〔図〕作業日数はA：6日、B：7日、C：5日。A→Bは終了－開始関係（リード2日）。B→Cは開始－開始関係（ラグ3日）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "11"
+      },
+      {
+        "label_official": "イ",
+        "text": "12"
+      },
+      {
+        "label_official": "ウ",
+        "text": "13"
+      },
+      {
+        "label_official": "エ",
+        "text": "14"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。プロジェクトマネジメント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、実施する三つのアクティビティについて、プレシデンスダイアグラム法を用いて、依存関係および必要な作業日数を示したものである。全ての作業を完了するための所要日数は最少で何日か。 〔図〕作業日数はエー、6日、ビー、7日、シー、5日。エー、次に、ビーは終了－開始関係、リード2日。ビー、次に、シーは開始－開始関係、ラグ3日。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "3つの作業について、矢印が作業のつながりを表します。矢印の種類と、前倒しや待ち時間の日数も示されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、11。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、12。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、13。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。12です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。作業エー 6日、作業ビー 7日、作業シー 5日、前倒し2日、待ち時間3日です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「12」という内容でした。開始時刻を0日とすると、エーは6日後に終了します。エーからビーは終了－開始関係のリード2日なので、ビーはエーの終了を2日前倒しして4日後に開始し、7日間の作業で11日後に終了します。ビーからシーは開始－開始関係のラグ3日なので、シーはビー開始の3日後、つまり7日後に開始し、5日間で12日後に終了します。全作業の完了は最も遅いシーの終了時点であり、12日のイが正解です。リードは前倒し、ラグは遅延であり、どの時点間の関係かを確認します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "開始時刻を0日とすると、エーは6日後に終了します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "13",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "プロジェクトマネジメント",
+      "rows": [
+        [
+          "作業A",
+          "0日目に始め、6日後に終了"
+        ],
+        [
+          "作業B",
+          "6 − 2 ＝ 4日後に開始し、11日後に終了"
+        ],
+        [
+          "作業C",
+          "4 + 3 ＝ 7日後に開始し、12日後に終了"
+        ]
+      ],
+      "pinned_numbers": [
+        "作業A 6日",
+        "作業B 7日",
+        "作業C 5日",
+        "前倒し2日",
+        "待ち時間3日"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2022a-am1-q18.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "3つの作業について、矢印が作業のつながりを表します。矢印の種類と、前倒しや待ち時間の日数も示されています。"
+    }
+  ]
+}

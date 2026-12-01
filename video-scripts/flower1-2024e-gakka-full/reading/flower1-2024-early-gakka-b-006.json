@@ -1,0 +1,244 @@
+{
+  "question_id": "flower1-2024-early-gakka-b-006",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B84-%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%EF%BC%88%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B84-%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%EF%BC%88%E3%83%95%E3%83%A9%E3%83%AF%E3%83%BC%E8%A3%85%E9%A3%BE%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf",
+    "official_question_label": "B群 6"
+  },
+  "original": {
+    "prompt": "形態（3種類）と花の組合せとして、適切なものはどれか。\n【ラインフラワー／マスフラワー／フィラーフラワー】",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "キンギョソウ／カトレア／アネモネ"
+      },
+      {
+        "label_official": "ロ",
+        "text": "リアトリス／アンスリウム／ダリア"
+      },
+      {
+        "label_official": "ハ",
+        "text": "グラジオラス／カーネーション／カスミソウ"
+      },
+      {
+        "label_official": "ニ",
+        "text": "シャクヤク／デンファレ／スカビオサ"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "形態、3種類、と花の組合せとして、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。花材と形態。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "形態、3種類、と花の組合せとして、適切なものはどれか。 【ラインフラワー、次に、マスフラワー、次に、フィラーフラワー】。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、キンギョソウ、次に、カトレア、次に、アネモネ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ、リアトリス、次に、アンスリウム、次に、ダリア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ、グラジオラス、次に、カーネーション、次に、カスミソウ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ、シャクヤク、次に、デンファレ、次に、スカビオサ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "形態、3種類、と花の組合せとして、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。グラジオラス、次に、カーネーション、次に、カスミソウです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは「グラジオラス、次に、カーネーション、次に、カスミソウ」という内容でした。線を作るグラジオラス、量感を作るカーネーション、隙間を埋めるカスミソウの対応が適切である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「キンギョソウ、次に、カトレア、次に、アネモネ」という内容でした。カトレアをマス、アネモネをフィラーとする対応が適切でない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは「リアトリス、次に、アンスリウム、次に、ダリア」という内容でした。アンスリウムをマス、ダリアをフィラーとする対応が適切でない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは「シャクヤク、次に、デンファレ、次に、スカビオサ」という内容でした。シャクヤクをラインフラワーとする対応が適切でない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "イ、カトレアをマス、アネモネをフィラーとする対応が適切でない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "グラジオラス／カーネーション／カスミソウ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "キンギョソウ／カトレア／アネモネ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "リアトリス／アンスリウム／ダリア",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "シャクヤク／デンファレ／スカビオサ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "／",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "花材と形態",
+      "rows": [
+        [
+          "判断のポイント",
+          "線を作るグラジオラス、量感を作るカーネーション、隙間を埋めるカスミソウの対応が適切である"
+        ]
+      ],
+      "caption": "線を作るグラジオラス、量感を作るカーネーション、隙間を埋めるカスミソウの対応が適切である"
+    }
+  ]
+}

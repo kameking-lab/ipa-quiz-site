@@ -1,0 +1,299 @@
+{
+  "question_id": "es-2022a-am1-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "あるシステム導入プロジェクトで、調達候補のパッケージ製品を多基準意思決定分析の加重総和法を用いて評価する。製品 A~ 製品 Dのうち、総合評価が最も高い製品はどれか。ここで、評価点数の値が大きいほど、製品の評価は高い。\n〔各製品の評価〕列は重み、製品A、B、C、Dの順。\n機能要件の充足度合い：5、7、8、9、9。\n非機能要件の充足度合い：1、9、10、4、7。\n導入費用の安さ：4、8、5、7、6。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "製品 A"
+      },
+      {
+        "label_official": "イ",
+        "text": "製品 B"
+      },
+      {
+        "label_official": "ウ",
+        "text": "製品 C"
+      },
+      {
+        "label_official": "エ",
+        "text": "製品 D"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。プロジェクトマネジメント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるシステム導入プロジェクトで、調達候補のパッケージ製品を多基準意思決定分析の加重総和法を用いて評価する。製品 エーから 製品 ディーのうち、総合評価が最も高い製品はどれか。ここで、評価点数の値が大きいほど、製品の評価は高い。 〔各製品の評価〕列は重み、製品エー、ビー、シー、ディーの順。 機能要件の充足度合い、5、7、8、9、9。 非機能要件の充足度合い、1、9、10、4、7。 導入費用の安さ、4、8、5、7、6。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "condition",
+      "source_ref": "figure1",
+      "say": "3種類の評価点とその重みが、4製品分並ぶ表です。値は問題文で読み上げます。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、製品 エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、製品 ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、製品 シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、製品 ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。製品 シーです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。機能の重み5、非機能の重み1、導入費用の重み4です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「製品 シー」という内容でした。加重総和法では、各評価点にその項目の重みを掛けて合計します。機能、非機能、費用の重みは5、1、4なので、エーは7かける5足す9かける1足す8かける4イコール76、ビーは8かける5足す10かける1足す5かける4イコール70、シーは9かける5足す4かける1足す7かける4イコール77、ディーは9かける5足す7かける1足す6かける4イコール76です。最大は77点の製品シーであり、ウが正解です。非機能要件ではシーが低評価でも、その項目の重みは1と小さく、機能や費用を含む総合点では首位になります。単純な点数の合計とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "加重総和法では、各評価点にその項目の重みを掛けて合計します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "製品 C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "製品 A",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "製品 B",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "製品 D",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "プロジェクトマネジメント",
+      "rows": [
+        [
+          "条件1",
+          "機能の重み5"
+        ],
+        [
+          "条件2",
+          "非機能の重み1"
+        ],
+        [
+          "条件3",
+          "導入費用の重み4"
+        ],
+        [
+          "計算結果",
+          "製品 C"
+        ]
+      ],
+      "pinned_numbers": [
+        "機能の重み5",
+        "非機能の重み1",
+        "導入費用の重み4"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2022a-am1-q19.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "3種類の評価点とその重みが、4製品分並ぶ表です。値は問題文で読み上げます。"
+    }
+  ]
+}

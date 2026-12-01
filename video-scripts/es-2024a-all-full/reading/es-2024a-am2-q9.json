@@ -1,0 +1,299 @@
+{
+  "question_id": "es-2024a-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の回路の真理値表はどれか。\n\nAをNOTゲートに入力し、その出力をスリーステートバッファの有効化入力に接続する。Bは同バッファのデータ入力に接続する。バッファの出力Cにはプルダウン抵抗が接続されている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A=0, B=0, C=0; A=0, B=1, C=0; A=1, B=0, C=0; A=1, B=1, C=1"
+      },
+      {
+        "label_official": "イ",
+        "text": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=0; A=1, B=1, C=0"
+      },
+      {
+        "label_official": "ウ",
+        "text": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=1; A=1, B=1, C=1"
+      },
+      {
+        "label_official": "エ",
+        "text": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=1; A=1, B=1, C=0"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "次の回路の真理値表はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。論理回路と出力。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の回路の真理値表はどれか。 エーをを反転するゲートに入力し、その出力をスリーステートバッファの有効化入力に接続する。ビーは同バッファのデータ入力に接続する。バッファの出力シーにはプルダウン抵抗が接続されている。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "入力エーを反転してから、ビーを通すかどうかを決める入力に送ります。出力シーは抵抗を通して接地にもつながっています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール0。 エーイコール1、 ビーイコール0、 シーイコール0。 エーイコール1、 ビーイコール1、 シーイコール1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール1。 エーイコール1、 ビーイコール0、 シーイコール0。 エーイコール1、 ビーイコール1、 シーイコール0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール1。 エーイコール1、 ビーイコール0、 シーイコール1。 エーイコール1、 ビーイコール1、 シーイコール1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール1。 エーイコール1、 ビーイコール0、 シーイコール1。 エーイコール1、 ビーイコール1、 シーイコール0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次の回路の真理値表はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。エーイコール0という内容の選択肢です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール1。 エーイコール1、 ビーイコール0、 シーイコール0。 エーイコール1、 ビーイコール1、 シーイコール0」という内容でした。バッファとは、データを一時的にためておく場所です。エーイコール0ならバッファが有効になってシーイコールビーです。エーイコール1なら出力が高インピーダンスとなり、抵抗がシーを0に引き下げます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール0。 エーイコール1、 ビーイコール0、 シーイコール0。 エーイコール1、 ビーイコール1、 シーイコール1」という内容でした。これはエーとビーの論理積の表ですが、実際の回路ではエーが反転してからバッファを制御します。エーイコール1、ビーイコール1でもシーは0です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール1。 エーイコール1、 ビーイコール0、 シーイコール1。 エーイコール1、 ビーイコール1、 シーイコール1」という内容でした。この表ではエーが1ならビーに関係なくシーが1になります。エーが1のときバッファは高インピーダンスで、シーは抵抗によって0になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エーイコール0、 ビーイコール0、 シーイコール0。 エーイコール0、 ビーイコール1、 シーイコール1。 エーイコール1、 ビーイコール0、 シーイコール1。 エーイコール1、 ビーイコール1、 シーイコール0」という内容でした。この表ではエーイコール1、ビーイコール0でシーが1になります。ビーは反転せず、エーイコール1ではバッファが無効なので、この組合せのシーは0です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "図の下側の三角形は、ビーをデータ入力とするスリーステートバッファです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=0; A=1, B=1, C=0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "A=0, B=0, C=0; A=0, B=1, C=0; A=1, B=0, C=0; A=1, B=1, C=1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=1; A=1, B=1, C=1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "A=0, B=0, C=0; A=0, B=1, C=1; A=1, B=0, C=1; A=1, B=1, C=0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "論理回路と出力",
+      "rows": [
+        [
+          "判断のポイント",
+          "A＝0ならバッファが有効になってC＝Bです"
+        ]
+      ],
+      "caption": "A＝0ならバッファが有効になってC＝Bです"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2024a-am2-q9.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "入力エーを反転してから、ビーを通すかどうかを決める入力に送ります。出力シーは抵抗を通して接地にもつながっています。"
+    }
+  ]
+}

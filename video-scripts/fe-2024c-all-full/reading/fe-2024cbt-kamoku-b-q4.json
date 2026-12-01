@@ -1,0 +1,313 @@
+{
+  "question_id": "fe-2024cbt-kamoku-b-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/eid2eo0000007g1d-att/2024r06_fe_kamoku_b_ans.pdf"
+  },
+  "original": {
+    "prompt": "次の記述中の［空欄］に入れる正しい答えを,解答群の中から選べ。ここで,配列の要素番号は1から始まる。\n関数 merge は,昇順に整列された整数型の配列 data1 及び data2 を受け取り,これらを併合してできる昇順に整列された整数型の配列を返す。\n関数 merge を merge({2, 3},{1,4})として呼び出すと, /*** α ***/ の行は［空欄］。\n[プログラム]\n○整数型の配列: merge(整数型の配列:data1, 整数型の配列:data2)\n整数型:n1 ← data1の要素数\n整数型:n2 ← data2の要素数\n整数型の配列: work ← {(n1 + n2)個の 未定義の値}\n整数型:i←1\n整数型:j←1\n整数型:k←1\nwhile((i ≤ n1) and (j ≤ n2))\nif (data1[i] ≤ data2[j])\nwork[k] ← data1[i]\ni←i+1\nelse\nwork[k] ← data2[j]\nj←j+1\nendif\nk←k+1\nendwhile\nwhile (i ≤ n1)\nwork[k] ← data1[i]\ni←i+1\nk←k+1\nendwhile\nwhile (j ≤ n2)\nwork[k] ← data2[j] /*** α ***/\nj←j+1\nk←k+1\nendwhile\nreturn work",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "実行されない"
+      },
+      {
+        "label_official": "イ",
+        "text": "1回実行される"
+      },
+      {
+        "label_official": "ウ",
+        "text": "2回実行される"
+      },
+      {
+        "label_official": "エ",
+        "text": "3回実行される"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。アルゴリズムとプログラミング。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述中の空欄に入れる正しい答えを、解答群の中から選べ。ここで、配列の要素番号は1から始まる。 関数 merge は、昇順に整列された整数型の配列 data1 および data2 を受け取り、これらを併合してできる昇順に整列された整数型の配列を返す。 関数 merge を merge、並びの始め、2、 3、並びの終わり、並びの始め、1,4、並びの終わり、として呼び出すと、 記号アルファ の行は空欄。 空欄プログラム 整数型の配列: merge、整数型の配列:data1、 整数型の配列:data2、 整数型:エヌ1 に代入する値は、 data1の要素数整数型:エヌ2 に代入する値は、 data2の要素数整数型の配列: work に代入する値は、 並びの始め、エヌ1 足す エヌ2、個の 未定義の値、並びの終わり整数型:アイに代入する値は、1 整数型:ジェーに代入する値は、1 整数型:ケーに代入する値は、1 while、アイ 以下 エヌ1、 and 、ジェー 以下 エヌ2、 if 、data1の要素番号、アイ、の値 以下 data2の要素番号、ジェー、の値、 workの要素番号、ケー、の値 に代入する値は、 data1の要素番号、アイ、の値 アイに代入する値は、アイ足す1 else workの要素番号、ケー、の値 に代入する値は、 data2の要素番号、ジェー、の値 ジェーに代入する値は、ジェー足す1 endif ケーに代入する値は、ケー足す1 endwhile while 、アイ 以下 エヌ1、 workの要素番号、ケー、の値 に代入する値は、 data1の要素番号、アイ、の値 アイに代入する値は、アイ足す1 ケーに代入する値は、ケー足す1 endwhile while 、ジェー 以下 エヌ2、 workの要素番号、ケー、の値 に代入する値は、 data2の要素番号、ジェー、の値 記号アルファ ジェーに代入する値は、ジェー足す1 ケーに代入する値は、ケー足す1 endwhile return work。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、実行されない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1回実行される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、2回実行される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、3回実行される。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1回実行されるです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「1回実行される」という内容でした。比較ループ終了時にアイイコール3、ジェーイコール2、ケーイコール4である。最後のwhileでdata2空欄2イコール4をwork空欄4へ入れるアルファが1回だけ実行される。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「実行されない」という内容でした。最初の併合で1、2、3をworkへ移すとアイイコール3でdata1が尽きるが、data2の4はジェーイコール2に残る。したがってアルファは0回ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「2回実行される」という内容でした。data2の1は最初の併合ループで既にwork空欄1へ入る。最後に残るdata2要素は4だけなので、アルファは2回ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「3回実行される」という内容でした。四要素のうち1、2、3は最初のループで処理され、最後のdata2ループは残った4を一度入れるだけである。アルファは3回にはならない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "イは、最終的な結合処理のループにおける `work空欄ケー 、左向きの矢印、 data2空欄ジェー` の実行回数を問うています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "1回実行される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "実行されない",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "2回実行される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "3回実行される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "[プログラム]",
+      "meaning": "空欄プログラム",
+      "reading": "空欄プログラム"
+    },
+    {
+      "literal": "≤",
+      "meaning": "以下",
+      "reading": "以下"
+    },
+    {
+      "literal": "α",
+      "meaning": "アルファ",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "n",
+      "meaning": "エヌ",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "i",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "j",
+      "meaning": "ジェー",
+      "reading": "ジェー"
+    },
+    {
+      "literal": "k",
+      "meaning": "ケー",
+      "reading": "ケー"
+    },
+    {
+      "literal": "[k]",
+      "meaning": "空欄ケー",
+      "reading": "空欄ケー"
+    },
+    {
+      "literal": "[j]",
+      "meaning": "空欄ジェー",
+      "reading": "空欄ジェー"
+    },
+    {
+      "literal": "←",
+      "meaning": "、左向きの矢印、",
+      "reading": "、左向きの矢印、"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "[2]",
+      "meaning": "空欄2",
+      "reading": "空欄2"
+    },
+    {
+      "literal": "[4]",
+      "meaning": "空欄4",
+      "reading": "空欄4"
+    },
+    {
+      "literal": "[1]",
+      "meaning": "空欄1",
+      "reading": "空欄1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "アルゴリズムとプログラミング",
+      "rows": [
+        [
+          "判断のポイント",
+          "比較ループ終了時にi=3、j=2、k=4である"
+        ]
+      ],
+      "caption": "比較ループ終了時にi=3、j=2、k=4である"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "es-2022a-am2-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000008smf-att/2022r04a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "A社は、保有する特許の専用実施権を、組込み機器システムを開発して販売する B社に許諾した。A社又はB社が受ける制限に関する説明のうち、適切なものはどれか。ここで、B社の専用実施権は特許原簿に設定登録されるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "A社は、B社に許諾した権利の範囲において当該特許を使用できなくなる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "A社は、B社に許諾したものと同じ範囲でしか、B社以外には専用実施権を許諾することができない。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "B社は、A社と競合する自社の組込み機器システムの販売を止めなくてはならな い。"
+      },
+      {
+        "label_official": "エ",
+        "text": "B社は、A社の特許を使う B社の組込み機器システムの独占販売権を、A社に対 して与えなくてはならない。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。組込みシステム。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー社は、保有する特許の専用実施権を、組込み機器システムを開発して販売する ビー社に許諾した。エー社又はビー社が受ける制限に関する説明のうち、適切なものはどれか。ここで、ビー社の専用実施権は特許原簿に設定登録されるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー社は、ビー社に許諾した権利の範囲において当該特許を使用できなくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー社は、ビー社に許諾したものと同じ範囲でしか、ビー社以外には専用実施権を許諾することができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー社は、エー社と競合する自社の組込み機器システムの販売を止めなくてはならな い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー社は、エー社の特許を使う ビー社の組込み機器システムの独占販売権を、エー社に対 して与えなくてはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー社は、ビー社に許諾した権利の範囲において当該特許を使用できなくなるです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー社は、ビー社に許諾した権利の範囲において当該特許を使用できなくなる」という内容でした。登録された範囲ではビー社が実施する権利を専有し、特許権者エー社も自由には実施できなくなります。出題当時の特許法の専用実施権制度に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー社は、ビー社に許諾したものと同じ範囲でしか、ビー社以外には専用実施権を許諾することができない」という内容でした。専用実施権は設定した範囲で独占的に実施する権利です。同じ範囲で他社にも重複して許諾できるとする説明は、その独占性と矛盾します。出題当時の特許法の専用実施権制度に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ビー社は、エー社と競合する自社の組込み機器システムの販売を止めなくてはならな い」という内容でした。専用実施権の設定は、定めた範囲で特許発明を実施できるようにするものです。それによってビー社の競合製品の販売を一律に禁止する義務は生じません。出題当時の特許法の専用実施権制度に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ビー社は、エー社の特許を使う ビー社の組込み機器システムの独占販売権を、エー社に対 して与えなくてはならない」という内容でした。ビー社がエー社に製品の独占販売権を与えるという逆向きの義務はありません。設定するのはエー社の特許発明をビー社が独占的に実施できる権利です。出題当時の特許法の専用実施権制度に基づく解説です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "専用実施権とは、特許権者が自らも特許の実施を禁じられるほどの強力な実施権であり、特許原簿に登録されることで対抗力も持ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "A社は、B社に許諾した権利の範囲において当該特許を使用できなくなる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "A社は、B社に許諾したものと同じ範囲でしか、B社以外には専用実施権を許諾することができない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "B社は、A社と競合する自社の組込み機器システムの販売を止めなくてはならな い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "B社は、A社の特許を使う B社の組込み機器システムの独占販売権を、A社に対 して与えなくてはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "組込みシステム",
+      "rows": [
+        [
+          "判断のポイント",
+          "登録された範囲ではＢ社が実施する権利を専有し、特許権者Ａ社も自由には実施できなくなります"
+        ]
+      ],
+      "caption": "登録された範囲ではＢ社が実施する権利を専有し、特許権者Ａ社も自由には実施できなくなります"
+    }
+  ]
+}

@@ -1,0 +1,344 @@
+{
+  "question_id": "fe-2025cbt-kamoku-a-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "図は,あるプロジェクトの作業A~Iとその作業日数を表している。このプロジェクトの最短所要日数は何日か。\n\n〔図の作業と先行関係〕\nA：3日、先行なし。B：6日、先行A。E：5日、先行A。F：14日、先行A。C：8日、先行B・E。G：11日、先行B・E。H：15日、先行B・E。D：6日、先行F・C・G。I：5日、先行D・H。全先行作業終了後に開始する。原図のE終了→B終了点、G終了→C終了点の破線は0日のダミー作業。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "27"
+      },
+      {
+        "label_official": "イ",
+        "text": "28"
+      },
+      {
+        "label_official": "ウ",
+        "text": "29"
+      },
+      {
+        "label_official": "エ",
+        "text": "31"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。マネジメント。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、あるプロジェクトの作業エーからアイとその作業日数を表している。このプロジェクトの最短所要日数は何日か。 〔図の作業と先行関係〕 エー、3日、先行なし。ビー、6日、先行エー。イー、5日、先行エー。エフ、14日、先行エー。シー、8日、先行ビー、イー。ジー、11日、先行ビー、イー。エイチ、15日、先行ビー、イー。ディー、6日、先行エフ、シー、ジー。アイ、5日、先行ディー、エイチ。全先行作業終了後に開始する。原図のイー終了、次に、ビー終了点、ジー終了、次に、シー終了点の破線は0日のダミー作業。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、27。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、28。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、29。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、31。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。31です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。3日、6日、5日、14日、8日、11日です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「31」という内容でした。最も長い経路はエー、次に、ビー、次に、ジー、次に、ダミー作業、次に、ディー、次に、アイです。ダミー作業の所要日数は0日なので、3足す6足す11足す6足す5イコール31日です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「27」という内容でした。エー、次に、イー、次に、シー、次に、ディー、次に、アイだけを合計すると27日です。シーの開始にはイーに加えてビーの完了も必要で、ディーはシー以外の先行作業の完了も待ちます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「28」という内容でした。エー、次に、エフ、次に、ディー、次に、アイだけを合計すると28日です。ディーはエフが終わっても、エー、次に、ビー、次に、ジーの経路の完了まで開始できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「29」という内容でした。エー、次に、ビー、次に、エイチ、次に、アイだけを合計すると29日です。アイの開始にはエイチだけでなく、これより遅く終わるディーの完了も必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エー終了は3日、ビーとイーの双方の終了はmax、3足す6,3足す5、イコール9日です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "31",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "27",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "28",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "29",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "→",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "~",
+      "meaning": "から",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "I",
+      "meaning": "アイ",
+      "reading": "アイ"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "E",
+      "meaning": "イー",
+      "reading": "イー"
+    },
+    {
+      "literal": "F",
+      "meaning": "エフ",
+      "reading": "エフ"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "G",
+      "meaning": "ジー",
+      "reading": "ジー"
+    },
+    {
+      "literal": "H",
+      "meaning": "エイチ",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "+",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "条件1",
+          "3日"
+        ],
+        [
+          "条件2",
+          "6日"
+        ],
+        [
+          "条件3",
+          "5日"
+        ],
+        [
+          "計算結果",
+          "31"
+        ]
+      ],
+      "pinned_numbers": [
+        "3日",
+        "6日",
+        "5日",
+        "14日",
+        "8日",
+        "11日"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ]
+}

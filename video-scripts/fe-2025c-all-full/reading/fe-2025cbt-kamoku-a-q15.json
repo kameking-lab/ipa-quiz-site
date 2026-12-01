@@ -1,0 +1,236 @@
+{
+  "question_id": "fe-2025cbt-kamoku-a-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/tbl5kb0000005r9r-att/2025r07_fe_kamoku_a_ans.pdf"
+  },
+  "original": {
+    "prompt": "サーバ室の物理的な安全対策の状況について,情報セキュリティ管理基準(平成\n28年)に照らして,情報セキュリティ監査を行って判明した状況のうち,監査人が,\n指摘事項として監査報告書に記載すべきものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サーバが設置されている施設の無人領域では,営業時間中でも,警報装置が作動\nするようになっている。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サーバ室に非常口,避難器具,誘導灯などを設置している。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "社外からサーバ室へ直接出入りするドアを設置しているが,出入りを考慮して常\n時施錠していない。"
+      },
+      {
+        "label_official": "エ",
+        "text": "場所が分からないように,サーバ室の所在を室外に表示していない。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "指摘事項として監査報告書に記載すべきものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。サーバ室の物理的な安全対策の状況。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サーバ室の物理的な安全対策の状況について、情報セキュリティ管理基準、平成 28年、に照らして、情報セキュリティ監査を行って判明した状況のうち、監査人が、 指摘事項として監査報告書に記載すべきものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、サーバが設置されている施設の無人領域では、営業時間中でも、警報装置が作動するようになっている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、サーバ室に非常口、避難器具、誘導灯などを設置している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、社外からサーバ室へ直接出入りするドアを設置しているが、出入りを考慮して常時施錠していない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、場所が分からないように、サーバ室の所在を室外に表示していない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指摘事項として監査報告書に記載すべきものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。社外からサーバ室へ直接出入りするドアを設置しているが、出入りを考慮して常時施錠していないです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「社外からサーバ室へ直接出入りするドアを設置しているが、出入りを考慮して常時施錠していない」という内容でした。外部につながる扉を通常時に施錠しないと、入室を許可されていない人の侵入を防げません。物理的な入退室管理の不備として指摘します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「サーバが設置されている施設の無人領域では、営業時間中でも、警報装置が作動するようになっている」という内容でした。営業時間中であっても無人領域への侵入は起こり得ます。無人の間も警報が働く設定は、侵入を検知するための対策です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「サーバ室に非常口、避難器具、誘導灯などを設置している」という内容でした。非常口や誘導灯は緊急時に安全に退避するために必要です。避難設備があること自体は、サーバ室への入退室管理の不備ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「場所が分からないように、サーバ室の所在を室外に表示していない」という内容でした。サーバ室の所在を不用意に表示しないことで、外部の人が場所を特定しにくくなります。重要設備の場所を守るための対策です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サーバ室は重要な情報資産を保管しているため、厳重な物理的セキュリティ管理が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "社外からサーバ室へ直接出入りするドアを設置しているが,出入りを考慮して常\n時施錠していない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サーバが設置されている施設の無人領域では,営業時間中でも,警報装置が作動\nするようになっている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバ室に非常口,避難器具,誘導灯などを設置している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "場所が分からないように,サーバ室の所在を室外に表示していない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "サーバ室の物理的な安全対策の状況",
+      "rows": [
+        [
+          "判断のポイント",
+          "外部につながる扉を通常時に施錠しないと、入室を許可されていない人の侵入を防げません"
+        ]
+      ],
+      "caption": "外部につながる扉を通常時に施錠しないと、入室を許可されていない人の侵入を防げません"
+    }
+  ]
+}

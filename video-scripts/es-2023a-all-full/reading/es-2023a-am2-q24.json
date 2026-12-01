@@ -1,0 +1,243 @@
+{
+  "question_id": "es-2023a-am2-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ヘッドマウントディスプレイなどで利用されている IMU (Inertial Measurement Unit)の説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "圧力センサーを用いて、ディスプレイに掛かる力を検出する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "加速度センサーやジャイロセンサーなどを用いて、向きや傾きを検出する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "カメラを用いて、部屋の中にある物体の存在を検出する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "超音波センサーを用いて、物体までの距離を計測する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。ハードウェア設計。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ヘッドマウントディスプレイなどで利用されている アイエムユー 、Inertial Measurement Unit、の説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、圧力センサーを用いて、ディスプレイに掛かる力を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、加速度センサーやジャイロセンサーなどを用いて、向きや傾きを検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、カメラを用いて、部屋の中にある物体の存在を検出する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、超音波センサーを用いて、物体までの距離を計測する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。加速度センサーやジャイロセンサーなどを用いて、向きや傾きを検出するです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「加速度センサーやジャイロセンサーなどを用いて、向きや傾きを検出する」という内容でした。加速度と角速度などを計測し、機器の向きや傾き、動きを推定する慣性計測装置です。頭の動きを表示へ反映するヘッドマウントディスプレイなどに使えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「圧力センサーを用いて、ディスプレイに掛かる力を検出する」という内容でした。圧力センサーで力を測るのは荷重の検出です。アイエムユーは主として慣性に関する量を測定し、機器の動きや姿勢を推定するために用います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「カメラを用いて、部屋の中にある物体の存在を検出する」という内容でした。カメラで物体を認識するのは画像センサーによる環境認識です。アイエムユーは加速度や角速度を測るため、周囲の物体の画像を直接取得する装置ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「超音波センサーを用いて、物体までの距離を計測する」という内容でした。超音波の反射で距離を測るのは超音波距離センサーです。アイエムユーは自分自身の運動に関わる加速度や角速度を測るので、対象物への距離計測とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アイエムユー 、Inertial Measurement Unit: 慣性計測装置、 は、加速度センサーやジャイロセンサー、角速度センサー、などを組み合わせて、物体の3次元的な姿勢、傾きや向き、や動き、加速度、角速度、を検出する装置です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "加速度センサーやジャイロセンサーなどを用いて、向きや傾きを検出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "圧力センサーを用いて、ディスプレイに掛かる力を検出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "カメラを用いて、部屋の中にある物体の存在を検出する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "超音波センサーを用いて、物体までの距離を計測する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IMU",
+      "meaning": "アイエムユー",
+      "reading": "アイエムユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "ハードウェア設計",
+      "rows": [
+        [
+          "判断のポイント",
+          "加速度と角速度などを計測し、機器の向きや傾き、動きを推定する慣性計測装置です"
+        ]
+      ],
+      "caption": "加速度と角速度などを計測し、機器の向きや傾き、動きを推定する慣性計測装置です"
+    }
+  ]
+}
