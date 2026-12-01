@@ -8,10 +8,6 @@ import { applyIpaCorrections } from "@/data/questions/corrections";
 import { applyChoiceExplanationOverlay } from "@/lib/questions/apply-choice-explanations";
 
 const skipped = [
-  "sc-2009a-am1-q3",
-  "sc-2009a-am1-q8",
-  "sc-2009a-am1-q13",
-  "sc-2009h-am1-q1",
 
   "sc-2014a-am1-q3",
 ];

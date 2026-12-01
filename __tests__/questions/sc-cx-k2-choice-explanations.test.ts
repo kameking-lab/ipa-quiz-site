@@ -9,16 +9,15 @@ const original = new Map(applyIpaCorrections("sc", BY_YEAR_QUESTIONS).map(q => [
 const published = new Map(SC_QUESTIONS.map(q => [q.id, q]));
 
 describe("SC cx-k2 choice explanations", () => {
-  it("covers 196 older questions except one missing diagrams or tables", () => {
+  it("covers 196 older questions", () => {
     const targets = [...original.values()].filter(q =>
       q.year >= 2009 && q.year <= 2013 && q.session === "am2"
       && q.type === "multiple-choice" && Object.keys(q.choices ?? {}).length === 4
       && !q.choiceExplanations && !(q.id in existingOverlay),
     );
-    expect(targets).toHaveLength(197);
+    expect(targets).toHaveLength(196);
     expect(targets.filter(q => q.id in overlay)).toHaveLength(196);
     expect(targets.filter(q => !(q.id in overlay)).map(q => q.id).sort()).toEqual([
-      "sc-2010h-am2-q18", // Missing topology locating the router and terminals.
     ]);
   });
 
