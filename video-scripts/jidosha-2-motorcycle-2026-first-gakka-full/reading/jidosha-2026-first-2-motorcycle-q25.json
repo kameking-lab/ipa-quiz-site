@@ -1,0 +1,219 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.25"
+  },
+  "original": {
+    "prompt": "ブレーキに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "制動特性については、タイヤのスリップ率がおおよそ20％前後で摩擦係数が最大となる。"
+      },
+      {
+        "label_official": "2",
+        "text": "反応時間とは、運転者が障害物を認め、制動動作を開始したときからブレーキが作用するまでの時間をいう。"
+      },
+      {
+        "label_official": "3",
+        "text": "ベーパ・ロックとは、ブレーキ液が沸騰することで配管、マスタ・シリンダ及びキャリパ内部などに気泡が生じ、規定の圧力を伝達できなくなり、ブレーキの効きが著しく悪くなる現象をいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "制動距離とは、ブレーキが作用して減速し始めてから停止するまでに走行した距離をいい、速度の自乗及び二輪自動車の質量に比例し、制動力に反比例する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ブレーキに関する記述として、不適切なものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。ブレーキの特性。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ブレーキに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。制動特性については、タイヤのスリップ率がおおよそ20パーセント前後で摩擦係数が最大となる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。反応時間とは、運転者が障害物を認め、制動動作を開始したときからブレーキが作用するまでの時間をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ベーパロックとは、ブレーキ液が沸騰することで配管、マスタシリンダ及びキャリパ内部などに気泡が生じ、規定の圧力を伝達できなくなり、ブレーキの効きが著しく悪くなる現象をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。制動距離とは、ブレーキが作用して減速し始めてから停止するまでに走行した距離をいい、速度の自乗及び二輪自動車の質量に比例し、制動力に反比例する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブレーキに関する記述として、不適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。制動動作の開始からブレーキが作用するまでを反応時間とする記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "障害物を認識してから制動操作を始めるまでが反応時間であり、操作開始からブレーキ作用までは装置の遅れ時間を含む。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、タイヤの摩擦係数が約20パーセントのスリップ率で大きくなる特性を述べている。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ブレーキ液の沸騰による気泡で液圧を伝えにくくなるベーパロックの説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、制動距離は作用開始後の距離で、運動エネルギと制動力の関係から速度の二乗質量に比例する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "障害物の認識、制動操作、ブレーキの作用は別々の時点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "制動特性については、タイヤのスリップ率がおおよそ20％前後で摩擦係数が最大となる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "反応時間とは、運転者が障害物を認め、制動動作を開始したときからブレーキが作用するまでの時間をいう。",
+      "error_span": "反応時間とは、運転者が障害物を認め、制動動作を開始したときからブレーキが作用するまでの時間をいう。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ベーパ・ロックとは、ブレーキ液が沸騰することで配管、マスタ・シリンダ及びキャリパ内部などに気泡が生じ、規定の圧力を伝達できなくなり、ブレーキの効きが著しく悪くなる現象をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "制動距離とは、ブレーキが作用して減速し始めてから停止するまでに走行した距離をいい、速度の自乗及び二輪自動車の質量に比例し、制動力に反比例する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "パーセント"
+    }
+  ]
+}

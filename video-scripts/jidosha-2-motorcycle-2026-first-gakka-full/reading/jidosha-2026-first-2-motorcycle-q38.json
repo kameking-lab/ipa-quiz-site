@@ -1,0 +1,238 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.38"
+  },
+  "original": {
+    "prompt": "「道路運送車両の保安基準」及び「道路運送車両の保安基準の細目を定める告示」に照らし、最高速度が100 km/hの二輪自動車の方向指示器の基準に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "その照明部の上縁の高さが地上1.2 m以下、下縁の高さが地上0.35 m以上となるように取り付けられていること。"
+      },
+      {
+        "label_official": "2",
+        "text": "毎分60回以上120回以下の一定の周期で点滅するものであること。"
+      },
+      {
+        "label_official": "3",
+        "text": "方向の指示を表示する方向150 mの位置から、昼間において点灯を確認できるものであり、かつ、その照射光線は、他の交通を妨げないものであること。"
+      },
+      {
+        "label_official": "4",
+        "text": "灯光の色は、橙色であること。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "道路運送車両の保安基準と道路運送車両の保安基準の細目を定める告示に照らし、方向指示器で不適切なものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。二輪自動車の方向指示器。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準、及び、道路運送車両の保安基準の細目を定める告示、に照らし、最高速度が100キロメートル毎時の二輪自動車の方向指示器の基準に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。その照明部の上縁の高さが地上1.2メートル以下、下縁の高さが地上0.35メートル以上となるように取り付けられていること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。毎分60回以上120回以下の一定の周期で点滅するものであること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。方向の指示を表示する方向150メートルの位置から、昼間において点灯を確認できるものであり、かつ、その照射光線は、他の交通を妨げないものであること。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。灯光の色は、橙色であること。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路運送車両の保安基準と道路運送車両の保安基準の細目を定める告示に照らし、方向指示器で不適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。昼間に150メートルの位置から点灯を確認できることを要件とする記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "設問の二輪自動車の方向指示器について、基準が定める視認距離は、指示を表示する方向100メートルの位置から昼間に点灯を確認できることであり、150メートルではない、細目告示第215条第1項第1号。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、設問の方向指示器の取付高さの条件に合う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、毎分60から120回の一定周期で点滅する条件に合う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、方向指示器の灯光は橙色です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "灯火の種類と車両の区分ごとに、点灯を確認できる距離が定められています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "その照明部の上縁の高さが地上1.2 m以下、下縁の高さが地上0.35 m以上となるように取り付けられていること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "毎分60回以上120回以下の一定の周期で点滅するものであること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "方向の指示を表示する方向150 mの位置から、昼間において点灯を確認できるものであり、かつ、その照射光線は、他の交通を妨げないものであること。",
+      "error_span": "方向の指示を表示する方向150 mの位置から、昼間において点灯を確認できるものであり、かつ、その照射光線は、他の交通を妨げないものであること。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "灯光の色は、橙色であること。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "km/h",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "キロメートル毎時"
+    },
+    {
+      "literal": "m",
+      "meaning": "数値に付く単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "～",
+      "meaning": "演算・範囲・行の区切り",
+      "reading": "から"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の二輪自動車の方向指示器について、基準が定める視認距離は、指示を表示する方向100メートルの位置から昼間に点灯を確認できることであり、150メートルではない、細目告示第215条第1項第1号。",
+      "source": "https://www.mlit.go.jp/jidosha/jidosha_fr7_000007.html"
+    }
+  ]
+}

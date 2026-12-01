@@ -1,0 +1,211 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.28"
+  },
+  "original": {
+    "prompt": "タイヤの特性に関する記述として、適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "気温や路面温度が高い場合、タイヤのたわみが生じにくくなるので、タイヤの温度が上昇し寿命が短くなる。"
+      },
+      {
+        "label_official": "2",
+        "text": "タイヤは回転するごとに路面により圧縮され再び原形に戻る変形を繰り返すが、このタイヤの変形による抵抗は、タイヤの転がり抵抗のうちで最も小さい。"
+      },
+      {
+        "label_official": "3",
+        "text": "二輪自動車のスピードメータは、静荷重半径とタイヤの回転速度を基準にして、速度と走行距離を表示している。"
+      },
+      {
+        "label_official": "4",
+        "text": "静荷重半径とは、タイヤを適用リムに装着し、規定の空気圧で充填し、静止した状態で平板に対し垂直に置き、規定の荷重を加えたときのタイヤの軸中心から接地面までの最短距離をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "タイヤの特性に関する記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。タイヤの特性。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "タイヤの特性に関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。気温や路面温度が高い場合、タイヤのたわみが生じにくくなるので、タイヤの温度が上昇し寿命が短くなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。タイヤは回転するごとに路面により圧縮され再び原形に戻る変形を繰り返すが、このタイヤの変形による抵抗は、タイヤの転がり抵抗のうちで最も小さい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。二輪自動車のスピードメータは、静荷重半径とタイヤの回転速度を基準にして、速度と走行距離を表示している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。静荷重半径とは、タイヤを適用リムに装着し、規定の空気圧で充填し、静止した状態で平板に対し垂直に置き、規定の荷重を加えたときのタイヤの軸中心から接地面までの最短距離をいう。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "タイヤの特性に関する記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。規定空気圧と規定荷重で静止したとき、軸中心から接地面までの最短距離を静荷重半径とする記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "規定空気圧荷重を加えた静止状態の軸中心から接地面までの距離が静荷重半径です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、高温時はタイヤの発熱や寿命への影響があるが、たわみが生じにくくなるという因果が誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、転がり抵抗には繰返し変形の損失が大きく、最も小さいという説明が誤り。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、スピードメータの換算に用いるのはタイヤの動的な転がり半径であり、静荷重半径だけを基準としないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "静荷重半径ではタイヤに規定の荷重をかけた状態を基準にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "気温や路面温度が高い場合、タイヤのたわみが生じにくくなるので、タイヤの温度が上昇し寿命が短くなる。",
+      "error_span": "気温や路面温度が高い場合、タイヤのたわみが生じにくくなるので、タイヤの温度が上昇し寿命が短くなる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤは回転するごとに路面により圧縮され再び原形に戻る変形を繰り返すが、このタイヤの変形による抵抗は、タイヤの転がり抵抗のうちで最も小さい。",
+      "error_span": "タイヤは回転するごとに路面により圧縮され再び原形に戻る変形を繰り返すが、このタイヤの変形による抵抗は、タイヤの転がり抵抗のうちで最も小さい。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "二輪自動車のスピードメータは、静荷重半径とタイヤの回転速度を基準にして、速度と走行距離を表示している。",
+      "error_span": "二輪自動車のスピードメータは、静荷重半径とタイヤの回転速度を基準にして、速度と走行距離を表示している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "静荷重半径とは、タイヤを適用リムに装着し、規定の空気圧で充填し、静止した状態で平板に対し垂直に置き、規定の荷重を加えたときのタイヤの軸中心から接地面までの最短距離をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ]
+}

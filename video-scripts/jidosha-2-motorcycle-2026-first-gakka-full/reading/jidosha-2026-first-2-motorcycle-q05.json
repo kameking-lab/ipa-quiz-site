@@ -1,0 +1,232 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q05",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.5"
+  },
+  "original": {
+    "prompt": "ガソリン ・ エンジンの排気ガスに関する記述として、 適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "CO、HCは、理論空燃比より濃いめの混合気を安定して燃やすことで低減する。"
+      },
+      {
+        "label_official": "2",
+        "text": "混合気が燃焼すると、大部分はCO、HC、NOxになる。"
+      },
+      {
+        "label_official": "3",
+        "text": "HCは、燃料が未燃焼状態で排出される成分で、発生傾向はCOと同じく、空燃比が大きく（薄く）なればなるほど減少するのが特徴である。"
+      },
+      {
+        "label_official": "4",
+        "text": "NOx低減のための対応の一つとして、エンジンの電子制御化を図り、エンジン回転速度及びインテーク・マニホールド負圧に的確に対応する空燃比制御及び点火時期制御を行い最高燃焼ガス温度を下げる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ガソリンエンジンの排気ガスに関する記述として、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。ガソリンエンジンの排気ガス。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガソリンエンジンの排気ガスに関する記述として、適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シーオー、エイチシーは、理論空燃比より濃いめの混合気を安定して燃やすことで低減する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。混合気が燃焼すると、大部分はシーオー、エイチシー、エヌオーエックスになる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エイチシーは、燃料が未燃焼状態で排出される成分で、発生傾向はシーオーと同じく、空燃比が大きく、薄く、なればなるほど減少するのが特徴である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エヌオーエックス低減のための対応の一つとして、エンジンの電子制御化を図り、エンジン回転速度及びインテークマニホールド負圧に的確に対応する空燃比制御及び点火時期制御を行い最高燃焼ガス温度を下げる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガソリンエンジンの排気ガスに関する記述として、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。空燃比と点火時期の制御で最高燃焼ガス温度を下げる、という記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "空燃比点火時期の制御で最高燃焼温度を下げ、エヌオーエックスを抑える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、濃い混合気を安定燃焼させるだけでシーオーエイチシーが低減するわけではないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、燃焼時の排出成分の大部分がシーオーエイチシーエヌオーエックスであるとはいえないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、極端に薄い混合気では失火でエイチシーが増えるため、薄くなるほど一様に減少しないです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "窒素酸化物の発生を抑えるには、燃焼ガスの最高温度に着目します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "CO、HCは、理論空燃比より濃いめの混合気を安定して燃やすことで低減する。",
+      "error_span": "CO、HCは、理論空燃比より濃いめの混合気を安定して燃やすことで低減する。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "混合気が燃焼すると、大部分はCO、HC、NOxになる。",
+      "error_span": "混合気が燃焼すると、大部分はCO、HC、NOxになる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "HCは、燃料が未燃焼状態で排出される成分で、発生傾向はCOと同じく、空燃比が大きく（薄く）なればなるほど減少するのが特徴である。",
+      "error_span": "HCは、燃料が未燃焼状態で排出される成分で、発生傾向はCOと同じく、空燃比が大きく（薄く）なればなるほど減少するのが特徴である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "NOx低減のための対応の一つとして、エンジンの電子制御化を図り、エンジン回転速度及びインテーク・マニホールド負圧に的確に対応する空燃比制御及び点火時期制御を行い最高燃焼ガス温度を下げる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CO",
+      "meaning": "英字の読み",
+      "reading": "シーオー"
+    },
+    {
+      "literal": "HC",
+      "meaning": "英字の読み",
+      "reading": "エイチシー"
+    },
+    {
+      "literal": "NOx",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "エヌオーエックス"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.29"
+  },
+  "original": {
+    "prompt": "計器類に関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "置き針式レシーバ・ユニットを用いたフューエル・ゲージは、燃料補給後にイグニッション・スイッチをONにした場合、ゲージの指示が安定するまでに少しの時間を必要とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "インジケータ・ランプを用いたオイル・プレッシャ・ゲージのセンダ・ユニットには、ダイヤフラム式スイッチが使用されている。"
+      },
+      {
+        "label_official": "3",
+        "text": "ウォータ・テンパレチャ・ゲージは、測定値を検出するレシーバ・ユニットと結果を表示するセンダ・ユニットが組み合わされている。"
+      },
+      {
+        "label_official": "4",
+        "text": "交差コイル式スピードメータは、車速に応じて交差コイルに流す電流を制御し、それによってできる合成磁界の方向に指針（マグネット）を作動させている。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "計器類に関する記述として、不適切なものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。二輪自動車の計器類。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "計器類に関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。置き針式レシーバユニットを用いたフューエルゲージは、燃料補給後にイグニッションスイッチをオンにした場合、ゲージの指示が安定するまでに少しの時間を必要とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。インジケータランプを用いたオイルプレッシャゲージのセンダユニットには、ダイヤフラム式スイッチが使用されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ウォータテンパレチャゲージは、測定値を検出するレシーバユニットと結果を表示するセンダユニットが組み合わされている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。交差コイル式スピードメータは、車速に応じて交差コイルに流す電流を制御し、それによってできる合成磁界の方向に指針、マグネット、を作動させている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計器類に関する記述として、不適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ウォータテンパレチャゲージは、測定値を検出するレシーバユニットと結果を表示するセンダユニットが組み合わされている、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "センダユニットが測定値を検出し、レシーバユニットが表示する。役割が逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、燃料補給後、ゲージの指示が安定するまで時間がかかる置き針式の説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、油圧警告ランプ用のセンダにはダイヤフラム式スイッチを使う。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、交差コイルの合成磁界の方向に指針を向ける速度計の説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計器では、検出する側と表示する側の役割をそれぞれ押さえます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "置き針式レシーバ・ユニットを用いたフューエル・ゲージは、燃料補給後にイグニッション・スイッチをONにした場合、ゲージの指示が安定するまでに少しの時間を必要とする。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "インジケータ・ランプを用いたオイル・プレッシャ・ゲージのセンダ・ユニットには、ダイヤフラム式スイッチが使用されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "ウォータ・テンパレチャ・ゲージは、測定値を検出するレシーバ・ユニットと結果を表示するセンダ・ユニットが組み合わされている。",
+      "error_span": "ウォータ・テンパレチャ・ゲージは、測定値を検出するレシーバ・ユニットと結果を表示するセンダ・ユニットが組み合わされている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "交差コイル式スピードメータは、車速に応じて交差コイルに流す電流を制御し、それによってできる合成磁界の方向に指針（マグネット）を作動させている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ON",
+      "meaning": "単位・略号・用語の読み",
+      "reading": "オン"
+    }
+  ]
+}

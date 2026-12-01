@@ -1,0 +1,211 @@
+{
+  "question_id": "jidosha-2026-first-2-motorcycle-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_2n.pdf",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2026/20261004_kai.pdf",
+    "attribution": "出典：日本自動車整備振興会連合会 令和8年度第1回自動車整備技能登録試験 二級２輪自動車 No.24"
+  },
+  "original": {
+    "prompt": "フレームに関する記述として、不適切なものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "直進走行している二輪自動車の運転者が旋回を始めるために車両を傾けると、回転している前後の車輪には、ジャイロ・モーメントが発生する。"
+      },
+      {
+        "label_official": "2",
+        "text": "剛性（横剛性）の低いフレームより、高いフレームを用いた車両を旋回させるほど、後輪に発生したジャイロ・モーメントにより、フレームが一度たわんだ後に車両が旋回し始める。"
+      },
+      {
+        "label_official": "3",
+        "text": "後輪は、スイング・アーム、アクスル・シャフトによりフレームに固定されている。"
+      },
+      {
+        "label_official": "4",
+        "text": "アルミニウム合金製のフレームは、箱型断面をもつ角管やアルミニウム合金板を溶接で張り合わせたボックス形状（中空構造）により、軽量化と高剛性を両立させている。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "フレームに関する記述として、不適切なものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。二輪自動車のフレーム。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "フレームに関する記述として、不適切なものは次のうちどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。直進走行している二輪自動車の運転者が旋回を始めるために車両を傾けると、回転している前後の車輪には、ジャイロモーメントが発生する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。剛性、横剛性、の低いフレームより、高いフレームを用いた車両を旋回させるほど、後輪に発生したジャイロモーメントにより、フレームが一度たわんだ後に車両が旋回し始める。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。後輪は、スイングアーム、アクスルシャフトによりフレームに固定されている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アルミニウム合金製のフレームは、箱型断面をもつ角管やアルミニウム合金板を溶接で張り合わせたボックス形状、中空構造、により、軽量化と高剛性を両立させている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "フレームに関する記述として、不適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。横剛性の高いフレームほど、たわんでから旋回し始める、という記述です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "横剛性の高いフレームはたわみが小さく、低剛性フレームより大きくたわんでから旋回するという説明は逆です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、傾いた回転車輪にジャイロモーメントが生じる説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、後輪のスイングアームとアクスルによる支持の説明です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、中空断面のアルミニウム合金フレームは軽量と剛性の両立を図る。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "横剛性は旋回時のフレームのたわみ方に関係します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "直進走行している二輪自動車の運転者が旋回を始めるために車両を傾けると、回転している前後の車輪には、ジャイロ・モーメントが発生する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "剛性（横剛性）の低いフレームより、高いフレームを用いた車両を旋回させるほど、後輪に発生したジャイロ・モーメントにより、フレームが一度たわんだ後に車両が旋回し始める。",
+      "error_span": "剛性（横剛性）の低いフレームより、高いフレームを用いた車両を旋回させるほど、後輪に発生したジャイロ・モーメントにより、フレームが一度たわんだ後に車両が旋回し始める。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "後輪は、スイング・アーム、アクスル・シャフトによりフレームに固定されている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アルミニウム合金製のフレームは、箱型断面をもつ角管やアルミニウム合金板を溶接で張り合わせたボックス形状（中空構造）により、軽量化と高剛性を両立させている。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ]
+}
