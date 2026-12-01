@@ -1,0 +1,308 @@
+{
+  "question_id": "db-2023a-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "DBMS をシステム障害発生後に再立上げするとき、ロールフォワードすべきトランザクションとロールバックすべきトランザクションの組合せとして、適切なものはどれか。ここで、トランザクションの中で実行される処理内容は次のとおりとする。",
+    "conditions": [
+      "〔処理内容〕T1・T2：Read 10回、Write 20回。T3・T4：Read 100回のみ。T5・T6：Read 20回、Write 10回。",
+      "〔時間関係〕T1はチェックポイント前にコミット。T2はチェックポイント前に開始し、その後かつ障害前にコミット。T3はチェックポイント後に開始し障害時に未コミット。T4はチェックポイント前に開始し障害時に未コミット。T5はチェックポイント後に開始し障害前にコミット。T6はチェックポイント後に開始し障害時に未コミット。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ロールフォワード T2, T5, ロールバック T6"
+      },
+      {
+        "label_official": "イ",
+        "text": "ロールフォワード T2, T5, ロールバック T3, T6"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ロールフォワード T1, T2, T5, ロールバック T6"
+      },
+      {
+        "label_official": "エ",
+        "text": "ロールフォワード T1, T2, T5, ロールバック T3, T6"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ロールフォワードとロールバックを行う処理の組合せとして、適切なものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-09-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。障害後の更新の回復。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ディービーエムエスをシステム障害発生後に再立上げするとき、ロールフォワードすべきトランザクションとロールバックすべきトランザクションの組合せとして、適切なものはどれか。ここで、トランザクションの中で実行される処理内容は次のとおりとする。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "横軸は時間です。チェックポイントと障害の発生時点があり、横線の先に丸が付く処理はコミット済みです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "処理内容。ティーいち、ティーに、読取り10回、書込み20回。ティーさん、ティーよん、読取り100回のみ。ティーご、ティーろく、読取り20回、書込み10回。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "時間関係。ティーいちはチェックポイント前にコミット。ティーにはチェックポイント前に開始し、その後かつ障害前にコミット。ティーさんはチェックポイント後に開始し障害時に未コミット。ティーよんはチェックポイント前に開始し障害時に未コミット。ティーごはチェックポイント後に開始し障害前にコミット。ティーろくはチェックポイント後に開始し障害時に未コミット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ロールフォワードティーに、ティーご、ロールバックティーろく。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-09-08-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ロールフォワードティーに、ティーご、ロールバックティーさん、ティーろく。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-09-09-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ロールフォワードティーいち、ティーに、ティーご、ロールバックティーろく。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-09-10-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ロールフォワードティーいち、ティーに、ティーご、ロールバックティーさん、ティーろく。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-09-11-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ロールフォワードとロールバックを行う処理の組合せとして、適切なものはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-12-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「ロールフォワードティーに、ティーご、ロールバックティーろく」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-09-13-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "ロールフォワードは確定した更新を反映し直し、ロールバックは未確定の更新を取り消します。読み取りだけなら取り消す書込みがありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-09-14-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「ロールフォワードティーに、ティーご、ロールバックティーろく」という内容でした。ティー2とティー5はチェックポイント後、障害前にコミット済みなので、書いた内容を反映し直します。ティー6は書き込んだまま確定していないので取り消します。ティー1はチェックポイント前に確定し、ティー3とティー4は書き込んでいません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-09-15-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "チェックポイント後に確定したティー2とティー5は再反映し、書込みが未確定のティー6は取り消します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ロールフォワード T2, T5, ロールバック T6",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-09-14-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ロールフォワード T2, T5, ロールバック T3, T6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-09-14-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ロールフォワード T1, T2, T5, ロールバック T6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-09-14-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ロールフォワード T1, T2, T5, ロールバック T3, T6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-09-14-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディービーエムエス"
+    },
+    {
+      "literal": "Write",
+      "meaning": "記号、単位または略称",
+      "reading": "書込み"
+    },
+    {
+      "literal": "Read",
+      "meaning": "記号、単位または略称",
+      "reading": "読取り"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q09.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-09-13-reason",
+        "am1-09-14-reason",
+        "am1-09-15-summary"
+      ],
+      "kind": "table",
+      "title": "障害後の更新の回復",
+      "rows": [
+        [
+          "T2・T5",
+          "確定済みの書込みを再反映"
+        ],
+        [
+          "T6",
+          "未確定の書込みを取り消す"
+        ],
+        [
+          "T3・T4",
+          "読取りだけ"
+        ]
+      ]
+    }
+  ]
+}

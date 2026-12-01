@@ -1,0 +1,275 @@
+{
+  "question_id": "db-2023a-am2-q20",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "インシデントハンドリングの順序のうち, JPCERT コーディネーションセンター“インシデントハンドリングマニュアル (2021年11月30日)”に照らして、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インシデントレスポンス(対応) → 検知/連絡受付 → トリアージ"
+      },
+      {
+        "label_official": "イ",
+        "text": "インシデントレスポンス(対応) → トリアージ → 検知/連絡受付"
+      },
+      {
+        "label_official": "ウ",
+        "text": "検知/連絡受付 → インシデントレスポンス(対応) → トリアージ"
+      },
+      {
+        "label_official": "エ",
+        "text": "検知/連絡受付 → トリアージ → インシデントレスポンス(対応)"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "指定のインシデントハンドリングマニュアルに照らし、適切な順序はどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-20-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。インシデント対応の流れ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インシデントハンドリングの順序のうち、ジェーピーサートコーディネーションセンター「インシデントハンドリングマニュアル、かっこ、2021年11月30日、かっこ閉じ、」に照らして、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。インシデントレスポンス、かっこ、対応、かっこ閉じ、次に、検知または連絡受付、次に、トリアージ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-20-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インシデントレスポンス、かっこ、対応、かっこ閉じ、次に、トリアージ、次に、検知または連絡受付。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-20-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。検知または連絡受付、次に、インシデントレスポンス、かっこ、対応、かっこ閉じ、次に、トリアージ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-20-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。検知または連絡受付、次に、トリアージ、次に、インシデントレスポンス、かっこ、対応、かっこ閉じ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-20-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定のインシデントハンドリングマニュアルに照らし、適切な順序はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「検知または連絡受付、次に、トリアージ、次に、インシデントレスポンス、かっこ、対応、かっこ閉じ」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-20-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "事故の報告が来たら、何が起きたかと、どのくらい急ぐべきかを整理してから対応します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-20-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「インシデントレスポンス、かっこ、対応、かっこ閉じ、次に、検知または連絡受付、次に、トリアージ」という内容でした。誤りです。対応を始める前に、まずインシデントの検知又は連絡受付で事象を把握する必要があります。この順序では対応が受付より先にあり、状況の把握と優先度判断を飛ばしています。出題当時の指定マニュアルに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-20-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「インシデントレスポンス、かっこ、対応、かっこ閉じ、次に、トリアージ、次に、検知または連絡受付」という内容でした。誤りです。対応、トリアージ、検知という順序は逆です。事象を把握して影響や緊急度を判断したうえで、具体的な対応に移ります。出題当時の2021年11月30日版マニュアルに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-20-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「検知または連絡受付、次に、インシデントレスポンス、かっこ、対応、かっこ閉じ、次に、トリアージ」という内容でした。誤りです。検知、連絡受付の次は、影響や優先度を見極めるトリアージです。それを済ませる前に対応を置いているため順序が逆になります。出題当時の指定マニュアルに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-20-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「検知または連絡受付、次に、トリアージ、次に、インシデントレスポンス、かっこ、対応、かっこ閉じ」という内容でした。正しいです。検知、連絡受付で事象を把握し、トリアージで対応すべき事象と優先度を判断してから、インシデントレスポンスへ進みます。出題当時の2021年11月30日版マニュアルに基づく説明です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-20-14-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "検知または連絡受付、優先度を判断するトリアージ、対応の順です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "インシデントレスポンス(対応) → 検知/連絡受付 → トリアージ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "インシデントレスポンス(対応) → トリアージ → 検知/連絡受付",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "検知/連絡受付 → インシデントレスポンス(対応) → トリアージ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "検知/連絡受付 → トリアージ → インシデントレスポンス(対応)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-20-13-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "JPCERT",
+      "meaning": "記号、単位または略称",
+      "reading": "ジェーピーサート"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-20-09-reason",
+        "am2-20-10-reason",
+        "am2-20-11-reason",
+        "am2-20-12-reason",
+        "am2-20-13-reason",
+        "am2-20-14-summary"
+      ],
+      "kind": "steps",
+      "title": "インシデント対応の流れ",
+      "rows": [
+        [
+          "検知・連絡受付",
+          "問題を知る"
+        ],
+        [
+          "トリアージ",
+          "対応の優先度を決める"
+        ],
+        [
+          "レスポンス",
+          "優先順位に沿って対応"
+        ]
+      ]
+    }
+  ]
+}

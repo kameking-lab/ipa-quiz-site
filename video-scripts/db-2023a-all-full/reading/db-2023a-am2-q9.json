@@ -1,0 +1,395 @@
+{
+  "question_id": "db-2023a-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "“成績”表から、クラスごとに得点の高い順に個人を順位付けした結果を求めるSQL文の、aに入れる字句はどれか。",
+    "conditions": [
+      "成績表（氏名／クラス／得点）＝情報太郎／A／80、情報次郎／A／63、情報花子／B／70、情報桜子／B／92、情報三郎／A／78。",
+      "結果（氏名／クラス／得点／順位）＝情報太郎／A／80／1、情報三郎／A／78／2、情報次郎／A／63／3、情報桜子／B／92／1、情報花子／B／70／2。",
+      "SELECT 氏名, クラス, 得点, [a]() OVER (PARTITION BY クラス ORDER BY 得点 DESC) 順位 FROM 成績"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "CUME_DIST"
+      },
+      {
+        "label_official": "イ",
+        "text": "MAX"
+      },
+      {
+        "label_official": "ウ",
+        "text": "PERCENT_RANK"
+      },
+      {
+        "label_official": "エ",
+        "text": "RANK"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "クラスごとに得点が高い順に順位を求める字句はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-09-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。クラス別の順位付け。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「成績」表から、クラスごとに得点の高い順に個人を順位付けした結果を求めるエスキューエル文の、エーに入れる字句はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "成績表は氏名、クラス、得点の3項目です。結果には順位が加わります。値を読み上げます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "成績表の各行は、氏名、クラス、得点の順です。情報太郎、エー、80。情報次郎、エー、63。情報花子、ビー、70。情報桜子、ビー、92。情報三郎、エー、78。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "結果は氏名、クラス、得点、順位の順です。情報太郎、エー、80、1。情報三郎、エー、78、2。情報次郎、エー、63、3。情報桜子、ビー、92、1。情報花子、ビー、70、2。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エスキューエル文は、セレクト、氏名、クラス、得点、空欄エー、引数なし。オーバー、かっこ、パーティションバイ、クラス、オーダーバイ、得点、降順を表すデスク、かっこ閉じ。その列名は順位。フロム、成績。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。キューム、ディスト。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-09-09-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。マックス。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-09-10-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。パーセント、ランク。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-09-11-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ランク。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-09-12-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "クラスごとに得点が高い順に順位を求める字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-13-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。「ランク」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-09-14-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "グループを分けて順番を付けると、各クラスで1位から数え直せます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-09-15-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「キューム、ディスト」という内容でした。誤りです。キューム、ディストは、並びの中でその行以下に位置する行の累積割合を求めます。割合は0から1の範囲の値であり、得点順に1位、2位という順位番号を付ける関数ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-09-16-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「マックス」という内容でした。誤りです。マックスは最大値を求める集約関数です。クラスの最高得点を求めることはできますが、各個人へ得点の高い順に順位番号を割り当てる関数ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-09-17-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「パーセント、ランク」という内容でした。誤りです。パーセント、ランクは順位を0から1の相対的な値で表します。整数の順位を求めるランクとは戻り値の意味が異なり、本問が求める個人の順位番号そのものではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-09-18-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ランク」という内容でした。パーティションバイでクラスを分け、各クラス内では得点の高い順に並べます。ランクは並びに沿って整数の順位を返します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-09-19-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "ランクは、クラスに分けたうえで、得点の降順に整数の順位を付けます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "formula"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "CUME_DIST",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-09-15-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "MAX",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-09-16-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "PERCENT_RANK",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-09-17-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "RANK",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-09-18-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "記号、単位または略称",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "CUME_DIST",
+      "meaning": "記号、単位または略称",
+      "reading": "キューム・ディスト"
+    },
+    {
+      "literal": "MAX",
+      "meaning": "記号、単位または略称",
+      "reading": "マックス"
+    },
+    {
+      "literal": "PERCENT_RANK",
+      "meaning": "記号、単位または略称",
+      "reading": "パーセント・ランク"
+    },
+    {
+      "literal": "RANK",
+      "meaning": "記号、単位または略称",
+      "reading": "ランク"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am2-q09.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-09-14-reason",
+        "am2-09-15-reason",
+        "am2-09-16-reason",
+        "am2-09-17-reason",
+        "am2-09-18-reason",
+        "am2-09-19-summary"
+      ],
+      "kind": "steps",
+      "title": "クラス別の順位付け",
+      "rows": [
+        [
+          "グループ分け",
+          "PARTITION BY クラス"
+        ],
+        [
+          "並べ方",
+          "得点の降順"
+        ],
+        [
+          "順位",
+          "RANK"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "question_id": "db-2023a-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "図のように16ビットのデータを4×4の正方形状に並べ、行と列にパリティビットを付加することによって何ビットまでの誤りを訂正できるか。ここで、図の網掛け部分はパリティビットを表す。",
+    "conditions": [
+      "第1行は1、0、0、0で、行のパリティは1。",
+      "第2行は0、1、1、0で、行のパリティは0。",
+      "第3行は0、0、1、0で、行のパリティは1。",
+      "第4行は1、1、0、1で、行のパリティは1。",
+      "左から順に、列のパリティは0、0、0、1。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "1"
+      },
+      {
+        "label_official": "イ",
+        "text": "2"
+      },
+      {
+        "label_official": "ウ",
+        "text": "3"
+      },
+      {
+        "label_official": "エ",
+        "text": "4"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "行と列にパリティビットを付けると、何ビットまでの誤りを訂正できますか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-02-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。行と列のパリティ。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のように16ビットのデータを4かける4の正方形状に並べ、行と列にパリティビットを付加することによって何ビットまでの誤りを訂正できるか。ここで、図の網掛け部分はパリティビットを表す。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "データが4行4列に並びます。右端には行のパリティ、下端には列のパリティがあります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "第1行は1、0、0、0で、行のパリティは1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "第2行は0、1、1、0で、行のパリティは0。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-07-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "第3行は0、0、1、0で、行のパリティは1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-08-condition",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "第4行は1、1、0、1で、行のパリティは1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-09-condition",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "左から順に、列のパリティは0、0、0、1。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-10-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1ビット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-02-11-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。2ビット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-02-12-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。3ビット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-02-13-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。4ビット。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-02-14-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "行と列にパリティビットを付けると、何ビットまでの誤りを訂正できますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-15-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「1ビット」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-02-16-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件はデータが4行4列で、行と列に検査用のビットを付けることです。パリティは、例えば1の個数を偶数にそろえます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-02-17-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「1ビット」という内容でした。例えばデータの1行目、2列目が変わると、この行と列の偶奇がどちらも変わります。その交点を直せば元に戻ります。複数が変わると違う位置の組合せでも同じ検査結果になるため、位置を一意に決められません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-02-18-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "1ビットが変わると、その行と列が分かるので、交点の1ビットを訂正できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-02-17-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-02-17-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-02-17-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am1-02-17-reason"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am1-q02.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-02-16-reason",
+        "am1-02-17-reason",
+        "am1-02-18-summary"
+      ],
+      "kind": "steps",
+      "title": "行と列のパリティ",
+      "rows": [
+        [
+          "検査する",
+          "行と列の偶奇を見直す"
+        ],
+        [
+          "位置を特定",
+          "不一致の行と列の交点"
+        ],
+        [
+          "訂正",
+          "交点のビットを反転"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "対象",
+          "16ビット"
+        ],
+        [
+          "配列",
+          "4行×4列"
+        ]
+      ]
+    }
+  ]
+}

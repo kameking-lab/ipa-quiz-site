@@ -1,0 +1,390 @@
+{
+  "question_id": "db-2023a-am2-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "表Aと表Bから、どちらか一方にだけ含まれる ID を得る SQL文の a に入れる字句はどれか。",
+    "conditions": [
+      "表AのIDは100、200、300、400。表BのIDは200、400、600、800。",
+      "SELECT COALESCE(A.ID, B.ID) FROM A [a] B ON A.ID = B.ID WHERE A.ID IS NULL OR B.ID IS NULL"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FULL OUTER JOIN"
+      },
+      {
+        "label_official": "イ",
+        "text": "INNER JOIN"
+      },
+      {
+        "label_official": "ウ",
+        "text": "LEFT OUTER JOIN"
+      },
+      {
+        "label_official": "エ",
+        "text": "RIGHT OUTER JOIN"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "2つの表のどちらか一方にだけあるアイディーを得る字句はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-10-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。片方にだけある識別子。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-02-figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表エーと表ビーから、どちらか一方にだけ含まれるアイディーを得るエスキューエル文のエーに入れる字句はどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-04-figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "エーとビーの2表は、どちらもアイディーだけの表です。各表の値とエスキューエル文を順に読みます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーのアイディーは100、200、300、400です。ビーのアイディーは200、400、600、800です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-06-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エスキューエル文は、セレクト、コアレス、かっこ、エーのアイディー、ビーのアイディー、かっこ閉じ。フロム、エー、空欄エー、ビー、オン、エーのアイディーとビーのアイディーが等しい。ウェア、エーのアイディーがヌル、またはビーのアイディーがヌル。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-07-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。フル、アウター、ジョイン。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-10-08-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インナー、ジョイン。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-10-09-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。レフト、アウター、ジョイン。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-10-10-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。ライト、アウター、ジョイン。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-10-11-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2つの表のどちらか一方にだけあるアイディーを得る字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-12-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。「フル、アウター、ジョイン」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-10-13-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "一致する行がないとき、相手側をヌルにして元の行を残す結合があります。ここでは両方の表の片側だけにある行が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-10-14-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「フル、アウター、ジョイン」という内容でした。完全外部結合では、片方にしかない行も、反対側をヌルにして残します。両方にある200と400にはヌルがないため除かれます。片方だけにある100、300、600、800が残ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-10-15-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「インナー、ジョイン」という内容でした。内部結合では、両方の表にある200、400しか残りません。続くウェアでその両方が消え、どちらか一方だけのアイディーは得られません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-10-16-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「レフト、アウター、ジョイン」という内容でした。左外部結合はエーの全行を保つのでエーだけの100、300は残りますが、ビーだけの600、800は結合結果に含まれません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-10-17-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ライト、アウター、ジョイン」という内容でした。右外部結合はビーの全行を保つのでビーだけの600、800は残りますが、エーだけの100、300は結合結果に含まれません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-10-18-summary",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "完全外部結合で両側を残し、どちらかのアイディーがヌルの行だけ取り出します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "FULL OUTER JOIN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-10-14-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "INNER JOIN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-10-15-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "LEFT OUTER JOIN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-10-16-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "RIGHT OUTER JOIN",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-10-17-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "SQL",
+      "meaning": "記号、単位または略称",
+      "reading": "エスキューエル"
+    },
+    {
+      "literal": "A",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "I",
+      "meaning": "記号、単位または略称",
+      "reading": "アイ"
+    },
+    {
+      "literal": "D",
+      "meaning": "記号、単位または略称",
+      "reading": "ディー"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "FULL OUTER JOIN",
+      "meaning": "記号、単位または略称",
+      "reading": "フル・アウター・ジョイン"
+    },
+    {
+      "literal": "INNER JOIN",
+      "meaning": "記号、単位または略称",
+      "reading": "インナー・ジョイン"
+    },
+    {
+      "literal": "LEFT OUTER JOIN",
+      "meaning": "記号、単位または略称",
+      "reading": "レフト・アウター・ジョイン"
+    },
+    {
+      "literal": "RIGHT OUTER JOIN",
+      "meaning": "記号、単位または略称",
+      "reading": "ライト・アウター・ジョイン"
+    },
+    {
+      "literal": "WHERE",
+      "meaning": "記号、単位または略称",
+      "reading": "ウェア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/am2-q10.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-10-13-reason",
+        "am2-10-14-reason",
+        "am2-10-15-reason",
+        "am2-10-16-reason",
+        "am2-10-17-reason",
+        "am2-10-18-summary"
+      ],
+      "kind": "steps",
+      "title": "片方にだけある識別子",
+      "rows": [
+        [
+          "FULL OUTER JOIN",
+          "両表の未一致も残す"
+        ],
+        [
+          "WHERE",
+          "どちらかのIDがNULLの行"
+        ],
+        [
+          "取得",
+          "値がある方のID"
+        ]
+      ]
+    }
+  ]
+}

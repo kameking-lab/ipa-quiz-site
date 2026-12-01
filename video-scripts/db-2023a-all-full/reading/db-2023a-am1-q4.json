@@ -1,0 +1,261 @@
+{
+  "question_id": "db-2023a-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "パイプラインの性能を向上させるための技法の一つで、分岐条件の結果が決定する前に、分岐先を予測して命令を実行するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "アウトオブオーダー実行"
+      },
+      {
+        "label_official": "イ",
+        "text": "遅延分岐"
+      },
+      {
+        "label_official": "ウ",
+        "text": "投機実行"
+      },
+      {
+        "label_official": "エ",
+        "text": "レジスタリネーミング"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "分岐条件の結果が決まる前に、先を予測して命令を実行する技法はどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1-04-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。分岐のある命令の実行。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-04-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "パイプラインの性能を向上させるための技法の一つで、分岐条件の結果が決定する前に、分岐先を予測して命令を実行するものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-04-03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。アウトオブオーダー実行。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-04-04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。遅延分岐。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-04-05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。投機実行。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-04-06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。レジスタリネーミング。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-04-07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "分岐条件の結果が決まる前に、先を予測して命令を実行する技法はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-04-08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。「投機実行」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-04-09-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "命令には途中で進む方向を選ぶものがあります。判定を待つ間に、予測した先の処理を始めると時間を節約できます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am1-04-10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「アウトオブオーダー実行」という内容でした。アウトオブオーダー実行は、依存関係が許す命令から元の順序を変えて実行する技法です。未確定の分岐先を予測して実行するという意味ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am1-04-11-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「遅延分岐」という内容でした。遅延分岐は分岐が有効になるまでの命令枠を有用な処理で埋める技法です。分岐結果を予測して、その先の命令を先行実行する投機実行とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am1-04-12-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「投機実行」という内容でした。分岐が確定する前に行き先を予測し、その経路の命令を実行します。予測が当たれば待ち時間を減らし、外れた場合は先行した結果を取り消します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am1-04-13-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「レジスタリネーミング」という内容でした。レジスタリネーミングは同じレジスタ名による見掛け上の依存を解消する技法です。分岐先を予測して命令を先に実行すること自体を指す言葉ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am1-04-14-summary",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "分岐結果を待たずに、予測した先の命令を先に実行するのが投機実行です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "アウトオブオーダー実行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-04-10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "遅延分岐",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-04-11-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "投機実行",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-04-12-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "レジスタリネーミング",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am1-04-13-reason"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1-04-09-reason",
+        "am1-04-10-reason",
+        "am1-04-11-reason",
+        "am1-04-12-reason",
+        "am1-04-13-reason",
+        "am1-04-14-summary"
+      ],
+      "kind": "steps",
+      "title": "分岐のある命令の実行",
+      "rows": [
+        [
+          "分岐先を予測",
+          "待たずに処理を始める"
+        ],
+        [
+          "予測を確認",
+          "外れていれば先の結果を取り消す"
+        ]
+      ]
+    }
+  ]
+}

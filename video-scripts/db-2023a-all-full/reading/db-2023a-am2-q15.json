@@ -1,0 +1,330 @@
+{
+  "question_id": "db-2023a-am2-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "a~cそれぞれの障害に対して、DBMS はロールフォワード又はロールバックを行い回復を図る。適切な回復手法の組合せはどれか。",
+    "conditions": [
+      "a デッドロックによるトランザクション障害",
+      "b ハードウェアの誤動作によるシステム障害",
+      "c データベースの記録媒体が使用不可能となる媒体障害"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a: ロールバック, b: ロールフォワード又はロールバック, c: ロールバック"
+      },
+      {
+        "label_official": "イ",
+        "text": "a: ロールバック, b: ロールフォワード又はロールバック, c: ロールフォワード"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a: ロールフォワード又はロールバック, b: ロールバック, c: ロールフォワード又はロールバック"
+      },
+      {
+        "label_official": "エ",
+        "text": "a: ロールフォワード又はロールバック, b: ロールフォワード, c: ロールバック"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "3種類の障害に対して、適切な回復手法の組合せはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2-15-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。障害ごとのデータ回復。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからシーそれぞれの障害に対して、ディービーエムエスはロールフォワード又はロールバックを行い回復を図る。適切な回復手法の組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーデッドロックによるトランザクション障害。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-04-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビーハードウェアの誤動作によるシステム障害。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-05-condition",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シーデータベースの記録媒体が使用不可能となる媒体障害。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-06-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エー、ロールバック、ビー、ロールフォワード又はロールバック、シー、ロールバック。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-15-07-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。エー、ロールバック、ビー、ロールフォワード又はロールバック、シー、ロールフォワード。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-08-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。エー、ロールフォワード又はロールバック、ビー、ロールバック、シー、ロールフォワード又はロールバック。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-15-09-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。エー、ロールフォワード又はロールバック、ビー、ロールフォワード、シー、ロールバック。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-15-10-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "3種類の障害に対して、適切な回復手法の組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-11-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。「エー、ロールバック、ビー、ロールフォワード又はロールバック、シー、ロールフォワード」という選択肢です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-12-reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "失敗した処理の変更を消すのがロールバックです。バックアップやログから変更を反映し直すのがロールフォワードです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "am2-15-13-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エー、ロールバック、ビー、ロールフォワード又はロールバック、シー、ロールバック」という内容でした。誤りです。エーの取消しとビーの両手法は合っていますが、シーの媒体障害はバックアップを戻して更新後ログを再適用します。破損した媒体のデータをロールバックするだけでは復旧できません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "am2-15-14-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エー、ロールバック、ビー、ロールフォワード又はロールバック、シー、ロールフォワード」という内容でした。正しいです。エーでは選んだトランザクションを取り消し、ビーでは確定済み更新を再適用し未確定更新を取り消します。シーではバックアップと更新後ログで媒体の内容を復元するので、この組合せが適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "am2-15-15-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エー、ロールフォワード又はロールバック、ビー、ロールバック、シー、ロールフォワード又はロールバック」という内容でした。誤りです。デッドロックで中止するトランザクションにはロールバックを使い、実行を完了したようにリドゥーするのではありません。システム障害でも確定済み更新のリドゥーが必要な場合があり、ビーの限定も誤りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "am2-15-16-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「エー、ロールフォワード又はロールバック、ビー、ロールフォワード、シー、ロールバック」という内容でした。誤りです。媒体障害シーで必要なのはバックアップ復元とロールフォワードです。またシステム障害ビーでは未確定更新のロールバックも必要になり得るため、リドゥーだけに限定するのも不適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "am2-15-17-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "デッドロックでは取り消し、システム障害では両方を使い分け、媒体障害ではバックアップから反映し直します。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a: ロールバック, b: ロールフォワード又はロールバック, c: ロールバック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-13-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a: ロールバック, b: ロールフォワード又はロールバック, c: ロールフォワード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-14-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a: ロールフォワード又はロールバック, b: ロールバック, c: ロールフォワード又はロールバック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-15-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "a: ロールフォワード又はロールバック, b: ロールフォワード, c: ロールバック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am2-15-16-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "DBMS",
+      "meaning": "記号、単位または略称",
+      "reading": "ディービーエムエス"
+    },
+    {
+      "literal": "a",
+      "meaning": "記号、単位または略称",
+      "reading": "エー"
+    },
+    {
+      "literal": "c",
+      "meaning": "記号、単位または略称",
+      "reading": "シー"
+    },
+    {
+      "literal": "b",
+      "meaning": "記号、単位または略称",
+      "reading": "ビー"
+    },
+    {
+      "literal": "REDO",
+      "meaning": "記号、単位または略称",
+      "reading": "リドゥー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2-15-12-reason",
+        "am2-15-13-reason",
+        "am2-15-14-reason",
+        "am2-15-15-reason",
+        "am2-15-16-reason",
+        "am2-15-17-summary"
+      ],
+      "kind": "table",
+      "title": "障害ごとのデータ回復",
+      "rows": [
+        [
+          "トランザクション障害",
+          "ロールバック"
+        ],
+        [
+          "システム障害",
+          "確定済みかで使い分け"
+        ],
+        [
+          "媒体障害",
+          "バックアップを復元してロールフォワード"
+        ]
+      ]
+    }
+  ]
+}
