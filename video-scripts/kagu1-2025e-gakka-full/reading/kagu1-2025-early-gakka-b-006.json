@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイ。トリマです。",
+      "say": "正解はイ。丸い天板の縁を面取りするには、トリマを使います。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "トリマは刃を回転させ、甲板の周囲の面取りに用いられる。",
+      "say": "イのトリマは、小さな刃を回して材料の縁を削る工具です。面取りは鋭い角を落とす加工です。丸い天板でも、縁に沿って工具を動かして削れます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ジグソーは主に板の切断や挽き抜きに使う。",
+      "say": "ロのジグソーは、細い刃が上下に動いて板を切ります。丸い板を切り出す用途には向きますが、角だけを削る工具ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。丸のこは切断用で、この周囲の面取り用ではない。",
+      "say": "ハの丸のこは、円盤状の刃で板を切り分けます。丸い天板の縁をぐるりと削るにはトリマを選びます。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ドリルは主に穴あけに使う。",
+      "say": "ニのドリルは刃を回して穴を開ける工具です。天板の縁の角を取り除く用途とは違います。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "トリマは刃を回転させ、甲板の周囲の面取りに用いられる。",
+      "say": "面取りでは、材料を切り離さずに角の部分だけを削ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "ジグソー",
-      "error_span": "ジグソー",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "丸のこ",
-      "error_span": "丸のこ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -190,9 +190,39 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "ドリル",
-      "error_span": "ドリル",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "木工の電動工具と用途",
+      "rows": [
+        [
+          "トリマ",
+          "縁の角を削る"
+        ],
+        [
+          "ジグソー",
+          "曲線に沿って切る"
+        ],
+        [
+          "丸のこ",
+          "板を切り分ける"
+        ],
+        [
+          "ドリル",
+          "穴を開ける"
+        ]
+      ]
     }
   ]
 }

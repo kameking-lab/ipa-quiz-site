@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はニ。導線の径と長さが同一の場合、導線が鉄よりも銅の方が抵抗は大きい。",
+      "say": "不適切なのはニ。同じ太さと長さなら、銅の方が鉄より抵抗は小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "同じ径と長さなら銅の方が鉄より抵抗は小さい。大小が逆である。",
+      "say": "ニは銅線の方が鉄線より抵抗が大きいとしています。抵抗は電気の流れにくさです。形をそろえて材料だけを比べると、銅の方が電気を通しやすいです。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。同じ材料と断面積なら長いほど抵抗が大きい。",
+      "say": "イは長い導線ほど抵抗が大きいという記述です。太さと材料を変えなければ、電気が通る距離が長い分、抵抗が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。同じ材料と長さなら細いほど抵抗が大きい。",
+      "say": "ロは細い導線ほど抵抗が大きいという記述です。同じ長さと材料でも、細くなると電気が通る断面が小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。直列と並列では合成抵抗の計算が異なり、値も異なる。",
+      "say": "ハは直列と並列で抵抗を合わせた値が異なるという記述です。直列では一本道、並列では道が分かれるため、流れやすさが変わります。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "大小が逆である。",
+      "say": "導線の抵抗は、長さと断面の広さ、材料ごとの電気の流れやすさで変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,10 +189,36 @@
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
-      "judgement_span": "導線の径と長さが同一の場合、導線が鉄よりも銅の方が抵抗は大きい",
-      "error_span": "導線の径と長さが同一の場合、導線が鉄よりも銅の方が抵抗は大きい",
+      "judgement_span": "鉄よりも銅の方が抵抗は大きい",
+      "error_span": "鉄よりも銅の方が抵抗は大きい",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "導線の抵抗を比べる",
+      "rows": [
+        [
+          "同じ太さなら",
+          "長いほど大きい"
+        ],
+        [
+          "同じ長さなら",
+          "細いほど大きい"
+        ],
+        [
+          "同じ寸法なら",
+          "銅は鉄より小さい"
+        ]
+      ]
     }
   ]
 }

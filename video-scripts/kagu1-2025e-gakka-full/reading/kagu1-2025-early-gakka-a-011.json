@@ -80,7 +80,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。天然乾燥で半年後に含水率10パーセントになるとは、一概に言えません。",
       "transform_codes": [
         "label"
       ],
@@ -90,7 +90,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "天然乾燥の到達含水率は周囲の温湿度などに左右される。厚さと6か月という期間だけで10パーセントになるとはいえない。",
+      "say": "厚さ20から25ミリメートルの板なら、約6か月で含水率10パーセントになるという記述でした。含水率は木に含まれる水分の割合を表す値です。天然乾燥では気温や湿度、風通しによって乾く速さも最終的な水分も変わります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -100,7 +100,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "厚さと6か月という期間だけで10パーセントになるとはいえない。",
+      "say": "天然乾燥では、かけた期間のほかに周囲の空気の湿り具合も確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -112,16 +112,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "製材したばかりの板材を天然乾燥する場合、厚さが20～25mmのものでは、6か月ぐらいで含水率が10%になる",
-      "error_span": null,
+      "judgement_span": "6か月ぐらいで含水率が10%",
+      "error_span": "6か月ぐらいで含水率が10%",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "製材したばかりの板材を天然乾燥する場合、厚さが20～25mmのものでは、6か月ぐらいで含水率が10%になる",
-      "error_span": "製材したばかりの板材を天然乾燥する場合、厚さが20～25mmのものでは、6か月ぐらいで含水率が10%になる",
+      "judgement_span": "6か月ぐらいで含水率が10%",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -151,6 +151,29 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "table",
+      "title": "天然乾燥の結果に影響する条件",
+      "rows": [
+        [
+          "材料",
+          "板厚など"
+        ],
+        [
+          "環境",
+          "温度・湿度・風通し"
+        ],
+        [
+          "判定",
+          "経過月数だけで含水率は決まらない"
+        ]
+      ]
     }
   ]
 }

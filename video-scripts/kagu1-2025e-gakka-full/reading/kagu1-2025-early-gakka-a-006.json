@@ -79,7 +79,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。三相電源の3本のうち2本が入れ替わると、モーターの回転方向が逆になります。",
       "transform_codes": [
         "label"
       ],
@@ -89,7 +89,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "3本中2本を入れ替えると相順が逆になり、回転方向も逆になる。変わらない、が誤りである。",
+      "say": "3本の電源線のうち2本を入れ替えても回転方向は変わらない、という記述でした。三相では、ずらした3つの電気の波で回転する磁力を作ります。2本が入れ替わると波の順番が逆になるため、回転する向きも逆になります。",
       "transform_codes": [
         "format"
       ],
@@ -99,7 +99,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "変わらない、が誤りである。",
+      "say": "三相モーターの回転方向を決める要素の1つが、3つの波の順番です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -111,16 +111,16 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "三相誘導電動機(モータ)の回転方向は、入力電源の3本の線のうち、2本を入れ替えても変わらない",
-      "error_span": null,
+      "judgement_span": "2本を入れ替えても変わらない",
+      "error_span": "2本を入れ替えても変わらない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "三相誘導電動機(モータ)の回転方向は、入力電源の3本の線のうち、2本を入れ替えても変わらない",
-      "error_span": "三相誘導電動機(モータ)の回転方向は、入力電源の3本の線のうち、2本を入れ替えても変わらない",
+      "judgement_span": "2本を入れ替えても変わらない",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -135,6 +135,25 @@
       "literal": "×",
       "meaning": "真偽を示す印",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s07"
+      ],
+      "kind": "table",
+      "title": "三相の順番と回転方向",
+      "rows": [
+        [
+          "2本の線が入れ替わる",
+          "波の順番が逆になる"
+        ],
+        [
+          "波の順番が逆",
+          "モーターの回転方向が逆になる"
+        ]
+      ]
     }
   ]
 }

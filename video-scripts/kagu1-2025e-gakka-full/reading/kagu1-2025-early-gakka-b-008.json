@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はロ。3です。",
+      "say": "正解はロ。研削といしを取り替えた場合は、3分間以上の試運転が必要です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "労働安全衛生規則では、研削といしを取り替えた場合は3分間以上の試運転が必要です。",
+      "say": "ロの3分は、交換後の試運転の最低時間です。試運転は、実際に材料を削らずに回して異常がないかを確認することです。労働安全衛生規則に3分間以上とあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。交換時の試運転は2分では不足する。",
+      "say": "イの2分では、交換後に必要な3分に足りません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。設問で問う最低の時間は5分ではなく3分である。",
+      "say": "ハの5分は最低時間の3分を超えています。ただし、空欄で問うのは義務として定められた時間です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。設問で問う最低の時間は10分ではなく3分である。",
+      "say": "ニの10分も3分を超えますが、規則が交換直後の最低時間として定める数値は3分です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "取り替え時に問われているのは試運転の最低時間です。",
+      "say": "安全を確かめる試運転では、法令が定める最低の時間を覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "2",
-      "error_span": "2",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s10"
     },
@@ -182,7 +182,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -190,9 +190,31 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "といしを取り替えた後",
+      "rows": [
+        [
+          "規則の最低時間",
+          "3分間"
+        ],
+        [
+          "試運転",
+          "材料を削らずに回して確認"
+        ]
+      ]
     }
   ]
 }
