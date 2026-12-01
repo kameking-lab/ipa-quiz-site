@@ -1,0 +1,320 @@
+{
+  "question_id": "jidosha-2024-second-body-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_bo.pdf#page=4",
+    "answer_url": "https://www.jaspa.or.jp/Portals/0/resources/jaspahp/user/mechanic/past/2024/20250323_kai.pdf"
+  },
+  "original": {
+    "prompt": "下表に示す諸元を有する図のようなトラックについて、積車状態の前軸荷重として、適切なものは次のうちどれか。ただし、乗員1人当たりの荷重は550Nで、その荷重は前軸上に作用し、積載物による荷重は荷台に等分布にかかるものとして計算しなさい。\nホイールベース5,000mm、空車状態の前軸荷重21,000N、後軸荷重12,000N、最大積載荷重25,000N、乗車定員2人、荷台オフセット600mm。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "22,100N"
+      },
+      {
+        "label_official": "2",
+        "text": "24,000N"
+      },
+      {
+        "label_official": "3",
+        "text": "24,600 N"
+      },
+      {
+        "label_official": "4",
+        "text": "25,100N"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "計算について、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "示した諸元を持つトラックについて、積車状態の前軸荷重として、適切なものは次のうちどれか。ただし、乗員1人当たりの荷重は550ニュートンで、その荷重は前軸上に作用し、積載物による荷重は荷台に等分布にかかるものとして計算しなさい。ホイールベース5000ミリメートル、空車状態の前軸荷重21000ニュートン、後軸荷重12000ニュートン、最大積載荷重25000ニュートン、乗車定員2人、荷台オフセット600ミリメートル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "計算の図です。関係する部品や項目の配置を示します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。22100ニュートン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。24000ニュートン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。24600ニュートン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。25100ニュートン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "計算について、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。25100ニュートンです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、25100ニュートン、という内容でした。条件は、1人、550ニュートン、5000ミリメートル、21000ニュートン、12000ニュートンです。図の後軸を基準にモーメントを考える。積荷の前軸分は25000かける600割る5000に等しい3000ニュートンで、空車の前軸荷重と乗員2人分を加えると21000プラス3000プラス550かける2に等しい25100ニュートンになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、22100ニュートン、という内容でした。乗員1100ニュートンだけを足し、積荷の前軸分3000ニュートンを欠いている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、24000ニュートン、という内容でした。24000ニュートンは空車前軸荷重21000ニュートンに積荷の前軸配分3000ニュートンだけを加えた値で、乗員2人分1100ニュートンを加えていない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、24600ニュートン、という内容でした。空車前軸荷重21000ニュートンに積荷の前軸分3000ニュートンと乗員2人分1100ニュートンを足すため、24600ニュートンでは不足する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "積荷の前軸分は25000かける600割る5000に等しい3000ニュートンで、空車の前軸荷重と乗員2人分を加えると21000プラス3000プラス550かける2に等しい25100ニュートンになります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "22,100N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "24,000N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "24,600 N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "25,100N",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "N",
+      "meaning": "数値の単位",
+      "reading": "ニュートン"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数値の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算または選択欄の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または端子の極性",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "に等しい"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "計算の図です。関係する部品や項目の配置を示します。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/automotive/2024-second-body/2911967d641b5f3d463cf9d596faa19e2ec0e0a93f994370cce7d933ea231ce0.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-answer",
+      "kind": "calc",
+      "title": "計算の計算",
+      "pinned_numbers": [
+        "1 人",
+        "550 N",
+        "5,000 mm",
+        "21,000 N",
+        "12,000 N",
+        "25,000 N",
+        "2 人",
+        "600 mm"
+      ],
+      "rows": [
+        [
+          "条件",
+          "1 人、550 N、5,000 mm"
+        ],
+        [
+          "式 1",
+          "25,000×600÷5,000=3,000"
+        ],
+        [
+          "式 2",
+          "21,000+3,000+550×2=25,100"
+        ]
+      ],
+      "progressive": true
+    }
+  ]
+}
