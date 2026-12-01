@@ -1,0 +1,236 @@
+{
+  "question_id": "takken-2018-october-gakka-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/H30-q_a.pdf#page=3",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/H30-q_a.pdf#page=27",
+    "law_reference_date": "2018-04-01"
+  },
+  "original": {
+    "prompt": "AとBとの間で、5か月後に実施される試験（以下この問において「本件試験」という。）にBが合格したときにはA所有の甲建物をBに贈与する旨を書面で約した（以下この問において「本件約定」という。）。この場合における次の記述のうち、民法の規定及び判例によれば、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "本件約定は、停止条件付贈与契約である。"
+      },
+      {
+        "label_official": "2",
+        "text": "本件約定の後、Aの放火により甲建物が滅失し、その後にBが本件試験に合格した場合、AはBに対して損害賠償責任を負う。"
+      },
+      {
+        "label_official": "3",
+        "text": "Bは、本件試験に合格したときは、本件約定の時点にさかのぼって甲建物の所有権を取得する。"
+      },
+      {
+        "label_official": "4",
+        "text": "本件約定の時点でAに意思能力がなかった場合、Bは、本件試験に合格しても、本件約定に基づき甲建物の所有権を取得することはできない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "民法及び判例では、契約に付ける条件について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。契約に付ける条件。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーとビーとの間で、5か月後に実施される試験、以下この問において「本件試験」という。にビーが合格したときにはエー所有の甲建物をビーに贈与する旨を書面で約した、以下この問において「本件約定」という。。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "この場合における次の記述のうち、民法の規定及び判例によれば、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。本件約定は、停止条件付贈与契約である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。本件約定の後、エーの放火により甲建物が滅失し、その後にビーが本件試験に合格した場合、エーはビーに対して損害賠償責任を負う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーは、本件試験に合格したときは、本件約定の時点にさかのぼって甲建物の所有権を取得する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。本件約定の時点でエーに意思能力がなかった場合、ビーは、本件試験に合格しても、本件約定に基づき甲建物の所有権を取得することはできない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "民法及び判例では、契約に付ける条件について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「ビーは、本件試験に合格したときは、本件約定の時点にさかのぼって甲建物の所有権を取得する」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーは、本件試験に合格したときは、本件約定の時点にさかのぼって甲建物の所有権を取得する」という内容でした。停止条件は、ある出来事が起きるまで効果を待つ約束です。特にさかのぼる約束がなければ、効果が出るのは条件が満たされた時点です。契約を結んだ時点には戻りません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "停止条件は、ある出来事が起きるまで効果を待つ約束です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "本件約定は、停止条件付贈与契約である。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "本件約定の後、Aの放火により甲建物が滅失し、その後にBが本件試験に合格した場合、AはBに対して損害賠償責任を負う。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Bは、本件試験に合格したときは、本件約定の時点にさかのぼって甲建物の所有権を取得する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "本件約定の時点でAに意思能力がなかった場合、Bは、本件試験に合格しても、本件約定に基づき甲建物の所有権を取得することはできない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q3.10"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "契約に付ける条件の判断に関する出題時点の法令",
+      "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.10"
+      ],
+      "kind": "compare",
+      "title": "契約に付ける条件",
+      "rows": [
+        [
+          "設問で比べる点",
+          "本件約定の時点にさかのぼって甲建物の所有権を取得する"
+        ],
+        [
+          "判断の基準",
+          "停止条件は、ある出来事が起きるまで効果を待つ約束です"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

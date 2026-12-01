@@ -1,0 +1,215 @@
+{
+  "question_id": "takken-2018-october-gakka-q48",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/H30-q_a.pdf#page=26",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/H30-q_a.pdf#page=27",
+    "law_reference_date": "2018-04-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築着工統計（平成30年1月公表）によれば、平成29年の新設住宅着工戸数は前年比0.3%の増加だったが、新設住宅のうち、分譲住宅の着工戸数は前年比1.9%の減少となった。"
+      },
+      {
+        "label_official": "2",
+        "text": "平成28年度法人企業統計年報（平成29年9月公表）によれば、平成28年度における全産業の売上高は前年度に比べ1.7%増加したが、不動産業の売上高は9.1%減少した。"
+      },
+      {
+        "label_official": "3",
+        "text": "平成30年地価公示（平成30年3月公表）によれば、平成29年1月以降の1年間の地価変動率は、住宅地の全国平均では、昨年の横ばいから10年ぶりに上昇に転じた。"
+      },
+      {
+        "label_official": "4",
+        "text": "平成30年版土地白書（平成30年6月公表）によれば、土地取引について、売買による所有権移転登記の件数でその動向を見ると、平成29年の全国の土地取引件数は132万件となり、5年連続で減少した。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "住宅地と取引の統計について、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q48.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問48。住宅地と取引の統計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築着工統計、平成30年1月公表、によれば、平成29年の新設住宅着工戸数は前年比0.3 パーセントの増加だったが、新設住宅のうち、分譲住宅の着工戸数は前年比1.9 パーセントの減少となった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。平成28年度法人企業統計年報、平成29年9月公表、によれば、平成28年度における全産業の売上高は前年度に比べ1.7 パーセント増加したが、不動産業の売上高は9.1 パーセント減少した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。平成30年地価公示、平成30年3月公表、によれば、平成29年1月以降の1年間の地価変動率は、住宅地の全国平均では、昨年の横ばいから10年ぶりに上昇に転じた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。平成30年版土地白書、平成30年6月公表、によれば、土地取引について、売買による所有権移転登記の件数でその動向を見ると、平成29年の全国の土地取引件数は132万件となり、5年連続で減少した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q48.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅地と取引の統計について、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q48.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「昨年の横ばいから10年ぶりに上昇に転じた」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「昨年の横ばいから10年ぶりに上昇に転じた」という内容でした。地価公示は、土地の取引の指標にするため公表される価格です。平成30年の住宅地の全国平均は10年ぶりに上がりました。この問題では統計の年と、全国平均か一部の地域かを分けて読んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q48.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地価公示は、土地の取引の指標にするため公表される価格です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築着工統計（平成30年1月公表）によれば、平成29年の新設住宅着工戸数は前年比0.3%の増加だったが、新設住宅のうち、分譲住宅の着工戸数は前年比1.9%の減少となった。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "平成28年度法人企業統計年報（平成29年9月公表）によれば、平成28年度における全産業の売上高は前年度に比べ1.7%増加したが、不動産業の売上高は9.1%減少した。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "平成30年地価公示（平成30年3月公表）によれば、平成29年1月以降の1年間の地価変動率は、住宅地の全国平均では、昨年の横ばいから10年ぶりに上昇に転じた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q48.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "平成30年版土地白書（平成30年6月公表）によれば、土地取引について、売買による所有権移転登記の件数でその動向を見ると、平成29年の全国の土地取引件数は132万件となり、5年連続で減少した。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q48.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48.09"
+      ],
+      "kind": "compare",
+      "title": "住宅地と取引の統計",
+      "rows": [
+        [
+          "設問で比べる点",
+          "昨年の横ばいから10年ぶりに上昇に転じた"
+        ],
+        [
+          "判断の基準",
+          "地価公示は、土地の取引の指標にするため公表される価格です"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
