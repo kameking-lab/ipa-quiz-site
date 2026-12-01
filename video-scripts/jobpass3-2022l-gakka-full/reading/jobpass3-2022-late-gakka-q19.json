@@ -1,0 +1,156 @@
+{
+  "question_id": "jobpass3-2022-late-gakka-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04second-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04second-ans.pdf"
+  },
+  "original": {
+    "prompt": "グラフの作成に関する記述について、もっとも適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ホームセンターが各店舗の売上を比較するため、昨年度の売上高を折れ線グラフで作成して比較した。"
+      },
+      {
+        "label_official": "イ",
+        "text": "学習塾が生徒数の推移を見るために、過去 10 年間の生徒数の推移をレーダーチャートで作成して把握した。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "自動車販売店が車種別の販売傾向を知るために、車種別販売台数の割合を円グラフで作成して分析した。"
+      }
+    ],
+    "answer_official_label": "ウ",
+    "question_label_official": "問題4（4）"
+  },
+  "ask": {
+    "text": "割合を示すグラフについて、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。割合を示すグラフ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "グラフの作成に関する記述について、もっとも適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ホームセンターが各店舗の売上を比較するため、昨年度の売上高を折れ線グラフで作成して比較した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。学習塾が生徒数の推移を見るために、過去10年間の生徒数の推移をレーダーチャートで作成して把握した。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q19.c05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。自動車販売店が車種別の販売傾向を知るために、車種別販売台数の割合を円グラフで作成して分析した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "割合を示すグラフについて、適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q19.c07",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は、ウ。自動車販売店が車種別の販売傾向を知るために、車種別販売台数の割合を円グラフで作成して分析した。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c08",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウについて。全販売台数のうち各車種が占める割合は、全体を円とするグラフで比較できます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q19.c09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アについて。同じ年度の店舗間の売上高は、各店舗の数値を棒で並べると大小を比較しやすい。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q19.c10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イについて。年ごとの生徒数の変化は時間軸に沿って並べた折れ線グラフに向いている。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ホームセンターが各店舗の売上を比較するため、昨年度の売上高を折れ線グラフで作成して比較した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "学習塾が生徒数の推移を見るために、過去 10 年間の生徒数の推移をレーダーチャートで作成して把握した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "自動車販売店が車種別の販売傾向を知るために、車種別販売台数の割合を円グラフで作成して分析した",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q19.c08"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,195 @@
+{
+  "question_id": "jobpass3-2022-late-gakka-q01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04second-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04second-ans.pdf"
+  },
+  "original": {
+    "prompt": "次の空欄に入れるべき適切な語句を選択肢から選べ。\n\nモノやサービスの価格が持続的に上昇していき、相対的にお金の価値が下がっていく現象のことを（　）という。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "デフレーション"
+      },
+      {
+        "label_official": "イ",
+        "text": "インフレーション"
+      },
+      {
+        "label_official": "ウ",
+        "text": "貿易摩擦"
+      }
+    ],
+    "answer_official_label": "イ",
+    "question_label_official": "問題1（1）"
+  },
+  "ask": {
+    "text": "空欄に入る適切な語句を一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。物価とお金の価値。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の空欄に入れるべき適切な語句を選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "モノやサービスの価格が持続的に上昇していき、相対的にお金の価値が下がっていく現象のことを空欄という。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。デフレーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.c05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。インフレーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。貿易摩擦。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄に入る適切な語句を一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は、イ。インフレーション。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。インフレーション。物価が持続して上がり、同じ金額で買える財やサービスが少なくなる現象をインフレーションという。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q1.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。デフレーション。デフレーションは物価が持続して下落する現象で、同じ金額で買える量は増える。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q1.c11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。貿易摩擦。貿易摩擦は、貿易の不均衡や規制などをめぐる国、地域間の対立をいう。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "デフレーション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "インフレーション",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "貿易摩擦",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q1.c11"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.c09",
+        "q1.c10",
+        "q1.c11"
+      ],
+      "kind": "compare",
+      "title": "物価とお金の価値",
+      "rows": [
+        [
+          "ア",
+          "デフレーション"
+        ],
+        [
+          "イ",
+          "インフレーション"
+        ],
+        [
+          "ウ",
+          "貿易摩擦"
+        ]
+      ],
+      "active": {
+        "q1.c09": 1,
+        "q1.c10": 0,
+        "q1.c11": 2
+      }
+    }
+  ]
+}

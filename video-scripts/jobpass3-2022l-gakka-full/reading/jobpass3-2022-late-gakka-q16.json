@@ -1,0 +1,245 @@
+{
+  "question_id": "jobpass3-2022-late-gakka-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04second-3.pdf",
+    "answer_url": "https://bken.sgec.or.jp/img/jobpass-problem/r_04second-ans.pdf"
+  },
+  "original": {
+    "prompt": "自分と上司がお客さまとタクシーに同乗して案内するさいに、図のような車内での席次について、適切なものを選択肢から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "①：自分、②：上司、③：お客さま"
+      },
+      {
+        "label_official": "イ",
+        "text": "①：上司、②：自分、③：お客さま"
+      },
+      {
+        "label_official": "ウ",
+        "text": "①：お客さま、②：自分、③：上司"
+      }
+    ],
+    "answer_official_label": "ア",
+    "question_label_official": "問題4（1）"
+  },
+  "ask": {
+    "text": "タクシーの席順について、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。タクシーの席順。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c02",
+      "role": "figure_notice",
+      "source_ref": "prompt",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "自分と上司がお客さまとタクシーに同乗して案内するさいに、車内での席次について、適切なものを選択肢から選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c04",
+      "role": "figure_overview",
+      "source_ref": "figure-taxi",
+      "say": "タクシーを上から見た図です。前列の右側が運転手、前列の左側が1番です。後列は左側が2番、右側の運転手の真後ろが3番です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。1番、:自分、2番、:上司、3番、:お客さま。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.c06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1番、:上司、2番、:自分、3番、:お客さま。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.c07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1番、:お客さま、2番、:自分、3番、:上司。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "タクシーの席順について、適切なものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.c09",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解は、ア。1番、:自分、2番、:上司、3番、:お客さま。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.c10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "ア。1番、:自分、2番、:上司、3番、:お客さま。顧客を運転手の後ろの、3番、に、上司を後部座席の、2番、に案内します。案内役は助手席の、1番、に座る。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.c11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イ。1番、:上司、2番、:自分、3番、:お客さま。顧客を、3番、に案内する点は合っているが、案内役が助手席に座り、上司には後部座席を勧める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.c12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。1番、:お客さま、2番、:自分、3番、:上司。助手席は案内役が使い、顧客には後部の上座に当たる運転手の後ろの、3番、を勧める。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "①：自分、②：上司、③：お客さま",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "①：上司、②：自分、③：お客さま",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "①：お客さま、②：自分、③：上司",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.c12"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-taxi",
+      "kind": "diagram",
+      "audio_mode": "full",
+      "imageUrl": "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/9a33db917c7882a4f00fe419ed9aa5ec5a32563c/public/questions/jobpass3/2022-late-taxi.png",
+      "figure_regions": [
+        [
+          0,
+          0,
+          1,
+          1
+        ]
+      ],
+      "gist_note": "正誤の判定に関わる配置、欄、系列、または数値を音声で説明する。"
+    }
+  ],
+  "imageUrls": [
+    "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/9a33db917c7882a4f00fe419ed9aa5ec5a32563c/public/questions/jobpass3/2022-late-taxi.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrl": "https://raw.githubusercontent.com/kameking-lab/ipa-quiz-site/9a33db917c7882a4f00fe419ed9aa5ec5a32563c/public/questions/jobpass3/2022-late-taxi.png"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問で参照する図表と数値",
+      "source": "https://bken.sgec.or.jp/img/jobpass-problem/r_04second-3.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.c10",
+        "q16.c11",
+        "q16.c12"
+      ],
+      "kind": "compare",
+      "title": "タクシーの席順",
+      "rows": [
+        [
+          "ア",
+          "①：自分、②：上司、③：お客さま"
+        ],
+        [
+          "イ",
+          "①：上司、②：自分、③：お客さま"
+        ],
+        [
+          "ウ",
+          "①：お客さま、②：自分、③：上司"
+        ]
+      ],
+      "active": {
+        "q16.c10": 0,
+        "q16.c11": 1,
+        "q16.c12": 2
+      }
+    }
+  ]
+}
