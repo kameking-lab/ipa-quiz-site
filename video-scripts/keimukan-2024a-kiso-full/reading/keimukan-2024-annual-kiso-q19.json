@@ -1,0 +1,337 @@
+{
+  "question_id": "keimukan-2024-annual-kiso-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002475.pdf#page=17",
+    "answer_url": "https://www.jinji.go.jp/content/000002475.pdf#page=32"
+  },
+  "original": {
+    "prompt": "図Ⅰは、ある地域における動物の捕獲数のうち、イノシシ、シカ、サル、クマ及びカモシカの5種類の動物の捕獲数の構成比の推移を表したものである。これら5種類の動物を除いた動物の捕獲数の構成比の推移は、図ⅡのモデルA～Eのどれに最も近いか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A"
+      },
+      {
+        "label_official": "2",
+        "text": "B"
+      },
+      {
+        "label_official": "3",
+        "text": "C"
+      },
+      {
+        "label_official": "4",
+        "text": "D"
+      },
+      {
+        "label_official": "5",
+        "text": "E"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "構成比の残りについて、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。構成比の残り。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q19.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q19.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図Ⅰは、ある地域における動物の捕獲数のうち、イノシシ、シカ、サル、クマ及びカモシカの5種類の動物の捕獲数の構成比の推移を表したものである。これら5種類の動物を除いた動物の捕獲数の構成比の推移は、図Ⅱのモデルエーからイーのどれに最も近いか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q19.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "どちらも横軸は2013年から2023年、縦軸は捕獲数の割合で、全動物を100パーセントとします。図1では、イノシシは約30から約39パーセント、シカは約19から約26、サルは約9から約13です。クマは途中で下がる年もありますが約5から約15、カモシカは最下部の数パーセントで推移します。図2のエーは右上がり、ビーはほぼ横ばい、シーは一度大きく下がって後で上がります。ディーは中央で山になり、イーはおよそ35パーセントから数パーセントへ下がります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q19.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q19.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q19.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q19.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q19.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q19.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "構成比の残りについて、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q19.c11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。イー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q19.c12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「イー」という内容でした。各年の5種類を足すと、初年は全体の約65パーセントです。残りは約35パーセント。2023年には5種類の合計がほぼ100パーセントなので、残りはわずかです。この2つの端と、途中の変化を比べるとイーが最も近くなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q19.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エー」という内容でした。残りの構成比は、年を追って減る傾向にある。初めの割合が低く後半に大きく増えるエーは当てはまらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q19.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビー」という内容でした。5種類の合計が増えているので、100パーセントから引いた残りはほぼ一定という形にはならない。ビーはこの変化を反映していない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q19.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「シー」という内容でした。残りの構成比は、2013年の約35パーセントから2023年には数パーセントまで下がる。終盤で割合が増えるシーの形には合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q19.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ディー」という内容でした。ディーは中頃に高い頂点を持つが、5種類以外の割合は最初の年にすでに約35パーセントある。その後大きく増えてから減る形ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q19.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全体を100パーセントとし、グラフの5種類の割合の合計を引きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q19.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q19.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "C",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q19.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "D",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q19.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "E",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q19.c12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・略号",
+      "reading": "イー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字・略号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "どちらも横軸は2013年から2023年、縦軸は捕獲数の割合で、全動物を100パーセントとします。図1では、イノシシは約30から約39パーセント、シカは約19から約26、サルは約9から約13です。クマは途中で下がる年もありますが約5から約15、カモシカは最下部の数パーセントで推移します。図2のエーは右上がり、ビーはほぼ横ばい、シーは一度大きく下がって後で上がります。ディーは中央で山になり、イーはおよそ35パーセントから数パーセントへ下がります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2024/kiso/q19.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "kiso.q19.c12",
+      "kind": "calc",
+      "title": "構成比の残り",
+      "rows": [
+        [
+          "残りの割合",
+          "100%−5種類の割合の合計"
+        ],
+        [
+          "2013年",
+          "約35 %"
+        ],
+        [
+          "2023年",
+          "数%"
+        ],
+        [
+          "近いモデル",
+          "E"
+        ]
+      ],
+      "pinned_numbers": [
+        "100 %",
+        "2013年と2023年"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,372 @@
+{
+  "question_id": "keimukan-2024-annual-kiso-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002475.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000002475.pdf#page=32"
+  },
+  "original": {
+    "prompt": "図のような①～⑧のピースから成るピザ1枚があり、A、B、Cの3人で八つのピースを全て食べた。次のことが分かっているとき、確実にいえるのはどれか。",
+    "conditions": [
+      "ただし、一つのピースを複数人で食べることはなかったものとする。",
+      "○ AとBが食べたピースは、共に三つであった。",
+      "○ Aが食べたピースは連続していたが、Cが食べたピースは連続していなかった。なお、食べたピースが連続しているとは、食べたピースが一つの扇型をつくっていることをいい、例えば、⑦、⑧、①は連続しているが、①、②、④は連続していない。",
+      "○ トッピングはベーコンとエビの2種類であり、③、④、⑤、⑥、⑦にはベーコンだけがトッピングされており、⑧、①、②にはエビだけがトッピングされていた。",
+      "○ AとCが食べたトッピングは、1種類だけで、かつ、同じであった。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは、③を食べた。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bは、⑤を食べた。"
+      },
+      {
+        "label_official": "3",
+        "text": "Bが食べたトッピングは、2種類であった。"
+      },
+      {
+        "label_official": "4",
+        "text": "Cは、⑦を食べた。"
+      },
+      {
+        "label_official": "5",
+        "text": "Cが食べたトッピングは、エビであった。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "円形の並びについて、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。円形の並び。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q12.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q12.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図のような丸1から丸8のピースから成るピザ1枚があり、エー、ビー、シーの3人で八つのピースを全て食べた。次のことが分かっているとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q12.c04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、一つのピースを複数人で食べることはなかったものとする。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q12.c05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エーとビーが食べたピースは、共に三つであった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q12.c06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エーが食べたピースは連続していたが、シーが食べたピースは連続していなかった。なお、食べたピースが連続しているとは、食べたピースが一つの扇型をつくっていることをいい、例えば、丸7、丸8、丸1は連続しているが、丸1、丸2、丸4は連続していない。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q12.c07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "トッピングはベーコンとエビの2種類であり、丸3、丸4、丸5、丸6、丸7にはベーコンだけがトッピングされており、丸8、丸1、丸2にはエビだけがトッピングされていた。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q12.c08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "エーとシーが食べたトッピングは、1種類だけで、かつ、同じであった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q12.c09",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "円いピザは8等分です。真上の線の右隣が丸1で、そこから時計回りに丸2から丸8が並びます。丸8の次が丸1に戻ります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q12.c10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは、丸3を食べた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q12.c11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーは、丸5を食べた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q12.c12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ビーが食べたトッピングは、2種類であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q12.c13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。シーは、丸7を食べた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q12.c14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。シーが食べたトッピングは、エビであった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q12.c15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "円形の並びについて、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q12.c16",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。シーは、丸7を食べた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q12.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「シーは、丸7を食べた」という内容でした。エーとシーが同じ具の五つを食べるならベーコンである。シーの二つを連続させないには、エーが中央の丸4丸5丸6を取り、シーが両端の丸3丸7を取る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q12.c18",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーは、丸3を食べた」という内容でした。エーとシーは同じ種類の具のピースを合わせて五つ食べるので、この具はベーコンである。連続三つと離れた二つに分けるにはエーは丸4丸5丸6となり、丸3はシーが食べる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q12.c19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビーは、丸5を食べた」という内容でした。丸5はエーの丸4丸5丸6に含まれる。ビーが食べたのは、ベーコンの残りがシーの丸3丸7となった後に残る丸8丸1丸2である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q12.c20",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ビーが食べたトッピングは、2種類であった」という内容でした。エーとシーでベーコンの丸3から丸7までを全て食べる。ビーにはエビの丸8丸1丸2だけが残る。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q12.c21",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「シーが食べたトッピングは、エビであった」という内容でした。エビのピースは三つしかない。エーの三つとシーの二つが同じ具である以上、シーが食べたのはベーコンである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q12.c22",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ具を5切れ食べた2人の候補から、3切れが連続して2切れは離れる並びを探します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aは、③を食べた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q12.c18"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bは、⑤を食べた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q12.c19"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Bが食べたトッピングは、2種類であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q12.c20"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Cは、⑦を食べた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q12.c17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Cが食べたトッピングは、エビであった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q12.c21"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "円いピザは8等分です。真上の線の右隣が丸1で、そこから時計回りに丸2から丸8が並びます。丸8の次が丸1に戻ります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2024/kiso/q12.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kiso.q12.c17",
+        "kiso.q12.c22"
+      ],
+      "kind": "table",
+      "title": "円形の並び",
+      "rows": [
+        [
+          "AとCの5切れ",
+          "ベーコンの3、4、5、6、7"
+        ],
+        [
+          "Aの連続した3切れ",
+          "4、5、6"
+        ],
+        [
+          "Cの離れた2切れ",
+          "3、7"
+        ]
+      ]
+    }
+  ]
+}

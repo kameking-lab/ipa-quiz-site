@@ -1,0 +1,304 @@
+{
+  "question_id": "keimukan-2024-annual-kiso-q15",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002475.pdf#page=14",
+    "answer_url": "https://www.jinji.go.jp/content/000002475.pdf#page=32"
+  },
+  "original": {
+    "prompt": "1～6の異なる数字が各面に一つずつ書かれた立方体のサイコロを2回振り、出た目の差が1になる確率はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1/6"
+      },
+      {
+        "label_official": "2",
+        "text": "2/9"
+      },
+      {
+        "label_official": "3",
+        "text": "5/18"
+      },
+      {
+        "label_official": "4",
+        "text": "1/3"
+      },
+      {
+        "label_official": "5",
+        "text": "7/18"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "サイコロの確率について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q15.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。サイコロの確率。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q15.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1から6の異なる数字が各面に一つずつ書かれた立方体のサイコロを2回振り、出た目の差が1になる確率はいくらか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q15.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。6分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q15.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。9分の2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q15.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。18分の5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q15.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3分の1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q15.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。18分の7。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q15.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サイコロの確率について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q15.c09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。18分の5。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q15.c10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「18分の5」という内容でした。差が1の組は1と2、2と3、3と4、4と5、5と6の5組です。出る順番は各2通りなので10通りです。全体は6掛ける6の36通りで、確率は36分の10、約分して18分の5です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q15.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「6分の1」という内容でした。差が1の組は、並んだ目の組が五つあり、それぞれ二つの順序がある。6通りに当たる6分の1では少なすぎる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q15.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「9分の2」という内容でした。1と2から5と6まで、隣り合う組は五つある。逆順も含めると8通りではなく10通りになる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q15.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「3分の1」という内容でした。初めの目が1又は6なら、次に差が1となる目は一つしかない。すべての初回の出目に二つずつあるとして12通りと数えると過大になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q15.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「18分の7」という内容でした。二つの目の差を絶対値で1とする組合せは10通りである。18分の7は14通りに相当するため合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q15.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "サイコロの目の差が1になる組を並べ、1回目と2回目を入れ替えた場合も数えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1/6",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q15.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2/9",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q15.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "5/18",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q15.c10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1/3",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q15.c13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7/18",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q15.c14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "～",
+      "meaning": "比較、演算または範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "1/6",
+      "meaning": "数値の分数",
+      "reading": "6分の1"
+    },
+    {
+      "literal": "2/9",
+      "meaning": "数値の分数",
+      "reading": "9分の2"
+    },
+    {
+      "literal": "5/18",
+      "meaning": "数値の分数",
+      "reading": "18分の5"
+    },
+    {
+      "literal": "1/3",
+      "meaning": "数値の分数",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "7/18",
+      "meaning": "数値の分数",
+      "reading": "18分の7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "kiso.q15.c10",
+      "kind": "calc",
+      "title": "サイコロの確率",
+      "rows": [
+        [
+          "隣同士の目",
+          "5組"
+        ],
+        [
+          "順序を区別",
+          "5×2＝10通り"
+        ],
+        [
+          "全体",
+          "6²＝36通り"
+        ],
+        [
+          "確率",
+          "10/36＝5/18"
+        ]
+      ],
+      "pinned_numbers": [
+        "サイコロ2回",
+        "10通り",
+        "36通り"
+      ],
+      "progressive": true
+    }
+  ]
+}

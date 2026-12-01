@@ -1,0 +1,298 @@
+{
+  "question_id": "keimukan-2024-annual-kiso-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002475.pdf#page=13",
+    "answer_url": "https://www.jinji.go.jp/content/000002475.pdf#page=32"
+  },
+  "original": {
+    "prompt": "厚紙で作った立方体から、図のように点線部分を切り取ったとき、この欠けた立方体を展開した図として最も妥当なのは次のうちではどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1の形"
+      },
+      {
+        "label_official": "2",
+        "text": "図2の形"
+      },
+      {
+        "label_official": "3",
+        "text": "図3の形"
+      },
+      {
+        "label_official": "4",
+        "text": "図4の形"
+      },
+      {
+        "label_official": "5",
+        "text": "図5の形"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "切り取った立方体の展開について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。切り取った立方体の展開。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q14.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q14.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "厚紙で作った立方体から、図のように点線部分を切り取ったとき、この欠けた立方体を展開した図として最も妥当なのは次のうちではどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q14.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "立方体の手前の右上の頂点に、上面、正面、右面が接しています。その頂点の近くの3本の辺の上に印を付け、3つの印を直線で結んで頂点を切り取ります。切り口は三角形で、各面の頂点が1つずつ欠けます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。横に4面、右端の面に上下1面ずつ。左端の面の左下と、上の面の右上と、下の面の右下の角が欠ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。横に3面、右端の面の上に1面、その右に1面、右端の下に1面。横列の左の面の左下、上の面の左上、下の面の右下が欠ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q14.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。下、中、上に2面ずつ、右へ1面ずつずれた階段状です。下段左の左下、中段右の右下、上段左の左上が欠ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q14.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。上段に2面、中段は右に1面ずれて3面、下段は中段の中央の下に1面。上段左、中段左、下段の面はいずれも左下が欠ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q14.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。横に4面、右から2番目の面の上に2面を重ねる。横列の左端の左下と右端の右下、上の最上面の左上が欠ける。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q14.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "切り取った立方体の展開について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q14.c11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。上段に2面、中段は右に1面ずれて3面、下段は中段の中央の下に1面。上段左、中段左、下段の面はいずれも左下が欠ける。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「上段に2面、中段は右に1面ずれて3面、下段は中段の中央の下に1面。上段左、中段左、下段の面はいずれも左下が欠ける」という内容でした。階段状に配置された三つの切り欠きのある面は、折り戻すと同じ頂点に接する。上面、正面、側面の一角をまとめて切った元の図と一致する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q14.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「横に4面、右端の面に上下1面ずつ。左端の面の左下と、上の面の右上と、下の面の右下の角が欠ける」という内容でした。上側と下側に描かれた切り欠きは、立方体に戻すと異なる頂点に来る。一つの頂点を切った形にするには三つの切り欠きが同じ頂点に集まる必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q14.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「横に3面、右端の面の上に1面、その右に1面、右端の下に1面。横列の左の面の左下、上の面の左上、下の面の右下が欠ける」という内容でした。左端の面と下の面の切り欠きは折ったときに接するが、もう一つの切り欠きは別の頂点に来る。三つの切り欠きが一か所にはそろわない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q14.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「下、中、上に2面ずつ、右へ1面ずつずれた階段状です。下段左の左下、中段右の右下、上段左の左上が欠ける」という内容でした。折り上げてみると、左下の面と残る二面の切り欠きは別々の頂点に当たる。もとの立方体は一つの頂点だけを切っている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q14.c16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「横に4面、右から2番目の面の上に2面を重ねる。横列の左端の左下と右端の右下、上の最上面の左上が欠ける」という内容でした。横に並ぶ端の二面の切り欠きは折ると同じ所へ来る。縦に出た先の面の切り欠きは別の頂点に来るため、三つはそろわない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q14.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "展開図を折ったとき、3面の欠けた角が同じ頂点へ集まるかを確かめます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図2の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "図4の形",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q14.c12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "図5の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q14.c16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "立方体の手前の右上の頂点に、上面、正面、右面が接しています。その頂点の近くの3本の辺の上に印を付け、3つの印を直線で結んで頂点を切り取ります。切り口は三角形で、各面の頂点が1つずつ欠けます。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2024/kiso/q14.webp",
+    "/questions/keimukan/2024/kiso/q14-1.webp",
+    "/questions/keimukan/2024/kiso/q14-2.webp",
+    "/questions/keimukan/2024/kiso/q14-3.webp",
+    "/questions/keimukan/2024/kiso/q14-4.webp",
+    "/questions/keimukan/2024/kiso/q14-5.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kiso.q14.c12",
+        "kiso.q14.c17"
+      ],
+      "kind": "table",
+      "title": "切り取った立方体の展開",
+      "rows": [
+        [
+          "判断のポイント",
+          "階段状に配置された三つの切り欠きのある面は、折り戻すと同じ頂点に接する"
+        ]
+      ]
+    }
+  ],
+  "choiceImageUrls": {
+    "1": "/questions/keimukan/2024/kiso/q14-1.webp",
+    "2": "/questions/keimukan/2024/kiso/q14-2.webp",
+    "3": "/questions/keimukan/2024/kiso/q14-3.webp",
+    "4": "/questions/keimukan/2024/kiso/q14-4.webp",
+    "5": "/questions/keimukan/2024/kiso/q14-5.webp"
+  }
+}

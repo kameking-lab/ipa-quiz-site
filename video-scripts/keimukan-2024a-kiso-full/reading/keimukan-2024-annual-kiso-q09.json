@@ -1,0 +1,329 @@
+{
+  "question_id": "keimukan-2024-annual-kiso-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002475.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000002475.pdf#page=32"
+  },
+  "original": {
+    "prompt": "A、Bの2人が、それぞれ赤、青、黄の色鉛筆を次のとおり持っていた。このとき、確実にいえるのはどれか。",
+    "conditions": [
+      "○ Aは、全部で6本の色鉛筆を持っており、そのうち黄の色鉛筆は2本であった。",
+      "○ Bは、全部で7本の色鉛筆を持っており、そのうち青の色鉛筆は3本であった。",
+      "○ 赤の色鉛筆は、AとBを合わせて4本であった。また、黄の色鉛筆も、AとBを合わせて4本であった。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは、青の色鉛筆を2本持っていた。"
+      },
+      {
+        "label_official": "2",
+        "text": "Bは、赤の色鉛筆を3本持っていた。"
+      },
+      {
+        "label_official": "3",
+        "text": "AとBが持っている黄の色鉛筆の本数は、異なっていた。"
+      },
+      {
+        "label_official": "4",
+        "text": "青の色鉛筆は、全部で7本であった。"
+      },
+      {
+        "label_official": "5",
+        "text": "赤と青の色鉛筆は、全部で10本であった。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "色別の本数について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。色別の本数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビーの2人が、それぞれ赤、青、黄の色鉛筆を次のとおり持っていた。このとき、確実にいえるのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q9.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーは、全部で6本の色鉛筆を持っており、そのうち黄の色鉛筆は2本であった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビーは、全部で7本の色鉛筆を持っており、そのうち青の色鉛筆は3本であった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "赤の色鉛筆は、エーとビーを合わせて4本であった。また、黄の色鉛筆も、エーとビーを合わせて4本であった。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q9.c06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは、青の色鉛筆を2本持っていた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q9.c07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビーは、赤の色鉛筆を3本持っていた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q9.c08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーとビーが持っている黄の色鉛筆の本数は、異なっていた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q9.c09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。青の色鉛筆は、全部で7本であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q9.c10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。赤と青の色鉛筆は、全部で10本であった。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q9.c11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "色別の本数について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q9.c12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エーは、青の色鉛筆を2本持っていた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q9.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーは、青の色鉛筆を2本持っていた」という内容でした。黄色の合計4本からエーの2本を引くとビーの黄色は2本である。ビーの赤は7引く3引く2イコール2本、エーの赤も2本となり、エーの青は6引く2引く2イコール2本である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q9.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「ビーは、赤の色鉛筆を3本持っていた」という内容でした。ビーは全7本のうち青が3本、黄が2本である。残る赤は2本となる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q9.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「エーとビーが持っている黄の色鉛筆の本数は、異なっていた」という内容でした。黄色の合計は4本で、エーが2本だからビーも2本である。黄色の本数は同じである。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q9.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「青の色鉛筆は、全部で7本であった」という内容でした。青はエーが2本、ビーが3本である。合計5本となり7本ではない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q9.c17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「赤と青の色鉛筆は、全部で10本であった」という内容でした。赤は二人合わせて4本、青は二人合わせて5本である。赤と青の総数は9本である。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q9.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2人の合計から片方の本数を引き、各人の合計から残る色の本数を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "Aは、青の色鉛筆を2本持っていた。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q9.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Bは、赤の色鉛筆を3本持っていた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "AとBが持っている黄の色鉛筆の本数は、異なっていた。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "青の色鉛筆は、全部で7本であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "赤と青の色鉛筆は、全部で10本であった。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q9.c17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "引く"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "kiso.q9.c13",
+      "kind": "calc",
+      "title": "色別の本数",
+      "rows": [
+        [
+          "Bの黄色",
+          "4−2＝2本"
+        ],
+        [
+          "Bの赤",
+          "7−3−2＝2本"
+        ],
+        [
+          "Aの赤",
+          "4−2＝2本"
+        ],
+        [
+          "Aの青",
+          "6−2−2＝2本"
+        ]
+      ],
+      "pinned_numbers": [
+        "Aは6本",
+        "Bは7本",
+        "赤4本",
+        "黄4本"
+      ],
+      "progressive": true
+    }
+  ]
+}

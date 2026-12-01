@@ -1,0 +1,317 @@
+{
+  "question_id": "keimukan-2024-annual-kiso-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002475.pdf#page=19",
+    "answer_url": "https://www.jinji.go.jp/content/000002475.pdf#page=32"
+  },
+  "original": {
+    "prompt": "A、B、Cは、いずれも一桁の正の整数である。",
+    "conditions": [
+      "A＝B＋B＝B＋C−4＝B（C−6） の方程式が成り立つとき、A−B＋Cはいくらか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12"
+      },
+      {
+        "label_official": "2",
+        "text": "14"
+      },
+      {
+        "label_official": "3",
+        "text": "16"
+      },
+      {
+        "label_official": "4",
+        "text": "18"
+      },
+      {
+        "label_official": "5",
+        "text": "20"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "連立方程式について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q21.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。連立方程式。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q21.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー、ビー、シーは、いずれも一桁の正の整数である。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q21.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エーはビー足すビーに等しく、ビー足すシー引く4にも等しく、ビー掛ける、シー引く6、にも等しいとします。エーからビーを引き、シーを足すと幾らですか。",
+      "transform_codes": [
+        "number_unit",
+        "format"
+      ]
+    },
+    {
+      "id": "kiso.q21.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q21.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。14。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q21.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q21.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。18。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q21.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。20。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q21.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "連立方程式について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q21.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。12。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q21.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「12」という内容でした。ビーは正なので、2ビーとビー掛ける、シー引く6が等しい式をビーで割ります。2はシー引く6なので、シーは8です。次に2ビーとビー足す8引く4が等しいことから、ビーは4です。エーは2ビーで8です。8引く4足す8で12です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q21.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「14」という内容でした。3番目と4番目の式からシーイコール8となる。エーとビーの差はビーイコール4なので、シーと合わせて14にはならない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q21.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「16」という内容でした。エーとシーがどちらも8でも、求める式はこの二つの和ではない。ビーの4を差し引く必要がある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q21.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「18」という内容でした。シーは8、ビーは4である。エーイコール2ビーを代入すると求める値はビープラスシーであり、18より小さい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q21.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「20」という内容でした。等式を満たすビーとシーはそれぞれ4と8である。エー引くビーイコールビーなので、エー引くビープラスシーは20には達しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q21.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "繰り返し現れる式同士を等しいとおくと、使う文字を1つずつ減らせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q21.c11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q21.c12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "16",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q21.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "18",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q21.c14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "20",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q21.c15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "=",
+      "meaning": "式または区切りの記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "+",
+      "meaning": "式または区切りの記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "−",
+      "meaning": "差",
+      "reading": "引く"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "kiso.q21.c11",
+      "kind": "calc",
+      "title": "連立方程式",
+      "rows": [
+        [
+          "2B＝B(C−6) → C",
+          "8"
+        ],
+        [
+          "2B＝B＋C−4 → B",
+          "4"
+        ],
+        [
+          "A＝2B",
+          "8"
+        ],
+        [
+          "A−B＋C",
+          "12"
+        ]
+      ],
+      "pinned_numbers": [
+        "Bは正",
+        "C＝8",
+        "B＝4",
+        "A＝8"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,298 @@
+{
+  "question_id": "keimukan-2024-annual-kiso-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002475.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/000002475.pdf#page=32"
+  },
+  "original": {
+    "prompt": "図は、正方形を二つに分けたときの一方の図形である。もう一方の図形として最も妥当なのは次のうちではどれか。ただし、図形は裏返さないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図1の形"
+      },
+      {
+        "label_official": "2",
+        "text": "図2の形"
+      },
+      {
+        "label_official": "3",
+        "text": "図3の形"
+      },
+      {
+        "label_official": "4",
+        "text": "図4の形"
+      },
+      {
+        "label_official": "5",
+        "text": "図5の形"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "正方形の分割について、当てはまるものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "kiso.q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。正方形の分割。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "kiso.q13.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q13.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、正方形を二つに分けたときの一方の図形である。もう一方の図形として最も妥当なのは次のうちではどれか。ただし、図形は裏返さないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "kiso.q13.c04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "与えられた断片は左端が長く真っすぐです。上と下に右へ長く出た横の辺があります。その間は右へ出たり左に引っ込んだりする直角の階段が続きます。中央の出っ張りは細長く、下寄りには深い長いくぼみがあります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "kiso.q13.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。右側に長い直線があり、左側に向かって長めの4段の出っ張りが並ぶ形。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q13.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。下側に右上がりの長い直線があり、長さの違う細い棒状の突起が上に3本大きく伸びる形。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q13.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。下側に右下がりの長い直線があり、上に向かって右上がりの深い細いくぼみがある形。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q13.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左上から右へかけて直線の外縁があり、下側に斜めの細長いくぼみが複数並ぶ形。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q13.c09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。上側に少し右下がりの長い直線があり、下側へ大小の突起が伸び、中央寄りに1本の細く深いくぼみがある形。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q13.c10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正方形の分割について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "kiso.q13.c11",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。上側に少し右下がりの長い直線があり、下側へ大小の突起が伸び、中央寄りに1本の細く深いくぼみがある形。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q13.c12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「上側に少し右下がりの長い直線があり、下側へ大小の突起が伸び、中央寄りに1本の細く深いくぼみがある形」という内容でした。外側の長い直線を正方形の右辺に来るように回転させる。すると境界の深いへこみと短い突起が、元の断片の長い突起と浅いへこみを順に埋める。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "kiso.q13.c13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「右側に長い直線があり、左側に向かって長めの4段の出っ張りが並ぶ形」という内容でした。外辺を正方形の右辺に合う向きに回して並べると、内側の段の長さと並びが元の断片に対応しない。角の向きをそろえても境界に隙間ができる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "kiso.q13.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「下側に右上がりの長い直線があり、長さの違う細い棒状の突起が上に3本大きく伸びる形」という内容でした。回転して長い辺を外側に置くと、深い切り欠きと短い切り欠きの並びを照合できる。この図では元の断片の長い突起を受ける位置が合わない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "kiso.q13.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「下側に右下がりの長い直線があり、上に向かって右上がりの深い細いくぼみがある形」という内容でした。内側の境界では、一方の突起の幅と長さがもう一方のへこみと一致する必要がある。外側の長い辺の方向をそろえると、この図の境界の段が一致しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "kiso.q13.c16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「左上から右へかけて直線の外縁があり、下側に斜めの細長いくぼみが複数並ぶ形」という内容でした。元の断片にある上下の長い横方向の部分を避けるため、補う断片は上下端の近くで形が変わる。外辺を正方形に合わせて回したとき、この図では端から中央までの段の対応が崩れる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "kiso.q13.c17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正方形の外側に来る長い辺をそろえ、内側の出っ張りとくぼみを一つずつかみ合わせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図1の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q13.c13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図2の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q13.c14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図3の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q13.c15"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図4の形",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "kiso.q13.c16"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "図5の形",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "kiso.q13.c12"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "与えられた断片は左端が長く真っすぐです。上と下に右へ長く出た横の辺があります。その間は右へ出たり左に引っ込んだりする直角の階段が続きます。中央の出っ張りは細長く、下寄りには深い長いくぼみがあります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/keimukan/2024/kiso/q13.webp",
+    "/questions/keimukan/2024/kiso/q13-1.webp",
+    "/questions/keimukan/2024/kiso/q13-2.webp",
+    "/questions/keimukan/2024/kiso/q13-3.webp",
+    "/questions/keimukan/2024/kiso/q13-4.webp",
+    "/questions/keimukan/2024/kiso/q13-5.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "kiso.q13.c12",
+        "kiso.q13.c17"
+      ],
+      "kind": "table",
+      "title": "正方形の分割",
+      "rows": [
+        [
+          "判断のポイント",
+          "外側の長い直線を正方形の右辺に来るように回転させる"
+        ]
+      ]
+    }
+  ],
+  "choiceImageUrls": {
+    "1": "/questions/keimukan/2024/kiso/q13-1.webp",
+    "2": "/questions/keimukan/2024/kiso/q13-2.webp",
+    "3": "/questions/keimukan/2024/kiso/q13-3.webp",
+    "4": "/questions/keimukan/2024/kiso/q13-4.webp",
+    "5": "/questions/keimukan/2024/kiso/q13-5.webp"
+  }
+}
