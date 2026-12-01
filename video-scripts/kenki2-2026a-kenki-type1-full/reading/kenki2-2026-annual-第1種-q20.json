@@ -1,0 +1,247 @@
+{
+  "question_id": "kenki2-2026-annual-第1種-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/3_2kyu_1ji_1shu_shikenmondai.pdf#page=6",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf",
+    "paper_page": 6
+  },
+  "original": {
+    "prompt": "下記の条件で、ブルドーザ1台で掘削押土を行う場合の運転1時間当たりの掘削押土作業量として次のうち、適切なものはどれか。\n\n（条件）\n1サイクル当たり掘削押土量（地山土量）：4m³\n土量換算係数：1.0\n作業効率：0.8\n1サイクル当たりの所要時間：3分",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15m³/h"
+      },
+      {
+        "label_official": "2",
+        "text": "45m³/h"
+      },
+      {
+        "label_official": "3",
+        "text": "64m³/h"
+      },
+      {
+        "label_official": "4",
+        "text": "80m³/h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ブルドーザ1台の運転1時間当たりの掘削押土作業量で、適切なものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ブルドーザの掘削押土量。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "下記の条件で、ブルドーザ1台で掘削押土を行う場合の運転1時間当たりの掘削押土作業量として次のうち、適切なものはどれか。条件。1サイクル当たり掘削押土量、地山土量、4立方メートル。土量換算係数、1点ゼロ。作業効率、ゼロ点ハチ。1サイクル当たりの所要時間、3分。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。45立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。64立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。80立方メートル毎時。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ブルドーザ1台の運転1時間当たりの掘削押土作業量で、適切なものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。64立方メートル毎時です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "1時間60分を3分で割ると、1時間に20サイクルです。1サイクルの4立方メートルに20をかけ、土量換算係数1点ゼロと作業効率ゼロ点ハチをかけると、64立方メートル毎時です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一時間当たりの作業量には、サイクル当たりの土量と作業効率を反映します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15m³/h",
+      "error_span": "15m³/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "45m³/h",
+      "error_span": "45m³/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "64m³/h",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "80m³/h",
+      "error_span": "80m³/h",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "1.0",
+      "meaning": "小数",
+      "reading": "1点ゼロ"
+    },
+    {
+      "literal": "0.8",
+      "meaning": "小数",
+      "reading": "ゼロ点ハチ"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "：",
+      "meaning": "記述の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "\n\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "\n",
+      "meaning": "改行",
+      "reading": "。"
+    },
+    {
+      "literal": "m³/h",
+      "meaning": "単位",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}
