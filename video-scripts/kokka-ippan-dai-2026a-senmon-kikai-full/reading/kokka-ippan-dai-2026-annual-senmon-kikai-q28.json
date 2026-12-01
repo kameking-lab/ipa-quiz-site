@@ -145,7 +145,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。分母がエム添字1、エム添字2、エム添字3の和、分子がエム添字1とエム添字2の和の分数に、エフをかけた値、という選択肢です。",
+      "say": "正解は2番。張力は、エーとビーの合計質量を全体の質量で割り、外力を掛けた値です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "三物体は一体に加速するため、加速度はかっこエム添字1プラスエム添字2プラスエム添字3、かっこ閉じ分のエフです。糸の張力ティーはエーとビーの合計質量エム添字1プラスエム添字2をこの加速度で動かす力です。",
+      "say": "3つの物体エー、ビー、シーは、軽い糸でつながれ、床との摩擦はありません。質量は順にエム1、エム2、エム3です。右端のシーだけに右向きの外力エフが加わります。3つをまとめて見ると、外からの力はエフなので、加速度はエフを3つの合計質量で割った値です。次に、糸の左側のエーとビーだけをまとめて見ます。この2つを右へ引く力は、ビーとシーの間の糸の張力です。2つの合計質量に、先ほどの加速度を掛けると、張力が出ます。",
       "transform_codes": [
         "format",
         "formula",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。エフの一部は小物体シー自身を加速するために使われる。ビーとシーの間の張力はエー、ビーを加速する力なので、エフより小さい。",
+      "say": "1番は張力を外力エフと同じとしています。エフの一部はシーを加速するので、エーとビーだけを加速する張力はエフより小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エフはシーに加わるが、糸でつながれた三物体全てが加速する。加速度の分母にエム添字3だけを用いると、エーとビーの質量を数えていない。",
+      "say": "3番はエーとビーの合計質量を、シーの質量だけで割っています。糸がつながっているため、加速度を求める分母には3つの質量が入ります。",
       "transform_codes": [
         "formula",
         "label",
@@ -191,7 +191,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エム添字3に全体の加速度を掛けた力は、シーに作用する合力エフマイナスティーに当たります。ティーに対応する質量は糸の左側にあるエム添字1プラスエム添字2です。",
+      "say": "4番は、シーの質量に全体の加速度を掛けています。これはシーへの合力で、エフから張力を引いた値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -204,7 +204,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。求める張力はエーとビーの合計質量に全体の加速度を掛けた値です。エム添字3は全質量の一部として加速度を求める分母に入る。",
+      "say": "5番は、シーの質量をエーとビーの合計質量で割っています。分母は全体の質量で、分子は張力が引くエーとビーの合計質量です。",
       "transform_codes": [
         "formula",
         "label",
@@ -216,7 +216,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三物体は一体に加速するため、加速度はかっこエム添字1プラスエム添字2プラスエム添字3、かっこ閉じ分のエフです。",
+      "say": "全体を加速する力と、糸の左側だけを加速する力を分けて考えます。",
       "transform_codes": [
         "format",
         "formula",
@@ -232,14 +232,14 @@
       "verdict": "incorrect",
       "judgement_span": "F",
       "error_span": "F",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "[(M₁＋M₂)/(M₁＋M₂＋M₃)]F",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "[(M₁＋M₂)/M₃]F",
       "error_span": "[(M₁＋M₂)/M₃]F",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "[M₃/(M₁＋M₂＋M₃)]F",
       "error_span": "[M₃/(M₁＋M₂＋M₃)]F",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -264,7 +264,7 @@
       "verdict": "incorrect",
       "judgement_span": "[M₃/(M₁＋M₂)]F",
       "error_span": "[M₃/(M₁＋M₂)]F",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -335,6 +335,34 @@
       "literal": "-",
       "meaning": "減算",
       "reading": "マイナス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "糸でつながった物体に働く力",
+      "rows": [
+        [
+          "全体の加速度",
+          "a ＝ F/(M₁＋M₂＋M₃)"
+        ],
+        [
+          "AとBを引く張力",
+          "T ＝ (M₁＋M₂)a"
+        ],
+        [
+          "Cだけの合力",
+          "F−T ＝ M₃a"
+        ]
+      ],
+      "caption": "糸の左側と右側で、張力は逆を向く",
+      "pinned_numbers": [
+        "質量 A：M₁、B：M₂、C：M₃",
+        "外力 FはCに作用",
+        "床との摩擦なし"
+      ],
+      "progressive": true
     }
   ]
 }

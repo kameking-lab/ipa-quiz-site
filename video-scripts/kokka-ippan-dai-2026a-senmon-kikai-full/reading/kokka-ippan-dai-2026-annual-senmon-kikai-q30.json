@@ -148,7 +148,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。流線は原点を中心とする円で、反時計回りを向きます。",
+      "say": "正解は5番。原点を中心に、反時計回りに回る同心円です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "2エックス、ユープラス2ワイ、ブイイコール2エックスかっこマイナスワイ、かっこ閉じプラス2ワイ、エックスイコール0なので、流線でエックスの2乗プラスワイの2乗は一定になる。正のエックス軸上で速度が上向きになるため、原点を中心に反時計回りに回る。",
+      "say": "流線は、水がどちらへ進むかをつないだ曲線です。条件は、横向きの速さがマイナスワイ、縦向きの速さがエックスです。例えば、原点から右の場所では、ワイがゼロでエックスが正なので、真上へ流れます。原点より上では、エックスがゼロでワイが正なので、左です。どこでも、原点からその場所を結ぶ向きに対し、流れは直角になります。エックスかけるマイナスワイと、ワイかけるエックスを足すとゼロだからです。原点との距離を変えず、右から上へ動くので、原点を中心とする反時計回りの円です。",
       "transform_codes": [
         "format",
         "formula",
@@ -171,7 +171,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。この速度場の向きは場所によって変化する。例えば正のエックス軸上では上向き、正のワイ軸上では左向きなので、一様に左上を向く直線にはならない。",
+      "say": "1番はどこでも左上へ向く、平行な流れです。原点の右では真上、原点の上では左なので、場所で向きが変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -182,7 +182,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。正のエックス軸上ではユーイコール0、ブイ大なり0であり、速度は上向きになる。右向きの水平流線はこの条件に合わない。",
+      "say": "2番はどこでも右へ向く水平な流れです。原点の右では縦方向の値が正で、上へ向かいます。",
       "transform_codes": [
         "format",
         "formula",
@@ -195,7 +195,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。位置ベクトル、エックス、ワイ、と速度、マイナスワイ、エックス、の内積は0です。速度は半径方向ではなく、原点を中心とする円の接線を向く。",
+      "say": "3番は原点からまっすぐ遠ざかる流れです。原点を結ぶ線と速度が直角なので、外へ広がりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -208,7 +208,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。流れに沿ったエックスの2乗プラスワイの2乗の変化は2エックス、ユープラス2ワイ、ブイイコール0です。原点からの距離が変わらないので、双曲線状の流線にはならない。",
+      "say": "4番は座標軸に沿って曲がる双曲線です。今回の流れでは原点までの距離が一定です。原点から離れる双曲線の形にはなりません。",
       "transform_codes": [
         "format",
         "formula",
@@ -221,7 +221,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2エックス、ユープラス2ワイ、ブイイコール2エックスかっこマイナスワイ、かっこ閉じプラス2ワイ、エックスイコール0なので、流線でエックスの2乗プラスワイの2乗は一定になる。",
+      "say": "流れの道筋は、速度が中心へ向くか、中心から同じ距離を保つ向きかで見分けます。",
       "transform_codes": [
         "format",
         "formula",
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "左上を向く平行な直線",
       "error_span": "左上を向く平行な直線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "右を向く水平の平行な直線",
       "error_span": "右を向く水平の平行な直線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "原点から外向きに広がる放射状の直線",
       "error_span": "原点から外向きに広がる放射状の直線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -261,14 +261,14 @@
       "verdict": "incorrect",
       "judgement_span": "座標軸に沿って曲がる双曲線状の流線",
       "error_span": "座標軸に沿って曲がる双曲線状の流線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "原点を中心とする反時計回りの同心円",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -385,6 +385,38 @@
       "literal": "(-y,x)",
       "meaning": "補足の区切り",
       "reading": "、-y,x、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "原点との距離で流線を判断",
+      "rows": [
+        [
+          "速度の条件",
+          "u＝−y、v＝x"
+        ],
+        [
+          "半径方向への成分",
+          "xu＋yv＝x(−y)＋y(x)＝0"
+        ],
+        [
+          "原点の右",
+          "u＝0、v＞0で上向き"
+        ],
+        [
+          "流線",
+          "反時計回りの同心円"
+        ]
+      ],
+      "caption": "どこでも速度は円の接線方向",
+      "pinned_numbers": [
+        "横向きの速度 u＝−y",
+        "縦向きの速度 v＝x",
+        "速さや流れの向きは場所で変わる"
+      ],
+      "progressive": true
     }
   ]
 }

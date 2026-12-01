@@ -155,7 +155,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。50メートル毎秒です。",
+      "say": "正解は3番。管内の空気の速さは毎秒50メートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -166,7 +166,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "全圧と静圧の差は密度差かけるジーかける0点15約イコール1500パスカルです。これを空気の動圧1点22分のブイの2乗と等しくするとブイ約イコール50メートル毎秒になる。",
+      "say": "ピトー管では、先端で流れを止めたときの圧力と、流れているところの圧力を比べます。差は空気の運動による圧力です。ユー字管の水面の差は15センチメートル、つまり0.15メートルです。水の密度は1立方メートル当たり1,000キログラム。空気は1.2キログラムです。密度の差に、重力加速度10と高さ0.15を掛けると、圧力差は約1,500パスカルです。空気の運動による圧力は、空気の密度1.2に速さの2乗を掛け、2で割った値です。1,500を2倍して1.2で割ると、速さの2乗は約2,500です。平方根を取って、毎秒50メートルです。",
       "transform_codes": [
         "formula",
         "label",
@@ -179,7 +179,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。水柱の高さ0点15メートルは、そのまま速度を表さず、密度と重力加速度を掛けて圧力差に変換する。その圧力差を空気の動圧と等しく置くと約50メートル毎秒になる。",
+      "say": "1番は毎秒0.06メートルです。ユー字管から直接読めるのは15センチメートルという高さです。まず水と空気の密度の差を使って圧力に換えます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。35メートル毎秒は動圧をロー、ブイの2乗とした計算に近い。動圧は2分のロー、ブイの2乗なので、速度を解くときに圧力差を2倍する。",
+      "say": "2番の毎秒35メートルは、圧力差を2倍せずに空気の密度で割った値に近いです。動圧の式に2分の1があるので、速さを解くときは圧力差を2倍します。",
       "transform_codes": [
         "formula",
         "label",
@@ -203,7 +203,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。100メートル毎秒での空気の動圧は6000パスカルで、15センチメートルの水柱による圧力差約1500パスカルの4倍です。速度は動圧の平方根に比例する。",
+      "say": "4番は毎秒100メートルです。その速さなら、圧力差は約6,000パスカルで、15センチメートルの水面の差で分かる圧力の4倍です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -214,7 +214,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。500メートル毎秒での空気の動圧は約150000パスカルで、水柱15センチメートルが示す値より約100倍大きい。高さは15メートルではなく0点15メートルに換算する。",
+      "say": "5番の毎秒500メートルは、15センチメートルを15メートルとして扱うと出る値に近いです。高さは0.15メートルです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -225,7 +225,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全圧と静圧の差は密度差かけるジーかける0点15約イコール1500パスカルです。",
+      "say": "液面の高さの差を圧力差に直し、その圧力差から空気の速さを求めます。",
       "transform_codes": [
         "formula",
         "label",
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.0×10⁻² m/s",
       "error_span": "6.0×10⁻² m/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -249,14 +249,14 @@
       "verdict": "incorrect",
       "judgement_span": "35 m/s",
       "error_span": "35 m/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "50 m/s",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.0×10² m/s",
       "error_span": "1.0×10² m/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.0×10² m/s",
       "error_span": "5.0×10² m/s",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -364,6 +364,39 @@
       "literal": "ρv",
       "meaning": "英字または変数の読み",
       "reading": "ロー、ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "水面の高さから空気の速さへ",
+      "rows": [
+        [
+          "液面差",
+          "15 cm＝0.15 m"
+        ],
+        [
+          "圧力差",
+          "(1,000−1.2)×10×0.15 ≈ 1,500 Pa"
+        ],
+        [
+          "空気の運動による圧力",
+          "1,500 ≈ 1.2v²/2"
+        ],
+        [
+          "流速",
+          "v ≈ √(2×1,500/1.2)＝50 m/s"
+        ]
+      ],
+      "caption": "液面の差は水と空気の密度差に対応",
+      "pinned_numbers": [
+        "液面差 15 cm",
+        "水の密度 1,000 kg/m³",
+        "空気の密度 1.2 kg/m³",
+        "重力加速度 10 m/s²"
+      ],
+      "progressive": true
     }
   ]
 }

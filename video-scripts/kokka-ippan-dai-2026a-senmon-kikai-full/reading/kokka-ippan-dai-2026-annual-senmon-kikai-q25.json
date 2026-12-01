@@ -146,7 +146,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。反力アールはルート3かけるエムかけるジー、張力ティーは2かけるエムかけるジー、シータは0度、という選択肢です。",
+      "say": "正解は1番。壁の反力はルート3かけるエムジー、糸の張力は2エムジー、反力の角度は0度です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "支点まわりのモーメントがつり合うためティーエス、アイ、エヌ30度イコールエム、ジーとなり、ティーイコール2ミリグラムです。鉛直成分はつり合っているので反力は水平で、アールイコールティーシー、オー、エス30度イコールルート3ミリグラムとなります。",
+      "say": "棒は水平で、先端に質量エムのおもりがあり、糸は棒から30度上に伸びています。重力はエムかけるジーで、下向きです。支点のまわりで棒を回す力を考えると、糸の上向きの成分だけが重力とつり合います。糸の張力にサイン30度を掛けた値です。サイン30度は2分の1なので、張力は重力の2倍です。上下方向はこれでつり合い、壁は上下に力を出す必要がありません。壁の反力は右向きで、角度は0度です。大きさは糸の横向きの成分なので、張力にコサイン30度、つまりルート3割る2を掛けます。答えはルート3かけるエムジーです。",
       "transform_codes": [
         "format",
         "formula",
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。反力が水平である点は正しいが、糸の張力の鉛直成分がエム、ジーになるにはティーイコール2ミリグラムが必要です。反力の大きさは張力の水平成分ルート3ミリグラムとなります。",
+      "say": "2番は、支点の反力が0度で、糸の張力がルート3かけるエムジーです。水平という方向は合っています。張力は上向きの成分が重力と等しくなる2エムジーです。",
       "transform_codes": [
         "format",
         "formula",
@@ -184,7 +184,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。ティーイコール2ミリグラムは妥当です。糸の鉛直成分だけでおもりの重力とつり合うため、反力には鉛直成分がなく、シータは0度になる。",
+      "say": "3番は、張力を2エムジーとし、壁の反力の角度も糸と同じ30度としています。上下は糸と重力だけでつり合います。壁の反力は水平です。",
       "transform_codes": [
         "format",
         "formula",
@@ -198,7 +198,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。張力の鉛直成分は重力と等しいため、反力は水平です。アールは2ミリグラムシー、オー、エス30度なので2かけるルート3ミリグラムにはならない。",
+      "say": "4番は、壁の反力を2ルート3かけるエムジーとしています。張力にコサイン30度を掛けると、2の因数が消え、ルート3かけるエムジーになります。",
       "transform_codes": [
         "formula",
         "label",
@@ -211,7 +211,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。反力は水平で角度シータは0度になる。張力2ミリグラムの水平成分はシー、オー、エス30度を掛けたルート3ミリグラムであり、これが反力の大きさです。",
+      "say": "5番は、張力を2エムジーとしていますが、反力を60度としています。反力には上向きの成分がなく、水平方向を向きます。",
       "transform_codes": [
         "formula",
         "label",
@@ -224,7 +224,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "支点まわりのモーメントがつり合うためティーエス、アイ、エヌ30度イコールエム、ジーとなり、ティーイコール2ミリグラムです。",
+      "say": "糸の上向きの成分が重力を支えるので、壁の支点は水平方向の力を受け持ちます。",
       "transform_codes": [
         "format",
         "formula",
@@ -240,7 +240,7 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "√3 mg／2mg／0°",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "2mg／√3 mg／0°",
       "error_span": "2mg／√3 mg／0°",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -257,7 +257,7 @@
       "verdict": "incorrect",
       "judgement_span": "2mg／2mg／30°",
       "error_span": "2mg／2mg／30°",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -265,7 +265,7 @@
       "verdict": "incorrect",
       "judgement_span": "2√3 mg／2mg／60°",
       "error_span": "2√3 mg／2mg／60°",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -273,7 +273,7 @@
       "verdict": "incorrect",
       "judgement_span": "(√3/2)mg／2mg／60°",
       "error_span": "(√3/2)mg／2mg／60°",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -349,6 +349,38 @@
       "literal": "√",
       "meaning": "根号と直前の係数",
       "reading": "かけるルート"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "重力を支えるのは糸の上向き成分",
+      "rows": [
+        [
+          "鉛直方向",
+          "T sin 30° ＝ mg"
+        ],
+        [
+          "糸の張力",
+          "T ＝ mg ÷ (1/2) ＝ 2mg"
+        ],
+        [
+          "水平反力",
+          "R ＝ T cos 30° ＝ √3 mg"
+        ],
+        [
+          "反力の角度",
+          "θ ＝ 0°"
+        ]
+      ],
+      "caption": "壁の支点は糸の水平成分だけを打ち消す",
+      "pinned_numbers": [
+        "糸と水平の角度 30°",
+        "おもりの重力 mg",
+        "棒の重さは無視"
+      ],
+      "progressive": true
     }
   ]
 }

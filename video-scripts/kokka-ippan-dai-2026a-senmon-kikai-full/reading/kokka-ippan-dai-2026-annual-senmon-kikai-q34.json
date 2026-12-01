@@ -128,7 +128,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。308キロジュールです。",
+      "say": "正解は3番。気体がピストンを押して行った仕事は308キロジュールです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "体積の増加は2点3マイナス0点9イコール1点4立方メートルです。定圧過程では仕事が圧力と体積増加の積に等しく、220かける1点4イコール308キロジュールになる。",
+      "say": "仕事とは、力で物を動かしたときに外へ渡すエネルギーです。気体は、220キロパスカルの圧力を保ちながら、体積が0.9立方メートルから2.3立方メートルに増えます。圧力にピストンの面積を掛けると、ピストンを押す力になります。さらに進んだ距離を掛けると仕事です。面積と距離の積は、増えた体積です。2.3から0.9を引き、1.4立方メートルです。これに220を掛けて308キロジュールになります。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。圧力220キロパスカルを一定に保つので、外部への仕事は圧力と体積変化1点4立方メートルの積です。1キロパスカルかけるエムの3乗イコール1キロジュールなので仕事は308キロジュールになる。",
+      "say": "1番の86キロジュールは、体積の増加が約0.4立方メートルなら近い値です。問題の体積は0.9から2.3へ増えるので、増加は1.4です。",
       "transform_codes": [
         "format",
         "formula",
@@ -166,7 +166,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。198キロジュールは圧力220キロパスカルと初めの体積0点9立方メートルを掛けた値です。膨張仕事に必要なのは初めの体積ではなく、体積の増加分です。",
+      "say": "2番の198キロジュールは、最初の体積0.9と圧力を掛けた値です。膨張の仕事に使うのは、ピストンが動いて増えた分です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。506キロジュールは圧力と最後の体積の積です。初めの体積に対応する198キロジュールを引いた差が膨張仕事となります。",
+      "say": "4番の506キロジュールは、最終の体積2.3と圧力を掛けています。その値から、最初の体積に対応する198キロジュールを引けば、体積の増加分の仕事になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。絶対仕事は圧力を体積で積分した値です。圧力一定なので積分区間の幅1点4立方メートルを掛け、308キロジュールを得る。",
+      "say": "5番は562キロジュールです。それだけの仕事をするには、220キロパスカルのもとで体積が約2.6立方メートル増える必要があります。問題の増加は1.4立方メートルです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "体積の増加は2点3マイナス0点9イコール1点4立方メートルです。",
+      "say": "圧力が一定なら、気体が外にした仕事は、圧力と増えた体積の積です。",
       "transform_codes": [
         "format",
         "formula",
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "86 kJ",
       "error_span": "86 kJ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -223,14 +223,14 @@
       "verdict": "incorrect",
       "judgement_span": "198 kJ",
       "error_span": "198 kJ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "308 kJ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "506 kJ",
       "error_span": "506 kJ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "562 kJ",
       "error_span": "562 kJ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -296,6 +296,29 @@
       "literal": "·",
       "meaning": "演算・関係の記号",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "気体がピストンを押した仕事",
+      "rows": [
+        [
+          "体積の増加",
+          "2.3−0.9＝1.4 m³"
+        ],
+        [
+          "圧力×体積の変化",
+          "220 kPa × 1.4 m³＝308 kJ"
+        ]
+      ],
+      "caption": "初めや最後の体積そのものを掛けない",
+      "pinned_numbers": [
+        "圧力 220 kPaで一定",
+        "体積 0.9 m³ → 2.3 m³"
+      ],
+      "progressive": true
     }
   ]
 }

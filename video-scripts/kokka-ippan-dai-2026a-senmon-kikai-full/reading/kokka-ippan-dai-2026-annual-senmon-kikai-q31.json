@@ -124,7 +124,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。空欄アは慣性力、空欄イは粘性力です。",
+      "say": "正解は5番。比の上に慣性力、下に粘性力が入ります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "レイノルズ数は慣性力と粘性力の比です。流速が上がるとこの比が増し、円管の流れは層流から乱流へ遷移しやすくなる。",
+      "say": "5番は、レイノルズ数を、慣性力と粘性力の比としています。慣性は、水や空気が進み続けようとする性質です。粘性は、速い層と遅い層が隣り合ったとき、速さの違いをならす粘りです。管の中で速さを上げると、粘りに対して慣性の影響が強くなります。流れの層が整っている層流から、渦が混じる乱流へ移りやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。管内の流れでレイノルズ数が比較するのは、流体の慣性の効果と粘性の効果です。圧力と重力の比にはならない。",
+      "say": "1番は、押す強さに関係する圧力と、物を下へ引く重力を比べる組合せです。管内の流れの粘りと勢いを比べるレイノルズ数には、どちらも当てはまりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。粘性力を分母に置く点は妥当です。流速を上げたときに相対的に大きくなる分子側は、圧力ではなく慣性力です。",
+      "say": "2番は、分母に粘性力を置く点は合っています。上に置くのは圧力ではなく、流れの慣性の効果です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。レイノルズ数は流速を上げるほど増加する。流速が増すと慣性力の影響が粘性力を上回りやすくなるため、比は慣性力を分子に置く。",
+      "say": "3番は、粘性力を慣性力で割っています。流れが速くなって慣性の影響が大きいときに数が増えるよう、慣性力を上に置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。慣性力が分子に来る点は妥当です。重力との比で扱う代表的な無次元数はフルード数であり、レイノルズ数は粘性力と比べる。",
+      "say": "4番は、慣性力を重力で割る組合せです。レイノルズ数で慣性力と比べるのは、流れる層をならす粘性力です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "レイノルズ数は慣性力と粘性力の比です。",
+      "say": "レイノルズ数が大きいほど、流れを保とうとするはたらきが、流れの乱れをならす粘りに対して強くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,15 +197,15 @@
       "verdict": "incorrect",
       "judgement_span": "圧力／重力",
       "error_span": "圧力／重力",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "圧力／粘性力",
-      "error_span": "圧力／粘性力",
-      "reason_mode": "detailed",
+      "judgement_span": "圧力",
+      "error_span": "圧力",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -213,22 +213,22 @@
       "verdict": "incorrect",
       "judgement_span": "粘性力／慣性力",
       "error_span": "粘性力／慣性力",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "慣性力／重力",
-      "error_span": "慣性力／重力",
-      "reason_mode": "detailed",
+      "judgement_span": "重力",
+      "error_span": "重力",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "慣性力／粘性力",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -253,6 +253,28 @@
       "literal": "㋑",
       "meaning": "記述または空欄のラベル",
       "reading": "イ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "管の中の流れを決める2つの効果",
+      "rows": [
+        [
+          "慣性力",
+          "流れ続けようとするはたらき"
+        ],
+        [
+          "粘性力",
+          "隣り合う流れの速さの違いをならす"
+        ],
+        [
+          "流速を上げる",
+          "慣性が相対的に強まり、乱流に移りやすい"
+        ]
+      ],
+      "caption": "レイノルズ数は慣性力と粘性力の比"
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。6点4キロワットです。",
+      "say": "正解は2番。灯油のヒーターと同じ熱を出すには、約6.4キロワットが必要です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "発熱量に消費量を掛けると2点3かける10の4乗キロジュールスラッシュエイチになる。1キロワットイコール1キロジュールスラッシュエスなので3600で割り、約6点4キロワットと求められる。",
+      "say": "灯油1キログラムから出る熱は、4万6,000キロジュールです。このヒーターが1時間に使うのは、0.5キログラムです。4万6,000に0.5を掛け、1時間に2万3,000キロジュールが発生します。1キロワットとは、1秒当たり1キロジュールを出すことです。1時間は3,600秒なので、2万3,000を3,600で割ります。約6.4キロワットです。",
       "transform_codes": [
         "format",
         "formula",
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。発熱量4点6かける10の4乗キロジュール毎キログラムに、1時間当たりの灯油の消費量を掛ける。さらに1時間イコール3600秒で割った結果は4点6キロワットではなく約6点4キロワットです。",
+      "say": "1番は4.6キロワットです。灯油の発熱量は1キログラム当たりの量です。消費する0.5キログラムを掛け、さらに3,600で割って秒当たりの熱量に直します。",
       "transform_codes": [
         "format",
         "formula",
@@ -170,7 +170,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。2点3かける10の4乗キロジュールスラッシュエイチを60で割ると約3点8かける10の2乗キロジュールスラッシュミニマムになる。ケー、ダブリューにするには、さらに1分当たりから1秒当たりに換算する。",
+      "say": "3番の約380は、1時間当たりの2万3,000を60で割ると出る値です。これは1分当たりなので、1秒当たりにするにはもう一度60で割ります。",
       "transform_codes": [
         "format",
         "formula",
@@ -184,7 +184,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。2点3かける10の4乗は1時間当たりの発熱量をケー、ジェイで表した値です。ケー、ダブリューに直すには、1時間の秒数3600で割る必要があります。",
+      "say": "4番の2万3,000は、1時間に出る熱をキロジュールで示した数です。出力として使うには、3,600で割り、秒当たりにします。",
       "transform_codes": [
         "formula",
         "label",
@@ -196,7 +196,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。単位質量当たりの発熱量は消費量0点5キログラム毎時で割るのではなく掛ける。得られた熱量の単位はエイチ分のケー、ジェイなので、さらに秒当たりに直す。",
+      "say": "5番の9万2,000は、1キログラム分の熱を0.5で割ると出ます。半分の灯油を使うなら、発生する熱も半分なので、0.5を掛けます。",
       "transform_codes": [
         "formula",
         "label",
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発熱量に消費量を掛けると2点3かける10の4乗キロジュールスラッシュエイチになる。",
+      "say": "キロワットは1秒当たりのキロジュールです。1時間当たりの熱量を先に求めます。",
       "transform_codes": [
         "format",
         "formula",
@@ -226,14 +226,14 @@
       "verdict": "incorrect",
       "judgement_span": "4.6 kW",
       "error_span": "4.6 kW",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "6.4 kW",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "3.8×10² kW",
       "error_span": "3.8×10² kW",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -250,7 +250,7 @@
       "verdict": "incorrect",
       "judgement_span": "2.3×10⁴ kW",
       "error_span": "2.3×10⁴ kW",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -258,7 +258,7 @@
       "verdict": "incorrect",
       "judgement_span": "9.2×10⁴ kW",
       "error_span": "9.2×10⁴ kW",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -337,6 +337,34 @@
       "literal": "kJ/h",
       "meaning": "分数",
       "reading": "h分のkJ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "灯油の発熱量を出力に換算",
+      "rows": [
+        [
+          "1時間の発熱",
+          "46,000 kJ/kg × 0.5 kg/h＝23,000 kJ/h"
+        ],
+        [
+          "1時間を秒に換算",
+          "1 h＝3,600 s"
+        ],
+        [
+          "電熱器の出力",
+          "23,000÷3,600 ≈ 6.4 kJ/s＝6.4 kW"
+        ]
+      ],
+      "caption": "1 kWは1秒当たり1 kJ",
+      "pinned_numbers": [
+        "灯油の発熱量 46,000 kJ/kg",
+        "消費量 0.5 kg/h",
+        "1 h＝3,600 s"
+      ],
+      "progressive": true
     }
   ]
 }

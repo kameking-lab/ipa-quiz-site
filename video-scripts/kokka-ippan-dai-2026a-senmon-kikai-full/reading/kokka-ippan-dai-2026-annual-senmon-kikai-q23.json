@@ -151,7 +151,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。94点2キロニュートンです。",
+      "say": "正解は2番。円形のパンチで板を打ち抜く力は、94.2キロニュートンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -162,7 +162,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "板が切れる面の面積は円周長かける板厚イコール3点14かける100かける3イコール942平方ミリメートルです。せん断強さ100ニュートン毎平方ミリメートルを掛けると94200ニュートン、すなわち94点2キロニュートンとなります。",
+      "say": "せん断とは、材料をずらして切り離すはたらきです。2番の力を求める条件は、パンチの直径100ミリメートル、板の厚さ3ミリメートル、せん断強さ100メガパスカルです。円周は直径100に3.14を掛けて314ミリメートルです。この円周に沿って板が切れます。314に板の厚さ3を掛けると、切れる面の面積は942平方ミリメートルです。100メガパスカルは1平方ミリメートル当たり100ニュートンです。942に100を掛けると、94,200ニュートン、つまり94.2キロニュートンです。",
       "transform_codes": [
         "format",
         "formula",
@@ -175,7 +175,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。30点0キロニュートンは、直径と板厚の積をせん断面積としたときの値です。切れる面は円周に沿うため、直径ではなく円周長を使う。",
+      "say": "1番の30キロニュートンは、直径に板の厚さを掛けたときの値です。直線に沿って切るのではないので、直径ではなく円周を掛けます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。188キロニュートンは、正しい打抜き力のおよそ2倍です。円周は2パイ、アールイコールパイ、ディーなので、直径100ミリメートルを用いるときに2を掛ける必要はありません。",
+      "say": "3番の188キロニュートンは、円周を2倍にしたときの値に近いです。円周を求めるとき、2倍してよいのは半径を使う場合です。",
       "transform_codes": [
         "format",
         "formula",
@@ -200,7 +200,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。785キロニュートンはパンチの円形の端面積にせん断強さを掛けた値です。切断面は端面ではなく、円周の長さと板厚の積で求める。",
+      "say": "4番の785キロニュートンは、パンチの円形の底面に強さを掛けたときの値です。板が切れるのは、その円を囲む側面です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -211,7 +211,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。せん断強さには、円周長314ミリメートルに厚さ3ミリメートルを掛けた面積を用います。板の面に沿う円の面積を使うと、せん断を受ける場所を取り違える。",
+      "say": "5番の2,360キロニュートンは、円形の底面積にも板厚を掛けた値に近いです。切れる面の面積は、円周に板厚を掛けて求めます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -222,7 +222,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "板が切れる面の面積は円周長かける板厚イコール3点14かける100かける3イコール942平方ミリメートルです。",
+      "say": "打ち抜く力を求める面は、真上から見た円ではなく、板の厚さに沿う円周の面です。",
       "transform_codes": [
         "format",
         "formula",
@@ -238,14 +238,14 @@
       "verdict": "incorrect",
       "judgement_span": "30.0 kN",
       "error_span": "30.0 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "94.2 kN",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -254,7 +254,7 @@
       "verdict": "incorrect",
       "judgement_span": "188 kN",
       "error_span": "188 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -262,7 +262,7 @@
       "verdict": "incorrect",
       "judgement_span": "785 kN",
       "error_span": "785 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -270,7 +270,7 @@
       "verdict": "incorrect",
       "judgement_span": "2360 kN",
       "error_span": "2360 kN",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -331,6 +331,35 @@
       "literal": "πd",
       "meaning": "英字または変数の読み",
       "reading": "パイ、ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "円に沿って切る力",
+      "rows": [
+        [
+          "円周の長さ",
+          "3.14×100＝314 mm"
+        ],
+        [
+          "切れる面積",
+          "314×3＝942 mm²"
+        ],
+        [
+          "切る力",
+          "942×100＝94,200 N＝94.2 kN"
+        ]
+      ],
+      "caption": "切れる面は円柱の側面に当たる",
+      "pinned_numbers": [
+        "直径 100 mm",
+        "板厚 3 mm",
+        "せん断強さ 100 MPa",
+        "円周率 3.14"
+      ],
+      "progressive": true
     }
   ]
 }
