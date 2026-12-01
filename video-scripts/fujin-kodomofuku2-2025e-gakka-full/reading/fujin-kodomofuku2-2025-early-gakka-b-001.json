@@ -1,0 +1,225 @@
+{
+  "question_id": "fujin-kodomofuku2-2025-early-gakka-b-001",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B49-%E5%A9%A6%E4%BA%BA%E5%AD%90%E4%BE%9B%E6%9C%8D%E8%A3%BD%E9%80%A0%EF%BC%88%E5%A9%A6%E4%BA%BA%E5%AD%90%E4%BE%9B%E6%B3%A8%E6%96%87%E6%9C%8D%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B49-%E5%A9%A6%E4%BA%BA%E5%AD%90%E4%BE%9B%E6%9C%8D%E8%A3%BD%E9%80%A0%EF%BC%88%E5%A9%A6%E4%BA%BA%E5%AD%90%E4%BE%9B%E6%B3%A8%E6%96%87%E6%9C%8D%E8%A3%BD%E4%BD%9C%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "西洋衣服の変遷として、適切なものはどれか。\n【古】 → 【新】",
+    "conditions": [
+      "【古】 → 【新】"
+    ],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "ゴシック → ルネサンス → バロック"
+      },
+      {
+        "label_official": "ロ",
+        "text": "ロココ → バロック → ルネサンス"
+      },
+      {
+        "label_official": "ハ",
+        "text": "バロック → ルネサンス → ゴシック"
+      },
+      {
+        "label_official": "ニ",
+        "text": "ゴシック → バロック → ルネサンス"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "西洋衣服の変遷として、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。西洋衣服の時代順。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "西洋衣服の変遷として、適切なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "並びは古い時代から新しい時代の順です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ゴシック 、次に、 ルネサンス 、次に、 バロック。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ロココ 、次に、 バロック 、次に、 ルネサンス。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。バロック 、次に、 ルネサンス 、次に、 ゴシック。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。ゴシック 、次に、 バロック 、次に、 ルネサンス。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "西洋衣服の変遷として、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は、選択肢のイ。ゴシック、ルネサンス、バロックの順です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "時代の順は、ゴシック、ルネサンス、バロックです。中世後期のゴシックの後にルネサンスがあり、その後にバロックの様式が現れます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。ロココはバロックより後の時代なので、ロココを最初に置くと順が逆になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "answer_official_label",
+      "say": "様式の歴史は、前後の時代とのつながりで整理します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "ゴシック → ルネサンス → バロック",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "ロココ → バロック → ルネサンス",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "バロック → ルネサンス → ゴシック",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "ゴシック → バロック → ルネサンス",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ",
+      "meaning": "選択肢の記号",
+      "reading": "イ"
+    },
+    {
+      "literal": "→",
+      "meaning": "左から右への順番",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "ロ",
+      "meaning": "選択肢の記号",
+      "reading": "ロ"
+    },
+    {
+      "literal": "ハ",
+      "meaning": "選択肢の記号",
+      "reading": "ハ"
+    },
+    {
+      "literal": "ニ",
+      "meaning": "選択肢の記号",
+      "reading": "ニ"
+    }
+  ]
+}
