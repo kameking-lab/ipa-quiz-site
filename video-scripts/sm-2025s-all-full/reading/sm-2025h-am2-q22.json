@@ -1,0 +1,270 @@
+{
+  "question_id": "sm-2025h-am2-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jitec.ipa.go.jp/1_04hanni_sukiru/mondai_kaitou_2025h07_1/2025h07h_sm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_ans.pdf",
+    "canonical_paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_qs.pdf",
+    "attribution": "出典：IPA 令和7年度春期試験。解説は過去問AIが作成。"
+  },
+  "original": {
+    "prompt": "MTBF がx時間, MTTRがy時間のシステムがある。稼働環境が変わったので、MTBF,MTTR がともに従来の1.5倍になった。新しい稼働環境での稼働率はどうなるか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "x,yの値によって変化するが,従来の稼働率よりは大きい値になる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "従来の稼働率と同じ値である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "従来の稼働率の1.5倍になる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "従来の稼働率の2/3倍になる。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "新しい稼働環境での稼働率はどうなるか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "午前に、問22。故障と復旧の時間。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エムティービーエフがエックス時間、エムティーティーアールがワイ時間のシステムがある。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "稼働環境が変わったので、エムティービーエフ、エムティーティーアールがともに従来の1.5倍になった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新しい稼働環境での稼働率はどうなるか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。エックス、ワイの値によって変化するが、従来の稼働率よりは大きい値になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。従来の稼働率と同じ値である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。従来の稼働率の1.5倍になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。従来の稼働率の3分の2倍になる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-1",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "新しい稼働環境での稼働率はどうなるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-1",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。従来の稼働率と同じ値です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "稼働率は、平均故障間隔を、平均故障間隔と平均修復時間の和で割って求めます。新しい環境では、分子は1.5エックス、分母は1.5エックスと1.5ワイの和です。分子と分母をともに1.5で割ると、エックスをエックスとワイの和で割った元の式に戻るため、稼働率は同じです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "summary-1",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "故障間隔と修復時間が同じ倍率になれば、稼働率は変わりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "x,yの値によって変化するが,従来の稼働率よりは大きい値になる。",
+      "error_span": "x,yの値によって変化するが,従来の稼働率よりは大きい値になる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "従来の稼働率と同じ値である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "従来の稼働率の1.5倍になる。",
+      "error_span": "従来の稼働率の1.5倍になる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "従来の稼働率の2/3倍になる。",
+      "error_span": "従来の稼働率の2/3倍になる。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "reason-1"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MTBF",
+      "meaning": "原文の規格番号・略語・英語名・変数又は数値の読み",
+      "reading": "エムティービーエフ"
+    },
+    {
+      "literal": "MTTR",
+      "meaning": "原文の規格番号・略語・英語名・変数又は数値の読み",
+      "reading": "エムティーティーアール"
+    },
+    {
+      "literal": "x,y",
+      "meaning": "原文の規格番号・略語・英語名・変数又は数値の読み",
+      "reading": "エックス、ワイ"
+    },
+    {
+      "literal": "x時間",
+      "meaning": "原文の規格番号・略語・英語名・変数又は数値の読み",
+      "reading": "エックス時間"
+    },
+    {
+      "literal": "y時間",
+      "meaning": "原文の規格番号・略語・英語名・変数又は数値の読み",
+      "reading": "ワイ時間"
+    },
+    {
+      "literal": "2/3",
+      "meaning": "原文の規格番号・略語・英語名・変数又は数値の読み",
+      "reading": "3分の2"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件・選択肢と主催団体の正答に基づく判断",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_qs.pdf"
+    },
+    {
+      "claim": "主催団体の公式正答",
+      "source": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07h_sm_am2_ans.pdf"
+    }
+  ]
+}
