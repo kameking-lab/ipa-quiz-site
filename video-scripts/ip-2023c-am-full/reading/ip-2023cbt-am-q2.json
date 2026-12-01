@@ -1,0 +1,312 @@
+{
+  "question_id": "ip-2023cbt-am-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "次のa~cのうち、著作権法によって定められた著作物に該当するものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a 原稿なしで話した講演の録音",
+      "b 時刻表に掲載されたバスの到着時刻",
+      "c 創造性の高い技術の発明"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, c"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "c"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のaからcのうち、著作権法によって定められた著作物に該当するものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、原稿なしで話した講演の録音。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、時刻表に掲載されたバスの到着時刻。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、創造性の高い技術の発明。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー、という内容でした。原稿がなくても、講演で思想などが創作的に表現されていれば著作物になります。録音は、その表現を後から聞ける形にしたものです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q2.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, シー、という内容でした。aの講演では創作的な表現が保護されます。cの発明そのものは技術上の考え方であり、それを説明した文章などの表現とは区別します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q2.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ビー, シー、という内容でした。bのバスの到着時刻だけを取り出した値は事実を示すデータです。cの発明も技術上の考え方で、いずれも創作的な表現とは異なります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q2.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、シー、という内容でした。発明そのものと発明を説明する創作的な文章や図は別です。設問で保護対象となる例は、思想を創作的に述べたaの講演です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q2.16",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "発明には特許による保護が問題となります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q2.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "原文の表記「~」",
+      "reading": "から"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.12",
+        "q2.13",
+        "q2.14",
+        "q2.15"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "ア",
+          "原稿がなくても、講演で思想などが創作的に表現されていれば著作物になります"
+        ],
+        [
+          "イ",
+          "aの講演では創作的な表現が保護されます"
+        ],
+        [
+          "ウ",
+          "bのバスの到着時刻だけを取り出した値は事実を示すデータです"
+        ],
+        [
+          "エ",
+          "発明そのものと発明を説明する創作的な文章や図は別です"
+        ]
+      ],
+      "active": {
+        "q2.12": 0,
+        "q2.13": 1,
+        "q2.14": 2,
+        "q2.15": 3
+      }
+    }
+  ]
+}

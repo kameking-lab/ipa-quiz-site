@@ -1,0 +1,239 @@
+{
+  "question_id": "ip-2023cbt-am-q88",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "読出し専用のDVDはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "DVD-R"
+      },
+      {
+        "label_official": "イ",
+        "text": "DVD-RAM"
+      },
+      {
+        "label_official": "ウ",
+        "text": "DVD-ROM"
+      },
+      {
+        "label_official": "エ",
+        "text": "DVD-RW"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "読出し専用のDVDはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q88.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問88。読出し専用のDVD。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q88.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "読出し専用のDVDはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q88.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、DVDとR。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q88.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、DVDとRAM。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q88.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、DVDとROM。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q88.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、DVDとRW。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q88.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "読出し専用のDVDはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q88.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。DVDとROM。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q88.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、DVDとROM、という内容でした。DVDとROMは製造時に記録されたデータを利用者が読み出すための媒体です。利用者がデータを新たに書き込むことはできません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q88.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、DVDとR、という内容でした。DVDとRは、利用者がデータを記録できる追記型の媒体です。書き込んだ部分は基本的に書き換えられませんが、読出し専用ではありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q88.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、DVDとRAM、という内容でした。DVDとRAMは、データを消去し、繰り返し書き換えられる光ディスクです。製造時の記録内容を読むだけの媒体とは異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q88.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、DVDとRW、という内容でした。DVDとRWは、データを書き込み、消去して再び記録できる光ディスクです。繰り返し書き込めることが読出し専用のDVDとROMと異なります。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q88.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "DVDとROM 、Read Only Memory、 は、工場で製造時にデータが書き込まれ、ユーザーはデータを読み出すことしかできない、読み出し専用のDVDです。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "DVD-R",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q88.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "DVD-RAM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q88.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "DVD-ROM",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q88.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "DVD-RW",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q88.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q88.09",
+        "q88.10",
+        "q88.11",
+        "q88.12"
+      ],
+      "kind": "compare",
+      "title": "読出し専用のDVD",
+      "rows": [
+        [
+          "ウ",
+          "DVD-ROMは製造時に記録されたデータを利用者が読み出すための媒体です"
+        ],
+        [
+          "ア",
+          "DVD-Rは、利用者がデータを記録できる追記型の媒体です"
+        ],
+        [
+          "イ",
+          "DVD-RAMは、データを消去し、繰り返し書き換えられる光ディスクです"
+        ],
+        [
+          "エ",
+          "DVD-RWは、データを書き込み、消去して再び記録できる光ディスクです"
+        ]
+      ],
+      "active": {
+        "q88.09": 0,
+        "q88.10": 1,
+        "q88.11": 2,
+        "q88.12": 3
+      }
+    }
+  ]
+}

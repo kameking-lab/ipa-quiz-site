@@ -1,0 +1,239 @@
+{
+  "question_id": "ip-2023cbt-am-q99",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "バイオメトリクス認証の例として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "機械では判読が困難な文字列の画像をモニターに表示して人に判読させ,その文字列を入力させることによって認証する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "タッチパネルに表示されたソフトウェアキーボードから入力されたパスワード文字列によって認証する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "タッチペンなどを用いて署名する際の筆跡や筆圧など、動作の特徴を読み取ることによって認証する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "秘密の質問として、本人しか知り得ない質問に答えさせることによって認証する。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "バイオメトリクス認証の例として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q99.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問99。バイオメトリクス認証の例。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q99.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "バイオメトリクス認証の例として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q99.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、機械では判読が困難な文字列の画像をモニターに表示して人に判読させ,その文字列を入力させることによって認証する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q99.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、タッチパネルに表示されたソフトウェアキーボードから入力されたパスワード文字列によって認証する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q99.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、タッチペンなどを用いて署名する際の筆跡や筆圧など、動作の特徴を読み取ることによって認証する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q99.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、秘密の質問として、本人しか知り得ない質問に答えさせることによって認証する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q99.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "バイオメトリクス認証の例として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q99.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。タッチペンなどを用いて署名する際の筆跡や筆圧など、動作の特徴を読み取ることによって認証する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q99.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、タッチペンなどを用いて署名する際の筆跡や筆圧など、動作の特徴を読み取ることによって認証する、という内容でした。署名の筆跡や筆圧には、本人の動作の特徴が表れます。登録した特徴と入力時の特徴を照合する行動的な生体認証です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q99.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、機械では判読が困難な文字列の画像をモニターに表示して人に判読させ,その文字列を入力させることによって認証する、という内容でした。画像の文字を読めるかを調べるのはCAPTCHAの例です。人間かどうかを判断するもので、特定の本人の特徴と照合する方式ではありません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q99.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、タッチパネルに表示されたソフトウェアキーボードから入力されたパスワード文字列によって認証する、という内容でした。入力した文字列が登録済みのパスワードと一致するかを調べます。画面上のキーボードで入力しても、使っている認証要素は知識です。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q99.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、秘密の質問として、本人しか知り得ない質問に答えさせることによって認証する、という内容でした。秘密の質問では、正しい答えを知っているかで認証します。本人の身体や動作の特徴を測るのではなく、知識を確認しています。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q99.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "バイオメトリクス認証、生体認証、は、個人の身体的または行動的な特徴を用いて本人確認を行う技術です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "機械では判読が困難な文字列の画像をモニターに表示して人に判読させ,その文字列を入力させることによって認証する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q99.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "タッチパネルに表示されたソフトウェアキーボードから入力されたパスワード文字列によって認証する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q99.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "タッチペンなどを用いて署名する際の筆跡や筆圧など、動作の特徴を読み取ることによって認証する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q99.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "秘密の質問として、本人しか知り得ない質問に答えさせることによって認証する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q99.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q99.09",
+        "q99.10",
+        "q99.11",
+        "q99.12"
+      ],
+      "kind": "compare",
+      "title": "バイオメトリクス認証の例",
+      "rows": [
+        [
+          "ウ",
+          "署名の筆跡や筆圧には、本人の動作の特徴が表れます"
+        ],
+        [
+          "ア",
+          "画像の文字を読めるかを調べるのはCAPTCHAの例です"
+        ],
+        [
+          "イ",
+          "入力した文字列が登録済みのパスワードと一致するかを調べます"
+        ],
+        [
+          "エ",
+          "秘密の質問では、正しい答えを知っているかで認証します"
+        ]
+      ],
+      "active": {
+        "q99.09": 0,
+        "q99.10": 1,
+        "q99.11": 2,
+        "q99.12": 3
+      }
+    }
+  ]
+}

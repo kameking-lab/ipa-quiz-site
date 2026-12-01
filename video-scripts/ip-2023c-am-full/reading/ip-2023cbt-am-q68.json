@@ -1,0 +1,291 @@
+{
+  "question_id": "ip-2023cbt-am-q68",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "インターネット上のコンピュータでは, Web や電子メールなど様々なアプリケーションプログラムが動作し、それぞれに対応したアプリケーション層の通信プロトコルが使われている。これらの通信プロトコルの下位にあり、基本的な通信機能を実現するものとして共通に使われる通信プロトコルはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "FTP"
+      },
+      {
+        "label_official": "イ",
+        "text": "POP"
+      },
+      {
+        "label_official": "ウ",
+        "text": "SMTP"
+      },
+      {
+        "label_official": "エ",
+        "text": "TCP/IP"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "ネットワークについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q68.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問68。ネットワーク。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q68.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "インターネット上のコンピュータでは, ウェブや電子メールなど様々なアプリケーションプログラムが動作し、それぞれに対応したアプリケーション層の通信プロトコルが使われている。これらの通信プロトコルの下位にあり、基本的な通信機能を実現するものとして共通に使われる通信プロトコルはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q68.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エフティーピー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q68.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ピーオーピー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q68.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エスエムティーピー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q68.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ティーシーピー、または、アイピー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q68.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワークについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q68.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。ティーシーピー、または、アイピー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q68.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ティーシーピー、または、アイピー、という内容でした。TCPやIPは、データの配送や転送の制御などを担います。ウェブや電子メールなど、上位層で機能が異なるアプリケーションから共通に使われます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q68.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エフティーピー、という内容でした。FTPは、機器間でファイルを転送するためのアプリケーション層のプロトコルです。転送の下で共通の通信を担うのはTCP、または、IPです。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q68.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ピーオーピー、という内容でした。POPは、メールクライアントがメールサーバから受信メールを取得するためのプロトコルです。アプリケーション層の機能に該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q68.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エスエムティーピー、という内容でした。SMTPは電子メールを送信、中継するためのプロトコルです。メールに特有の処理を扱うため、ウェブなどにも共通の下位プロトコルではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q68.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "ティーシーピー、または、IPは、インターネット通信の基盤となるプロトコル群で、アプリケーション層のプロトコル、エフティーピー、ピーオーピー、エスエムティーピー、HTTPなど、の下位層で共通して利用されます。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "FTP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q68.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "POP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q68.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "SMTP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q68.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "TCP/IP",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q68.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Web",
+      "meaning": "原文の表記「Web」",
+      "reading": "ウェブ"
+    },
+    {
+      "literal": "FTP",
+      "meaning": "原文の表記「FTP」",
+      "reading": "エフティーピー"
+    },
+    {
+      "literal": "POP",
+      "meaning": "原文の表記「POP」",
+      "reading": "ピーオーピー"
+    },
+    {
+      "literal": "SMTP",
+      "meaning": "原文の表記「SMTP」",
+      "reading": "エスエムティーピー"
+    },
+    {
+      "literal": "TCP",
+      "meaning": "原文の表記「TCP」",
+      "reading": "ティーシーピー"
+    },
+    {
+      "literal": "IP",
+      "meaning": "原文の表記「IP」",
+      "reading": "アイピー"
+    },
+    {
+      "literal": "/",
+      "meaning": "並列表記",
+      "reading": "、または、"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q68.09",
+        "q68.10",
+        "q68.12"
+      ],
+      "kind": "compare",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "エ",
+          "TCPやIPは、データの配送や転送の制御などを担います"
+        ],
+        [
+          "ア",
+          "FTPは、機器間でファイルを転送するためのアプリケーション層のプロトコルです"
+        ],
+        [
+          "ウ",
+          "SMTPは電子メールを送信・中継するためのプロトコルです"
+        ]
+      ],
+      "active": {
+        "q68.09": 0,
+        "q68.10": 1,
+        "q68.12": 2
+      }
+    }
+  ]
+}

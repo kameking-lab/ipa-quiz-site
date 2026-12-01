@@ -1,0 +1,323 @@
+{
+  "question_id": "ip-2023cbt-am-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "ASP 利用方式と自社開発の自社センター利用方式(以下“自社方式”という)の採算性を比較する。次の条件のとき, ASP 利用方式の期待利益(効果額一費用)が自社方式よりも大きくなるのは、自社方式の初期投資額が何万円を超えたときか。ここで、比較期間は5年とする。",
+    "conditions": [
+      "[条件]",
+      "・両方式とも、システム利用による効果額は500万円/年とする。",
+      "・ASP 利用方式の場合,初期費用は0円,利用料は300万円/年とする。",
+      "・自社方式の場合,初期投資額は定額法で減価償却計算を行い、5年後の残存簿価は0円とする。また、運用費は100万円/年とする。",
+      "・金利やその他の費用は考慮しないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "500"
+      },
+      {
+        "label_official": "イ",
+        "text": "1,000"
+      },
+      {
+        "label_official": "ウ",
+        "text": "1,500"
+      },
+      {
+        "label_official": "エ",
+        "text": "2,000"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。ストラテジ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーエスピー利用方式と自社開発の自社センター利用方式、以下“自社方式”という、の採算性を比較する。次の条件のとき, エーエスピー利用方式の期待利益、効果額一費用、が自社方式よりも大きくなるのは、自社方式の初期投資額が何万円を超えたときか。ここで、比較期間は5年とする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "両方式とも、システム利用による効果額は500万円年当たりとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "エーエスピー利用方式の場合,初期費用は0円,利用料は300万円年当たりとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "自社方式の場合,初期投資額は定額法で減価償却計算を行い、5年後の残存簿価は0円とする。また、運用費は100万円年当たりとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "金利やその他の費用は考慮しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.08",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、500。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.09",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、1000。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.10",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、1500。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.11",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、2000。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ストラテジについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.13",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。1000。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、1000、という内容でした。効果額は等しいので、5年分の費用を比べます。ASPは300掛ける5イコール1500万円で、自社方式は初期投資額に100掛ける5イコール500万円を加えるため、境目は1000万円です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q4.15",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、500、という内容でした。500万円は自社方式の5年分の運用費です。初期投資額が500万円なら、自社方式の費用は合計1000万円で、ASPの1500万円より低くなります。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q4.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、1500、という内容でした。1500万円はASPの5年分の費用です。自社方式にも500万円の運用費があるので、その分を引いた額が初期投資額の境目になります。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q4.17",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、2000、という内容でした。2000万円は、自社方式で効果額から運用費を引いた額で、自社方式が赤字に転じる境目です。ASPの利益1000万円を下回るのは、もっと早い段階です。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q4.18",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "ちょうど1000万円なら両方式は同額であり、初期投資と減価償却費を二重に引きません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.15"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "1,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.14"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "1,500",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "2,000",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.17"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ASP",
+      "meaning": "原文の表記「ASP」",
+      "reading": "エーエスピー"
+    },
+    {
+      "literal": "/年",
+      "meaning": "単位量",
+      "reading": "年当たり"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.14",
+        "q4.15",
+        "q4.16"
+      ],
+      "kind": "compare",
+      "title": "ストラテジ",
+      "rows": [
+        [
+          "イ",
+          "効果額は等しいので、5年分の費用を比べます"
+        ],
+        [
+          "ア",
+          "500万円は自社方式の5年分の運用費です"
+        ],
+        [
+          "ウ",
+          "1,500万円はASPの5年分の費用です"
+        ]
+      ],
+      "active": {
+        "q4.14": 0,
+        "q4.15": 1,
+        "q4.16": 2
+      }
+    }
+  ]
+}

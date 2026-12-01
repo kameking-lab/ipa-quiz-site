@@ -1,0 +1,255 @@
+{
+  "question_id": "ip-2023cbt-am-q55",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "ソフトウェア開発の仕事に対し、10名が15日間で完了する計画を立てた。しかし、仕事開始日から5日間は、8名しか要員を確保できないことが分かった。計画どおり15日間で仕事を完了させるためには、6日目以降は何名の要員が必要か。ここで、各要員の生産性は同じものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10"
+      },
+      {
+        "label_official": "イ",
+        "text": "11"
+      },
+      {
+        "label_official": "ウ",
+        "text": "12"
+      },
+      {
+        "label_official": "エ",
+        "text": "14"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "マネジメントについて。条件に当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q55.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問55。マネジメント。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ソフトウェア開発の仕事に対し、10名が15日間で完了する計画を立てた。しかし、仕事開始日から5日間は、8名しか要員を確保できないことが分かった。計画どおり15日間で仕事を完了させるためには、6日目以降は何名の要員が必要か。ここで、各要員の生産性は同じものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q55.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、10。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q55.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、11。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q55.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、12。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q55.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、14。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q55.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "マネジメントについて。条件に当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q55.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。11。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q55.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、11、という内容でした。必要工数は10掛ける15イコール150人日で、最初の5日は8掛ける5イコール40人日です。残り110人日を10日で割ると11人になります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q55.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、10、という内容でした。6日目以降も10人だと、最初の40人日と残りの100人日で140人日です。必要な150人日に10人日足りません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q55.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、12、という内容でした。最初の5日に不足したのは、10人と8人の差の2人を5日分にした10人日です。残り10日に配分するので、毎日2人を追加する必要はありません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q55.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、14、という内容でした。残りの期間に14人を置くと140人日となり、必要な110人日を30人日超えます。未完了の作業量を基に残りの要員数を求めます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q55.13",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "最初の5日間は8名で作業したので、8名掛ける 5日イコール 40人日の作業が完了しました。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q55.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "11",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q55.09"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "12",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q55.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "14",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q55.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "原文の表記「×」",
+      "reading": "掛ける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q55.09",
+        "q55.10",
+        "q55.11",
+        "q55.12"
+      ],
+      "kind": "compare",
+      "title": "マネジメント",
+      "rows": [
+        [
+          "イ",
+          "必要工数は10×15＝150人日で、最初の5日は8×5＝40人日です"
+        ],
+        [
+          "ア",
+          "6日目以降も10人だと、最初の40人日と残りの100人日で140人日です"
+        ],
+        [
+          "ウ",
+          "最初の5日に不足したのは、10人と8人の差の2人を5日分にした10人日です"
+        ],
+        [
+          "エ",
+          "残りの期間に14人を置くと140人日となり、必要な110人日を30人日超えます"
+        ]
+      ],
+      "active": {
+        "q55.09": 0,
+        "q55.10": 1,
+        "q55.11": 2,
+        "q55.12": 3
+      }
+    }
+  ]
+}

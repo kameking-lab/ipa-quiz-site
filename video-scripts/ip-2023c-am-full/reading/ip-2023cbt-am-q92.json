@@ -1,0 +1,242 @@
+{
+  "question_id": "ip-2023cbt-am-q92",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "電子メールに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "電子メールのプロトコルには、受信にSMTP, 送信にPOP3が使われる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "メーリングリストによる電子メールを受信すると、その宛先には全ての登録メンバーのメールアドレスが記述されている。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "メールアドレスの“@”の左側部分に記述されているドメイン名に基づいて、電子メールが転送される。"
+      },
+      {
+        "label_official": "エ",
+        "text": "メール転送サービスを利用すると、自分名義の複数のメールアドレス宛に届いた電子メールを一つのメールボックスに保存することができる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "電子メールに関する記述のうち、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q92.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問92。電子メール。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q92.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電子メールに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q92.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、電子メールのプロトコルには、受信にSMTP, 送信にPOP3が使われる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q92.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、メーリングリストによる電子メールを受信すると、その宛先には全ての登録メンバーのメールアドレスが記述されている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q92.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、メールアドレスの“@”の左側部分に記述されているドメイン名に基づいて、電子メールが転送される。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q92.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、メール転送サービスを利用すると、自分名義の複数のメールアドレス宛に届いた電子メールを一つのメールボックスに保存することができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q92.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "電子メールに関する記述のうち、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q92.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。自分名義の複数のメールアドレス宛に届いた電子メールを一つのメールボックスに保存することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q92.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、自分名義の複数のメールアドレス宛に届いた電子メールを一つのメールボックスに保存することができる、という内容でした。各メールアドレスへの着信を同じ転送先に送るよう設定できます。複数の宛先に届いたメールを一つのメールボックスで確認できます。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q92.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、電子メールのプロトコルには、受信にSMTP, 送信にPOP3が使われる、という内容でした。SMTPはメールの送信、中継に使い、POP3はサーバから受け取ったメールの取得に使います。この選択肢は送受信の役割が逆です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q92.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、その宛先には全ての登録メンバーのメールアドレスが記述されている、という内容でした。通常はメーリングリストのアドレス宛てに送り、サーバが登録者ごとに配信します。各受信メールの宛先欄に全員のアドレスを記載する必要はありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q92.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、メールアドレスの“@”の左側部分に記述されているドメイン名に基づいて、電子メールが転送される、という内容でした。メールアドレスのドメインは@の右側です。左側はそのドメインにおけるメールボックスなどを区別する部分です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q92.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "他の選択肢は、プロトコルの役割やドメイン名の位置が誤っています。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールのプロトコルには、受信にSMTP, 送信にPOP3が使われる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q92.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "その宛先には全ての登録メンバーのメールアドレスが記述されている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q92.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "メールアドレスの“@”の左側部分に記述されているドメイン名に基づいて、電子メールが転送される",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q92.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "自分名義の複数のメールアドレス宛に届いた電子メールを一つのメールボックスに保存することができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q92.09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の表記「・」",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q92.09",
+        "q92.11",
+        "q92.12"
+      ],
+      "kind": "compare",
+      "title": "電子メール",
+      "rows": [
+        [
+          "エ",
+          "各メールアドレスへの着信を同じ転送先に送るよう設定できます"
+        ],
+        [
+          "イ",
+          "通常はメーリングリストのアドレス宛てに送り、サーバが登録者ごとに配信します"
+        ],
+        [
+          "ウ",
+          "メールアドレスのドメインは＠の右側です"
+        ]
+      ],
+      "active": {
+        "q92.09": 0,
+        "q92.11": 1,
+        "q92.12": 2
+      }
+    }
+  ]
+}

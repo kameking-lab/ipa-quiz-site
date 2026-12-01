@@ -1,0 +1,308 @@
+{
+  "question_id": "ip-2023cbt-am-q81",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "HDD を廃棄するときに、HDD からの情報漏えい防止策として、適切なものだけを全て挙げたものはどれか。",
+    "conditions": [
+      "a データ消去用ソフトウェアを利用し、ランダムなデータを HDD の全ての領域に複数回書き込む。",
+      "b ドリルやメディアシュレッダーなどを用いてHDDを物理的に破壊する。",
+      "c ファイルを消去した後、HDDの論理フォーマットを行う。"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, b, c"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, c"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q81.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問81。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エイチディーディーを廃棄するときに、エイチディーディーからの情報漏えい防止策として、適切なものだけを全て挙げたものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー、データ消去用ソフトウェアを利用し、ランダムなデータをエイチディーディーの全ての領域に複数回書き込む。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー、ドリルやメディアシュレッダーなどを用いてHDDを物理的に破壊する。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー、ファイルを消去した後、HDDの論理フォーマットを行う。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q81.06",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エー, ビー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q81.07",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エー, ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q81.08",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q81.09",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ビー, シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q81.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。該当するものだけを、全て挙げたものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q81.11",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エー, ビー。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q81.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、エー, ビー、という内容でした。aではHDDの全領域に上書きして元の記録を残さないようにし、bでは媒体を物理的に利用できなくします。どちらも廃棄時の対策に当たります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q81.13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、エー, ビー, シー、という内容でした。上書きと物理的な破壊は漏えい防止対策に当たります。cの通常の削除や論理フォーマットでは、データの実体が残る場合があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q81.14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、エー, シー、という内容でした。aの上書きは元のデータを残さないための処理です。一方、cは管理情報を作り直しても、記録されていた内容まで消えるとは限りません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q81.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ビー, シー、という内容でした。bは記録媒体を物理的に利用できなくする対策です。cはデータを復元できる場合があるため選べず、全領域を上書きするaも該当します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q81.16",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "ファイル消去や論理フォーマットだけでは、専用ツールでデータが復元される可能性があるため不十分です、シー。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.12"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a, b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.13"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.14"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q81.15"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "HDD",
+      "meaning": "原文の表記「HDD」",
+      "reading": "エイチディーディー"
+    },
+    {
+      "literal": "a",
+      "meaning": "原文の表記「a」",
+      "reading": "エー"
+    },
+    {
+      "literal": "b",
+      "meaning": "原文の表記「b」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "c",
+      "meaning": "原文の表記「c」",
+      "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q81.13",
+        "q81.14",
+        "q81.15"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "イ",
+          "上書きと物理的な破壊は漏えい防止対策に当たります"
+        ],
+        [
+          "ウ",
+          "aの上書きは元のデータを残さないための処理です"
+        ],
+        [
+          "エ",
+          "bは記録媒体を物理的に利用できなくする対策です"
+        ]
+      ],
+      "active": {
+        "q81.13": 0,
+        "q81.14": 1,
+        "q81.15": 2
+      }
+    }
+  ]
+}

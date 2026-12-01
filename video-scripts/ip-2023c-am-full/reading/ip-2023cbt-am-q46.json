@@ -1,0 +1,255 @@
+{
+  "question_id": "ip-2023cbt-am-q46",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "IT サービスに関する指標には, IT サービスが利用できなくなるインシデントの発生間隔の平均時間である MTBSI (Mean Time Between Service Incidents) があり、サービスの中断の発生しにくさを表す。ITサービスにおいて MTBSI の改善を行っている事例として、最も適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "インシデント対応事例のデータベースを整備し、分析することによって、サービスの中断から原因究明までの時間の短縮を図る。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サービスのメニューを増やすことによって、利用者数の増加を図る。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サービスを提供しているネットワークの構成を二重化することによって、ネットワークがつながらなくなる障害の低減を図る。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ヘルプデスクの要員を増やすことによって、サービス利用者からの個々の問合せにおける待ち時間の短縮を図る。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "IT サービスについて。最も適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q46.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。アイティーサービス。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "アイティーサービスに関する指標には, アイティーサービスが利用できなくなるインシデントの発生間隔の平均時間であるエムティービーエスアイ 、Mean Time Between Service Incidents、 があり、サービスの中断の発生しにくさを表す。アイティーサービスにおいてエムティービーエスアイの改善を行っている事例として、最も適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、インシデント対応事例のデータベースを整備し、分析することによって、サービスの中断から原因究明までの時間の短縮を図る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q46.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、サービスのメニューを増やすことによって、利用者数の増加を図る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q46.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、サービスを提供しているネットワークの構成を二重化することによって、ネットワークがつながらなくなる障害の低減を図る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q46.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ヘルプデスクの要員を増やすことによって、サービス利用者からの個々の問合せにおける待ち時間の短縮を図る。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q46.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アイティーサービスについて。最も適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q46.08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。ネットワークがつながらなくなる障害の低減を図る。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q46.09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ネットワークがつながらなくなる障害の低減を図る、という内容でした。ネットワークの片系に故障があっても、別の系でサービスを続けられます。機器に故障が起きてもサービス中断に至りにくくなり、発生間隔が延びます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q46.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、サービスの中断から原因究明までの時間の短縮を図る、という内容でした。中断してから原因が分かるまでの時間を縮める取組です。中断後の対応は早まりますが、サービス中断が発生する間隔を延ばす施策とは別です。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q46.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、サービスのメニューを増やすことによって、利用者数の増加を図る、という内容でした。サービスの種類を増やす施策の効果は、利用者数などで評価します。既存のサービスが中断する頻度を下げるものではありません。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q46.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、ヘルプデスクの要員を増やすことによって、サービス利用者からの個々の問合せにおける待ち時間の短縮を図る、という内容でした。問合せ対応を待つ時間は、窓口の応対状況を測る指標です。要員を増やして待ち時間を短くしても、サービス中断の間隔は直接改善しません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q46.13",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "ネットワークを二重化すると、片方の故障時にも別の経路でサービスを継続でき、機器の故障がサービス中断に至る回数を減らせます。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サービスの中断から原因究明までの時間の短縮を図る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サービスのメニューを増やすことによって、利用者数の増加を図る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "ネットワークがつながらなくなる障害の低減を図る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46.09"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ヘルプデスクの要員を増やすことによって、サービス利用者からの個々の問合せにおける待ち時間の短縮を図る",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q46.12"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "IT",
+      "meaning": "原文の表記「IT」",
+      "reading": "アイティー"
+    },
+    {
+      "literal": "MTBSI",
+      "meaning": "原文の表記「MTBSI」",
+      "reading": "エムティービーエスアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q46.09",
+        "q46.10",
+        "q46.11",
+        "q46.12"
+      ],
+      "kind": "compare",
+      "title": "IT サービス",
+      "rows": [
+        [
+          "ウ",
+          "ネットワークの片系に故障があっても、別の系でサービスを続けられます"
+        ],
+        [
+          "ア",
+          "中断してから原因が分かるまでの時間を縮める取組です"
+        ],
+        [
+          "イ",
+          "サービスの種類を増やす施策の効果は、利用者数などで評価します"
+        ],
+        [
+          "エ",
+          "問合せ対応を待つ時間は、窓口の応対状況を測る指標です"
+        ]
+      ],
+      "active": {
+        "q46.09": 0,
+        "q46.10": 1,
+        "q46.11": 2,
+        "q46.12": 3
+      }
+    }
+  ]
+}

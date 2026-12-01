@@ -1,0 +1,239 @@
+{
+  "question_id": "ip-2023cbt-am-q84",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "メッセージダイジェストを利用した送信者のデジタル署名が付与された電子メールに関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "デジタル署名を受信者が検証することによって、不正なメールサーバから送信された電子メールであるかどうかを判別できる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "デジタル署名を送信側メールサーバのサーバ証明書で受信者が検証することによって、送信者のなりすましを検知できる。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "デジタル署名を付与すると、同時に電子メール本文の暗号化も行われるので、電子メールの内容の漏えいを防ぐことができる。"
+      },
+      {
+        "label_official": "エ",
+        "text": "電子メール本文の改ざんの防止はできないが、デジタル署名をすることによって、受信者は改ざんが行われたことを検知することはできる。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "セキュリティについて。適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q84.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問84。セキュリティ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q84.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "メッセージダイジェストを利用した送信者のデジタル署名が付与された電子メールに関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q84.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、デジタル署名を受信者が検証することによって、不正なメールサーバから送信された電子メールであるかどうかを判別できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q84.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、デジタル署名を送信側メールサーバのサーバ証明書で受信者が検証することによって、送信者のなりすましを検知できる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q84.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、デジタル署名を付与すると、同時に電子メール本文の暗号化も行われるので、電子メールの内容の漏えいを防ぐことができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q84.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、電子メール本文の改ざんの防止はできないが、デジタル署名をすることによって、受信者は改ざんが行われたことを検知することはできる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q84.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セキュリティについて。適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q84.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。受信者は改ざんが行われたことを検知することはできる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q84.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、受信者は改ざんが行われたことを検知することはできる、という内容でした。受信した本文を基に署名を検証すると、署名時から内容が変わっていれば検知できます。署名は途中での書換えそのものを阻止する仕組みではありません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q84.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、不正なメールサーバから送信された電子メールであるかどうかを判別できる、という内容でした。受信者が検証するのはメッセージに付いた送信者の署名です。署名の有効性だけから、どのメールサーバを経由したかは分かりません。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q84.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、送信者のなりすましを検知できる、という内容でした。電子メールの署名を検証するには、署名した送信者に対応する公開鍵を使います。メールサーバを識別するサーバ証明書とは用途が異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q84.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、電子メールの内容の漏えいを防ぐことができる、という内容でした。署名を付けても、本文は自動で暗号化されません。署名で確認するのは本文などの完全性で、内容を隠すには別の暗号化が必要です。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q84.13",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "デジタル署名と暗号化は異なる技術であり、署名だけでは内容の漏えいを防ぐことはできません。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "不正なメールサーバから送信された電子メールであるかどうかを判別できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q84.10"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "送信者のなりすましを検知できる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q84.11"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "電子メールの内容の漏えいを防ぐことができる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q84.12"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "受信者は改ざんが行われたことを検知することはできる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q84.09"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q84.09",
+        "q84.10",
+        "q84.11",
+        "q84.12"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ",
+      "rows": [
+        [
+          "エ",
+          "受信した本文を基に署名を検証すると、署名時から内容が変わっていれば検知できます"
+        ],
+        [
+          "ア",
+          "受信者が検証するのはメッセージに付いた送信者の署名です"
+        ],
+        [
+          "イ",
+          "電子メールの署名を検証するには、署名した送信者に対応する公開鍵を使います"
+        ],
+        [
+          "ウ",
+          "署名を付けても、本文は自動で暗号化されません"
+        ]
+      ],
+      "active": {
+        "q84.09": 0,
+        "q84.10": 1,
+        "q84.11": 2,
+        "q84.12": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,239 @@
+{
+  "question_id": "ip-2023cbt-am-q49",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "リファクタリングの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ソフトウェアが提供する機能仕様を変えずに、内部構造を改善すること"
+      },
+      {
+        "label_official": "イ",
+        "text": "ソフトウェアの動作などを解析して、その仕様を明らかにすること"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ソフトウェアの不具合を修正し、仕様どおりに動くようにすること"
+      },
+      {
+        "label_official": "エ",
+        "text": "利用者の要望などを基に、ソフトウェアに新しい機能を加える修正をすること"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "リファクタリングの説明として、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q49.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。リファクタリング。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "リファクタリングの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q49.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ソフトウェアが提供する機能仕様を変えずに、内部構造を改善すること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q49.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、ソフトウェアの動作などを解析して、その仕様を明らかにすること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q49.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ソフトウェアの不具合を修正し、仕様どおりに動くようにすること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q49.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、利用者の要望などを基に、ソフトウェアに新しい機能を加える修正をすること。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q49.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "リファクタリングの説明として、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q49.08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ソフトウェアが提供する機能仕様を変えずに、内部構造を改善すること。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q49.09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、ソフトウェアが提供する機能仕様を変えずに、内部構造を改善すること、という内容でした。重複する処理の整理などでコードを扱いやすくします。外部から見た機能や動作は同じままにするのがリファクタリングです。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q49.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、ソフトウェアの動作などを解析して、その仕様を明らかにすること、という内容でした。既存ソフトウェアを調べて仕様を明らかにする作業はリバースエンジニアリングです。仕様を維持しながらコードの構造を改善する作業とは異なります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q49.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、ソフトウェアの不具合を修正し、仕様どおりに動くようにすること、という内容でした。不具合の修正は、仕様と違っていた動作を正しい動作へ変える作業です。リファクタリングでは、外から見える動作を変えません。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q49.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、利用者の要望などを基に、ソフトウェアに新しい機能を加える修正をすること、という内容でした。新しい機能を導入すると、利用者ができることやシステムの動作が変わります。機能を維持したままコードを整理する作業はリファクタリングです。",
+      "transform_codes": [],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q49.13",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "他の選択肢は、リバースエンジニアリング、デバッグ、機能追加に該当します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "ソフトウェアが提供する機能仕様を変えずに、内部構造を改善すること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.09"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ソフトウェアの動作などを解析して、その仕様を明らかにすること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.10"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ソフトウェアの不具合を修正し、仕様どおりに動くようにすること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.11"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "利用者の要望などを基に、ソフトウェアに新しい機能を加える修正をすること",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q49.12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q49.09",
+        "q49.10",
+        "q49.11",
+        "q49.12"
+      ],
+      "kind": "compare",
+      "title": "リファクタリング",
+      "rows": [
+        [
+          "ア",
+          "重複する処理の整理などでコードを扱いやすくします"
+        ],
+        [
+          "イ",
+          "既存ソフトウェアを調べて仕様を明らかにする作業はリバースエンジニアリングです"
+        ],
+        [
+          "ウ",
+          "不具合の修正は、仕様と違っていた動作を正しい動作へ変える作業です"
+        ],
+        [
+          "エ",
+          "新しい機能を導入すると、利用者ができることやシステムの動作が変わります"
+        ]
+      ],
+      "active": {
+        "q49.09": 0,
+        "q49.10": 1,
+        "q49.11": 2,
+        "q49.12": 3
+      }
+    }
+  ]
+}

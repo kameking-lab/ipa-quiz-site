@@ -1,0 +1,403 @@
+{
+  "question_id": "ip-2023cbt-am-q75",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_qs.pdf",
+    "answer_url": "https://www3.jitec.ipa.go.jp/JitesCbt/html/openinfo/pdf/questions/2023r05_ip_ans.pdf"
+  },
+  "original": {
+    "prompt": "表計算ソフトを用いて、二つの科目 X, Y の点数を評価して合否を判定する。それぞれの点数はワークシートのセル A2, B2に入力する。合格判定条件 (1) 又は (2)に該当するときはセル C2に“合格”,それ以外のときは“不合格”を表示する。セル C2に入力する式はどれか。",
+    "conditions": [
+      "〔合格判定条件〕",
+      "(1)科目Xと科目Yの合計が120点以上である。",
+      "(2)科目X又は科目Yのうち、少なくとも一つが100点である。",
+      "A | B | C",
+      "---|---|---",
+      "1 | 科目 X | 科目 Y | 合否",
+      "2 | 50 | 80 | 合格"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "IF(論理積((A2+B2)≥120, A2 = 100, B2 = 100),'合格','不合格')"
+      },
+      {
+        "label_official": "イ",
+        "text": "IF(論理積((A2+B2)≥120, A2 = 100, B2 = 100),'不合格','合格')"
+      },
+      {
+        "label_official": "ウ",
+        "text": "IF(論理和((A2+B2)≥120, A2 = 100, B2 = 100),'合格','不合格”)"
+      },
+      {
+        "label_official": "エ",
+        "text": "IF(論理和((A2+B2)≥120, A2 = 100, B2 = 100),'不合格','合格')"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "セル C2に入力する式はどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q75.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問75。基礎理論。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "表計算ソフトを用いて、二つの科目エックス, ワイの点数を評価して合否を判定する。それぞれの点数はワークシートのセルエー2, B2に入力する。合格判定条件 、1、 又は 、2、に該当するときはセルシーの2乗に“合格”,それ以外のときは“不合格”を表示する。セルシーの2乗に入力する式はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "〔合格判定条件〕。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "1、科目Xと科目Yの合計が120点以上である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "2、科目X又は科目Yのうち、少なくとも一つが100点である。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "エー、ビー、シー。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "---、---、---。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "1、科目エックス、科目ワイ、合否。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "2、50、80、合格。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.10",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格')。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q75.11",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q75.12",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格”)。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q75.13",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q75.14",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "セルシーの2乗に入力する式はどれか。1つ選んでください。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q75.15",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格”)。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q75.16",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格”)、という内容でした。合計が120点以上、A2が100点、B2が100点のうち一つでも真なら、論理和が真になります。そのときIFが、合格、を表示します。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q75.17",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'合格','不合格')、という内容でした。論理積では、合計120点以上に加え、両科目が100点でなければ合格しません。例えば50点と80点は合計で合格条件を満たしますが、この式では不合格です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q75.18",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、アイエフ(論理積(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')、という内容でした。論理積が真になるのは全ての条件を満たす場合です。さらに真のときに不合格を表示するため、両科目が100点でも不合格になります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q75.19",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、アイエフ(論理和(、エー2+ビー2、以上120, エー2イコール 100, ビー2イコール 100),'不合格','合格')、という内容でした。条件を論理和でつなぐ点は合っていますが、表示結果が逆です。例えばA2が100点なら条件を満たすので、合格、を表示する必要があります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q75.20",
+      "role": "summary",
+      "source_ref": "choices[ウ]",
+      "say": "原本では、不合格、も引用符で囲まれています。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "IF(論理積((A2+B2)≥120, A2 = 100, B2 = 100),'合格','不合格')",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q75.17"
+      ]
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "IF(論理積((A2+B2)≥120, A2 = 100, B2 = 100),'不合格','合格')",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q75.18"
+      ]
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "IF(論理和((A2+B2)≥120, A2 = 100, B2 = 100),'合格','不合格”)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q75.16"
+      ]
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "IF(論理和((A2+B2)≥120, A2 = 100, B2 = 100),'不合格','合格')",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q75.19"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C2",
+      "meaning": "累乗",
+      "reading": "シーの2乗"
+    },
+    {
+      "literal": "X",
+      "meaning": "原文の表記「X」",
+      "reading": "エックス"
+    },
+    {
+      "literal": "Y",
+      "meaning": "原文の表記「Y」",
+      "reading": "ワイ"
+    },
+    {
+      "literal": "A2",
+      "meaning": "原文の表記「A2」",
+      "reading": "エー2"
+    },
+    {
+      "literal": "A",
+      "meaning": "原文の表記「A」",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "原文の表記「B」",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "原文の表記「C」",
+      "reading": "シー"
+    },
+    {
+      "literal": "| ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " | ",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "|",
+      "meaning": "表の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "IF",
+      "meaning": "原文の表記「IF」",
+      "reading": "アイエフ"
+    },
+    {
+      "literal": "B2",
+      "meaning": "原文の表記「B2」",
+      "reading": "ビー2"
+    },
+    {
+      "literal": "≥",
+      "meaning": "原文の表記「≥」",
+      "reading": "以上"
+    },
+    {
+      "literal": "=",
+      "meaning": "原文の表記「=」",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q75.17",
+        "q75.18",
+        "q75.19"
+      ],
+      "kind": "compare",
+      "title": "基礎理論",
+      "rows": [
+        [
+          "ア",
+          "論理積では、合計120点以上に加え、両科目が100点でなければ合格しません"
+        ],
+        [
+          "イ",
+          "論理積が真になるのは全ての条件を満たす場合です"
+        ],
+        [
+          "エ",
+          "条件を論理和でつなぐ点は合っていますが、表示結果が逆です"
+        ]
+      ],
+      "active": {
+        "q75.17": 0,
+        "q75.18": 1,
+        "q75.19": 2
+      }
+    }
+  ]
+}
