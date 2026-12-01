@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。鉄骨で骨組みを作っただけでは、自動的に耐火構造にはなりません。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "鋼材は燃えにくくても、高温になると強度が低下します。",
+      "say": "問題は、鉄骨に耐火被覆をしなくても耐火構造になるという話でした。鋼材は燃えにくくても、火災で高温になると力に耐える強さが落ちます。耐火被覆は、鉄骨を熱の伝わりにくい材料で覆って、温度の上がり方を抑える方法です。耐火構造では、部位ごとに求められる性能を確保します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鉄骨造であるだけで耐火構造になるわけではなく、火災時に部材を保護する耐火被覆などが必要になる。",
+      "say": "鋼材が燃えにくいことと、高温の中で荷重を支え続けられることは別です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "鉄骨造は、耐火被覆をしなくても耐火構造である。",
-      "error_span": "鉄骨造は、耐火被覆をしなくても耐火構造である。",
+      "judgement_span": "耐火被覆をしなくても耐火構造である",
+      "error_span": "耐火被覆をしなくても耐火構造である",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -119,12 +119,11 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "鉄骨造は、耐火被覆をしなくても耐火構造である。",
+      "judgement_span": "耐火被覆をしなくても耐火構造である",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     }
   ],
@@ -138,6 +137,27 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "火災時に鉄骨を守る仕組み",
+      "rows": [
+        [
+          "鋼材が熱くなる",
+          "強度が低下する"
+        ],
+        [
+          "耐火被覆",
+          "熱が鋼材に伝わる速度を抑える"
+        ],
+        [
+          "耐火構造",
+          "建物の部位に必要な耐火性能を確保"
+        ]
+      ]
     }
   ]
 }

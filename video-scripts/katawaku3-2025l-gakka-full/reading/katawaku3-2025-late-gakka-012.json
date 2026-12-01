@@ -103,7 +103,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。すべての作業を完了するには、15日かかります。",
       "transform_codes": [
         "label"
       ],
@@ -113,7 +113,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "1、2、3、4、5の経路では、4日と3日と5日と3日を足して15日です。1、2、4、5の経路は、4日と5日と3日を足して12日です。4で二つの経路がそろうまで先へ進めません。",
+      "say": "条件は、最初の1から2までが4日、最後の4から5までが3日です。途中は2から3を経て4へ向かうと、3日と5日です。2から4へ直接向かう経路は5日です。最後の作業を始めるには、4に至る作業が両方終わるのを待ちます。3を通る方は4日、3日、5日、3日で15日です。直接進む方の12日が過ぎても、長い方の経路が残っています。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全体の所要日数は長い経路で決まるため、15日かかります。",
+      "say": "途中の作業が合流する工程では、長くかかる経路が全体の日数を決めます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -136,8 +136,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "次図の工程表において、すべての作業を完了するには、12日間あればよい。",
-      "error_span": "次図の工程表において、すべての作業を完了するには、12日間あればよい。",
+      "judgement_span": "12日間あればよい",
+      "error_span": "12日間あればよい",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s09"
@@ -146,7 +146,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "次図の工程表において、すべての作業を完了するには、12日間あればよい。",
+      "judgement_span": "12日間あればよい",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
@@ -177,6 +177,34 @@
       "literal": "→",
       "meaning": "工程図の作業の先後",
       "reading": "番号から番号へ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "calc",
+      "title": "作業が全部終わるまでの日数",
+      "rows": [
+        [
+          "1 → 2 → 3 → 4 → 5",
+          "4 + 3 + 5 + 3 ＝ 15日"
+        ],
+        [
+          "1 → 2 → 4 → 5",
+          "4 + 5 + 3 ＝ 12日"
+        ],
+        [
+          "合流後の作業",
+          "長い方の経路を待つので15日"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "1→2は4日",
+        "2→3は3日",
+        "3→4と2→4は各5日",
+        "4→5は3日"
+      ]
     }
   ]
 }
