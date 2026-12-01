@@ -166,19 +166,24 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "人数から延べ労働時間を求め、提供食数をそれで割ります。エーは2400を72で割って約33.3食、ビーは2000を56で割って約35.7食、シーは1800を36で割って50食、ディーは1600を40で割って40食、イーは1400を36で割って約38.9食です。いずれも1時間当たりで、シーが最も高くなります。",
-      "transform_codes": [],
+      "say": "3番は、施設シーでした。正社員は1人8時間、パートは1人4時間です。シーは正社員2人とパート5人なので、働いた時間は合わせて36時間です。1800食を36時間で割ると、1時間当たり50食です。同じ計算で、エーは約33.3食、ビーは約35.7食、ディーは40食、イーは約38.9食です。スタッフの合計時間で比べると、シーが最も多く提供しています。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
       "choice_label": null
     },
     {
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エーは総労働時間72時間で2400食、約33.3食、時間となり、5施設で最も低い。",
+      "say": "1番は「エー」でした。エーは総労働時間72時間で2400食、約33.3食、時間となり、5施設で最も低い。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "1"
     },
@@ -186,11 +191,12 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビーは総労働時間56時間で2000食、約35.7食、時間です。",
+      "say": "2番は「ビー」でした。ビーは総労働時間56時間で2000食、約35.7食、時間です。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "2"
     },
@@ -198,11 +204,12 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ディーは総労働時間40時間で1600食、40食、時間です。",
+      "say": "4番は「ディー」でした。ディーは総労働時間40時間で1600食、40食、時間です。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "4"
     },
@@ -210,11 +217,12 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。イーは総労働時間36時間で1400食、約38.9食、時間です。",
+      "say": "5番は「イー」でした。イーは総労働時間36時間で1400食、約38.9食、時間です。",
       "transform_codes": [
         "format",
         "label",
-        "number_unit"
+        "number_unit",
+        "oral_syntax"
       ],
       "choice_label": "5"
     },
@@ -328,5 +336,34 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "after_segment": "reason",
+      "title": "1時間当たりの提供食数",
+      "rows": [
+        [
+          "Cの総労働時間",
+          "2 × 8 + 5 × 4 = 36時間"
+        ],
+        [
+          "Cの提供食数",
+          "1,800 ÷ 36 = 50食/時間"
+        ],
+        [
+          "他の施設の提供食数",
+          "A 約33.3、B 約35.7、D 40、E 約38.9食/時間"
+        ]
+      ],
+      "pinned_numbers": [
+        "正社員1人 8時間",
+        "パート1人 4時間",
+        "C 正社員2人・パート5人・1,800食"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kanri-eiyoshi/40-pm-p34.webp"
   ]
 }

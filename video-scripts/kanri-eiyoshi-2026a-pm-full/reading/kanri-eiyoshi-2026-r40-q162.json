@@ -157,8 +157,12 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "6月に使った食材料の金額は、5月末から持ち越した8万円に、6月に支払った358万円を足し、6月末に残った10万円を引いて求めます。計算は8たす358ひく10で356万円です。",
-      "transform_codes": [],
+      "say": "3番は、356万円でした。5月末から残っていた材料は8万円分、6月に買った分は358万円です。足すと、6月に使えた材料は366万円分です。うち10万円分が6月末に残りました。366万円から10万円を引くと、6月に実際に使った食材料は356万円分です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
       "choice_label": null
     },
     {
@@ -241,5 +245,30 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "after_segment": "reason",
+      "title": "6月の食材料費",
+      "rows": [
+        [
+          "6月に使えた材料",
+          "8 + 358 = 366万円"
+        ],
+        [
+          "6月に使った材料",
+          "366 − 10 = 356万円"
+        ]
+      ],
+      "pinned_numbers": [
+        "5月末の在庫8万円",
+        "6月の支払358万円",
+        "6月末の在庫10万円"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kanri-eiyoshi/40-pm-p33.webp"
   ]
 }

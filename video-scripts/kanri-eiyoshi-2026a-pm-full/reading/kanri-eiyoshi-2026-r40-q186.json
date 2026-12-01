@@ -293,12 +293,13 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "夏の食欲低下で体重は48キログラムから46キログラムへ、アルブミンは3.4から3.2グラム毎デシリットルへ低下し、ナトリウムも133ミリ当量、エルと低い。食事メモでは夕食のご飯が70グラムと少なく、昼食はうどん・そうめん中心で、全体にエネルギーが不足しています。",
+      "say": "4番は「食べやすい間食を何か加えてみませんか」でした。夏の食欲低下で体重は48キログラムから46キログラムへ、アルブミンは3.4から3.2グラム毎デシリットルへ低下し、ナトリウムも133ミリ当量、エルと低い。食事メモでは夕食のご飯が70グラムと少なく、昼食はうどん・そうめん中心で、全体にエネルギーが不足しています。",
       "transform_codes": [
         "format",
         "label",
         "number_unit",
-        "oral_reference"
+        "oral_reference",
+        "oral_syntax"
       ],
       "choice_label": null
     },
@@ -306,11 +307,12 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。食事量が少なく血清ナトリウムも133ミリ当量、エルと低下しているため、さらに減塩を強めると食欲低下や低ナトリウム血症を悪化させるおそれがあります。",
+      "say": "1番は「食塩が多いので、減らしましょう」でした。食事量が少なく血清ナトリウムも133ミリ当量、エルと低下しているため、さらに減塩を強めると食欲低下や低ナトリウム血症を悪化させるおそれがあります。",
       "transform_codes": [
         "format",
         "label",
-        "oral_reference"
+        "oral_reference",
+        "oral_syntax"
       ],
       "choice_label": "1"
     },
@@ -318,16 +320,20 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。主菜の追加は栄養改善につながるが、食欲がない状態で1回の食事量を増やすのは負担が大きく、実行しにくい。",
-      "transform_codes": [],
+      "say": "2番は「昼食に主菜を加えてみませんか」でした。主菜の追加は栄養改善につながるが、食欲がない状態で1回の食事量を増やすのは負担が大きく、実行しにくい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "2"
     },
     {
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ご飯をお粥にすると同じ量でもエネルギーが少なくなり、エネルギー不足をさらに助長する。",
-      "transform_codes": [],
+      "say": "3番は「夕食のご飯をお粥にしてみませんか」でした。ご飯をお粥にすると同じ量でもエネルギーが少なくなり、エネルギー不足をさらに助長する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "3"
     },
     {
@@ -475,5 +481,9 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "imageUrls": [
+    "/images/questions/kanri-eiyoshi/40-pm-p47.webp",
+    "/images/questions/kanri-eiyoshi/40-pm-p48.webp"
   ]
 }
