@@ -1,0 +1,226 @@
+{
+  "question_id": "kyusui-2025-annual-gakka-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r07/file-r07_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r07/file-r07_seitou-num.pdf"
+  },
+  "original": {
+    "question_number": 30,
+    "prompt": "給水装置工事の基本調査に関する次の記述のうち、適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "分岐の同意、私有地内に給水装置埋設の同意など、工事に関する同意承諾の取得状況を\n     埋設物管理者に確認する。"
+      },
+      {
+        "label_official": "2",
+        "text": "水道管、下水道管、ガス管、電気ケーブル、電話ケーブル等の埋設物の有無を道路管理\n     者に確認する。"
+      },
+      {
+        "label_official": "3",
+        "text": "既設給水装置の有無、屋外配管、現場の施工環境などを現地調査で確認する。"
+      },
+      {
+        "label_official": "4",
+        "text": "受水槽を設置する場合は、受水槽の構造、有効容量、設置位置、点検口の位置、配管\n     ルートなどを水道事業者に確認する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "工事前の基本調査で適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。工事前の基本調査。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給水装置工事の基本調査に関する次の記述のうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。分岐の同意、私有地内に給水装置埋設の同意など、工事に関する同意承諾の取得状況を埋設物管理者に確認する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。水道管、下水道管、ガス管、電気ケーブル、電話ケーブル等の埋設物の有無を道路管理者に確認する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。既設給水装置の有無、屋外配管、現場の施工環境などを現地調査で確認する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。受水槽を設置する場合は、受水槽の構造、有効容量、設置位置、点検口の位置、配管ルートなどを水道事業者に確認する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工事前の基本調査で適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。既設給水装置の有無、屋外配管、現場の施工環境などを現地調査で確認する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、既設給水装置の有無、屋外配管、現場の施工環境などを現地調査で確認する。、という内容でした。既設装置や屋外配管、施工上の障害等は現地で確認し、図面だけでは把握できない施工条件を調べる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、分岐の同意、私有地内に給水装置埋設の同意など、工事に関する同意承諾の取得状況を埋設物管理者に確認する。、という内容でした。同意・承諾の取得状況は工事申込者・土地所有者等に確認する事項であり、埋設物管理者への照会事項ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、水道管、下水道管、ガス管、電気ケーブル、電話ケーブル等の埋設物の有無を道路管理者に確認する。、という内容でした。個々の地下埋設物の有無・位置等は、それぞれの埋設物管理者に照会して確認する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、受水槽を設置する場合は、受水槽の構造、有効容量、設置位置、点検口の位置、配管ルートなどを水道事業者に確認する。、という内容でした。受水槽の構造・容量・配置等の計画内容は申込者・設計者等に確認する事項であり、事業者との給水条件協議とは区別する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "基本調査では、現地で見る項目と関係者に問い合わせる項目を分けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "分岐の同意、私有地内に給水装置埋設の同意など、工事に関する同意承諾の取得状況を\n     埋設物管理者に確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "水道管、下水道管、ガス管、電気ケーブル、電話ケーブル等の埋設物の有無を道路管理\n     者に確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "既設給水装置の有無、屋外配管、現場の施工環境などを現地調査で確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "受水槽を設置する場合は、受水槽の構造、有効容量、設置位置、点検口の位置、配管\n     ルートなどを水道事業者に確認する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.12"
+    }
+  ]
+}

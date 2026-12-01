@@ -1,0 +1,236 @@
+{
+  "question_id": "kyusui-2025-annual-gakka-q35",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyuukou.or.jp/shiken/file-r07/file-r07_gakka-01.pdf",
+    "answer_url": "https://www.kyuukou.or.jp/shiken/file-r07/file-r07_seitou-num.pdf"
+  },
+  "original": {
+    "question_number": 35,
+    "prompt": "受水槽式給水による従業員数210 人（男性120 人、女性90 人）の事務所における標準的な\n    受水槽容量の範囲として、次のうち、適当なものはどれか。\n     ただし、1 人1 日当たりの使用水量は、男性50 L/人、女性100 L/人とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "3 m 3〜6 m 3"
+      },
+      {
+        "label_official": "2",
+        "text": "6 m 3〜9 m 3"
+      },
+      {
+        "label_official": "3",
+        "text": "9 m 3〜12 m 3"
+      },
+      {
+        "label_official": "4",
+        "text": "12 m 3〜15 m 3"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "事務所の受水槽容量で適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q35.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。事務所の受水槽容量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "受水槽式給水による従業員数210 人、男性120 人、女性90 人、の事務所における標準的な受水槽容量の範囲として、次のうち、適当なものはどれか。 ただし、1 人1 日当たりの使用水量は、男性50 リットル毎人、女性100 リットル毎人とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。3立方メートルから6立方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。6立方メートルから9立方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。9立方メートルから12立方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。12立方メートルから15立方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q35.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "事務所の受水槽容量で適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q35.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。6立方メートルから9立方メートル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、6立方メートルから9立方メートル、という内容でした。条件は男性120人で1人1日50リットル、女性90人で1人1日100リットルです。120に50を掛けると6,000リットルです。90に100を掛けると9,000リットルです。合わせて15,000リットル、つまり15立方メートルです。この1日量の40から60パーセントが標準です。15に0.4と0.6をそれぞれ掛けると、6から9立方メートルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q35.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "人数ごとの使用水量を足して1日量を求め、それに標準割合を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "3 m 3〜6 m 3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q35.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "selected": true,
+      "judgement_span": "6 m 3〜9 m 3",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q35.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "9 m 3〜12 m 3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q35.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "selected": false,
+      "judgement_span": "12 m 3〜15 m 3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q35.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q35.09",
+      "kind": "calc",
+      "title": "事務所の受水槽容量",
+      "rows": [
+        [
+          "男性120人",
+          "120 × 50 ＝ 6,000 L/日"
+        ],
+        [
+          "女性90人",
+          "90 × 100 ＝ 9,000 L/日"
+        ],
+        [
+          "1日使用水量",
+          "6,000 ＋ 9,000 ＝ 15,000 L ＝ 15 m³"
+        ],
+        [
+          "標準容量",
+          "15 × 40〜60% ＝ 6〜9 m³"
+        ]
+      ],
+      "pinned_numbers": [
+        "男性120人・50 L/人・日",
+        "女性90人・100 L/人・日"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L/min",
+      "meaning": "毎分の体積流量",
+      "reading": "リットル毎分"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "試験で採用された設問条件と正答",
+      "source": "https://www.kyuukou.or.jp/shiken/file-r07/file-r07_seitou-num.pdf"
+    }
+  ]
+}
