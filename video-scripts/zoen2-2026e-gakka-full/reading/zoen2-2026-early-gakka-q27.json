@@ -1,0 +1,284 @@
+{
+  "question_id": "zoen2-2026-early-gakka-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608z_mondaia.pdf#page=12",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/06/20260608z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "下図に示すネットワーク式工程表で表される工事において，Ｃの作業日数を短縮して6 日にした場合，全体工期は何日短縮されるか。 ただし，図中のイベント間のＡ～Ｅは作業内容を，日数は作業日数を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0 日"
+      },
+      {
+        "label_official": "2",
+        "text": "1 日"
+      },
+      {
+        "label_official": "3",
+        "text": "2 日"
+      },
+      {
+        "label_official": "4",
+        "text": "3 日"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "作業シーを6日にした場合、全体工期は何日短縮されますか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.c01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問27。短縮後の全体工期。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c02",
+      "role": "figure_notice",
+      "source_ref": "q27-figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示すネットワーク式工程表で表される工事において、シーの作業日数を短縮して6日にした場合、全体工期は何日短縮されるか。 ただし、図中のイベント間のエーからイーは作業内容を、日数は作業日数を表す。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c04",
+      "role": "figure_overview",
+      "source_ref": "q27-figure",
+      "say": "開始は1、完了は5です。エーは1から2へ5日。ビーは2から3へ7日、シーは2から4へ8日です。ディーは3から5へ6日、イーは4から5へ9日です。3から4へは点線で結ばれています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "作業シーを6日にした場合、全体工期は何日短縮されますか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1日。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、1日。条件はエー5日、ビー7日、シー8日、ディー6日、イー9日です。シーを6日に変えます。点線の関係により、イーはビーの完了も待ちます。変更前は5に8と9を足して22日です。変更後はシーが6日なので、並行するビーの7日を待ちます。5に7と9を足して21日です。22から21を引いて1日です。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、0日。短縮前はシーがビーより1日長く、その差の分だけ全体が短くなります。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2日。シーだけは2日短くなりますが、イーはビーが終わるまで待つ必要があります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、3日。変更するのはシーだけです。工事全体を3日短縮できる条件ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.c15",
+      "role": "summary",
+      "source_ref": null,
+      "say": "1つの作業を短くした後、合流で待つ経路を引き直します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0 日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.c12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1 日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.c11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2 日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.c13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3 日",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.c14"
+    }
+  ],
+  "figures": [
+    {
+      "id": "q27-figure",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/images/zoen2/2026-early/q27-original.png"
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "public/images/zoen2/2026-early/q27-original.png"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27.c11",
+        "q27.c15"
+      ],
+      "kind": "calc",
+      "title": "短縮後の全体工期",
+      "rows": [
+        [
+          "短縮前",
+          "5 ＋ 8 ＋ 9 ＝ 22日"
+        ],
+        [
+          "短縮後",
+          "5 ＋ 7 ＋ 9 ＝ 21日"
+        ],
+        [
+          "短縮",
+          "22 − 21 ＝ 1日"
+        ]
+      ],
+      "pinned_numbers": [
+        "A 5日・B 7日・C 8日",
+        "D 6日・E 9日",
+        "短縮後のC 6日"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "範囲の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式解答のラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式解答のラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式解答のラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式解答のラベル",
+      "reading": "4番"
+    }
+  ]
+}
