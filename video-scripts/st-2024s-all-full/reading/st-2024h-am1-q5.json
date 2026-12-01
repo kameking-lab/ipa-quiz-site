@@ -1,0 +1,212 @@
+{
+  "question_id": "st-2024h-am1-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "システムの信頼性設計に関する記述のうち、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "フェールセーフとは、利用者の誤操作によってシステムが異常終了してしまうことのないように、単純なミスを発生させないようにする設計方法である。"
+      },
+      {
+        "label_official": "イ",
+        "text": "フェールソフトとは、故障が発生した場合でも機能を縮退させることなく稼働を継続する概念である。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "フォールトアボイダンスとは、システム構成要素の個々の品質を高めて故障が発生しないようにする概念である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "フォールトトレランスとは、故障が生じてもシステムに重大な影響が出ないように、あらかじめ定められた安全状態にシステムを固定し、全体として安全が維持されるような設計方法である。"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "システムの信頼性設計に関する記述のうち、適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。システムの信頼性設計。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "システムの信頼性設計に関する記述のうち、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。フェールセーフとは、利用者の誤操作によってシステムが異常終了してしまうことのないように、単純なミスを発生させないようにする設計方法である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。フェールソフトとは、故障が発生した場合でも機能を縮退させることなく稼働を継続する概念である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。フォールトアボイダンスとは、システム構成要素の個々の品質を高めて故障が発生しないようにする概念である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。フォールトトレランスとは、故障が生じてもシステムに重大な影響が出ないように、あらかじめ定められた安全状態にシステムを固定し、全体として安全が維持されるような設計方法である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "システムの信頼性設計に関する記述のうち、適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。フォールトアボイダンスとは、システム構成要素の個々の品質を高めて故障が発生しないようにする概念であるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「フォールトアボイダンスとは、システム構成要素の個々の品質を高めて故障が発生しないようにする概念である」という内容でした。フォールトアボイダンスは、高信頼性部品の採用、設計レビュー、十分な試験や検査などによって構成要素一つ一つの品質を高め、故障そのものを発生させないようにする考え方です。故障の発生を前提に冗長化などで対処するフォールトトレランスと対になる概念です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「フェールセーフとは、利用者の誤操作によってシステムが異常終了してしまうことのないように、単純なミスを発生させないようにする設計方法である」という内容でした。利用者の誤操作でシステムが異常終了しないよう、単純なミスを起こさせない設計はフールプルーフです。フェールセーフは、故障や異常が起きたときに、信号機をすべて赤にするなど安全側の状態へ移行させ、被害を防ぐ設計です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「フェールソフトとは、故障が発生した場合でも機能を縮退させることなく稼働を継続する概念である」という内容でした。フェールソフトは、故障が発生したときに故障部分を切り離し、機能や性能を縮退させながら稼働を継続する概念です。機能を縮退させずに稼働を続けるという記述は、冗長構成で正常機能を維持するフォールトトレランス寄りの説明で、フェールソフトには当たりません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「フォールトトレランスとは、故障が生じてもシステムに重大な影響が出ないように、あらかじめ定められた安全状態にシステムを固定し、全体として安全が維持されるような設計方法である」という内容でした。故障時にあらかじめ定めた安全状態へシステムを固定し、全体の安全を保つ設計はフェールセーフです。フォールトトレランスは、二重化などの冗長構成によって、構成要素に故障が生じてもシステム全体としては正常な機能を継続させる概念です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "フォールトアボイダンスは、高信頼性部品の採用、設計レビュー、十分な試験や検査などによって構成要素一つ一つの品質を高め、故障そのものを発生させないようにする考え方です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "フェールセーフとは、利用者の誤操作によってシステムが異常終了してしまうことのないように、単純なミスを発生させないようにする設計方法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "フェールソフトとは、故障が発生した場合でも機能を縮退させることなく稼働を継続する概念である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "フォールトアボイダンスとは、システム構成要素の個々の品質を高めて故障が発生しないようにする概念である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "フォールトトレランスとは、故障が生じてもシステムに重大な影響が出ないように、あらかじめ定められた安全状態にシステムを固定し、全体として安全が維持されるような設計方法である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ]
+}

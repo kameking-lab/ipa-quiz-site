@@ -1,0 +1,280 @@
+{
+  "question_id": "shuwa-2025-annual-mondai-c-01",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/uploads/2025/10/s-d3-36_03-04-2.pdf#page=4",
+    "answer_url": "https://www.jyoubun-center.or.jp/jbmain/wp-content/uploads/2025/08/36_answers.pdf"
+  },
+  "original": {
+    "prompt": "次の文章は、「政見放送にかかる手話通訳士の倫理要綱」の一部である。（　　）にあてはまる語の組合せとして正しいものを、下の中から一つ選びなさい。",
+    "conditions": [
+      "１．私たちは、聴覚障害者に候補者の政見を（ ア ）に手話通訳する。\n１．私たちは、聴覚障害者の（ イ ）保障を基本姿勢として、常に研鑽を積む。\n１．私たちは、すべての政見放送が聴覚障害者にも等しく位置づけられるよう努力する。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア：公正　イ：参政権"
+      },
+      {
+        "label_official": "2",
+        "text": "ア：公正　イ：情報"
+      },
+      {
+        "label_official": "3",
+        "text": "ア：中立　イ：参政権"
+      },
+      {
+        "label_official": "4",
+        "text": "ア：中立　イ：情報"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "手話通訳について、正しいものの組合せはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。手話通訳。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章は、政見放送にかかる手話通訳士の倫理要綱、の一部である。空欄にあてはまる語の組合せとして正しいものを、選択肢から一つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "1.私たちは、聴覚障害者に候補者の政見を空欄アに手話通訳する。1.私たちは、聴覚障害者の空欄イ保障を基本姿勢として、常に研鑽を積む。1.私たちは、すべての政見放送が聴覚障害者にも等しく位置づけられるよう努力する。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ア、公正イ、参政権。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ア、公正イ、情報。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ア、中立イ、参政権。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ア、中立イ、情報。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "手話通訳について、正しいものの組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。「ア、公正イ、参政権」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「ア、公正イ、参政権」という内容でした。倫理要綱は候補者の政見を公正に伝え、聴覚障害者の参政権保障を基本姿勢とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「ア、公正イ、情報」という内容でした。公正は合うが、引用されている条項の語は情報ではなく参政権です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「ア、中立イ、参政権」という内容でした。参政権は合うが、政見を伝える際の条文の語は中立ではなく公正です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「ア、中立イ、情報」という内容でした。この引用で用いられる語は公正と参政権であり、両方とも異なる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "倫理要綱は候補者の政見を公正に伝え、聴覚障害者の参政権保障を基本姿勢とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "ア：公正　イ：参政権",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ア：公正　イ：情報",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ア：中立　イ：参政権",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ア：中立　イ：情報",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.10",
+        "q1.11",
+        "q1.12",
+        "q1.13"
+      ],
+      "kind": "compare",
+      "title": "手話通訳",
+      "rows": [
+        [
+          "1番",
+          "倫理要綱は候補者の政見を公正に伝え、聴覚障害者の参政権保障を基本姿勢とする"
+        ],
+        [
+          "2番",
+          "公正は合うが、引用されている条項の語は情報ではなく参政権です"
+        ],
+        [
+          "3番",
+          "参政権は合うが、政見を伝える際の条文の語は中立ではなく公正です"
+        ],
+        [
+          "4番",
+          "この引用で用いられる語は公正と参政権であり、両方とも異なる"
+        ]
+      ],
+      "active": {
+        "q1.10": 0,
+        "q1.11": 1,
+        "q1.12": 2,
+        "q1.13": 3
+      }
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+{
+  "question_id": "sm-2022h-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービスマネジメントにおいて、中断したサービスを復旧させるときの目標を定めた指標に、RPO(目標復旧時点),RTO(目標復旧時間)及び RLO (目標復旧レベル)がある。RTOとRLOを定めた例として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サービスの中断から1時間以内に、中断発生時点の1時間前の状態に復旧する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サービスの中断から1日以内に、中断発生時点に提供していた基幹サービスと付帯サービスのうちの基幹サービスを復旧する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サービスの中断発生時点の3時間前の状態にシステムを復旧し、利用者の 50%以上にサービスを提供できるようにする。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ディスクの容量不足によるサービスの中断から3日以内に、ディスクの容量を中断発生時点の2倍に増強する。"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "アールティーオーとRLOを定めた例として、適切なものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。ITサービスマネジメント。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービスマネジメントにおいて、中断したサービスを復旧させるときの目標を定めた指標に、アールピーオー、目標復旧時点、,アールティーオー、目標復旧時間、及び RLO 、目標復旧レベル、がある。アールティーオーとRLOを定めた例として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。サービスの中断から1時間以内に、中断発生時点の1時間前の状態に復旧する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。サービスの中断から1日以内に、中断発生時点に提供していた基幹サービスと付帯サービスのうちの基幹サービスを復旧する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。サービスの中断発生時点の3時間前の状態にシステムを復旧し、利用者の 50パーセント以上にサービスを提供できるようにする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ディスクの容量不足によるサービスの中断から3日以内に、ディスクの容量を中断発生時点の2倍に増強する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "アールティーオーとRLOを定めた例として、適切なものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ。「サービスの中断から1日以内に、中断発生時点に提供していた基幹サービスと付帯サービスのうちの基幹サービスを復旧する」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「サービスの中断から1日以内に、中断発生時点に提供していた基幹サービスと付帯サービスのうちの基幹サービスを復旧する」という内容でした。正しいです。1日以内が復旧時間のアールティーオー、付帯サービスを除いて基幹サービスを復旧する指定が復旧レベルのRLOなので適切です。アールティーオーはいつまでに復旧するか、RLOはどの機能や水準まで復旧するか、アールピーオーはどの時点のデータへ戻すかを表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「サービスの中断から1時間以内に、中断発生時点の1時間前の状態に復旧する」という内容でした。誤りです。1時間以内はアールティーオーですが、中断前の1時間前に戻す指定はアールピーオーであり、復旧するサービスの水準RLOの指定ではありません。アールティーオーはいつまでに復旧するか、RLOはどの機能や水準まで復旧するか、アールピーオーはどの時点のデータへ戻すかを表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「サービスの中断発生時点の3時間前の状態にシステムを復旧し、利用者の 50パーセント以上にサービスを提供できるようにする」という内容でした。誤りです。3時間前の状態はアールピーオー、利用者の50パーセント以上はRLOであり、何時間以内に復旧するかというアールティーオーを定めていません。アールティーオーはいつまでに復旧するか、RLOはどの機能や水準まで復旧するか、アールピーオーはどの時点のデータへ戻すかを表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「ディスクの容量不足によるサービスの中断から3日以内に、ディスクの容量を中断発生時点の2倍に増強する」という内容でした。誤りです。3日以内という期間はありますが、ディスクを2倍に増設する計画は復旧するサービス機能や提供水準の指定とは異なります。アールティーオーはいつまでに復旧するか、RLOはどの機能や水準まで復旧するか、アールピーオーはどの時点のデータへ戻すかを表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "アールティーオーはいつまでに復旧するか、RLOはどの機能や水準まで復旧するか、アールピーオーはどの時点のデータへ戻すかを表します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サービスの中断から1時間以内に、中断発生時点の1時間前の状態に復旧する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "サービスの中断から1日以内に、中断発生時点に提供していた基幹サービスと付帯サービスのうちの基幹サービスを復旧する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "サービスの中断発生時点の3時間前の状態にシステムを復旧し、利用者の 50%以上にサービスを提供できるようにする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ディスクの容量不足によるサービスの中断から3日以内に、ディスクの容量を中断発生時点の2倍に増強する",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.09",
+        "q5.10",
+        "q5.11",
+        "q5.12"
+      ],
+      "kind": "compare",
+      "title": "ITサービスマネジメント",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "1時間以内はRTOですが、中断前の1時間前に戻す指定はRPOであり、復旧するサービスの水準RLOの指定ではありません"
+        ],
+        [
+          "ウ",
+          "3時間前の状態はRPO、利用者の50%以上はRLOであり、何時間以内に復旧するかというRTOを定めていません"
+        ],
+        [
+          "エ",
+          "3日以内という期間はありますが、ディスクを2倍に増設する計画は復旧するサービス機能や提供水準の指定とは異なります"
+        ]
+      ],
+      "active": {
+        "q5.09": 0,
+        "q5.10": 1,
+        "q5.11": 2,
+        "q5.12": 3
+      }
+    }
+  ]
+}

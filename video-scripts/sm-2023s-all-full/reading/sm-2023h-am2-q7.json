@@ -1,0 +1,315 @@
+{
+  "question_id": "sm-2023h-am2-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_am2_qs.pdf#page=6",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "問7 図は、あるプロジェクトにおける、旧システムから新システムへの切替え移行作業の流れ図である。次の条件で作業を遂行する場合、移行開始から移行終了までの所要時間は最短で何時間か。\n[条件]\n・作業者は3人とし、一つの作業は1人が担当する。\n・並行して実施できる作業は同時に進める。\n・各作業者は、作業の合間で最低1回、連続1時間以上の休憩を取る。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "6.5"
+      },
+      {
+        "label_official": "イ",
+        "text": "7.0"
+      },
+      {
+        "label_official": "ウ",
+        "text": "7.5"
+      },
+      {
+        "label_official": "エ",
+        "text": "8.5"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "移行作業の所要時間について、該当する選択肢はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。移行作業の所要時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問7 図は、あるプロジェクトにおける、旧システムから新システムへの切替え移行作業の流れ図である。次の条件で作業を遂行する場合、移行開始から移行終了までの所要時間は最短で何時間か。条件。・作業者は3人とし、一つの作業は1人が担当する。・並行して実施できる作業は同時に進める。・各作業者は、作業の合間で最低1回、連続1時間以上の休憩を取る。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q7.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "まず旧システムのオンラインを0.5時間で停止します。旧システムからの抽出は、利用者アイディーが1.5時間、マスターが1.5時間、取引データが2.5時間です。新システムへの登録は順に4時間、3.5時間、3時間です。利用者アイディーは抽出の後に登録できます。残り2つは両方の抽出が終わると登録できます。登録が全て終わると、各0.5時間の2つの動作確認を並行して行えます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q7.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。6.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。7.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。7.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。8.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q7.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "移行作業の所要時間について、該当する選択肢はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ。「7.5時間」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "作業者は3人。各人は最低1回、続けて1時間以上休みます。オンライン停止と動作確認はそれぞれ0.5時間です。抽出や登録の待ち時間を、休憩に使えるかを考えます。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「7.5」という内容でした。0.5時間で止めて3人で抽出します。短い抽出を終えた2人は2時間目から休みます。3時間目に登録を始め、遅くても7時間目に終わります。取引データの担当者は3時間目から休みます。4時間目に登録を始め、7時間目に終わります。残る2つの確認を並行し、7.5時間で終了します。これより早く利用者アイディーの登録を終えても、その人は休憩がまだです。残りの人も登録や休憩があるので、確認を両方終えるには7.5時間必要です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q7.13",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「6.5」という内容でした。誤りです。休憩を入れなくても、オンライン停止、取引データ抽出、マスターデータ登録、動作確認の経路に0.5足す2.5足す3.5足す0.5イコール7.0時間掛かります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q7.14",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「7.0」という内容でした。誤りです。7.0時間は休憩を省いた場合です。利用者IDデータ登録の担当者が開始から3時間未満で登録を始めると休憩を後に回すことになり、動作確認を7.0時間までに終えられません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q7.15",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「8.5」という内容でした。誤りです。各作業者の休憩を同時刻にそろえる必要はありません。長い抽出の担当者が休む間にも他の2人は登録を開始でき、全体を7.5時間で終えられます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q7.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "前の作業が終わる時刻と、作業者が休める時刻を、同じ時間の流れで整理します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "6.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.13"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "7.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.14"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "7.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "8.5",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q7.15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "まず旧システムのオンラインを0.5時間で停止します。旧システムからの抽出は、利用者アイディーが1.5時間、マスターが1.5時間、取引データが2.5時間です。新システムへの登録は順に4時間、3.5時間、3時間です。利用者アイディーは抽出の後に登録できます。残り2つは両方の抽出が終わると登録できます。登録が全て終わると、各0.5時間の2つの動作確認を並行して行えます。",
+      "imageUrls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sm-2023h-am2-q7.png",
+      "page": 6
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.11",
+        "q7.12"
+      ],
+      "kind": "calc",
+      "title": "移行作業の所要時間",
+      "rows": [
+        [
+          "停止と抽出",
+          "開始から3時間までに全抽出終了"
+        ],
+        [
+          "登録と休憩",
+          "登録は開始から7時間で完了"
+        ],
+        [
+          "動作確認を並行",
+          "7 ＋ 0.5 ＝ 7.5時間"
+        ]
+      ],
+      "pinned_numbers": [
+        "作業者 3人",
+        "休憩 最低1回・1時間以上",
+        "停止 0.5時間",
+        "抽出 1.5・1.5・2.5時間",
+        "登録 4・3.5・3時間",
+        "確認 各0.5時間"
+      ],
+      "progressive": true
+    }
+  ]
+}

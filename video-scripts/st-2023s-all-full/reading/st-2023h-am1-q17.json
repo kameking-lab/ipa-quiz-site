@@ -1,0 +1,212 @@
+{
+  "question_id": "st-2023h-am1-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "サーバプロビジョニングツールを使用する目的として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サーバ上のサービスが動作しているかどうかを、他のシステムからリモートで監視する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "サーバにインストールされているソフトウェアを一元的に管理する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "サーバを監視して、システムやアプリケーションのパフォーマンスを管理する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "システム構成をあらかじめ記述しておくことによって、サーバを自動的に構成する。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "サーバプロビジョニングツールを使用する目的として、適切なものはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。コンピュータシステム。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サーバプロビジョニングツールを使用する目的として、適切なものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。サーバ上のサービスが動作しているかどうかを、他のシステムからリモートで監視する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。サーバにインストールされているソフトウェアを一元的に管理する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。サーバを監視して、システムやアプリケーションのパフォーマンスを管理する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。システム構成をあらかじめ記述しておくことによって、サーバを自動的に構成する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サーバプロビジョニングツールを使用する目的として、適切なものはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。システム構成をあらかじめ記述しておくことによって、サーバを自動的に構成するです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「システム構成をあらかじめ記述しておくことによって、サーバを自動的に構成する」という内容でした。必要なパッケージや設定などをあらかじめ定義し、その内容に従ってサーバ環境を構築します。手作業の設定漏れを減らし、同様の環境を繰り返し用意できます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「サーバ上のサービスが動作しているかどうかを、他のシステムからリモートで監視する」という内容でした。サービスが稼働しているかを確かめるのは監視ツールの役割です。プロビジョニングでは、必要なサーバや設定を用意して使える状態にする処理を自動化します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「サーバにインストールされているソフトウェアを一元的に管理する」という内容でした。導入済みソフトウェアを把握する資産管理などの説明です。プロビジョニングツールは情報を一覧化するだけでなく、記述した構成へサーバを実際に設定します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「サーバを監視して、システムやアプリケーションのパフォーマンスを管理する」という内容でした。CPUや応答時間を監視して性能を管理するのはパフォーマンス監視です。プロビジョニングは、サーバの構成やソフトウェア導入などの準備を自動化する用途です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必要なパッケージや設定などをあらかじめ定義し、その内容に従ってサーバ環境を構築します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サーバ上のサービスが動作しているかどうかを、他のシステムからリモートで監視する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバにインストールされているソフトウェアを一元的に管理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "サーバを監視して、システムやアプリケーションのパフォーマンスを管理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "システム構成をあらかじめ記述しておくことによって、サーバを自動的に構成する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ]
+}

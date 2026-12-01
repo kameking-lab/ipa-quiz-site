@@ -1,0 +1,378 @@
+{
+  "question_id": "sokuryoshiho-2025-annual-gakka-q27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000270178.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000270180.pdf"
+  },
+  "original": {
+    "prompt": "図27のように，境界点A，B，Cを頂点とする三角形の土地の面積を算出するため，公共測量で設置された4級基準点Pから，トータルステーションを使用して境界点A，B，Cの測量を実施した。表27はその結果を示している。この土地の面積は幾らか。最も近いものを次の 1 ～ 5 の中から選べ。\nただし，図27のX及びYは平面直角座標系（平成14年国土交通省告示第9号）におけるX軸及びY軸の方向を示すものとする。\nなお，関数の値が必要な場合は，巻末の関数表を使用すること。",
+    "conditions": [
+      "表27（境界点：方向角，平面距離）\nA：60°00′00″，30.000 m\nB：115°00′00″，40.000 m\nC：115°00′00″，23.000 m"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "128 m²"
+      },
+      {
+        "label_official": "2",
+        "text": "146 m²"
+      },
+      {
+        "label_official": "3",
+        "text": "198 m²"
+      },
+      {
+        "label_official": "4",
+        "text": "209 m²"
+      },
+      {
+        "label_official": "5",
+        "text": "215 m²"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この土地の面積は幾らか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。用地測量(放射法による面積)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図27のように、境界点エー,ビー,シーを頂点とする三角形の土地の面積を算出するため、公共測量で設置された4級基準点ピーから、トータルステーションを使用して境界点エー,ビー,シーの測量を実施した。表27はその結果を示している。この土地の面積は幾らか。最も近いものを次の 1から5 の中から選べ。ただし、図27のエックス及びワイは平面直角座標系、平成14年国土交通省告示第9号、におけるエックス軸及びワイ軸の方向を示すものとする。なお、関数の値が必要な場合は、巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q27.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表27、境界点、方向角、平面距離。エー、60度00分00分分,30.000メートル。ビー、115度00分00分分,40.000メートル。シー、115度00分00分分,23.000メートル。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q27.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "令和7年測量士補No.27の図27。4級基準点ピーから境界点エー・ビー・シーを観測した三角形の土地とエックス・ワイ軸の模式図。令和7年測量士補試験問題集巻末の関数表 かっこ、平方根1から100、三角関数0から90度のsin・cos・tan、かっことじ。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。128 平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。146 平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。198 平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。209 平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。215 平方メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この土地の面積は幾らか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。「209 平方メートル」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "基準点は、ほかの地点を測るときの基準になる、位置が決まった点です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。14年を使います。30.000メートル。40.000メートル。23.000メートル。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「209 平方メートル」という内容でした。正答。ビー,シーはピーから同じ方向角115度上にあるので、三角形ABCイコール三角形PAB引く三角形PACイコール1⁄2かける30かける かっこ、40引く23、かっことじ かけるsin かっこ、115度引く60度、かっことじ イコール1⁄2かける30かける17かける0.81915≒208.9 平方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「128 平方メートル」という内容でした。128 平方メートルは,sin55度の代わりに0.5 かっこ、sin30度やcos60度、かっことじ を用いた1⁄2かける30かける17かける0.5イコール127.5 平方メートルに相当し,PAとPBのなす角55度を使っていない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「146 平方メートル」という内容でした。PAイコール30メートル,BCイコール40引く23イコール17メートル、挟む角55度から求めると約208.9 平方メートルで,146 平方メートルではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.18",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「198 平方メートル」という内容でした。198 平方メートルは正しい面積約208.9 平方メートルと約11 平方メートル異なり、関数表の丸めでは説明できません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「215 平方メートル」という内容でした。215 平方メートルは方向角差55度と距離差17メートルを用いた計算値約208.9 平方メートルと一致しない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q27.20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "4 sin55度イコール0.81915 かっこ、関数表、かっことじ より,1⁄2かける30かける17かける0.81915イコール208.88 平方メートルから次に最も近いのは209 平方メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "128 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "146 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "198 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.18"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "209 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "215 m²",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.19"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "令和7年測量士補No.27の図27。4級基準点Pから境界点A・B・Cを観測した三角形の土地とX・Y軸の模式図。令和7年測量士補試験問題集巻末の関数表(平方根1〜100、三角関数0〜90°のsin・cos・tan)",
+      "imageUrls": [
+        "/images/questions/sokuryoshiho/2025-q27-fig.webp",
+        "/images/questions/sokuryoshiho/2025-function-table.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/sokuryoshiho/2025-q27-fig.webp",
+    "/images/questions/sokuryoshiho/2025-function-table.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27.14",
+        "q27.15"
+      ],
+      "kind": "calc",
+      "title": "用地測量(放射法による面積)",
+      "rows": [
+        [
+          "式 1",
+          "1 BとCはPから同じ方向角115°にあるので,P,C,Bは一直線上にあり,BC=40.000−23.000=17.000 m"
+        ],
+        [
+          "式 2",
+          "2 PAとPB(PC)のなす角=115°−60°=55°"
+        ],
+        [
+          "式 3",
+          "3 三角形ABC=三角形PAB−三角形PAC=1⁄2×PA×PB×sin55°−1⁄2×PA×PC×sin55°=1⁄2×30×17×sin55°"
+        ]
+      ],
+      "pinned_numbers": [
+        "14年",
+        "30.000 m",
+        "40.000 m",
+        "23.000 m"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "question_id": "st-2022h-am1-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ある組織では、プロジェクトのスケジュールとコストの管理にアーンドバリューマネジメントを用いている。期間10日間のプロジェクトの,5日目の終了時点の状況は表のとおりである。この時点でのコスト効率が今後も続くとしたとき、完成時総コスト見積り (EAC) は何万円か。\n〔5日目終了時点：万円〕完成時総予算BAC＝100、プランドバリューPV＝50、アーンドバリューEV＝40、実コストAC＝60。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "110"
+      },
+      {
+        "label_official": "イ",
+        "text": "120"
+      },
+      {
+        "label_official": "ウ",
+        "text": "135"
+      },
+      {
+        "label_official": "エ",
+        "text": "150"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "この時点でのコスト効率が今後も続くとしたとき、完成時総コスト見積り、EAC、は何万円か。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。プロジェクトの完成時費用。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある組織では、プロジェクトのスケジュールとコストの管理にアーンドバリューマネジメントを用いている。期間10日間のプロジェクトの、5日目の終了時点の状況は表のとおりである。この時点でのコスト効率が今後も続くとしたとき、完成時総コスト見積り、EAC、は何万円か。「5日目終了時点、万円」完成時総予算BACイコール100、プランドバリューPVイコール50、アーンドバリューEVイコール40、実コストACイコール60。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "表は5日目の終了時点で、単位は万円です。完成時総予算BACは100、プランドバリューPVは50、アーンドバリューEVは40、実コストACは60です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。110。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。120。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。135。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。150。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この時点でのコスト効率が今後も続くとしたとき、完成時総コスト見積り、EAC、は何万円か。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。150です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「150」という内容でした。条件は、10日間、5日目、100万円、総予算、40万円、成果の価値、60万円、実際の費用です。実際にかけた費用60万円で、予定上40万円分の仕事が終わっています。予算上1万円分の仕事をするのに、60を40で割った1.5万円がかかる計算です。完成までの予算100万円に1.5をかけて、150万円と見積もります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実際にかけた費用60万円で、予定上40万円分の仕事が終わっています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "110",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "120",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "135",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "150",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sa-2022h-am1-q18.png",
+      "page": 10
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "今の費用効率で完成までを見積もる",
+      "rows": [
+        [
+          "仕事1万円分の費用",
+          "60 ÷ 40 ＝ 1.5万円"
+        ],
+        [
+          "完成までの費用",
+          "100 × 1.5 ＝ 150万円"
+        ]
+      ],
+      "pinned_numbers": [
+        "100万円",
+        "40万円",
+        "60万円"
+      ],
+      "progressive": true,
+      "after_segment": "s11"
+    }
+  ]
+}

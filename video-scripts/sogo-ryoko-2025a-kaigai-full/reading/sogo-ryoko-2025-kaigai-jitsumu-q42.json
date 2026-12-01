@@ -1,0 +1,269 @@
+{
+  "question_id": "sogo-ryoko-2025-kaigai-jitsumu-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2025/11/2025_eqqbis04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2025/11/2025_examsogo_correctan.pdf",
+    "law_reference_date": "2025-08-01"
+  },
+  "original": {
+    "prompt": "次のハワイ諸島の島とその島にある観光ポイントとの組合せのうち、誤っているものはどれか。\n島　　観光ポイント",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "オアフ島　　− ダイヤモンドヘッド"
+      },
+      {
+        "label_official": "b",
+        "text": "カウアイ島 − ヌウアヌ パリ展望台"
+      },
+      {
+        "label_official": "c",
+        "text": "マウイ島　　− ハレアカラ"
+      },
+      {
+        "label_official": "d",
+        "text": "ハワイ島　　− マウナ ケア"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "次のハワイ諸島の島とその島にある観光ポイントとの組合せのうち、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。海外観光資源。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のハワイ諸島の島とその島にある観光ポイントとの組合せのうち、誤っているものはどれか。島観光ポイント。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q42.03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "選択肢エー。オアフ島 引く ダイヤモンドヘッド。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビー。カウアイ島 引く ヌウアヌパリ展望台。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.05",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "選択肢シー。マウイ島 引く ハレアカラ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "c",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.06",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "選択肢ディー。ハワイ島 引く マウナケア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "formula"
+      ],
+      "choice_label": "d",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "次のハワイ諸島の島とその島にある観光ポイントとの組合せのうち、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q42.08",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解は選択肢ビー。「カウアイ島 引く ヌウアヌパリ展望台」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q42.09",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビーは、「カウアイ島 引く ヌウアヌパリ展望台」という内容でした。ヌウアヌ・パリ展望台はカウアイ島ではなくオアフ島にあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q42.10",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "選択肢エーは、「オアフ島 引く ダイヤモンドヘッド」という内容でした。ダイヤモンドヘッドはオアフ島のワイキキ東側にあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q42.11",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "選択肢シーは、「マウイ島 引く ハレアカラ」という内容でした。ハレアカラはマウイ島の火山です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "q42.12",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "選択肢ディーは、「ハワイ島 引く マウナケア」という内容でした。マウナ・ケアはハワイ島にある山です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "q42.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ヌウアヌ・パリ展望台はカウアイ島ではなくオアフ島にあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "オアフ島　　− ダイヤモンドヘッド",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.10"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "カウアイ島 − ヌウアヌ パリ展望台",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.09"
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "マウイ島　　− ハレアカラ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.11"
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "ハワイ島　　− マウナ ケア",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q42.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q42.09",
+        "q42.10",
+        "q42.11",
+        "q42.12"
+      ],
+      "kind": "compare",
+      "title": "海外観光資源",
+      "rows": [
+        [
+          "b",
+          "ヌウアヌ・パリ展望台はカウアイ島ではなくオアフ島にあります"
+        ],
+        [
+          "a",
+          "ダイヤモンドヘッドはオアフ島のワイキキ東側にあります"
+        ],
+        [
+          "c",
+          "ハレアカラはマウイ島の火山です"
+        ],
+        [
+          "d",
+          "マウナ・ケアはハワイ島にある山です"
+        ]
+      ],
+      "active": {
+        "q42.09": 0,
+        "q42.10": 1,
+        "q42.11": 2,
+        "q42.12": 3
+      }
+    }
+  ]
+}

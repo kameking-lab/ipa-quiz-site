@@ -1,0 +1,285 @@
+{
+  "question_id": "st-2022h-am2-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_st_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ベンダX社に対して、表に示すように要件定義フェーズから運用テストフェーズま でを委託したい。X社との契約に当たって、“情報システム・モデル取引・契約書＜第二版＞”に照らし、各フェーズの契約形態を整理した。a~d の契約形態のうち、 準委任型が適切であるとされるものはどれか。",
+    "conditions": [
+      "| 要件定義 | システム外部設計 | システム内部設計 | ソフトウェア設計，プログラミング，ソフトウェアテスト | システム結合 | システムテスト | 運用テスト |\n|---|---|---|---|---|---|---|\n| a | 準委任型又は請負型 | b | 請負型 | c | 準委任型又は請負型 | d |"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a, b"
+      },
+      {
+        "label_official": "イ",
+        "text": "a, d"
+      },
+      {
+        "label_official": "ウ",
+        "text": "b, c"
+      },
+      {
+        "label_official": "エ",
+        "text": "b, d"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "エーからディー の契約形態のうち、準委任型が適切であるとされるものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。プロジェクト推進。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ベンダエックス社に対して、表に示すように要件定義フェーズから運用テストフェーズまでを委託したい。エックス社との契約に当たって、“情報システム・モデル取引・契約書より小さい第二版より大きい”に照らし、各フェーズの契約形態を整理した。エーからディー の契約形態のうち、準委任型が適切であるとされるものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "要件定義 、システム外部設計 、システム内部設計 、ソフトウェア設計、プログラミング、ソフトウェアテスト 、システム結合 、システムテスト 、運用テスト。---、---、---、---、---、---、---。エー 、準委任型又は請負型 、ビー 、請負型 、シー 、準委任型又は請負型 、ディー。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。エー, ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。エー, ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ビー, シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ビー, ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーからディー の契約形態のうち、準委任型が適切であるとされるものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ。「エー, ディー」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「エー, ディー」という内容でした。正しいです。表のエーは要件定義、ディーは運用テストです。モデル取引・契約書第二版ではこれらが準委任型として整理され、ビーの内部設計とシーのシステム結合は請負型となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「エー, ビー」という内容でした。誤りです。エーの要件定義は準委任型ですが、ビーのシステム内部設計は請負型が想定されます。モデル取引・契約書第二版の整理では、準委任型に当たる組合せはエーとディーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「ビー, シー」という内容でした。誤りです。ビーはシステム内部設計、シーはシステム結合で、どちらもこのモデルの整理では請負型です。準委任型として適切なのは要件定義のエーと運用テストのディーです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「ビー, ディー」という内容でした。誤りです。ディーの運用テストは準委任型ですが、ビーのシステム内部設計は請負型です。準委任型として整理される要件定義のエーが含まれていないため、組合せが誤っています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "モデル取引・契約書第二版ではこれらが準委任型として整理され、ビーの内部設計とシーのシステム結合は請負型となります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a, b",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "a, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "b, c",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "b, d",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.10",
+        "q5.11",
+        "q5.12",
+        "q5.13"
+      ],
+      "kind": "compare",
+      "title": "プロジェクト推進",
+      "rows": [
+        [
+          "イ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "aの要件定義は準委任型ですが、bのシステム内部設計は請負型が想定されます"
+        ],
+        [
+          "ウ",
+          "bはシステム内部設計、cはシステム結合で、どちらもこのモデルの整理では請負型です"
+        ],
+        [
+          "エ",
+          "dの運用テストは準委任型ですが、bのシステム内部設計は請負型です"
+        ]
+      ],
+      "active": {
+        "q5.10": 0,
+        "q5.11": 1,
+        "q5.12": 2,
+        "q5.13": 3
+      }
+    }
+  ]
+}

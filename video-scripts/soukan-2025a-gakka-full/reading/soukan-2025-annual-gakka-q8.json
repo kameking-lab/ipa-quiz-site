@@ -1,0 +1,308 @@
+{
+  "question_id": "soukan-2025-annual-gakka-q8",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.engineer.or.jp/c_topics/011/attached/attach_11181_1.pdf",
+    "answer_url": "https://www.engineer.or.jp/c_topics/003/attached/attach_3935_3.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "あるプロジェクトの各作業の所要日数と先行作業（その作業を開始する前に完了しているべき作業）が下表のように与えられている。次のうち，このプロジェクトのクリティカルパス上にある作業をすべて列挙したものとして，最も適切なものはどれか。\n| 作業名 | 先行作業 | 所要日数（日） |\n| --- | --- | --- |\n| A | なし | 6 |\n| B | A | 10 |\n| C | A | 15 |\n| D | A | 16 |\n| E | B | 5 |\n| F | C，E | 2 |",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A"
+      },
+      {
+        "label_official": "2",
+        "text": "A，D"
+      },
+      {
+        "label_official": "3",
+        "text": "A，C，F"
+      },
+      {
+        "label_official": "4",
+        "text": "A，B，E，F"
+      },
+      {
+        "label_official": "5",
+        "text": "A，B，C，E，F"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "経済性管理について、最も適切ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q8.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問8。経済性管理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "あるプロジェクトの各作業の所要日数と先行作業、その作業を開始する前に完了しているべき作業、が表のように与えられている。次のうち、このプロジェクトのクリティカルパス上にある作業をすべて列挙したものとして、最も適切なものはどれか。作業名 、先行作業 、所要日数、日。--- 、--- 、---。エー 、なし 、6。ビー 、エー 、10。シー 、エー 、15。ディー 、エー 、16。イー 、ビー 、5。エフ 、シー,イー 、2。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q8.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エー,ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー,シー,エフ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エー,ビー,イー,エフ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エー,ビー,シー,イー,エフ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q8.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "経済性管理について、最も適切ものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q8.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。「エー,ビー,シー,イー,エフ」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「エー,ビー,シー,イー,エフ」という内容でした。エフの最早開始はシーの終了 かっこ、21日、かっことじ とイーの終了 かっこ、16足す5イコール21日、かっことじ の遅い方の21日で、工期は23日となる。エー-シー-エフとエー-ビー-イー-エフの2経路がともに23日なので、エー、ビー、シー、イー、エフすべてがクリティカルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q8.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「エー」という内容でした。エーは全経路の起点でクリティカルだが、エー単独ではない。23日の経路エー-シー-エフとエー-ビー-イー-エフ上にあるビー、シー、イー、エフも余裕日数0であり、列挙が不足している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q8.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「エー,ディー」という内容でした。経路エー-ディーは6足す16イコール22日で、工期23日に対して1日の余裕 かっこ、フロート、かっことじ がある。ディーはクリティカルパス上にない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q8.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「エー,シー,エフ」という内容でした。エー-シー-エフ かっこ、23日、かっことじ はクリティカルパスだが、エー-ビー-イー-エフも6足す10足す5足す2イコール23日で余裕0です。ビー、イーが漏れている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q8.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「エー,ビー,イー,エフ」という内容でした。エー-ビー-イー-エフ かっこ、23日、かっことじ はクリティカルパスだが、エー-シー-エフも6足す15足す2イコール23日で余裕0です。シーが漏れている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q8.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エー-シー-エフとエー-ビー-イー-エフの2経路がともに23日なので、エー、ビー、シー、イー、エフすべてがクリティカルです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A，D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A，C，F",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A，B，E，F",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "A，B，C，E，F",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q8.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q8.10",
+        "q8.11",
+        "q8.12",
+        "q8.13"
+      ],
+      "kind": "compare",
+      "title": "経済性管理",
+      "rows": [
+        [
+          "5番",
+          "Fの最早開始はCの終了(21日)とEの終了(16+5=21日)の遅い方の21日で、工期は23日となる"
+        ],
+        [
+          "1番",
+          "Aは全経路の起点でクリティカルだが、A単独ではない"
+        ],
+        [
+          "2番",
+          "経路A-Dは6+16=22日で、工期23日に対して1日の余裕(フロート)がある"
+        ],
+        [
+          "3番",
+          "A-C-F(23日)はクリティカルパスだが、A-B-E-Fも6+10+5+2=23日で余裕0です"
+        ]
+      ],
+      "active": {
+        "q8.10": 0,
+        "q8.11": 1,
+        "q8.12": 2,
+        "q8.13": 3
+      }
+    }
+  ]
+}

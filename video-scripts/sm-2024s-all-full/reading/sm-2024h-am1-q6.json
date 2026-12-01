@@ -1,0 +1,262 @@
+{
+  "question_id": "sm-2024h-am1-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "三つの資源 X～Zを占有して処理を行う四つのプロセス A～Dがある。各プロセスは処理の進行に伴い、表中の数値の順に資源を占有し、実行終了時に三つの資源を一括して解放する。プロセスAと同時にもう一つプロセスを動かした場合に、デッドロックを起こす可能性があるプロセスはどれか。\n\n[資源の占有順序]\nプロセス | 資源X | 資源Y | 資源Z\nA | 1 | 2 | 3\nB | 1 | 2 | 3\nC | 2 | 3 | 1\nD | 3 | 2 | 1",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "B, C, D"
+      },
+      {
+        "label_official": "イ",
+        "text": "C, D"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Cだけ"
+      },
+      {
+        "label_official": "エ",
+        "text": "Dだけ"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "資源の取り合いと待ち状態について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。資源の取り合いと待ち状態。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三つの資源、エックスからゼットを占有して処理を行う四つのプロセス、エーからディーがある。各プロセスは、処理の進行に伴い、数値の順に資源を占有し、実行終了時に三つの資源を一括して解放する。順序を読みます。エーは、エックスが1、ワイが2、ゼットが3。ビーは、エックスが1、ワイが2、ゼットが3。シーは、エックスが2、ワイが3、ゼットが1。ディーは、エックスが3、ワイが2、ゼットが1。プロセスエーと同時にもう一つプロセスを動かした場合に、デッドロックを起こす可能性があるプロセスはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。B、C、D。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。C、D。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Cだけ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。Dだけ。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "資源の取り合いと待ち状態について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。C、Dです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「C、D」という内容でした。デッドロックは、互いが使う資源の解放を待って処理が進まなくなる状態です。互いに相手が持つ資源を待つと、どちらの処理も終われません。AがX、CがZを先に取ると、CはXを待ちます。AがYも取ると、次にZを待ちます。Dの場合も、AがXを持ってZを、DがZを持ってXを待つ状態が起こります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「B、C、D」という内容でした。BはAと同じくXが最初です。Xを先に取れなかった処理は、ほかの資源を持って待つことはありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「Cだけ」という内容でした。DがZやYを先に取る場合も、Aが持つXを待つので、互いに待ち続ける場合があります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「Dだけ」という内容でした。Cも最初にZを取ります。AがXを持ったまま次にZを待てば、CがXを待っている状態と重なります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、互いに相手が持つ資源を待つと、どちらの処理も終われません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "B, C, D",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "C, D",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Cだけ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Dだけ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A ",
+      "meaning": "記述ラベル",
+      "reading": "Aの記述、"
+    },
+    {
+      "literal": "B ",
+      "meaning": "記述ラベル",
+      "reading": "Bの記述、"
+    },
+    {
+      "literal": "C ",
+      "meaning": "記述ラベル",
+      "reading": "Cの記述、"
+    },
+    {
+      "literal": "D ",
+      "meaning": "記述ラベル",
+      "reading": "Dの記述、"
+    },
+    {
+      "literal": "[資源の占有順序]",
+      "meaning": "括弧で括った範囲",
+      "reading": "、資源の占有順序、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "資源を取る順序",
+      "rows": [
+        [
+          "A・B",
+          "X → Y → Z"
+        ],
+        [
+          "C",
+          "Z → X → Y"
+        ],
+        [
+          "D",
+          "Z → Y → X"
+        ]
+      ],
+      "after_segment": "s09"
+    }
+  ]
+}

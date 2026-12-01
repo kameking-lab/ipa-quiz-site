@@ -1,0 +1,223 @@
+{
+  "question_id": "sm-2024h-am1-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "情報システムに対する統制を ITに係る全般統制と ITに係る業務処理統制に分けたとき、ITに係る業務処理統制に該当するものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "サーバ室への入退室を制限・記録するための入退室管理システム"
+      },
+      {
+        "label_official": "イ",
+        "text": "システム開発業務を適切に委託するために定めた選定手続"
+      },
+      {
+        "label_official": "ウ",
+        "text": "販売管理システムにおける入力データの正当性チェック機能"
+      },
+      {
+        "label_official": "エ",
+        "text": "不正アクセスを防止するためのファイアウォールの運用管理"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "企業と法務について、条件に当てはまるのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。企業と法務。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "情報システムに対する統制をITに係る全般統制とITに係る業務処理統制に分けたとき、ITに係る業務処理統制に該当するものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。サーバ室への入退室を制限、記録するための入退室管理システム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。システム開発業務を適切に委託するために定めた選定手続。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。販売管理システムにおける入力データの正当性チェック機能。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。不正アクセスを防止するためのファイアウォールの運用管理。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "企業と法務について、条件に当てはまるのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解はウ。販売管理システムにおける入力データの正当性チェック機能です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「販売管理システムにおける入力データの正当性チェック機能」という内容でした。販売管理システムの入力データの正当性チェックは、業務アプリケーションの中で、データが正確かつ完全に入力、処理されることを確かめる統制です。入力、処理、出力の各段階を個別に管理する、ITに係る業務処理統制の典型例です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「サーバ室への入退室を制限、記録するための入退室管理システム」という内容でした。サーバ室の入退室を制限、記録する仕組みは、IT基盤を物理的に保護するための統制です。複数の業務システムに共通して効くので、ITに係る全般統制、システムの安全性の確保、に当たり、個々の業務処理を対象とする業務処理統制ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「システム開発業務を適切に委託するために定めた選定手続」という内容でした。システム開発を適切に委託するための選定手続は、システムの開発、保守や外部委託の管理に関する統制です。特定の業務アプリケーション内で行われる処理ではないので、ITに係る全般統制に分類されます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「不正アクセスを防止するためのファイアウォールの運用管理」という内容でした。不正アクセスを防ぐファイアウォールの運用管理は、ネットワーク基盤を守る統制です。その上で動くすべての業務システムに共通して効くので、ITに係る全般統制、システムの安全性の確保、に当たり、業務処理統制ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "販売管理システムの入力データの正当性チェックは、業務アプリケーションの中で、データが正確かつ完全に入力、処理されることを確かめる統制です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "サーバ室への入退室を制限・記録するための入退室管理システム",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "システム開発業務を適切に委託するために定めた選定手続",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "販売管理システムにおける入力データの正当性チェック機能",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "不正アクセスを防止するためのファイアウォールの運用管理",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}

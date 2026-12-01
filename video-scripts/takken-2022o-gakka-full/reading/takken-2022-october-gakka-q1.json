@@ -1,0 +1,296 @@
+{
+  "question_id": "takken-2022-october-gakka-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/R4-q_a.pdf#page=3",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/R4-answer.pdf",
+    "law_reference_date": "2022-04-01"
+  },
+  "original": {
+    "prompt": "次の1から4までの記述のうち、民法の規定、判例及び下記判決文によれば、正しいものはどれか。",
+    "conditions": [
+      "（判決文）\n所有者甲から乙が不動産を買い受け、その登記が未了の間に、丙が当該不動産を甲から二重に買い受け、更に丙から転得者丁が買い受けて登記を完了した場合に、たとい丙が背信的悪意者に当たるとしても、丁は、乙に対する関係で丁自身が背信的悪意者と評価されるのでない限り、当該不動産の所有権取得をもって乙に対抗することができるものと解するのが相当である。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "所有者AからBが不動産を買い受け、その登記が未了の間に、Cが当該不動産をAから二重に買い受けて登記を完了した場合、Cは、自らが背信的悪意者に該当するときであっても、当該不動産の所有権取得をもってBに対抗することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "所有者AからBが不動産を買い受け、その登記が未了の間に、背信的悪意者ではないCが当該不動産をAから二重に買い受けた場合、先に買い受けたBは登記が未了であっても当該不動産の所有権取得をもってCに対抗することができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "所有者AからBが不動産を買い受け、その登記が未了の間に、背信的悪意者であるCが当該不動産をAから二重に買い受け、更にCから転得者Dが買い受けて登記を完了した場合、DもBに対する関係で背信的悪意者に該当するときには、Dは当該不動産の所有権取得をもってBに対抗することができない。"
+      },
+      {
+        "label_official": "4",
+        "text": "所有者AからBが不動産を買い受け、その登記が未了の間に、Cが当該不動産をAから二重に買い受け登記を完了した場合、Cが背信的悪意者に該当しなくてもBが登記未了であることにつき悪意であるときには、Cは当該不動産の所有権取得をもってBに対抗することができない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "不動産の二重譲渡について、民法の規定と判例によれば、正しいものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。不動産の二重譲渡。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の1から4までの記述のうち、民法の規定、判例及び続いて読む判決文によれば、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "判決文。所有者甲から乙が不動産を買い受け、その登記が未了の間に、丙が当該不動産を甲から二重に買い受け、更に丙から転得者丁が買い受けて登記を完了した場合に、たとい丙が背信的悪意者に当たるとしても、丁は、乙に対する関係で丁自身が背信的悪意者と評価されるのでない限り、当該不動産の所有権取得をもって乙に対抗することができるものと解するのが相当である。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q1.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。所有者エーからビーが不動産を買い受け、その登記が未了の間に、シーが当該不動産をエーから二重に買い受けて登記を完了した場合、シーは、自らが背信的悪意者に該当するときであっても、当該不動産の所有権取得をもってビーに対抗することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。所有者エーからビーが不動産を買い受け、その登記が未了の間に、背信的悪意者ではないシーが当該不動産をエーから二重に買い受けた場合、先に買い受けたビーは登記が未了であっても当該不動産の所有権取得をもってシーに対抗することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。所有者エーからビーが不動産を買い受け、その登記が未了の間に、背信的悪意者であるシーが当該不動産をエーから二重に買い受け、更にシーから転得者ディーが買い受けて登記を完了した場合、ディーもビーに対する関係で背信的悪意者に該当するときには、ディーは当該不動産の所有権取得をもってビーに対抗することができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。所有者エーからビーが不動産を買い受け、その登記が未了の間に、シーが当該不動産をエーから二重に買い受け登記を完了した場合、シーが背信的悪意者に該当しなくてもビーが登記未了であることにつき悪意であるときには、シーは当該不動産の所有権取得をもってビーに対抗することができない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q1.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "不動産の二重譲渡について、民法の規定と判例によれば、正しいものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「ディー自身が背信的悪意者なら、ディーはビーに対抗することができない」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "登記とは、不動産の持ち主などを公の記録に載せることです。対抗できるとは、相手に自分の権利を主張できることです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「ディーもビーに対する関係で背信的悪意者に該当するときには、ディーは当該不動産の所有権取得をもってビーに対抗することができない」という内容でした。ディーはシーから買った人です。シーの事情だけでなく、ディー自身とビーの関係で判断します。ディー自身が信頼に背く取引をした場合は、登記をしてもビーに所有権を主張できません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「自らが背信的悪意者に該当するときであっても、当該不動産の所有権取得をもってビーに対抗することができる」という内容でした。シー自身が先に買ったビーに対し、信頼に背く取引をした場合です。そのシーは、ビーに登記がないことを理由に、自分の所有権を主張できません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「先に買い受けたビーは登記が未了であっても当該不動産の所有権取得をもってシーに対抗することができる」という内容でした。ビーは先に買いましたが、登記をしていません。シーが信頼に背く取引をした人でなければ、ビーは先に買ったというだけでは所有権を主張できません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「シーが背信的悪意者に該当しなくてもビーが登記未了であることにつき悪意であるときには、シーは当該不動産の所有権取得をもってビーに対抗することができない」という内容でした。法律でいう悪意は、事情を知っていることです。ビーの登記がないと知っていたというだけでは、シーが信頼に背く取引をしたことにはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二重に売られた不動産では、登記の有無と、自分の権利を主張する人自身の事情を確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "自らが背信的悪意者に該当するときであっても、当該不動産の所有権取得をもってBに対抗することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "先に買い受けたBは登記が未了であっても当該不動産の所有権取得をもってCに対抗することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "DもBに対する関係で背信的悪意者に該当するときには、Dは当該不動産の所有権取得をもってBに対抗することができない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Cが背信的悪意者に該当しなくてもBが登記未了であることにつき悪意であるときには、Cは当該不動産の所有権取得をもってBに対抗することができない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q1.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.11",
+        "q1.12",
+        "q1.13",
+        "q1.14"
+      ],
+      "kind": "compare",
+      "title": "不動産の二重譲渡",
+      "rows": [
+        [
+          "3番",
+          "ディーはシーから買った人です"
+        ],
+        [
+          "1番",
+          "シー自身が先に買ったビーに対し、信頼に背く取引をした場合です"
+        ],
+        [
+          "2番",
+          "ビーは先に買いましたが、登記をしていません"
+        ],
+        [
+          "4番",
+          "法律でいう悪意は、事情を知っていることです"
+        ]
+      ],
+      "active": {
+        "q1.11": 0,
+        "q1.12": 1,
+        "q1.13": 2,
+        "q1.14": 3
+      }
+    }
+  ]
+}

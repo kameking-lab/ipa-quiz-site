@@ -1,0 +1,325 @@
+{
+  "question_id": "sm-2024h-am2-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_qs.pdf#page=5",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "サービス提供時間帯が毎日0時から24時のITサービスにおいて、ある年の4月1日0時から6月30日24時までのサービス停止状況は表のとおりであった。システムバージョンアップ作業に伴う停止時間は、計画停止時間として顧客との間で合意されている。4月1日から6月30日までのITサービスのサービス可用性は何%か。ここで、サービス可用性(%)は小数第3位を四捨五入するものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "95.52"
+      },
+      {
+        "label_official": "イ",
+        "text": "95.70"
+      },
+      {
+        "label_official": "ウ",
+        "text": "99.52"
+      },
+      {
+        "label_official": "エ",
+        "text": "99.63"
+      }
+    ],
+    "answer_official_label": "ウ"
+  },
+  "ask": {
+    "text": "サービス可用性について、該当する選択肢はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q6.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。サービス可用性。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "サービス提供時間帯が毎日0時から24時のITサービスにおいて、ある年の4月1日0時から6月30日24時までのサービス停止状況は表のとおりであった。システムバージョンアップ作業に伴う停止時間は、計画停止時間として顧客との間で合意されている。4月1日から6月30日までのITサービスのサービス可用性は何%か。ここで、サービス可用性、%、は小数第3位を四捨五入するものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "サービス停止状況。システムバージョンアップ作業に伴う停止は、5月2日22時から5月6日10時までの84時間。ハードウェア故障に伴う停止は、6月26日10時から20時までの10時間です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q6.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。95.52。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。95.70。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。99.52。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。99.63。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q6.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "サービス可用性について、該当する選択肢はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.10",
+      "role": "reveal",
+      "source_ref": "choices[ウ]",
+      "say": "正解は選択肢ウ。「99.52パーセント」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "可用性は、利用できるはずの時間のうち、本当に使えた時間の割合です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "期間は4月1日0時から6月30日24時まで。合意した計画停止が84時間、故障による停止が10時間です。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q6.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「99.52」という内容でした。4月から6月は合計91日です。1日24時間なので全期間は2184時間。合意した計画停止84時間を除くと、使える予定は2100時間です。故障で使えない10時間を引くと、実際には2090時間使えました。2090を2100で割って100倍します。小数第3位を四捨五入して99.52パーセントです。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q6.14",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「95.52」という内容でした。誤りです。95.52パーセントは分母から計画停止84時間を除きながら、故障と合わせた94時間を分子で引いた場合の値です。計画停止を二重に差し引いています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q6.15",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「95.70」という内容でした。誤りです。95.70パーセントは91日間の2184時間に計画停止84時間も含めて停止94時間を数えた値です。顧客と合意した計画停止分は評価対象から除きます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q6.16",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「99.63」という内容でした。誤りです。故障で止まった時間は6月26日の10時から20時までの10時間で、合意したサービス時間は2100時間です。この比率では99.63パーセントになりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q6.17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "計画停止は使える予定の時間から除き、故障による停止は使えなかった時間に数えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "95.52",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.14"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "95.70",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.15"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "correct",
+      "judgement_span": "99.52",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "99.63",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q6.16"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "サービス停止状況。システムバージョンアップ作業に伴う停止は、5月2日22時から5月6日10時までの84時間。ハードウェア故障に伴う停止は、6月26日10時から20時までの10時間です。",
+      "imageUrls": []
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sm-2024h-am2-q6.png",
+      "page": 5
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q6.12",
+        "q6.13"
+      ],
+      "kind": "calc",
+      "title": "サービス可用性",
+      "rows": [
+        [
+          "予定時間から計画停止を除く",
+          "24 × 91 − 84 ＝ 2,100時間"
+        ],
+        [
+          "使用できた時間",
+          "2,100 − 10 ＝ 2,090時間"
+        ],
+        [
+          "可用性",
+          "2,090 ÷ 2,100 × 100 ≒ 99.52%"
+        ]
+      ],
+      "pinned_numbers": [
+        "4月1日0時〜6月30日24時",
+        "計画停止 84時間",
+        "故障停止 10時間",
+        "小数第3位を四捨五入"
+      ],
+      "progressive": true
+    }
+  ]
+}

@@ -1,0 +1,292 @@
+{
+  "question_id": "st-2022h-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_st_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/gmcbt80000009sgk-att/2022r04h_st_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "ある期間の生産計画において、表の部品表で表される製品 Aの需要量が10個であ るとき、部品Dの正味所要量は何個か。ここで、ユニットBの在庫残が5個,部品D の在庫残が 25 個あり、他の在庫残,仕掛残,注文残,引当残などはないものとする。",
+    "conditions": [
+      "部品表（数量は親1個当たり）\n親 | 子 | 数量\n--- | --- | ---\n製品A | ユニットB | 4\n製品A | ユニットC | 1\nユニットB | 部品D | 3\nユニットB | 部品E | 1\nユニットC | 部品D | 1\nユニットC | 部品F | 2"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "80"
+      },
+      {
+        "label_official": "イ",
+        "text": "90"
+      },
+      {
+        "label_official": "ウ",
+        "text": "95"
+      },
+      {
+        "label_official": "エ",
+        "text": "105"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ある期間の生産計画において、表の部品表で表される製品 エーの需要量が10個であるとき、部品ディーの正味所要量は何個か。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q16.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。業務改革。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある期間の生産計画において、表の部品表で表される製品 エーの需要量が10個であるとき、部品ディーの正味所要量は何個か。ここで、ユニットビーの在庫残が5個、部品ディー の在庫残が 25個あり、他の在庫残、仕掛残、注文残、引当残などはないものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q16.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "部品表、数量は親1個当たり。親 、子 、数量。--- 、--- 、---。製品エー 、ユニットビー 、4。製品エー 、ユニットシー 、1。ユニットビー 、部品ディー 、3。ユニットビー 、部品イー 、1。ユニットシー 、部品ディー 、1。ユニットシー 、部品エフ 、2。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q16.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。80。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。90。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。95。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。105。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q16.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ある期間の生産計画において、表の部品表で表される製品 エーの需要量が10個であるとき、部品ディーの正味所要量は何個か。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.09",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は選択肢イ。「90」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。10個を使います。5個。25個。1個。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「90」という内容でした。正しいです。正解はイの90個です。製品エー10個にはビー40個とシー10個が必要です。ビーは在庫5個があるので新規に35個作り、そのためのディーは35かける3イコール105個です。シーには10かける1イコール10個のディーが必要なので、ディーの総所要量は115個です。ディー在庫25個を引いた正味所要量は115引く25イコール90個となります。ビーの在庫は既に完成したユニットなので、その5個に含まれるディーを再び調達する必要はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q16.12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「80」という内容でした。誤りです。ビーの新規生産35個に必要なディー105個から在庫25個を引くだけなら80個です。しかしエー10個に必要なシー10個にもディーが各1個必要なので、その10個を加える必要があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q16.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「95」という内容でした。誤りです。正しいディーの総所要量は、ビーの新規生産35個分の105個とシー10個分の10個で115個です。ディー在庫25個を控除すると90個であり、95個にはなりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q16.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「105」という内容でした。誤りです。105個は新規に作るビー35個に必要なディーの量です。シーの分のディー10個も加え、完成済みのディー在庫25個を差し引くと、調達する正味所要量は90個です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q16.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビーの在庫は既に完成したユニットなので、その5個に含まれるディーを再び調達する必要はありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "80",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "90",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "95",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "105",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q16.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.10",
+        "q16.11"
+      ],
+      "kind": "calc",
+      "title": "業務改革",
+      "rows": [
+        [
+          "式 1",
+          "Bは在庫5個があるので新規に35個作り、そのためのDは35×3=105個です"
+        ],
+        [
+          "式 2",
+          "Cには10×1=10個のDが必要なので、Dの総所要量は115個です"
+        ],
+        [
+          "式 3",
+          "D在庫25個を引いた正味所要量は115−25=90個となります"
+        ]
+      ],
+      "pinned_numbers": [
+        "10個",
+        "5個",
+        "25 個",
+        "1個"
+      ],
+      "progressive": true
+    }
+  ]
+}

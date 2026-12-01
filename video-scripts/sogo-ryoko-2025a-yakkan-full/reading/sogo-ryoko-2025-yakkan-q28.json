@@ -1,0 +1,191 @@
+{
+  "question_id": "sogo-ryoko-2025-yakkan-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2025/11/2025_eqqbis02.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2025/11/2025_examsogo_correctan.pdf",
+    "law_reference_date": "2025-08-01"
+  },
+  "original": {
+    "prompt": "会社が予約した座席を提供できない場合には、航空券の有効期間を延長することができ、この場合、当該旅客の同伴者が所持する航空券についても同様に期間の延長をすることができるが、当初の航空券の有効期間満了日より30 日を超えて延長することはできない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "正しい"
+      },
+      {
+        "label_official": "b",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "航空券の有効期間について、該当する選択肢はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。航空券の有効期間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "会社が予約した座席を提供できない場合には、航空券の有効期間を延長することができ、この場合、当該旅客の同伴者が所持する航空券についても同様に期間の延長をすることができるが、当初の航空券の有効期間満了日より30日を超えて延長することはできない。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q28.03",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "選択肢エー。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "a",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.04",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビー。誤っている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "b",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q28.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "航空券の有効期間について、該当する選択肢はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.06",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解は選択肢エー。「正しい」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q28.07",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "約款は、同じ種類の契約に共通して使う取り決めです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.08",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "選択肢エーは、「正しい」という内容でした。正しい選択 かっこ、イコール正答、かっことじ 。会社側の事由 かっこ、座席を提供できない場合、かっことじ による延長で、同伴者分の延長も認められ、延長の上限が当初の満了日から30日であるという内容は約款どおり。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "q28.09",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "選択肢ビーは、「誤っている」という内容でした。同伴者の航空券の延長や30日の上限を含め、記述に誤りはない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "q28.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "会社側の事由、座席を提供できない場合、による延長で、同伴者分の延長も認められ、延長の上限が当初の満了日から30日であるという内容は約款どおり。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "正しい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q28.08"
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "誤っている",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q28.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.08",
+        "q28.09"
+      ],
+      "kind": "compare",
+      "title": "航空券の有効期間",
+      "rows": [
+        [
+          "a",
+          "正しい選択(=正答)"
+        ],
+        [
+          "b",
+          "同伴者の航空券の延長や30日の上限を含め、記述に誤りはない"
+        ]
+      ],
+      "active": {
+        "q28.08": 0,
+        "q28.09": 1
+      }
+    }
+  ]
+}

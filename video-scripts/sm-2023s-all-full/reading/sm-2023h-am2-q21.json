@@ -1,0 +1,267 @@
+{
+  "question_id": "sm-2023h-am2-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_sm_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "問21 メモリインタリーブの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "外部記憶装置を利用して、主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "主記憶と入出力装置との間でCPUを介さずにデータ転送を行う。"
+      },
+      {
+        "label_official": "エ",
+        "text": "主記憶を複数のバンクに分けて, CPU からのアクセス要求を並列的に処理できるようにする。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "メモリインタリーブについて、適切ものはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。メモリインタリーブ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問21 メモリインタリーブの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q21.03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。外部記憶装置を利用して、主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。主記憶と入出力装置との間でCPUを介さずにデータ転送を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。主記憶を複数のバンクに分けて, CPU からのアクセス要求を並列的に処理できるようにする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q21.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "メモリインタリーブについて、適切ものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ。「主記憶を複数のバンクに分けて, CPU からのアクセス要求を並列的に処理できるようにする」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q21.09",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、「主記憶を複数のバンクに分けて, CPU からのアクセス要求を並列的に処理できるようにする」という内容でした。正しいです。主記憶を複数バンクに分け、アクセス要求を並列的に処理できるようにする構成がメモリインタリーブに該当します。メモリインタリーブでは、主記憶の独立したバンクを並行して動かし、一つのバンクの待ち時間を他へのアクセスに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q21.10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、「外部記憶装置を利用して、主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする」という内容でした。誤りです。外部記憶を利用して大きなアドレス空間を見せる仮想記憶の説明であり、主記憶のバンクを並行して使う方式ではありません。メモリインタリーブでは、主記憶の独立したバンクを並行して動かし、一つのバンクの待ち時間を他へのアクセスに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q21.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、「主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う」という内容でした。誤りです。主記憶とディスクの速度差をバッファで吸収する説明であり、主記憶を独立したバンクに分けるインタリーブとは異なります。メモリインタリーブでは、主記憶の独立したバンクを並行して動かし、一つのバンクの待ち時間を他へのアクセスに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q21.12",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、「主記憶と入出力装置との間でCPUを介さずにデータ転送を行う」という内容でした。誤りです。CPUを介さずデータを転送するDMAの説明であり、複数のメモリバンクへのアクセスを重ねる高速化とは異なります。メモリインタリーブでは、主記憶の独立したバンクを並行して動かし、一つのバンクの待ち時間を他へのアクセスに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q21.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "メモリインタリーブでは、主記憶の独立したバンクを並行して動かし、一つのバンクの待ち時間を他へのアクセスに使います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "外部記憶装置を利用して、主記憶の物理容量を超えるメモリ空間をプログラムから利用可能にする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "主記憶と磁気ディスク装置との間にバッファメモリを置いて、双方のアクセス速度の差を補う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "主記憶と入出力装置との間でCPUを介さずにデータ転送を行う",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.12"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "主記憶を複数のバンクに分けて, CPU からのアクセス要求を並列的に処理できるようにする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q21.09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.09",
+        "q21.10",
+        "q21.11",
+        "q21.12"
+      ],
+      "kind": "compare",
+      "title": "メモリインタリーブ",
+      "rows": [
+        [
+          "エ",
+          "正しいです"
+        ],
+        [
+          "ア",
+          "外部記憶を利用して大きなアドレス空間を見せる仮想記憶の説明であり、主記憶のバンクを並行して使う方式ではありません"
+        ],
+        [
+          "イ",
+          "主記憶とディスクの速度差をバッファで吸収する説明であり、主記憶を独立したバンクに分けるインタリーブとは異なります"
+        ],
+        [
+          "ウ",
+          "CPUを介さずデータを転送するDMAの説明であり、複数のメモリバンクへのアクセスを重ねる高速化とは異なります"
+        ]
+      ],
+      "active": {
+        "q21.09": 0,
+        "q21.10": 1,
+        "q21.11": 2,
+        "q21.12": 3
+      }
+    }
+  ]
+}

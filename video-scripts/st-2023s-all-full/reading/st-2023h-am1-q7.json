@@ -1,0 +1,256 @@
+{
+  "question_id": "st-2023h-am1-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "NAND素子を用いた次の組合せ回路の出力Zを表す式はどれか。ここで、・は論理積、＋は論理和、¬XはXの否定を表す。\n〔回路〕Xを上側のNAND素子の2入力へ、Yを下側のNAND素子の2入力へ、それぞれ同時に接続する。この2素子の出力を最後のNAND素子の2入力へ接続し、Zを出力する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "X・Y"
+      },
+      {
+        "label_official": "イ",
+        "text": "X＋Y"
+      },
+      {
+        "label_official": "ウ",
+        "text": "¬(X・Y)"
+      },
+      {
+        "label_official": "エ",
+        "text": "¬(X＋Y)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "ナンド素子を用いた次の組合せ回路の出力Zを表す式はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。NAND素子の組合せ。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ナンド素子を用いた次の組合せ回路の出力Zを表す式はどれか。ここで、中点は論理積、プラス記号は論理和、記号ノットXはXの否定を表す。回路では、Xを上側のナンド素子の2入力へ、Yを下側のナンド素子の2入力へ、それぞれ同時に接続します。この2素子の出力を最後のナンド素子の2入力へ接続し、Zを出力します。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。XとYの論理積。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。XとYの論理和。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。XとYの論理積を否定したもの。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。XとYの論理和を否定したもの。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ナンド素子を用いた次の組合せ回路の出力Zを表す式はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。XとYの論理和です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「XとYの論理和」という内容でした。ナンド素子は、両方の入力が1のときだけ出力が0です。同じ信号を2つの入力に入れると、0は1に、1は0になります。初めの2つの素子で、XとYはそれぞれ反転します。最後の素子が0を出すのは、両方の反転した値が1のときだけです。つまり元のXとYが両方0のときです。これは論理和です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「XとYの論理積」という内容でした。論理積では、片方だけが1のときの出力は0です。この回路では1です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「XとYの論理積を否定したもの」という内容でした。元の2つの入力が両方0なら、最後の出力は0です。元の入力を直接ナンドに入れた出力は1になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「XとYの論理和を否定したもの」という内容でした。論理和の否定は、元の入力が両方0のときに1を出します。この回路はその場合に0です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ナンド素子は、両方の入力が1のときだけ出力が0です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "X・Y",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "X＋Y",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "¬(X・Y)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "¬(X＋Y)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "NAND素子の組合せ",
+      "rows": [
+        [
+          "選ぶ記述",
+          "X+Y"
+        ],
+        [
+          "判断の理由",
+          "ナンド素子は、両方の入力が1のときだけ出力が0です"
+        ]
+      ]
+    }
+  ]
+}

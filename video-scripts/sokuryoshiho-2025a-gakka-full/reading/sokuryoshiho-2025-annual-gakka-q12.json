@@ -1,0 +1,372 @@
+{
+  "question_id": "sokuryoshiho-2025-annual-gakka-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000270177.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000270180.pdf"
+  },
+  "original": {
+    "prompt": "公共測量により，水準点Aから水準点Bまでの間で1級水準測量を実施し，表12に示す結果を得た。標尺補正を行った後の水準点A，B間の高低差は幾らか。最も近いものを次の 1 ～ 5 の中から選べ。\nただし，観測に使用した標尺の標尺改正数は20℃において−6.2 μm/m，膨張係数は＋0.6×10⁻⁶/℃とする。\nなお，関数の値が必要な場合は，巻末の関数表を使用すること。",
+    "conditions": [
+      "表12\n路線方向：A → B\n観測距離：1.80 km\n観測高低差：＋20.0000 m\n気温：22℃"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "＋19.9996 m"
+      },
+      {
+        "label_official": "2",
+        "text": "＋19.9999 m"
+      },
+      {
+        "label_official": "3",
+        "text": "＋20.0000 m"
+      },
+      {
+        "label_official": "4",
+        "text": "＋20.0001 m"
+      },
+      {
+        "label_official": "5",
+        "text": "＋20.0003 m"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "標尺補正を行った後の水準点エー,ビー間の高低差は幾らか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。水準測量(標尺補正)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "公共測量により、水準点エーから水準点ビーまでの間で1級水準測量を実施し、表12に示す結果を得た。標尺補正を行った後の水準点エー,ビー間の高低差は幾らか。最も近いものを次の 1から5 の中から選べ。ただし、観測に使用した標尺の標尺改正数は20度シーにおいて引く6.2マイクロメートル割るエム、膨張係数は足す0.6かける10引く6、度シーとする。なお、関数の値が必要な場合は、巻末の関数表を使用すること。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "表12。路線方向、エー から次に ビー。観測距離、1.80キロメートル。観測高低差、足す20.0000メートル。気温、22度シー。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.05",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "令和7年測量士補試験問題集巻末の関数表 かっこ、平方根1から100、三角関数0から90度のsin・cos・tan、かっことじ。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。足す19.9996メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。足す19.9999メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。足す20.0000メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。足す20.0001メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。足す20.0003メートル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "標尺補正を行った後の水準点エー,ビー間の高低差は幾らか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.12",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。「足す19.9999メートル」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。引く6.2マイクロメートルを使います。1.80キロメートル。足す20.0000メートル。",
+      "transform_codes": [
+        "formula",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「足す19.9999メートル」という内容でした。正答。単位長さ当たりの補正量は引く6.2足す0.6かける かっこ、22引く20、かっことじ イコール引く5.0マイクロメートル割るエム。高低差20.0000メートルかける かっこ、引く5.0かける10のマイナス6乗、かっことじ イコール引く0.0001メートルなので、補正後は足す19.9999メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「足す19.9996メートル」という内容でした。正しい補正量は引く0.0001メートル。引く0.0004メートル かっこ、19.9996メートル、かっことじ は、例えば膨張係数の項を温度差 かっこ、22引く20、かっことじ ではなく気温22度シーそのもので、しかも符号を逆にして計算した場合 かっこ、引く6.2引く0.6かける22イコール引く19.4マイクロメートル割るエム、かっことじ に近い値で、標尺補正の式に合わない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「足す20.0000メートル」という内容でした。温度補正を加えても標尺の補正率は引く5.0マイクロメートル割るエムで0にはならないので、無補正の20.0000メートルにはならない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「足す20.0001メートル」という内容でした。補正率は負なので高低差は減少する。足す20.0001メートルは、膨張係数に温度差 かっこ、22引く20イコール2度シー、かっことじ ではなく気温22度シーを掛けた場合 かっこ、引く6.2足す0.6かける22イコール足す7.0マイクロメートル割るエム、かっことじ の値に相当する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「足す20.0003メートル」という内容でした。補正は引く0.0001メートルであり、足す0.0003メートルのような増加にはならない。標尺改正数 かっこ、引く6.2マイクロメートル割るエム、かっことじ が負で温度による伸び かっこ、足す1.2マイクロメートル割るエム、かっことじ より大きいため、補正後の高低差は観測値より小さくなる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "高低差20.0000メートルかける かっこ、引く5.0かける10のマイナス6乗、かっことじ イコール引く0.0001メートルなので、補正後は足す19.9999メートル。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "＋19.9996 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.15"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "＋19.9999 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "＋20.0000 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "＋20.0001 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "＋20.0003 m",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.18"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "令和7年測量士補試験問題集巻末の関数表(平方根1〜100、三角関数0〜90°のsin・cos・tan)",
+      "imageUrls": [
+        "/images/questions/sokuryoshiho/2025-function-table.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/sokuryoshiho/2025-function-table.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.13",
+        "q12.14"
+      ],
+      "kind": "calc",
+      "title": "水準測量(標尺補正)",
+      "rows": [
+        [
+          "式 1",
+          "標尺補正量=観測高低差×{標尺改正数+膨張係数×(観測時の温度−基準温度)}"
+        ],
+        [
+          "式 2",
+          "=20.0000 m ×{−6.2×10−6+0.6×10−6×(22−20)}=20.0000×(−5.0×10−6)=−0.0001 m"
+        ],
+        [
+          "式 3",
+          "補正後の高低差=20.0000−0.0001=+19.9999 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "−6.2 μm",
+        "1.80 km",
+        "+20.0000 m"
+      ],
+      "progressive": true
+    }
+  ]
+}

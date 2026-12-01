@@ -1,0 +1,305 @@
+{
+  "question_id": "sokuryoshiho-2025-annual-gakka-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.gsi.go.jp/common/000270177.pdf",
+    "answer_url": "https://www.gsi.go.jp/common/000270180.pdf"
+  },
+  "original": {
+    "prompt": "次の 1 ～ 5 の文は，地球の形状及び位置の基準について述べたものである。明らかに間違っているものはどれか。次の 1 ～ 5 の中から選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "測量法（昭和24年法律第188号）では，地球上の位置は地理学的経緯度及び平均海面からの高さで表すこととされている。"
+      },
+      {
+        "label_official": "2",
+        "text": "測量法に規定する世界測地系では，回転楕円体としてGRS80を採用している。"
+      },
+      {
+        "label_official": "3",
+        "text": "楕円体高とは準拠楕円体から地表までの高さ，ジオイド高とは平均海面から地表までの高さである。"
+      },
+      {
+        "label_official": "4",
+        "text": "GNSS観測で直接得られる高さは，楕円体高である。"
+      },
+      {
+        "label_official": "5",
+        "text": "ジオイドは，重力の方向と直交しており，地球の形状と大きさに近似した回転楕円体の表面に対して凹凸がある。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "明らかに間違っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。測量の基準(地球の形状)。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の 1から5 の文は、地球の形状及び位置の基準について述べたものである。明らかに間違っているものはどれか。次の 1から5 の中から選べ。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。測量法、昭和24年法律第188号、では、地球上の位置は地理学的経緯度及び平均海面からの高さで表すこととされている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。測量法に規定する世界測地系では、回転楕円体としてGRS80を採用している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。楕円体高とは準拠楕円体から地表までの高さ、ジオイド高とは平均海面から地表までの高さである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ジーエヌエスエス観測で直接得られる高さは、楕円体高である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ジオイドは、重力の方向と直交しており、地球の形状と大きさに近似した回転楕円体の表面に対して凹凸がある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "明らかに間違っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。「楕円体高とは準拠楕円体から地表までの高さ、ジオイド高とは平均海面から地表までの高さである」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、「楕円体高とは準拠楕円体から地表までの高さ、ジオイド高とは平均海面から地表までの高さである」という内容でした。不適当 かっこ、正答、かっことじ 。前半の楕円体高の説明は正しいが、平均海面 かっこ、ジオイド、かっことじ から地表までの高さは標高です。ジオイド高は準拠楕円体からジオイドまでの高さで、楕円体高イコール標高足すジオイド高の関係がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、「測量法、昭和24年法律第188号、では、地球上の位置は地理学的経緯度及び平均海面からの高さで表すこととされている」という内容でした。適当。測量法の測量の基準では、位置は地理学的経緯度及び平均海面からの高さで表示することが原則です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「測量法に規定する世界測地系では、回転楕円体としてGRS80を採用している」という内容でした。適当。測量法の世界測地系は、回転楕円体としてGRS80の楕円体を採用している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、「ジーエヌエスエス観測で直接得られる高さは、楕円体高である」という内容でした。適当。ジーエヌエスエス観測で直接求まるのは準拠楕円体を基準とする楕円体高で、標高を得るにはジオイド高を差し引く。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、「ジオイドは、重力の方向と直交しており、地球の形状と大きさに近似した回転楕円体の表面に対して凹凸がある」という内容でした。適当。ジオイドは重力の等ポテンシャル面であり、重力の方向、鉛直線、と直交する。地下の質量分布の影響で回転楕円体面に対して凹凸がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q4.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ジオイド高は準拠楕円体からジオイドまでの高さで、楕円体高イコール標高足すジオイド高の関係がある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "測量法（昭和24年法律第188号）では，地球上の位置は地理学的経緯度及び平均海面からの高さで表すこととされている",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "測量法に規定する世界測地系では，回転楕円体としてGRS80を採用している",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "楕円体高とは準拠楕円体から地表までの高さ，ジオイド高とは平均海面から地表までの高さである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "GNSS観測で直接得られる高さは，楕円体高である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ジオイドは，重力の方向と直交しており，地球の形状と大きさに近似した回転楕円体の表面に対して凹凸がある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.10",
+        "q4.11",
+        "q4.12",
+        "q4.13"
+      ],
+      "kind": "compare",
+      "title": "測量の基準(地球の形状)",
+      "rows": [
+        [
+          "3番",
+          "不適当(正答)"
+        ],
+        [
+          "1番",
+          "測量法の測量の基準では,位置は地理学的経緯度及び平均海面からの高さで表示することが原則です"
+        ],
+        [
+          "2番",
+          "測量法の世界測地系は,回転楕円体としてGRS80の楕円体を採用している"
+        ],
+        [
+          "4番",
+          "GNSS観測で直接求まるのは準拠楕円体を基準とする楕円体高で,標高を得るにはジオイド高を差し引く"
+        ]
+      ],
+      "active": {
+        "q4.10": 0,
+        "q4.11": 1,
+        "q4.12": 2,
+        "q4.13": 3
+      }
+    }
+  ]
+}
