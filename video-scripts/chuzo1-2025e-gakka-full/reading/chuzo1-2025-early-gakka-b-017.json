@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。鋳型の通気度が低かったという条件です。",
+      "say": "正解は、にです。通気度が低いと、主にガスが抜けにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "通気度の低下は、ガスが抜けにくくなることに関わります。砂かみのように、はがれた砂粒を溶湯が取り込む原因とは区別します。",
+      "say": "選択肢、ニ。鋳型の通気度が低いという内容です。通気度は気体の通りやすさです。低いとガスがたまりやすく、砂粒そのものを金属が取り込む砂かみとは原因が違います。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。湿態強度不足は、砂が崩れて混入する原因に関係します。",
+      "say": "選択肢、イ。生型砂の湿態強度が足りないという内容です。湿った状態で砂が弱ければ、崩れた粒が金属に入り込みます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。湯口系の条件による砂の巻込みは砂かみに関係します。",
+      "say": "選択肢、ロ。湯口底がなく、堰を絞りすぎたという内容です。金属の流れが強く当たると、砂がはがれて取り込まれることがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。中子へ溶湯を強く当てることは砂の混入に関係します。",
+      "say": "選択肢、ハ。中子に溶けた金属を直接当てすぎたという内容です。内側の空間を作る砂型が削られ、はがれた砂が混ざります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "砂かみは、鋳型や中子から離れた砂が鋳物に取り込まれる欠陥です。",
+      "say": "砂かみを探るときは、砂の強さと、金属の流れが砂に当たりすぎていないかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "生型砂の湿態強度が不足していた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "湯口底がなく、堰を絞りすぎていた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "中子に直接、溶湯を当てすぎた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,28 @@
       "error_span": "鋳型の通気度が低かった。",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "砂かみとガスによる不良",
+      "rows": [
+        [
+          "砂かみ",
+          "砂が崩れて金属に混ざる"
+        ],
+        [
+          "ガスによる不良",
+          "気体の逃げ道が足りない"
+        ]
+      ]
     }
   ]
 }

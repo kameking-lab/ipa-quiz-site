@@ -118,7 +118,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。黄銅鋳物とビーシーの組合せです。",
+      "say": "正解は、ろです。ビーシーを黄銅鋳物に対応させた点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ビーシーは青銅鋳物に用いられてきた記号です。これを黄銅鋳物に対応させた組合せが誤りです。",
+      "say": "選択肢、ロ。黄銅鋳物とビーシーの組合せです。ビーシーは青銅鋳物に使われてきた記号です。銅に亜鉛を合わせる黄銅とは材料が違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。アルミニウム合金鋳物とエーシーは正しい組合せです。",
+      "say": "選択肢、イ。アルミニウム合金鋳物とエーシーという組合せです。アルミニウム合金の鋳物を示します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。銅鋳物とシーエーシーは、この設問では正しい組合せです。",
+      "say": "選択肢、ハ。銅鋳物とシーエーシーという組合せです。銅や銅合金の鋳物に用いる記号です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。ねずみ鋳鉄品とエフシーは正しい組合せです。",
+      "say": "選択肢、ニ。ねずみ鋳鉄品とエフシーという組合せです。黒鉛が薄い片の形で入った鋳鉄品の記号です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "黄銅と青銅は、どちらも銅合金でも種類の記号が異なります。",
+      "say": "青銅と黄銅は似た名前ですが、記号を判定するには材料を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -171,7 +171,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルミニウム合金鋳物 … AC",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "銅鋳物 … CAC",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "ねずみ鋳鉄品 … FC",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -229,6 +229,36 @@
       "literal": "FC",
       "meaning": "原文の英字表記",
       "reading": "エフシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "鋳物の種類と記号",
+      "rows": [
+        [
+          "AC",
+          "アルミニウム合金鋳物"
+        ],
+        [
+          "BC",
+          "青銅鋳物の旧記号"
+        ],
+        [
+          "CAC",
+          "銅・銅合金鋳物"
+        ],
+        [
+          "FC",
+          "ねずみ鋳鉄品"
+        ]
+      ]
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。湯口断面積は堰の総断面積より小さくするという記述です。",
+      "say": "正解は、いです。湯口と堰の広さの関係が逆です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "加圧湯口系では、溶湯が出口に向かう側の断面積を絞ります。湯口の断面積を堰の総断面積より小さくするという説明は、加圧型の関係と逆です。",
+      "say": "選択肢、イ。湯口の断面積を堰の合計より小さくするという内容です。湯口は金属を入れる入口、堰は鋳型へ流す最後の出口です。加圧湯口系では、出口側を絞って金属の通り道を満たします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。この設問では、堰からの介在物混入が少ないという記述は適切とされています。",
+      "say": "選択肢、ニ。堰からの介在物の混入が少ないという内容です。この設問では、通り道を満たして流すことで、空気や異物を巻き込みにくくする側面に注目します。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。加圧湯口系の特徴として、歩留りが良いという記述は適切です。",
+      "say": "選択肢、ロ。湯口系の歩留りがよいという内容です。通り道を細くできれば、その部分に残って製品にならない金属を減らせます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。加圧湯口系では堰での流れが速いという特徴があります。",
+      "say": "選択肢、ハ。堰での流れが速いという内容です。絞った出口を同じ量の金属が通ると、その場所の流速が上がります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "加圧湯口系では、設問が比較する湯口と堰の総断面積の大小がポイントです。",
+      "say": "入口よりも出口を絞る配置から、金属の流れ方と通り道に残る量を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "湯口系の歩留りが良い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "堰での流れは速い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,32 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "加圧湯口系の断面と流れ",
+      "rows": [
+        [
+          "入口",
+          "湯口"
+        ],
+        [
+          "出口",
+          "堰の合計断面を入口より小さくする"
+        ],
+        [
+          "堰",
+          "絞った部分で流れが速くなる"
+        ]
+      ]
     }
   ]
 }

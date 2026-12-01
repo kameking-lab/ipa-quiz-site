@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。エックス線写真です。",
+      "say": "正解は、ろです。一般にエックス線写真は黒鉛の球状化の判定には使いません。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "エックス線写真は、主に内部の空洞などを調べるために使います。設問のように、一般的な黒鉛球状化の判定方法には入りません。",
+      "say": "選択肢、ロ。エックス線写真です。放射線が通りやすい部分と通りにくい部分の差から、内部の空洞などを見つけます。この問題の黒鉛の小さな粒の形を判定する一般的な方法とは違います。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。顕微鏡は黒鉛の状態を調べるために用います。",
+      "say": "選択肢、イ。顕微鏡です。磨いた面を拡大して、黒鉛粒が丸いかを直接確かめられます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。製品の打音は、球状化の状態の判定に用いられる方法です。",
+      "say": "選択肢、ハ。製品の打音です。製品を打った音の違いから、内部の組織の状態を間接的に調べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。超音波は球状化の状態の判定に用いられる方法です。",
+      "say": "選択肢、ニ。超音波です。材料の中を音が進む速さなどが組織で変わるので、球状化の判定に使えます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "球状化では、黒鉛組織を直接見る方法や、組織に対応する性質を測る方法を使います。",
+      "say": "黒鉛の形を直接見る方法と、音の性質から組織を判断する方法があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "顕微鏡",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "製品の打音",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "超音波",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -200,6 +200,32 @@
       "literal": "X",
       "meaning": "原文の英字表記",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "鋳物の中を調べる方法",
+      "rows": [
+        [
+          "顕微鏡",
+          "黒鉛粒の形を観察"
+        ],
+        [
+          "打音・超音波",
+          "音の違いから組織を判定"
+        ],
+        [
+          "X線写真",
+          "内部の空洞などを検出"
+        ]
+      ]
     }
   ]
 }

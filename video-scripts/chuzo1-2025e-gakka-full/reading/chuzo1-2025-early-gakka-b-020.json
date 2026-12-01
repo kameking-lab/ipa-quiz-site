@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。高周波誘導炉にはみぞ型が多いという記述です。",
+      "say": "正解は、はです。高周波誘導炉ではるつぼ型が用いられます。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "高周波誘導炉には、るつぼ部分にコイルを巻いて金属を溶かするつぼ型が用いられます。みぞ型のものが多いとする説明が誤りです。",
+      "say": "選択肢、ハ。高周波誘導炉にはみぞ型が多いという内容です。るつぼ型では、金属を入れる容器の周りにコイルを置き、金属を直接発熱させます。高周波誘導炉で使われる代表的な構造です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。全量出湯とるつぼ型高周波誘導炉の組合せは適切です。",
+      "say": "選択肢、イ。るつぼ型高周波炉は全量を出すのに向くという内容です。容器内で直接加熱でき、次の運転のために溶けた金属を残す必要がありません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。高周波の方が低周波より溶解時間が短いという記述は正しいです。",
+      "say": "選択肢、ロ。高周波炉は低周波炉より溶解時間が短いという内容です。設問で比較する炉では、高周波炉は短時間の溶解に向きます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。みぞ型の構造と築炉の難しさの説明は正しいです。",
+      "say": "選択肢、ニ。みぞ型は構造が複雑で築炉しにくいという内容です。溶けた金属が通る細いみぞなどを備えるため、その部分も施工が必要です。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "誘導炉は、るつぼ全体で溶かす方式と、みぞを使う方式を区別します。",
+      "say": "るつぼの周りから容器内の金属を加熱する形と、金属が流れるみぞを備えた形を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "るつぼ型高周波誘導炉は、全量出湯を行う場合に適している。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "るつぼ型高周波誘導炉は、るつぼ型低周波誘導炉よりも溶解時間が短い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,30 @@
       "verdict": "incorrect",
       "judgement_span": "みぞ型誘導炉の構造は、複雑なため、築炉がやりにくい。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "誘導炉の構造",
+      "rows": [
+        [
+          "るつぼ型",
+          "容器内の金属を加熱"
+        ],
+        [
+          "みぞ型",
+          "溶けた金属が通るみぞを備える"
+        ]
+      ]
     }
   ]
 }

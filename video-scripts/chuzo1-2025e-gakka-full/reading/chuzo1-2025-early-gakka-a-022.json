@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。金属が液体のまま冷える分の収縮は増えます。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "鋳込温度を高くすると、凝固に至るまでの温度低下が大きくなります。一般にその分、溶湯の収縮量は大きくなり、少なくなるという記述は逆です。",
+      "say": "球状黒鉛鋳鉄は高温で鋳込むほど溶湯の収縮が少ない、という記述です。溶湯は溶けた金属です。鋳込み温度を上げると、固まり始める温度に達するまでに、より大きく温度が下がります。その間に液体の体積が縮む量は増えます。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "温度が下がって凝固に至るまでの溶湯の収縮を考えます。",
+      "say": "ここで比べているのは、固まる前の液体が冷える区間です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,16 +110,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "一般に、球状黒鉛鋳鉄の溶湯収縮量は、鋳込温度が高いほど少なくなる。",
-      "error_span": "一般に、球状黒鉛鋳鉄の溶湯収縮量は、鋳込温度が高いほど少なくなる。",
+      "judgement_span": "鋳込温度が高いほど少なくなる",
+      "error_span": "鋳込温度が高いほど少なくなる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "一般に、球状黒鉛鋳鉄の溶湯収縮量は、鋳込温度が高いほど少なくなる。",
-      "error_span": "一般に、球状黒鉛鋳鉄の溶湯収縮量は、鋳込温度が高いほど少なくなる。",
+      "judgement_span": "鋳込温度が高いほど少なくなる",
+      "error_span": "鋳込温度が高いほど少なくなる",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -134,6 +134,23 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "液体のまま冷えるとき",
+      "rows": [
+        [
+          "鋳込温度が高い",
+          "凝固開始までに大きく冷える"
+        ],
+        [
+          "収縮量",
+          "温度が下がる幅が大きいほど増える"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。湯口の大きさと数は、鋳込重量によって変わるという記述です。",
+      "say": "正解は、ろです。注ぐ金属の重さに合わせて湯口を決めます。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "鋳込重量が変われば、鋳型に送り込む溶湯の量が変わります。必要な量を流すため、湯口の大きさと数も調整します。",
+      "say": "選択肢、ロ。湯口の大きさと数が鋳込重量で変わるという内容です。多くの金属を必要な時間内に流すには、流入口の広さや数も変わります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。押湯の高さを常に径と同じにするという決め方は適切ではありません。",
+      "say": "選択肢、イ。押湯の高さを径と同じにするという内容です。押湯は製品が縮んだ分を補う金属のたまりです。必要な量と固まる時間から形を決めます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。湯道の絞りを一律に断面積の10分の1とする決め方は選びません。",
+      "say": "選択肢、ハ。湯道を断面積の十分の一に絞るという内容です。湯道は金属の通路です。流す量や速さを基に絞り方を決めます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。押上げ湯口の湯口底を不要とする記述は適切ではありません。",
+      "say": "選択肢、ニ。押上げ湯口に湯口底を付けないという内容です。湯口底は落ちてきた金属を受け、流れを横へ向ける部分です。不要と一律には決められません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設計する湯口の寸法や数は、鋳込む重量に合わせます。",
+      "say": "湯口や押湯の寸法は、どれだけの金属をどのように流すかに合わせて決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,8 +166,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "押湯の高さは、押湯の径と同じ寸法にする。",
-      "error_span": "押湯の高さは、押湯の径と同じ寸法にする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -182,16 +182,16 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "湯道の絞りは、湯道断面積の1/10にする。",
-      "error_span": "湯道の絞りは、湯道断面積の1/10にする。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "押上げ湯口には、湯口底を付けない。",
-      "error_span": "押上げ湯口には、湯口底を付けない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -200,6 +200,32 @@
       "literal": "/",
       "meaning": "分数の分子と分母の区切り",
       "reading": "分母、分の、分子"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "大物鋳物で見る通り道",
+      "rows": [
+        [
+          "湯口",
+          "注ぐ量に合わせて大きさと数を決める"
+        ],
+        [
+          "湯道",
+          "流す量や速さから断面を選ぶ"
+        ],
+        [
+          "押湯",
+          "固まるときの縮みを補う"
+        ]
+      ]
     }
   ]
 }

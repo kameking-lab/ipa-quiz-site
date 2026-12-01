@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。応力除去焼なましは機械的性質を向上させるという記述です。",
+      "say": "正解は、にです。応力除去焼なましの目的は、内側に残った力を減らすことです。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "応力除去焼なましの主な目的は、鋳物の内部に残った応力を減らすことです。機械的性質の向上を目的とするという説明は誤りです。",
+      "say": "選択肢、ニ。応力除去焼なましは機械的性質を向上させる、という内容です。ここで減らす応力とは、冷え方の差などで鋳物の中に残る力です。強さや硬さを上げることが主目的の処理ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。軟化焼なましとフェライト基地の組合せは正しい記述です。",
+      "say": "選択肢、イ。軟化焼なましでフェライトを増やすという内容です。フェライトは比較的やわらかい組織で、削りやすくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。焼入焼戻しによる硬さや耐摩耗性の向上は適切な説明です。",
+      "say": "選択肢、ロ。焼入れと焼戻しで硬さと耐摩耗性を上げるという内容です。焼入れで硬くし、焼戻しで割れにくさなどを調整します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。焼ならしと基地組織のパーライト化は適切な組合せです。",
+      "say": "選択肢、ハ。焼ならしでパーライト化するという内容です。パーライトは、性質の違う成分が細かい層になった組織です。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱処理ごとに、応力を減らすのか、組織や硬さを変えるのかを確認します。",
+      "say": "熱処理の名前は、やわらかくするのか、硬さを変えるのか、残った力を減らすのかで整理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "軟化焼なましは、鋳放しの基地組織を分解しフェライト基地にする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "焼入焼戻しは、鋳鉄の硬さを増し、耐摩耗性を向上させる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "焼ならしは、基地組織をパーライト化する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,36 @@
       "error_span": "応力除去焼なましは、鋳物の機械的性質を向上させる。",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "鋳鉄の主な熱処理",
+      "rows": [
+        [
+          "軟化焼なまし",
+          "フェライト化"
+        ],
+        [
+          "焼入れ・焼戻し",
+          "硬さと耐摩耗性を高める"
+        ],
+        [
+          "焼ならし",
+          "パーライト化"
+        ],
+        [
+          "応力除去焼なまし",
+          "内部に残った力を減らす"
+        ]
+      ]
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ブリネル硬さとダイヤモンド圧子の組合せです。",
+      "say": "正解は、いです。ブリネル硬さは球を押し込んで測ります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "ブリネル硬さでは球の圧子を押し込み、くぼみを測ります。この試験をダイヤモンド圧子と組み合わせるのは誤りです。",
+      "say": "選択肢、イ。ブリネルとダイヤモンド圧子の組合せです。圧子は試料の表面に押し込む先端です。ブリネルでは球を押し込み、残った丸いくぼみの大きさを測ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ロックウェル硬さの圧子に関する組合せは正しい記述です。",
+      "say": "選択肢、ロ。ロックウェルでは球やダイヤモンド圧子を使うという内容です。試験の種類に応じて先端を選び、押し込まれた深さを読みます。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。ショア硬さとダイヤモンドハンマーは正しい組合せです。",
+      "say": "選択肢、ハ。ショアはダイヤモンドハンマーです。落としたハンマーが跳ね返る高さで硬さを調べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。ビッカース硬さとダイヤモンド圧子は正しい組合せです。",
+      "say": "選択肢、ニ。ビッカースはダイヤモンド圧子です。四角すいの先端を押し込み、残った跡の大きさを調べます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "押込みによる試験でも、方法に応じて使う圧子の形や材料が違います。",
+      "say": "使う先端の形と、測るものがくぼみの広さか深さか、跳ね返りかを組にして覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロックウェル硬さ … 鋼球、超硬合金球又はダイヤモンド圧子",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "ショア硬さ … ダイヤモンドハンマー",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビッカース硬さ … ダイヤモンド圧子",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -200,6 +200,36 @@
       "literal": "...",
       "meaning": "説明と値の区切り",
       "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "硬さ試験で測るもの",
+      "rows": [
+        [
+          "ブリネル",
+          "球で付けたくぼみの直径"
+        ],
+        [
+          "ロックウェル",
+          "押込みの深さ"
+        ],
+        [
+          "ショア",
+          "跳ね返る高さ"
+        ],
+        [
+          "ビッカース",
+          "四角い跡の対角線"
+        ]
+      ]
     }
   ]
 }

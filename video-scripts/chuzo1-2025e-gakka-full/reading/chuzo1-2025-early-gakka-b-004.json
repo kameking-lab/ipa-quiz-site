@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。温度が摂氏25度から摂氏35度の砂です。",
+      "say": "正解は、はです。混ぜる前の砂温は摂氏二十五度から三十五度が最も適切です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "砂温が高いと、混練で調整する水分が失われやすくなります。設問の混練前の条件では、摂氏25度から35度が適切です。",
+      "say": "選択肢、ハ。砂の温度が摂氏二十五度から三十五度という条件です。回収砂が熱すぎると、混ぜるときに加えた水が蒸発しやすくなります。温度が落ち着いていれば、必要な水分を調整しやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。水分量1パーセント以下を、混練前の最も適切な条件として選ぶ問題ではありません。",
+      "say": "選択肢、イ。水分量一パーセント以下です。混ぜた後に必要な水分は、残っている水分や砂の状態を見て調整します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。微粉量を増やすことを最適条件とする選択肢ではありません。",
+      "say": "選択肢、ロ。微粉量三パーセント以上です。微粉は細かな粉で、多くなれば砂粒の間を詰めて空気が通りにくくなることがあります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。オーリティックス量40パーセント以上を最適とする条件は選びません。",
+      "say": "選択肢、ニ。オーリティックス量四十パーセント以上です。これは砂粒に焼き付いて残った被膜の量を表します。多いほどよいという材料の指標ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "混練に入る前に、回収砂が適切な温度まで冷えているかを確認します。",
+      "say": "砂温を整えると加える水を調節しやすくなります。微粉や砂粒の付着物は別に管理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "水分量が1 %以下の砂",
-      "error_span": "水分量が1 %以下の砂",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -175,8 +175,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "微粉量が3 %以上の砂",
-      "error_span": "微粉量が3 %以上の砂",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,8 +191,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "オーリティックス量が40 %以上の砂",
-      "error_span": "オーリティックス量が40 %以上の砂",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -211,6 +211,32 @@
       "literal": "〜",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "回収砂の混練前の管理",
+      "rows": [
+        [
+          "砂温の目安",
+          "25〜35 ℃"
+        ],
+        [
+          "微粉",
+          "通気に影響"
+        ],
+        [
+          "付着物",
+          "回収砂に残る被膜"
+        ]
+      ]
     }
   ]
 }

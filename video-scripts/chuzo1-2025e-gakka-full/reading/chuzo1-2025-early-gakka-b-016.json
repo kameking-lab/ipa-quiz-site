@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。溶湯が型合わせ面に浸透した現象です。",
+      "say": "正解は、にです。型の合わせ目に入った金属は、ばりの原因です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "焼着きでは砂と金属の反応や融着などにより、鋳肌に砂が強く付きます。型の合わせ目に溶湯が流れ込むと、主にばりが生じます。",
+      "say": "選択肢、ニ。溶けた金属が型の合わせ目に入る現象です。合わせ目のすき間で金属が固まると、薄い出っ張りができます。これをばりと呼びます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。溶湯と鋳型面の反応による焼着きの説明として適切です。",
+      "say": "選択肢、イ。金属と型の表面が反応するという内容です。反応でできたものが、砂を鋳物の肌に強く付けることがあります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。砂粒同士の融着による焼着きの説明として適切です。",
+      "say": "選択肢、ロ。金属の熱で砂粒同士がくっつくという内容です。砂粒が熱で結び付き、はがしにくい層になる焼着きです。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。砂粒間に溶湯が浸透して一体となる現象は焼着きの説明です。",
+      "say": "選択肢、ハ。金属が砂粒の間に入り、一体になるという内容です。粒を取り囲んだ金属が固まり、砂が表面に残ります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "砂の付着が残る焼着きは、湯が型の隙間に入る現象と区別します。",
+      "say": "型の合わせ目にできる出っ張りがばりで、砂が鋳肌に強く付くのが焼着きです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶湯と鋳型面との反応による化学的現象",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶湯の熱影響で、砂粒同士の融着による物理的現象",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶湯が砂粒間に浸透し、砂粒と金属が一体となった現象",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,28 @@
       "error_span": "溶湯が型合わせ面に浸透した現象",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "砂型から生じる表面不良",
+      "rows": [
+        [
+          "ばり",
+          "合わせ目で金属が固まる"
+        ],
+        [
+          "焼着き",
+          "反応や浸透で砂が鋳肌に付く"
+        ]
+      ]
     }
   ]
 }

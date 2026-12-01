@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。見落としなどの防止のため、作業者を定期的に休憩させる管理です。",
+      "say": "正解は、はです。連続検査での疲れを休憩で軽減します。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "検査が長く続くと、疲労で見落としが起きやすくなります。定期的に休憩を入れることは、検査の正確さを保つために適切です。",
+      "say": "選択肢、ハ。見落としを減らすために、検査の途中で定期的に休むという内容です。同じ作業が続くと疲れで注意が落ちます。休憩を入れると、検査の精度を保ちやすくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。自社作成を理由に納入先の承認を不要とする管理は適切ではありません。",
+      "say": "選択肢、イ。自社の検査基準なので納入先の承認を得ないという内容です。取引先と求める品質をそろえるため、承認が必要な場合は手続を行います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。検査作業でも基準や手順の教育が必要です。",
+      "say": "選択肢、ロ。検査が簡単なので教育は不要という内容です。担当者による判定の差を減らすには、基準や手順を教える必要があります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。検査場にも不良の発生情報を共有する必要があります。",
+      "say": "選択肢、ニ。不良が発生する職場ではないので情報は不要という内容です。どんな不良が出たか分かれば、検査で重点的に確認できます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "検査の精度を保つには、作業者の疲労も管理します。",
+      "say": "見落としを減らすには、疲れを軽くし、合否の基準と不良の情報を共有します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,16 +165,16 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "検査基準書は自社独自のものがあるので、納入先の承認は得ていない。",
-      "error_span": "検査基準書は自社独自のものがあるので、納入先の承認は得ていない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "検査作業は単純な軽作業なので、一般的に、作業員の教育は必要ない。",
-      "error_span": "検査作業は単純な軽作業なので、一般的に、作業員の教育は必要ない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -189,8 +189,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "検査場は不良の発生原因の職場ではないので、不良の発生情報は必要ない。",
-      "error_span": "検査場は不良の発生原因の職場ではないので、不良の発生情報は必要ない。",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ]

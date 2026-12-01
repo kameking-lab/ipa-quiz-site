@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。延性が向上するという記述です。",
+      "say": "正解は、ろです。リンを加えると延性は低くなります。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "リンを加えると溶湯は流れやすくなりますが、鋳物の延性は低くなります。延性が向上するという記述は誤りです。",
+      "say": "選択肢、ロ。延性が向上するという内容です。延性とは、引っ張られたときに割れずに伸びる性質です。リンを含む硬くてもろい組織が増えると、伸びる前に割れやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。リンによる溶湯の流動性向上は、ここでは正しい影響です。",
+      "say": "選択肢、イ。溶湯が流れやすくなるという内容です。リンは溶けた鋳鉄の流動性を高め、細い部分にも届きやすくします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。耐摩耗性が向上するという記述は、この設問では正しいです。",
+      "say": "選択肢、ハ。耐摩耗性が上がるという内容です。硬い組織が増えると、こすられて減りにくくなります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。衝撃特性が低下するという記述は正しいです。",
+      "say": "選択肢、ニ。衝撃特性が下がるという内容です。もろい組織が増えると、急に力が加わったときに割れやすくなります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "流動性や耐摩耗性への作用と、延性への作用は分けて判断します。",
+      "say": "リンによって液体は流れやすくなりますが、固まった鋳物は粘りが小さくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶湯の流動性が向上する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "耐摩耗性が向上する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "衝撃特性が低下する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -200,6 +200,28 @@
       "literal": "P",
       "meaning": "元素記号",
       "reading": "リン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "リンが鋳鉄に与える影響",
+      "rows": [
+        [
+          "溶けているとき",
+          "流動性が上がる"
+        ],
+        [
+          "固まった後",
+          "摩耗には強くなり、伸びや衝撃には弱くなる"
+        ]
+      ]
     }
   ]
 }

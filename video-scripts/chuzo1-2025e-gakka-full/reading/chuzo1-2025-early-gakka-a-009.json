@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "まるです。数値で与えた指示に従って加工します。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "加工順序や寸法などをプログラムとして与えると、エヌシー装置が読み取り、機械に加工の指令を出します。",
+      "say": "エヌシー工作機械は、加工の順番や寸法を記したプログラムを読み取って動く、という記述です。エヌシーは数値制御のことです。例えば工具を動かす位置や速さを数値で指定し、機械に順番に実行させます。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エヌシー工作機械は、入力された加工情報に従って動きます。",
+      "say": "人がその場で工具を動かす代わりに、機械が数値で示された指示を実行します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,7 +111,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "NC工作機械とは、加工の順序・条件・寸法などをプログラム化して情報とし、これを機械のNC装置に読取らせて、その指令によって加工を実行する工作機械のことである。",
+      "judgement_span": "その指令によって加工を実行する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -119,7 +119,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "NC工作機械とは、加工の順序・条件・寸法などをプログラム化して情報とし、これを機械のNC装置に読取らせて、その指令によって加工を実行する工作機械のことである。",
+      "judgement_span": "その指令によって加工を実行する",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
@@ -140,6 +140,28 @@
       "literal": "NC",
       "meaning": "原文の英字表記",
       "reading": "エヌシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "steps",
+      "title": "NC工作機械の動き",
+      "rows": [
+        [
+          "指示",
+          "順序・寸法・加工条件を記録"
+        ],
+        [
+          "読取り",
+          "NC装置がプログラムを読む"
+        ],
+        [
+          "加工",
+          "数値の指示に従い工具が動く"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。鋳型内部へ塗型剤の溶剤が浸透しやすいことです。",
+      "say": "正解は、にです。塗型剤は鋳型の表面に働く材料です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "塗型の役割は、鋳型と溶湯の接触を抑える塗膜を表面に作ることです。溶剤が鋳型の内部まで浸透しやすいことは、必要条件に当たりません。",
+      "say": "選択肢、ニ。溶剤が鋳型の内側へしみ込みやすいことが必要という内容です。塗型剤は型と金属を隔てる塗膜を表面に作ります。溶剤を奥まで入れることが、その働きに必要な条件ではありません。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。溶湯と塗膜の有害な反応を避ける条件は適切です。",
+      "say": "選択肢、イ。溶湯と塗膜の間で反応しないという内容です。反応しにくければ、不要な物質が鋳物の表面に残りにくくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。塗膜が鋳型に保持され、剥離しないことが必要です。",
+      "say": "選択肢、ロ。塗膜がはがれないという内容です。熱い金属が流れ込んでも、塗膜が残って型を守る必要があります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。熱分解時のガス発生が少ないことは必要な条件です。",
+      "say": "選択肢、ハ。熱で分解したときにガスが少ないという内容です。ガスが多いと、鋳物の中に穴が残ることがあります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "塗型剤は鋳型表面に安定した塗膜を作るために使います。",
+      "say": "塗膜に必要なのは、表面にとどまり、熱い金属が触れても悪影響を出しにくい性質です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶湯と塗膜の界面で反応を起こさないこと。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "塗膜が鋳型から剥離しないこと。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱分解によるガス発生量が少ないこと。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,32 @@
       "error_span": "鋳型内部へ塗型剤の溶剤が浸透しやすいこと。",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "塗膜に求める性質",
+      "rows": [
+        [
+          "反応",
+          "金属と反応しにくい"
+        ],
+        [
+          "密着",
+          "鋳型からはがれにくい"
+        ],
+        [
+          "ガス",
+          "熱を受けても発生が少ない"
+        ]
+      ]
     }
   ]
 }

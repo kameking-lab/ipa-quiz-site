@@ -83,7 +83,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。比例と反比例の関係が逆です。",
       "transform_codes": [
         "label"
       ],
@@ -93,7 +93,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "抵抗が同じなら電圧が高いほど電流は大きくなります。電圧が同じなら抵抗が大きいほど電流は小さくなるので、記述の比例関係は逆です。",
+      "say": "電流は電圧に反比例し、抵抗に比例する、という記述です。電圧は電気を流そうとする働きで、抵抗は流れを妨げる性質です。抵抗を同じにして電圧を上げれば電流は増えます。電圧を同じにして抵抗を上げれば電流は減ります。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -101,7 +101,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流は、電圧を抵抗で割って求めます。",
+      "say": "電流は、電圧を抵抗で割った値です。比べるときは片方を同じにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -110,16 +110,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "電気回路では、電流は電圧に反比例し、抵抗に比例する。",
-      "error_span": "電気回路では、電流は電圧に反比例し、抵抗に比例する。",
+      "judgement_span": "電圧に反比例し、抵抗に比例",
+      "error_span": "電圧に反比例し、抵抗に比例",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "電気回路では、電流は電圧に反比例し、抵抗に比例する。",
-      "error_span": "電気回路では、電流は電圧に反比例し、抵抗に比例する。",
+      "judgement_span": "電圧に反比例し、抵抗に比例",
+      "error_span": "電圧に反比例し、抵抗に比例",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -134,6 +134,23 @@
       "literal": "×",
       "meaning": "誤りを選ぶ公式ラベル",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "電流がどう変わるか",
+      "rows": [
+        [
+          "抵抗を固定",
+          "電圧を上げると電流は増える"
+        ],
+        [
+          "電圧を固定",
+          "抵抗を上げると電流は減る"
+        ]
+      ]
     }
   ]
 }

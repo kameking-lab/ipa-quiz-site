@@ -84,7 +84,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "ばつです。流れる電流は二点五アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -94,7 +94,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "電力の500ワットを電圧の200ボルトで割ると、電流は2.5アンペアです。5アンペアにはなりません。",
+      "say": "二百ボルトの装置が五百ワットを使うとき、五アンペア流れる、という記述です。条件は電圧が二百ボルト、消費電力が五百ワットです。電力が電圧と電流の積になる関係を使います。五百を二百で割ると、二点五アンペアです。",
       "transform_codes": [],
       "choice_label": "×"
     },
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電流をアンペアで求めるには、ワットをボルトで割ります。",
+      "say": "電力と電圧が与えられたら、電力を電圧で割って電流を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -111,16 +111,16 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "200 Vで消費電力500 Wの装置には、5 Aの電流が流れる。",
-      "error_span": "200 Vで消費電力500 Wの装置には、5 Aの電流が流れる。",
+      "judgement_span": "5 A",
+      "error_span": "5 A",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "200 Vで消費電力500 Wの装置には、5 Aの電流が流れる。",
-      "error_span": "200 Vで消費電力500 Wの装置には、5 Aの電流が流れる。",
+      "judgement_span": "5 A",
+      "error_span": "5 A",
       "reason_mode": "detailed",
       "covered_by": "s07"
     }
@@ -156,6 +156,34 @@
     {
       "claim": "電流は公式問題の電力と電圧から計算。",
       "source": "https://www.kentei.javada.or.jp/pdf/R07-1-B03-%E9%8B%B3%E9%80%A0%EF%BC%88%E9%8B%B3%E9%89%84%E9%8B%B3%E7%89%A9%E9%8B%B3%E9%80%A0%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "calc",
+      "title": "電圧と電力から電流を求める",
+      "rows": [
+        [
+          "使う式",
+          "電流 = 電力 ÷ 電圧"
+        ],
+        [
+          "代入",
+          "500 W ÷ 200 V = 2.5 A"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "500 W",
+          "消費電力"
+        ],
+        [
+          "200 V",
+          "電圧"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

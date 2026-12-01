@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。打痕を防ぐため熱いうちにブラストマシンへ入れるという処理です。",
+      "say": "正解は、はです。熱いうちに機械へ入れることは打痕防止になりません。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "打痕は鋳物同士などがぶつかることで生じます。熱いうちにブラストマシンへ入れることは、ぶつかったときの打痕を防ぐための対策にはなりません。",
+      "say": "選択肢、ハ。製品が熱いうちにブラストマシンへ入れると打痕を防げる、という内容です。打痕は製品同士などがぶつかってできるへこみです。熱いうちに入れるだけでは、ぶつかることを防げません。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。中子の隙間を埋めてばりを減らす処理は適切です。",
+      "say": "選択肢、イ。組立て中子のすき間を塗型材で埋めるという内容です。すき間へ金属が流れ込みにくくなり、余分な出っ張りが減ります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。砂の崩壊性を良くすることは、型ばらし後の分離を容易にします。",
+      "say": "選択肢、ロ。砂の崩壊性をよくするという内容です。型を壊したときに、砂が鋳物から離れやすくなります。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。砂の充填密度を高める対策は、この設問では適切な処理です。",
+      "say": "選択肢、ニ。砂を密に詰めるという内容です。粒の間を狭くすると、金属が入り込んで砂が付く不良を抑えられます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "仕上げ前の対策は、ばり、砂の付着、打痕の原因に合わせます。",
+      "say": "余分な出っ張り、付着した砂、衝突でできるへこみは、それぞれ発生する仕組みが違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "ばりの発生を少なくするため、組立て中子の隙間を塗型で埋める。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "型ばらし時における製品と砂の分離を考慮し、砂の崩壊性を良くする。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,34 @@
       "verdict": "incorrect",
       "judgement_span": "鋳物砂の焼着き対策として、鋳型砂の充填密度を高める。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "鋳仕上げで扱う不良",
+      "rows": [
+        [
+          "ばり",
+          "型のすき間へ金属が入る"
+        ],
+        [
+          "焼着き",
+          "砂が鋳肌に強く付く"
+        ],
+        [
+          "打痕",
+          "製品がぶつかってへこむ"
+        ]
+      ]
     }
   ]
 }

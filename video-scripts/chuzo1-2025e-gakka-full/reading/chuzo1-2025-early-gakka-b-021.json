@@ -115,7 +115,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。溶湯のシーイー値です。",
+      "say": "正解は、いです。冷え方を測って炭素当量を判定します。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "凝固の際に現れる冷却曲線の変化から、シーイー値、つまり炭素当量を判断できます。",
+      "say": "選択肢、イ。溶湯のシーイー値です。シーイーは炭素当量で、複数の成分が固まり方に及ぼす影響を炭素に置き換えた目安です。冷える途中で固まり始める温度などから、この値を推定できます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。マンガン量と硫黄量を直接判定する方法として選ぶ設問ではありません。",
+      "say": "選択肢、ロ。マンガンと硫黄の量です。個々の元素の量は成分分析で調べます。冷え方を測るだけで適切に区別できる値ではありません。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。製品の引張強さや硬さを直接判定する試験との取り違えです。",
+      "say": "選択肢、ハ。鋳物の引張強さと硬さです。固まった試料を引っ張ったり、表面に測定器を押したりして直接調べます。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。湯流れ性を直接調べる試験との取り違えです。",
+      "say": "選択肢、ニ。溶湯の湯流れ性です。これは溶けた金属が流れ続ける性質で、例えば試験用の通路で流れる長さを調べます。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱分析では、溶湯が冷えて固まるまでの温度の変化を利用します。",
+      "say": "試料が固まるときの温度の変化から求めるのが、ここでの炭素当量です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -175,24 +175,24 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "溶湯のMn量及びS量",
-      "error_span": "溶湯のMn量及びS量",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "鋳物の引張強さ及び硬さ",
-      "error_span": "鋳物の引張強さ及び硬さ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "溶湯の湯流れ性",
-      "error_span": "溶湯の湯流れ性",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -211,6 +211,36 @@
       "literal": "S",
       "meaning": "元素記号",
       "reading": "硫黄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "何を調べる試験か",
+      "rows": [
+        [
+          "熱分析",
+          "冷却曲線から炭素当量"
+        ],
+        [
+          "成分分析",
+          "元素ごとの含有量"
+        ],
+        [
+          "材料試験",
+          "引張強さや硬さ"
+        ],
+        [
+          "流動性試験",
+          "溶湯の流れやすさ"
+        ]
+      ]
     }
   ]
 }

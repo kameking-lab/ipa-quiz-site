@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ノックアウトマシンで湯口や押湯を切断するという組合せです。",
+      "say": "正解は、はです。ノックアウトマシンは砂を取り除く装置です。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ノックアウトマシンは、型や中子の砂を落とす用途に使います。湯口や押湯を切り離す切断作業と組み合わせた点が誤りです。",
+      "say": "選択肢、ハ。ノックアウトマシンで湯口や押湯を切るという内容です。この装置は型や中子の砂を外します。製品につながった金属の通り道やたまりを外すには、切断などの別の工程を使います。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。シェイクアウトマシンと型ばらし作業は適切な組合せです。",
+      "say": "選択肢、イ。シェイクアウトマシンで型をばらすという内容です。型を振動させて砂を崩し、鋳物を取り出します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ショットブラストは鋳肌の清掃に用います。",
+      "say": "選択肢、ロ。ショットブラストで鋳肌を清掃するという内容です。小さな粒をぶつけて表面の付着物を落とします。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。グラインダとばり取り作業は適切な組合せです。",
+      "say": "選択肢、ニ。グラインダでばりを取るという内容です。回転する砥石で製品の余分な突起を削ります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "鋳型から取り出す、切断する、表面を清掃する作業はそれぞれ装置が違います。",
+      "say": "砂を外す、表面の付着物を落とす、金属の出っ張りを削るという順に道具を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "シェイクアウトマシンを用いて、型ばらし作業を行った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "ショットブラストを用いて、鋳肌の清掃作業を行った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -190,8 +190,38 @@
       "verdict": "incorrect",
       "judgement_span": "グラインダを用いて、ばり取り作業を行った。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "term_list",
+      "title": "鋳造後の道具の役割",
+      "rows": [
+        [
+          "シェイクアウト",
+          "型を崩して製品を出す"
+        ],
+        [
+          "ノックアウト",
+          "型や中子の砂を落とす"
+        ],
+        [
+          "ショットブラスト",
+          "鋳肌の付着物を落とす"
+        ],
+        [
+          "グラインダ",
+          "金属のばりを削る"
+        ]
+      ]
     }
   ]
 }

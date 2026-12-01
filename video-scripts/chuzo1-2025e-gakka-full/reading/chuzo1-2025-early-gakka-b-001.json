@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。二酸化けい素の含有量が高いけい砂は焼着きやすいとする記述です。",
+      "say": "正解は、ろです。二酸化けい素の多さだけで焼着きやすいとは言えません。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "二酸化けい素の含有量が高いことを、そのまま焼着きやすさの理由にはできません。焼着きは溶湯と砂の反応などで起こるので、成分と耐火性の関係を考えます。",
+      "say": "選択肢、ロ。二酸化けい素の多い砂ほど焼着きやすい、という内容です。焼着きは、砂が鋳物の表面にこびり付く不良です。熱への強さや金属との反応、砂の詰まり方も関係します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。丸い粒形は生型砂に望ましい性状です。",
+      "say": "選択肢、イ。丸みのある粒がよいという内容です。角の少ない粒は引っ掛かりにくく、型の細い部分にも入りやすくなります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。使用中に破砕されにくい砂を選ぶという記述は適切です。",
+      "say": "選択肢、ハ。破砕されにくい砂がよいという内容です。砂粒が砕けると細かい粉が増え、空気を通す性質が変わります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニについて。回収砂に混ざる中子砂の影響も、生型砂の管理で考慮します。",
+      "say": "選択肢、ニ。中子砂の混入を考えるという内容です。中子は内側の空間を作る型です。その砂が戻って混ざると、再利用する砂の性質が変わります。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生型砂の評価では、粒形、強さ、耐火性、混入物を確認します。",
+      "say": "砂の形や砕けやすさに加えて、再利用時に別の砂が混ざる影響も考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "丸みのある粒形が良い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "破砕されにくいものが良い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "中子砂が混入する影響を考慮する必要がある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -200,6 +200,32 @@
       "literal": "SiO2",
       "meaning": "二酸化けい素の化学式",
       "reading": "エスアイ、オー、下付きの2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "生型砂を管理する項目",
+      "rows": [
+        [
+          "粒の形",
+          "型の隅まで入りやすいか"
+        ],
+        [
+          "砕けにくさ",
+          "微粉が増えにくいか"
+        ],
+        [
+          "中子砂の混入",
+          "回収後に性質が変わるか"
+        ]
+      ]
     }
   ]
 }

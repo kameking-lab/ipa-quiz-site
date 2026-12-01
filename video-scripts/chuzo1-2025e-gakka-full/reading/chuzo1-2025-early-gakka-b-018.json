@@ -113,7 +113,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。鋳込み温度を高くしたという条件です。",
+      "say": "正解は、にです。鋳込温度を高くしたことは、この設問の原因に当たりません。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ピンホールは、ガスが残ってできる小さな穴です。設問の四肢では、鋳込み温度を高くしたことだけを、ピンホールの原因とするのは誤りです。",
+      "say": "選択肢、ニ。鋳込み温度を高くした場合です。ピンホールはガスが残ってできる小さな穴です。この設問では、温度を上げること自体より、ガスが生じたり閉じ込められたりする条件を原因とします。",
       "transform_codes": [],
       "choice_label": "ニ"
     },
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イについて。アルミニウムを多く含む原材料は、この設問ではピンホールの原因に挙げられています。",
+      "say": "選択肢、イ。原材料にアルミニウムが多い場合です。アルミニウムが鋳型の水分との反応に関わり、ガスが生じることがあります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロについて。ガス抜きの付け忘れはガスを残す原因になります。",
+      "say": "選択肢、ロ。ガス抜きを付け忘れた場合です。ガスが生じても、外へ出る道が不足します。",
       "transform_codes": [],
       "choice_label": "ロ"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハについて。水性塗型の乾燥不足は水分由来のガスに関係します。",
+      "say": "選択肢、ハ。水性塗型の中子が乾燥不足の場合です。残っていた水分は、溶けた金属の熱を受けて気体になります。",
       "transform_codes": [],
       "choice_label": "ハ"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小さなガス穴では、ガスの発生源と、ガスを逃がせるかどうかを見ます。",
+      "say": "小さなガスの穴を考えるときは、ガスの発生源と逃げ道に注目します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "ガス抜きを付け忘れた。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "水性塗型の中子の乾燥不足。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -192,6 +192,32 @@
       "error_span": "鋳込み温度を高くした。",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "ピンホールの原因を調べる",
+      "rows": [
+        [
+          "材料",
+          "ガスを生じる成分や反応"
+        ],
+        [
+          "乾燥",
+          "中子や塗膜に残った水分"
+        ],
+        [
+          "排気",
+          "ガス抜きの付け忘れ"
+        ]
+      ]
     }
   ]
 }
