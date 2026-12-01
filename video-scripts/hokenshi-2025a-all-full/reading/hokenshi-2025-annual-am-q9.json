@@ -1,0 +1,225 @@
+{
+  "question_id": "hokenshi-2025-annual-am-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03a_01.pdf#page=10",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03seitou.pdf",
+    "attribution": "出典：厚生労働省「第112回保健師国家試験」午前 問9（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/hokenshi/112-am-completion.json",
+    "law_reference_date": "2026-02-13"
+  },
+  "original": {
+    "prompt": "Aさん（76歳、女性、無職）は要介護1となり、1人暮らしが難しくなったため、同じ県内のB市に居住する息子家族と同居することになった。息子は勤め先のC健康保険組合の被用者であり、Aさんから保健師に「B市へ転居したら医療保険はどのようになりますか」と相談があった。Aさんに説明する内容で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「共済保険に加入します」"
+      },
+      {
+        "label_official": "2",
+        "text": "「後期高齢者医療制度の対象のままです」"
+      },
+      {
+        "label_official": "3",
+        "text": "「C健康保険組合の被扶養者となります」"
+      },
+      {
+        "label_official": "4",
+        "text": "「B市の国民健康保険に加入となります」"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "Aさんに説明する内容で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am9-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "午前、第9問。転居と医療保険。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am9-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、76歳、女性、無職、は要介護1となり、1人暮らしが難しくなったため、同じ県内のビー市に居住する息子家族と同居することになった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am9-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "息子は勤め先のシー健康保険組合の被用者であり、エーさんから保健師に「ビー市へ転居したら医療保険はどのようになりますか」と相談があった。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am9-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんに説明する内容で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am9-05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。「共済保険に加入します」",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am9-06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。「後期高齢者医療制度の対象のままです」",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am9-07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。「シー健康保険組合の被扶養者となります」",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am9-08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。「ビー市の国民健康保険に加入となります」",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am9-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんに説明する内容で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am9-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は2番。「後期高齢者医療制度の対象のままです」です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am9-11",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "エーさんは76歳です。高齢者の医療の確保に関する法律第50条では、広域連合の区域内に住む75歳以上の人は後期高齢者医療の被保険者となるため、同じ県内で転居しても制度は変わりません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am9-12",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "医療保険は、同居先より本人の年齢と加入要件を確認しましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「共済保険に加入します」",
+      "error_span": "「共済保険に加入します」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am9-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "「後期高齢者医療制度の対象のままです」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am9-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「C健康保険組合の被扶養者となります」",
+      "error_span": "「C健康保険組合の被扶養者となります」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am9-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "「B市の国民健康保険に加入となります」",
+      "error_span": "「B市の国民健康保険に加入となります」",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am9-11"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/112-am-completion.json#hokenshi-2025-annual-am-q9/explanation",
+      "reference_urls": [
+        "https://www.mhlw.go.jp/web/t_doc?dataId=82115000&dataType=0&pageNo=1"
+      ]
+    }
+  ]
+}

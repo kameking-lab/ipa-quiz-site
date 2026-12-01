@@ -1,0 +1,200 @@
+{
+  "question_id": "hokenshi-2025-annual-am-q11",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03seitou.pdf",
+    "attribution": "出典：厚生労働省「第112回保健師国家試験」午前 問11（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/hokenshi/latest-two-completion-20261011.json"
+  },
+  "original": {
+    "prompt": "感染症のアウトブレイクに該当するのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "全都道府県で季節性インフルエンザが流行している。"
+      },
+      {
+        "label_official": "2",
+        "text": "1 年前に発生が確認された新興感染症が世界的に流行している。"
+      },
+      {
+        "label_official": "3",
+        "text": "特定の都道府県の地域内で、ある感染症が常在的にみられている。"
+      },
+      {
+        "label_official": "4",
+        "text": "高齢者施設で感染性胃腸炎の患者が発生し、1 週間で合計10 人が発症した。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "感染症のアウトブレイクに該当するのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am11-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "午前、第11問。感染症の集団発生。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am11-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "感染症のアウトブレイクに該当するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am11-03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。全都道府県で季節性インフルエンザが流行している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am11-04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1年前に発生が確認された新興感染症が世界的に流行している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am11-05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。特定の都道府県の地域内で、ある感染症が常在的にみられている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am11-06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高齢者施設で感染性胃腸炎の患者が発生し、1週間で合計10人が発症した。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am11-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "感染症のアウトブレイクに該当するのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am11-08",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。高齢者施設で感染性胃腸炎の患者が発生し、1週間で合計10人が発症した。です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am11-09",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "アウトブレイクは、限られた地域や集団で、通常より多い感染症の発生が短期間に起こることである。高齢者施設で1週間に10人が発症した感染性胃腸炎の集団発生が該当する。全国的な流行はエピデミック、世界的な流行はパンデミック、常在はエンデミックである。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am11-10",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "感染の広がりを、時間、地域、集団の範囲から捉えましょう。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "全都道府県で季節性インフルエンザが流行している。",
+      "error_span": "全都道府県で季節性インフルエンザが流行している。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am11-09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1 年前に発生が確認された新興感染症が世界的に流行している。",
+      "error_span": "1 年前に発生が確認された新興感染症が世界的に流行している。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am11-09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "特定の都道府県の地域内で、ある感染症が常在的にみられている。",
+      "error_span": "特定の都道府県の地域内で、ある感染症が常在的にみられている。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "am11-09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "高齢者施設で感染性胃腸炎の患者が発生し、1 週間で合計10 人が発症した。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am11-09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/latest-two-completion-20261011.json#hokenshi-2025-annual-am-q11/explanation",
+      "reference_urls": []
+    }
+  ]
+}

@@ -1,0 +1,295 @@
+{
+  "question_id": "hokenshi-2025-annual-am-q32",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03a_01.pdf#page=20",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-03seitou.pdf",
+    "attribution": "出典：厚生労働省「第112回保健師国家試験」午前 問32（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/hokenshi/112-am-completion.json"
+  },
+  "original": {
+    "prompt": "薬剤Aが薬剤Bと比較して高頻度に肝機能障害を起こすかどうか、データベースを用いて評価した。\n統計的仮説検定およびその解釈として正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "p値は肝機能障害発症確率のことである。"
+      },
+      {
+        "label_official": "2",
+        "text": "有意水準は統計的仮説検定を実施した後で決める。"
+      },
+      {
+        "label_official": "3",
+        "text": "対立仮説は「薬剤Aと薬剤Bの肝機能障害発症頻度に差はない」である。"
+      },
+      {
+        "label_official": "4",
+        "text": "有意水準より大きなp値が得られた場合、薬剤Aと薬剤Bの肝機能障害発症頻度が同程度であると示されたことにはならない。"
+      },
+      {
+        "label_official": "5",
+        "text": "有意水準より小さなp値が得られた場合、分析に用いた人数によらず薬剤Aは薬剤Bと比較して高頻度に肝機能障害を引き起こすと判断する。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "統計的仮説検定およびその解釈として正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am32-01",
+      "role": "title",
+      "source_ref": "question_id",
+      "say": "午前、第32問。仮説検定の解釈。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am32-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬剤エーが薬剤ビーと比較して高頻度に肝機能障害を起こすかどうか、データベースを用いて評価した。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am32-03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "統計的仮説検定およびその解釈として正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am32-04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ピー値は肝機能障害発症確率のことである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am32-05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。有意水準は統計的仮説検定を実施した後で決める。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am32-06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。対立仮説は「薬剤エーと薬剤ビーの肝機能障害発症頻度に差はない」である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am32-07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。有意水準より大きなピー値が得られた場合、薬剤エーと薬剤ビーの肝機能障害発症頻度が同程度であると示されたことにはならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am32-08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。有意水準より小さなピー値が得られた場合、分析に用いた人数によらず薬剤エーは薬剤ビーと比較して高頻度に肝機能障害を引き起こすと判断する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "am32-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "統計的仮説検定およびその解釈として正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am32-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。有意水準より大きなピー値が得られた場合、薬剤エーと薬剤ビーの肝機能障害発症頻度が同程度であると示されたことにはならない。です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am32-11",
+      "role": "reason",
+      "source_ref": "explanation",
+      "say": "ピー値が有意水準を超えた場合は、帰無仮説を棄却するだけの証拠が得られなかったと判断します。発症頻度の同等性を示すには、許容できる差を事前に決め、同等性を検証するための解析を行います。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am32-12",
+      "role": "reason",
+      "source_ref": "choiceExplanations[1]",
+      "say": "1番は、ピー値は、帰無仮説と解析モデルを仮定したとき、観測された結果と同程度以上に極端な結果が得られる確率です。個人の発症確率ではありません。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am32-13",
+      "role": "reason",
+      "source_ref": "choiceExplanations[2]",
+      "say": "2番は、有意水準は、結果を見る前に決めます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am32-14",
+      "role": "reason",
+      "source_ref": "choiceExplanations[3]",
+      "say": "3番は、差がないという内容は、通常の二群比較では帰無仮説の側です。薬剤エーの方が高頻度かを問う対立仮説とは異なります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am32-15",
+      "role": "reason",
+      "source_ref": "choiceExplanations[5]",
+      "say": "5番は、小さなピー値だけでは因果関係や臨床的な重要性は決まりません。人数、効果の方向と大きさ、交絡なども確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "am32-16",
+      "role": "summary",
+      "source_ref": "explanations",
+      "say": "差が示されなかったことと、同等性が示されたことを区別します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "p値は肝機能障害発症確率のことである。",
+      "error_span": "p値は肝機能障害発症確率のことである。",
+      "reason_mode": "detailed",
+      "covered_by": "am32-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "有意水準は統計的仮説検定を実施した後で決める。",
+      "error_span": "有意水準は統計的仮説検定を実施した後で決める。",
+      "reason_mode": "detailed",
+      "covered_by": "am32-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "対立仮説は「薬剤Aと薬剤Bの肝機能障害発症頻度に差はない」である。",
+      "error_span": "対立仮説は「薬剤Aと薬剤Bの肝機能障害発症頻度に差はない」である。",
+      "reason_mode": "detailed",
+      "covered_by": "am32-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "有意水準より大きなp値が得られた場合、薬剤Aと薬剤Bの肝機能障害発症頻度が同程度であると示されたことにはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "am32-11"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "有意水準より小さなp値が得られた場合、分析に用いた人数によらず薬剤Aは薬剤Bと比較して高頻度に肝機能障害を引き起こすと判断する。",
+      "error_span": "有意水準より小さなp値が得られた場合、分析に用いた人数によらず薬剤Aは薬剤Bと比較して高頻度に肝機能障害を引き起こすと判断する。",
+      "reason_mode": "detailed",
+      "covered_by": "am32-15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "p値",
+      "meaning": "原文中の略語・単位・記号",
+      "reading": "ピー値"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正解理由および各選択肢の説明。原データの解説を基に、発話量を調整。",
+      "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/hokenshi/112-am-completion.json#hokenshi-2025-annual-am-q32/explanation",
+      "reference_urls": [
+        "https://www.itl.nist.gov/div898/handbook/prc/section1/prc131.htm",
+        "https://www.itl.nist.gov/div898/handbook/prc/section1/prc13.htm",
+        "https://www.cdc.gov/field-epi-manual/php/chapters/analyze-interpret-data.html"
+      ]
+    }
+  ]
+}
