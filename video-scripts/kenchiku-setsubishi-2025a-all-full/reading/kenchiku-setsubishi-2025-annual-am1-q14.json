@@ -1,0 +1,250 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am1-q14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=7",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "事務所ビルの居室における「空気環境に関する項目」と「その測定値」との組合せとして、建築物環境衛生管理基準を満たしていないものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "温度            18.0 °C"
+      },
+      {
+        "label_official": "2",
+        "text": "相対湿度          63.0 %"
+      },
+      {
+        "label_official": "3",
+        "text": "一酸化炭素濃度       8ppm"
+      },
+      {
+        "label_official": "4",
+        "text": "二酸化炭素濃度       900 ppm"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築物環境衛生管理基準を満たしていない測定値を1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q14.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。室内空気の基準。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q14.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事務所ビルの居室における「空気環境に関する項目」と「その測定値」との組合せとして、建築物環境衛生管理基準を満たしていないものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am1.q14.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。温度18.0摂氏度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q14.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。相対湿度63.0パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q14.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。一酸化炭素濃度8ピーピーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q14.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。二酸化炭素濃度900ピーピーエム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q14.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物環境衛生管理基準を満たしていない測定値を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q14.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。一酸化炭素濃度8ピーピーエム。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q14.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「一酸化炭素濃度8ピーピーエム」という内容でした。一酸化炭素の基準は6ピーピーエム以下であり、8ピーピーエムは2ピーピーエム超過する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q14.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「温度18.0摂氏度」という内容でした。建築物環境衛生管理基準の温度範囲は18から28摂氏度で、18.0摂氏度は下限を満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q14.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「相対湿度63.0パーセント」という内容でした。相対湿度の基準は40から70パーセントで、63パーセントは範囲内。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q14.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「二酸化炭素濃度900ピーピーエム」という内容でした。二酸化炭素の基準は1000ピーピーエム以下で、900ピーピーエムは範囲内。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q14.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "室内の一酸化炭素は、6ピーピーエム以下かを確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "温度            18.0 °C",
+      "error_span": null,
+      "covered_by": "am1.q14.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "相対湿度          63.0 %",
+      "error_span": null,
+      "covered_by": "am1.q14.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "一酸化炭素濃度       8ppm",
+      "error_span": null,
+      "covered_by": "am1.q14.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "二酸化炭素濃度       900 ppm",
+      "error_span": null,
+      "covered_by": "am1.q14.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "物理量の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "ppm",
+      "meaning": "物理量の単位",
+      "reading": "ピーピーエム"
+    },
+    {
+      "literal": "~",
+      "meaning": "原文の読み",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am1.q14.c09",
+        "am1.q14.c13"
+      ],
+      "kind": "table",
+      "title": "室内空気の基準",
+      "rows": [
+        [
+          "一酸化炭素の基準",
+          "6 ppm以下"
+        ]
+      ]
+    }
+  ]
+}

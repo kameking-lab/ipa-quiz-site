@@ -1,0 +1,246 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q42",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "三相かご形誘導電動機の速度特性曲線において、すべりと出力の関係を示す図として、最も適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "すべり1で正の出力から、すべり0で出力0へ単調に減少する曲線"
+      },
+      {
+        "label_official": "2",
+        "text": "すべり1で正の出力、途中で最大、すべり0で出力0の曲線"
+      },
+      {
+        "label_official": "3",
+        "text": "すべり1で出力0、途中で最大、すべり0で出力0の曲線"
+      },
+      {
+        "label_official": "4",
+        "text": "すべり1で出力0から、すべり0で正の出力へ単調に増加する曲線"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "誘導電動機の速度特性について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q42.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。誘導電動機の速度特性。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q42.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q42.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "4つの図すべてで縦軸は出力、横軸はすべりです。すべりの値は、左端が1、右端が0です。各曲線が出力0を通る位置と途中で山があるかを、選択肢ごとに読みます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q42.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "三相かご形誘導電動機の速度特性曲線において、すべりと出力の関係を示す図として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q42.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。すべり1で正の出力から、すべり0で出力0へ単調に減少する曲線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q42.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。すべり1で正の出力、途中で最大、すべり0で出力0の曲線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q42.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。すべり1で出力0、途中で最大、すべり0で出力0の曲線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q42.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。すべり1で出力0から、すべり0で正の出力へ単調に増加する曲線。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q42.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誘導電動機の速度特性について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q42.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。すべり1で出力0、途中で最大、すべり0で出力0の曲線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q42.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「すべり1で出力0、途中で最大、すべり0で出力0の曲線」という内容でした。すべりは、モーターの回転と、内部で回る磁界との速度差の割合です。すべりが1のとき、モーターは停止中で、トルクがあっても回転がないので出力は0です。すべりが0のときは磁界と同じ速さで、回転を生むトルクが0になり、出力も0です。その間に最大の出力があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q42.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「すべり1で正の出力から、すべり0で出力0へ単調に減少する曲線」という内容でした。図1はすべり0で出力0だが、すべり1で有限の出力を示す。停止時すべり1では機械出力は0になるため不適当。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q42.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「すべり1で正の出力、途中で最大、すべり0で出力0の曲線」という内容でした。図2はすべり0で出力0だが、すべり1で有限の出力を示す。停止時の機械出力を表していない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q42.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「すべり1で出力0から、すべり0で正の出力へ単調に増加する曲線」という内容でした。図4はすべり1で0になるが、すべり0で有限の出力を示す。同期速度ではトルクが0となり出力も0。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q42.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "停止と同期速度の両端で出力が0になり、その途中で最大になります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "すべり1で正の出力から、すべり0で出力0へ単調に減少する曲線",
+      "error_span": null,
+      "covered_by": "pm.q42.c12",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "すべり1で正の出力、途中で最大、すべり0で出力0の曲線",
+      "error_span": null,
+      "covered_by": "pm.q42.c13",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "すべり1で出力0、途中で最大、すべり0で出力0の曲線",
+      "error_span": null,
+      "covered_by": "pm.q42.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "すべり1で出力0から、すべり0で正の出力へ単調に増加する曲線",
+      "error_span": null,
+      "covered_by": "pm.q42.c14",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "4つの図すべてで縦軸は出力、横軸はすべりです。すべりの値は、左端が1、右端が0です。各曲線が出力0を通る位置と途中で山があるかを、選択肢ごとに読みます。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q42-a.png",
+    "/questions/kenchiku-setsubishi/2025-pm-q42-b.png",
+    "/questions/kenchiku-setsubishi/2025-pm-q42-c.png",
+    "/questions/kenchiku-setsubishi/2025-pm-q42-d.png"
+  ]
+}

@@ -1,0 +1,337 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=5",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "床面積125 m²、天井の高さ2.5 mの居室を換気する場合において、イ～トの条件によって計算した必要換気回数として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．在室人員：5人",
+      "ロ．二酸化炭素の発生量：0.030 m³/(h・人)",
+      "ハ．取入れ外気の二酸化炭素の濃度：400 ppm",
+      "ニ．定常状態における居室内の二酸化炭素の濃度：1,000 ppm",
+      "ホ．人体以外からの二酸化炭素の発生は、ないものとする。",
+      "ヘ．ダクト系及び室内からの空気の漏れは、ないものとする。",
+      "ト．換気設備は、定常的に運転されているものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.30 回/h"
+      },
+      {
+        "label_official": "2",
+        "text": "0.50 回/h"
+      },
+      {
+        "label_official": "3",
+        "text": "0.80 回/h"
+      },
+      {
+        "label_official": "4",
+        "text": "1.25 回/h"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "二酸化炭素と換気について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q10.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。二酸化炭素と換気。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q10.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "床面積125平方メートル、天井の高さ2.5メートルの居室を換気する場合において、いからとの条件によって計算した必要換気回数として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。在室人員。5人。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。二酸化炭素の発生量。0.030立方メートル毎時、1人当たり。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。取入れ外気の二酸化炭素の濃度。400ピーピーエム。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。定常状態における居室内の二酸化炭素の濃度。1000ピーピーエム。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。人体以外からの二酸化炭素の発生は、ないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "へ。ダクト系及び室内からの空気の漏れは、ないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "と。換気設備は、定常的に運転されているものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q10.c11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.30回毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q10.c12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.50回毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q10.c13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.80回毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q10.c14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.25回毎時。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q10.c15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "二酸化炭素と換気について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q10.c16",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。0.80回毎時。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q10.c17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「0.80回毎時」という内容でした。5人が1人毎時0.030立方メートルの二酸化炭素を出すので、毎時の発生量は0.150立方メートルです。室内と外気の濃度差は、1000から400を引いて600ピーピーエム、割合にして0.0006です。発生量をこの割合で割ると外気量は毎時250立方メートルです。床面積125平方メートルに高さ2.5メートルを掛けた室容積312.5立方メートルで割り、換気回数は毎時0.80回です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q10.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "濃度差と発生量から換気量を求めて、部屋の体積で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.30 回/h",
+      "error_span": null,
+      "covered_by": "pm.q10.c17",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.50 回/h",
+      "error_span": null,
+      "covered_by": "pm.q10.c17",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "0.80 回/h",
+      "error_span": null,
+      "covered_by": "pm.q10.c17",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.25 回/h",
+      "error_span": null,
+      "covered_by": "pm.q10.c17",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "イ~ト",
+      "meaning": "項目のラベル",
+      "reading": "いからと"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "m3/(h・人)",
+      "meaning": "原文の読み",
+      "reading": "立方メートル毎時、1人当たり"
+    },
+    {
+      "literal": "ppm",
+      "meaning": "物理量の単位",
+      "reading": "ピーピーエム"
+    },
+    {
+      "literal": "回/h",
+      "meaning": "原文の読み",
+      "reading": "回毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q10.c17",
+      "kind": "calc",
+      "title": "二酸化炭素と換気",
+      "rows": [
+        [
+          "発生量",
+          "5×0.030＝0.150 m³/h"
+        ],
+        [
+          "濃度差",
+          "1000−400＝600 ppm"
+        ],
+        [
+          "換気量",
+          "0.150÷0.0006＝250 m³/h"
+        ],
+        [
+          "換気回数",
+          "250÷(125×2.5)＝0.80回/h"
+        ]
+      ],
+      "pinned_numbers": [
+        "5人",
+        "600 ppm",
+        "250 m³/h",
+        "0.80回/h"
+      ],
+      "progressive": true
+    }
+  ]
+}

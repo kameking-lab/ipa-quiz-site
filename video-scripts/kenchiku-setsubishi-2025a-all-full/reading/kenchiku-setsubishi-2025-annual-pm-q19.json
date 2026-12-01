@@ -1,0 +1,254 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q19",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "軸動力が15 kW、吐出し量が1,000 L/minで定常運転されている給水ポンプにおいて、回転数制御によりポンプの回転数を50％に変化させた場合の「軸動力」及び「吐出し量」の組合せとして、最も適当なものは、次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "軸動力1.9 kW、吐出し量250 L/min"
+      },
+      {
+        "label_official": "2",
+        "text": "軸動力1.9 kW、吐出し量500 L/min"
+      },
+      {
+        "label_official": "3",
+        "text": "軸動力3.8 kW、吐出し量250 L/min"
+      },
+      {
+        "label_official": "4",
+        "text": "軸動力3.8 kW、吐出し量500 L/min"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "給水ポンプの回転数について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q19.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問19。給水ポンプの回転数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q19.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q19.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "選択肢の表は、軸動力をキロワット、吐出し量をリットル毎分で示します。1番は1.9と250、2番は1.9と500、3番は3.8と250、4番は3.8と500です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q19.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "軸動力が15キロワット、吐出し量が1000リットル毎分で定常運転されている給水ポンプにおいて、回転数制御によりポンプの回転数を50パーセントに変化させた場合の「軸動力」及び「吐出し量」の組合せとして、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q19.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。軸動力1.9キロワット、吐出し量250リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q19.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。軸動力1.9キロワット、吐出し量500リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q19.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。軸動力3.8キロワット、吐出し量250リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q19.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。軸動力3.8キロワット、吐出し量500リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q19.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "給水ポンプの回転数について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q19.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。軸動力1.9キロワット、吐出し量500リットル毎分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q19.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「軸動力1.9キロワット、吐出し量500リットル毎分」という内容でした。回転数の50パーセントは、元の0.5倍です。同じポンプの吐出し量は回転数に比例するので1000の0.5倍、毎分500リットルです。軸動力は回転数の3乗に比例します。15に0.5を3回掛けると1.875キロワットで、約1.9キロワットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q19.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じポンプでは、吐出し量に回転数の倍率をそのまま使い、軸動力にはその3乗を使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "軸動力1.9 kW、吐出し量250 L/min",
+      "error_span": null,
+      "covered_by": "pm.q19.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "軸動力1.9 kW、吐出し量500 L/min",
+      "error_span": null,
+      "covered_by": "pm.q19.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "軸動力3.8 kW、吐出し量250 L/min",
+      "error_span": null,
+      "covered_by": "pm.q19.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "軸動力3.8 kW、吐出し量500 L/min",
+      "error_span": null,
+      "covered_by": "pm.q19.c11",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L/min",
+      "meaning": "原文の読み",
+      "reading": "リットル毎分"
+    },
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "選択肢の表は、軸動力をキロワット、吐出し量をリットル毎分で示します。1番は1.9と250、2番は1.9と500、3番は3.8と250、4番は3.8と500です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q19.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q19.c11",
+      "kind": "calc",
+      "title": "給水ポンプの回転数",
+      "rows": [
+        [
+          "回転数の倍率",
+          "50%＝0.5"
+        ],
+        [
+          "吐出し量",
+          "1000×0.5＝500 L/min"
+        ],
+        [
+          "軸動力",
+          "15×0.5³≒1.9 kW"
+        ]
+      ],
+      "pinned_numbers": [
+        "50 %",
+        "15 kW",
+        "500 L/min",
+        "1.9 kW"
+      ],
+      "progressive": true
+    }
+  ]
+}

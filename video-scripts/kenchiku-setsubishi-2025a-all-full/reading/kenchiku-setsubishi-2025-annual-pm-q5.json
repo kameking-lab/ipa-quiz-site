@@ -1,0 +1,373 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "図のような空調設備が定常的に暖房運転されている場合、イ～トの条件によって計算した全熱交換器を経た外気の顕熱負荷の値として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．外気取入れ量：6,000 m³/h",
+      "ロ．室内温度：24 ℃",
+      "ハ．外気温度：4 ℃",
+      "ニ．空気の比熱：1.0 kJ/(kg・K)",
+      "ホ．空気の密度：1.2 kg/m³",
+      "ヘ．全熱交換器の熱交換効率（顕熱）：65％",
+      "ト．ダクト系からの熱取得・熱損失及び空気の漏れは、ないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "12 kW"
+      },
+      {
+        "label_official": "2",
+        "text": "14 kW"
+      },
+      {
+        "label_official": "3",
+        "text": "17 kW"
+      },
+      {
+        "label_official": "4",
+        "text": "26 kW"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "全熱交換器の暖房負荷について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q5.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。全熱交換器の暖房負荷。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q5.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q5.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "外気は左から全熱交換器と空調機を続けて通り、室内に入ります。室内から出る空気は送風機で左へ流れ、先ほどと同じ全熱交換器を通って屋外へ出ます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q5.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した空調設備が定常的に暖房運転されている場合、いからとの条件によって計算した全熱交換器を経た外気の顕熱負荷の値として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q5.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。外気取入れ量。6000立方メートル毎時。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。室内温度。24摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。外気温度。4摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。空気の比熱。1.0キロジュール毎キログラム毎ケルビン。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。空気の密度。1.2キログラム毎立方メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "へ。全熱交換器の熱交換効率、顕熱。65パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c12",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "と。ダクト系からの熱取得、熱損失及び空気の漏れは、ないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q5.c13",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。12キロワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q5.c14",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。14キロワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q5.c15",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。17キロワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q5.c16",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。26キロワット。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q5.c17",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全熱交換器の暖房負荷について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q5.c18",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。14キロワット。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q5.c19",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「14キロワット」という内容でした。外気4度と室内24度の差は20度です。熱交換器でこの差の65パーセントを取り戻します。20に0.35を掛けると、空調機で温める温度差は7度です。外気量は毎時6000立方メートルで、密度1.2を掛けて3600秒で割ると、毎秒2キログラムです。毎秒2キログラムに比熱1.0と7度を掛けると14キロワットです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q5.c20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "全熱交換器を通って残った温度差だけを、空調機が温めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "12 kW",
+      "error_span": null,
+      "covered_by": "pm.q5.c19",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "14 kW",
+      "error_span": null,
+      "covered_by": "pm.q5.c19",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "17 kW",
+      "error_span": null,
+      "covered_by": "pm.q5.c19",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "26 kW",
+      "error_span": null,
+      "covered_by": "pm.q5.c19",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ~ト",
+      "meaning": "項目のラベル",
+      "reading": "いからと"
+    },
+    {
+      "literal": "m3/h",
+      "meaning": "原文の読み",
+      "reading": "立方メートル毎時"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "°C",
+      "meaning": "物理量の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "kJ/(kg・K)",
+      "meaning": "物理量の単位",
+      "reading": "キロジュール毎キログラム毎ケルビン"
+    },
+    {
+      "literal": "kg/m3",
+      "meaning": "物理量の単位",
+      "reading": "キログラム毎立方メートル"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "外気は左から全熱交換器と空調機を続けて通り、室内に入ります。室内から出る空気は送風機で左へ流れ、先ほどと同じ全熱交換器を通って屋外へ出ます。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q5.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q5.c19",
+      "kind": "calc",
+      "title": "全熱交換器の暖房負荷",
+      "rows": [
+        [
+          "残る温度差",
+          "(24−4)×(1−0.65)＝7 ℃"
+        ],
+        [
+          "空気の質量流量",
+          "6000×1.2÷3600＝2 kg/s"
+        ],
+        [
+          "顕熱負荷",
+          "2×1.0×7＝14 kW"
+        ]
+      ],
+      "pinned_numbers": [
+        "6000 m³/h",
+        "65 %",
+        "7 ℃",
+        "14 kW"
+      ],
+      "progressive": true
+    }
+  ]
+}

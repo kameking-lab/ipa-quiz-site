@@ -1,0 +1,229 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=8",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "給排水衛生設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "厨房のない事務所ビルにおいて、節水器具の使用を前提とした設計用給水量は、在勤者1人１日当たり80 Lとした。"
+      },
+      {
+        "label_official": "2",
+        "text": "超高層集合住宅の給水系統において、給水圧力の上限は350 kPa程度に抑えるようにゾーニングを行った。"
+      },
+      {
+        "label_official": "3",
+        "text": "排水立て管を鉛直に対して60 度のオフセットとしたので、オフセットの上部と下部とをそれぞれ単独の排水立て管として扱い、それぞれの立て管に通気管を設けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "排水槽の有効容量は、排水槽へ流入する排水の時間平均流量の2倍とした。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "事務所の設計用給水量について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q17.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。事務所の設計用給水量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q17.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "給排水衛生設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q17.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。厨房のない事務所ビルにおいて、節水器具の使用を前提とした設計用給水量は、在勤者1人1日当たり80リットルとした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q17.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。超高層集合住宅の給水系統において、給水圧力の上限は350キロパスカル程度に抑えるようにゾーニングを行った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q17.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。排水立て管を鉛直に対して60度のオフセットとしたので、オフセットの上部と下部とをそれぞれ単独の排水立て管として扱い、それぞれの立て管に通気管を設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q17.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。排水槽の有効容量は、排水槽へ流入する排水の時間平均流量の2倍とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q17.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "事務所の設計用給水量について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q17.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。厨房のない事務所ビルにおいて、節水器具の使用を前提とした設計用給水量は、在勤者1人1日当たり80リットルとした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q17.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「厨房のない事務所ビルにおいて、節水器具の使用を前提とした設計用給水量は、在勤者1人1日当たり80リットルとした」という内容でした。厨房なしの事務所で節水器具を前提にした設計用給水量を80リットル、1人1日当たりとするのは過大。節水条件を踏まえた小さい原単位で見積もる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q17.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「超高層集合住宅の給水系統において、給水圧力の上限は350キロパスカル程度に抑えるようにゾーニングを行った」という内容でした。高層住宅の給水をゾーニングし、各住戸の過大水圧を350キロパスカル程度以下に抑える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q17.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「排水立て管を鉛直に対して60度のオフセットとしたので、オフセットの上部と下部とをそれぞれ単独の排水立て管として扱い、それぞれの立て管に通気管を設けた」という内容でした。大きく傾斜したオフセットでは上下を別の立て管として扱い、各々に通気を設ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q17.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「排水槽の有効容量は、排水槽へ流入する排水の時間平均流量の2倍とした」という内容でした。排水槽は平均流入量を基準に有効容量を確保し、流入変動とポンプ運転に対応する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q17.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建物の給水量は、厨房の有無や節水器具の条件を踏まえて見積もります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "厨房のない事務所ビルにおいて、節水器具の使用を前提とした設計用給水量は、在勤者1人１日当たり80 Lとした。",
+      "error_span": null,
+      "covered_by": "pm.q17.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "超高層集合住宅の給水系統において、給水圧力の上限は350 kPa程度に抑えるようにゾーニングを行った。",
+      "error_span": null,
+      "covered_by": "pm.q17.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "排水立て管を鉛直に対して60 度のオフセットとしたので、オフセットの上部と下部とをそれぞれ単独の排水立て管として扱い、それぞれの立て管に通気管を設けた。",
+      "error_span": null,
+      "covered_by": "pm.q17.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "排水槽の有効容量は、排水槽へ流入する排水の時間平均流量の2倍とした。",
+      "error_span": null,
+      "covered_by": "pm.q17.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "物理量の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "kPa",
+      "meaning": "物理量の単位",
+      "reading": "キロパスカル"
+    },
+    {
+      "literal": "L/(人·日)",
+      "meaning": "原文の読み",
+      "reading": "リットル、1人1日当たり"
+    }
+  ]
+}

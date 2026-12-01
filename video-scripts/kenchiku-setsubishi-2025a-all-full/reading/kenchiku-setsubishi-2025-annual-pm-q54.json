@@ -1,0 +1,264 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q54",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=21",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "エスカレーターの計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "踏段と踏段との隙間は、5mm以下となるようにした。"
+      },
+      {
+        "label_official": "2",
+        "text": "勾配30 度のエスカレーターの踏段の定格速度は、30 m/minとした。"
+      },
+      {
+        "label_official": "3",
+        "text": "踏段レールは、往き側で踏段の自重を支え、返り側で乗客荷重と踏段の自重を支えるようにした。"
+      },
+      {
+        "label_official": "4",
+        "text": "エスカレーターの主要な支持部分等の強度計算において、踏段の積載荷重(単位N)は、踏段面の水平投影面積（単位m2）に、2,600 を乗じて得た数値とした。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エスカレーターの踏段について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q54.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問54。エスカレーターの踏段。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q54.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エスカレーターの計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q54.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。踏段と踏段との隙間は、5ミリメートル以下となるようにした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q54.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。勾配30度のエスカレーターの踏段の定格速度は、30メートル毎分とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q54.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。踏段レールは、往き側で踏段の自重を支え、返り側で乗客荷重と踏段の自重を支えるようにした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q54.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エスカレーターの主要な支持部分等の強度計算において、踏段の積載荷重、単位エヌ、は、踏段面の水平投影面積、単位平方メートル、に、2600を乗じて得た数値とした。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q54.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エスカレーターの踏段について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q54.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。踏段レールは、往き側で踏段の自重を支え、返り側で乗客荷重と踏段の自重を支えるようにした。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q54.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「踏段レールは、往き側で踏段の自重を支え、返り側で乗客荷重と踏段の自重を支えるようにした」という内容でした。往き側の踏段レールは乗客荷重と踏段自重を、返り側は踏段自重を支える。記述は往き、返りの荷重を逆にしている。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q54.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「踏段と踏段との隙間は、5ミリメートル以下となるようにした」という内容でした。踏段相互の隙間を5ミリメートル以下に抑えて挟まれ事故を防ぐ。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q54.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「勾配30度のエスカレーターの踏段の定格速度は、30メートル毎分とした」という内容でした。勾配30度のエスカレーターの踏段定格速度30メートル毎分は許容範囲にある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q54.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エスカレーターの主要な支持部分等の強度計算において、踏段の積載荷重、単位エヌ、は、踏段面の水平投影面積、単位平方メートル、に、2600を乗じて得た数値とした」という内容でした。踏段の積載荷重は水平投影面積に2600ニュートン毎平方メートルを掛けて求める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q54.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エスカレーターでは、人を乗せる側で踏段と乗客の両方の重さを支えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "踏段と踏段との隙間は、5mm以下となるようにした。",
+      "error_span": null,
+      "covered_by": "pm.q54.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "勾配30 度のエスカレーターの踏段の定格速度は、30 m/minとした。",
+      "error_span": null,
+      "covered_by": "pm.q54.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "踏段レールは、往き側で踏段の自重を支え、返り側で乗客荷重と踏段の自重を支えるようにした。",
+      "error_span": null,
+      "covered_by": "pm.q54.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エスカレーターの主要な支持部分等の強度計算において、踏段の積載荷重(単位N)は、踏段面の水平投影面積（単位m2）に、2,600 を乗じて得た数値とした。",
+      "error_span": null,
+      "covered_by": "pm.q54.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mm",
+      "meaning": "物理量の単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "m/min",
+      "meaning": "物理量の単位",
+      "reading": "メートル毎分"
+    },
+    {
+      "literal": "N",
+      "meaning": "物理量の単位",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    },
+    {
+      "literal": "N/m2",
+      "meaning": "物理量の単位",
+      "reading": "ニュートン毎平方メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q54.c09",
+        "pm.q54.c13"
+      ],
+      "kind": "table",
+      "title": "エスカレーターの踏段",
+      "rows": [
+        [
+          "往き側",
+          "踏段と乗客"
+        ],
+        [
+          "返り側",
+          "踏段"
+        ]
+      ]
+    }
+  ]
+}

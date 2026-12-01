@@ -1,0 +1,213 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am2-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2階建ての建築物の2階の床について行う過半の模様替は、「大規模の模様替」に該当する。"
+      },
+      {
+        "label_official": "2",
+        "text": "女性自立支援施設は、「特殊建築物」に該当する。"
+      },
+      {
+        "label_official": "3",
+        "text": "構造耐力上主要な部分を耐火構造とし、かつ、外壁の開口部で延焼のおそれのある部分に遮炎性能に関する技術的基準に適合する防火設備を有する建築物は、「耐火建築物」に該当する。"
+      },
+      {
+        "label_official": "4",
+        "text": "床が地盤面下にある階で、床面から地盤面までの高さがその階の天井の高さの1/2のものは、「地階」に該当する。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建築基準法上、耐火建築物の定義について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。耐火建築物の定義。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2階建ての建築物の2階の床について行う過半の模様替は、「大規模の模様替」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。女性自立支援施設は、「特殊建築物」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。構造耐力上主要な部分を耐火構造とし、かつ、外壁の開口部で延焼のおそれのある部分に遮炎性能に関する技術的基準に適合する防火設備を有する建築物は、「耐火建築物」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。床が地盤面下にある階で、床面から地盤面までの高さがその階の天井の高さの2分の1のものは、「地階」に該当する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、耐火建築物の定義について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。構造耐力上主要な部分を耐火構造とし、かつ、外壁の開口部で延焼のおそれのある部分に遮炎性能に関する技術的基準に適合する防火設備を有する建築物は、「耐火建築物」に該当する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q1.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「構造耐力上主要な部分を耐火構造とし、かつ、外壁の開口部で延焼のおそれのある部分に遮炎性能に関する技術的基準に適合する防火設備を有する建築物は、「耐火建築物」に該当する」という内容でした。2025年4月1日時点の耐火建築物の定義は「特定主要構造部」が耐火構造等であることなどを求める。「構造耐力上主要な部分」だけでは定義の対象を満たさない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「2階建ての建築物の2階の床について行う過半の模様替は、「大規模の模様替」に該当する」という内容でした。建築基準法2条5号の主要構造部には床が含まれる。2階の床の過半に行う模様替は大規模の模様替。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「女性自立支援施設は、「特殊建築物」に該当する」という内容でした。女性自立支援施設は法2条2号の特殊建築物に含まれる用途。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「床が地盤面下にある階で、床面から地盤面までの高さがその階の天井の高さの2分の1のものは、「地階」に該当する」という内容でした。地階は床面から地盤面までの高さが天井高の3分の1以上。設問では2分の1なので該当する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q1.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "耐火建築物の定義では、特定主要構造部に必要な耐火性能を確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2階建ての建築物の2階の床について行う過半の模様替は、「大規模の模様替」に該当する。",
+      "error_span": null,
+      "covered_by": "am2.q1.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "女性自立支援施設は、「特殊建築物」に該当する。",
+      "error_span": null,
+      "covered_by": "am2.q1.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "構造耐力上主要な部分を耐火構造とし、かつ、外壁の開口部で延焼のおそれのある部分に遮炎性能に関する技術的基準に適合する防火設備を有する建築物は、「耐火建築物」に該当する。",
+      "error_span": null,
+      "covered_by": "am2.q1.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "床が地盤面下にある階で、床面から地盤面までの高さがその階の天井の高さの1/2のものは、「地階」に該当する。",
+      "error_span": null,
+      "covered_by": "am2.q1.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": []
+}

@@ -1,0 +1,254 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am1-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "表に示す建築物の用途とBEIとの組合せとして、建築物エネルギー消費性能基準に照らして、最も不適当なものは、次のうちどれか。ただし、いずれの建築物の用途も床面積の合計が2,000 m²以上であるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "病院：BEI 0.85"
+      },
+      {
+        "label_official": "2",
+        "text": "事務所：BEI 0.85"
+      },
+      {
+        "label_official": "3",
+        "text": "小学校：BEI 0.8"
+      },
+      {
+        "label_official": "4",
+        "text": "工場：BEI 0.75"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築物エネルギー消費性能基準に照らし、用途とビーイーアイの組合せで最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am1.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。用途別の省エネ基準。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am1.q4.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "am1.q4.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表は建物の用途とビーイーアイの組合せです。1は病院、0.85。2は事務所、0.85。3は小学校、0.8。4は工場、0.75です。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "am1.q4.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "読み上げた建築物の用途とビーイーアイとの組合せとして、建築物エネルギー消費性能基準に照らして、最も不適当なものは、次のうちどれか。ただし、いずれの建築物の用途も床面積の合計が2000平方メートル以上であるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "am1.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。病院。ビーイーアイ0.85。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。事務所。ビーイーアイ0.85。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q4.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。小学校。ビーイーアイ0.8。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q4.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工場。ビーイーアイ0.75。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q4.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物エネルギー消費性能基準に照らし、用途とビーイーアイの組合せで最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am1.q4.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。事務所。ビーイーアイ0.85。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「事務所。ビーイーアイ0.85」という内容でした。ビーイーアイは、建物が使うエネルギーの計算値を基準となる量で割った値です。この条件の事務所では、0.80以下が基準です。0.85は0.05超えるので不適当です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am1.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「病院。ビーイーアイ0.85」という内容でした。病院の基準ビーイーアイは0.85であり、表の0.85は上限に達する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am1.q4.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「小学校。ビーイーアイ0.8」という内容でした。小学校の基準ビーイーアイは0.80で、表の0.80は適合する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am1.q4.c14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「工場。ビーイーアイ0.75」という内容でした。工場の基準ビーイーアイは0.75で、表の0.75は適合する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am1.q4.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建物の用途と床面積で適用される基準を確認し、建物の値を基準と比べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "病院：BEI 0.85",
+      "error_span": null,
+      "covered_by": "am1.q4.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "事務所：BEI 0.85",
+      "error_span": null,
+      "covered_by": "am1.q4.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "小学校：BEI 0.8",
+      "error_span": null,
+      "covered_by": "am1.q4.c13",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工場：BEI 0.75",
+      "error_span": null,
+      "covered_by": "am1.q4.c14",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "BEI",
+      "meaning": "物理量の単位",
+      "reading": "ビーイーアイ"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表は建物の用途とビーイーアイの組合せです。1は病院、0.85。2は事務所、0.85。3は小学校、0.8。4は工場、0.75です。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-am1-q4.png"
+  ]
+}

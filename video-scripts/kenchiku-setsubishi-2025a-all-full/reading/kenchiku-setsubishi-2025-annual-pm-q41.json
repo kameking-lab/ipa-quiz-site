@@ -1,0 +1,321 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q41",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "事務室において、照明率を求めるに当たって、表をもとに、イ～ホの条件によって算出した室指数として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．室の間口：10 m",
+      "ロ．室の奥行：15 m",
+      "ハ．室の天井の高さ：3.8 m",
+      "ニ．作業面の高さ：0.8 m",
+      "ホ．照明器具の下がり：0.5 m"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1.25"
+      },
+      {
+        "label_official": "2",
+        "text": "1.50"
+      },
+      {
+        "label_official": "3",
+        "text": "2.00"
+      },
+      {
+        "label_official": "4",
+        "text": "2.50"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "事務室の室指数について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q41.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問41。事務室の室指数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q41.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q41.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表は、計算値1.12以上1.38未満を室指数1.25、1.38以上1.75未満を1.50、1.75以上2.25未満を2.00、2.25以上2.75未満を2.50とします。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q41.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事務室において、照明率を求めるに当たって、表をもとに、いからほの条件によって算出した室指数として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q41.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q41.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。室の間口。10メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q41.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。室の奥行。15メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q41.c08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。室の天井の高さ。3.8メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q41.c09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。作業面の高さ。0.8メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q41.c10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。照明器具の下がり。0.5メートル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q41.c11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1.25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q41.c12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q41.c13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2.00。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q41.c14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2.50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q41.c15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "事務室の室指数について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q41.c16",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。2.50。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q41.c17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「2.50」という内容でした。照明器具は天井より0.5メートル下で、作業面は床から0.8メートル上です。3.8から0.5と0.8を引き、照明器具は作業面より2.5メートル上です。間口と奥行の積は150、その和は25です。150を2.5掛ける25で割ると2.4になり、表では2.50の区分に入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q41.c18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "照明器具の高さは作業面を基準に測り、面積を高さと間口・奥行の和の積で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1.25",
+      "error_span": null,
+      "covered_by": "pm.q41.c17",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.50",
+      "error_span": null,
+      "covered_by": "pm.q41.c17",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2.00",
+      "error_span": null,
+      "covered_by": "pm.q41.c17",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "2.50",
+      "error_span": null,
+      "covered_by": "pm.q41.c17",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ~ホ",
+      "meaning": "項目のラベル",
+      "reading": "いからほ"
+    },
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表は、計算値1.12以上1.38未満を室指数1.25、1.38以上1.75未満を1.50、1.75以上2.25未満を2.00、2.25以上2.75未満を2.50とします。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q41.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q41.c17",
+      "kind": "calc",
+      "title": "事務室の室指数",
+      "rows": [
+        [
+          "作業面からの高さ",
+          "3.8−0.8−0.5＝2.5 m"
+        ],
+        [
+          "室指数の計算値",
+          "(10×15)÷(2.5×(10＋15))＝2.4"
+        ],
+        [
+          "表の区分",
+          "2.25以上2.75未満 → 2.50"
+        ]
+      ],
+      "pinned_numbers": [
+        "10 m",
+        "15 m",
+        "2.5 m",
+        "2.50"
+      ],
+      "progressive": true
+    }
+  ]
+}

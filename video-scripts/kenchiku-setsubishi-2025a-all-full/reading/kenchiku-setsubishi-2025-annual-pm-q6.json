@@ -1,0 +1,229 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "冷暖房負荷に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "間欠空調による蓄熱負荷は、冷房負荷計算においては、一般に、考慮しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "南向き鉛直面において、正午頃の設計用日射量は、夏期より秋期のほうが大きくなる。"
+      },
+      {
+        "label_official": "3",
+        "text": "すきま風熱負荷の計算に用いる換気回数法は、室容積がすきま風量に影響する計算法である。"
+      },
+      {
+        "label_official": "4",
+        "text": "人体から発生する顕熱量と潜熱量の和は、作業状態が同じであれば、室内乾球温度が低くなると、小さくなる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "人体の顕熱と潜熱について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q6.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。人体の顕熱と潜熱。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q6.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "冷暖房負荷に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q6.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。間欠空調による蓄熱負荷は、冷房負荷計算においては、一般に、考慮しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q6.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。南向き鉛直面において、正午頃の設計用日射量は、夏期より秋期のほうが大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q6.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。すきま風熱負荷の計算に用いる換気回数法は、室容積がすきま風量に影響する計算法である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q6.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。人体から発生する顕熱量と潜熱量の和は、作業状態が同じであれば、室内乾球温度が低くなると、小さくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q6.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人体の顕熱と潜熱について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q6.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。人体から発生する顕熱量と潜熱量の和は、作業状態が同じであれば、室内乾球温度が低くなると、小さくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q6.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「人体から発生する顕熱量と潜熱量の和は、作業状態が同じであれば、室内乾球温度が低くなると、小さくなる」という内容でした。作業状態が同じなら人体の全発熱量は大きくは変わらない。乾球温度低下では顕熱が増え潜熱が減るので、和が小さくなるとはいえない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q6.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「間欠空調による蓄熱負荷は、冷房負荷計算においては、一般に、考慮しない」という内容でした。間欠運転による躯体の蓄熱負荷は、一般に暖房負荷側で考慮する。冷房負荷では通常含めない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q6.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「南向き鉛直面において、正午頃の設計用日射量は、夏期より秋期のほうが大きくなる」という内容でした。南面の正午付近は秋に太陽高度が下がり、鉛直面への日射量が夏より大きくなり得る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q6.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「すきま風熱負荷の計算に用いる換気回数法は、室容積がすきま風量に影響する計算法である」という内容でした。換気回数法では室容積に換気回数を乗じてすきま風量を求める。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q6.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "体が出す熱のうち、空気を温める分と、水分の蒸発が運ぶ分を分けて考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "間欠空調による蓄熱負荷は、冷房負荷計算においては、一般に、考慮しない。",
+      "error_span": null,
+      "covered_by": "pm.q6.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "南向き鉛直面において、正午頃の設計用日射量は、夏期より秋期のほうが大きくなる。",
+      "error_span": null,
+      "covered_by": "pm.q6.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "すきま風熱負荷の計算に用いる換気回数法は、室容積がすきま風量に影響する計算法である。",
+      "error_span": null,
+      "covered_by": "pm.q6.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "人体から発生する顕熱量と潜熱量の和は、作業状態が同じであれば、室内乾球温度が低くなると、小さくなる。",
+      "error_span": null,
+      "covered_by": "pm.q6.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q6.c09",
+        "pm.q6.c13"
+      ],
+      "kind": "table",
+      "title": "人体の顕熱と潜熱",
+      "rows": [
+        [
+          "温度低下",
+          "顕熱は増え、潜熱は減る"
+        ]
+      ]
+    }
+  ]
+}

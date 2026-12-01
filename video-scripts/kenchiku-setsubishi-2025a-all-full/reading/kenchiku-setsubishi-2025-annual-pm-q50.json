@@ -1,0 +1,254 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q50",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=20",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "低圧配線の金属管工事において、表1に示すとおり、異なる太さの絶縁電線を同一金属管内に収める場合、最低必要な金属管の太さ（呼び方）として、最も適当なものは、次のうちどれか。ただし、表1に示す絶縁電線を金属管内に収めるときの補正係数は表2、金属管の太さ（呼び方）に対する内断面積は表3に示すとおりとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "E25"
+      },
+      {
+        "label_official": "2",
+        "text": "E31"
+      },
+      {
+        "label_official": "3",
+        "text": "E39"
+      },
+      {
+        "label_official": "4",
+        "text": "E51"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "絶縁電線を収める金属管について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q50.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。絶縁電線を収める金属管。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q50.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q50.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "表1は太さ、絶縁被覆を含む断面積、電線の本数の順です。2.0ミリメートルで10平方ミリメートルが3本。8平方ミリメートルで28平方ミリメートルが3本。14平方ミリメートルで45平方ミリメートルが3本です。合計9本です。表2の補正係数は、その順に2.0、1.2、1.0です。表3の金属管の呼び方と内断面積は、イー25が415、イー31が660、イー39が978、イー51が1809平方ミリメートルです。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q50.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "低圧配線の金属管工事で、最初に読み上げた異なる太さの絶縁電線を同一金属管内に収める場合、最低必要な金属管の太さ、呼び方として、最も適当なものは、次のうちどれか。ただし、電線を金属管内に収めるときは、2番目に読み上げた補正係数と、3番目に読み上げた金属管の呼び方ごとの内断面積を用いるものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q50.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。イー25。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q50.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イー31。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q50.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。イー39。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q50.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イー51。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q50.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "絶縁電線を収める金属管について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q50.c10",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。イー39。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q50.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「イー39」という内容でした。最初に、電線1本の外側の断面積を補正します。3種類について10掛ける2.0、28掛ける1.2、45掛ける1.0を足します。それぞれ3本なので3倍し、合計295.8平方ミリメートルです。この値を管内面積の32パーセント以下にするので、必要な管の面積は295.8割る0.32で約924.4です。表の中でこの値以上の最小は、978平方ミリメートルのイー39です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q50.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "電線の断面積を補正して足し、管内の面積の32パーセント以下に収まる最小径を選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "E25",
+      "error_span": null,
+      "covered_by": "pm.q50.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "E31",
+      "error_span": null,
+      "covered_by": "pm.q50.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "E39",
+      "error_span": null,
+      "covered_by": "pm.q50.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "E51",
+      "error_span": null,
+      "covered_by": "pm.q50.c11",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "E2",
+      "meaning": "物理量の単位",
+      "reading": "イー2"
+    },
+    {
+      "literal": "E3",
+      "meaning": "物理量の単位",
+      "reading": "イー3"
+    },
+    {
+      "literal": "E5",
+      "meaning": "物理量の単位",
+      "reading": "イー5"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表1は太さ、絶縁被覆を含む断面積、電線の本数の順です。2.0ミリメートルで10平方ミリメートルが3本。8平方ミリメートルで28平方ミリメートルが3本。14平方ミリメートルで45平方ミリメートルが3本です。合計9本です。表2の補正係数は、その順に2.0、1.2、1.0です。表3の金属管の呼び方と内断面積は、イー25が415、イー31が660、イー39が978、イー51が1809平方ミリメートルです。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q50.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q50.c11",
+      "kind": "calc",
+      "title": "絶縁電線を収める金属管",
+      "rows": [
+        [
+          "補正後の総断面積",
+          "3×(10×2.0＋28×1.2＋45×1.0)＝295.8 mm²"
+        ],
+        [
+          "必要な管内断面積",
+          "295.8÷0.32≒924.4 mm²"
+        ],
+        [
+          "最小の呼び方",
+          "E39（978 mm²）"
+        ]
+      ],
+      "pinned_numbers": [
+        "9本",
+        "295.8 mm²",
+        "32 %",
+        "E39"
+      ],
+      "progressive": true
+    }
+  ]
+}

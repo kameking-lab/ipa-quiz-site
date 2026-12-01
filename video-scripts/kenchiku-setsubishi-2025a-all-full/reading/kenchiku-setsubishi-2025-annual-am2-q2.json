@@ -1,0 +1,224 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am2-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=12",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "面積、高さ又は階数の算定に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築物の容積率の算定の基礎となる延べ面積の算定において、建築物の地階でその天井が地盤面からの高さ１m以下にあるものの住宅の用途に供する部分の床面積を当該延べ面積に算入しないとする規定については、当該建築物の住宅の用途に供する部分（建築基準法第52 条第６項各号に掲げる建築物の部分を除く。）の床面積の合計の1/3 を限度として適用する。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物の容積率の算定の基礎となる延べ面積の算定において、貯水槽設置部分の床面積を当該延べ面積に算入しないとする規定については、同一敷地内にある建築物の各階の床面積の合計の和の1/100 を限度として適用する。"
+      },
+      {
+        "label_official": "3",
+        "text": "避雷設備の設置の規定に係る建築物の高さの算定において、「地盤面」は、建築物が周囲の地面と接する位置の高低差が３m以内の場合には、その接する位置の平均の高さにおける水平面をいう。"
+      },
+      {
+        "label_official": "4",
+        "text": "建築物の階数の算定において、機械室及び倉庫からなる屋上部分で、その水平投影面積の合計が当該建築物の建築面積の1/8 のものは、階数に算入しない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法上、屋上部分の階数について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。屋上部分の階数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "面積、高さ又は階数の算定に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q2.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築物の容積率の算定の基礎となる延べ面積の算定において、建築物の地階でその天井が地盤面からの高さ1メートル以下にあるものの住宅の用途に供する部分の床面積を当該延べ面積に算入しないとする規定については、当該建築物の住宅の用途に供する部分、建築基準法第52条第6項各号に掲げる建築物の部分を除く、の床面積の合計の3分の1を限度として適用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q2.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物の容積率の算定の基礎となる延べ面積の算定において、貯水槽設置部分の床面積を当該延べ面積に算入しないとする規定については、同一敷地内にある建築物の各階の床面積の合計の和の100分の1を限度として適用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q2.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。避雷設備の設置の規定に係る建築物の高さの算定において、「地盤面」は、建築物が周囲の地面と接する位置の高低差が3メートル以内の場合には、その接する位置の平均の高さにおける水平面をいう。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。建築物の階数の算定において、機械室及び倉庫からなる屋上部分で、その水平投影面積の合計が当該建築物の建築面積の8分の1のものは、階数に算入しない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q2.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、屋上部分の階数について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q2.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。建築物の階数の算定において、機械室及び倉庫からなる屋上部分で、その水平投影面積の合計が当該建築物の建築面積の8分の1のものは、階数に算入しない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q2.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「建築物の階数の算定において、機械室及び倉庫からなる屋上部分で、その水平投影面積の合計が当該建築物の建築面積の8分の1のものは、階数に算入しない」という内容でした。屋上の階数不算入は階段室、昇降機塔など所定の屋上部分に限る。倉庫を含む機械室、倉庫の屋上部分には8分の1の面積だけで当然に除外する規定は適用できない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q2.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「建築物の容積率の算定の基礎となる延べ面積の算定において、建築物の地階でその天井が地盤面からの高さ1メートル以下にあるものの住宅の用途に供する部分の床面積を当該延べ面積に算入しないとする規定については、当該建築物の住宅の用途に供する部分、建築基準法第52条第6項各号に掲げる建築物の部分を除く、の床面積の合計の3分の1を限度として適用する」という内容でした。住宅の地階の容積率不算入は、対象となる住宅用途部分の床面積合計の3分の1が限度。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q2.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築物の容積率の算定の基礎となる延べ面積の算定において、貯水槽設置部分の床面積を当該延べ面積に算入しないとする規定については、同一敷地内にある建築物の各階の床面積の合計の和の100分の1を限度として適用する」という内容でした。貯水槽設置部分は同一敷地の各階床面積合計の100分の1を限度に容積率算定から除く。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「避雷設備の設置の規定に係る建築物の高さの算定において、「地盤面」は、建築物が周囲の地面と接する位置の高低差が3メートル以内の場合には、その接する位置の平均の高さにおける水平面をいう」という内容でした。高低差3メートル以内であれば、地盤面は建築物が地面に接する位置の平均高さの水平面として算定する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q2.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "屋上部分を階数に含めるかは、面積と用途の両方で判定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の容積率の算定の基礎となる延べ面積の算定において、建築物の地階でその天井が地盤面からの高さ１m以下にあるものの住宅の用途に供する部分の床面積を当該延べ面積に算入しないとする規定については、当該建築物の住宅の用途に供する部分（建築基準法第52 条第６項各号に掲げる建築物の部分を除く。）の床面積の合計の1/3 を限度として適用する。",
+      "error_span": null,
+      "covered_by": "am2.q2.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物の容積率の算定の基礎となる延べ面積の算定において、貯水槽設置部分の床面積を当該延べ面積に算入しないとする規定については、同一敷地内にある建築物の各階の床面積の合計の和の1/100 を限度として適用する。",
+      "error_span": null,
+      "covered_by": "am2.q2.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "避雷設備の設置の規定に係る建築物の高さの算定において、「地盤面」は、建築物が周囲の地面と接する位置の高低差が３m以内の場合には、その接する位置の平均の高さにおける水平面をいう。",
+      "error_span": null,
+      "covered_by": "am2.q2.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "建築物の階数の算定において、機械室及び倉庫からなる屋上部分で、その水平投影面積の合計が当該建築物の建築面積の1/8 のものは、階数に算入しない。",
+      "error_span": null,
+      "covered_by": "am2.q2.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ]
+}

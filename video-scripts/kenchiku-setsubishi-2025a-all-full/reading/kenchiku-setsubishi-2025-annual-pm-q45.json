@@ -1,0 +1,250 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=18",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "防災設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "LEDランプを用いた非常用の照明装置は、常温下で床面における水平面照度が、2lx以上となるように設けた。"
+      },
+      {
+        "label_official": "2",
+        "text": "階段に設ける通路誘導灯は、踏面及び踊場の中心線の照度が、0.5 lx以上となるように設けた。"
+      },
+      {
+        "label_official": "3",
+        "text": "客席誘導灯は、客席内の通路の床面における水平面照度が、0.2 lx以上となるように設けた。"
+      },
+      {
+        "label_official": "4",
+        "text": "光警報装置は、光警報装置から発する光の方向に垂直な面の照度(法線照度)が、0.4 lm/m²以上となるように設けた。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "階段の通路誘導灯について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q45.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。階段の通路誘導灯。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q45.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "防災設備の計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q45.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エルイーディーランプを用いた非常用の照明装置は、常温下で床面における水平面照度が、2ルクス以上となるように設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q45.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。階段に設ける通路誘導灯は、踏面及び踊場の中心線の照度が、0.5ルクス以上となるように設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q45.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。客席誘導灯は、客席内の通路の床面における水平面照度が、0.2ルクス以上となるように設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q45.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。光警報装置は、光警報装置から発する光の方向に垂直な面の照度、法線照度、が、0.4ルーメン毎平方メートル以上となるように設けた。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q45.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "階段の通路誘導灯について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q45.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。階段に設ける通路誘導灯は、踏面及び踊場の中心線の照度が、0.5ルクス以上となるように設けた。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q45.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「階段に設ける通路誘導灯は、踏面及び踊場の中心線の照度が、0.5ルクス以上となるように設けた」という内容でした。階段の通路誘導灯は踏面、踊場の中心線で1ルクス以上が必要。0.5ルクスでは不足する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q45.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エルイーディーランプを用いた非常用の照明装置は、常温下で床面における水平面照度が、2ルクス以上となるように設けた」という内容でした。エルイーディー非常用照明は常温で床面水平面照度2ルクス以上を確保する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q45.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「客席誘導灯は、客席内の通路の床面における水平面照度が、0.2ルクス以上となるように設けた」という内容でした。客席誘導灯は客席通路床面で0.2ルクス以上の水平面照度を確保する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q45.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「光警報装置は、光警報装置から発する光の方向に垂直な面の照度、法線照度、が、0.4ルーメン毎平方メートル以上となるように設けた」という内容でした。光警報装置は定められた法線照度0.4ルーメン毎平方メートル以上の性能を確保する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q45.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "階段の通路誘導灯は、踏面や踊場の中心線で1ルクス以上必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "LEDランプを用いた非常用の照明装置は、常温下で床面における水平面照度が、2lx以上となるように設けた。",
+      "error_span": null,
+      "covered_by": "pm.q45.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "階段に設ける通路誘導灯は、踏面及び踊場の中心線の照度が、0.5 lx以上となるように設けた。",
+      "error_span": null,
+      "covered_by": "pm.q45.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "客席誘導灯は、客席内の通路の床面における水平面照度が、0.2 lx以上となるように設けた。",
+      "error_span": null,
+      "covered_by": "pm.q45.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "光警報装置は、光警報装置から発する光の方向に垂直な面の照度(法線照度)が、0.4 lm/m²以上となるように設けた。",
+      "error_span": null,
+      "covered_by": "pm.q45.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "lx",
+      "meaning": "物理量の単位",
+      "reading": "ルクス"
+    },
+    {
+      "literal": "LED",
+      "meaning": "物理量の単位",
+      "reading": "エルイーディー"
+    },
+    {
+      "literal": "lm/m2",
+      "meaning": "物理量の単位",
+      "reading": "ルーメン毎平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q45.c09",
+        "pm.q45.c13"
+      ],
+      "kind": "table",
+      "title": "階段の通路誘導灯",
+      "rows": [
+        [
+          "階段の照度",
+          "1 lx以上"
+        ]
+      ]
+    }
+  ]
+}

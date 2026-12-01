@@ -1,0 +1,224 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=3",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "空調方式に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "定風量単一ダクト方式は、一般に、劇場やホールなどの比較的大空間の空調に適しており、恒温、恒湿、無塵、低騒音等の高度な環境制御が必要なクリーンルームや手術室の空調にも用いられる。"
+      },
+      {
+        "label_official": "2",
+        "text": "変風量単一ダクト方式は、一般に、室内への送風量の減少に応じて、導入外気量も減少するように制御する。"
+      },
+      {
+        "label_official": "3",
+        "text": "外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する。"
+      },
+      {
+        "label_official": "4",
+        "text": "エアフローウインドウ方式は、二重に設けたガラスの中空スペースにブラインドを内蔵し、その中空スペースに室内排気を通過させることによって、ペリメータゾーンの熱負荷低減と快適性向上を目指すシステムである。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "変風量空調と外気量について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q4.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。変風量空調と外気量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q4.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空調方式に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q4.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。定風量単一ダクト方式は、一般に、劇場やホールなどの比較的大空間の空調に適しており、恒温、恒湿、無塵、低騒音等の高度な環境制御が必要なクリーンルームや手術室の空調にも用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q4.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。変風量単一ダクト方式は、一般に、室内への送風量の減少に応じて、導入外気量も減少するように制御する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q4.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q4.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エアフローウインドウ方式は、二重に設けたガラスの中空スペースにブラインドを内蔵し、その中空スペースに室内排気を通過させることによって、ペリメータゾーンの熱負荷低減と快適性向上を目指すシステムである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q4.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "変風量空調と外気量について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q4.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。変風量単一ダクト方式は、一般に、室内への送風量の減少に応じて、導入外気量も減少するように制御する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q4.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「変風量単一ダクト方式は、一般に、室内への送風量の減少に応じて、導入外気量も減少するように制御する」という内容でした。ブイエーブイで送風量を絞っても必要な外気量まで連動して下げては換気量を確保できない。外気量を別に制御して必要換気量を維持する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q4.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「定風量単一ダクト方式は、一般に、劇場やホールなどの比較的大空間の空調に適しており、恒温、恒湿、無塵、低騒音等の高度な環境制御が必要なクリーンルームや手術室の空調にも用いられる」という内容でした。定風量単一ダクトは一定風量で処理し、大空間や厳密な温湿度、清浄度管理に利用できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q4.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する」という内容でした。ターミナル空調機を対象室近傍に置くと、各室の負荷に応じた制御がしやすい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q4.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エアフローウインドウ方式は、二重に設けたガラスの中空スペースにブラインドを内蔵し、その中空スペースに室内排気を通過させることによって、ペリメータゾーンの熱負荷低減と快適性向上を目指すシステムである」という内容でした。エアフローウインドウは二重ガラスの間に空気を流し、日射や窓際の熱負荷を排出する方式である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q4.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "変風量空調で送風を絞るときも、人に必要な外気量は確保します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "定風量単一ダクト方式は、一般に、劇場やホールなどの比較的大空間の空調に適しており、恒温、恒湿、無塵、低騒音等の高度な環境制御が必要なクリーンルームや手術室の空調にも用いられる。",
+      "error_span": null,
+      "covered_by": "pm.q4.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "変風量単一ダクト方式は、一般に、室内への送風量の減少に応じて、導入外気量も減少するように制御する。",
+      "error_span": null,
+      "covered_by": "pm.q4.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "外気処理空調機とターミナル空調機を組み合わせた方式においては、一般に、ターミナル空調機を空調対象室の直近に配置する。",
+      "error_span": null,
+      "covered_by": "pm.q4.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "エアフローウインドウ方式は、二重に設けたガラスの中空スペースにブラインドを内蔵し、その中空スペースに室内排気を通過させることによって、ペリメータゾーンの熱負荷低減と快適性向上を目指すシステムである。",
+      "error_span": null,
+      "covered_by": "pm.q4.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "VAV",
+      "meaning": "物理量の単位",
+      "reading": "ブイエーブイ"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ]
+}

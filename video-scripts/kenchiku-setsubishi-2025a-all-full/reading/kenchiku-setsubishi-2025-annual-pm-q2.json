@@ -1,0 +1,229 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "建築物の省エネルギー計画に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "外気冷房の導入や制御の検討を行う際には、一般に、室内空気と外気との比エンタルピー差を確認する。"
+      },
+      {
+        "label_official": "2",
+        "text": "空調空気の搬送エネルギーを減少させるためには、空調機を空調負荷の中心に配置することが望ましい。"
+      },
+      {
+        "label_official": "3",
+        "text": "下水熱の冷房利用において、計画段階で下水温度と冷却塔の冷却水出口温度を比較するなど、省エネルギー効果が得られるかどうかを検討する。"
+      },
+      {
+        "label_official": "4",
+        "text": "全空気方式による冷房運転において、送風機動力の低減を図るためには、一般に、室温と吹出し空気温度との差を小さくする。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "空調の吹出し温度について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q2.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。空調の吹出し温度。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q2.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物の省エネルギー計画に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q2.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。外気冷房の導入や制御の検討を行う際には、一般に、室内空気と外気との比エンタルピー差を確認する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q2.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。空調空気の搬送エネルギーを減少させるためには、空調機を空調負荷の中心に配置することが望ましい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q2.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。下水熱の冷房利用において、計画段階で下水温度と冷却塔の冷却水出口温度を比較するなど、省エネルギー効果が得られるかどうかを検討する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q2.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。全空気方式による冷房運転において、送風機動力の低減を図るためには、一般に、室温と吹出し空気温度との差を小さくする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q2.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空調の吹出し温度について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q2.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。全空気方式による冷房運転において、送風機動力の低減を図るためには、一般に、室温と吹出し空気温度との差を小さくする。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q2.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「全空気方式による冷房運転において、送風機動力の低減を図るためには、一般に、室温と吹出し空気温度との差を小さくする」という内容でした。同じ顕熱負荷では送風量は室温と吹出し温度の差に反比例する。温度差を小さくすると必要風量と送風機動力が増えるため誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q2.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「外気冷房の導入や制御の検討を行う際には、一般に、室内空気と外気との比エンタルピー差を確認する」という内容でした。外気冷房の可否は温度だけでなく潜熱も含む室内外の比エンタルピー差で判断する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q2.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「空調空気の搬送エネルギーを減少させるためには、空調機を空調負荷の中心に配置することが望ましい」という内容でした。空調機を負荷の中心付近に置くと搬送距離やダクト抵抗を抑え、送風動力の削減につながる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q2.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「下水熱の冷房利用において、計画段階で下水温度と冷却塔の冷却水出口温度を比較するなど、省エネルギー効果が得られるかどうかを検討する」という内容でした。下水熱を冷房側の放熱に使えるかは、下水温度と従来の冷却水温度の比較が重要である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q2.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ熱を運ぶなら、吹出し空気と室の温度差が小さいほど風量は多く必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "外気冷房の導入や制御の検討を行う際には、一般に、室内空気と外気との比エンタルピー差を確認する。",
+      "error_span": null,
+      "covered_by": "pm.q2.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "空調空気の搬送エネルギーを減少させるためには、空調機を空調負荷の中心に配置することが望ましい。",
+      "error_span": null,
+      "covered_by": "pm.q2.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "下水熱の冷房利用において、計画段階で下水温度と冷却塔の冷却水出口温度を比較するなど、省エネルギー効果が得られるかどうかを検討する。",
+      "error_span": null,
+      "covered_by": "pm.q2.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "全空気方式による冷房運転において、送風機動力の低減を図るためには、一般に、室温と吹出し空気温度との差を小さくする。",
+      "error_span": null,
+      "covered_by": "pm.q2.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q2.c09",
+        "pm.q2.c13"
+      ],
+      "kind": "table",
+      "title": "空調の吹出し温度",
+      "rows": [
+        [
+          "温度差が小さい",
+          "必要風量が増える"
+        ]
+      ]
+    }
+  ]
+}

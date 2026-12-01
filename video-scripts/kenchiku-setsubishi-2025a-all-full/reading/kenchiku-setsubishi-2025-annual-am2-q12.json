@@ -1,0 +1,249 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am2-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "非常用の照明装置における常用の電源は、照明器具内に予備電源を有する場合を除き、蓄電池又は交流低圧屋内幹線によるものとしなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器又は熱煙複合式感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "地下街の各構えの接する地下道は、その床面積300 m２以内ごとに、天井面から80 cm以上下方に突出した垂れ壁その他これと同等以上の煙の流動を妨げる効力のあるもので、不燃材料で造り、又は覆われたもので区画しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "地下街の各構えの接する地下道に設ける非常用の照明設備は、地下道の床面において10 lx以上の照度を確保しうるものとしなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法上、防火設備の感知器について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。防火設備の感知器。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。非常用の照明装置における常用の電源は、照明器具内に予備電源を有する場合を除き、蓄電池又は交流低圧屋内幹線によるものとしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器又は熱煙複合式感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地下街の各構えの接する地下道は、その床面積300平方メートル以内ごとに、天井面から80センチメートル以上下方に突出した垂れ壁その他これと同等以上の煙の流動を妨げる効力のあるもので、不燃材料で造り、又は覆われたもので区画しなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。地下街の各構えの接する地下道に設ける非常用の照明設備は、地下道の床面において10ルクス以上の照度を確保しうるものとしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、防火設備の感知器について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器又は熱煙複合式感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q12.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器又は熱煙複合式感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない」という内容でした。煙感知で閉鎖すべき防火設備には煙感知器または熱煙複合式感知器等が要る。熱感知器だけでは煙の発生に応答する条件を満たさない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q12.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「非常用の照明装置における常用の電源は、照明器具内に予備電源を有する場合を除き、蓄電池又は交流低圧屋内幹線によるものとしなければならない」という内容でした。非常用照明の常用電源は、器具内予備電源がなければ蓄電池または交流低圧屋内幹線とする。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q12.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「地下街の各構えの接する地下道は、その床面積300平方メートル以内ごとに、天井面から80センチメートル以上下方に突出した垂れ壁その他これと同等以上の煙の流動を妨げる効力のあるもので、不燃材料で造り、又は覆われたもので区画しなければならない」という内容でした。地下街に接する地下道は300平方メートル以内ごとに、天井から80センチメートル以上下がる不燃垂れ壁等で防煙区画する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q12.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「地下街の各構えの接する地下道に設ける非常用の照明設備は、地下道の床面において10ルクス以上の照度を確保しうるものとしなければならない」という内容でした。地下街の地下道の非常用照明は床面10ルクス以上を確保する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "煙で閉じる必要のある防火設備には、煙を検知する感知器が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "非常用の照明装置における常用の電源は、照明器具内に予備電源を有する場合を除き、蓄電池又は交流低圧屋内幹線によるものとしなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q12.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "防火区画に用いる防火設備で火災により煙が発生した場合に自動的に閉鎖するものは、熱感知器又は熱煙複合式感知器、連動制御器、自動閉鎖装置及び予備電源を備えたものでなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q12.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地下街の各構えの接する地下道は、その床面積300 m２以内ごとに、天井面から80 cm以上下方に突出した垂れ壁その他これと同等以上の煙の流動を妨げる効力のあるもので、不燃材料で造り、又は覆われたもので区画しなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q12.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "地下街の各構えの接する地下道に設ける非常用の照明設備は、地下道の床面において10 lx以上の照度を確保しうるものとしなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q12.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "cm",
+      "meaning": "物理量の単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "lx",
+      "meaning": "物理量の単位",
+      "reading": "ルクス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q12.c09",
+        "am2.q12.c13"
+      ],
+      "kind": "table",
+      "title": "防火設備の感知器",
+      "rows": [
+        [
+          "閉鎖の条件",
+          "煙を検知"
+        ],
+        [
+          "感知器",
+          "煙に応答するもの"
+        ]
+      ]
+    }
+  ]
+}

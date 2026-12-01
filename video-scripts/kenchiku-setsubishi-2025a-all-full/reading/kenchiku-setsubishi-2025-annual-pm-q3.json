@@ -1,0 +1,219 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "エネルギーの有効利用に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ダブルバンドルコンデンサ・ヒートポンプ方式は、インテリアゾーンに年間を通じて冷房が必要な建築物において、インテリアゾーンを冷房するときに回収した排熱を、ペリメータゾーンの暖房に利用できる。"
+      },
+      {
+        "label_official": "2",
+        "text": "地下鉄からの強制排気による排熱は、空気量は大きいが、エネルギー密度は低い。"
+      },
+      {
+        "label_official": "3",
+        "text": "蓄熱式空調システムは、熱負荷の最大最小比が小さいほど、蓄熱による省エネルギー効果が得られる。"
+      },
+      {
+        "label_official": "4",
+        "text": "水蓄熱システムが併設されたコージェネレーションシステムは、排熱を利用した冷温水を蓄熱槽に投入することによって、電力需要と熱需要の時間的なずれを吸収することが可能となり、コージェネレーションシステムの総合効率の向上が期待できる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "蓄熱の利用について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q3.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。蓄熱の利用。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q3.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エネルギーの有効利用に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q3.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダブルバンドルコンデンサ、ヒートポンプ方式は、インテリアゾーンに年間を通じて冷房が必要な建築物において、インテリアゾーンを冷房するときに回収した排熱を、ペリメータゾーンの暖房に利用できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q3.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。地下鉄からの強制排気による排熱は、空気量は大きいが、エネルギー密度は低い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q3.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。蓄熱式空調システムは、熱負荷の最大最小比が小さいほど、蓄熱による省エネルギー効果が得られる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q3.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水蓄熱システムが併設されたコージェネレーションシステムは、排熱を利用した冷温水を蓄熱槽に投入することによって、電力需要と熱需要の時間的なずれを吸収することが可能となり、コージェネレーションシステムの総合効率の向上が期待できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q3.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "蓄熱の利用について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q3.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。蓄熱式空調システムは、熱負荷の最大最小比が小さいほど、蓄熱による省エネルギー効果が得られる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q3.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「蓄熱式空調システムは、熱負荷の最大最小比が小さいほど、蓄熱による省エネルギー効果が得られる」という内容でした。最大最小負荷の差が大きいほど、蓄熱で熱源容量を平準化する余地が大きい。差が小さいほど省エネ効果が大きいとする記述は逆。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q3.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「ダブルバンドルコンデンサ、ヒートポンプ方式は、インテリアゾーンに年間を通じて冷房が必要な建築物において、インテリアゾーンを冷房するときに回収した排熱を、ペリメータゾーンの暖房に利用できる」という内容でした。ダブルバンドル方式は冷房時の凝縮排熱を回収し、同時に必要なペリメータ暖房に利用できる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q3.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「地下鉄からの強制排気による排熱は、空気量は大きいが、エネルギー密度は低い」という内容でした。地下鉄の排気は流量が大きくても、外気との温度差が小さく低品位の排熱となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q3.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「水蓄熱システムが併設されたコージェネレーションシステムは、排熱を利用した冷温水を蓄熱槽に投入することによって、電力需要と熱需要の時間的なずれを吸収することが可能となり、コージェネレーションシステムの総合効率の向上が期待できる」という内容でした。排熱を冷温水に変えて蓄熱すると、発電と熱利用の時刻差を緩和し、排熱利用率を高められる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q3.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "熱を貯めて使うと、負荷の高い時間帯と低い時間帯の差をならせます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ダブルバンドルコンデンサ・ヒートポンプ方式は、インテリアゾーンに年間を通じて冷房が必要な建築物において、インテリアゾーンを冷房するときに回収した排熱を、ペリメータゾーンの暖房に利用できる。",
+      "error_span": null,
+      "covered_by": "pm.q3.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "地下鉄からの強制排気による排熱は、空気量は大きいが、エネルギー密度は低い。",
+      "error_span": null,
+      "covered_by": "pm.q3.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "蓄熱式空調システムは、熱負荷の最大最小比が小さいほど、蓄熱による省エネルギー効果が得られる。",
+      "error_span": null,
+      "covered_by": "pm.q3.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "水蓄熱システムが併設されたコージェネレーションシステムは、排熱を利用した冷温水を蓄熱槽に投入することによって、電力需要と熱需要の時間的なずれを吸収することが可能となり、コージェネレーションシステムの総合効率の向上が期待できる。",
+      "error_span": null,
+      "covered_by": "pm.q3.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ]
+}

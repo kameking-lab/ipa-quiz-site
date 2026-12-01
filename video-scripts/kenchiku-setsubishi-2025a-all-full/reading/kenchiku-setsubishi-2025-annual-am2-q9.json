@@ -1,0 +1,224 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am2-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=15",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高さが25 mの鉄筋コンクリート造の建築物に設ける屋上から突出する水槽について、暴風時の短期に生ずる力に対して安全上支障のないことを確認する場合には、水槽に貯蔵する水又はこれに類するものの重量を積載荷重に加えなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物に設ける自立する構造の給湯設備で、給湯設備の質量、支持構造部の質量及び給湯設備を満水にした場合における水の質量の総和が60 kgのものは、その上部を所定の方法により当該給湯設備を充分に支持するに足りる建築物の部分等に緊結するときは、その底部を建築物の部分等に緊結しなくてもよい。"
+      },
+      {
+        "label_official": "3",
+        "text": "建築物に設けるボイラーでガスを使用するものにあっては、その煙突の地盤面からの高さは、原則として、９m以上としなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "高さ20 mを超える建築物において、周囲の状況によって安全上支障がない場合には、避雷設備を設けなくてもよい。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築基準法上、屋上水槽の荷重について、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q9.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。屋上水槽の荷重。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q9.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備に関する次の記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q9.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高さが25メートルの鉄筋コンクリート造の建築物に設ける屋上から突出する水槽について、暴風時の短期に生ずる力に対して安全上支障のないことを確認する場合には、水槽に貯蔵する水又はこれに類するものの重量を積載荷重に加えなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q9.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物に設ける自立する構造の給湯設備で、給湯設備の質量、支持構造部の質量及び給湯設備を満水にした場合における水の質量の総和が60キログラムのものは、その上部を所定の方法により当該給湯設備を充分に支持するに足りる建築物の部分等に緊結するときは、その底部を建築物の部分等に緊結しなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q9.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。建築物に設けるボイラーでガスを使用するものにあっては、その煙突の地盤面からの高さは、原則として、9メートル以上としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q9.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高さ20メートルを超える建築物において、周囲の状況によって安全上支障がない場合には、避雷設備を設けなくてもよい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q9.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、屋上水槽の荷重について、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q9.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。高さが25メートルの鉄筋コンクリート造の建築物に設ける屋上から突出する水槽について、暴風時の短期に生ずる力に対して安全上支障のないことを確認する場合には、水槽に貯蔵する水又はこれに類するものの重量を積載荷重に加えなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q9.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「高さが25メートルの鉄筋コンクリート造の建築物に設ける屋上から突出する水槽について、暴風時の短期に生ずる力に対して安全上支障のないことを確認する場合には、水槽に貯蔵する水又はこれに類するものの重量を積載荷重に加えなければならない」という内容でした。屋上から突出する水槽等の構造計算を定める建設省告示第1389号の荷重組合せ表は、暴風時、水槽に貯蔵する水等の重量を積載荷重から除くと明記する。水重量を加えるという記述が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q9.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「建築物に設ける自立する構造の給湯設備で、給湯設備の質量、支持構造部の質量及び給湯設備を満水にした場合における水の質量の総和が60キログラムのものは、その上部を所定の方法により当該給湯設備を充分に支持するに足りる建築物の部分等に緊結するときは、その底部を建築物の部分等に緊結しなくてもよい」という内容でした。建設省告示第1388号は質量15キログラム超60キログラム以下の給湯設備に上部の所定緊結と自立構造を求め、底部緊結は60キログラム超から要求する。ちょうど60キログラムなら底部の緊結を省ける。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q9.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「建築物に設けるボイラーでガスを使用するものにあっては、その煙突の地盤面からの高さは、原則として、9メートル以上としなければならない」という内容でした。建設省告示第1098号はボイラー煙突を原則15メートル以上とし、ガス等を用いる場合は9メートル以上に緩和する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q9.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「高さ20メートルを超える建築物において、周囲の状況によって安全上支障がない場合には、避雷設備を設けなくてもよい」という内容でした。高さ20メートル超の建築物の避雷設備も、周囲の状況から安全上支障がない場合は設置例外がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q9.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "暴風時の屋上水槽の計算では、告示に従って貯めた水の重量を積載荷重から除きます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "高さが25 mの鉄筋コンクリート造の建築物に設ける屋上から突出する水槽について、暴風時の短期に生ずる力に対して安全上支障のないことを確認する場合には、水槽に貯蔵する水又はこれに類するものの重量を積載荷重に加えなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q9.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物に設ける自立する構造の給湯設備で、給湯設備の質量、支持構造部の質量及び給湯設備を満水にした場合における水の質量の総和が60 kgのものは、その上部を所定の方法により当該給湯設備を充分に支持するに足りる建築物の部分等に緊結するときは、その底部を建築物の部分等に緊結しなくてもよい。",
+      "error_span": null,
+      "covered_by": "am2.q9.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "建築物に設けるボイラーでガスを使用するものにあっては、その煙突の地盤面からの高さは、原則として、９m以上としなければならない。",
+      "error_span": null,
+      "covered_by": "am2.q9.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高さ20 mを超える建築物において、周囲の状況によって安全上支障がない場合には、避雷設備を設けなくてもよい。",
+      "error_span": null,
+      "covered_by": "am2.q9.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "kg",
+      "meaning": "物理量の単位",
+      "reading": "キログラム"
+    }
+  ]
+}

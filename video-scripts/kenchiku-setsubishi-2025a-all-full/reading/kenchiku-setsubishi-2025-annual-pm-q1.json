@@ -1,0 +1,250 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=2",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "空調設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "APFは、パッケージエアコン等における、外気温度の変化による冷暖房能力や消費電力の変化を加味した指標である。"
+      },
+      {
+        "label_official": "2",
+        "text": "SHFは、「全熱量の変化」に対する「顕熱量の変化」の割合である。"
+      },
+      {
+        "label_official": "3",
+        "text": "PAL*は、「屋内周囲空間の年間熱負荷」を「建築物全体の年間熱負荷」で除した値である。"
+      },
+      {
+        "label_official": "4",
+        "text": "SATは、日射の影響を等価な温度に換算して、外気温度に加えた温度である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "建物の外皮性能について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q1.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。建物の外皮性能。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q1.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "空調設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q1.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーピーエフは、パッケージエアコン等における、外気温度の変化による冷暖房能力や消費電力の変化を加味した指標である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q1.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エスエイチエフは、「全熱量の変化」に対する「顕熱量の変化」の割合である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q1.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ピーエーエル*は、「屋内周囲空間の年間熱負荷」を「建築物全体の年間熱負荷」で除した値である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q1.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エスエーティーは、日射の影響を等価な温度に換算して、外気温度に加えた温度である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q1.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建物の外皮性能について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q1.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。ピーエーエル*は、「屋内周囲空間の年間熱負荷」を「建築物全体の年間熱負荷」で除した値である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q1.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「ピーエーエル*は、「屋内周囲空間の年間熱負荷」を「建築物全体の年間熱負荷」で除した値である」という内容でした。ピーエーエル*は屋内周囲空間の年間熱負荷をその床面積で除した外皮性能指標である。建築物全体の年間熱負荷で除するという分母が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q1.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「エーピーエフは、パッケージエアコン等における、外気温度の変化による冷暖房能力や消費電力の変化を加味した指標である」という内容でした。エーピーエフは年間の冷暖房期間を通じた能力と消費電力量の比で、外気温などの変動を反映する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q1.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エスエイチエフは、「全熱量の変化」に対する「顕熱量の変化」の割合である」という内容でした。エスエイチエフ、顕熱比、は全熱に対する顕熱の割合であり、潜熱を含む全熱と区別する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q1.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「エスエーティーは、日射の影響を等価な温度に換算して、外気温度に加えた温度である」という内容でした。エスエーティー、相当外気温度、は日射の外壁等への熱作用を外気温に換算して加えた温度である。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q1.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "屋内周囲空間の熱の入りやすさは、その部分の床面積当たりで表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "APFは、パッケージエアコン等における、外気温度の変化による冷暖房能力や消費電力の変化を加味した指標である。",
+      "error_span": null,
+      "covered_by": "pm.q1.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "SHFは、「全熱量の変化」に対する「顕熱量の変化」の割合である。",
+      "error_span": null,
+      "covered_by": "pm.q1.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "PAL*は、「屋内周囲空間の年間熱負荷」を「建築物全体の年間熱負荷」で除した値である。",
+      "error_span": null,
+      "covered_by": "pm.q1.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "SATは、日射の影響を等価な温度に換算して、外気温度に加えた温度である。",
+      "error_span": null,
+      "covered_by": "pm.q1.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "APF",
+      "meaning": "物理量の単位",
+      "reading": "エーピーエフ"
+    },
+    {
+      "literal": "SHF",
+      "meaning": "物理量の単位",
+      "reading": "エスエイチエフ"
+    },
+    {
+      "literal": "PAL",
+      "meaning": "物理量の単位",
+      "reading": "ピーエーエル"
+    },
+    {
+      "literal": "SAT",
+      "meaning": "物理量の単位",
+      "reading": "エスエーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q1.c09",
+        "pm.q1.c13"
+      ],
+      "kind": "table",
+      "title": "建物の外皮性能",
+      "rows": [
+        [
+          "PAL*",
+          "屋内周囲空間の年間熱負荷÷その床面積"
+        ]
+      ]
+    }
+  ]
+}

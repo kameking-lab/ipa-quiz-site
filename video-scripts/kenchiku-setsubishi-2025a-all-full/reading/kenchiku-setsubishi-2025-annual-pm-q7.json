@@ -1,0 +1,356 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=4",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "図のような水配管システムにおいて、イ～ヘの条件によって計算したポンプの流量として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．冷凍機の冷凍能力：840 kW",
+      "ロ．冷凍機の入口温度：17 ℃",
+      "ハ．冷凍機の出口温度：7 ℃",
+      "ニ．水の比熱：4.2 kJ/(kg・K)",
+      "ホ．水の密度：1.0 kg/L",
+      "ヘ．配管系からの熱取得及び熱損失は、ないものとする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "720 L/min"
+      },
+      {
+        "label_official": "2",
+        "text": "1,200 L/min"
+      },
+      {
+        "label_official": "3",
+        "text": "1,720 L/min"
+      },
+      {
+        "label_official": "4",
+        "text": "2,000 L/min"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "冷水ポンプの流量について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q7.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。冷水ポンプの流量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q7.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q7.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "左の冷凍機から上の配管を水が右へ流れ、負荷につながります。上の管に出口温度計ティー2があります。負荷を出た水は下の管を左へ流れ、ポンプと入口温度計ティー1を通って冷凍機に戻ります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q7.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した水配管システムにおいて、いからへの条件によって計算したポンプの流量として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q7.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。冷凍機の冷凍能力。840キロワット。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。冷凍機の入口温度。17摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c08",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。冷凍機の出口温度。7摂氏度。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c09",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。水の比熱。4.2キロジュール毎キログラム毎ケルビン。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c10",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。水の密度。1.0キログラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c11",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "へ。配管系からの熱取得及び熱損失は、ないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q7.c12",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。720リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q7.c13",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1200リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q7.c14",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1720リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q7.c15",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2000リットル毎分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q7.c16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "冷水ポンプの流量について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q7.c17",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。1200リットル毎分。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q7.c18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「1200リットル毎分」という内容でした。水は冷凍機に17度で入り、7度で出るので、10度冷やされます。比熱4.2に10を掛けると、水1キログラムから42キロジュールを奪います。冷凍機の能力840キロワットは、毎秒840キロジュールです。840を42で割ると毎秒20キログラムです。水は1リットルが1キログラムなので、60を掛けて毎分1200リットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q7.c19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "冷凍能力を、水1キログラムから奪う熱で割ると、毎秒の水の質量が出ます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "720 L/min",
+      "error_span": null,
+      "covered_by": "pm.q7.c18",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "1,200 L/min",
+      "error_span": null,
+      "covered_by": "pm.q7.c18",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1,720 L/min",
+      "error_span": null,
+      "covered_by": "pm.q7.c18",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2,000 L/min",
+      "error_span": null,
+      "covered_by": "pm.q7.c18",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ~ヘ",
+      "meaning": "項目のラベル",
+      "reading": "いからへ"
+    },
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "°C",
+      "meaning": "物理量の単位",
+      "reading": "摂氏度"
+    },
+    {
+      "literal": "kJ/(kg・K)",
+      "meaning": "物理量の単位",
+      "reading": "キロジュール毎キログラム毎ケルビン"
+    },
+    {
+      "literal": "kg/L",
+      "meaning": "物理量の単位",
+      "reading": "キログラム毎リットル"
+    },
+    {
+      "literal": "L/min",
+      "meaning": "原文の読み",
+      "reading": "リットル毎分"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "左の冷凍機から上の配管を水が右へ流れ、負荷につながります。上の管に出口温度計ティー2があります。負荷を出た水は下の管を左へ流れ、ポンプと入口温度計ティー1を通って冷凍機に戻ります。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q7.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q7.c18",
+      "kind": "calc",
+      "title": "冷水ポンプの流量",
+      "rows": [
+        [
+          "水の温度差",
+          "17−7＝10 ℃"
+        ],
+        [
+          "1 kg当たりの熱",
+          "4.2×10＝42 kJ/kg"
+        ],
+        [
+          "質量流量",
+          "840÷42＝20 kg/s"
+        ],
+        [
+          "体積流量",
+          "20×60＝1200 L/min"
+        ]
+      ],
+      "pinned_numbers": [
+        "840 kW",
+        "10 ℃",
+        "20 kg/s",
+        "1200 L/min"
+      ],
+      "progressive": true
+    }
+  ]
+}

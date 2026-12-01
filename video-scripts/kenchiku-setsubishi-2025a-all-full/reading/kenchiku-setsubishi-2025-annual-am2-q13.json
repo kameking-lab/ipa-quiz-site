@@ -1,0 +1,254 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am2-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=17",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "建築士法上、二級建築士がしてはならないものは、次のうちどれか。ただし、いずれの建築物も建築基準法第85 条第１項又は第２項に規定する応急仮設建築物には該当しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄筋コンクリート造2階建て、延べ面積230 m２、高さ６mの一戸建て住宅の新築工事の設計"
+      },
+      {
+        "label_official": "2",
+        "text": "鉄骨造平家建て、延べ面積400 m２、高さ４mの倉庫の新築工事の工事監理"
+      },
+      {
+        "label_official": "3",
+        "text": "木造2階建て、延べ面積600 m２、高さ９mの保育所の新築工事における建築設備に係る設計"
+      },
+      {
+        "label_official": "4",
+        "text": "鉄骨造3階建て、延べ面積300 m２、高さ16 mの店舗の新築工事における建築設備に係る工事監理"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法上、建築士の工事監理について、該当しないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q13.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。建築士の工事監理。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q13.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築士法上、二級建築士がしてはならないものは、次のうちどれか。ただし、いずれの建築物も建築基準法第85条第1項又は第2項に規定する応急仮設建築物には該当しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q13.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄筋コンクリート造2階建て、延べ面積230平方メートル、高さ6メートルの一戸建て住宅の新築工事の設計。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q13.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。鉄骨造平家建て、延べ面積400平方メートル、高さ4メートルの倉庫の新築工事の工事監理。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q13.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。木造2階建て、延べ面積600平方メートル、高さ9メートルの保育所の新築工事における建築設備に係る設計。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q13.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。鉄骨造3階建て、延べ面積300平方メートル、高さ16メートルの店舗の新築工事における建築設備に係る工事監理。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q13.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、建築士の工事監理について、該当しないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q13.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。鉄骨造平家建て、延べ面積400平方メートル、高さ4メートルの倉庫の新築工事の工事監理。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q13.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「鉄骨造平家建て、延べ面積400平方メートル、高さ4メートルの倉庫の新築工事の工事監理」という内容でした。鉄骨造で400平方メートルの倉庫は300平方メートル超のため一級建築士が工事監理すべき建築物。二級建築士にはできない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q13.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉄筋コンクリート造2階建て、延べ面積230平方メートル、高さ6メートルの一戸建て住宅の新築工事の設計」という内容でした。アールシー造2階建て住宅230平方メートル、高さ6メートルは二級建築士の設計可能範囲に収まる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q13.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「木造2階建て、延べ面積600平方メートル、高さ9メートルの保育所の新築工事における建築設備に係る設計」という内容でした。木造2階600平方メートルの保育所の建築設備設計は、設問条件の規模では二級建築士の業務範囲に入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q13.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「鉄骨造3階建て、延べ面積300平方メートル、高さ16メートルの店舗の新築工事における建築設備に係る工事監理」という内容でした。表紙5、1、の令和4年法律第69号等の2025年4月1日施行特則を適用する。鉄骨造3階300平方メートル、高さ16メートルは、一級建築士限定の地上4階以上又は高さ16メートル超に達せず、二級建築士にも設備工事監理が認められる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q13.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "鉄骨造の倉庫の工事監理では、構造と床面積から建築士に必要な資格を判定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造2階建て、延べ面積230 m２、高さ６mの一戸建て住宅の新築工事の設計",
+      "error_span": null,
+      "covered_by": "am2.q13.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "鉄骨造平家建て、延べ面積400 m２、高さ４mの倉庫の新築工事の工事監理",
+      "error_span": null,
+      "covered_by": "am2.q13.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "木造2階建て、延べ面積600 m２、高さ９mの保育所の新築工事における建築設備に係る設計",
+      "error_span": null,
+      "covered_by": "am2.q13.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "鉄骨造3階建て、延べ面積300 m２、高さ16 mの店舗の新築工事における建築設備に係る工事監理",
+      "error_span": null,
+      "covered_by": "am2.q13.c12",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "m",
+      "meaning": "物理量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "RC",
+      "meaning": "物理量の単位",
+      "reading": "アールシー"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "am2.q13.c09",
+        "am2.q13.c13"
+      ],
+      "kind": "table",
+      "title": "建築士の工事監理",
+      "rows": [
+        [
+          "鉄骨造の倉庫",
+          "400 m²"
+        ],
+        [
+          "必要な資格",
+          "1級建築士"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,257 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=15",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "図のような三相3線式6.6 kVの受電設備における最大負荷電流として、最も適当なものは、次のうちどれか。ただし、力率は100％とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "102 A"
+      },
+      {
+        "label_official": "2",
+        "text": "132 A"
+      },
+      {
+        "label_official": "3",
+        "text": "161 A"
+      },
+      {
+        "label_official": "4",
+        "text": "228 A"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "三相受電設備の負荷電流について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q37.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。三相受電設備の負荷電流。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q37.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q37.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "上から6.6キロボルトの交流が入り、開閉器の下で4本の枝に分かれます。各枝の変圧器の容量は左から500、500、300、200キロボルトアンペアです。結線は高圧側がワイ、低圧側がデルタで、6.6キロボルトを210ボルトに変えます。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q37.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した三相3線式6.6キロボルトの受電設備における最大負荷電流として、最も適当なものは、次のうちどれか。ただし、力率は100パーセントとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q37.c05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。102アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q37.c06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。132アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q37.c07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。161アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q37.c08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。228アンペア。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q37.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "三相受電設備の負荷電流について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q37.c10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。132アンペア。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q37.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「132アンペア」という内容でした。4台の容量を足すと1500キロボルトアンペアです。3相では容量が、線間電圧と線電流とルート3の積になります。1500を6.6とルート3の積で割ると約131.2アンペアで、選択肢では132アンペアが最も近くなります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q37.c12",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "変圧器の容量の合計を、線間電圧とルート3を掛けた値で割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "102 A",
+      "error_span": null,
+      "covered_by": "pm.q37.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "132 A",
+      "error_span": null,
+      "covered_by": "pm.q37.c11",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "161 A",
+      "error_span": null,
+      "covered_by": "pm.q37.c11",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "228 A",
+      "error_span": null,
+      "covered_by": "pm.q37.c11",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kV",
+      "meaning": "物理量の単位",
+      "reading": "キロボルト"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "物理量の単位",
+      "reading": "アンペア"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "上から6.6キロボルトの交流が入り、開閉器の下で4本の枝に分かれます。各枝の変圧器の容量は左から500、500、300、200キロボルトアンペアです。結線は高圧側がワイ、低圧側がデルタで、6.6キロボルトを210ボルトに変えます。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q37.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q37.c11",
+      "kind": "calc",
+      "title": "三相受電設備の負荷電流",
+      "rows": [
+        [
+          "全変圧器の容量",
+          "500＋500＋300＋200＝1500 kVA"
+        ],
+        [
+          "線間電圧",
+          "6.6 kV"
+        ],
+        [
+          "線電流",
+          "1500÷(√3×6.6)≒131.2 A"
+        ],
+        [
+          "最も近い選択肢",
+          "132 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "1500 kVA",
+        "6.6 kV",
+        "132 A"
+      ],
+      "progressive": true
+    }
+  ]
+}

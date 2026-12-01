@@ -1,0 +1,306 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=11",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "イ～ホの条件によって計算した合併処理浄化槽の放流水の日平均のBODとして、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．流入汚水量：15 m³/日",
+      "ロ．流入雑排水量：45 m³/日",
+      "ハ．流入汚水のBOD：260 mg/L",
+      "ニ．流入雑排水のBOD：180 mg/L",
+      "ホ．BOD除去率：90％"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16 mg/L"
+      },
+      {
+        "label_official": "2",
+        "text": "18 mg/L"
+      },
+      {
+        "label_official": "3",
+        "text": "20 mg/L"
+      },
+      {
+        "label_official": "4",
+        "text": "22 mg/L"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "放流水の生物化学的酸素要求量について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q24.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。放流水の生物化学的酸素要求量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q24.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "いからほの条件によって計算した合併処理浄化槽の放流水の日平均のビーオーディーとして、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q24.c03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q24.c04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。流入汚水量。15立方メートル毎日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q24.c05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。流入雑排水量。45立方メートル毎日。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q24.c06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "は。流入汚水のビーオーディー。260ミリグラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q24.c07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "に。流入雑排水のビーオーディー。180ミリグラム毎リットル。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q24.c08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "ほ。ビーオーディー除去率。90パーセント。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q24.c09",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。16ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q24.c10",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。18ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q24.c11",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q24.c12",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。22ミリグラム毎リットル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q24.c13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "放流水の生物化学的酸素要求量について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q24.c14",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。20ミリグラム毎リットル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q24.c15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「20ミリグラム毎リットル」という内容でした。水の汚れ具合を示すビーオーディーを、し尿系と雑排水の量で重みをつけて平均します。毎日15立方メートルは260ミリグラム毎リットル、45立方メートルは180です。それぞれを掛けて足し、総量60で割ると混合した後は200です。90パーセントを除くと10パーセントが残るので、放流水は20ミリグラム毎リットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q24.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流量で重みをつけて混合後の濃度を求め、除去されずに残る割合を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "16 mg/L",
+      "error_span": null,
+      "covered_by": "pm.q24.c15",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "18 mg/L",
+      "error_span": null,
+      "covered_by": "pm.q24.c15",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "20 mg/L",
+      "error_span": null,
+      "covered_by": "pm.q24.c15",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "22 mg/L",
+      "error_span": null,
+      "covered_by": "pm.q24.c15",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ~ホ",
+      "meaning": "項目のラベル",
+      "reading": "いからほ"
+    },
+    {
+      "literal": "BOD",
+      "meaning": "物理量の単位",
+      "reading": "ビーオーディー"
+    },
+    {
+      "literal": "m3/日",
+      "meaning": "原文の読み",
+      "reading": "立方メートル毎日"
+    },
+    {
+      "literal": ":",
+      "meaning": "原文の読み",
+      "reading": "。"
+    },
+    {
+      "literal": "mg/L",
+      "meaning": "物理量の単位",
+      "reading": "ミリグラム毎リットル"
+    },
+    {
+      "literal": "%",
+      "meaning": "物理量の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q24.c15",
+      "kind": "calc",
+      "title": "放流水の生物化学的酸素要求量",
+      "rows": [
+        [
+          "混合後",
+          "(15×260＋45×180)÷(15＋45)＝200 mg/L"
+        ],
+        [
+          "除去後に残る割合",
+          "1−0.90＝0.10"
+        ],
+        [
+          "放流水",
+          "200×0.10＝20 mg/L"
+        ]
+      ],
+      "pinned_numbers": [
+        "15 m³/日",
+        "45 m³/日",
+        "90 %",
+        "20 mg/L"
+      ],
+      "progressive": true
+    }
+  ]
+}

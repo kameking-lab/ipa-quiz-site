@@ -1,0 +1,224 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-am2-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai1.pdf#page=19",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-04-01"
+  },
+  "original": {
+    "prompt": "「建築物のエネルギー消費性能の向上等に関する法律」上、建築物エネルギー消費性能基準に適合させなければならないものは、次のうちどれか。ただし、いずれの建築物も建築基準法第85条第1項又は第2項に規定する応急仮設建築物には該当しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "床面積の合計が100 m²の一戸建て住宅の新築"
+      },
+      {
+        "label_official": "2",
+        "text": "床面積の合計が300 m２の店舗に行う10 m２の増築"
+      },
+      {
+        "label_official": "3",
+        "text": "床面積の合計が500 m２の仮設の事務所（工事を施工するために現場に設けるもの）の新築"
+      },
+      {
+        "label_official": "4",
+        "text": "床面積の合計が800 m２の自動車車庫（居室を有しないもので、高い開放性を有することにより空気調和設備を設ける必要がないもの）の新築"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築基準法上、新築住宅の省エネ基準について、該当しないものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "am2.q18.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。新築住宅の省エネ基準。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "am2.q18.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "「建築物のエネルギー消費性能の向上等に関する法律」上、建築物エネルギー消費性能基準に適合させなければならないものは、次のうちどれか。ただし、いずれの建築物も建築基準法第85条第1項又は第2項に規定する応急仮設建築物には該当しないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "am2.q18.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。床面積の合計が100平方メートルの一戸建て住宅の新築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q18.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。床面積の合計が300平方メートルの店舗に行う10平方メートルの増築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q18.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。床面積の合計が500平方メートルの仮設の事務所、工事を施工するために現場に設けるもの、の新築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q18.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。床面積の合計が800平方メートルの自動車車庫、居室を有しないもので、高い開放性を有することにより空気調和設備を設ける必要がないもの、の新築。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q18.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法上、新築住宅の省エネ基準について、該当しないものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "am2.q18.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。床面積の合計が100平方メートルの一戸建て住宅の新築。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q18.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「床面積の合計が100平方メートルの一戸建て住宅の新築」という内容でした。2025年4月施行の原則すべての新築建築物への省エネ基準適合義務により、100平方メートルの一戸建て住宅も対象。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "am2.q18.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「床面積の合計が300平方メートルの店舗に行う10平方メートルの増築」という内容でした。法10条と同施行令3条は、建築する部分の床面積が10平方メートル以下なら適合義務を除く。既存店舗300平方メートルへの増築でも増築部分がちょうど10平方メートルなので適用除外となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "am2.q18.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「床面積の合計が500平方メートルの仮設の事務所、工事を施工するために現場に設けるもの、の新築」という内容でした。建築基準法85条の仮設建築物に該当する工事現場の事務所は、建築物省エネ法20条3号の適用除外。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "am2.q18.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「床面積の合計が800平方メートルの自動車車庫、居室を有しないもので、高い開放性を有することにより空気調和設備を設ける必要がないもの、の新築」という内容でした。空調を要しない自動車車庫は、建築物省エネ法20条1号、同施行令4条1項1号の除外用途に明記される。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "am2.q18.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2025年4月からは、小規模な戸建住宅も原則として新築時の省エネ基準が適用されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "床面積の合計が100 m²の一戸建て住宅の新築",
+      "error_span": null,
+      "covered_by": "am2.q18.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "床面積の合計が300 m２の店舗に行う10 m２の増築",
+      "error_span": null,
+      "covered_by": "am2.q18.c10",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "床面積の合計が500 m２の仮設の事務所（工事を施工するために現場に設けるもの）の新築",
+      "error_span": null,
+      "covered_by": "am2.q18.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "床面積の合計が800 m２の自動車車庫（居室を有しないもので、高い開放性を有することにより空気調和設備を設ける必要がないもの）の新築",
+      "error_span": null,
+      "covered_by": "am2.q18.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m2",
+      "meaning": "物理量の単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ]
+}

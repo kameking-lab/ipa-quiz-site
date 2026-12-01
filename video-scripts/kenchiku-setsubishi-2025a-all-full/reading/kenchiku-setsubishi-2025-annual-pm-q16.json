@@ -1,0 +1,235 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=7",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "流体に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "給水管内の流れのレイノルズ数は、管の内径に反比例する。"
+      },
+      {
+        "label_official": "2",
+        "text": "排水立て管の許容流量は、ワイリー・イートンの式を用いて、管の内径及び充水率によって算出できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "給水ポンプにおけるキャビテーションは、水を吸い込む入口部などで、圧力が低下した際に生じる。"
+      },
+      {
+        "label_official": "4",
+        "text": "ウォーターハンマーは、揚水ポンプの停止時における揚水管内の水柱分離によっても生じる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "レイノルズ数について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q16.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。レイノルズ数。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q16.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "流体に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q16.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。給水管内の流れのレイノルズ数は、管の内径に反比例する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q16.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。排水立て管の許容流量は、ワイリー、イートンの式を用いて、管の内径及び充水率によって算出できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q16.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。給水ポンプにおけるキャビテーションは、水を吸い込む入口部などで、圧力が低下した際に生じる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q16.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ウォーターハンマーは、揚水ポンプの停止時における揚水管内の水柱分離によっても生じる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q16.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "レイノルズ数について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q16.c08",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。給水管内の流れのレイノルズ数は、管の内径に反比例する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q16.c09",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「給水管内の流れのレイノルズ数は、管の内径に反比例する」という内容でした。レイノルズ数は、管の中を流れる水の慣性の強さと粘りの強さを比べる数です。密度と流速と管の内径を掛け、粘りを示す粘度で割ります。ほかが同じなら、内径を2倍にするとレイノルズ数も2倍になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q16.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「排水立て管の許容流量は、ワイリー、イートンの式を用いて、管の内径及び充水率によって算出できる」という内容でした。ワイリー、イートン式は排水立て管の流下能力を管径や充水率から評価する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q16.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「給水ポンプにおけるキャビテーションは、水を吸い込む入口部などで、圧力が低下した際に生じる」という内容でした。吸込側の局所圧力が飽和蒸気圧以下となると気泡が発生し、キャビテーションを起こす。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q16.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ウォーターハンマーは、揚水ポンプの停止時における揚水管内の水柱分離によっても生じる」という内容でした。ポンプ停止で水柱が分離、再結合すると急な圧力変動が生じ、ウォーターハンマーになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q16.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "流速と水の性質が同じなら、太い管ほどレイノルズ数は大きくなります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "給水管内の流れのレイノルズ数は、管の内径に反比例する。",
+      "error_span": null,
+      "covered_by": "pm.q16.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "排水立て管の許容流量は、ワイリー・イートンの式を用いて、管の内径及び充水率によって算出できる。",
+      "error_span": null,
+      "covered_by": "pm.q16.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "給水ポンプにおけるキャビテーションは、水を吸い込む入口部などで、圧力が低下した際に生じる。",
+      "error_span": null,
+      "covered_by": "pm.q16.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ウォーターハンマーは、揚水ポンプの停止時における揚水管内の水柱分離によっても生じる。",
+      "error_span": null,
+      "covered_by": "pm.q16.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "原文の読み",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "pm.q16.c09",
+        "pm.q16.c13"
+      ],
+      "kind": "table",
+      "title": "レイノルズ数",
+      "rows": [
+        [
+          "管の内径",
+          "レイノルズ数に比例"
+        ]
+      ]
+    }
+  ]
+}

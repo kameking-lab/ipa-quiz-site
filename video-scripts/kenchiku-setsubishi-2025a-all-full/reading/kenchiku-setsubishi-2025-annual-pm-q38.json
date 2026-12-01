@@ -1,0 +1,224 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "蓄電池設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉛蓄電池は、単電池(セル)当たりの公称電圧が2Vである。"
+      },
+      {
+        "label_official": "2",
+        "text": "NaS電池は、鉛蓄電池の約3倍のエネルギー密度を有している。"
+      },
+      {
+        "label_official": "3",
+        "text": "制御弁式鉛蓄電池は、使用中の補水や均等充電等の保守が不要である。"
+      },
+      {
+        "label_official": "4",
+        "text": "ペースト式鉛蓄電池の容量換算時間は、放電時間及び1セル当たりの許容最低電圧が同じ場合、最低蓄電池温度が高いほど大きくなる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "蓄電池の容量について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q38.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。蓄電池の容量。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q38.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "蓄電池設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q38.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉛蓄電池は、単電池、セル、当たりの公称電圧が2ボルトである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q38.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エヌエーエス電池は、鉛蓄電池の約3倍のエネルギー密度を有している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q38.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。制御弁式鉛蓄電池は、使用中の補水や均等充電等の保守が不要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q38.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ペースト式鉛蓄電池の容量換算時間は、放電時間及び1セル当たりの許容最低電圧が同じ場合、最低蓄電池温度が高いほど大きくなる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q38.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "蓄電池の容量について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q38.c08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ペースト式鉛蓄電池の容量換算時間は、放電時間及び1セル当たりの許容最低電圧が同じ場合、最低蓄電池温度が高いほど大きくなる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q38.c09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ペースト式鉛蓄電池の容量換算時間は、放電時間及び1セル当たりの許容最低電圧が同じ場合、最低蓄電池温度が高いほど大きくなる」という内容でした。低温ほど蓄電池容量は低下し、所要容量を補正する容量換算時間は大きくなる。高温ほど大きいという記述は逆。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q38.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「鉛蓄電池は、単電池、セル、当たりの公称電圧が2ボルトである」という内容でした。鉛蓄電池の単セル公称電圧は約2ボルトである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q38.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「エヌエーエス電池は、鉛蓄電池の約3倍のエネルギー密度を有している」という内容でした。エヌエーエス電池は高いエネルギー密度を持ち、鉛蓄電池の約3倍が目安となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q38.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「制御弁式鉛蓄電池は、使用中の補水や均等充電等の保守が不要である」という内容でした。制御弁式鉛蓄電池は密閉に近い構造で、通常の補水や均等充電を要しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q38.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "寒い環境では蓄電池から取り出せる電気が減るため、容量の補正が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉛蓄電池は、単電池(セル)当たりの公称電圧が2Vである。",
+      "error_span": null,
+      "covered_by": "pm.q38.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "NaS電池は、鉛蓄電池の約3倍のエネルギー密度を有している。",
+      "error_span": null,
+      "covered_by": "pm.q38.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "制御弁式鉛蓄電池は、使用中の補水や均等充電等の保守が不要である。",
+      "error_span": null,
+      "covered_by": "pm.q38.c12",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ペースト式鉛蓄電池の容量換算時間は、放電時間及び1セル当たりの許容最低電圧が同じ場合、最低蓄電池温度が高いほど大きくなる。",
+      "error_span": null,
+      "covered_by": "pm.q38.c09",
+      "reason_mode": "detailed"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "V",
+      "meaning": "物理量の単位",
+      "reading": "ボルト"
+    },
+    {
+      "literal": "NaS",
+      "meaning": "物理量の単位",
+      "reading": "エヌエーエス"
+    }
+  ]
+}

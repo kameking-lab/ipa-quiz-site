@@ -1,0 +1,234 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q39",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=16",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "発電設備に関する次の記述のうち、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "シリコン太陽電池の表面に光が当たることによって内部に生じる電子と正孔は、電子がn形半導体へ、正孔がｐ形半導体へ移動する。"
+      },
+      {
+        "label_official": "2",
+        "text": "アモルファスシリコン太陽電池は、単結晶シリコン太陽電池に比べて、エネルギー変換効率が高い。"
+      },
+      {
+        "label_official": "3",
+        "text": "燃料電池は、アノードに水素、カソードに酸素を通すことによって、化学エネルギーを電気エネルギーに変換するものである。"
+      },
+      {
+        "label_official": "4",
+        "text": "固体高分子型又は固体酸化物型の燃料電池発電設備を一般用電気工作物とする場合、その出力は、10 kW未満としなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "太陽電池の種類について、最も不適当なものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q39.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問39。太陽電池の種類。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q39.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "発電設備に関する次の記述のうち、最も不適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q39.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。シリコン太陽電池の表面に光が当たることによって内部に生じる電子と正孔は、電子がエヌ形半導体へ、正孔がピー形半導体へ移動する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q39.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。アモルファスシリコン太陽電池は、単結晶シリコン太陽電池に比べて、エネルギー変換効率が高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q39.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。燃料電池は、アノードに水素、カソードに酸素を通すことによって、化学エネルギーを電気エネルギーに変換するものである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q39.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。固体高分子型又は固体酸化物型の燃料電池発電設備を一般用電気工作物とする場合、その出力は、10キロワット未満としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q39.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "太陽電池の種類について、最も不適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q39.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。アモルファスシリコン太陽電池は、単結晶シリコン太陽電池に比べて、エネルギー変換効率が高い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q39.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「アモルファスシリコン太陽電池は、単結晶シリコン太陽電池に比べて、エネルギー変換効率が高い」という内容でした。一般にアモルファスシリコン太陽電池は単結晶型より変換効率が低い。高いとする点が誤り。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q39.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「シリコン太陽電池の表面に光が当たることによって内部に生じる電子と正孔は、電子がエヌ形半導体へ、正孔がピー形半導体へ移動する」という内容でした。太陽電池のピーエヌ接合では光生成した電子がエヌ形側、正孔がピー形側へ分離する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q39.c11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「燃料電池は、アノードに水素、カソードに酸素を通すことによって、化学エネルギーを電気エネルギーに変換するものである」という内容でした。燃料電池は水素をアノード、酸素をカソードに供給して化学エネルギーを直接電力へ変える。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q39.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「固体高分子型又は固体酸化物型の燃料電池発電設備を一般用電気工作物とする場合、その出力は、10キロワット未満としなければならない」という内容でした。一般用電気工作物に該当する燃料電池発電設備は所定の出力条件、10キロワット未満等、を満たす。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q39.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ日射でも、太陽電池の材料によって電気に変えられる割合が変わります。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "シリコン太陽電池の表面に光が当たることによって内部に生じる電子と正孔は、電子がn形半導体へ、正孔がｐ形半導体へ移動する。",
+      "error_span": null,
+      "covered_by": "pm.q39.c10",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "アモルファスシリコン太陽電池は、単結晶シリコン太陽電池に比べて、エネルギー変換効率が高い。",
+      "error_span": null,
+      "covered_by": "pm.q39.c09",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "燃料電池は、アノードに水素、カソードに酸素を通すことによって、化学エネルギーを電気エネルギーに変換するものである。",
+      "error_span": null,
+      "covered_by": "pm.q39.c11",
+      "reason_mode": "brief"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "固体高分子型又は固体酸化物型の燃料電池発電設備を一般用電気工作物とする場合、その出力は、10 kW未満としなければならない。",
+      "error_span": null,
+      "covered_by": "pm.q39.c12",
+      "reason_mode": "brief"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "n",
+      "meaning": "物理量の単位",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "p",
+      "meaning": "物理量の単位",
+      "reading": "ピー"
+    },
+    {
+      "literal": "kW",
+      "meaning": "物理量の単位",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "pn",
+      "meaning": "物理量の単位",
+      "reading": "ピーエヌ"
+    }
+  ]
+}

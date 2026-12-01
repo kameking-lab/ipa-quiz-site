@@ -1,0 +1,292 @@
+{
+  "question_id": "kenchiku-setsubishi-2025-annual-pm-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-mondai2.pdf#page=10",
+    "answer_url": "https://www.jaeic.or.jp/assets/pdf/shiken/bmee/bmee-mondai/bmee-2025-1st-kijyun.pdf",
+    "law_reference_date": "2025-01-01"
+  },
+  "original": {
+    "prompt": "図1のような集合住宅の排水通気設備の系統において、図2をもとに、イ及びロの条件によって算定した図中ⓐの箇所の排水管の負荷流量として、最も適当なものは、次のうちどれか。",
+    "conditions": [
+      "条件",
+      "イ．器具平均排水流量qd、器具定常流量及び排水率は、次のとおりとする。",
+      "ロ．器具平均排水流量の代表器具は、浴槽とする。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2.6 L/s"
+      },
+      {
+        "label_official": "2",
+        "text": "3.0 L/s"
+      },
+      {
+        "label_official": "3",
+        "text": "3.4 L/s"
+      },
+      {
+        "label_official": "4",
+        "text": "3.7 L/s"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "集合住宅の排水負荷について、最も適当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "pm.q23.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。集合住宅の排水負荷。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "pm.q23.c02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q23.c03",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "図1では、1階の床の下に地点エー、屋上に大気開放口があります。2階から10階までの9階分の洗面器、浴槽、洗濯機、台所流しの水が立て管を通ってエーに集まります。器具の表を、器具平均排水流量、器具定常流量、排水率の順で読みます。流量の単位はどちらもリットル毎秒です。洗面器は0.75、0.009、1.0。浴槽は1.0、0.05、0.3。洗濯機は0.75、0.033、0.5。台所流しは0.75、0.03、1.0です。図2の横軸は定常流量、縦軸は負荷流量で、どちらもリットル毎秒です。器具平均排水流量ごとに線が分かれています。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "pm.q23.c04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した集合住宅の排水通気設備の系統において、説明したグラフをもとに、い及びろの条件によって算定したエーの箇所の排水管の負荷流量として、最も適当なものは、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "pm.q23.c05",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "条件。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q23.c06",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "い。器具平均排水流量キューディー、器具定常流量及び排水率は、次のとおりとする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q23.c07",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "ろ。器具平均排水流量の代表器具は、浴槽とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "pm.q23.c08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2.6リットル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "pm.q23.c09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3.0リットル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q23.c10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3.4リットル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "pm.q23.c11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。3.7リットル毎秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "pm.q23.c12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "集合住宅の排水負荷について、最も適当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "pm.q23.c13",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。3.0リットル毎秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q23.c14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「3.0リットル毎秒」という内容でした。定常流量は、各器具の定常流量に排水率を掛けて足します。1フロアでは0.009と0.015と0.0165と0.03の和で毎秒0.0705リットルです。9階分は毎秒0.6345リットルです。グラフの横軸でこの値から上に進み、代表器具の浴槽に対応する器具平均排水流量1.0の線と交わる位置を取ります。その高さが負荷流量で、毎秒約3.0リットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "pm.q23.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "各階の定常流量の合計から、代表器具に対応する線を使って負荷流量を求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2.6 L/s",
+      "error_span": null,
+      "covered_by": "pm.q23.c14",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "3.0 L/s",
+      "error_span": null,
+      "covered_by": "pm.q23.c14",
+      "reason_mode": "detailed"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3.4 L/s",
+      "error_span": null,
+      "covered_by": "pm.q23.c14",
+      "reason_mode": "omitted_trivial"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "3.7 L/s",
+      "error_span": null,
+      "covered_by": "pm.q23.c14",
+      "reason_mode": "omitted_trivial"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "イ及びロ",
+      "meaning": "項目のラベル",
+      "reading": "い及びろ"
+    },
+    {
+      "literal": "qd",
+      "meaning": "物理量の単位",
+      "reading": "キューディー"
+    },
+    {
+      "literal": "L/s",
+      "meaning": "物理量の単位",
+      "reading": "リットル毎秒"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "図1では、1階の床の下に地点エー、屋上に大気開放口があります。2階から10階までの9階分の洗面器、浴槽、洗濯機、台所流しの水が立て管を通ってエーに集まります。器具の表を、器具平均排水流量、器具定常流量、排水率の順で読みます。流量の単位はどちらもリットル毎秒です。洗面器は0.75、0.009、1.0。浴槽は1.0、0.05、0.3。洗濯機は0.75、0.033、0.5。台所流しは0.75、0.03、1.0です。図2の横軸は定常流量、縦軸は負荷流量で、どちらもリットル毎秒です。器具平均排水流量ごとに線が分かれています。"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchiku-setsubishi/2025-pm-q23.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": "pm.q23.c14",
+      "kind": "calc",
+      "title": "集合住宅の排水負荷",
+      "rows": [
+        [
+          "1階分",
+          "0.009＋0.015＋0.0165＋0.03＝0.0705 L/s"
+        ],
+        [
+          "9階分",
+          "0.0705×9＝0.6345 L/s"
+        ],
+        [
+          "代表器具が浴槽",
+          "qd＝1.0 L/s"
+        ],
+        [
+          "図から求める負荷流量",
+          "約3.0 L/s"
+        ]
+      ],
+      "pinned_numbers": [
+        "9階分",
+        "0.6345 L/s",
+        "1.0 L/s",
+        "3.0 L/s"
+      ],
+      "progressive": true
+    }
+  ]
+}
