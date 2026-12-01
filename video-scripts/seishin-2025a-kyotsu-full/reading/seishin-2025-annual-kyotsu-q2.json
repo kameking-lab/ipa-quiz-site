@@ -1,0 +1,253 @@
+{
+  "question_id": "seishin-2025-annual-kyotsu-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.sssc.or.jp/shakai/past_exam/pdf/no38/sp_am_01_38.pdf",
+    "answer_url": "https://www.sssc.or.jp/seishin/past_exam/pdf/no28/se_kijun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "事例を読んで，緩和ケアに関する次の記述のうち，最も適切なものを1つ選びなさい。\n〔事　例〕\nＡさん（45歳，女性）は，肺がんstageⅣで抗がん剤治療を受けていたが，全身状態不良のためＢ病院に入院となった。胸部痛の訴えがあり，オピオイドを内服しているが，疼痛｛とうつう｝コントロールは不良である。入院時に主治医より，Ａさん及びキーパーソンである夫に対して，予後は3か月ほどであり，今後の方針としては緩和ケアに移行すると告知した。その後，Ａさんは不安や抑うつ気分を呈するようになった。入院して2週間が経過したが，Ａさんの不安や抑うつ気分は改善を認めない。Ａさんは入院継続を希望しており，夫も自宅での生活に不安を抱えている。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "訪問診療を導入し，自宅退院を促す。"
+      },
+      {
+        "label_official": "2",
+        "text": "不安や抑うつ気分に対して薬物療法を行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "Ａさんの緩和ケアに対する心理的な抵抗感は少ない。"
+      },
+      {
+        "label_official": "4",
+        "text": "夫は緩和ケアの対象ではない。"
+      },
+      {
+        "label_official": "5",
+        "text": "疼痛コントロールは積極的に行わない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "緩和ケアに関する次の記述のうち、最も適切なものを1つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。緩和ケアの事例。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "事例を読んで、緩和ケアに関する次の記述のうち、最も適切なものを1つ選びなさい。事例。エーさん、45歳、女性、は、肺がんエスティーエージーイーローマ数字の4で抗がん剤治療を受けていたが、全身状態不良のためビー病院に入院となった。胸部痛の訴えがあり、オピオイドを内服しているが、疼痛コントロールは不良である。入院時に主治医より、エーさん及びキーパーソンである夫に対して、予後は3か月ほどであり、今後の方針としては緩和ケアに移行すると告知した。その後、エーさんは不安や抑うつ気分を呈するようになった。入院して2週間が経過したが、エーさんの不安や抑うつ気分は改善を認めない。エーさんは入院継続を希望しており、夫も自宅での生活に不安を抱えている。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。訪問診療を導入し、自宅退院を促す。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。不安や抑うつ気分に対して薬物療法を行う。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーさんの緩和ケアに対する心理的な抵抗感は少ない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。夫は緩和ケアの対象ではない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。疼痛コントロールは積極的に行わない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "緩和ケアに関する次の記述のうち、最も適切なものを1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。不安や抑うつ気分に対して薬物療法を行うです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "緩和ケアは身体的苦痛だけでなく精神的苦痛や家族も対象とする全人的ケアです。事例では不安、抑うつが2週間改善していないため、薬物療法による精神症状への対応が最も適切。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。事例ではエーさんが入院継続を希望し、夫も自宅生活に不安を抱えている。本人と家族の意向を無視して自宅退院を促すのは、意思を尊重する緩和ケアの考え方に反する。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。予後告知後に不安や抑うつ気分を呈し改善していないことから、エーさんが緩和ケアへの移行を受け入れることに心理的な負担や抵抗を抱えている可能性があり、抵抗感が少ないとはいえない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。ダブリューエイチオーの緩和ケアの定義では、患者だけでなくその家族も対象とされる。キーパーソンである夫も自宅生活への不安を抱えており、心理的支援やグリーフケアの対象となる。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。緩和ケアでは疼痛など身体症状の緩和が中心的な目標です。事例ではオピオイド内服中でも疼痛コントロールが不良であり、薬剤調整などにより積極的に疼痛を緩和すべきである。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "本人の入院継続希望や疼痛コントロール不良にも留意する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "訪問診療を導入し，自宅退院を促す。",
+      "error_span": "訪問診療を導入し，自宅退院を促す。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "不安や抑うつ気分に対して薬物療法を行う。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Ａさんの緩和ケアに対する心理的な抵抗感は少ない。",
+      "error_span": "Ａさんの緩和ケアに対する心理的な抵抗感は少ない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "夫は緩和ケアの対象ではない。",
+      "error_span": "夫は緩和ケアの対象ではない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "疼痛コントロールは積極的に行わない。",
+      "error_span": "疼痛コントロールは積極的に行わない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "stage",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エスティーエージーイー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "WHO",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ダブリューエイチオー"
+    }
+  ]
+}

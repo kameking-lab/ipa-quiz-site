@@ -1,0 +1,244 @@
+{
+  "question_id": "seishin-2025-annual-kyotsu-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.sssc.or.jp/shakai/past_exam/pdf/no38/sp_am_05_38.pdf",
+    "answer_url": "https://www.sssc.or.jp/seishin/past_exam/pdf/no28/se_kijun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "「令和5年度社会保障費用統計」（国立社会保障・人口問題研究所）による2023年度（令和5年度）の社会保障給付費に関する次の記述のうち，正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "総額は，前年度より増えている。"
+      },
+      {
+        "label_official": "2",
+        "text": "対国内総生産比は，40％を超えている。"
+      },
+      {
+        "label_official": "3",
+        "text": "部門別（「医療」，「年金」，「福祉その他」）の構成割合をみると，最も大きな割合を占めるのは「医療」である。"
+      },
+      {
+        "label_official": "4",
+        "text": "機能別（「高齢」，「保健医療」，「家族」，「失業」など）の構成割合をみると，「家族」の割合は1割に満たない。"
+      },
+      {
+        "label_official": "5",
+        "text": "総額は，2023年度（令和5年度）の国の一般会計歳出予算の総額よりも小さい。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "令和5年度社会保障費用統計による社会保障給付費について、正しいものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。社会保障給付費。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和5年度社会保障費用統計、国立社会保障、人口問題研究所、による2023年度、令和5年度、の社会保障給付費に関する次の記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。総額は、前年度より増えている。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。対国内総生産比は,40パーセントを超えている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。部門別、医療、年金、福祉その他、の構成割合をみると、最も大きな割合を占めるのは、医療、である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。機能別、高齢、保健医療、家族、失業、など、の構成割合をみると、家族、の割合は1割に満たない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。総額は,2023年度、令和5年度、の国の一般会計歳出予算の総額よりも小さい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "令和5年度社会保障費用統計による社会保障給付費について、正しいものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。機能別、高齢、保健医療、家族、失業、など、の構成割合をみると、家族、の割合は1割に満たないです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "機能別では、高齢、と、保健医療、で大半を占め、家族、は1割に満たない。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。2023年度の社会保障給付費の総額は、新型コロナウイルス感染症関連の給付が減ったことなどにより、前年度を下回った。増加したという記述は誤りである。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。社会保障給付費の対国内総生産比は20パーセント台前半の水準です。40パーセントを超えるという記述は実態から大きく外れている。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。部門別構成割合で最も大きいのは、年金、で、4割程度を占める。医療、はこれに次ぐ3割程度であり、最大ではない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について。社会保障給付費の総額は130兆円を超え、2023年度の国の一般会計歳出予算の総額、約114兆円、よりも大きい。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "数値は出題時点の同統計に基づき、後の年度の統計では変わり得る。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "総額は，前年度より増えている。",
+      "error_span": "総額は，前年度より増えている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "対国内総生産比は，40％を超えている。",
+      "error_span": "対国内総生産比は，40％を超えている。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "部門別（「医療」，「年金」，「福祉その他」）の構成割合をみると，最も大きな割合を占めるのは「医療」である。",
+      "error_span": "部門別（「医療」，「年金」，「福祉その他」）の構成割合をみると，最も大きな割合を占めるのは「医療」である。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "機能別（「高齢」，「保健医療」，「家族」，「失業」など）の構成割合をみると，「家族」の割合は1割に満たない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "総額は，2023年度（令和5年度）の国の一般会計歳出予算の総額よりも小さい。",
+      "error_span": "総額は，2023年度（令和5年度）の国の一般会計歳出予算の総額よりも小さい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ]
+}
