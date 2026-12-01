@@ -1,0 +1,274 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-pm-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "介護保険における通所リハビリテーションで正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "主な目的は入浴の支援である。"
+      },
+      {
+        "label_official": "2",
+        "text": "介護老人保健施設で実施できる。"
+      },
+      {
+        "label_official": "3",
+        "text": "利用期間の上限は6 か月である。"
+      },
+      {
+        "label_official": "4",
+        "text": "要介護2 以上の要介護者が対象である。"
+      },
+      {
+        "label_official": "5",
+        "text": "介護保険事業の施設サービスの一つである。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "介護保険における通所リハビリテーションで正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。作業療法士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "介護保険における通所リハビリテーションで正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。主な目的は入浴の支援である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。介護老人保健施設で実施できる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。利用期間の上限は6か月である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。要介護2以上の要介護者が対象である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。介護保険事業の施設サービスの一つである。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "介護保険における通所リハビリテーションで正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。介護老人保健施設で実施できるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「介護老人保健施設で実施できる」という内容でした。介護老人保健施設は、通所リハビリテーションを実施できる事業所の一つです。正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「主な目的は入浴の支援である」という内容でした。主な目的は心身機能や生活機能の維持、向上を図るリハビリテーションです。入浴の支援は付随的なサービスにとどまり、主目的ではない。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「利用期間の上限は6か月である」という内容でした。利用期間に一律の上限はなく、ケアプランに基づいて継続できます。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「要介護2以上の要介護者が対象である」という内容でした。要介護1以上の要介護者が対象です。要介護2以上に限られない。なお要支援者は、介護予防通所リハビリテーションの対象です。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「介護保険事業の施設サービスの一つである」という内容でした。通所リハビリテーションは居宅サービスです。施設サービスは、介護老人福祉施設、介護老人保健施設、介護医療院への入所です。誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "介護老人保健施設は、通所リハビリテーションを実施できる事業所の一つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "主な目的は入浴の支援である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "介護老人保健施設で実施できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "利用期間の上限は6 か月である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "要介護2 以上の要介護者が対象である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "介護保険事業の施設サービスの一つである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "作業療法士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "介護老人保健施設で実施できる"
+        ],
+        [
+          "判断の理由",
+          "介護老人保健施設は、通所リハビリテーションを実施できる事業所の1つです"
+        ]
+      ]
+    }
+  ]
+}

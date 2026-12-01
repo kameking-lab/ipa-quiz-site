@@ -1,0 +1,279 @@
+{
+  "question_id": "sagyo-ryohoshi-2024-annual-pm-q63",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-09seitou.pdf"
+  },
+  "original": {
+    "prompt": "体温で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "体内の熱は呼気から放散される。"
+      },
+      {
+        "label_official": "2",
+        "text": "熱産生は骨格筋に次いで心臓が大きい。"
+      },
+      {
+        "label_official": "3",
+        "text": "激しい運動でも直腸温は40 ℃を超えない。"
+      },
+      {
+        "label_official": "4",
+        "text": "腹腔には体温の変化を検出する受容器がない。"
+      },
+      {
+        "label_official": "5",
+        "text": "体温が1 ℃上昇すると基礎代謝は約1 % 増える。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "体温で正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問63。作業療法士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "体温で正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。体内の熱は呼気から放散される。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。熱産生は骨格筋に次いで心臓が大きい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。激しい運動でも直腸温は40度を超えない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。腹腔には体温の変化を検出する受容器がない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。体温が1度上昇すると基礎代謝は約1パーセント増える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "体温で正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。体内の熱は呼気から放散されるです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「体内の熱は呼気から放散される」という内容でした。呼気は体温近くまで温められ、水蒸気を含んで排出されます。そのため気道からの蒸発と加温空気の排出で熱が放散されます。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「熱産生は骨格筋に次いで心臓が大きい」という内容でした。安静時の熱産生は肝臓や骨格筋などが大きく、運動時は骨格筋が最大になります。心臓が骨格筋に次ぐ産熱器官という関係は成り立ちません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「激しい運動でも直腸温は40度を超えない」という内容でした。激しい運動では産熱が放熱を上回り、直腸温は40度前後かそれ以上に上昇することがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「腹腔には体温の変化を検出する受容器がない」という内容でした。体温調節に関わる温度受容器は、視床下部などの脳、脊髄、皮膚だけでなく、腹腔内臓などの深部組織にも存在します。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「体温が1度上昇すると基礎代謝は約1パーセント増える」という内容でした。体温が1度上昇すると、基礎代謝は約13パーセント増加するとされます。約1パーセントではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "呼気は体温近くまで温められ、水蒸気を含んで排出されます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "体内の熱は呼気から放散される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "熱産生は骨格筋に次いで心臓が大きい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "激しい運動でも直腸温は40 ℃を超えない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "腹腔には体温の変化を検出する受容器がない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "体温が1 ℃上昇すると基礎代謝は約1 % 増える。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "%",
+      "meaning": "単位",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "作業療法士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "体内の熱は呼気から放散される"
+        ],
+        [
+          "判断の理由",
+          "呼気は体温近くまで温められ、水蒸気を含んで排出されます"
+        ]
+      ]
+    }
+  ]
+}
