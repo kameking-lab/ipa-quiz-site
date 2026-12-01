@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はア。片落としです。",
+      "say": "正解はア。両端のうち片方だけを数える片落としです。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "開始日と終了日の片方だけを数える方法が片落としであり、21引く12イコール9日となる。",
+      "say": "アの片落としは、最初の日と最後の日のうち、片方だけを数える方法です。条件は1月12日から1月21日までです。21から12を引くと9日になります。両端入れなら両方の日を数えるので、9日に1日を足して10日です。",
       "transform_codes": [
         "format",
         "formula"
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "両端入れなら両日を含むため10日です。",
+      "say": "両端を数える日数は、片方だけを数える日数より1日多くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,7 +199,7 @@
       "judgement_span": "片落とし",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": "s13"
     },
     {
       "choice_label": "イ",
@@ -277,6 +277,28 @@
       "literal": "＝",
       "meaning": "等号",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "期間の日数の数え方",
+      "rows": [
+        [
+          "片落とし",
+          "21 − 12 ＝ 9日"
+        ],
+        [
+          "両端入れ",
+          "9 ＋ 1 ＝ 10日"
+        ]
+      ],
+      "pinned_numbers": [
+        "1月12日",
+        "1月21日"
+      ],
+      "progressive": true
     }
   ]
 }

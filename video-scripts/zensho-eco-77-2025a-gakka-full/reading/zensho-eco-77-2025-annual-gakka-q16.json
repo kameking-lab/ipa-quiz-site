@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はまる。判定する部分は正しいです。",
+      "say": "正解はまる。売り手が運賃と保険料まで負担するシーアイエフ価格です。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "シー・アイ・エフ価格は、商品を本船に積み込むまでの費用に海上運賃と海上保険料を加えた条件の価格であり、判定する部分は正しい。",
+      "say": "まるは、元のシーアイエフ価格という言葉が正しいという判定です。海上運賃は船で運ぶ料金です。海上保険料は、船で運ぶ間の事故の損害に備える料金です。",
       "transform_codes": [
         "format",
         "label"
@@ -187,7 +187,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "したがってまるとなる。",
+      "say": "売り手が船積みまでの費用に加え、その運賃と保険料も負担します。これがシーアイエフ価格に当たります。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。エフ・オー・ビー価格は、船積み港で本船に積み込むまでの費用を売り手が負担する条件の価格です。",
+      "say": "ウのエフオービー価格は、売り手の費用負担が商品を船に積むところまでです。海上運賃と海上保険料まで含む今回の説明とは合いません。",
       "transform_codes": [
         "format",
         "label"
@@ -208,7 +208,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "海上運賃に加え、海上保険料も売り手が負担する点を確認します。",
+      "say": "船積みまでにかかる費用に、海上運賃と海上保険料が加わるかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -260,7 +260,7 @@
       "judgement_span": "下線部は正しい（○）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": "s13"
     }
   ],
   "symbols": [
@@ -293,6 +293,26 @@
       "literal": "FOB",
       "meaning": "略号または識別ラベル",
       "reading": "エフ・オー・ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "船で運ぶ取引の価格",
+      "rows": [
+        [
+          "CIF価格",
+          "船積みまでの費用＋海上運賃＋海上保険料"
+        ],
+        [
+          "FOB価格",
+          "船積みまでの費用"
+        ]
+      ]
     }
   ]
 }

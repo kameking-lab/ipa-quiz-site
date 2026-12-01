@@ -218,7 +218,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。運転資金です。",
+      "say": "正解はイ。日々の営業に必要なお金は運転資金です。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "原材料の仕入れや日々の経費など、通常の営業を続けるために必要な資金は運転資金です。",
+      "say": "イの運転資金は、ふだんの営業を続けるために必要なお金です。例えば、商品が売れて代金が入るより先に、材料の仕入代や給料を払うことがあります。その支払いを支えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。設備資金は建物や機械などを取得するためのもので、日常の仕入れ・経費とは用途が違う。",
+      "say": "アの設備資金は、建物や機械など、長く使う設備を買うためのお金です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -244,7 +244,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。長期資金は期間による分類であり、下線部で問われる日常業務用という用途の名称ではありません。",
+      "say": "ウの長期資金は、長い期間使えるように確保するお金です。使い道を示す言葉ではありません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -252,7 +252,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "建物や機械の取得に使う設備資金とは用途が違う。",
+      "say": "資金を何に使うかという分類と、何年用意するかという分類は別です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "設備資金",
       "error_span": "設備資金",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     },
     {
@@ -272,7 +272,7 @@
       "judgement_span": "運転資金",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s19"
+      "covered_by": "s20"
     },
     {
       "choice_label": "ウ",
@@ -298,6 +298,27 @@
       "literal": "下線部⒜",
       "meaning": "指定された下線部",
       "reading": "印エーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s20",
+      "kind": "compare",
+      "title": "会社が確保する資金",
+      "rows": [
+        [
+          "運転資金",
+          "日々の仕入れや人件費"
+        ],
+        [
+          "設備資金",
+          "建物や機械の購入"
+        ],
+        [
+          "長期資金",
+          "期間による分類"
+        ]
+      ]
     }
   ]
 }

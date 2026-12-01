@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。550円です。",
+      "say": "正解はイ。同じ銀行の本支店宛で3万円以上なので、手数料は550円です。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "振込先も青空銀行なので当行本支店宛を選び、金額350000円は3万円以上に当たる。",
+      "say": "イの550円が当てはまる条件から確認します。青空銀行の清風支店から、同じ青空銀行の桜川支店に振り込みます。したがって、同じ銀行の本支店宛です。",
       "transform_codes": [
         "format"
       ],
@@ -252,7 +252,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "資料の交点は550円であり、他行宛の770円ではありません。",
+      "say": "金額は35万円で、3万円以上です。同じ銀行の本支店宛で、3万円以上の振り込みには550円がかかります。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -260,7 +260,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。440円は当行本支店宛でも3万円未満の場合であり、350000円には適用されない。",
+      "say": "アの440円も、同じ銀行の本支店宛の料金です。ただし3万円未満のときに使います。",
       "transform_codes": [
         "format"
       ],
@@ -270,7 +270,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。660円は他行宛の3万円未満の区分であり、銀行と金額の両方が条件に合わない。",
+      "say": "ウの660円は、別の銀行宛で3万円未満のときの料金です。振込先と金額の両方が今回と違います。",
       "transform_codes": [
         "format"
       ],
@@ -280,7 +280,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。770円は他行宛の3万円以上の区分であり、振込先も青空銀行という条件に合わない。",
+      "say": "エの770円は、別の銀行宛で3万円以上のときの料金です。金額の区分は合いますが、今回は振込先も同じ銀行です。",
       "transform_codes": [
         "format"
       ],
@@ -290,7 +290,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "振込手数料は、銀行が同じかどうかと振込額の区分で決まります。",
+      "say": "振込手数料の表は、先に同じ銀行かを見てから、振込額がどの区分に入るかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -310,7 +310,7 @@
       "judgement_span": "550円",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s19"
+      "covered_by": "s20"
     },
     {
       "choice_label": "ウ",
@@ -368,6 +368,34 @@
       "literal": "下線部⒟",
       "meaning": "指定された下線部",
       "reading": "印ディーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s20",
+        "s21"
+      ],
+      "kind": "table",
+      "title": "振込手数料の区分",
+      "rows": [
+        [
+          "当行本支店宛・3万円未満",
+          "440円"
+        ],
+        [
+          "当行本支店宛・3万円以上",
+          "550円"
+        ],
+        [
+          "他行宛・3万円未満",
+          "660円"
+        ],
+        [
+          "他行宛・3万円以上",
+          "770円"
+        ]
+      ]
     }
   ]
 }

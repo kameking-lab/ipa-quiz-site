@@ -226,7 +226,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はア。注文を受けたことを買い手に伝える書類のことです。",
+      "say": "正解はア。注文請書は、注文を引き受けたことを買い手に伝える書類です。",
       "transform_codes": [
         "label"
       ],
@@ -236,7 +236,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "注文請書は、売り手が注文を受けて承諾したことを買い手に伝える書類です。",
+      "say": "アは、注文を受けたことを買い手に伝える書類でした。注文請書を出すのは売り手です。買い手が頼んだ品物や数量で注文を引き受けたことを伝えます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -244,7 +244,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。受け払いの証拠となるのは領収証などであり、注文を受けたことだけを伝えるものではありません。",
+      "say": "ウは、代金の受け払いの証拠でした。それが領収証で、受け取ったお金があるときに発行します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -252,7 +252,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。代金を請求するのは請求書であり、注文の承諾を伝える注文請書とは違う。",
+      "say": "イは、商品の代金を求める書類でした。それが請求書で、支払ってほしい金額を伝えます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -260,7 +260,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "代金の請求をする請求書や、受け払いを証明する領収証とは役割が違う。",
+      "say": "取引の書類は、注文を引き受ける、代金を求める、代金を受け取るという3つの場面で整理できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -272,14 +272,14 @@
       "judgement_span": "注文を受けたことを買い手に伝える書類のこと。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s19"
+      "covered_by": "s20"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "注文を受けた商品の代金を請求する書類のこと。",
       "error_span": "注文を受けた商品の代金を請求する書類のこと。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -324,6 +324,27 @@
       "literal": "下線部⒝",
       "meaning": "指定された下線部",
       "reading": "印ビーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s20",
+      "kind": "steps",
+      "title": "注文から支払いまでの書類",
+      "rows": [
+        [
+          "注文を受ける",
+          "注文請書"
+        ],
+        [
+          "代金を求める",
+          "請求書"
+        ],
+        [
+          "代金を受け取る",
+          "領収証"
+        ]
+      ]
     }
   ]
 }

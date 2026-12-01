@@ -179,7 +179,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はまる。判定する部分は正しいです。",
+      "say": "正解はまる。両替した金額は3万円です。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "1ドル150円の条件では、200かける150イコール30000円となる。",
+      "say": "まるは、3万円という両替結果が正しいという判定です。条件は200ドル、1ドルあたり150円、手数料なしです。",
       "transform_codes": [
         "format",
         "formula"
@@ -200,7 +200,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "設問では手数料を考えないため、判定する部分の金額は正しくまるとなる。",
+      "say": "1ドルごとに150円を受け取るので、200に150を掛けます。受け取るのは3万円です。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "円に直すときは、ドルの金額に、1ドルあたりの円の金額をかけます。",
+      "say": "1ドルで受け取る円の金額を、持っているドルの数だけ足すと考えましょう。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -262,7 +262,7 @@
       "judgement_span": "下線部は正しい（○）",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s13"
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -320,6 +320,32 @@
       "literal": "×",
       "meaning": "乗算",
       "reading": "かける"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15"
+      ],
+      "kind": "calc",
+      "title": "200ドルを円に直す",
+      "rows": [
+        [
+          "1ドル分",
+          "150円"
+        ],
+        [
+          "200ドル分",
+          "200 × 150 ＝ 30,000円"
+        ]
+      ],
+      "pinned_numbers": [
+        "200ドル",
+        "150円/ドル",
+        "手数料なし"
+      ],
+      "progressive": true
     }
   ]
 }

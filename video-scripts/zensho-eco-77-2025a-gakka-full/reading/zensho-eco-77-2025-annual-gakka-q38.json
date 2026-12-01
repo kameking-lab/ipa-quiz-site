@@ -232,7 +232,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。手形の割引きです。",
+      "say": "正解はウ。支払期日より前に現金化する手形の割引きです。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "満期前の手形を銀行などに持ち込み、額面から利息相当分を差し引いた金額を受け取るのは手形の割引きです。",
+      "say": "ウの手形の割引きは、期日を待たずにお金を受け取る方法です。手形は、決めた日にお金を支払う約束を記した書類です。銀行などは、手形に書かれた金額から利息に当たる分を差し引いて払います。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -250,7 +250,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。裏書きは手形を他人へ譲渡するときの行為であり、銀行で満期前に現金化する名称ではありません。",
+      "say": "アの手形の裏書きは、手形の裏面に必要な事項を書いて、別の人へ譲る方法などです。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -258,7 +258,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。不渡りは期日に支払われないことであり、利息を差し引いて現金化する行為ではありません。",
+      "say": "イの手形の不渡りは、支払うはずの日に支払われないことです。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -266,7 +266,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "裏書きは譲渡、不渡りは期日に支払われないことを指す。",
+      "say": "手形の割引きでは、受け取る日が早くなる代わりに、受け取る金額が額面より少なくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -277,7 +277,7 @@
       "verdict": "incorrect",
       "judgement_span": "手形の裏書き",
       "error_span": "手形の裏書き",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s22"
     },
     {
@@ -285,7 +285,7 @@
       "verdict": "incorrect",
       "judgement_span": "手形の不渡り",
       "error_span": "手形の不渡り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s23"
     },
     {
@@ -294,7 +294,7 @@
       "judgement_span": "手形の割引き",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s20"
+      "covered_by": "s21"
     }
   ],
   "symbols": [
@@ -322,6 +322,27 @@
       "literal": "下線部⒞",
       "meaning": "指定された下線部",
       "reading": "印シーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s21",
+      "kind": "compare",
+      "title": "手形の扱い",
+      "rows": [
+        [
+          "割引き",
+          "期日より前に現金化"
+        ],
+        [
+          "裏書き",
+          "他の人に譲るときなどに記入"
+        ],
+        [
+          "不渡り",
+          "期日に支払われない"
+        ]
+      ]
     }
   ]
 }

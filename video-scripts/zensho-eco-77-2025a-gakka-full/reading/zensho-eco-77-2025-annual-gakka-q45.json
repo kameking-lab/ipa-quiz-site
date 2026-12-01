@@ -226,7 +226,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。見積依頼書です。",
+      "say": "正解はイ。価格などを知らせてほしいと頼む見積依頼書です。",
       "transform_codes": [
         "label"
       ],
@@ -236,7 +236,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "商品の仕様や取引条件を示し、価格などの提示を求める書類は見積依頼書です。",
+      "say": "イの見積依頼書は、買い手から売り手に出す書類です。欲しい商品の仕様、つまり大きさや材料などの条件を示し、いくらで売れるか尋ねます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -244,7 +244,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。物品受領書は商品を受け取ったことを証明するもので、価格の問い合わせ用ではありません。",
+      "say": "アの物品受領書は、商品を受け取ったことを伝える書類です。商品が届いた後に使います。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -252,7 +252,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。見積書は問い合わせに対し売り手が価格や条件を提示する書類であり、送る側が逆です。",
+      "say": "ウの見積書は、売り手が価格などを提示する書類です。買い手の依頼に対する回答に当たります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -260,7 +260,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "売り手から提示される見積書、受領を証明する物品受領書と送付目的が異なる。",
+      "say": "代金を知りたい買い手の依頼と、代金を提示する売り手の回答を分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -280,7 +280,7 @@
       "judgement_span": "見積依頼書",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s19"
+      "covered_by": "s20"
     },
     {
       "choice_label": "ウ",
@@ -324,6 +324,23 @@
       "literal": "下線部⒜",
       "meaning": "指定された下線部",
       "reading": "印エーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s20",
+      "kind": "steps",
+      "title": "見積もりのやりとり",
+      "rows": [
+        [
+          "買い手から依頼",
+          "見積依頼書"
+        ],
+        [
+          "売り手から回答",
+          "見積書"
+        ]
+      ]
     }
   ]
 }

@@ -218,7 +218,7 @@
       "id": "s19",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。一定期間における経営成績を明らかにするための報告書のことです。",
+      "say": "正解はウ。損益計算書は、一定期間の経営成績を示します。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "損益計算書は一定期間の収益と費用から経営成績を示す報告書です。",
+      "say": "ウは、一定期間の経営成績を示す書類でした。損益計算書には、売上などの収益と、給料や仕入れなどの費用が載ります。その差を見ると、その期間に利益が出たかが分かります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -236,7 +236,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。現金の増減を示す報告書はキャッシュ・フロー計算書です。",
+      "say": "アは、現金の増減を区分して示す書類でした。現金の流れを報告するキャッシュフロー計算書です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -244,7 +244,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。一定時点の財政状態を示す報告書は貸借対照表です。",
+      "say": "イは、一定時点の財政状態を示す書類でした。その日に会社が持つ財産や負っている借金などを表す貸借対照表です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -252,7 +252,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "現金の増減を示すものはキャッシュ・フロー計算書、一定時点の財政状態を示すものは貸借対照表です。",
+      "say": "会社の報告書は、利益、現金の増減、ある時点の財産や借金で役割を見分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "企業の現金の増減を一定の区分で表示した報告書のこと。",
       "error_span": "企業の現金の増減を一定の区分で表示した報告書のこと。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s21"
     },
     {
@@ -271,7 +271,7 @@
       "verdict": "incorrect",
       "judgement_span": "一定時点の財政状態を明らかにするための報告書のこと。",
       "error_span": "一定時点の財政状態を明らかにするための報告書のこと。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -280,7 +280,7 @@
       "judgement_span": "一定期間における経営成績を明らかにするための報告書のこと。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s19"
+      "covered_by": "s20"
     }
   ],
   "symbols": [
@@ -298,6 +298,27 @@
       "literal": "下線部⒝",
       "meaning": "指定された下線部",
       "reading": "印ビーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s20",
+      "kind": "compare",
+      "title": "会社の主な報告書",
+      "rows": [
+        [
+          "損益計算書",
+          "一定期間の収益・費用・利益"
+        ],
+        [
+          "キャッシュフロー計算書",
+          "一定期間の現金の増減"
+        ],
+        [
+          "貸借対照表",
+          "一定時点の財産と借金など"
+        ]
+      ]
     }
   ]
 }

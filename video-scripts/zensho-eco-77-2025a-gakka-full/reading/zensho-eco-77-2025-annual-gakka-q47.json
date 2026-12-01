@@ -218,7 +218,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はイ。検収です。",
+      "say": "正解はイ。納品された品物を確認する検収です。",
       "transform_codes": [
         "label"
       ],
@@ -228,7 +228,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "届いた商品の種類や数量が注文と一致するか、破損や汚れがないかを点検する作業は検収です。",
+      "say": "イの検収は、品物が届いた後に、約束どおりか調べることです。品物の種類や数を注文と照合し、壊れたり汚れたりしていないかも見ます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -236,7 +236,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。入札は条件を提示して取引相手を選ぶ方法であり、届いた商品の点検ではありません。",
+      "say": "アの入札は、価格などの条件を出して候補の中から取引先を選ぶ方法です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -244,7 +244,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウ。呈示は書類などを相手に示すことであり、品違い・破損などの点検の名称ではありません。",
+      "say": "ウの呈示とは、書類などを相手に示すことです。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -252,7 +252,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "取引先を競争で選ぶ入札や、書類を差し出す呈示ではありません。",
+      "say": "検収では、注文した品物や数量と、届いた品物の状態を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -263,7 +263,7 @@
       "verdict": "incorrect",
       "judgement_span": "入札",
       "error_span": "入札",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -272,14 +272,14 @@
       "judgement_span": "検収",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s18"
+      "covered_by": "s19"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "呈示",
       "error_span": "呈示",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -322,6 +322,27 @@
       "literal": "下線部⒞",
       "meaning": "指定された下線部",
       "reading": "印シーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s19",
+      "kind": "table",
+      "title": "検収で確かめること",
+      "rows": [
+        [
+          "種類",
+          "注文品と同じか"
+        ],
+        [
+          "数量",
+          "過不足はないか"
+        ],
+        [
+          "状態",
+          "破損や汚れはないか"
+        ]
+      ]
     }
   ]
 }

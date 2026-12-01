@@ -246,7 +246,7 @@
       "id": "s22",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。間接金融です。",
+      "say": "正解はウ。金融機関が預金を受け入れて貸し出す間接金融です。",
       "transform_codes": [
         "label"
       ],
@@ -256,7 +256,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "金融機関が預金を受け入れ、その資金を借り手へ貸す方法は間接金融です。",
+      "say": "ウの間接金融では、預金者が銀行などにお金を預けます。銀行は集めた資金を、会社などに貸し出します。資金を出す人と使う人の間に銀行が入る例です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -264,7 +264,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。投資信託は多数の資金をまとめて運用する仕組みであり、預金を原資に銀行が貸す説明ではありません。",
+      "say": "アの投資信託は、多くの人から集めたお金をまとめて株式などで運用する商品です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -272,7 +272,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。直接金融では、資金の出し手と受け手が株式などを介して結び付き、銀行の預金・貸出を経由しない。",
+      "say": "イの直接金融では、会社が出した株式などを投資家が買います。投資家が資金を会社に出す関係です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -280,7 +280,7 @@
       "id": "s26",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "資金の出し手と受け手が証券などを通じて直接結び付く直接金融とは異なる。",
+      "say": "お金を必要とする人に届くまでに、誰が資金を集めて貸すかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -291,7 +291,7 @@
       "verdict": "incorrect",
       "judgement_span": "投資信託",
       "error_span": "投資信託",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s24"
     },
     {
@@ -308,7 +308,7 @@
       "judgement_span": "間接金融",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s22"
+      "covered_by": "s23"
     }
   ],
   "symbols": [
@@ -326,6 +326,23 @@
       "literal": "下線部⒜",
       "meaning": "指定された下線部",
       "reading": "印エーの部分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s23",
+      "kind": "compare",
+      "title": "お金が届く経路",
+      "rows": [
+        [
+          "間接金融",
+          "預金者 → 銀行の貸出 → 会社"
+        ],
+        [
+          "直接金融",
+          "投資家 → 株式の購入 → 会社"
+        ]
+      ]
     }
   ]
 }

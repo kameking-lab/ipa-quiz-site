@@ -255,7 +255,7 @@
       "id": "s21",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。9回です。",
+      "say": "正解はウ。取引は9回です。",
       "transform_codes": [
         "format",
         "label"
@@ -266,7 +266,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "卸売業者が1社介在すると、生産者4社から卸売業者への4取引と、卸売業者から小売業者5社への5取引になる。",
+      "say": "ウの9回を確かめます。条件は、生産者4社、間に入る卸売業者1社、小売業者5社です。",
       "transform_codes": [
         "format"
       ],
@@ -276,7 +276,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "合計は4足す5イコール9回です。",
+      "say": "生産者から卸売業者への取引は4回です。卸売業者から小売業者への取引は5回です。4と5を足して9回になります。",
       "transform_codes": [
         "format",
         "formula"
@@ -287,7 +287,7 @@
       "id": "s24",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "仲介する1社が入る場合は、仲介先の前後の取引本数を足します。",
+      "say": "仲介する卸売業者が1社なら、卸売業者へ入る取引と、そこから出る取引を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -315,7 +315,7 @@
       "judgement_span": "９回",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s21"
+      "covered_by": "s22"
     }
   ],
   "figures": [
@@ -366,6 +366,36 @@
       "literal": "＋",
       "meaning": "加算",
       "reading": "足す"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s22",
+        "s23"
+      ],
+      "kind": "calc",
+      "title": "卸売業者を通る取引",
+      "rows": [
+        [
+          "生産者から卸売業者",
+          "4回"
+        ],
+        [
+          "卸売業者から小売業者",
+          "5回"
+        ],
+        [
+          "合計",
+          "4 ＋ 5 ＝ 9回"
+        ]
+      ],
+      "pinned_numbers": [
+        "生産者4社",
+        "卸売業者1社",
+        "小売業者5社"
+      ],
+      "progressive": true
     }
   ]
 }

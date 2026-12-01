@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。雇用保険です。",
+      "say": "正解はウ。仕事を失ったときなどに支える雇用保険です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "失業時の給付と育児・介護休業中の給付を扱うのは雇用保険です。",
+      "say": "ウは雇用保険でした。雇用とは、会社などに雇われて働くことです。仕事を失い、次の仕事を探す間の生活を支えます。育児や介護で仕事を休む間にも給付があります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エ。厚生年金保険は、老齢・障がい・死亡による所得の喪失などに備える制度です。",
+      "say": "エの厚生年金保険は、老後や障がいなどに備える制度です。次の仕事を探す間の給付とは目的が違います。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。健康保険は、業務外の病気やけがの治療などに備える制度です。",
+      "say": "アの健康保険は、仕事以外で病気やけがをしたときの医療費などを支えます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。労災保険は、業務中や通勤途中の災害を補償する制度です。",
+      "say": "イの労災保険は、仕事や通勤が原因のけがや病気を補償します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オ。法定外福利制度は、住宅手当など企業が任意で設ける福利厚生です。",
+      "say": "オの法定外福利制度は、住宅手当など、会社が自社の従業員のために設ける制度です。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -185,7 +185,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "業務上の災害を扱う労災保険や、病気などに備える健康保険と区別する。",
+      "say": "保険の名前を選ぶときは、何が原因で収入が減るのかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -213,7 +213,7 @@
       "judgement_span": "雇用保険",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": "s11"
     },
     {
       "choice_label": "エ",
@@ -248,6 +248,31 @@
       "literal": "⑴　",
       "meaning": "小問番号",
       "reading": "小問1。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "休む理由と保険",
+      "rows": [
+        [
+          "失業・育児や介護で休業",
+          "雇用保険"
+        ],
+        [
+          "仕事や通勤でけが",
+          "労災保険"
+        ],
+        [
+          "仕事以外で病気",
+          "健康保険"
+        ],
+        [
+          "老後や障がい",
+          "厚生年金保険"
+        ]
+      ]
     }
   ]
 }

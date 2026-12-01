@@ -221,7 +221,7 @@
       "id": "s18",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解はウ。空欄1、株式会社陽輪電鉄空欄2、株式会社月影商会です。",
+      "say": "正解はウ。宛名は株式会社陽輪電鉄、発行者は株式会社月影商会です。",
       "transform_codes": [
         "format",
         "label"
@@ -232,7 +232,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "領収証の宛名空欄1、は代金を支払う買い手の株式会社陽輪電鉄、発行者空欄2、は代金を受け取る売り手の株式会社月影商会です。",
+      "say": "ウは、宛名が陽輪電鉄で、発行者が月影商会という組み合わせです。領収証は、代金を受け取った人が、払った人に渡す証明です。",
       "transform_codes": [
         "label"
       ],
@@ -242,7 +242,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "比較対象だった電華商会は売買の相手方ではありません。",
+      "say": "陽輪電鉄がストラップ代を支払いました。受け取った月影商会が、陽輪電鉄の名前を宛名にして発行します。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -250,7 +250,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "ア。宛名空欄1、は買い手でよいが、売り手は電華商会ではなく月影商会に決まっている。",
+      "say": "アは、宛名が陽輪電鉄で、発行者が電華商会でした。宛名は合っていますが、今回の代金を受け取った会社は月影商会です。",
       "transform_codes": [
         "label"
       ],
@@ -260,7 +260,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。買い手の陽輪電鉄が代金を払い、売り手の月影商会が領収証を出すため、両者が逆です。",
+      "say": "イは、宛名が月影商会で、発行者が陽輪電鉄でした。今回の払った側と受け取った側を逆に入れています。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -268,7 +268,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "領収証では、支払った側が宛先、受け取った側が発行者です。",
+      "say": "領収証の宛名には払った側、発行者には代金を受け取った側が入ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -296,7 +296,7 @@
       "judgement_span": "①株式会社陽輪電鉄　　　②株式会社月影商会",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s18"
+      "covered_by": "s19"
     }
   ],
   "figures": [
@@ -343,6 +343,26 @@
       "literal": "②",
       "meaning": "穴埋め箇所",
       "reading": "空欄2、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s19",
+        "s20"
+      ],
+      "kind": "steps",
+      "title": "代金と領収証の流れ",
+      "rows": [
+        [
+          "代金",
+          "陽輪電鉄 → 月影商会"
+        ],
+        [
+          "領収証",
+          "月影商会 → 陽輪電鉄"
+        ]
+      ]
     }
   ]
 }
