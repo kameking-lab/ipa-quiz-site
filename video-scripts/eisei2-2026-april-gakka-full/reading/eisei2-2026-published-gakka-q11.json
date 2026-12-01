@@ -1,0 +1,345 @@
+{
+  "question_id": "eisei2-2026-published-gakka-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.exam.or.jp/wp-content/uploads/2026/04/LC20260414-1.pdf",
+    "answer_url": "https://www.exam.or.jp/wp-content/uploads/2026/04/LC20260414-1.pdf"
+  },
+  "original": {
+    "prompt": "1,000人を対象としたある疾病のスクリーニング検査の結果と精密検査結果によるその疾病の有無は下表のとおりであった。このスクリーニング検査の偽陽性率及び偽陰性率の近似値の組合せとして、適切なものは(１)～(５)のうちどれか。\nただし、偽陽性率とは、疾病無しの者を陽性と判定する率をいい、偽陰性率とは、疾病有りの者を陰性と判定する率をいう。\n\n| 精密検査による疾病の有無 | スクリーニング陽性 | スクリーニング陰性 |\n| --- | ---: | ---: |\n| 疾病有り | 35人 | 10人 |\n| 疾病無し | 160人 | 795人 |\n\n選択肢は「偽陽性率（％）／偽陰性率（％）」の順です。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "16.0 0.1"
+      },
+      {
+        "label_official": "2",
+        "text": "16.0 1.2"
+      },
+      {
+        "label_official": "3",
+        "text": "16.8 1.2"
+      },
+      {
+        "label_official": "4",
+        "text": "16.8 22.2"
+      },
+      {
+        "label_official": "5",
+        "text": "20.1 22.2"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "適切な組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。検査結果の評価。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1,000人を対象としたある疾病のスクリーニング検査の結果と精密検査結果によるその疾病の有無は下表のとおりであった。このスクリーニング検査の偽陽性率および偽陰性率の近似値の組合せとして、適切なものは1番から5番のうちどれか。 ただし、偽陽性率とは、疾病無しの者を陽性と判定する率をいい、偽陰性率とは、疾病有りの者を陰性と判定する率をいう。 表の項目は、精密検査による疾病の有無、スクリーニング陽性、スクリーニング陰性です。 精密検査による疾病の有無は、疾病有り。スクリーニング陽性は、35人。スクリーニング陰性は、10人。 精密検査による疾病の有無は、疾病無し。スクリーニング陽性は、160人。スクリーニング陰性は、795人。 選択肢は「偽陽性率、パーセント、次に、偽陰性率、パーセント、」の順です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、16.0 0.1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、16.0 1.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、16.8 1.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、16.8 22.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、20.1 22.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切な組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。16.8 22.2です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。1,000人、35人、10人、160人、795人です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「16.8 22.2」という内容でした。疾病無し955人のうち偽陽性160人なので160割る955およそ16.8パーセント、疾病有り45人のうち偽陰性10人なので10割る45およそ22.2パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「16.0 0.1」という内容でした。偽陽性率の分母は全受診者1,000人ではなく疾病無し955人で、160割る955およそ16.8パーセントです。偽陰性率も疾病有り45人を分母とし10割る45およそ22.2パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「16.0 1.2」という内容でした。16.0パーセントは160割る1,000と全受診者を分母にした値、1.2パーセントは10割る805と陰性者を分母にした値です。どちらも疾病の有無別の正しい分母ではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「16.8 1.2」という内容でした。偽陽性率16.8パーセントは正しいものの、偽陰性率は陰性者805人で割らず、疾病有り45人のうち陰性だった10人で計算し22.2パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「20.1 22.2」という内容でした。20.1パーセントは160割る795と真陰性者だけを分母にした値です。偽陽性率の分母には偽陽性160人も含む疾病無し955人を使います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "偽陽性率は「疾病無しの者のうち陽性と判定された者の割合」なので、160割る、160足す795、イコール160割る955およそ16.8パーセントです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "16.8 22.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "16.0 0.1",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "16.0 1.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "16.8 1.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "20.1 22.2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "％",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "／",
+      "meaning": "、次に、",
+      "reading": "、次に、"
+    },
+    {
+      "literal": "≒",
+      "meaning": "およそ",
+      "reading": "およそ"
+    },
+    {
+      "literal": "÷",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "＋",
+      "meaning": "足す",
+      "reading": "足す"
+    },
+    {
+      "literal": "＝",
+      "meaning": "イコール",
+      "reading": "イコール"
+    },
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "検査結果の評価",
+      "rows": [
+        [
+          "条件1",
+          "1,000人"
+        ],
+        [
+          "条件2",
+          "35人"
+        ],
+        [
+          "条件3",
+          "10人"
+        ],
+        [
+          "計算結果",
+          "16.8 22.2"
+        ]
+      ],
+      "pinned_numbers": [
+        "1,000人",
+        "35人",
+        "10人",
+        "160人",
+        "795人"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "16.8 22.2",
+      "source": "https://www.exam.or.jp/lckohyo/"
+    }
+  ]
+}
