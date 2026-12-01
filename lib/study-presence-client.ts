@@ -1,4 +1,3 @@
-import { nativeClient } from "@/mobile/shared/contracts";
 import { LS_KEYS } from "@/lib/storage/keys";
 import { canonicalPresenceExam, isPresenceBot, PRESENCE_POLL_MS, PRESENCE_VISITOR_ID, PRESENCE_WINDOW_MS } from "@/lib/study-presence";
 import { presenceRetryAfterMs } from "@/lib/study-presence-contract";
@@ -72,7 +71,7 @@ async function sendAnswer(answer: { exam: string; answeredAt: number }) {
 
 /** Called by existing answer handlers. Only the latest answer in a burst needs a write. */
 export function reportStudyAnswer(exam: string | null | undefined): void {
-  if (!exam || typeof window === "undefined" || nativeClient() || navigator.webdriver ||
+  if (!exam || typeof window === "undefined" || navigator.webdriver ||
       isPresenceBot(navigator.userAgent) || document.visibilityState !== "visible") return;
   const canonical = canonicalPresenceExam(exam);
   if (!canonical) return;
