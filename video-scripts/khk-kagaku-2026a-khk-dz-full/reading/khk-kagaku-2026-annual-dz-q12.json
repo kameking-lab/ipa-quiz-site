@@ -187,7 +187,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。記述のイ、ニです。",
+      "say": "正解は一番。流速と圧力損失を述べたイと、粘りの強い液体の流れを述べたニです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "記述のイは、管摩擦係数が一定なら圧力損失が平均流速の二乗に比例するので正しいです。ニの高粘度の液体では、レイノルズ数が小さくなりやすく、層流で運ばれることがあります。ロの流れの判別に使うのはレイノルズ数です。ハのような断面の急な拡大や縮小でも局部的な圧力損失が生じます。",
+      "say": "一番は、イとニでした。イは、乱れた流れで摩擦係数が同じなら、圧力損失が流速の二乗に比例するという文です。流速が二倍なら、流れを保つために失われる圧力は四倍です。ニは、粘りの強い液体では層流になりやすいという文です。層流では液体が層を保ったまま流れ、混ざりにくくなります。ロは、ファニングの式で流れ方を判定するという文でした。判定には、流れの勢いと粘りの相対的な強さを示すレイノルズ数を使います。ハは、管が急に広がったり狭くなったりしても損失がないという文でした。流れが乱れるので、その場所にも損失が生じます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "流れの種類と、管の形状変化による損失を区別します。",
+      "say": "流れ方はレイノルズ数で見分け、圧力損失は管の摩擦と継ぎ目などの形の両方から考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -236,7 +236,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロ、ニ",
-      "error_span": "ロ、ニ",
+      "error_span": "ロ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -252,7 +252,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "error_span": "ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -322,6 +322,32 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "円管で圧力が失われる理由",
+      "caption": "流れ方の判定と圧力損失の計算は別",
+      "rows": [
+        [
+          "乱流・摩擦係数一定",
+          "流速2倍で圧力損失4倍"
+        ],
+        [
+          "粘りが強い液体",
+          "層流になりやすい"
+        ],
+        [
+          "流れ方の判定",
+          "レイノルズ数"
+        ],
+        [
+          "断面積の急変",
+          "その場所でも圧力損失"
+        ]
+      ]
     }
   ]
 }

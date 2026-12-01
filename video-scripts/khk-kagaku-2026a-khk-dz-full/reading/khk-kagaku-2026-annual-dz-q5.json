@@ -186,7 +186,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。記述のイ、ロ、ハです。",
+      "say": "正解は三番。飽和蒸気圧の定義のイ、沸点のロ、温度による変化のハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "記述のイは、気液平衡にある蒸気の圧力が飽和蒸気圧なので正しいです。ロは、その圧力が液面にかかる全圧に達すると沸騰するので正しいです。ハのとおり、温度が高いほど飽和蒸気圧も高くなります。ニは、気体と液体が共存しているときに、液量だけを増やせば圧力まで高くなるとした点が誤りです。",
+      "say": "三番は、イ、ロ、ハの組合せでした。イは、液体と蒸気が平衡のときの蒸気の圧力という説明です。平衡とは、液体から出る分子と戻る分子の数がつり合うことです。ロは、蒸気圧が液面にかかる圧力と等しい温度が沸点という説明です。この温度で液体の中でも蒸気の泡ができて育ちます。ハは、温度が高いほど蒸気圧も高いという説明です。分子が活発に動き、液体から逃げやすくなるためです。ニは、温度が同じでも液量が多いほど高いという文でした。液体と蒸気が両方残る間は、液量を変えても同じ温度での飽和蒸気圧は変わりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "飽和蒸気圧が液面にかかる圧力に達する温度が沸点です。",
+      "say": "同じ純物質で液体と蒸気が共存していれば、飽和蒸気圧を決めるのは温度です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "イ",
-      "error_span": "イ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -227,7 +227,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -243,7 +243,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ、ニ",
-      "error_span": "イ、ハ、ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -251,7 +251,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ロ、ハ、ニ",
-      "error_span": "ロ、ハ、ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     }
@@ -321,6 +321,28 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "飽和蒸気圧と沸騰",
+      "caption": "同じ温度なら液量を増やしても同じ圧力",
+      "rows": [
+        [
+          "液体と蒸気がつり合う",
+          "蒸気の圧力が飽和蒸気圧"
+        ],
+        [
+          "外の圧力に達する",
+          "その温度が沸点"
+        ],
+        [
+          "温度を上げる",
+          "飽和蒸気圧が上がる"
+        ]
+      ]
     }
   ]
 }

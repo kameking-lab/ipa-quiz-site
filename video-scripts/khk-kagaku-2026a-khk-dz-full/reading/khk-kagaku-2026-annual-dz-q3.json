@@ -188,7 +188,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。記述のイ、ロ、ハです。",
+      "say": "正解は五番。分子の数のイ、温度と体積のロ、密度のハです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "記述のイは、同じ物質量なら分子の数は等しいので正しいです。ロは一定圧力で、体積が熱力学温度に比例するので正しいです。ハは標準状態で、モル質量をモル体積で割ると密度になるので正しいです。ニは温度一定での変化を述べていますが、体積は絶対圧力に反比例します。",
+      "say": "五番は、イ、ロ、ハの組合せです。イは、一モルの分子数は同じという文でした。モルは分子を同じ個数ずつまとめて数える単位です。ロは、圧力を一定にすると体積が温度に比例するという文でした。温度は、絶対零度をゼロとするケルビンで比べます。ハは、標準状態でモル質量を二十二点四リットル毎モルで割るという文でした。一モルの質量を一モルの体積で割ると、一リットル当たりの質量が出ます。ニは、温度一定で体積が圧力に比例するという文でした。圧力が二倍なら体積は半分なので、反比例です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "温度が一定なら、理想気体の体積は絶対圧力に反比例します。",
+      "say": "気体を比べるときは、分子の数、圧力、温度のどれをそろえているかを確認しましょう。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -221,7 +221,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ロ",
-      "error_span": "ロ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -237,7 +237,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ハ",
-      "error_span": "イ、ハ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -245,7 +245,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ハ、ニ",
-      "error_span": "ハ、ニ",
+      "error_span": "ニ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -343,6 +343,37 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "理想気体でそろえる条件",
+      "caption": "1 molは分子を数える単位",
+      "pinned_numbers": [
+        "標準状態 0 °C・0.1013 MPa",
+        "標準状態のモル体積 約22.4 L/mol"
+      ],
+      "progressive": true,
+      "rows": [
+        [
+          "イ 種類や温度によらず",
+          "1 molの分子数は一定"
+        ],
+        [
+          "ロ 圧力が一定",
+          "体積は熱力学温度に比例"
+        ],
+        [
+          "ハ 標準状態の密度",
+          "モル質量（g/mol）÷ 22.4（L/mol）"
+        ],
+        [
+          "ニ 温度が一定",
+          "絶対圧力が2倍なら体積は1/2"
+        ]
+      ]
     }
   ]
 }

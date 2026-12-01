@@ -197,7 +197,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。爆発下限界は、大きい順に、ロ、次に、イ、次に、ハ。最小発火エネルギーの最低値は、大きい順に、ロ、次に、ハ、次に、イ。",
+      "say": "正解は三番。下限の濃度はアンモニア、水素、ブタン。着火に要る最小のエネルギーはアンモニア、ブタン、水素の順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -208,7 +208,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "爆発下限界は、アンモニア、水素、ブタンの順です。最小発火エネルギーの最低値は、アンモニア、ブタン、水素の順です。爆発下限界は燃焼が伝わる濃度の下限で、最小発火エネルギーは着火に必要なエネルギーです。水素とブタンの順位は二つの指標で逆になります。",
+      "say": "三番では、爆発下限界と最小発火エネルギーを別の順番で並べています。爆発下限界は、空気に混じったガスに火が広がり始める側の濃度です。問題の条件で高い順に、アンモニア、水素、ブタンです。最小発火エネルギーは、火がつくきっかけに必要なエネルギーの最低値です。大きい順に、アンモニア、ブタン、水素です。アンモニアはどちらも先頭ですが、水素とブタンの順は入れ替わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "爆発下限界は濃度、最小発火エネルギーは着火に必要なエネルギーで比べます。",
+      "say": "火が広がる濃度の下限と、火がつくきっかけの強さは、別の指標として読み取ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -238,7 +238,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ>ロ>ハ ロ>ハ>イ",
-      "error_span": "イ>ロ>ハ ロ>ハ>イ",
+      "error_span": "イ>ロ>ハ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -254,7 +254,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ロ>イ>ハ ハ>ロ>イ",
-      "error_span": "ロ>イ>ハ ハ>ロ>イ",
+      "error_span": "ハ>ロ>イ",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -344,6 +344,24 @@
     {
       "claim": "公式正答ラベル",
       "source": "https://shiken.khk.or.jp/Portals/0/khk/exam/2026/1109/R8fy_kaitou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "可燃性ガスの2つの指標",
+      "caption": "水素とブタンの順位が入れ替わる",
+      "rows": [
+        [
+          "爆発下限界／高い順",
+          "アンモニア、水素、ブタン"
+        ],
+        [
+          "最小発火エネルギー／大きい順",
+          "アンモニア、ブタン、水素"
+        ]
+      ]
     }
   ]
 }
