@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。押出ピンの位置、バランスです。",
+      "say": "正解はニ。押出ピンの位置やバランスです。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "押出ピンの位置、バランスが、本問の発生要因にならないものです。取出しに関する条件と区別します。",
+      "say": "ニは「押出ピンの位置とバランス」でした。押出ピンは、固まった製品を型から押し出す部品です。ヒートチェックは、型の表面が加熱と冷却を繰り返してできる細かな割れです。製品を押し出すときの条件は、この設問の主な熱割れの要因ではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。離型剤スプレーの量は型表面の温度変化に関係し、ヒートチェックの要因に含まれます。",
+      "say": "イは「離型剤のスプレー量」でした。型から製品を離しやすくする液を吹くと型の温度も変わり、繰り返しの温度変化に影響します。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。型材の硬さが不適切であることは、ヒートチェックの発生要因に含まれます。",
+      "say": "ロは「型材の硬さが不適切」でした。型材の硬さは、温度変化を繰り返したときの割れやすさに関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ツールマークの跡はヒートチェックの発生要因に含まれます。型表面の加工状態にも注意が必要です。",
+      "say": "ハは「工具で加工した跡」でした。表面の溝などには力が集中し、割れの出発点になり得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヒートチェックは、繰り返し加熱と冷却を受ける型表面の状態から考えます。",
+      "say": "細かな熱割れでは、型表面の温度変化と、加工跡などで力が集中しやすい場所を確認します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "離型剤スプレーの量",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "型材の硬さ不適切",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "ツールマークの跡",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -236,6 +236,32 @@
     {
       "claim": "ヒートチェックの発生要因の判定根拠",
       "source": "https://www.daido.co.jp/common/pdf/pages/technology/journal/backno/2019/90_2/06_technicaldata03_kawano.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "型表面の熱割れに関わる条件",
+      "rows": [
+        [
+          "加熱と冷却",
+          "型表面に繰り返しの負担"
+        ],
+        [
+          "型材の性質",
+          "硬さなどが影響"
+        ],
+        [
+          "加工跡",
+          "割れが始まる箇所になり得る"
+        ]
+      ],
+      "caption": "取出し用の押出ピンと区別"
     }
   ]
 }

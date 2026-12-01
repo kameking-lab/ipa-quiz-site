@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。特定の結果と原因系の関係を系統的に表す。",
+      "say": "正解はイ。特定の結果と、その原因の候補を系統的に表します。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "結果である特性と、その原因になり得る要因を系統立てて表すのが特性要因図です。この肢が正解です。",
+      "say": "イは「特定の結果と原因系の関係を表す」でした。特性要因図では、例えば製品の表面に傷が出たという結果に対し、機械、材料、作業方法などの枝に分けます。どんな原因が考えられるかを整理して、どこを調べるか決めやすくします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特性要因図で整理するのは、結果と原因のつながりです。",
+      "say": "特性要因図では、起きた結果を一つ決めて、原因の候補を枝に分けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -191,6 +191,24 @@
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "特性要因図に書くこと",
+      "rows": [
+        [
+          "結果",
+          "例として製品の表面の傷"
+        ],
+        [
+          "原因の枝",
+          "機械、材料、作業方法など"
+        ]
+      ],
+      "caption": "原因の候補を系統立てて調べる"
     }
   ]
 }

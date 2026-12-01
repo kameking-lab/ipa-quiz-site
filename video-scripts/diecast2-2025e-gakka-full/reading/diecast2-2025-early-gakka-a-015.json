@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りの記述です。",
+      "say": "正解はばつ。高温で硬さが下がることから、もろくなるとはいえません。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "高温で硬さが低くなることと、もろくなることは同じ意味ではありません。",
+      "say": "「エスケーディー六十一は、高温では硬さが低く、もろい」でした。硬さは押し込まれにくさです。もろさは、あまり変形せず割れやすいことです。熱で硬さが変わることと、割れやすくなることは同じではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硬さと破壊に対する性質を一括して判断しないことが要点です。",
+      "say": "押し込まれにくさを表す硬さと、割れる前に変形できるかどうかは別の性質です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -137,7 +137,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "SKD61の高温における機械特性は、常温に比べ、硬さが低くてもろい。",
+      "judgement_span": "硬さが低くてもろい",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -158,6 +158,24 @@
       "literal": "SKD61",
       "meaning": "記号、略語または単位の読み",
       "reading": "エスケーディー六十一"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "硬さともろさ",
+      "rows": [
+        [
+          "硬さ",
+          "押し込まれにくさ"
+        ],
+        [
+          "もろさ",
+          "変形する前に割れやすい性質"
+        ]
+      ],
+      "caption": "硬さが下がるだけでは、もろさを判断できない"
     }
   ]
 }

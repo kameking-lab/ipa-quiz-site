@@ -148,7 +148,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。エーよりもビーの方が密度が高い。",
+      "say": "正解はロ。製品ビーが製品エーより高密度になる、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -161,7 +161,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ビーの密度がエーより高いとする記述が不適切です。小さいキャビティが先に満たされることと、製品密度の高低は同じ判断ではありません。",
+      "say": "ロは「小さい方のビーの密度が高い」でした。密度は一定の体積に入る質量です。同じ厚さで入口の形も同じなら、空間の小さいビーが早く満たされます。ただ、早く満たされることから、固まった後の密度の高低は決められません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ゲートとランナーの形状が同じなので、キャビティの小さいビーが先に満たされます。",
+      "say": "イは「小さいビーが先に満たされる」でした。入口の条件が同じなら、満たすために必要な金属は小さい方が少なくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。小さいビーのゲート断面積を小さくして充填のバランスを取る考え方は適切です。",
+      "say": "ハは「小さいビーのゲートの断面積を小さくする」でした。入口を小さくして金属の入り方を変えるのは、二つの充填の時期をそろえる方法です。",
       "transform_codes": [
         "label",
         "format",
@@ -199,7 +199,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ビー側に大きなオーバーフローを付け、エーとの充填バランスを取る考え方は適切です。",
+      "say": "ニは「ビーに大きなオーバーフローを付ける」でした。余分な金属を受ける容量を含めて調整し、エー側と充填のバランスを取れます。",
       "transform_codes": [
         "label",
         "format",
@@ -212,7 +212,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二個取りの方案では、小さいキャビティの先行充填と、製品の密度を別々に判断します。",
+      "say": "小さい型が先に満たされることと、固まった製品の密度は別に考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -227,14 +227,14 @@
       "verdict": "incorrect",
       "judgement_span": "AよりもBのキャビティが先に充填完了する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "AよりもBの方が密度が高い。",
-      "error_span": "AよりもBの方が密度が高い。",
+      "judgement_span": "Bの方が密度が高い",
+      "error_span": "Bの方が密度が高い",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "AよりもBのゲート断面積を小さくした方がよい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "AよりもBに大きなオーバーフローを付けた方がよい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -273,6 +273,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "2個取りで充填をそろえる方法",
+      "rows": [
+        [
+          "入口を調整",
+          "小さい側のゲートを絞る"
+        ],
+        [
+          "受ける量を調整",
+          "小さい側のオーバーフローを大きくする"
+        ]
+      ],
+      "caption": "先に満たされることだけでは密度は決まらない"
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。五トンです。",
+      "say": "正解はロ。つり上げ荷重が一トン以上、五トン未満です。",
       "transform_codes": [
         "label",
         "format",
@@ -139,7 +139,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "つり上げ荷重が一トン以上五トン未満の範囲なので、空欄は五トンです。未満という境界にも注意します。",
+      "say": "ロは「五トン」でした。小型移動式クレーンの技能講習で問われているのは、機械がつり上げられる荷重の範囲です。一トン以上で、五トン未満が該当します。五トンちょうどは未満に入らない点が大切です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -151,7 +151,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小型移動式クレーン運転技能講習で扱う範囲は、一トン以上、五トン未満です。",
+      "say": "範囲は一トンを含み、五トンには達しない機械です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -205,6 +205,24 @@
     {
       "claim": "移動式クレーンの運転資格の判定根拠",
       "source": "https://jsite.mhlw.go.jp/miyazaki-roudoukyoku/jirei_toukei/saigaitoukei_jirei/toukei/jirei/jirei_11.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "table",
+      "title": "小型移動式クレーンの技能講習の範囲",
+      "rows": [
+        [
+          "下限",
+          "1 t以上"
+        ],
+        [
+          "上限",
+          "5 t未満"
+        ]
+      ],
+      "caption": "機械のつり上げ荷重で判断"
     }
   ]
 }

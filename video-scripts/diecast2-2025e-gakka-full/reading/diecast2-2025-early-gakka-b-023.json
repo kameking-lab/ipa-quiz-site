@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。エリクセン試験です。",
+      "say": "正解はニ。耐候性や耐食性を評価する方法に適さないのは、エリクセン試験です。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "エリクセン試験は板材の張出し成形性を調べる試験です。耐候性、耐食性の評価方法としては適しません。",
+      "say": "ニは「エリクセン試験」でした。板を丸い工具で押してふくらませ、割れが出るまでの深さを調べます。板が成形でどれだけ変形できるかが目的です。天候や腐食への強さを調べる試験ではありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。コロードコート試験は耐食性を評価する試験であり、本問の評価目的に適しています。",
+      "say": "イは「コロードコート試験」でした。腐食を促す材料を表面に使い、処理層の耐食性を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。塩水噴霧試験は耐食性の評価に用いる試験なので、目的に適した方法です。",
+      "say": "ロは「塩水噴霧試験」でした。霧にした塩水を当て、腐食しにくいかを調べます。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。大気暴露試験は実際の大気環境にさらして状態を調べるため、耐候性の評価に適しています。",
+      "say": "ハは「大気暴露試験」でした。実際の屋外などの大気にさらし、時間をかけて状態がどう変わるかを見ます。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "耐食性や耐候性の試験と、板材の張出し成形性の試験を区別します。",
+      "say": "板を押して成形しやすさを見る試験と、表面が環境に耐えるかを見る試験を分けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "コロードコート試験",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "塩水噴霧試験",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "大気暴露試験",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
@@ -230,6 +230,33 @@
       "error_span": "エリクセン試験",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "term_list",
+      "title": "金属材料の試験で調べる性質",
+      "rows": [
+        [
+          "エリクセン試験",
+          "板の張出し成形性"
+        ],
+        [
+          "コロードコート・塩水噴霧試験",
+          "耐食性"
+        ],
+        [
+          "大気暴露試験",
+          "実際の環境での変化"
+        ]
+      ],
+      "caption": "成形性と、腐食や天候への耐性を区別"
     }
   ]
 }

@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。オーバーフローを多く付けても、型開き力は変わらない。",
+      "say": "正解はロ。オーバーフローを増やしても型開き力が変わらない、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "オーバーフローも型開き力を考える投影面積に関係します。増やしても力が変わらない、とする部分が不適切です。",
+      "say": "ロは「オーバーフローを増やしても、型を押し開く力は変わらない」でした。オーバーフローは型の中で、余分な金属などを受ける場所です。この部分にも金属の圧力がかかります。型が開く向きから見た面積が増えれば、同じ圧力でも開く力は大きくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ビスケットの厚さを変えても、型開き方向の投影面積は変わらないため、本問では適切な記述です。",
+      "say": "イは「ビスケットの厚さを変えても型開き力は変わらない」でした。厚さだけを変えても、型が開く向きから見た面積は変わりません。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。アキュムレーター圧力を下げれば、鋳造圧力に対応する型開き力も小さくなるため適切です。",
+      "say": "ハは「アキュムレーターの圧力を下げると型開き力が小さくなる」でした。油圧を蓄える装置の圧力が下がると、金属を押す圧力も下がります。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。同じ射出力ならスリーブ径を大きくすると鋳造圧力が下がり、型開き力も小さくなるため適切です。",
+      "say": "ニは「同じ射出力でスリーブ径を大きくすると型開き力が小さくなる」でした。力を受ける先端の面積が広がると、金属にかかる圧力が下がります。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "型開き力は、鋳造圧力と、オーバーフローも含めた型開き方向の投影面積で考えます。",
+      "say": "型を開こうとする力は、金属の圧力と、型が開く方向から見た面積の両方で変わります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,14 +204,14 @@
       "verdict": "incorrect",
       "judgement_span": "ビスケット厚さが変化しても、型開き力は変わらない。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "オーバーフローを多く付けても、型開き力は変わらない。",
-      "error_span": "オーバーフローを多く付けても、型開き力は変わらない。",
+      "judgement_span": "型開き力は変わらない",
+      "error_span": "型開き力は変わらない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "アキュムレーター圧力を下げると、型開き力は小さくなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "スリーブ径を大きくすると、型開き力は小さくなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -236,6 +236,27 @@
     {
       "claim": "型開き力の判定根拠",
       "source": "https://soyo-sangyo.co.jp/diecasting/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "型開き力に関わる面積",
+      "rows": [
+        [
+          "オーバーフローを増やす",
+          "圧力がかかる面積が増える"
+        ],
+        [
+          "ビスケットの厚さを変える",
+          "開く方向から見た面積は変わらない"
+        ]
+      ],
+      "caption": "型が開く方向から見る"
     }
   ]
 }

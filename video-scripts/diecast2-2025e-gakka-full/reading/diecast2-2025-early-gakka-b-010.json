@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。保持炉への配湯は、一気に短時間で行う。",
+      "say": "正解はハ。保持炉へ一気に短時間で注ぐ、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "保持炉への配湯を一気に短時間で行う、とする部分が不適切です。速度だけを優先する扱いではありません。",
+      "say": "ハは「保持炉への配湯は一気に短時間で行う」でした。配湯は、溶けた金属を別の炉へ分けて入れることです。急に注ぐと流れが乱れ、酸化した膜などを巻き込むおそれがあります。注ぐ速さだけを優先する考え方が誤りです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。配湯前に酸化物を取り除くのは適切です。溶湯とともに不要な酸化物を運ばないようにします。",
+      "say": "イは「配湯の前に酸化物を取る」でした。金属と一緒に表面のかすを次の炉に運ばないためです。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。運搬用とりべを十分に予熱するのは適切です。溶湯を受ける用具の温度管理も必要です。",
+      "say": "ロは「運搬する取べを十分に予熱する」でした。取べは熱い金属を運ぶ容器です。受ける器具が冷たいと、金属の熱を奪います。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。運搬中などの温度低下を考え、溶解炉側を保持炉より高めにする記述は適切です。",
+      "say": "ニは「溶解炉の温度を保持炉より高めにする」でした。運搬中にも熱が逃げる分を考えた条件です。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "配湯は、酸化物の除去、とりべの予熱、運搬中の温度低下まで含めて考えます。",
+      "say": "溶けた金属を運ぶときは、熱を保つことと、不純物や空気を巻き込まないことを考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "とりべに出湯した溶湯は、酸化物を取り除いてから配湯する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "溶湯運搬用のとりべは、十分に予熱する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -228,8 +228,34 @@
       "verdict": "incorrect",
       "judgement_span": "溶解炉の溶湯温度は、保持炉よりも高めにする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "steps",
+      "title": "保持炉へ溶けた金属を運ぶ際の確認",
+      "rows": [
+        [
+          "配湯前",
+          "表面の酸化物を除く"
+        ],
+        [
+          "運搬容器",
+          "予熱して溶湯から奪う熱を減らす"
+        ],
+        [
+          "注入",
+          "流れの乱れを抑える"
+        ]
+      ],
+      "caption": "急ぐだけでなく流れと温度を管理"
     }
   ]
 }

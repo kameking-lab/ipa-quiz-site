@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。オーバーフローゲートの総断面積は、一般に、ゲート断面積よりも大きくする。",
+      "say": "正解はロ。オーバーフローゲートの合計断面積を製品ゲートより大きくする、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "オーバーフローゲートの総断面積を一般に製品ゲートより大きくする、とする部分が不適切です。断面積の大小関係に注意します。",
+      "say": "ロは「オーバーフローに向かう入口の断面積の合計を、製品の入口より大きくする」でした。製品へ流し込む入口と、余分な金属を逃がす細い通路は役割が違います。一般に後者の断面積を大きくするという説明は逆です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ガス抜きをオーバーフローに設けるという記述は適切です。溶湯の流れとガスの排出経路を対応させます。",
+      "say": "イは「ガス抜きをオーバーフローに付ける」でした。製品部分を金属が満たすとき、押し出される空気を末端側で逃がします。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。パッドゲートが精密プレスに適しているという記述は、公式正答表で適切な肢として扱われています。",
+      "say": "ハは「パッドゲートは精密プレスに適する」でした。入り口の形状を決めるときは、鋳造後の製品とゲートを分離する加工も考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。金型温度や取出し温度は、冷却に伴う寸法変化に関係するため、縮み代に影響します。",
+      "say": "ニは「金型や取り出したときの温度で縮み代が変わる」でした。縮み代は、冷えて小さくなる分をあらかじめ見込むことです。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "溶湯が入る製品ゲートと、あふれた湯が進むオーバーフローゲートを区別します。",
+      "say": "金属を入れる口、余分な金属を逃がす通路、空気を出す場所は、役割ごとに設計します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,14 +204,14 @@
       "verdict": "incorrect",
       "judgement_span": "ガス抜きは、一般に、オーバーフローに付ける。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "オーバーフローゲートの総断面積は、一般に、ゲート断面積よりも大きくする。",
-      "error_span": "オーバーフローゲートの総断面積は、一般に、ゲート断面積よりも大きくする。",
+      "judgement_span": "ゲート断面積よりも大きくする",
+      "error_span": "ゲート断面積よりも大きくする",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "パッドゲートは、精密プレスに適している。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {

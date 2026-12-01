@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ゲート寸法の幅を広くし、厚さは薄くする。",
+      "say": "正解はニ。ゲートを広くして、厚さは薄くする、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ゲートを薄くするという部分が不適切です。加圧を凝固中の溶湯へ伝える条件として、薄くする方向ではありません。",
+      "say": "ニは「ゲートの幅を広くし、厚さを薄くする」でした。ゲートは、溶けた金属が製品部分に入る口です。スクイズ法では、固まる途中まで圧力を伝えます。口が薄くて早く固まると圧力が届きにくいため、薄くする説明が不適切です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。指向性凝固させることは適切な記述です。ほかの条件とともに凝固の進み方を制御します。",
+      "say": "イは「指向性凝固をさせる」でした。どこからどこへ固まるかをそろえ、固まる途中に金属が縮む分を補えるようにします。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。耐圧性に優れるという特徴は適切です。製品の気密性や内部品質に関係する特徴です。",
+      "say": "ロは「耐圧性に優れる」でした。固まる間も圧力を加えて内部の空洞を抑えることが、圧力に耐える品質につながります。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ゆっくり充填するという条件は適切です。通常の高速充填との違いに着目します。",
+      "say": "ハは「ゆっくり充填する」でした。溶けた金属をゆっくり入れれば、流れが乱れて空気を巻き込むのを抑えやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "スクイズダイカストでは、凝固中に圧力を伝えられるゲートの厚さが重要です。",
+      "say": "スクイズ法では、金属が固まる途中にも圧力を届けられる入口を考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -202,17 +202,17 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "指向性凝固させる。",
+      "judgement_span": "指向性凝固",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "ロ",
       "verdict": "incorrect",
-      "judgement_span": "耐圧性に優れている。",
+      "judgement_span": "耐圧性",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -220,16 +220,37 @@
       "verdict": "incorrect",
       "judgement_span": "プランジャ速度を遅くし、ゆっくり充填させる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "ゲート寸法の幅を広くし、厚さは薄くする。",
-      "error_span": "ゲート寸法の幅を広くし、厚さは薄くする。",
+      "judgement_span": "厚さは薄くする",
+      "error_span": "厚さは薄くする",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "スクイズ法で金属を押す順序",
+      "rows": [
+        [
+          "充填",
+          "溶けた金属をゆっくり入れる"
+        ],
+        [
+          "加圧",
+          "ゲートが早く固まり過ぎると圧力が届きにくい"
+        ]
+      ],
+      "caption": "固まる途中まで圧力を届ける"
     }
   ]
 }

@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。抜取検査では、抜き取った品の結果でロット全体を判定します。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "抜取検査はサンプルの試験結果を使ってロット全体を判定する方法です。",
+      "say": "「サンプルを調べて基準と比べ、そのロットが合格かを決める」でした。ロットはまとめて扱う一群の製品です。全部を調べる代わりに一部を取り出して検査し、決められた基準を使って、その集まり全体を判定します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "取り出した品物だけの合否を決めるのではなく、判定の対象がロットである点が要点です。",
+      "say": "実際に試験するのは一部の品で、合否を判定する対象はロット全体です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -129,7 +129,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "品質管理において、抜取検査とは、ロットからサンプルを抜き取って試験し、その結果を判定基準と比較して、そのロットの合格、不合格を判定する検査である。",
+      "judgement_span": "そのロットの合格、不合格を判定",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -153,6 +153,28 @@
       "literal": "×",
       "meaning": "公式の真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "抜取検査で合否を決める順序",
+      "rows": [
+        [
+          "抜取り",
+          "ロットの一部を抽出"
+        ],
+        [
+          "試験",
+          "抜いた品を調べる"
+        ],
+        [
+          "判定",
+          "結果を基準と比べ、ロットの合否を決める"
+        ]
+      ],
+      "caption": "最終的に判定するのはロット全体"
     }
   ]
 }

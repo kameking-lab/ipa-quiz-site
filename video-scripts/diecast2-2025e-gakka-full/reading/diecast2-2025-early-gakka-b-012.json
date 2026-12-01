@@ -125,7 +125,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ひけ対策として、鋳造圧力を高くしてはならない。",
+      "say": "正解はニ。ひけを防ぐために鋳造圧力を高くしてはいけない、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -138,7 +138,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "鋳造圧力を高くしてはならない、という禁止が不適切です。圧力を用いて凝固収縮を補う対策を否定してはいけません。",
+      "say": "ニは「ひけ対策では、鋳造圧力を上げてはいけない」でした。ひけは、金属が固まって縮むときに、表面がへこんだり内部に空洞ができたりすることです。圧力をかけて縮んだ分に金属を届けることは対策になります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。厚肉部で凝固が遅れ、ひけが生じるという説明は適切です。肉厚が集中する場所に注意します。",
+      "say": "イは「厚い部分で凝固が遅れて、ひけが生じる」でした。厚い部分に熱が残り、周りが先に固まると、縮んだ分を補いにくくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -163,7 +163,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。局部的な過熱により凝固が遅れるという説明は適切です。金型の温度分布もひけに関係します。",
+      "say": "ロは「一部の金型が熱すぎると固まるのが遅い」でした。型全体の温度が同じように見えても、熱が集中する場所を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。型温が高すぎるとひけが目立つようになるという説明は適切です。凝固収縮との関係を押さえます。",
+      "say": "ハは「型温が高すぎるとひけが目立つ」でした。固まるまでに熱が抜けにくくなることが、ひけの起こり方に関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ひけは凝固収縮で起きるため、局所の肉厚と温度、凝固中の圧力を確認します。",
+      "say": "固まるのが遅い場所では、縮んだ分に金属が届くかを考えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "リブの交差部やボスの裏側など、局部的に肉厚が厚い部分は、凝固が遅れてひけが発生する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "金型キャビティで局部的にオーバーヒートしている部分は、凝固が遅れてひけが発生する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -220,14 +220,14 @@
       "verdict": "incorrect",
       "judgement_span": "型温が上がりすぎると、凝固収縮によってひけが目立つようになる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "ひけ対策として、鋳造圧力を高くしてはならない。",
-      "error_span": "ひけ対策として、鋳造圧力を高くしてはならない。",
+      "judgement_span": "鋳造圧力を高くしてはならない",
+      "error_span": "鋳造圧力を高くしてはならない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     }
@@ -236,6 +236,31 @@
     {
       "claim": "ひけの発生と対策の判定根拠",
       "source": "https://jfs.or.jp/q_a/qa_hitetsu/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "ひけができるまでと対策",
+      "rows": [
+        [
+          "厚い部分",
+          "熱が残って固まるのが遅い"
+        ],
+        [
+          "凝固収縮",
+          "金属が縮む"
+        ],
+        [
+          "補う対策",
+          "圧力で金属を届ける"
+        ]
+      ],
+      "caption": "圧力を使って縮んだ分を補う方法がある"
     }
   ]
 }

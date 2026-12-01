@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りの記述です。",
+      "say": "正解はばつ。低圧鋳造法の方がダイカスト法より歩留まりが低い、という記述は誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "低圧鋳造法の鋳造歩留まりがダイカスト法より低い、とする比較は適切ではありません。",
+      "say": "「低圧鋳造法は、ダイカスト法より鋳造歩留まりが低い」でした。歩留まりは、使った金属のうち製品になる割合です。ダイカストでは製品以外に湯道やビスケットも固まります。低圧鋳造では製品以外に固まる金属を減らせるため、一般に歩留まりは高い側です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "歩留まりの高低を逆に覚えないことが要点です。",
+      "say": "鋳造で使った金属のうち、製品以外に固まる分が少ないほど、歩留まりは上がります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -137,7 +137,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "低圧鋳造法は、ダイカスト法に比べて鋳造歩留まりが低い。",
+      "judgement_span": "鋳造歩留まりが低い",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -153,6 +153,24 @@
       "literal": "×",
       "meaning": "公式の真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "鋳造歩留まりの考え方",
+      "rows": [
+        [
+          "投入した金属",
+          "製品になる分＋製品以外に固まる分"
+        ],
+        [
+          "製品以外が少ない",
+          "製品に回る割合が増える"
+        ]
+      ],
+      "caption": "歩留まりは製品に回る金属の割合"
     }
   ]
 }

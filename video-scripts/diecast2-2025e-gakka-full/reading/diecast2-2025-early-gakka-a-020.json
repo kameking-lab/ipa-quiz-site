@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。引張試験では、材料の引張強さや伸びを測れます。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "試験片を引っ張って破断までの挙動を調べることで、引張強さや伸びなどを測定します。",
+      "say": "「引張試験で引張強さや伸びを調べられる」でした。試験片を両端から引き、壊れるまでにどれだけ力がかかり、長さがどれだけ変わるかを測ります。引張強さでは、最大の力を元の断面積で割って面積当たりに直します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "強さだけでなく、どれだけ変形して伸びるかも評価できます。",
+      "say": "引張試験では、引っ張る力と伸びた長さを追い、強さや変形しやすさを調べます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -129,7 +129,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "引張試験は、引張強さや伸び等を測定することができる。",
+      "judgement_span": "引張強さや伸び",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -153,6 +153,24 @@
       "literal": "×",
       "meaning": "公式の真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "引張試験で見る量",
+      "rows": [
+        [
+          "引張強さ",
+          "最大荷重を元の断面積で割った値"
+        ],
+        [
+          "伸び",
+          "引っ張った後の長さの変化"
+        ]
+      ],
+      "caption": "荷重と長さの変化を測る"
     }
   ]
 }

@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。同じ射出力なら、先端が太くなるほど鋳造圧力は下がります。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "圧力は力を受圧面積で割った値です。",
+      "say": "「押す力を一定にして、チップの直径を大きくすると圧力が下がる」でした。プランジャーチップは、溶けた金属を押す部品の先端です。圧力は押す力を受ける面積で割った値です。押す力が同じで面積が広がると、面積当たりの力は小さくなります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ射出力でチップ径を大きくすると受圧面積が増えるため、鋳造圧力は下がります。",
+      "say": "同じ力でも広い面を押せば、面積当たりの圧力は下がります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -129,7 +129,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ダイカストマシンの射出力を一定にしてプランジャーチップの直径を大きくすると、鋳造圧力は下がる。",
+      "judgement_span": "鋳造圧力は下がる",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -153,6 +153,24 @@
       "literal": "×",
       "meaning": "公式の真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "チップ径を大きくしたときの圧力",
+      "rows": [
+        [
+          "先端が太くなる",
+          "押す面積が増える"
+        ],
+        [
+          "圧力",
+          "同じ力 ÷ 広くなった面積"
+        ]
+      ],
+      "caption": "押す力は一定"
     }
   ]
 }

@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りの記述です。",
+      "say": "正解はばつ。ホットチャージは、別の炉で溶かした金属を保持炉に供給する方法です。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ホットチャージは、別の炉で溶解した原料を溶湯の状態で保持炉に供給する方式です。",
+      "say": "「加工で出た返り材を熱いうちに炉に戻すのがホットチャージ」でした。保持炉は、金属を溶けた状態に保つ炉です。ホットチャージでは、別の溶解炉で既に溶かした金属を、液体のまま保持炉へ運びます。熱い返り材を戻すという説明では定義が違います。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "返り材を熱いうちに戻すことを指す用語ではありません。",
+      "say": "ホットチャージで供給する原料は、保持炉に入る時点で既に溶けています。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -137,7 +137,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "ホットチャージとは、返り材（リターン材）を熱いうちに保温炉（保持炉）に戻す方法をいう。",
+      "judgement_span": "返り材（リターン材）を熱いうちに",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -159,6 +159,24 @@
     {
       "claim": "ホットチャージの判定根拠",
       "source": "https://openjicareport.jica.go.jp/pdf/11587110.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "保持炉への金属の供給",
+      "rows": [
+        [
+          "ホットチャージ",
+          "別の炉で溶かした液体を供給"
+        ],
+        [
+          "コールドチャージ",
+          "固体のインゴットを入れる"
+        ]
+      ],
+      "caption": "入れる前の金属の状態で区別"
     }
   ]
 }

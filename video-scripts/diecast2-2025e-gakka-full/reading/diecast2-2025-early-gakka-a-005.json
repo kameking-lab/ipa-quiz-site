@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。型開き力に安全率を掛けた型締力を目安に、機械を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "溶湯の圧力で型を開こうとする力を、型締力で押さえます。",
+      "say": "「型開き力に安全率を掛けた値を、機械の型締力の目安にする」でした。溶けた金属を圧力で押し込むと、型を開こうとする力がかかります。型締力は、その逆に型を閉じておく力です。開く力より余裕を持たせるため、安全率を掛けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な型締力は型開き力に安全率を掛けて見積もります。",
+      "say": "型を開こうとする力を求め、余裕を持って閉じておける機械を選びます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -129,7 +129,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "ダイカストマシンを選定する場合は、型開き力に安全率を乗じた型締力のものを選定するとよい。",
+      "judgement_span": "型開き力に安全率を乗じた型締力",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -153,6 +153,24 @@
       "literal": "×",
       "meaning": "公式の真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "金型にかかる2つの力",
+      "rows": [
+        [
+          "型開き力",
+          "鋳造中に型を開こうとする"
+        ],
+        [
+          "型締力",
+          "型を閉じた状態に保つ"
+        ]
+      ],
+      "caption": "型締力は安全率を掛けて選ぶ"
     }
   ]
 }

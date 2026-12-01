@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りの記述です。",
+      "say": "正解はばつ。黄銅は、銅と亜鉛を主に含む合金です。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "黄銅は銅と亜鉛を主とする合金です。銅とすずを主とする青銅との取り違えです。",
+      "say": "「黄銅は銅とすずの合金」でした。合金は複数の元素を組み合わせた金属材料です。黄銅では銅と亜鉛が主な組合せです。銅とすずを主に含むものは青銅です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "黄銅は亜鉛、青銅はすずと、銅に加える元素を対応させます。",
+      "say": "名前に銅が付いていても、黄銅の相手は亜鉛、青銅の相手はすずです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -137,7 +137,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "黄銅は、銅－すず系合金である。",
+      "judgement_span": "銅－すず系合金",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -158,6 +158,24 @@
       "literal": "－",
       "meaning": "原文中の範囲・区切り・演算",
       "reading": "と"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "黄銅と青銅の組成",
+      "rows": [
+        [
+          "黄銅",
+          "銅と亜鉛"
+        ],
+        [
+          "青銅",
+          "銅とすず"
+        ]
+      ],
+      "caption": "銅と組み合わせる主な元素が違う"
     }
   ]
 }

@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りの記述です。",
+      "say": "正解はばつ。同じサイクルで鋳造を続けても、型の温度が時間に比例して上がり続けるわけではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "金型は溶湯から熱を受ける一方、冷却や周囲への放熱で熱を失います。",
+      "say": "「鋳造を繰り返すと、金型の温度は時間に比例して上昇し続ける」でした。型には金属から熱が入ります。一方、冷却や周囲への放熱で熱も出ていきます。入る熱と出る熱が釣り合うと、同じ工程を続けても温度の上がり方は落ち着きます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "条件が一定なら熱の出入りが釣り合うため、温度が時間に比例して上がり続けるわけではありません。",
+      "say": "型の温度を考えるときは、金属から受け取る熱と、冷却などで逃げる熱の両方を見ます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -137,7 +137,7 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "鋳造条件を変えないで一定のサイクルタイムを保って鋳造を続けていくと、金型温度は時間に比例して上昇し続ける。",
+      "judgement_span": "時間に比例して上昇し続ける",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -153,6 +153,24 @@
       "literal": "×",
       "meaning": "公式の真偽法の選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "連続鋳造で金型に出入りする熱",
+      "rows": [
+        [
+          "流入",
+          "熱い溶湯から受け取る"
+        ],
+        [
+          "放熱",
+          "冷却や周囲へ逃げる"
+        ]
+      ],
+      "caption": "出入りが釣り合うと温度の上昇は落ち着く"
     }
   ]
 }

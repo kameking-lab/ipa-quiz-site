@@ -91,7 +91,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しい記述です。",
+      "say": "正解はまる。エックス線透過検査なら、製品を壊さずに内部を調べられます。",
       "transform_codes": [
         "label",
         "format",
@@ -104,7 +104,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "エックス線を製品に透過させ、内部の状態を調べる方法です。",
+      "say": "「エックス線の透過検査は内部を調べる非破壊検査」でした。非破壊は、製品を切ったり割ったりせずに調べることです。エックス線の通り方は、中に空洞がある場所などで変わります。その差を読み取って内部の状態を確認します。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -116,7 +116,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "製品を切断せずに内部欠陥を調べる代表的な非破壊検査に該当します。",
+      "say": "エックス線が製品の内部を通る量の差を使えば、切断せずに中を調べられます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -129,7 +129,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "製品の内部検査として、X線透過検査は代表的な非破壊検査である。",
+      "judgement_span": "代表的な非破壊検査",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
@@ -158,6 +158,24 @@
       "literal": "X",
       "meaning": "原文の記号・略号",
       "reading": "エックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "X線で製品の内部を調べる",
+      "rows": [
+        [
+          "X線を通す",
+          "内部の状態により透過量が変わる"
+        ],
+        [
+          "透過像",
+          "空洞などの手がかりを読み取る"
+        ]
+      ],
+      "caption": "製品を切断せずに調べられる"
     }
   ]
 }

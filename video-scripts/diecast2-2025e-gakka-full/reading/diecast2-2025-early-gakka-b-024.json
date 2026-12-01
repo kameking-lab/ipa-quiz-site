@@ -138,7 +138,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。ゼロ点〇一一ミリメートルです。",
+      "say": "正解はロ。最大しめしろは、ゼロ点ゼロ一一ミリメートルです。",
       "transform_codes": [
         "label",
         "format",
@@ -151,7 +151,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "最大しめしろは軸の最大許容寸法三十八点〇一一ミリメートルから穴の最小許容寸法三十八点〇〇〇ミリメートルを引いたゼロ点〇一一ミリメートルです。",
+      "say": "ロは「ゼロ点ゼロ一一ミリメートル」でした。しめしろは、軸が穴より太い場合の差です。最大を求める条件は、いちばん太い軸の三十八点ゼロ一一と、いちばん小さい穴の三十八点ゼロゼロゼロです。軸から穴を引くと、ゼロ点ゼロ一一ミリメートルです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -163,7 +163,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。ゼロ点〇〇五ミリメートルは穴の最小寸法三十八点〇〇〇ミリメートルと軸の最小寸法三十七点九九五ミリメートルの差です。最大しめしろを求める組合せではありません。",
+      "say": "イは「ゼロ点ゼロゼロ五ミリメートル」でした。最小の穴と最小の軸の差で、軸が穴より細い場合です。",
       "transform_codes": [
         "label",
         "format",
@@ -176,7 +176,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ゼロ点〇一四ミリメートルは穴の最大寸法三十八点〇二五ミリメートルと軸の最大寸法三十八点〇一一ミリメートルの差です。この組合せではすきまになるため、しめしろではありません。",
+      "say": "ハは「ゼロ点ゼロ一四ミリメートル」でした。最大の穴と最大の軸の差で、この組合せでもすき間になります。",
       "transform_codes": [
         "label",
         "format",
@@ -189,7 +189,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ゼロ点〇二五ミリメートルは穴の寸法公差です。最大しめしろは軸と穴を組み合わせたときの差なので、意味が異なります。",
+      "say": "ニは「ゼロ点ゼロ二五ミリメートル」でした。穴だけの最大寸法と最小寸法の差です。軸との組合せで求めるしめしろとは違います。",
       "transform_codes": [
         "label",
         "format",
@@ -202,7 +202,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "最大しめしろは、最も太い軸と最も小さい穴の組合せで決まります。",
+      "say": "しめしろを最大にするには、許される寸法の中で最も太い軸と最も小さい穴を組み合わせます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.005 mm",
       "error_span": "0.005 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.014 mm",
       "error_span": "0.014 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -241,7 +241,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.025 mm",
       "error_span": "0.025 mm",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -258,6 +258,33 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "calc",
+      "title": "最大しめしろを求める組合せ",
+      "rows": [
+        [
+          "軸を選ぶ",
+          "最大許容寸法38.011 mm"
+        ],
+        [
+          "穴を選ぶ",
+          "最小許容寸法38.000 mm"
+        ],
+        [
+          "最大しめしろ",
+          "38.011 − 38.000 → 0.011 mm"
+        ]
+      ],
+      "caption": "軸の方が太いときの差",
+      "pinned_numbers": [
+        "軸の範囲37.995〜38.011 mm",
+        "穴の範囲38.000〜38.025 mm"
+      ],
+      "progressive": true
     }
   ]
 }
