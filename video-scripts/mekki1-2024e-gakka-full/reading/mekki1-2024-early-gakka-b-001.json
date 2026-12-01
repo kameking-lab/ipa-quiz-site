@@ -1,0 +1,313 @@
+{
+  "question_id": "mekki1-2024-early-gakka-b-001",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B27-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=4",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B27-%E3%82%81%E3%81%A3%E3%81%8D%EF%BC%88%E9%9B%BB%E6%B0%97%E3%82%81%E3%81%A3%E3%81%8D%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "文中の（　）内に当てはまる語句として、正しいものはどれか。\n水酸化ナトリウム60.0gを水に溶解して、500mLとした水溶液のモル濃度は、（　）である。ただし、原子量Na＝23、O＝16、H＝1とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "1.0mol/L"
+      },
+      {
+        "label_official": "ロ",
+        "text": "2.0mol/L"
+      },
+      {
+        "label_official": "ハ",
+        "text": "3.0mol/L"
+      },
+      {
+        "label_official": "ニ",
+        "text": "4.0mol/L"
+      }
+    ],
+    "answer_official_label": "ハ"
+  },
+  "ask": {
+    "text": "水酸化ナトリウムの濃度について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。水酸化ナトリウムの濃度。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "文中の空欄内に当てはまる語句として、正しいものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q26.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水酸化ナトリウム60.0グラムを水に溶解して、500ミリリットルとした水溶液のモル濃度は、空欄である。ただし、原子量ナトリウムイコール23、酸素は16、水素は1とする。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。1.0モル毎リットル。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.05",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。2.0モル毎リットル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.06",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。3.0モル毎リットル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.07",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。4.0モル毎リットル。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "水酸化ナトリウムの濃度について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.09",
+      "role": "reveal",
+      "source_ref": "choices[ハ]",
+      "say": "正解はハ。3.0モル毎リットルです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q26.10",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハは、「3.0モル毎リットル」という内容でした。条件は水酸化ナトリウム60.0グラム、溶液の体積500ミリリットルです。原子量はナトリウム23、酸素16、水素1です。足すと1モルあたり40グラムです。60.0を40で割ると1.50モルです。500ミリリットルは0.500リットルです。1.50を0.500で割ると、1リットルあたり3.0モルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
+      "id": "q26.11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、「1.0モル毎リットル」という内容でした。60.0グラムは1.50モルで、0.500リットル中にあるので1.0モル毎リットルではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q26.12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、「2.0モル毎リットル」という内容でした。モル濃度は溶質の物質量1.50モルを0.500リットルで割って求めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q26.13",
+      "role": "reason",
+      "source_ref": "choices[ニ]",
+      "say": "ニは、「4.0モル毎リットル」という内容でした。水酸化ナトリウムの式量を40として計算すると3.0モル毎リットルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ニ"
+    },
+    {
+      "id": "q26.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "まずグラムをモルに直し、次に溶液をリットルで表して割ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "1.0mol/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.11"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "incorrect",
+      "judgement_span": "2.0mol/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "correct",
+      "judgement_span": "3.0mol/L",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.10"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "4.0mol/L",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26.10",
+        "q26.14"
+      ],
+      "kind": "calc",
+      "title": "水酸化ナトリウムの濃度",
+      "rows": [
+        [
+          "式量",
+          "23 + 16 + 1 = 40"
+        ],
+        [
+          "物質量",
+          "60.0 g ÷ 40 g/mol = 1.50 mol"
+        ],
+        [
+          "モル濃度",
+          "1.50 mol ÷ 0.500 L = 3.0 mol/L"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "水酸化ナトリウム60.0 g",
+        "溶液500 mL",
+        "Na 23",
+        "O 16",
+        "H 1"
+      ],
+      "caption": "水酸化ナトリウムの濃度の計算"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "( )",
+      "meaning": "空欄の目印",
+      "reading": "空欄"
+    },
+    {
+      "literal": "g",
+      "meaning": "数値の単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "mL",
+      "meaning": "数値の単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "Na",
+      "meaning": "元素名",
+      "reading": "ナトリウム"
+    },
+    {
+      "literal": "O",
+      "meaning": "元素名",
+      "reading": "酸素"
+    },
+    {
+      "literal": "H",
+      "meaning": "元素名",
+      "reading": "水素"
+    },
+    {
+      "literal": "=",
+      "meaning": "等値",
+      "reading": "イコール"
+    },
+    {
+      "literal": "mol/L",
+      "meaning": "数値の単位",
+      "reading": "モル毎リットル"
+    },
+    {
+      "literal": "mol",
+      "meaning": "数値の単位",
+      "reading": "モル"
+    },
+    {
+      "literal": "L",
+      "meaning": "数値の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "NaOH",
+      "meaning": "物質名・用語・略語",
+      "reading": "水酸化ナトリウム"
+    }
+  ]
+}
