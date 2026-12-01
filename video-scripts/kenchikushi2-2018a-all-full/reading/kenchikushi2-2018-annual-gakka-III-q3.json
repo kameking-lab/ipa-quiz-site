@@ -7,34 +7,34 @@
     "law_reference_date": "2018-01-01"
   },
   "original": {
-    "prompt": "No.3 単純梁の曲げモーメント",
+    "prompt": "図のように荷重を受ける単純梁のエー点で、曲げモーメントの大きさはいくらですか。",
     "conditions": [],
     "choices": [
       {
         "label_official": "1",
-        "text": "1"
+        "text": "10キロニュートンメートル"
       },
       {
         "label_official": "2",
-        "text": "2"
+        "text": "12キロニュートンメートル"
       },
       {
         "label_official": "3",
-        "text": "3"
+        "text": "14キロニュートンメートル"
       },
       {
         "label_official": "4",
-        "text": "4"
+        "text": "16キロニュートンメートル"
       },
       {
         "label_official": "5",
-        "text": "5"
+        "text": "18キロニュートンメートル"
       }
     ],
     "answer_official_label": "1"
   },
   "ask": {
-    "text": "建築構造について、当てはまるものを1つ選んでください。",
+    "text": "張り出しのある梁の曲げについて、当てはまるものを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -43,7 +43,7 @@
       "id": "q3.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問3。建築構造。",
+      "say": "問3。張り出しのある梁の曲げ。",
       "transform_codes": [
         "label"
       ],
@@ -51,9 +51,19 @@
     },
     {
       "id": "q3.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "単純梁の曲げモーメント。",
+      "say": "図のように荷重を受ける単純梁のエー点で、曲げモーメントの大きさはいくらですか。",
       "transform_codes": [
         "format",
         "label",
@@ -65,10 +75,25 @@
       "choice_label": null
     },
     {
-      "id": "q3.03",
+      "id": "q3.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "梁は全長10メートルです。左の支点は左端から2メートルの位置、エー点はさらに右へ4メートル、右の支点はエー点からさらに4メートルの右端です。左端に2キロニュートンの集中荷重が下向きに、エー点から右端まで毎メートル3キロニュートンの等分布荷重が下向きに作用します。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。1。",
+      "say": "1番。10キロニュートンメートル。",
       "transform_codes": [
         "format",
         "label",
@@ -80,10 +105,10 @@
       "choice_label": "1"
     },
     {
-      "id": "q3.04",
+      "id": "q3.06",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。2。",
+      "say": "2番。12キロニュートンメートル。",
       "transform_codes": [
         "format",
         "label",
@@ -95,10 +120,10 @@
       "choice_label": "2"
     },
     {
-      "id": "q3.05",
+      "id": "q3.07",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。3。",
+      "say": "3番。14キロニュートンメートル。",
       "transform_codes": [
         "format",
         "label",
@@ -110,10 +135,10 @@
       "choice_label": "3"
     },
     {
-      "id": "q3.06",
+      "id": "q3.08",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。4。",
+      "say": "4番。16キロニュートンメートル。",
       "transform_codes": [
         "format",
         "label",
@@ -125,10 +150,10 @@
       "choice_label": "4"
     },
     {
-      "id": "q3.07",
+      "id": "q3.09",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。5。",
+      "say": "5番。18キロニュートンメートル。",
       "transform_codes": [
         "format",
         "label",
@@ -140,10 +165,10 @@
       "choice_label": "5"
     },
     {
-      "id": "q3.08",
+      "id": "q3.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "建築構造について、当てはまるものを1つ選んでください。",
+      "say": "張り出しのある梁の曲げについて、当てはまるものを1つ選んでください。",
       "transform_codes": [
         "format",
         "label",
@@ -155,10 +180,10 @@
       "choice_label": null
     },
     {
-      "id": "q3.09",
+      "id": "q3.11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1。",
+      "say": "正解は1番。10キロニュートンメートル。",
       "transform_codes": [
         "format",
         "label",
@@ -170,10 +195,25 @@
       "choice_label": "1"
     },
     {
-      "id": "q3.10",
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。右の支点反力は8.5 キロニュートン。エー点の曲げは10 キロニュートン、m。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、1、という内容でした。支点反力を力とモーメントのつり合いから求める。エー点の片側の荷重と反力でモーメントを計算する。",
+      "say": "1番は、10キロニュートンメートル、という内容でした。分布荷重は、右の4メートルにかかる合計12キロニュートンです。左の支点のまわりで、右の支点反力に8メートル、左端の荷重に2メートルを掛けた和が、12掛ける6と等しくなります。右の支点反力は8.5キロニュートンです。エー点から右を取り出し、8.5掛ける4から12掛ける2を引くと、10キロニュートンメートルです。",
       "transform_codes": [
         "format",
         "label",
@@ -185,7 +225,7 @@
       "choice_label": "1"
     },
     {
-      "id": "q3.11",
+      "id": "q3.14",
       "role": "summary",
       "source_ref": "prompt",
       "say": "エー点の片側の荷重と反力でモーメントを計算する。",
@@ -204,59 +244,92 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "1",
+      "judgement_span": "10キロニュートンメートル",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q3.10"
+      "covered_by": "q3.13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "2",
+      "judgement_span": "12キロニュートンメートル",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.10"
+      "covered_by": "q3.13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "3",
+      "judgement_span": "14キロニュートンメートル",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.10"
+      "covered_by": "q3.13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "4",
+      "judgement_span": "16キロニュートンメートル",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.10"
+      "covered_by": "q3.13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "5",
+      "judgement_span": "18キロニュートンメートル",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q3.10"
+      "covered_by": "q3.13"
     }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/questions/kenchikushi2/2018-annual/kozo/q03.webp"
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "/questions/kenchikushi2/2018-annual/kozo/q03.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchikushi2/2018-annual/kozo/q03.webp"
   ],
   "visuals": [
     {
       "after_segment": [
-        "q3.10"
+        "q3.12",
+        "q3.13"
       ],
-      "kind": "compare",
-      "title": "建築構造",
+      "kind": "calc",
+      "title": "張り出しのある梁の曲げ",
       "rows": [
         [
           "1番",
-          "支点反力を力とモーメントのつり合いから求める"
+          "分布荷重は、右の4メートルにかかる合計12キロニュートンです"
         ]
       ],
-      "caption": "建築構造の要点",
-      "progressive": false
+      "caption": "張り出しのある梁の曲げの要点",
+      "progressive": false,
+      "pinned_numbers": [
+        [
+          "右の支点反力",
+          "8.5 kN"
+        ],
+        [
+          "A点の曲げ",
+          "10 kN·m"
+        ]
+      ]
     }
-  ]
+  ],
+  "calculation": true
 }

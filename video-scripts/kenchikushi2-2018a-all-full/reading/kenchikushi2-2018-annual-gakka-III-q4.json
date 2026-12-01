@@ -7,34 +7,34 @@
     "law_reference_date": "2018-01-01"
   },
   "original": {
-    "prompt": "No.4 静定ラーメンの曲げモーメント",
+    "prompt": "図の荷重を受ける静定ラーメンについて、正しい曲げモーメント図はどれですか。曲げモーメント図は、部材の引張側に描きます。",
     "conditions": [],
     "choices": [
       {
         "label_official": "1",
-        "text": "1"
+        "text": "左右の柱で外側に三角形。梁の図は両端が上側で、中央が下側です。"
       },
       {
         "label_official": "2",
-        "text": "2"
+        "text": "左の柱で外側に三角形、右の柱でゼロ。梁の図は左端が上側、中央が下側で、右端でゼロです。"
       },
       {
         "label_official": "3",
-        "text": "3"
+        "text": "左の柱で内側、右の柱で外側に三角形。梁の図は左端から中央まで下側の水平線で、右端でゼロです。"
       },
       {
         "label_official": "4",
-        "text": "4"
+        "text": "左の柱で内側に三角形、右の柱でゼロ。梁の図は左端から中央まで下側の水平線で、右端でゼロです。"
       },
       {
         "label_official": "5",
-        "text": "5"
+        "text": "左の柱で内側、右の柱で外側に三角形。梁の図は左端から中央まで下側の水平線で、右端は上側です。"
       }
     ],
     "answer_official_label": "4"
   },
   "ask": {
-    "text": "建築構造について、当てはまるものを1つ選んでください。",
+    "text": "門形ラーメンの曲げモーメント図について、当てはまるものを1つ選んでください。",
     "direction": "other",
     "selection": "one"
   },
@@ -43,7 +43,7 @@
       "id": "q4.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問4。建築構造。",
+      "say": "問4。門形ラーメンの曲げモーメント図。",
       "transform_codes": [
         "label"
       ],
@@ -51,9 +51,19 @@
     },
     {
       "id": "q4.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "静定ラーメンの曲げモーメント。",
+      "say": "図の荷重を受ける静定ラーメンについて、正しい曲げモーメント図はどれですか。曲げモーメント図は、部材の引張側に描きます。",
       "transform_codes": [
         "format",
         "label",
@@ -65,10 +75,25 @@
       "choice_label": null
     },
     {
-      "id": "q4.03",
+      "id": "q4.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "門形の骨組で、左の柱脚はピン、右の柱脚は上下方向だけを支える支点です。高さと幅はともに2エルです。左の柱頭に水平右向きのピー、梁の中央に鉛直下向きの2ピーが作用します。選択肢では、三角形や折れ線を描く側と、曲げがゼロになる位置を比べます。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.05",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。1。",
+      "say": "1番。左右の柱で外側に三角形。梁の図は両端が上側で、中央が下側です。",
       "transform_codes": [
         "format",
         "label",
@@ -80,10 +105,10 @@
       "choice_label": "1"
     },
     {
-      "id": "q4.04",
+      "id": "q4.06",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。2。",
+      "say": "2番。左の柱で外側に三角形、右の柱でゼロ。梁の図は左端が上側、中央が下側で、右端でゼロです。",
       "transform_codes": [
         "format",
         "label",
@@ -95,10 +120,10 @@
       "choice_label": "2"
     },
     {
-      "id": "q4.05",
+      "id": "q4.07",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。3。",
+      "say": "3番。左の柱で内側、右の柱で外側に三角形。梁の図は左端から中央まで下側の水平線で、右端でゼロです。",
       "transform_codes": [
         "format",
         "label",
@@ -110,10 +135,10 @@
       "choice_label": "3"
     },
     {
-      "id": "q4.06",
+      "id": "q4.08",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。4。",
+      "say": "4番。左の柱で内側に三角形、右の柱でゼロ。梁の図は左端から中央まで下側の水平線で、右端でゼロです。",
       "transform_codes": [
         "format",
         "label",
@@ -125,10 +150,10 @@
       "choice_label": "4"
     },
     {
-      "id": "q4.07",
+      "id": "q4.09",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。5。",
+      "say": "5番。左の柱で内側、右の柱で外側に三角形。梁の図は左端から中央まで下側の水平線で、右端は上側です。",
       "transform_codes": [
         "format",
         "label",
@@ -140,10 +165,10 @@
       "choice_label": "5"
     },
     {
-      "id": "q4.08",
+      "id": "q4.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "建築構造について、当てはまるものを1つ選んでください。",
+      "say": "門形ラーメンの曲げモーメント図について、当てはまるものを1つ選んでください。",
       "transform_codes": [
         "format",
         "label",
@@ -155,10 +180,10 @@
       "choice_label": null
     },
     {
-      "id": "q4.09",
+      "id": "q4.11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。4。",
+      "say": "正解は4番。左の柱で内側に三角形、右の柱でゼロ。梁の図は左端から中央まで下側の水平線で、右端でゼロです。",
       "transform_codes": [
         "format",
         "label",
@@ -170,10 +195,25 @@
       "choice_label": "4"
     },
     {
-      "id": "q4.10",
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。右柱は曲げ 0。梁の左半分は曲げ一定。梁の右端は曲げ 0。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、4、という内容でした。反力を決めてから部材ごとに切断してつり合いを取る。モーメントがゼロになる支点や接点を確かめて図を選ぶ。",
+      "say": "4番は、左の柱で内側に三角形、右の柱でゼロ。梁の図は左端から中央まで下側の水平線で、右端でゼロです、という内容でした。水平の力は左の支点だけが受けるため、右の柱の曲げはゼロです。左の支点まわりのつり合いから右の鉛直反力は下向き荷重と同じ2ピーで、左の鉛直反力はゼロです。左の柱は足もとがゼロで、柱頭ほど内側に引っ張られます。梁は中央の荷重より左で曲げが一定になり、中央から右端に向けてゼロまで減ります。",
       "transform_codes": [
         "format",
         "label",
@@ -185,7 +225,7 @@
       "choice_label": "4"
     },
     {
-      "id": "q4.11",
+      "id": "q4.14",
       "role": "summary",
       "source_ref": "prompt",
       "say": "モーメントがゼロになる支点や接点を確かめて図を選ぶ。",
@@ -204,59 +244,96 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "1",
+      "judgement_span": "左右の柱で外側に三角形。梁の図は両端が上側で、中央が下側です",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q4.10"
+      "covered_by": "q4.13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "2",
+      "judgement_span": "左の柱で外側に三角形、右の柱でゼロ。梁の図は左端が上側、中央が下側で、右端でゼロです",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q4.10"
+      "covered_by": "q4.13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "3",
+      "judgement_span": "左の柱で内側、右の柱で外側に三角形。梁の図は左端から中央まで下側の水平線で、右端でゼロです",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q4.10"
+      "covered_by": "q4.13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "4",
+      "judgement_span": "左の柱で内側に三角形、右の柱でゼロ。梁の図は左端から中央まで下側の水平線で、右端でゼロです",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q4.10"
+      "covered_by": "q4.13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "5",
+      "judgement_span": "左の柱で内側、右の柱で外側に三角形。梁の図は左端から中央まで下側の水平線で、右端は上側です",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q4.10"
+      "covered_by": "q4.13"
     }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/questions/kenchikushi2/2018-annual/kozo/q04.webp"
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "/questions/kenchikushi2/2018-annual/kozo/q04.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchikushi2/2018-annual/kozo/q04.webp"
   ],
   "visuals": [
     {
       "after_segment": [
-        "q4.10"
+        "q4.12",
+        "q4.13"
       ],
-      "kind": "compare",
-      "title": "建築構造",
+      "kind": "calc",
+      "title": "門形ラーメンの曲げモーメント図",
       "rows": [
         [
           "4番",
-          "反力を決めてから部材ごとに切断してつり合いを取る"
+          "水平の力は左の支点だけが受けるため、右の柱の曲げはゼロです"
         ]
       ],
-      "caption": "建築構造の要点",
-      "progressive": false
+      "caption": "門形ラーメンの曲げモーメント図の要点",
+      "progressive": false,
+      "pinned_numbers": [
+        [
+          "右柱",
+          "曲げ 0"
+        ],
+        [
+          "梁の左半分",
+          "曲げ一定"
+        ],
+        [
+          "梁の右端",
+          "曲げ 0"
+        ]
+      ]
     }
-  ]
+  ],
+  "calculation": true
 }

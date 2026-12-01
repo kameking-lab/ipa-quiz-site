@@ -7,35 +7,35 @@
     "law_reference_date": "2018-01-01"
   },
   "original": {
-    "prompt": "No.5 静定トラスの軸方向力",
+    "prompt": "図の荷重を受ける静定トラスで、部材エー、ビー、シーに生じる軸方向力の正しい組合せはどれですか。引張力はプラス、圧縮力はマイナスです。",
     "conditions": [],
     "choices": [
       {
         "label_official": "1",
-        "text": "1"
+        "text": "エーはプラス12キロニュートン、ビーはプラス6掛ける3の平方根キロニュートン、シーは0キロニュートン。"
       },
       {
         "label_official": "2",
-        "text": "2"
+        "text": "エーはプラス12キロニュートン、ビーはマイナス6掛ける3の平方根キロニュートン、シーは0キロニュートン。"
       },
       {
         "label_official": "3",
-        "text": "3"
+        "text": "エーはマイナス12キロニュートン、ビーはプラス6掛ける3の平方根キロニュートン、シーはプラス6キロニュートン。"
       },
       {
         "label_official": "4",
-        "text": "4"
+        "text": "エーはプラス6キロニュートン、ビーはマイナス3掛ける3の平方根キロニュートン、シーは0キロニュートン。"
       },
       {
         "label_official": "5",
-        "text": "5"
+        "text": "エーはマイナス6キロニュートン、ビーはプラス3掛ける3の平方根キロニュートン、シーはマイナス6キロニュートン。"
       }
     ],
     "answer_official_label": "2"
   },
   "ask": {
-    "text": "建築構造について、当てはまるものを1つ選んでください。",
-    "direction": "other",
+    "text": "トラス3部材の軸方向力について、正しい組合せはどれですか。",
+    "direction": "correct",
     "selection": "one"
   },
   "segments": [
@@ -43,7 +43,7 @@
       "id": "q5.01",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問5。建築構造。",
+      "say": "問5。トラス3部材の軸方向力。",
       "transform_codes": [
         "label"
       ],
@@ -51,9 +51,19 @@
     },
     {
       "id": "q5.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.03",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "静定トラスの軸方向力。",
+      "say": "図の荷重を受ける静定トラスで、部材エー、ビー、シーに生じる軸方向力の正しい組合せはどれですか。引張力はプラス、圧縮力はマイナスです。",
       "transform_codes": [
         "format",
         "label",
@@ -65,10 +75,25 @@
       "choice_label": null
     },
     {
-      "id": "q5.03",
+      "id": "q5.04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "左端の節点と上側の中央節点に、6キロニュートンの下向きの荷重があります。左端から中央までの水平距離は2掛ける3の平方根メートル、高低差は2メートルです。エーは左端から上側の中央へ斜めに伸び、ビーは左端から下側の中央へ水平に伸びます。シーは中央の上下の節点を結ぶ垂直材です。下側の中央節点に外力は加わっていません。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.05",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。1。",
+      "say": "1番。エーはプラス12キロニュートン、ビーはプラス6掛ける3の平方根キロニュートン、シーは0キロニュートン。",
       "transform_codes": [
         "format",
         "label",
@@ -80,10 +105,10 @@
       "choice_label": "1"
     },
     {
-      "id": "q5.04",
+      "id": "q5.06",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。2。",
+      "say": "2番。エーはプラス12キロニュートン、ビーはマイナス6掛ける3の平方根キロニュートン、シーは0キロニュートン。",
       "transform_codes": [
         "format",
         "label",
@@ -95,10 +120,10 @@
       "choice_label": "2"
     },
     {
-      "id": "q5.05",
+      "id": "q5.07",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。3。",
+      "say": "3番。エーはマイナス12キロニュートン、ビーはプラス6掛ける3の平方根キロニュートン、シーはプラス6キロニュートン。",
       "transform_codes": [
         "format",
         "label",
@@ -110,10 +135,10 @@
       "choice_label": "3"
     },
     {
-      "id": "q5.06",
+      "id": "q5.08",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。4。",
+      "say": "4番。エーはプラス6キロニュートン、ビーはマイナス3掛ける3の平方根キロニュートン、シーは0キロニュートン。",
       "transform_codes": [
         "format",
         "label",
@@ -125,10 +150,10 @@
       "choice_label": "4"
     },
     {
-      "id": "q5.07",
+      "id": "q5.09",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。5。",
+      "say": "5番。エーはマイナス6キロニュートン、ビーはプラス3掛ける3の平方根キロニュートン、シーはマイナス6キロニュートン。",
       "transform_codes": [
         "format",
         "label",
@@ -140,10 +165,10 @@
       "choice_label": "5"
     },
     {
-      "id": "q5.08",
+      "id": "q5.10",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "建築構造について、当てはまるものを1つ選んでください。",
+      "say": "トラス3部材の軸方向力について、正しい組合せはどれですか。",
       "transform_codes": [
         "format",
         "label",
@@ -155,10 +180,10 @@
       "choice_label": null
     },
     {
-      "id": "q5.09",
+      "id": "q5.11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。2。",
+      "say": "正解は2番。エーはプラス12キロニュートン、ビーはマイナス6掛ける3の平方根キロニュートン、シーは0キロニュートン。",
       "transform_codes": [
         "format",
         "label",
@@ -170,10 +195,25 @@
       "choice_label": "2"
     },
     {
-      "id": "q5.10",
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件を確認します。部材 エーは引張 12 キロニュートン。部材 ビーは圧縮 6平方根、3 キロニュートン。部材 シーは0 キロニュートン。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、2、という内容でした。各節点で水平方向と鉛直方向のつり合いを取る。軸力の仮定した向きと計算結果の符号から引張、圧縮を判定する。",
+      "say": "2番は、エーはプラス12キロニュートン、ビーはマイナス6掛ける3の平方根キロニュートン、シーは0キロニュートン、という内容でした。下側の中央では水平の2本と垂直のシーだけがつながり、鉛直荷重がありません。よってシーの力はゼロです。左端で6キロニュートンの下向きの力を支えるのは、30度で上に伸びるエーです。引張力の半分が鉛直成分なので、エーは引張り12キロニュートンです。エーの水平成分を打ち消すため、ビーは圧縮で、大きさは6掛ける3の平方根キロニュートンです。",
       "transform_codes": [
         "format",
         "label",
@@ -185,7 +225,7 @@
       "choice_label": "2"
     },
     {
-      "id": "q5.11",
+      "id": "q5.14",
       "role": "summary",
       "source_ref": "prompt",
       "say": "軸力の仮定した向きと計算結果の符号から引張、圧縮を判定する。",
@@ -204,59 +244,96 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "1",
+      "judgement_span": "エーはプラス12キロニュートン、ビーはプラス6掛ける3の平方根キロニュートン、シーは0キロニュートン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q5.10"
+      "covered_by": "q5.13"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "2",
+      "judgement_span": "エーはプラス12キロニュートン、ビーはマイナス6掛ける3の平方根キロニュートン、シーは0キロニュートン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "q5.10"
+      "covered_by": "q5.13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "3",
+      "judgement_span": "エーはマイナス12キロニュートン、ビーはプラス6掛ける3の平方根キロニュートン、シーはプラス6キロニュートン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q5.10"
+      "covered_by": "q5.13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "4",
+      "judgement_span": "エーはプラス6キロニュートン、ビーはマイナス3掛ける3の平方根キロニュートン、シーは0キロニュートン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q5.10"
+      "covered_by": "q5.13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "5",
+      "judgement_span": "エーはマイナス6キロニュートン、ビーはプラス3掛ける3の平方根キロニュートン、シーはマイナス6キロニュートン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "q5.10"
+      "covered_by": "q5.13"
     }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "/questions/kenchikushi2/2018-annual/kozo/q05.webp"
+      ]
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "/questions/kenchikushi2/2018-annual/kozo/q05.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/questions/kenchikushi2/2018-annual/kozo/q05.webp"
   ],
   "visuals": [
     {
       "after_segment": [
-        "q5.10"
+        "q5.12",
+        "q5.13"
       ],
-      "kind": "compare",
-      "title": "建築構造",
+      "kind": "calc",
+      "title": "トラス3部材の軸方向力",
       "rows": [
         [
           "2番",
-          "各節点で水平方向と鉛直方向のつり合いを取る"
+          "下側の中央では水平の2本と垂直のシーだけがつながり"
         ]
       ],
-      "caption": "建築構造の要点",
-      "progressive": false
+      "caption": "トラス3部材の軸方向力の要点",
+      "progressive": false,
+      "pinned_numbers": [
+        [
+          "部材 A",
+          "引張 12 kN"
+        ],
+        [
+          "部材 B",
+          "圧縮 6√3 kN"
+        ],
+        [
+          "部材 C",
+          "0 kN"
+        ]
+      ]
     }
-  ]
+  ],
+  "calculation": true
 }
