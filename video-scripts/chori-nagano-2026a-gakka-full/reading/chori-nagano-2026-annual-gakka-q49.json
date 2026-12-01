@@ -1,0 +1,226 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q49",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=17",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の調理操作の組み合わせのうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "物理的調理操作 ― 洗浄、浸漬、切断、冷却"
+      },
+      {
+        "label_official": "2",
+        "text": "化学的調理操作 ― 漂白、着香、乳化"
+      },
+      {
+        "label_official": "3",
+        "text": "加熱調理操作 ― 茹でる、蒸す、焼く、揚げる"
+      },
+      {
+        "label_official": "4",
+        "text": "美的調理操作 ― 調理員の衣服を清潔なものにする"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "調理操作の組み合わせのうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問49。調理操作の区分。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の調理操作の組み合わせのうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。物理的調理操作、洗浄、浸漬、切断、冷却。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。化学的調理操作、漂白、着香、乳化。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。加熱調理操作、茹でる、蒸す、焼く、揚げる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。美的調理操作、調理員の衣服を清潔なものにする。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "調理操作の組み合わせのうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。美的調理操作、調理員の衣服を清潔なものにする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "衣服を清潔にするのは従事者の衛生管理であり、食品を美しく成形し盛り付ける美的操作とは異なる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。漂白や着香は材料の色や香りに作用する。乳化は水と油の分散状態を変える操作です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ゆでる、蒸す、焼く、揚げるはいずれも食材に熱を加える操作です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "洗浄や切断などは、物理的な作用で材料に変化を与える調理操作です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "物理的調理操作 ― 洗浄、浸漬、切断、冷却",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "summary"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "化学的調理操作 ― 漂白、着香、乳化",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "加熱調理操作 ― 茹でる、蒸す、焼く、揚げる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "美的調理操作 ― 調理員の衣服を清潔なものにする",
+      "error_span": "美的調理操作 ― 調理員の衣服を清潔なものにする",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " ― ",
+      "meaning": "項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

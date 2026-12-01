@@ -1,0 +1,245 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=7",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次のビタミンに関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ビタミンは、補酵素として生体内の代謝に関与する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ヒトに必要なビタミンは、脂溶性ビタミンと水溶性ビタミンがある。"
+      },
+      {
+        "label_official": "3",
+        "text": "脂溶性ビタミンを摂りすぎると、過剰症を起こすことがある。"
+      },
+      {
+        "label_official": "4",
+        "text": "ビタミンCは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "ビタミンに関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。ビタミンと欠乏症。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次のビタミンに関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンは、補酵素として生体内の代謝に関与する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ヒトに必要なビタミンは、脂溶性ビタミンと水溶性ビタミンがある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。脂溶性ビタミンを摂りすぎると、過剰症を起こすことがある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビタミンシーは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビタミンに関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。ビタミンシーは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ビタミンシーの欠乏は壊血病の原因になります。脚気はビタミンビー1不足で起こる。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。ビタミンビー群の多くは、酵素の働きを助ける補酵素の成分として代謝に関わる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ビタミンは水に溶けやすいものと脂質に溶けやすいものに分けられる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。脂溶性ビタミンは体内に蓄積しやすく、摂りすぎで過剰症が起こることがあります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ビタミンと欠乏症は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンは、補酵素として生体内の代謝に関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ヒトに必要なビタミンは、脂溶性ビタミンと水溶性ビタミンがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "脂溶性ビタミンを摂りすぎると、過剰症を起こすことがある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ビタミンCは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。",
+      "error_span": "ビタミンCは、主に野菜、じゃがいも、果物などに含まれ、欠乏症として脚気がある。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語またはラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "₁",
+      "meaning": "添字",
+      "reading": "1"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ビー"
+    }
+  ]
+}

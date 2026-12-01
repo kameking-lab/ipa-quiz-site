@@ -1,0 +1,226 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q15",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=5",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の食品流通に関する記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "卸売市場は消費者が直接商品を購入する市場のことである。"
+      },
+      {
+        "label_official": "2",
+        "text": "小売市場は生鮮食品を中心に、競り、入札などの公開取引を中心に行う市場のことである。"
+      },
+      {
+        "label_official": "3",
+        "text": "フード・マイレージとは調理場の大きさの値を指し、この値が大きくなれば環境負荷が小さい。"
+      },
+      {
+        "label_official": "4",
+        "text": "トレーサビリティとは食品の生産、加工、流通、販売などの各段階で流通過程を記録・保管し、問題発生時には商品を特定、迅速に回収できるシステムである。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "食品流通に関する記述のうち、正しいものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問15。食品の流通管理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の食品流通に関する記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。卸売市場は消費者が直接商品を購入する市場のことである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。小売市場は生鮮食品を中心に、競り、入札などの公開取引を中心に行う市場のことである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フード、マイレージとは調理場の大きさの値を指し、この値が大きくなれば環境負荷が小さい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。トレーサビリティとは食品の生産、加工、流通、販売などの各段階で流通過程を記録、保管し、問題発生時には商品を特定、迅速に回収できるシステムである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "食品流通に関する記述のうち、正しいものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。トレーサビリティとは食品の生産、加工、流通、販売などの各段階で流通過程を記録、保管し、問題発生時には商品を特定、迅速に回収できるシステムである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "流通過程を記録して移動を追跡できれば、食品事故時の対象品の特定や回収に役立つ。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。競りや入札は卸売市場で価格を決める取引方法の例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。フード、マイレージは食料の輸送量と輸送距離を掛け合わせた指標です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "卸売市場は生産者などから品物を集めて卸売し、買い手に分荷する場です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "卸売市場は消費者が直接商品を購入する市場のことである。",
+      "error_span": "卸売市場は消費者が直接商品を購入する市場のことである。",
+      "reason_mode": "brief",
+      "covered_by": "summary"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "小売市場は生鮮食品を中心に、競り、入札などの公開取引を中心に行う市場のことである。",
+      "error_span": "小売市場は生鮮食品を中心に、競り、入札などの公開取引を中心に行う市場のことである。",
+      "reason_mode": "brief",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フード・マイレージとは調理場の大きさの値を指し、この値が大きくなれば環境負荷が小さい。",
+      "error_span": "フード・マイレージとは調理場の大きさの値を指し、この値が大きくなれば環境負荷が小さい。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "トレーサビリティとは食品の生産、加工、流通、販売などの各段階で流通過程を記録・保管し、問題発生時には商品を特定、迅速に回収できるシステムである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

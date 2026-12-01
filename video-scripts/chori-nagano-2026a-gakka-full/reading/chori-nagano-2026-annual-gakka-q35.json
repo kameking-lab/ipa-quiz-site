@@ -1,0 +1,231 @@
+{
+  "question_id": "chori-nagano-2026-annual-gakka-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chtest.pdf#page=12",
+    "answer_url": "https://www.pref.nagano.lg.jp/shokusei/sangyo/shiken/chorishi/documents/8chseitou.pdf#page=1",
+    "law_reference_date": "2026-09-16"
+  },
+  "original": {
+    "prompt": "次の自然毒食中毒に関する記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "毒きのこに含まれるアフラトキシンによる食中毒は、家庭で発生することが多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "ニラやノビルと間違えて喫食することの多いスイセンには、リコリンが含まれており、喫食後30分で発症することが多い。"
+      },
+      {
+        "label_official": "3",
+        "text": "フグは有毒な魚ではあるが、正しい調理方法で中毒を防止できるため、多くの都道府県等ではフグを取扱うための認定制度を設けている。"
+      },
+      {
+        "label_official": "4",
+        "text": "イヌサフランにはコルヒチンが含まれており、葉をギョウジャニンニクと間違えて食べる例が多く、近年死者数の多い食中毒である。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "自然毒食中毒に関する記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。自然毒食中毒。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の自然毒食中毒に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。毒きのこに含まれるアフラトキシンによる食中毒は、家庭で発生することが多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ニラやノビルと間違えて喫食することの多いスイセンには、リコリンが含まれており、喫食後30分で発症することが多い。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。フグは有毒な魚ではあるが、正しい調理方法で中毒を防止できるため、多くの都道府県等ではフグを取扱うための認定制度を設けている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イヌサフランにはコルヒチンが含まれており、葉をギョウジャニンニクと間違えて食べる例が多く、近年死者数の多い食中毒である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "自然毒食中毒に関する記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。毒きのこに含まれるアフラトキシンによる食中毒は、家庭で発生することが多いです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "アフラトキシンは穀類などに付く一部のかびが作る毒であり、毒きのこの主要な原因物質ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。スイセンにはリコリンなどが含まれ、ニラなどと取り違えて食べると比較的短時間で吐き気などが現れる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。フグの種類や部位に応じた安全な処理には専門知識が必要で、多くの自治体で取扱者などの制度を設ける。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。イヌサフランにはコルヒチンが含まれ、食用植物との取り違えによる中毒で死亡例もある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "自然毒食中毒は、選択肢が示す条件を一つずつ確かめます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "毒きのこに含まれるアフラトキシンによる食中毒は、家庭で発生することが多い。",
+      "error_span": "毒きのこに含まれるアフラトキシンによる食中毒は、家庭で発生することが多い。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ニラやノビルと間違えて喫食することの多いスイセンには、リコリンが含まれており、喫食後30分で発症することが多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "フグは有毒な魚ではあるが、正しい調理方法で中毒を防止できるため、多くの都道府県等ではフグを取扱うための認定制度を設けている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "イヌサフランにはコルヒチンが含まれており、葉をギョウジャニンニクと間違えて食べる例が多く、近年死者数の多い食中毒である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}
