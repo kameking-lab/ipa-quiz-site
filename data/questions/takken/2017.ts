@@ -23,7 +23,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "復代理人が受領した金銭を代理人に引き渡した場面です。代理人と本人それぞれに対する引渡義務の扱いを比べます。",
+    "explanation": "誤りはウです。復代理人は、受領した金銭を代理人に引き渡した場合、特段の事情がなければ本人に対する引渡義務も消滅します。\nアは正しいです。契約締結の代理権には、特段の事情がない限り、その契約の取消しの意思表示を受ける権限も含まれます。\nイは正しいです。任意代理人は本人の許諾がある場合や、やむを得ない事由がある場合に復代理人を選任できます。\nエは正しいです。夫婦には日常家事に関する相互の代理権があり、その範囲内なら個別の授権は不要です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -61,7 +61,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "強迫による取消しの時点と、所有権が当初の売買時点にさかのぼってどう扱われるかを対応させます。",
+    "explanation": "正しいのはエです。強迫による契約が取り消されると初めから無効だったものと扱われ、所有権は売主Aに戻ります。\nアは誤りです。時効の効力は起算日にさかのぼるので、Bの所有権取得時は占有開始時です。\nイは誤りです。他人物売買は有効でも、買主が善意無過失というだけで真の所有者Cの不動産の所有権は移りません。\nウは誤りです。代金完済時に所有権を移す特約があるため、契約成立時には移転しません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -99,7 +99,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "共有者の一人が第三者に使用を認めたとき、その合意をしていない共有者に対してどこまで権利を主張できるかを判決文で確認します。",
+    "explanation": "誤りはウです。Dだけの承諾を受けたFは、Dの持分に基づく範囲で使用できますが、Eに対して建物全体を排他的に使う権原を主張できません。\nアは正しいです。共有持分は、他の共有者を排除して共有物を占有する根拠にはなりません。\nイは正しいです。Cの占有にはAの持分に基づく根拠があるため、Bは承諾していないという理由だけで明渡しを請求できません。\nエは正しいです。共有者が持分を放棄すると、その持分は他の共有者に帰属します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -137,7 +137,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "公道に通じない土地から公道に至るために必要な通行について、設問が指定する平成29年4月1日の条文を基準に考えます。",
+    "explanation": "平成29年4月1日施行の民法に明文があるのはイです。公道に通じない土地の所有者が周囲の土地を通行できることは、民法210条に規定されています。\nアの協議合意による時効の完成猶予は、令和2年施行の改正で明文化されました。\nウの売主の対抗要件具備義務も、同改正で明文化されました。\nエの通常損耗・経年劣化を原状回復から除く規定も、同改正によるものです。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -175,7 +175,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "売買契約が成立するかと、売主が買主へ所有権を移転する義務を果たせるかを区別します。",
+    "explanation": "正しいのはエです。他人物の売買も有効で、売主Aは父から所有権を取得して買主Cに移転する義務を負います。\nアは誤りです。Bに媒介報酬が発生しても、Aの引渡しとCの代金支払いは原則として同時履行です。\nイは誤りです。売買の瑕疵担保責任を負うのは売主Aで、媒介したBは売主ではありません。\nウは誤りです。買主Cが履行に着手した後は、売主Aが手付の倍額を償還しても手付解除はできません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -213,7 +213,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "遺産である不動産の最終的な取得者と、遺産分割前に生じた賃料債権の取得者を区別します。",
+    "explanation": "正しいのはウです。相続開始後に発生した賃料債権は各相続人が相続分に応じて確定的に取得するので、不動産をBが取得してもCの取得済み賃料を清算する必要はありません。\nアは誤りです。配偶者と子1人でも、子2人でも、Bの法定相続分は2分の1です。\nイは誤りです。BはAの死亡時に相続権を取得済みで、その後のBの死亡によってDとEがその地位を相続します。\nエは誤りです。限定承認は共同相続人全員で行う必要があり、Bの申述でCの申述があったとみなされません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -251,7 +251,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "注文者による報酬の支払と、請負人による瑕疵の修補に代わる損害賠償の関係に着目します。",
+    "explanation": "誤りはウです。瑕疵修補に代わる損害賠償と報酬の支払いは原則として同時履行なので、特段の事情がなければ注文者は支払いを拒めます。\nアは正しいです。残工事のために生じる損害は、注文者が当初から払うはずだった未施工分の代金を残工事費用から差し引いた額です。\nイは正しいです。注文者側の責任で履行不能となれば、請負人は報酬を請求できますが、残工事を免れて得た利益は償還します。\nエは正しいです。免責特約があっても、請負人が知りながら告げなかった瑕疵については免責されません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -289,7 +289,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "債務者の一人が実際に相殺の意思表示をした場面です。相殺した額が他の連帯債務者の債務に与える影響を確認します。",
+    "explanation": "正しいのはイです。AがDに相殺を主張した200万円分は連帯債務全体から消え、各債務者について残る債務は700万円です。\nアは誤りです。出題時の民法ではAへの履行請求は、BとCが知らなくても両者に効力を生じました。\nウは誤りです。出題時の民法でBの時効完成の効力がA・Cに及ぶのは、Bの負担部分300万円に限られます。\nエは誤りです。Cは自己の負担部分以下の弁済でも、共同免責を得た額を基にAとBの負担割合に応じて求償できます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -327,7 +327,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "相続開始時点に誰が相続資格を持つかを家系図に置き、各人の取り分を計算します。子本人の資格と代襲する者の資格を分けて考えます。",
+    "explanation": "正しいのはウです。相続放棄をしたBの子Eは代襲せず、相続欠格となったCの子Fは代襲します。相続人はDとFで、1億2,000万円の半分ずつ、各6,000万円を取得します。\nアはEを相続人に含めている点が誤りです。\nイはFの代襲相続を見落としています。\nエは代襲する子をFからEに取り違えています。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -365,7 +365,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "両方とも不動産を担保に取ります。担保権者が目的物を占有し、使用や収益ができるかという違いを確認します。",
+    "explanation": "誤りはアです。不動産質権は別段の定めがなければ利息を請求できず、抵当権では原則として満期となった最後の2年分の利息を担保します。\nイは正しいです。不動産質権の存続期間には10年の上限があり、抵当権に同じ上限はありません。\nウは正しいです。質権は引渡しで効力が生じますが、抵当権は目的物の引渡しを要しません。\nエは正しいです。どちらも不動産に関する物権で、第三者への対抗には登記が必要です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -403,7 +403,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "建物所有を目的とする場合と資材置場として更地を使う場合とで、期間の規律を分けて考えます。",
+    "explanation": "正しいのはイです。居住用建物の所有を目的とする普通借地権は最低30年ですが、更地を資材置場にする契約には借地借家法のその規定が及ばず、定めた10年となります。\nアは誤りです。先に契約したという事情だけで、Cの賃借権がBに優先するわけではありません。\nウは誤りです。賃料の自動増額を定めても、賃料が不相当になれば地代等の増減額請求は認められます。\nエは誤りです。一般定期借地権の特約には出題時は書面が必要でしたが、定期建物賃貸借のような事前の書面交付と説明は要件ではありません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -441,7 +441,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "契約前に交付する書面と、その書面で説明する契約終了の条件を確認します。",
+    "explanation": "正しいのはエです。出題時の定期建物賃貸借では、契約前に更新がなく期間満了で終了する旨を書面で交付・説明しなければ、更新なしの定めが無効になります。\nアは誤りです。普通建物賃貸借で貸主が更新を拒むには、所定期間内の通知に加え正当事由が必要です。\nイは誤りです。貸主の解約申入れから終了までの法定期間は6か月で、借主に不利な3か月の特約は無効です。\nウは誤りです。適法な転借人に終了を対抗するには貸主からの通知が必要で、借主Bから伝え聞くだけでは足りません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -479,7 +479,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "集会招集の請求に必要な区分所有者数と議決権数を区別し、規約でその基準を変えられるかを検討します。",
+    "explanation": "誤りはイです。区分所有者と議決権のそれぞれ5分の1以上で管理者に集会招集を請求でき、この定数は規約で引き下げられます。\nアは正しいです。管理者には少なくとも年1回の集会招集義務があります。\nウは正しいです。通知を受け取る場所の届出があれば、管理者はその場所に通知を送れば足ります。\nエは正しいです。区分所有者全員の同意があれば、招集手続を省略して集会を開けます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -517,7 +517,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "賃借権の設定登記で記録する事項を、賃料、期間、敷金のような契約条件ごとに考えます。",
+    "explanation": "誤りはウです。賃借権の設定登記では、敷金の定めがあるときはその定めも登記事項です。\nアは正しいです。建物の名称があるときは、表示に関する登記の登記事項となります。\nイは正しいです。地上権に存続期間の定めがあれば、その定めも設定登記に記録します。\nエは正しいです。借地借家法23条1項による事業用定期借地権として賃借権を設定した場合、その定めも登記事項です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -555,7 +555,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "売買による取得と相続による取得を分け、許可と届出のどちらが論点かを確認します。",
+    "explanation": "正しいのはエです。相続による農地取得には農地法3条の許可は不要ですが、取得者は遅滞なく農地所在地の農業委員会に届け出ます。\nアは誤りです。市街化区域内の届出による特例は転用に関するもので、耕作のための賃借には原則として3条許可が必要です。\nイは誤りです。4haを超える場合も許可権者は都道府県知事等であり、知事等が農林水産大臣と協議します。\nウは誤りです。抵当権は農地を使用・収益する権利ではなく、設定に3条や5条の許可は不要です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -593,7 +593,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "都市計画で定める事項と、都市計画を決定する主体をそれぞれ確認したうえで、正しい記述の組を選びます。",
+    "explanation": "正しい組合せは肢1のア・ウです。都市計画施設の区域等での建築と、事業認可の告示後に事業を妨げる土地の形質変更には、それぞれ許可が必要です。\nアは正しいです。都市計画施設の区域または市街地開発事業の施行区域内の建築には、一定の例外を除き許可が必要です。\nイは誤りです。地区整備計画のある地区計画区域内での建築は、原則として市町村長への事前の届出の対象です。\nウは正しいです。事業認可の告示後、事業に支障を及ぼすおそれのある土地の形質変更には許可が必要です。\nエは誤りです。事業地内の土地建物等の有償譲渡には、原則として施行者への事前の届出が必要です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -631,7 +631,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "イ",
     "officialAnswerNumber": "2",
-    "explanation": "区域区分、面積、建築物の利用目的の三つを揃えて、開発許可の要否を判断します。",
+    "explanation": "正しいのはイです。市街化区域内では農業者の住宅のための開発も許可不要とはならず、1,000㎡は条例の特例がなければ許可対象です。\nアは誤りです。準都市計画区域での工場のための開発は原則3,000㎡以上が許可対象なので、1,000㎡では不要です。\nウは誤りです。都市計画区域等の外では1,000㎡は面積基準を下回り、変電所のための開発は公益上必要な建築物の例外にも当たります。\nエは誤りです。遊園地は第二種特定工作物ですが、3,000㎡は該当する規模の1haに達しません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -669,7 +669,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "用途変更前後の用途と、変更する部分の床面積に着目します。設問当時の建築確認の扱いで判断します。",
+    "explanation": "誤りはエです。出題時、用途をホテルから共同住宅に変える場合は類似用途間の変更に当たらず、対象面積300㎡は当時の100㎡超の基準を満たすため建築確認が必要です。\nアは正しいです。特定行政庁が安全上、防火上、避難上の支障がないと認めれば、検査済証の交付前でも仮使用ができます。\nイは正しいです。出題時は、長屋の各戸を分ける界壁を小屋裏または天井裏まで達するものとする規定がありました。\nウは正しいです。下水道法の処理区域では、公共下水道につながる水洗便所が必要です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -707,7 +707,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "どの区域が対象か、上限を決める行政庁と、決定の際に関与する審議会を確認します。",
+    "explanation": "正しいのはアです。用途地域の指定のない都市計画区域等では、特定行政庁が土地利用等を考慮して区域を区分し、都市計画審議会の議を経て所定の数値から建蔽率を定めます。\nイは誤りです。第二種中高層住居専用地域では、ホテルや旅館は原則として建築できません。\nウは誤りです。法の適用時に現に存在した幅員4m以上の道は、特定行政庁の指定なしで法上の道路になります。\nエは誤りです。前面道路が複数あれば最も幅が広い道路を用い、その幅員が12m未満の場合に道路幅員による容積率制限を計算します。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -745,7 +745,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "排水施設の除却について、規制区域内か、施設がどの技術基準に該当するかを整理して届出の要否を考えます。",
+    "explanation": "誤りはエです。出題時の宅地造成等規制法では、地表水等を排除する排水施設の除却工事は、一定の例外を除き、技術的基準を満たす必要がない施設でも届出の対象でした。\nアは正しいです。災害のおそれが大きければ、知事等は必要な範囲で宅地の所有者等に擁壁の設置を命じられます。\nイは正しいです。知事等は規制区域内の宅地について、宅地造成に関する工事に限らず工事状況の報告を求められます。\nウは正しいです。災害防止に必要な場合は、都道府県等の規則で技術的基準を強化できます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -783,7 +783,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "施行地区内の宅地について、所有権を持つ場合と借地権を持つ場合の資格を比べます。",
+    "explanation": "誤りはエです。組合施行の事業では、施行地区内の宅地の所有者だけでなく、その宅地について借地権を有する者も組合員になります。\nアは正しいです。事業の完成を理由とする組合の解散には知事の認可が必要です。\nイは正しいです。所有権を承継した者は、その権利について組合に対する権利義務も承継します。\nウは正しいです。事業計画に先立つ設立が必要なら、7人以上で定款と事業基本方針を定め、知事の認可を受けられます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -821,7 +821,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "掘削が行われる区域を確認し、その行為について誰の許可が必要かを考えます。",
+    "explanation": "正しいのはアです。津波防護施設区域内で土地を掘削する場合は、一定の例外を除き津波防護施設管理者の許可が必要です。\nイは誤りです。贈与は対価を伴わないので、面積が届出基準以上でも国土利用計画法の事後届出の対象外です。\nウは誤りです。景観計画区域内での対象行為は事前に届け出て、原則として届出受理から30日を経過するまでは着手できません。\nエは誤りです。道路の区域決定後は、道路管理者が土地の権原を取得する前でも、区域内での工作物の新築には原則として許可が必要です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -859,7 +859,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "別荘の利用目的と、保険等で補てんされた額を区別し、残る損失を控除する所得区分と年分を確認します。",
+    "explanation": "正しいのはアです。保養目的の別荘など生活に通常必要でない資産の災害損失は、保険金等で補塡された分を除き、その年または翌年の譲渡所得から差し引けます。\nイは誤りです。権利金が土地価額の2分の1を超える借地権設定の対価は、譲渡所得になります。\nウは誤りです。不動産業者が事業として継続的に行う土地販売の所得は事業所得です。\nエは誤りです。限定承認を除く相続では、原則として被相続人の取得費を引き継ぎます。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -897,7 +897,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "税額の計算への不服と、課税台帳に登録された価格への不服を区別し、申出先を判断します。",
+    "explanation": "正しいのはウです。固定資産課税台帳に登録された価格に不服がある納税者は、一定の場合を除き、固定資産評価審査委員会に文書で審査を申し出られます。\nアは誤りです。固定資産税は原則として賦課期日現在の所有者に課され、賃貸しても納税義務者は賃借人に変わりません。\nイは誤りです。縦覧帳簿を見られるのは法定の縦覧期間内です。\nエは誤りです。賦課期日の1月1日に住宅用地の要件を満たすかで判定するため、設問の更地は建設予定だけでは特例を受けられません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -935,7 +935,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ウ",
     "officialAnswerNumber": "3",
-    "explanation": "類似の利用価値を持つ範囲を考え、地域の利用状況と環境を代表する土地を誰が選ぶかを確認します。",
+    "explanation": "正しいのはウです。標準地は、同様の利用価値を持つ地域の中から、利用状況や環境等がその地域で通常と認められる一団の土地を選定します。\nアは誤りです。標準地の単位面積当たりの正常な価格は官報の公示事項ですが、前回からの変化率は法定の公示事項ではありません。\nイは誤りです。2人以上の不動産鑑定士による鑑定評価をもとに行う判定・公示は年1回です。\nエは誤りです。取引当事者は公示価格を指標とするよう努めますが、その価格で取引する義務はありません。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -973,7 +973,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "借賃を基準とする計算と、店舗における返還されない権利金を基準とする計算を別に行います。設問の金額と税率を用います。",
+    "explanation": "正しいのはアです。店舗の貸借では、返還不要の権利金200万円を売買代金とみなす方法を選べます。出題時の税率8％で、A・C各200万円×5％×1.08＝108,000円、合計216,000円です。\nイは誤りです。依頼者の特別な依頼により行った広告は、その実費相当額を報酬と別に受け取れます。\nウは誤りです。法35条の重要事項説明は媒介業務に含まれ、別途の報酬を請求できません。\nエは誤りです。居住用で全額返還される保証金は権利金として扱わず、報酬の合計上限は9万円×1.08＝97,200円です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1011,7 +1011,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "ア",
     "officialAnswerNumber": "1",
-    "explanation": "買主が宅建業者でない場合について、責任期間を短縮する特約と、契約解除などの手段を制限する特約を区別します。",
+    "explanation": "正しいのは肢1の一つで、該当する記述はイだけです。自ら売主となる宅建業者は、原則として民法より買主に不利な瑕疵担保特約を定められません。\nアの記述は誤りです。引渡しから責任期間を2年以上とする特約は認められます。\nイの記述は正しいです。対象を売主の責めによる瑕疵に限り、期間も引渡しから1年とする特約は買主に不利で無効です。\nウの記述は誤りです。契約目的を達成できない瑕疵があっても解除できないとする特約は、買主に不利で無効です。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
@@ -1049,7 +1049,7 @@ export const TAKKEN_2017_QUESTIONS: Question[] = [
     },
     "answer": "エ",
     "officialAnswerNumber": "4",
-    "explanation": "各記述の取引態様と当事者の立場を整理し、宅建業者に課される義務がどの場面で生じるかを見ます。",
+    "explanation": "正解は肢4の「なし」です。アからエの行為はいずれも宅建業法の規定に違反します。\nアは違反します。業務帳簿には閉鎖後の保存義務があり、秘密を含むことを理由に直ちに廃棄できません。\nイは違反します。専任代理契約には専任媒介契約の指定流通機構への登録義務が準用され、特約で免れません。\nウは違反します。勧誘前には従業者の氏名と目的に加え、宅建業者の名称も告げる必要があります。\nエは違反します。売主が手付解除するには、受領した手付を返すだけでは足りず、手付の倍額を現実に提供する必要があります。",
     "explanationCoverage": "official-summary",
     "hasImage": true,
     "imageUrls": [
