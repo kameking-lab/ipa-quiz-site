@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。タール便は下血の一種である。",
+      "say": "正解は3番。消化管で出た血が変化し、黒く粘る便になったものは下血の一種です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "タール便は消化管へ出た血液が変化して黒く粘りのある便になったもので、下血の一種です。",
+      "say": "3番のタール便です。血液が消化管を通る間に変化し、黒くなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。喀血は気管支や肺など呼吸器からの出血をせきとともに出すことです。",
+      "say": "1番の喀血は、肺や気管支などから出た血が、せきとともに口から出ることです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。吐血は食道や胃、十二指腸などの上部消化管からの出血を吐くことです。",
+      "say": "2番の吐血は、胃や食道などから出た血を吐くことです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。点状出血は通常、点のような数エムエム以下の小さな出血斑を指します。",
+      "say": "4番の10から20ミリメートルは点状出血より大きいです。点状出血は針先のような小さい斑点です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "タール便は消化管へ出た血液が変化して黒く粘りのある便になったもので、下血の一種です。",
+      "say": "せきとともに出る喀血、消化管の血を吐く吐血、便に現れる下血を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "喀血は消化管からの出血である。",
-      "error_span": "喀血は消化管からの出血である。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "吐血は呼吸器系からの出血である。",
-      "error_span": "吐血は呼吸器系からの出血である。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "タール便は下血の一種である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "点状出血は10～20 mm の内出血である。",
-      "error_span": "点状出血は10～20 mm の内出血である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -236,6 +236,28 @@
       "literal": "mm",
       "meaning": "アルファベットの表記",
       "reading": "エムエム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "出血の出どころと現れ方",
+      "rows": [
+        [
+          "喀血",
+          "呼吸器からの血がせきで出る"
+        ],
+        [
+          "吐血",
+          "上部消化管からの血を吐く"
+        ],
+        [
+          "下血",
+          "便に血が現れる。タール便を含む"
+        ]
+      ],
+      "caption": "口から出る場合も場所が違う",
+      "after_segment": "09"
     }
   ]
 }

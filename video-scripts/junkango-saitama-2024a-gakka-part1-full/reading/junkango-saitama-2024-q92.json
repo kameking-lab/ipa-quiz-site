@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。手術前から受け入れに向けた教育プログラムに沿って説明していくです。",
+      "say": "正解は1番。手術前から人工肛門の役目や装具を知り、術後の生活を考えられるよう支えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "術前からストーマの役割や装具を説明し、術後の暮らしを具体的にイメージできるよう支援します。",
+      "say": "1番の教育プログラムに沿った術前説明です。実物や手入れの方法を知ると、手術後の見通しを持ちやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ストーマの位置は装具が密着して本人が見やすい所を選び、ベルトラインやしわなどを避ける。",
+      "say": "2番のベルトラインは衣服で圧迫されたり、装具がはがれたりしやすいので避けます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。術後は状態と理解度に応じて段階的に装具交換の練習を行います。",
+      "say": "3番の手術直後から自分だけで装具を交換する説明は違います。回復と理解に合わせて練習します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。創部などの状態に問題がなければ、装具を外して入浴できる場合もある。",
+      "say": "4番の装具を着けないと入浴できないという説明は一律には当てはまりません。生活やストーマの状態に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "術前からストーマの役割や装具を説明し、術後の暮らしを具体的にイメージできるよう支援します。",
+      "say": "術前から生活の見通しを支え、術後は本人の回復に合わせて自分で行えることを増やします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "手術前から受け入れに向けた教育プログラムに沿って説明していく。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "人工肛門の位置はベルトラインが適切である。",
-      "error_span": "人工肛門の位置はベルトラインが適切である。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "手術直後から自分で装具交換するよう説明する。",
-      "error_span": "手術直後から自分で装具交換するよう説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "装具を装着しないと入浴はできないと説明する。",
-      "error_span": "装具を装着しないと入浴はできないと説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ストーマ造設前後の支援",
+      "rows": [
+        [
+          "手術前",
+          "役割や装具を説明"
+        ],
+        [
+          "位置",
+          "衣服で圧迫されにくく、手入れしやすい場所"
+        ],
+        [
+          "手術後",
+          "状態に合わせて装具交換を練習"
+        ]
+      ],
+      "caption": "手術後の生活を想像できるようにする",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。約68分です。",
+      "say": "正解は2番。今の圧力を満タン時の圧力で割ると、残りの割合が分かります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "残量は500かける6割る14.7で約204リットルとなり、毎分3リットルで割ると約68分になります。",
+      "say": "2番の約68分です。満タン500リットルは14.7メガパスカルで、今の圧力は6です。500に6を掛けて14.7で割ると約204リットルです。毎分3リットル使うので、204を3で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。6分で使う酸素は18リットルで、圧力から推定される残量より少ない。",
+      "say": "1番の約6分は圧力計の数字に近く、残りの時間ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。約204は残量をリットルで表した数字であり、使用時間はそれを毎分の流量で割って求める。",
+      "say": "3番の約204は残量をリットルで表した値です。まだ流量で割っていません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。毎分3リットルで680分使うには2040リットルを要するため、本問のボンベの容量を超える。",
+      "say": "4番の約680分では、毎分3リットルで2040リットルも必要になり、残量を超えます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "残量は500かける6割る14.7で約204リットルとなり、毎分3リットルで割ると約68分になります。",
+      "say": "圧力の比から残量を求め、流量の毎分3リットルで割って時間に直します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "約6 分",
-      "error_span": "約6 分",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "約68 分",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "約204 分",
-      "error_span": "約204 分",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "約680 分",
-      "error_span": "約680 分",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -246,6 +246,37 @@
       "literal": "÷",
       "meaning": "除算",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "酸素ボンベの使用可能時間",
+      "rows": [
+        [
+          "圧力計",
+          "6 MPa"
+        ],
+        [
+          "残量",
+          "500 × 6 ÷ 14.7 ≈ 204 L"
+        ],
+        [
+          "使用時間",
+          "204 ÷ 3 ≈ 68分"
+        ]
+      ],
+      "caption": "満タン500 Lで14.7 MPa",
+      "progressive": true,
+      "after_segment": "09",
+      "pinned_numbers": [
+        "500 L",
+        "14.7 MPa",
+        "6 MPa",
+        "3 L/分",
+        "約204 L",
+        "約68分"
+      ]
     }
   ]
 }

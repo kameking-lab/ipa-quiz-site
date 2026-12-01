@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。全身の出血症状が出現する。",
+      "say": "正解は3番。全身で血が固まる反応が進み、血を止める材料が減るため、逆に出血しやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "凝固因子や血小板が消費されるため、皮下出血や穿刺部出血など全身の出血症状が現れうる。",
+      "say": "3番の全身の出血です。血小板や血を固める成分が使われ、皮膚や針を刺した所などから出血することがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。凝固が全身で進むとフィブリノゲンが消費され、低下することがあります。",
+      "say": "1番のフィブリノゲンは血を固める成分です。消費されて減ることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。血小板は広範な凝固の過程で消費され、血小板数の低下がみられやすいです。",
+      "say": "2番の血小板も使われるので、増えるより減ることが多いです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。感染や悪性腫瘍などの原因疾患を治療することが、ディーアイシーの改善に不可欠です。",
+      "say": "4番の原因疾患の治療を続けない説明は違います。凝固異常を起こした原因にも対応します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "凝固因子や血小板が消費されるため、皮下出血や穿刺部出血など全身の出血症状が現れうる。",
+      "say": "ディーアイシーでは血栓が作られる一方、血小板や凝固因子を消費して出血しやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "血中のフィブリノゲンが増加する。",
-      "error_span": "血中のフィブリノゲンが増加する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "血小板数が増加する。",
-      "error_span": "血小板数が増加する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "全身の出血症状が出現する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "原因疾患の治療は継続しない。",
-      "error_span": "原因疾患の治療は継続しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,29 @@
       "literal": "DIC",
       "meaning": "アルファベットの表記",
       "reading": "ディーアイシー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "DICで出血が起こる流れ",
+      "rows": [
+        [
+          "最初",
+          "全身の血管内で凝固が進む"
+        ],
+        [
+          "途中",
+          "血小板・凝固因子が消費される"
+        ],
+        [
+          "結果",
+          "出血しやすくなる"
+        ]
+      ],
+      "caption": "血が固まる反応と出血が同時に起こり得る",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

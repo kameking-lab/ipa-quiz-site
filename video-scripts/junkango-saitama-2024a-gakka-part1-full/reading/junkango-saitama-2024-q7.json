@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。卵胞の発育とともに子宮内膜は増殖する。",
+      "say": "正解は2番。卵胞が育つとエストロゲンが増え、子宮の内側が厚くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "発育する卵胞から分泌されるエストロゲンが子宮内膜の増殖を促す。",
+      "say": "2番の卵胞の発育と内膜の増殖です。卵胞から出るホルモンで、子宮が妊娠に備える変化を始めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。子宮内膜の周期的変化は、卵巣から分泌されるホルモンによって卵巣周期と連動します。",
+      "say": "1番は卵巣周期と月経周期が一致しないとしています。子宮の内膜は卵巣のホルモンに応じて変化します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。子宮内膜が剥離して月経になるのは、妊娠が成立せず黄体ホルモンなどが低下したときです。",
+      "say": "3番の内膜の剥離は排卵と同時ではありません。妊娠が成立せずホルモンが減った後の月経で起こります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。排卵後は黄体のプロゲステロンの作用で、基礎体温が高くなります。",
+      "say": "4番の基礎体温は排卵後に下がるのではなく、プロゲステロンで少し上がります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "発育する卵胞から分泌されるエストロゲンが子宮内膜の増殖を促す。",
+      "say": "排卵前は内膜が増殖し、排卵後は基礎体温が上がります。妊娠しなければ内膜がはがれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "月経周期は卵巣周期に一致しない。",
-      "error_span": "月経周期は卵巣周期に一致しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "卵胞の発育とともに子宮内膜は増殖する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "排卵とともに子宮内膜は剥離する。",
-      "error_span": "排卵とともに子宮内膜は剥離する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "排卵後は基礎体温は低下する。",
-      "error_span": "排卵後は基礎体温は低下する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "卵巣と子宮内膜の変化",
+      "rows": [
+        [
+          "卵胞の発育",
+          "エストロゲンで内膜が厚くなる"
+        ],
+        [
+          "排卵後",
+          "プロゲステロンで基礎体温が上がる"
+        ],
+        [
+          "妊娠が成立しない場合",
+          "ホルモンが減り月経へ"
+        ]
+      ],
+      "caption": "卵巣のホルモンに応じて子宮が変わる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。リンパ球、免疫作用です。",
+      "say": "正解は4番。リンパ球は抗体を作ったり異常な細胞を見分けたりして、体を守ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビー細胞やティー細胞などのリンパ球は、抗体産生や細胞性免疫などに関わる。",
+      "say": "4番のリンパ球と免疫作用です。リンパ球には、抗体を作る細胞や感染した細胞に対処する細胞があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。赤血球はヘモグロビンを含み、主に酸素を運ぶ。",
+      "say": "1番の赤血球は、血液を固めるより、ヘモグロビンで酸素などを運ぶ働きが中心です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。二酸化炭素は主に重炭酸イオンとして運ばれ、白血球の主な働きは免疫です。",
+      "say": "2番の白血球は、二酸化炭素の運搬を主な役割としません。感染などから体を守ります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。血小板は一次止血に関わり、貪食は好中球やマクロファージなどが担う。",
+      "say": "3番の血小板は、病原体を取り込む貪食ではなく、傷ついた血管の止血に関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ビー細胞やティー細胞などのリンパ球は、抗体産生や細胞性免疫などに関わる。",
+      "say": "赤血球は運搬、血小板は止血、リンパ球を含む白血球は体の防御に働きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "赤血球 凝固作用",
-      "error_span": "赤血球 凝固作用",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "白血球 二酸化炭素の運搬",
-      "error_span": "白血球 二酸化炭素の運搬",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "血小板 貪食作用",
-      "error_span": "血小板 貪食作用",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "リンパ球 免疫作用",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -231,6 +231,28 @@
       "literal": "T",
       "meaning": "アルファベットの表記",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "血球の主な働き",
+      "rows": [
+        [
+          "赤血球",
+          "酸素などを運ぶ"
+        ],
+        [
+          "血小板",
+          "出血を止める"
+        ],
+        [
+          "リンパ球",
+          "免疫に関わる"
+        ]
+      ],
+      "caption": "運搬・止血・防御を区別する",
+      "after_segment": "09"
     }
   ]
 }

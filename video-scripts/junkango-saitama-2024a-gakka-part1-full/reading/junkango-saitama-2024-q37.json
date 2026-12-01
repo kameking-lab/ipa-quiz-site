@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。血液が付着したガーゼです。",
+      "say": "正解は2番。血が付いたガーゼは固形なので、橙色の容器に入れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "血液が付着したガーゼは、固形状の感染性廃棄物として橙色の表示の容器に入れる。",
+      "say": "2番の血液が付いたガーゼです。汚れは血液でも、捨てる物の形は固形です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。血液や体液などの液状・泥状の感染性廃棄物は赤色で識別します。",
+      "say": "1番の液状の血液や体液は、液状・泥状の区分で赤色です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。破損すると鋭利になる使用済みのアンプルは、注射針などと同様に耐貫通性の容器で管理します。",
+      "say": "3番の使用済みアンプルは、ガラスで手を切る危険があるため鋭利な物として扱います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。使用済みの注射針は鋭利な感染性廃棄物であり、黄色の表示の容器を使用します。",
+      "say": "4番の注射針も鋭利な物で、黄色の表示の対象です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "血液が付着したガーゼは、固形状の感染性廃棄物として橙色の表示の容器に入れる。",
+      "say": "ガーゼなど固形は橙、液状・泥状は赤、針など鋭利な物は黄です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "血液や体液",
-      "error_span": "血液や体液",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "血液が付着したガーゼ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "使用済みのアンプル",
-      "error_span": "使用済みのアンプル",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "注射針",
-      "error_span": "注射針",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "感染性廃棄物の表示色",
+      "rows": [
+        [
+          "赤",
+          "液状・泥状の血液など"
+        ],
+        [
+          "橙",
+          "血液が付いたガーゼなどの固形物"
+        ],
+        [
+          "黄",
+          "注射針などの鋭利な物"
+        ]
+      ],
+      "caption": "捨てる物の形を確認する",
+      "after_segment": "09"
     }
   ]
 }

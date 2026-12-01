@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。呼吸困難の程度を表すのに、修正エムアールシー、息切れ、スケール、を活用する。",
+      "say": "正解は3番。歩く速さや距離、着替えなど、何をしたときに息切れするかで重さを評価します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "修正エムアールシースケールは、どの程度の日常動作で息切れが生じるかを段階で評価します。",
+      "say": "3番の修正エムアールシー息切れスケールです。生活の中の動きと息切れを対応させて段階を決めます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。禁煙は肺機能低下の進行を抑えるために重要で、吸っている患者には禁煙を支援します。",
+      "say": "1番の禁煙指導が不要という説明は違います。禁煙は病気の悪化を防ぐために重要です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。飲水制限がなければ水分摂取を適切に保ち、分泌物が粘りすぎるのを防ぐ。",
+      "say": "2番の水分を控えるという一律の説明は違います。状態や水分制限の指示を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。呼吸リハビリテーションは息切れへの対処、運動耐容能や生活の質の改善に役立つ。",
+      "say": "4番の呼吸リハビリが効果的ではないという説明は違います。適切な運動や呼吸練習で生活を支えます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "修正エムアールシースケールは、どの程度の日常動作で息切れが生じるかを段階で評価します。",
+      "say": "息切れの数値だけでなく、どんな日常動作で苦しくなるかを尺度で把握します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "禁煙指導の必要性はない。",
-      "error_span": "禁煙指導の必要性はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "水分摂取を控えるよう説明する。",
-      "error_span": "水分摂取を控えるよう説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "呼吸困難の程度を表すのに「修正MRC（息切れ）スケール」を活用する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "呼吸リハビリテーションは効果的ではない。",
-      "error_span": "呼吸リハビリテーションは効果的ではない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,24 @@
       "literal": "MRC",
       "meaning": "アルファベットの表記",
       "reading": "エムアールシー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "息切れの程度をどう測るか",
+      "rows": [
+        [
+          "尋ねること",
+          "どんな動作で息が切れるか"
+        ],
+        [
+          "活用",
+          "生活への影響を段階で評価"
+        ]
+      ],
+      "caption": "修正MRC息切れスケール",
+      "after_segment": "09"
     }
   ]
 }

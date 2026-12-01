@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ヒューマンエラーは起こりうることが前提である。",
+      "say": "正解は1番。人は注意していても間違えるため、間違いが患者への被害につながらない仕組みを作ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "人は注意していても誤ることがあるため、確認手順や作業環境を整えてエラーが事故になるのを防ぐ。",
+      "say": "1番のヒューマンエラーは起こり得るという考え方です。例えば、似た薬を間違えないよう置き方と確認手順を工夫します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。事故の過失が認められると、事実関係によって民事・刑事などの法的責任が問われることがあります。",
+      "say": "2番の過失で法的責任が問われないという説明は違います。過失の内容などに応じて問われ得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。再発防止では個人の行動に加えて、手順、環境や組織面など背景を分析します。",
+      "say": "3番の個人の責任追及だけでは、同じ条件で他の人も間違えます。環境や手順まで分析します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。看護職は投薬、処置や移動の援助など多くの場面に関わるため、事故を予防する取り組みが重要です。",
+      "say": "4番は看護職が当事者になる可能性が低いとしています。患者のそばで多くの業務をするため、安全対策が必要です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "人は注意していても誤ることがあるため、確認手順や作業環境を整えてエラーが事故になるのを防ぐ。",
+      "say": "ヒューマンエラーを前提に、発見しやすく、被害を防ぎやすい手順と環境にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "ヒューマンエラーは起こりうることが前提である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "過失では法的責任は問われない。",
-      "error_span": "過失では法的責任は問われない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "事故後の再発防止のために個人の責任を追及する。",
-      "error_span": "事故後の再発防止のために個人の責任を追及する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "看護職は医療事故の当事者となる可能性は低い。",
-      "error_span": "看護職は医療事故の当事者となる可能性は低い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "間違いを事故にしない仕組み",
+      "rows": [
+        [
+          "予防",
+          "紛らわしい物を分ける"
+        ],
+        [
+          "発見",
+          "確認の手順を作る"
+        ],
+        [
+          "改善",
+          "事例の原因を分析し対策を変える"
+        ]
+      ],
+      "caption": "ヒューマンエラーは誰にでも起こり得る",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。収縮期血圧の上昇です。",
+      "say": "正解は3番。年齢とともに動脈が硬くなり、心臓が血を送り出したときの血圧が上がりやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "加齢により動脈の弾力性が低下すると、収縮期血圧が上がりやすくなります。",
+      "say": "3番の収縮期血圧です。柔軟な血管なら送り出した血を受け止めて膨らみますが、硬いと圧の上昇を抑えにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。加齢に伴って発汗や皮膚の血流調節が弱まり、暑さへの対応力が低下しやすいです。",
+      "say": "1番の発汗機能は向上するのではなく、汗をかいて熱を逃がす働きが低下しやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。筋量の低下などに伴い、体水分量や細胞内水分量は減る傾向があります。",
+      "say": "2番の細胞内の水分量は増えるのではなく、加齢で体の水分量が減る傾向があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加齢に伴い腎臓の尿を濃縮する力は低下しやすいです。",
+      "say": "4番の尿を濃くする力は向上するのではなく、低下しやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "加齢により動脈の弾力性が低下すると、収縮期血圧が上がりやすくなります。",
+      "say": "加齢で動脈の弾力が低下すると、特に収縮期血圧が上がりやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "発汗機能の向上",
-      "error_span": "発汗機能の向上",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "細胞内水分量の増加",
-      "error_span": "細胞内水分量の増加",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "収縮期血圧の上昇",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "尿の濃縮機能の向上",
-      "error_span": "尿の濃縮機能の向上",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "加齢と収縮期血圧",
+      "rows": [
+        [
+          "動脈",
+          "弾力が落ち、膨らみにくくなる"
+        ],
+        [
+          "心臓が収縮",
+          "血液を動脈へ送り出す"
+        ],
+        [
+          "結果",
+          "収縮期血圧が上がりやすい"
+        ]
+      ],
+      "caption": "心臓が血を送り出すときの圧力",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

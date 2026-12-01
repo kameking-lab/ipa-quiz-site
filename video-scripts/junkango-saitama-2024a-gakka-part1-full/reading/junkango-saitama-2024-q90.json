@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。腸管内洗浄が不十分な場合は浣腸を行う。",
+      "say": "正解は2番。大腸に便が残ると内側を見にくいため、洗浄が不十分な場合は指示により浣腸を追加することがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "便の残り方や検査内容に応じ、前処置として医師の指示のもと浣腸を追加することがあります。",
+      "say": "2番です。前処置で便を減らし、検査で粘膜の状態を観察しやすくします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。前日は消化しやすい食事を選ぶなど、決められた時刻と手順に従って腸を準備します。",
+      "say": "1番の前日からの完全な禁飲食は違います。食事や飲水は検査の指示に従います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。大腸内視鏡の挿入は通常、左側臥位で開始し、進み方に合わせて体位を調整します。",
+      "say": "3番の右側臥位ではなく、一般に初めは左側臥位を取ります。状況により姿勢を変えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食事の再開時刻は鎮静の有無やポリープ切除などの処置内容で異なるため、指示を確認します。",
+      "say": "4番の食事再開を一律に24時間後と決めません。検査中の処置や鎮静の有無などに応じます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "便の残り方や検査内容に応じ、前処置として医師の指示のもと浣腸を追加することがあります。",
+      "say": "便を除く準備と、検査後の食事再開は、検査内容や指示に合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "検査前日から禁飲食とする。",
-      "error_span": "検査前日から禁飲食とする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "腸管内洗浄が不十分な場合は浣腸を行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "体位は右側臥位とする。",
-      "error_span": "体位は右側臥位とする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "検査終了後24 時間経てば食事摂取が可能であることを説明する。",
-      "error_span": "検査終了後24 時間経てば食事摂取が可能であることを説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "下部消化管内視鏡の前後",
+      "rows": [
+        [
+          "前",
+          "指示に従って腸を洗浄"
+        ],
+        [
+          "不足時",
+          "必要に応じて浣腸を追加"
+        ],
+        [
+          "後",
+          "受けた処置などに合わせて飲食を再開"
+        ]
+      ],
+      "caption": "腸の中を見やすくする",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

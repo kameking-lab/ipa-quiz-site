@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。診療の補助は医師の指示が必要である。",
+      "say": "正解は3番。准看護師が診療の補助を行うときには、医師などの指示が必要です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "准看護師は医師、歯科医師または看護師の指示を受けて業務を行います。",
+      "say": "3番です。診療を補助する行為を、自分の判断だけで行うことはできません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。准看護師の免許権者は都道府県知事です。",
+      "say": "1番の免許を出すのは厚生労働大臣ではなく、都道府県知事です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。法令により看護業務は資格者に限られ、准看護師には指示を受けて行う範囲で業務が認められる。",
+      "say": "2番は業務独占がないとしています。准看護師や看護師などの資格が必要な業務が法で定められています。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。絶対的医行為は医師などが自ら行うべき行為であり、指示によって准看護師が行えるようになるわけではない。",
+      "say": "4番の絶対的医行為は、医師が行うべき行為です。指示があっても准看護師が代わって行えるわけではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "診療の補助では医師または歯科医師の指示が必要です。",
+      "say": "准看護師の免許は都道府県知事です。診療の補助は必要な指示を受け、資格で許された範囲で行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "厚生労働大臣の免許を受けて業務を行う。",
-      "error_span": "厚生労働大臣の免許を受けて業務を行う。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "業務独占はない。",
-      "error_span": "業務独占はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,37 @@
       "judgement_span": "診療の補助は医師の指示が必要である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "医師の指示があれば、絶対的医療行為（絶対的医行為）ができる。",
-      "error_span": "医師の指示があれば、絶対的医療行為（絶対的医行為）ができる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "准看護師の免許と業務",
+      "rows": [
+        [
+          "免許",
+          "都道府県知事"
+        ],
+        [
+          "診療の補助",
+          "医師・歯科医師の指示が必要"
+        ],
+        [
+          "絶対的医行為",
+          "指示があっても代わって行えない"
+        ]
+      ],
+      "caption": "免許を出す人と指示を区別する",
+      "after_segment": "09"
     }
   ]
 }

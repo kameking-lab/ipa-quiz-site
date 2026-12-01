@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。局所の圧迫を除去し褥瘡を予防する。",
+      "say": "正解は2番。むくんだ皮膚は傷つきやすいので、同じ場所に圧が続かないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "浮腫がある組織は圧迫や損傷の影響を受けやすいため、体圧を分散し褥瘡を予防します。",
+      "say": "2番の局所の圧迫を減らす方法です。体の向きや寝具などを調整し、褥瘡を予防します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ネフローゼ症候群では低アルブミン血症などにより、眼瞼や下肢を含む全身性の浮腫がみられることがあります。",
+      "say": "4番のネフローゼ症候群では、尿からたんぱく質が失われ、全身にむくみが出ることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。浮腫のある皮膚は傷つきやすいため、摩擦を避けてやさしく清拭します。",
+      "say": "1番の強くこする清拭は、弱った皮膚を傷つけるおそれがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。電解質への影響は利尿薬の種類で異なり、ループ利尿薬などでは低カリウム血症にも注意します。",
+      "say": "3番の利尿薬ではカリウムが増えるとは限りません。薬の種類により低下するものもあるので検査値を見ます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "浮腫がある組織は圧迫や損傷の影響を受けやすいため、体圧を分散し褥瘡を予防します。",
+      "say": "むくみがあるときは皮膚をやさしく扱い、圧を分散させて損傷を防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "清拭時は強くこする。",
-      "error_span": "清拭時は強くこする。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "局所の圧迫を除去し褥瘡を予防する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "利尿剤を使用している場合は高カリウム血症に注意する。",
-      "error_span": "利尿剤を使用している場合は高カリウム血症に注意する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ネフローゼ症候群では局所性浮腫について観察する。",
-      "error_span": "ネフローゼ症候群では局所性浮腫について観察する。",
-      "reason_mode": "detailed",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "浮腫のある皮膚を守る",
+      "rows": [
+        [
+          "観察",
+          "むくみ、赤み、皮膚の傷"
+        ],
+        [
+          "清拭",
+          "こすらずやさしく"
+        ],
+        [
+          "姿勢・寝具",
+          "同じ場所への圧迫を避ける"
+        ]
+      ],
+      "caption": "傷や褥瘡を防ぐ",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

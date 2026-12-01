@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。術前オリエンテーション、心の準備です。",
+      "say": "正解は1番。手術や手術後の流れを知っておくと、不安を減らし心の準備ができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "手術や術後の流れについて事前に説明すると、不安を軽減し患者が心の準備をしやすくなります。",
+      "say": "1番の術前オリエンテーションです。何が起きるか、本人がどんなことをすればよいかを前もって伝えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。トリフローなどを使う吸気練習は肺を拡張しやすくし、術後の無気肺などを予防するために行います。",
+      "say": "2番のトリフローでの呼吸訓練は、深く息を吸って肺を広げる練習です。排痰の管理だけが目的ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。術前にシャワーで皮膚を清潔にする主な目的は、手術部位感染を予防することです。",
+      "say": "3番のシャワー浴は、爽快感より、皮膚を清潔にして手術部位の感染を防ぐ目的があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。弾性ストッキングは下肢の静脈うっ滞を減らして静脈血栓塞栓症の予防に用います。",
+      "say": "4番の弾性ストッキングは、手術後などに脚の深い静脈に血の塊ができるのを防ぐために使います。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "手術や術後の流れについて事前に説明すると、不安を軽減し患者が心の準備をしやすくなります。",
+      "say": "術前の説明は心の準備、清潔にすることは感染予防、弾性ストッキングは静脈の血栓予防です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,57 @@
       "judgement_span": "術前オリエンテーション 心の準備",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "トリフローによる呼吸訓練 排痰の管理",
-      "error_span": "トリフローによる呼吸訓練 排痰の管理",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "シャワー浴 爽快感を保つ",
-      "error_span": "シャワー浴 爽快感を保つ",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "弾性ストッキングの装着 動脈血栓症の予防",
-      "error_span": "弾性ストッキングの装着 動脈血栓症の予防",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "手術前に行う援助と目的",
+      "rows": [
+        [
+          "説明",
+          "心の準備"
+        ],
+        [
+          "呼吸訓練",
+          "深く吸って肺を広げる練習"
+        ],
+        [
+          "シャワー浴",
+          "皮膚を清潔にする"
+        ],
+        [
+          "弾性ストッキング",
+          "深部静脈血栓を防ぐ"
+        ]
+      ],
+      "caption": "何を防ぎ、何を支えるか",
+      "after_segment": "09"
     }
   ]
 }

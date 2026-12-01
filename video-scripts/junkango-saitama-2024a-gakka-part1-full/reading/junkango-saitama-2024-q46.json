@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。大脳の睡眠と考えられている。",
+      "say": "正解は2番。ノンレム睡眠には脳の活動が下がる深い段階があり、大脳の休息に関わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ノンレム睡眠は脳の代謝活動が低くなる段階を含み、大脳の休息に重要です。",
+      "say": "2番の大脳の睡眠です。眠り始めに深いノンレム睡眠が多くみられます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ノンレム睡眠には浅い段階から深い段階まであり、特に深い段階が脳の休息に関わる。",
+      "say": "1番の浅い睡眠だけという説明は違います。ノンレムにも浅い段階と深い段階があります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。明け方に向けて長くなりやすいのはレム睡眠で、深いノンレム睡眠は睡眠の前半に多い。",
+      "say": "3番の明け方に長くなるという特徴は、主にレム睡眠に当たります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ノンレム睡眠では一般に心拍数や血圧が安定し、副交感神経が優位になりやすいです。",
+      "say": "4番の交感神経が活発になる説明は逆です。深いノンレムでは一般に体の活動は落ち着きます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "ノンレム睡眠は脳の代謝活動が低くなる段階を含み、大脳の休息に重要です。",
+      "say": "深いノンレム睡眠は眠り始めに多く、明け方にはレム睡眠の時間が長くなる傾向があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "浅い睡眠である。",
-      "error_span": "浅い睡眠である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,41 @@
       "judgement_span": "大脳の睡眠と考えられている。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "明け方に近づくにつれて長くなる。",
-      "error_span": "明け方に近づくにつれて長くなる。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "交感神経の機能が亢進している。",
-      "error_span": "交感神経の機能が亢進している。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ノンレム睡眠とレム睡眠",
+      "rows": [
+        [
+          "ノンレム睡眠",
+          "大脳の休息に関わる。深い段階は前半に多い"
+        ],
+        [
+          "レム睡眠",
+          "明け方にかけて長くなりやすい"
+        ]
+      ],
+      "caption": "夜の中での現れ方",
+      "after_segment": "09"
     }
   ]
 }

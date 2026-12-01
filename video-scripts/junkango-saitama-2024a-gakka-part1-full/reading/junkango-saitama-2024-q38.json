@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。尿です。",
+      "say": "正解は1番。尿などの排泄物は、感染症の有無が分からないときも感染性があると考えて扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "標準予防策では尿を含む排泄物を感染性があるものとして扱い、接触が予想される場合は手袋などを使用します。",
+      "say": "1番の尿です。標準予防策では、排泄物に触れる可能性があるときに手袋を使うなど、接触を防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。標準予防策で感染性のあるものとして扱うのは、損傷した皮膚や粘膜などです。",
+      "say": "2番の傷のない皮膚は、この分類では感染性があるとみなす損傷皮膚と区別します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。爪には汚れがたまりやすいが、爪自体は標準予防策が定める体液や排泄物の区分とは異なります。",
+      "say": "3番の爪はこの分類で示す血液や排泄物などには入りません。ただし爪の周りも手指衛生では洗います。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。標準予防策で感染性があるものとみなす体液からは、汗が除かれています。",
+      "say": "4番の汗は、標準予防策で感染性があるものとして扱う体液の例から除きます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "標準予防策では尿を含む排泄物を感染性があるものとして扱い、接触が予想される場合は手袋などを使用します。",
+      "say": "標準予防策では尿などの排泄物に注意します。体液では汗を除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,49 @@
       "judgement_span": "尿",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "傷のない皮膚",
-      "error_span": "傷のない皮膚",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "爪",
-      "error_span": "爪",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "汗",
-      "error_span": "汗",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "標準予防策で扱う物",
+      "rows": [
+        [
+          "感染性があるとみなす",
+          "血液、尿などの排泄物、汗以外の体液など"
+        ],
+        [
+          "区別する物",
+          "汗や傷のない皮膚"
+        ]
+      ],
+      "caption": "感染症の診断にかかわらず行う",
+      "after_segment": "09"
     }
   ]
 }

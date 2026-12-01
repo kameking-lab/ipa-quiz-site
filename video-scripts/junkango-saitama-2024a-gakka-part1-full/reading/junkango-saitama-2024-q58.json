@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。最も危険な合併症は気管への誤挿入である。",
+      "say": "正解は3番。鼻から入れた管が胃ではなく気管に入ると、栄養剤が肺に入り重大な事故になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "栄養チューブが気管に入ったまま使用すると重大な障害につながるため、注入前に適切な方法で先端位置を確認します。",
+      "say": "3番の気管への誤挿入です。注入前に、定められた方法で管の先端が正しい位置にあるか確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。経管栄養は経口摂取が難しくても、栄養の消化・吸収に消化管を使える場合に適します。",
+      "say": "1番の消化管の働きが低下した患者に一律に適するという説明は違います。経管栄養では消化管が使えることを確かめます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。栄養剤の逆流や誤嚥を防ぐため、可能なら上体を起こして注入します。",
+      "say": "2番の仰向けのまま注入すると、内容物が戻って気道に入りやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。便秘などの排便状況も観察項目だが、この設問では誤挿入に伴う重大な危険を示す肢を選びます。",
+      "say": "4番の便秘の観察はケアの一部です。この設問では生命に直結する管の誤挿入を優先して選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "栄養チューブが気管に入ったまま使用すると重大な障害につながるため、注入前に適切な方法で先端位置を確認します。",
+      "say": "経鼻経管栄養では、注入前の管の位置確認と、気道へ入らないようにする対策が大切です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "消化管機能が低下している患者に適している。",
-      "error_span": "消化管機能が低下している患者に適している。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "仰臥位で注入する。",
-      "error_span": "仰臥位で注入する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "最も危険な合併症は気管への誤挿入である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "便秘の有無を観察する。",
-      "error_span": "便秘の有無を観察する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "経鼻経管栄養の重大な事故を防ぐ",
+      "rows": [
+        [
+          "注入前",
+          "定められた方法で先端の位置を確認"
+        ],
+        [
+          "注入時",
+          "逆流などを防ぐ体位を取る"
+        ],
+        [
+          "観察",
+          "呼吸の変化や消化器症状を確認"
+        ]
+      ],
+      "caption": "管が気管に入る危険を考える",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

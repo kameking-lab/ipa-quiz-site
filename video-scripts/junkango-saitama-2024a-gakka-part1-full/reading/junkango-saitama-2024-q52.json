@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。患者が医師の説明を理解できない場合は補足説明を行う。",
+      "say": "正解は1番。医師の説明を患者がどこまで理解したかを確かめ、分かりにくかった点を補います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "患者の理解を確認し、医師の説明で分かりにくかった点を患者に合わせた言葉で補足します。",
+      "say": "1番の補足説明です。必要に応じて分かる言葉で伝え、医学的な判断などは担当の医師に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。胸部の診察に必要な部位だけを露出し、それ以外はタオルなどで覆う。",
+      "say": "2番の胸を広く出す方法では、不要な露出が増えます。診察に必要な部分だけ出します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。背部の診察は一般に座位など、背部を観察・聴診しやすい姿勢で行います。",
+      "say": "3番のトレンデレンブルグ体位は頭を低くする姿勢です。通常の背中の診察に一律に使う姿勢ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腹部の触診時は仰臥位で膝を軽く曲げると腹壁の緊張を和らげやすいです。",
+      "say": "4番の腹部診察で膝を伸ばすとお腹に力が入りやすくなります。膝を軽く曲げて腹部を緩めます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "患者の理解を確認し、医師の説明で分かりにくかった点を患者に合わせた言葉で補足します。",
+      "say": "説明の理解と必要な体位を支え、露出は診察に必要な範囲にとどめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "患者が医師の説明を理解できない場合は補足説明を行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "胸部の診察時は広く露出する。",
-      "error_span": "胸部の診察時は広く露出する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "背部の診察はトレンデレンブルグ体位で行う。",
-      "error_span": "背部の診察はトレンデレンブルグ体位で行う。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "腹部の診察時は仰臥位で膝を伸ばす。",
-      "error_span": "腹部の診察時は仰臥位で膝を伸ばす。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。アセスメントです。",
+      "say": "正解は2番。最初に情報を集めて意味を考えるアセスメントを行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "まず患者の情報を集めて解釈するアセスメントを行い、必要な支援を判断します。",
+      "say": "2番です。例えば食べられないという訴えでも、痛みや飲み込みづらさなどを調べ、必要な支援を考える土台を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。看護診断や問題の明確化は、収集した情報を分析してから行います。",
+      "say": "1番の看護診断は、集めた情報を解釈した後で、看護の問題を明らかにする段階です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。計画立案ではアセスメントと問題の明確化をもとに、目標と援助内容を決める。",
+      "say": "3番の計画立案は、問題を明らかにした後に目標や方法を決めます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。実施は立案した看護計画を行動に移す段階です。",
+      "say": "4番の実施では、立てた計画に沿って援助します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "まず患者の情報を集めて解釈するアセスメントを行い、必要な支援を判断します。",
+      "say": "アセスメントで始め、問題を明らかにし、計画、実施、評価へ進みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "看護診断（看護問題の明確化）",
-      "error_span": "看護診断（看護問題の明確化）",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "アセスメント",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "計画立案",
-      "error_span": "計画立案",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "実 施",
-      "error_span": "実 施",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "看護過程の流れ",
+      "rows": [
+        [
+          "開始",
+          "アセスメント"
+        ],
+        [
+          "次",
+          "看護問題の明確化、計画"
+        ],
+        [
+          "その後",
+          "実施し、結果を評価"
+        ]
+      ],
+      "caption": "最初に情報を集めて意味を考える",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

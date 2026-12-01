@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。患者や家族の同意が必要である。",
+      "say": "正解は2番。やむを得ず身体を拘束するときは、理由や方法を説明し、本人や家族の同意を得る手続を取ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "やむを得ず拘束が必要なときは、理由や方法などを本人・家族に説明し、同意を得る手続きをとる。",
+      "say": "2番です。抑制は動きの自由を制限するため、必要な理由といつ見直すかを伝えます。同意だけで実施が許されるわけではありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。身体拘束の要否は切迫性などを多職種で評価し、施設基準や法令、医師の指示に従って判断します。",
+      "say": "1番の看護師だけで判断する方法は違います。定められた手続に沿ってチームで必要性を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。実施理由、方法、時間や患者の状態を記録し、解除できるか早期から見直す。",
+      "say": "3番の記録が不要という説明は違います。理由、方法、実施中の様子、見直しなどを記録します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。身体拘束は自由や尊厳を制限するため、他に方法がない場合に限って必要最小限で行います。",
+      "say": "4番の人権上問題がないという説明は違います。原則避け、ほかに方法がないか検討します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "やむを得ず拘束が必要なときは、理由や方法などを本人・家族に説明し、同意を得る手続きをとる。",
+      "say": "身体拘束は原則避けます。やむを得ない場合は説明、記録、早期解除に向けた見直しを行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "抑制を実施するか否かの判断は看護師が行う。",
-      "error_span": "抑制を実施するか否かの判断は看護師が行う。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "患者や家族の同意が必要である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "抑制を実施する理由についての記録は必要ない。",
-      "error_span": "抑制を実施する理由についての記録は必要ない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "人権擁護の観点から問題はない。",
-      "error_span": "人権擁護の観点から問題はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "やむを得ない身体拘束を検討するとき",
+      "rows": [
+        [
+          "前",
+          "ほかの方法と必要性をチームで検討"
+        ],
+        [
+          "実施時",
+          "理由や方法を説明し、記録する"
+        ],
+        [
+          "継続中",
+          "必要性を見直し、早期解除を目指す"
+        ]
+      ],
+      "caption": "同意だけで判断しない",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。下垂体後葉です。",
+      "say": "正解は4番。尿が非常に多く喉が渇くときは、腎臓で水を戻すバソプレシンの働きに着目します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水再吸収を促すバソプレシンは視床下部で作られ、下垂体後葉から放出されます。",
+      "say": "4番の下垂体後葉です。バソプレシンは脳の視床下部で作られ、下垂体後葉から血液中へ出ます。不足すると、水を体に戻しにくくなり尿が増えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。甲状腺ホルモンは代謝を調節し、腎臓の水再吸収に直接関わるバソプレシンは後葉から放出されます。",
+      "say": "1番の甲状腺は体の代謝に関わるホルモンなどを出します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。副甲状腺ホルモンの主な作用はカルシウムとリンの調節です。",
+      "say": "2番の副甲状腺は、血液のカルシウムの調節に関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。副腎皮質のアルドステロンは主としてナトリウムの再吸収などに関わる。",
+      "say": "3番の副腎は、アルドステロンなどを出しますが、バソプレシンを放出する場所ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "作用が不足すると大量の薄い尿と口渇がみられる。",
+      "say": "バソプレシンは視床下部で作られ、下垂体後葉から出て、腎臓で水を取り戻す働きを促します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "甲状腺",
-      "error_span": "甲状腺",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "副甲状腺",
-      "error_span": "副甲状腺",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "副 腎",
-      "error_span": "副 腎",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "下垂体後葉",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -231,6 +231,29 @@
       "literal": "A",
       "meaning": "アルファベットの表記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "バソプレシンが尿量を調整する",
+      "rows": [
+        [
+          "視床下部",
+          "バソプレシンを作る"
+        ],
+        [
+          "下垂体後葉",
+          "血液に放出"
+        ],
+        [
+          "腎臓",
+          "水の再吸収を促し、尿量を抑える"
+        ]
+      ],
+      "caption": "作る場所と出る場所を分ける",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

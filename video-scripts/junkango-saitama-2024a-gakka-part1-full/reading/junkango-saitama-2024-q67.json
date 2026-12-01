@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。救命と生理的機能の安定が最優先の時期である。",
+      "say": "正解は1番。急性期は命を守り、呼吸や血液の流れなどを安定させることを優先します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "急性期は状態が変化しやすいため、救命と呼吸・循環など生理的機能の安定を優先します。",
+      "say": "1番です。短時間で状態が変わることがあるため、全身を観察し、急ぐ対応を選びます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。状態と原因を把握し、治療や経過を評価するため、必要な検査を行います。",
+      "say": "2番の検査をしない説明は違います。原因や重さを知るため、必要な検査を行います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。重症度によっては治療を行っても生命に危険が及ぶため、急変の徴候を観察します。",
+      "say": "3番は治療すれば亡くならないとしています。治療中も急変するおそれがあるため、状態を見続けます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。看護師は来院時や状態の変化に応じ、重症度・緊急度を評価して対応の優先順位を判断します。",
+      "say": "4番は看護師が重症度や緊急度を判断できないとしています。観察した情報で優先度を判断し、チームに伝えます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "急性期は状態が変化しやすいため、救命と呼吸・循環など生理的機能の安定を優先します。",
+      "say": "急性期は救命、呼吸や循環の安定、悪化の早期発見を優先します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "救命と生理的機能の安定が最優先の時期である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "検査をすることはない。",
-      "error_span": "検査をすることはない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "治療を行えば、死に至ることはない。",
-      "error_span": "治療を行えば、死に至ることはない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "看護師は重症度や緊急度の判断はできない。",
-      "error_span": "看護師は重症度や緊急度の判断はできない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "急性期の看護の優先順位",
+      "rows": [
+        [
+          "観察",
+          "呼吸・循環などの確認"
+        ],
+        [
+          "判断",
+          "どれほど重く、急ぐか"
+        ],
+        [
+          "対応",
+          "救命と状態の安定を優先"
+        ]
+      ],
+      "caption": "短時間で状態が変わり得る",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

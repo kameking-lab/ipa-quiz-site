@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。座位で顎を引いた姿勢をとる。",
+      "say": "正解は1番。上体を安定させ、あごを軽く引く姿勢は、飲み込みが難しい人の食事で用います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "嚥下状態に合わせ、体幹を安定させた座位であごを軽く引くなどの姿勢を調整します。",
+      "say": "1番の座位であごを引く姿勢です。首が反ると食べ物が気道の方へ入りやすくなることがあり、楽に飲み込める姿勢を個別に調整します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食べ始めの形態は嚥下機能に合わせて選び、固形物から一律に開始しません。",
+      "say": "2番の一口目に固形物と一律に決める説明は違います。食べ物の形は飲み込む力に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。薄い液体は速く流れてむせる場合があり、評価に応じて適切なとろみをつける。",
+      "say": "3番のさらさらした飲み物は、飲み込む準備より先に喉へ流れやすい場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食後はすぐに横にならず、逆流を防ぐため状態に合わせて上体を起こして過ごす。",
+      "say": "4番の食後すぐ横になる姿勢は、胃の中の物が戻り、気道へ入る危険を増やします。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "嚥下状態に合わせ、体幹を安定させた座位であごを軽く引くなどの姿勢を調整します。",
+      "say": "姿勢、食べ物の形、食後の体位をその人の飲み込みに合わせて整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,53 @@
       "judgement_span": "座位で顎を引いた姿勢をとる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "一口目は固形物の摂取をすすめる。",
-      "error_span": "一口目は固形物の摂取をすすめる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "粘稠度の低い飲み物を選ぶ。",
-      "error_span": "粘稠度の低い飲み物を選ぶ。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "食後はすぐに横になるようすすめる。",
-      "error_span": "食後はすぐに横になるようすすめる。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "飲み込みにくい人の食事援助",
+      "rows": [
+        [
+          "姿勢",
+          "上体を安定させ、あごを軽く引くなど調整"
+        ],
+        [
+          "食事の形",
+          "飲み込む力に合わせる"
+        ],
+        [
+          "食後",
+          "すぐに横にならない"
+        ]
+      ],
+      "caption": "気道に入り込む危険を減らす",
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。脱衣所と浴室の温度差をなくすです。",
+      "say": "正解は1番。服を脱ぐ場所と浴室の温度の差を小さくすると、血圧の急な変化を抑えやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "脱衣所と浴室の温度差を小さくすると、急な血圧の変化を防ぐ助けになります。",
+      "say": "1番です。寒い所から温かい浴室へ急に移ると、血管が縮んだり広がったりして血圧が変わりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。乾燥しやすい皮膚には、刺激の少ない洗浄剤を選び、洗いすぎないようにします。",
+      "say": "2番の弱アルカリ性の石けんを一律に使う説明は違います。皮膚への刺激が少ない製品を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。強くこすると皮膚を傷つけ、保湿に必要な皮脂も落ちすぎるため、やさしく洗う。",
+      "say": "3番の強くこすって皮脂を十分落とす方法は、乾燥や傷につながることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高齢者の皮膚は乾燥しやすく、入浴後は必要に応じて保湿します。",
+      "say": "4番の保湿は不要という説明は違います。高齢者の皮膚は乾きやすいため、必要に応じて保湿します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "脱衣所と浴室の温度差を小さくすると、急な血圧の変化を防ぐ助けになります。",
+      "say": "入浴前は温度差を減らし、洗うときは皮膚を傷つけず、乾燥に配慮します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "脱衣所と浴室の温度差をなくす。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "弱アルカリ性の石けんを使用する。",
-      "error_span": "弱アルカリ性の石けんを使用する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "皮膚をこすり、皮脂を十分に落とす。",
-      "error_span": "皮膚をこすり、皮脂を十分に落とす。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "皮膚は湿潤しやすいので保湿は不要である。",
-      "error_span": "皮膚は湿潤しやすいので保湿は不要である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "高齢者の入浴で体と皮膚を守る",
+      "rows": [
+        [
+          "入る前",
+          "脱衣所と浴室の温度差を小さく"
+        ],
+        [
+          "洗うとき",
+          "皮膚を強くこすらない"
+        ],
+        [
+          "入浴後",
+          "乾燥していれば保湿"
+        ]
+      ],
+      "caption": "温度差と皮膚の刺激を減らす",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

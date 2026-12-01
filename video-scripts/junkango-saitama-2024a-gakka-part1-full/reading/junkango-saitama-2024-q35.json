@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。相反する倫理的根拠に対して生じるものである。",
+      "say": "正解は3番。どちらも大切な価値がぶつかり、片方を優先するともう片方を守りにくくなる状況です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "患者の自己決定と安全のように、相反する倫理的根拠をどちらも重視すべきときにジレンマが生じる。",
+      "say": "3番の相反する倫理的根拠の間で生じるという説明です。例えば本人の自由と、安全を守る責任が両立しにくい場面があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。規則への疑問は倫理を考えるきっかけになりうるが、ジレンマには両立しにくい価値や義務の対立があります。",
+      "say": "1番の規則を疑うことだけでは、守るべき価値が対立しているとは限りません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。自己正当化は自分の行動に理由を付けて認めようとすることであり、価値の衝突そのものとは異なります。",
+      "say": "2番の自己正当化は、自分の判断を正しいと説明することです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。倫理的な選択は対応を決める行為で、ジレンマは選択を難しくする根拠の対立です。",
+      "say": "4番の倫理的に選ぶことだけでは、複数の価値の対立があるとは限りません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "患者の自己決定と安全のように、相反する倫理的根拠をどちらも重視すべきときにジレンマが生じる。",
+      "say": "倫理的ジレンマは、双方に理由がある二つの価値を同時に守るのが難しい場面です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "規則を疑うことである。",
-      "error_span": "規則を疑うことである。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "自己正当化することである。",
-      "error_span": "自己正当化することである。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,33 @@
       "judgement_span": "相反する倫理的根拠に対して生じるものである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "倫理的に選択することである。",
-      "error_span": "倫理的に選択することである。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "倫理的ジレンマの例",
+      "rows": [
+        [
+          "本人の自由",
+          "自分で行動したい希望"
+        ],
+        [
+          "安全",
+          "転倒などから守る責任"
+        ]
+      ],
+      "caption": "どちらも大切だから迷いが生じる",
+      "after_segment": "09"
     }
   ]
 }

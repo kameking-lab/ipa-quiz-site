@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。飛沫感染する。",
+      "say": "正解は2番。マイコプラズマ肺炎は、せきなどで出る飛沫を介してうつります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "せきなどで放出された飛沫などを介して感染します。",
+      "say": "2番です。会話やせきで出るしぶきなどが、近くにいる人に届きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。マイコプラズマ肺炎は小児や若年者に多いが、成人も罹患します。",
+      "say": "1番の60歳以上に多いという説明は違います。子どもや若い人にも多く見られます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。学校や家庭などで広がることがあり、市中肺炎の原因の一つです。",
+      "say": "3番の市中感染をしないという説明は違います。家庭や学校など地域の生活の中でも広がります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。マイコプラズマには細胞壁がないため、細胞壁の合成を阻害するペニシリン系薬は効かない。",
+      "say": "4番のペニシリン系薬は、菌の細胞壁を作れなくする薬です。マイコプラズマにはその細胞壁がありません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "せきなどで放出された飛沫などを介して感染します。",
+      "say": "家庭や学校などで飛沫を介して広がり、細胞壁を狙う薬は効きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "60 歳以上の高齢者に多い。",
-      "error_span": "60 歳以上の高齢者に多い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "飛沫感染する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "市中感染はしない。",
-      "error_span": "市中感染はしない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ペニシリン系薬が有効である。",
-      "error_span": "ペニシリン系薬が有効である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "マイコプラズマ肺炎の特徴",
+      "rows": [
+        [
+          "感染経路",
+          "せきなどの飛沫"
+        ],
+        [
+          "菌の構造",
+          "細胞壁がない"
+        ],
+        [
+          "治療薬",
+          "細胞壁を狙うペニシリン系は効かない"
+        ]
+      ],
+      "caption": "感染と治療の手掛かり",
+      "after_segment": "09"
     }
   ]
 }

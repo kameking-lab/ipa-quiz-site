@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。易感染です。",
+      "say": "正解は1番。抗がん薬で血液の細胞を作る骨髄が抑えられると、白血球が減り感染しやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "骨髄抑制で白血球、特に好中球が減ると、病原体への防御力が低下します。",
+      "say": "1番の易感染です。特に細菌から守る好中球が減ると、病原体に対抗しにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。悪心・嘔吐は消化管や中枢への薬の作用で起こりうる。",
+      "say": "2番の吐き気や嘔吐は抗がん薬の副作用ですが、白血球を作れなくなるために起こるものではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。末梢神経障害は、一部の薬剤による神経への作用で起こります。",
+      "say": "3番の末梢神経障害は、手足のしびれなど、薬が神経に影響する副作用です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。脱毛は、毛包の増殖の盛んな細胞が薬剤の影響を受けて起こります。",
+      "say": "4番の脱毛は、髪の根元の細胞などが影響を受けて起こります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "骨髄抑制で白血球、特に好中球が減ると、病原体への防御力が低下します。",
+      "say": "骨髄抑制で白血球が減った場合、感染の予防と早期発見が重要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "易感染",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "悪心・嘔吐",
-      "error_span": "悪心・嘔吐",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "末梢神経障害",
-      "error_span": "末梢神経障害",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "脱 毛",
-      "error_span": "脱 毛",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "骨髄抑制と感染の危険",
+      "rows": [
+        [
+          "骨髄",
+          "白血球を作りにくくなる"
+        ],
+        [
+          "体の防御",
+          "特に好中球が減る"
+        ],
+        [
+          "結果",
+          "感染しやすくなる"
+        ]
+      ],
+      "caption": "血液の細胞を作る働きが低下",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

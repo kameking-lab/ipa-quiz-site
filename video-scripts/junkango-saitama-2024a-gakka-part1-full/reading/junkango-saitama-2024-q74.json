@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。頭部後屈あご先挙上法は、下顎を引き上げ気道を確保する。",
+      "say": "正解は4番。頭を後ろへ傾け、あご先を上げると、舌が喉の奥をふさいでいる状態を改善できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "頭部後屈あご先挙上法では、あご先を引き上げて舌根による気道の閉塞を軽減します。",
+      "say": "4番の頭部後屈あご先挙上法です。下あごを持ち上げて、空気の通り道を確保します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。成人の胸骨圧迫は胸の中央に当たる胸骨の下半分で行います。",
+      "say": "1番の胸骨の上半分は違います。成人の胸骨圧迫は胸の中央、胸骨の下半分を圧迫します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。人工呼吸を行う場合は、胸の上がりが分かる程度に1秒ほどかけて吹き込む。",
+      "say": "2番の人工呼吸の吹き込みは7秒では長すぎます。行う場合は約1秒で胸が上がる程度です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。成人の一般的な心肺蘇生で人工呼吸を組み合わせる場合は、胸骨圧迫30回に対して人工呼吸2回です。",
+      "say": "3番の30対10は人工呼吸の回数が多くなっています。組み合わせる場合は胸骨圧迫30回と人工呼吸2回です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "頭部後屈あご先挙上法では、あご先を引き上げて舌根による気道の閉塞を軽減します。",
+      "say": "気道を確保するときはあご先を上げます。人工呼吸を行う場合は吹き込みを約1秒にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "胸骨圧迫部位は胸骨の上半分を圧迫する。",
-      "error_span": "胸骨圧迫部位は胸骨の上半分を圧迫する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "人工呼吸は約7 秒かけて吹き込む。",
-      "error_span": "人工呼吸は約7 秒かけて吹き込む。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "胸骨圧迫と人工呼吸の回数は30：10 の割合で行う。",
-      "error_span": "胸骨圧迫と人工呼吸の回数は30：10 の割合で行う。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,7 @@
       "judgement_span": "頭部後屈あご先挙上法は、下顎を引き上げ気道を確保する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "30:",
       "meaning": "比",
       "reading": "30対"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "成人の一次救命処置で押さえる点",
+      "rows": [
+        [
+          "気道確保",
+          "頭を傾け、あご先を上げる"
+        ],
+        [
+          "胸骨圧迫",
+          "胸の中央、胸骨の下半分"
+        ],
+        [
+          "人工呼吸と組み合わせる場合",
+          "圧迫30回に人工呼吸2回"
+        ]
+      ],
+      "caption": "気道・圧迫・人工呼吸を区別する",
+      "after_segment": "09"
     }
   ]
 }

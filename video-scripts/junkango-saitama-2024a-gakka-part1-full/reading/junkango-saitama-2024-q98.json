@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。手術後の体位保持に伴う苦痛を緩和する。",
+      "say": "正解は2番。手術後に必要な姿勢は保ちながら、体の痛みや疲れを減らすよう支えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "眼内ガスなどを用いた術後には指定体位を長く保つ場合があり、患部や体位に支障を与えない範囲で苦痛を軽減します。",
+      "say": "2番です。眼の中に入れたガスなどが適切な場所に当たるよう、指示された体位を長く保つ場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。手術前は剥離の範囲や部位に応じて、指示された体位や活動制限を守る。",
+      "say": "1番の手術前は安静が不要という説明は一律にはできません。剥がれた範囲や指示を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。眼痛が急に出た場合は眼圧上昇などの合併症を考え、速やかに報告します。",
+      "say": "3番の眼痛を眼圧低下だけに結び付けるのは違います。眼圧の上昇などもあり得るため医療者に伝えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。洗顔・洗髪の開始時期は術式と回復状態によるため、術後の指示に従う。",
+      "say": "4番の洗顔や洗髪を翌日から行えるという一律の説明は違います。再開時期は手術内容と指示で決まります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "眼内ガスなどを用いた術後には指定体位を長く保つ場合があり、患部や体位に支障を与えない範囲で苦痛を軽減します。",
+      "say": "指定された体位を守れるように支え、痛みや洗顔などは術後の指示を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "手術前は安静の必要性はないことを伝える。",
-      "error_span": "手術前は安静の必要性はないことを伝える。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "手術後の体位保持に伴う苦痛を緩和する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "手術後に眼痛があれば、眼圧低下に注意する。",
-      "error_span": "手術後に眼痛があれば、眼圧低下に注意する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "手術後、翌日から洗顔や洗髪ができることを説明する。",
-      "error_span": "手術後、翌日から洗顔や洗髪ができることを説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "網膜剥離の術後に体位を支える",
+      "rows": [
+        [
+          "確認",
+          "術式に応じて指定された体位"
+        ],
+        [
+          "援助",
+          "支えなどで負担を軽くする"
+        ],
+        [
+          "観察",
+          "眼痛や見え方の変化"
+        ]
+      ],
+      "caption": "治療に必要な姿勢と体の負担を両方みる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

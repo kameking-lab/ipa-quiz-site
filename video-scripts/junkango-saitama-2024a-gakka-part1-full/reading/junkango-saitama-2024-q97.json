@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。嚥下障害の程度を観察する。",
+      "say": "正解は1番。病気が進むと飲み込みにくくなることがあるため、食事中のむせや声の変化を見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "パーキンソン病の進行で嚥下障害が生じることがあり、食事中のむせ、声の変化、摂取状況などを観察します。",
+      "say": "1番の嚥下障害の観察です。飲み込む動きが弱いと、飲食物が気道へ入るおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水分量や形態は嚥下機能や疾患に合わせ、脱水に注意して調整します。",
+      "say": "2番の水分を控えるという一律の説明は違います。必要な水分を確保し、飲み込みやすい形を考えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一定のかけ声などの外的な手掛かりにより、すくみ足から動き始めやすくなることがあります。",
+      "say": "3番はすくみ足で声を掛けないとしています。一定のかけ声が一歩を出す助けになる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。薬の効果は服用時刻にも影響されるため、飲み忘れた場合の対応を薬ごとに確認します。",
+      "say": "4番の1回の飲み忘れなら問題ないという説明は違います。薬の時刻が動きに影響するため、対応は医療者に確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "パーキンソン病の進行で嚥下障害が生じることがあり、食事中のむせ、声の変化、摂取状況などを観察します。",
+      "say": "パーキンソン病では歩き方だけでなく、飲み込みや服薬の状況も観察します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "嚥下障害の程度を観察する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "水分を控えるよう説明する。",
-      "error_span": "水分を控えるよう説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "すくみ足歩行時は声をかけずに見守る。",
-      "error_span": "すくみ足歩行時は声をかけずに見守る。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "薬の飲み忘れは1 回であれば問題ないと説明する。",
-      "error_span": "薬の飲み忘れは1 回であれば問題ないと説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "A",
       "meaning": "アルファベットの表記",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "パーキンソン病でみる生活への影響",
+      "rows": [
+        [
+          "食べる",
+          "むせや声、摂取の変化"
+        ],
+        [
+          "歩く",
+          "すくみ足では声のリズムが役立つ場合"
+        ],
+        [
+          "服薬",
+          "指示どおりに続けられるよう支える"
+        ]
+      ],
+      "caption": "この患者では自分で行えることが減ってきた",
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。進行胃がんはボールマン分類で分けられる。",
+      "say": "正解は3番。進行胃がんは、見た目の形をボールマン分類で分けられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "進行胃がんの肉眼的な形態を分類する方法としてボールマン分類が用いられます。",
+      "say": "3番です。盛り上がる形や、へこみがある形など、目で見た形の違いで分けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。早期胃がんは浸潤が粘膜または粘膜下層までのものを指し、転移のリスクは深さや組織型などで異なります。",
+      "say": "1番の早期胃がんは、がんが粘膜や粘膜下層までにとどまるものです。転移が多いという説明は違います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。左鎖骨上窩リンパ節への転移はウィルヒョウ転移と呼ぶ。",
+      "say": "2番の左鎖骨の上のリンパ節への転移はウィルヒョウ転移です。シュニッツラー転移は骨盤の腹膜にみられます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ビルロート1法と2法は主に幽門側胃切除後の再建法で、全摘後にはルーワイ法などを用います。",
+      "say": "4番のビルロート法は胃の一部を残す切除に使う再建法です。胃を全て取る場合には別のつなぎ方をします。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "進行胃がんの肉眼的な形態を分類する方法としてボールマン分類が用いられます。",
+      "say": "早期かは深さで分けます。進行胃がんの見た目を分けるのがボールマン分類です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "早期胃がんはリンパ節転移や血行性転移が多い。",
-      "error_span": "早期胃がんはリンパ節転移や血行性転移が多い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "左鎖骨上窩リンパ節への転移をシュニッツラー転移という。",
-      "error_span": "左鎖骨上窩リンパ節への転移をシュニッツラー転移という。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "進行胃がんはボールマン分類で分けられる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "胃全摘術の再建術にはビルロートⅠ法とⅡ法がある。",
-      "error_span": "胃全摘術の再建術にはビルロートⅠ法とⅡ法がある。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,24 @@
       "literal": "Ⅱ",
       "meaning": "ローマ数字",
       "reading": "2"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "胃がんの分類に使う手掛かり",
+      "rows": [
+        [
+          "早期胃がん",
+          "粘膜・粘膜下層まで"
+        ],
+        [
+          "ボールマン分類",
+          "進行胃がんの肉眼で見た形"
+        ]
+      ],
+      "caption": "深さと見た目の形を分ける",
+      "after_segment": "09"
     }
   ]
 }

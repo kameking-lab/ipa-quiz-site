@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。起立性低血圧に注意する。",
+      "say": "正解は3番。立ち上がるときに血圧が急に下がると、めまいやふらつきで転ぶおそれがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "立ち上がった際の血圧低下によるめまいは転倒につながるため、起立時の症状や血圧を確認します。",
+      "say": "3番の起立性低血圧です。座った姿勢から立つときの顔色やめまい、必要に応じて血圧を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。過度の安静で筋力やバランス能力が低下するため、安全を確保して可能な活動を続ける。",
+      "say": "1番の安静をできる限り勧める説明では、筋力が落ちて動きにくくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。必要な物は手が届く所に置き、ベッド周囲の歩行経路には物を置かずつまずきを防ぐ。",
+      "say": "2番は身の回りの物をベッドの周りに置くことだけを挙げています。必要な物は手の届く所に置き、通路はふさぎません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。スリッパは脱げやすくつまずきやすいため、足に合い、かかとが固定される靴を選びます。",
+      "say": "4番のスリッパは脱げたり滑ったりしやすいため、歩行時は足に合う安定した履物を使います。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "立ち上がった際の血圧低下によるめまいは転倒につながるため、起立時の症状や血圧を確認します。",
+      "say": "立つときの血圧の変化に注意し、動線や履物を整えて安全に動けるようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "可能な限り安静にする。",
-      "error_span": "可能な限り安静にする。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "身のまわりのものをベッド周辺に配置する。",
-      "error_span": "身のまわりのものをベッド周辺に配置する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "起立性低血圧に注意する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "歩行時はスリッパを履く。",
-      "error_span": "歩行時はスリッパを履く。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "立ち上がり時の転倒を防ぐ",
+      "rows": [
+        [
+          "立つ前",
+          "履物と動線を確認"
+        ],
+        [
+          "立つとき",
+          "急がず、めまいやふらつきを確認"
+        ],
+        [
+          "立った後",
+          "安定してから歩き出す"
+        ]
+      ],
+      "caption": "急に立つと血圧が下がることがある",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。標準化した医療の提供を目的とする。",
+      "say": "正解は3番。同じような治療を受ける人が、必要なケアや検査を一定の流れで受けられるようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "標準的な経過における検査、治療やケアの流れを示し、医療の質をそろえる。",
+      "say": "3番の医療の標準化です。クリニカルパスは、いつ何をするかと、どんな状態を目指すかを共有する計画です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。標準的な経過に沿って作成し、個々の患者では必要に応じて調整します。",
+      "say": "1番の最初から患者一人ずつ別に作るという説明は違います。共通の計画を使い、経過に応じて調整します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。患者と医療者で治療の流れや到達目標を共有しやすくします。",
+      "say": "2番の医療者と患者で目標が別々という説明は違います。目標と見通しを共有します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。治療や検査だけでなく、観察や生活の援助などのケアも予定に含める。",
+      "say": "4番のケアが書かれていないという説明も違います。検査や治療とともにケアも含みます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "標準的な経過における検査、治療やケアの流れを示し、医療の質をそろえる。",
+      "say": "クリニカルパスは標準の経過を共有し、違いがあれば患者に合わせて調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "患者個々に作成される。",
-      "error_span": "患者個々に作成される。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "医療従事者と患者の目標は別々の目標である。",
-      "error_span": "医療従事者と患者の目標は別々の目標である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,37 @@
       "judgement_span": "標準化した医療の提供を目的とする。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ケアについての記載はない。",
-      "error_span": "ケアについての記載はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "クリニカルパスで共有する内容",
+      "rows": [
+        [
+          "目標",
+          "いつ、どんな状態を目指すか"
+        ],
+        [
+          "内容",
+          "検査・治療・ケア"
+        ],
+        [
+          "調整",
+          "経過が異なるときは個別に対応"
+        ]
+      ],
+      "caption": "治療の標準的な流れを見える形にする",
+      "after_segment": "09"
     }
   ]
 }

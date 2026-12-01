@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。日和見感染を起こすことがある。",
+      "say": "正解は3番。エイチアイブイで免疫が弱くなると、普段は問題を起こしにくい病原体でも感染症を起こします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイチアイブイによって細胞性免疫が低下すると、ニューモシスチス肺炎などの日和見感染症が起こりうる。",
+      "say": "3番の日和見感染です。免疫を調整する細胞が減ることで、ニューモシスチス肺炎などが起こり得ます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エイチアイブイは主に血液や特定の体液を介して感染し、通常の会話やせきの飛沫では感染しません。",
+      "say": "1番の飛沫感染は違います。主に血液、性的接触、母子感染などの経路があります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。症状が消えてもエイチアイブイが体内に残るため、処方された抗エイチアイブイ薬を継続します。",
+      "say": "2番の症状がなくなれば治ったとする説明は違います。症状がなくても治療と経過の確認が必要です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シーディー4陽性リンパ球が大きく減少すると免疫機能が低下し、日和見感染症などのリスクが高まる。",
+      "say": "4番のシーディーフォー陽性リンパ球が増えると発症するという説明は逆です。免疫の細胞が減ることで発症しやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エイチアイブイによって細胞性免疫が低下すると、ニューモシスチス肺炎などの日和見感染症が起こりうる。",
+      "say": "免疫を支える細胞が減ると、日和見感染を起こしやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "飛沫感染する。",
-      "error_span": "飛沫感染する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "症状が消失すれば治癒とみなす。",
-      "error_span": "症状が消失すれば治癒とみなす。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "日和見感染を起こすことがある。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "CD4 陽性リンパ球数が2000/uL を超えると発症する。",
-      "error_span": "CD4 陽性リンパ球数が2000/uL を超えると発症する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -246,6 +246,29 @@
       "literal": "HIV",
       "meaning": "アルファベットの表記",
       "reading": "エイチアイブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "HIVによって免疫の力が低下する流れ",
+      "rows": [
+        [
+          "HIV",
+          "免疫の調整に関わる細胞に影響"
+        ],
+        [
+          "免疫",
+          "病原体を抑える力が弱くなる"
+        ],
+        [
+          "結果",
+          "日和見感染が起こり得る"
+        ]
+      ],
+      "caption": "日和見感染の理由",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビスホスホネート製剤です。",
+      "say": "正解は4番。骨を壊す細胞の働きを抑えて骨を保つ薬は、ビスホスホネート製剤です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビスホスホネート製剤は破骨細胞による骨吸収を抑え、骨粗鬆症の治療に用います。",
+      "say": "4番です。骨は作り直され続けます。ビスホスホネートは骨を吸収する破骨細胞の働きを抑え、骨が減るのを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。チアマゾールは甲状腺ホルモンの合成を抑える抗甲状腺薬です。",
+      "say": "1番のチアマゾールは甲状腺ホルモンが作られるのを抑えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。スルホニル尿素系薬は、膵臓からのインスリン分泌を促す糖尿病治療薬です。",
+      "say": "2番のスルホニル尿素系薬は、インスリンを出させて血糖を下げる薬です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。副腎皮質ステロイドの長期使用は骨量低下や骨折のリスクを高めることがあります。",
+      "say": "3番の副腎皮質ステロイドは炎症を抑える薬で、長く使うと骨粗鬆症の原因にもなり得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ビスホスホネート製剤は破骨細胞による骨吸収を抑え、骨粗鬆症の治療に用います。",
+      "say": "ビスホスホネートは骨を吸収する働きを抑え、骨折の危険を下げるために使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "チアマゾール",
-      "error_span": "チアマゾール",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "スルホニル尿素系薬",
-      "error_span": "スルホニル尿素系薬",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "副腎皮質ステロイド",
-      "error_span": "副腎皮質ステロイド",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,25 @@
       "judgement_span": "ビスホスホネート製剤",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "骨粗鬆症の薬と注意する薬",
+      "rows": [
+        [
+          "ビスホスホネート",
+          "破骨細胞の働きを抑える"
+        ],
+        [
+          "副腎皮質ステロイド",
+          "長期使用で骨が弱くなることがある"
+        ]
+      ],
+      "caption": "骨への影響を区別する",
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。表情は非言語的コミュニケーションに含まれる。",
+      "say": "正解は1番。顔の表情は、言葉を使わずに気持ちを伝える方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "表情や身振りは、言語を介さずに気持ちや情報を伝える方法です。",
+      "say": "1番の非言語的コミュニケーションです。表情や身ぶりから、言葉にならなかった不安なども読み取れます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。患者が理解できる日常の言葉を選び、必要な専門用語は意味を補足します。",
+      "say": "2番の専門用語を積極的に使う説明は違います。相手が理解できることばに直します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。頭は痛いですか、は、はい・いいえで答えられる閉じた質問です。",
+      "say": "3番の頭は痛いですか、は、はいかいいえで答えやすい閉じた質問です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。テレビなどの音は聞き取りや集中を妨げることがあるため、会話の環境を整える。",
+      "say": "4番のテレビやラジオの音は、声が聞き取りにくくなる場合があるため調整します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "表情や身振りは、言語を介さずに気持ちや情報を伝える方法です。",
+      "say": "表情や身ぶりにも目を向け、ことばは相手に分かりやすく、聞きやすい環境で伝えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,53 @@
       "judgement_span": "表情は非言語的コミュニケーションに含まれる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "専門用語を積極的に使用して会話をする。",
-      "error_span": "専門用語を積極的に使用して会話をする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「頭は痛いですか。」は開かれた質問である。",
-      "error_span": "「頭は痛いですか。」は開かれた質問である。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "会話をするときはテレビやラジオの音は気にしなくてもよい。",
-      "error_span": "会話をするときはテレビやラジオの音は気にしなくてもよい。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "言葉と表情の使い分け",
+      "rows": [
+        [
+          "非言語",
+          "表情や身ぶり"
+        ],
+        [
+          "閉じた質問",
+          "「頭は痛いですか」"
+        ],
+        [
+          "開かれた質問",
+          "「どんな具合ですか」"
+        ]
+      ],
+      "caption": "相手が伝えやすく聞きやすくする",
+      "after_segment": "09"
     }
   ]
 }

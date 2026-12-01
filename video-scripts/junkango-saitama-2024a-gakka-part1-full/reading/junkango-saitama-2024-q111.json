@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。義足を外した後は皮膚状態を観察する。",
+      "say": "正解は1番。義足を外したら、足の残った部分に赤み、水ぶくれ、傷がないかを見ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "義足を外した後に断端の発赤、水疱や傷を確認すると、圧迫や適合の問題を早期に見つけやすいです。",
+      "say": "1番の皮膚の観察です。義足が強く当たる部分を早く見つけ、傷を防ぐために調整できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ソケットなどは日常的に清掃し、破損や緩みがないか確認します。",
+      "say": "2番の日々の手入れが不要という説明は違います。汚れや傷み、異常がないか毎日確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。断端ソックスは汗や汚れがつくため、通常は毎日または必要に応じて交換します。",
+      "say": "3番のソックスを1週間に1回だけ交換するのでは、汗や汚れが残ります。清潔なものに替えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。体重や断端の容積が変わると義足の適合にも影響するため、圧迫や緩みがあれば調整を相談します。",
+      "say": "4番の体重増加は関係ないという説明は違います。足の残った部分の太さが変わると義足の合い方にも影響します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "義足を外した後に断端の発赤、水疱や傷を確認すると、圧迫や適合の問題を早期に見つけやすいです。",
+      "say": "義足を外した後の皮膚と、義足の合い方や清潔さを日ごろから確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,53 @@
       "judgement_span": "義足を外した後は皮膚状態を観察する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "義足のメンテナンスは毎日行う必要はない。",
-      "error_span": "義足のメンテナンスは毎日行う必要はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "断端ソックスは1 週間に1 回取り換える。",
-      "error_span": "断端ソックスは1 週間に1 回取り換える。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "体重増加は義足の装着に影響しない。",
-      "error_span": "体重増加は義足の装着に影響しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "義足を外して確認すること",
+      "rows": [
+        [
+          "皮膚",
+          "赤み、水ぶくれ、傷"
+        ],
+        [
+          "手入れ",
+          "義足とソックスを清潔に"
+        ],
+        [
+          "合い方",
+          "体重や断端の大きさが変われば調整"
+        ]
+      ],
+      "caption": "皮膚の傷や圧迫を早く見つける",
+      "after_segment": "09"
     }
   ]
 }

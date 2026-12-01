@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。呼吸困難を起こすことがある。",
+      "say": "正解は3番。全身に血液や酸素が届きにくいショックでは、息が苦しくなったり呼吸が速くなったりします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ショックでは組織の酸素不足などから、息苦しさや呼吸数の増加がみられることがあります。",
+      "say": "3番の呼吸困難です。体へ酸素を届けようとして、呼吸の回数が増える場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。姿勢は呼吸、循環や外傷の状況に合わせて決める。ファーラー位を一律に選択しません。",
+      "say": "4番のファーラー位は上体を起こす姿勢ですが、ショックで一律に取る姿勢ではありません。原因や状態で決めます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。広範囲の熱傷では体液が血管外へ移動し、主に循環血液量減少性ショックを起こしうる。",
+      "say": "1番の重い熱傷では、血管から水分が漏れ循環する血液量が減ることがあります。典型的には血液量減少性です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ショックでは循環不全により血圧が低下することがあります。",
+      "say": "2番の血圧上昇より、血圧が低下することに注意します。血圧が保たれていても初期のショックはあり得ます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ショックでは組織の酸素不足などから、息苦しさや呼吸数の増加がみられることがあります。",
+      "say": "ショックでは血液が全身へ十分に届きません。呼吸や血圧、意識などを合わせて観察します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "熱傷は心原性ショックを起こす。",
-      "error_span": "熱傷は心原性ショックを起こす。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ショックの5 徴候の1 つに血圧上昇がある。",
-      "error_span": "ショックの5 徴候の1 つに血圧上昇がある。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "呼吸困難を起こすことがある。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "速やかにファーラー位にする。",
-      "error_span": "速やかにファーラー位にする。",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ショックで呼吸が変わる理由",
+      "rows": [
+        [
+          "循環",
+          "血液の流れが不十分"
+        ],
+        [
+          "組織",
+          "酸素が不足しやすい"
+        ],
+        [
+          "観察",
+          "呼吸の速さ、息苦しさ、血圧や意識"
+        ]
+      ],
+      "caption": "組織へ血液が届きにくくなる",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

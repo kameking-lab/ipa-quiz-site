@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。大十二指腸乳頭から排出される。",
+      "say": "正解は2番。胆汁は胆管を通り、十二指腸の壁にある大十二指腸乳頭から出ます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "胆汁は総胆管を通り、大十二指腸乳頭から十二指腸へ流入します。",
+      "say": "2番です。乳頭は小さな盛り上がりの形をした出口です。ここから胆汁が腸へ流れ込みます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胆汁は肝臓で作られ、胆嚢で貯蔵・濃縮されます。",
+      "say": "1番の胆のうは胆汁を蓄えて濃くします。胆汁自体を作るのは肝臓です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。胆汁酸は脂肪を乳化し、脂肪の消化と吸収を助ける。",
+      "say": "3番の胆汁は、たんぱく質ではなく脂肪を細かい粒に散らし、消化と吸収を助けます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。胆汁酸の大部分は小腸の終末回腸で再吸収され、肝臓へ戻る。",
+      "say": "4番の胆汁酸の再吸収は、主に大腸ではなく小腸の終わりの回腸で行われます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "胆汁は総胆管を通り、大十二指腸乳頭から十二指腸へ流入します。",
+      "say": "肝臓で作り、胆のうで蓄え、大十二指腸乳頭から十二指腸へ流れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "胆嚢でつくられる。",
-      "error_span": "胆嚢でつくられる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,46 @@
       "judgement_span": "大十二指腸乳頭から排出される。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "たんぱく質の消化を助ける。",
-      "error_span": "たんぱく質の消化を助ける。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "大腸で再吸収される。",
-      "error_span": "大腸で再吸収される。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "胆汁が腸へ届くまで",
+      "rows": [
+        [
+          "肝臓",
+          "胆汁を作る"
+        ],
+        [
+          "胆のう",
+          "蓄えて濃くする"
+        ],
+        [
+          "大十二指腸乳頭",
+          "十二指腸へ出す"
+        ]
+      ],
+      "caption": "作る場所・蓄える場所・出口を分ける",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

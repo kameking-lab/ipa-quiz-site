@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。毎日自己検脈を行ってくださいです。",
+      "say": "正解は4番。毎日、自分で脈を確かめ、普段との違いに気づけるようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "自己検脈の方法と普段の脈拍を確認し、変化や症状があれば医療者に相談するよう伝える。",
+      "say": "4番の自己検脈です。普段の脈の速さや乱れを知っておけば、めまいなどとともに変化があったときに相談できます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電池消耗時には通常、電池を内蔵している本体を交換するため、定期点検で残量を確認します。",
+      "say": "1番の電池交換不要という説明は違います。電池が減るので、点検を受けて機器の交換時期を確認します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。強い電磁波や磁場が機器に影響しうるため、使用機器ごとの注意事項を確認します。",
+      "say": "2番の電磁波は影響しないという説明も違います。強い磁気や電磁波に関わる機器は注意事項を守ります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ペースメーカー手帳は医療機関などで機器の情報を伝えられるよう、携帯を勧める。",
+      "say": "3番の手帳を自宅だけに置くのではなく、外出時にも持ち、医療者などに知らせられるようにします。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "自己検脈の方法と普段の脈拍を確認し、変化や症状があれば医療者に相談するよう伝える。",
+      "say": "普段の脈を把握し、手帳を持ち歩き、機器の点検を受けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "「電池交換は不要です。」",
-      "error_span": "「電池交換は不要です。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "「電磁波は作動状況には影響しません。」",
-      "error_span": "「電磁波は作動状況には影響しません。」",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "「ペースメーカー手帳は自宅で保管してください。」",
-      "error_span": "「ペースメーカー手帳は自宅で保管してください。」",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,29 @@
       "judgement_span": "「毎日自己検脈を行ってください。」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ペースメーカーを使う人の日常の確認",
+      "rows": [
+        [
+          "毎日",
+          "自分で脈を確認"
+        ],
+        [
+          "外出時",
+          "手帳を携帯"
+        ],
+        [
+          "定期的",
+          "装置や電池を点検"
+        ]
+      ],
+      "caption": "装置の情報と体の変化を把握",
+      "after_segment": "09"
     }
   ]
 }

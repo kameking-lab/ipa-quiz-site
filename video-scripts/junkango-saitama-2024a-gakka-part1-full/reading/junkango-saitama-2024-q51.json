@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。片手で患者の頭部を支えながら洗うです。",
+      "say": "正解は3番。頭を持ち上げる必要があるときは、片手で支えて首に無理な力がかからないようにします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "頭を持ち上げて洗う必要があるときは片手で支え、頸部に無理がかからないように洗う。",
+      "say": "3番の片手で頭を支える方法です。もう片方の手で洗い、頭や首が不安定にならないようにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ケリーパッドで水を受けやすいよう、頭部と排水口が安定する位置に調整します。",
+      "say": "1番のベッド中央に移す方法では、ケリーパッドの排水をベッドの外へ通しにくくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ブラッシングで毛の絡まりや汚れを取るのは、通常、頭髪を濡らす前に行います。",
+      "say": "2番のぬらしてからブラッシングする方法では、髪が絡みやすくなります。先に髪のもつれを整えます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。頭皮に傷をつけないよう、爪を立てず指の腹で洗う。",
+      "say": "4番の爪を立てる洗い方は、頭皮を傷つけるおそれがあるので、指の腹を使います。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "頭を持ち上げて洗う必要があるときは片手で支え、頸部に無理がかからないように洗う。",
+      "say": "洗髪では頭と首を支え、指の腹でやさしく洗い、寝具に水が流れないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ケリーパッドを用いるときは、患者の身体をベッド中央に移動する。",
-      "error_span": "ケリーパッドを用いるときは、患者の身体をベッド中央に移動する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ブラッシングは頭皮や頭髪を十分湿らせてから行う。",
-      "error_span": "ブラッシングは頭皮や頭髪を十分湿らせてから行う。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,38 @@
       "judgement_span": "片手で患者の頭部を支えながら洗う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "爪を立てて素早く洗う。",
-      "error_span": "爪を立てて素早く洗う。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ベッドでの洗髪",
+      "rows": [
+        [
+          "準備",
+          "髪のもつれを整え、排水を用意"
+        ],
+        [
+          "洗う",
+          "頭を支え、指の腹を使う"
+        ],
+        [
+          "確認",
+          "首への負担や湯の広がりに注意"
+        ]
+      ],
+      "caption": "患者の首と頭皮を守る",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

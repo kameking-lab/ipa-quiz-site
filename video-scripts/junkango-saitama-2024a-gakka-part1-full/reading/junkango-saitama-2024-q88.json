@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。危険度の高い治療であり、本人の意思決定支援が重要である。",
+      "say": "正解は3番。造血幹細胞移植には大きな利益を期待できる一方、合併症の危険もあるため、本人の意思決定を支えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "合併症の危険や生活への影響があるため、本人が利益と負担を理解して治療を選べるよう支援します。",
+      "say": "3番です。移植前後の治療や生活への影響を理解し、本人が納得して選べるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。移植の適応や時期は白血病の病型、治療反応や再発リスクなどで決まり、診断直後に一律に行うわけではない。",
+      "say": "1番の診断後すぐ行うという説明は違います。病気の種類や治療の経過で時期を決めます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。移植前の前処置や入院生活では感染予防などが必要で、活動や過ごし方は状態に応じて変わる。",
+      "say": "2番の移植前を普通どおりの生活とする説明は違います。移植の準備や感染対策が必要な場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。造血細胞の生着は通常、移植後数週間で評価し、免疫機能の回復にはさらに時間がかかる。",
+      "say": "4番の生着まで約1年は長すぎます。生着は移植した細胞が血液の細胞を作り始めることで、一般に数週間で評価します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "合併症の危険や生活への影響があるため、本人が利益と負担を理解して治療を選べるよう支援します。",
+      "say": "移植を受けるか決めるときは、期待される利益と危険、生活への負担を理解できるよう支援します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "白血病の診断後、早期に行われる治療である。",
-      "error_span": "白血病の診断後、早期に行われる治療である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "移植前は普通の生活が可能である。",
-      "error_span": "移植前は普通の生活が可能である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,33 @@
       "judgement_span": "危険度の高い治療であり、本人の意思決定支援が重要である。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "移植後、生着までに約1 年かかる。",
-      "error_span": "移植後、生着までに約1 年かかる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "造血幹細胞移植の前後",
+      "rows": [
+        [
+          "決める前",
+          "利益・危険・生活への影響の理解を支える"
+        ],
+        [
+          "移植後",
+          "生着や合併症を観察"
+        ]
+      ],
+      "caption": "時期と看護の観点を分ける",
+      "after_segment": "09"
     }
   ]
 }

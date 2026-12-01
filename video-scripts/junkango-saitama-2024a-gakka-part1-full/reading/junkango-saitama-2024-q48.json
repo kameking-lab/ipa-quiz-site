@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。唾液の分泌を減少させる。",
+      "say": "正解は2番。口腔ケアは口の乾燥を防ぎ、清潔にするために行います。唾液を減らすことは目的ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "口腔ケアは乾燥の予防や唾液の働きを保つためにも行い、分泌を減らすためのケアではない。",
+      "say": "2番の唾液の分泌を減らす説明が違います。唾液には口を潤し、食べ物をまとめる働きがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。口腔内を清潔にすると不快感が軽減し、食べる意欲の維持にもつながる。",
+      "say": "1番は口の不快感が減って気分が良くなり、食べる意欲につながることです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。口腔内の細菌を減らすことは、誤嚥に伴う肺炎の予防に役立つ。",
+      "say": "3番の誤嚥性肺炎の予防では、口の中の菌を減らすことが助けになります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。プラークを取り除くことは、う歯や歯周病の予防に役立つ。",
+      "say": "4番のむし歯や歯周病は、歯や歯ぐきの汚れを落として予防します。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "口腔ケアは乾燥の予防や唾液の働きを保つためにも行い、分泌を減らすためのケアではない。",
+      "say": "口腔ケアは唾液の働きを保ち、感染や歯の病気を防ぐために行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,15 +194,15 @@
       "judgement_span": "気分が爽快となり、食欲増進に繋がる。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "唾液の分泌を減少させる。",
-      "error_span": "唾液の分泌を減少させる。",
+      "judgement_span": "唾液の分泌を減少させる",
+      "error_span": "唾液の分泌を減少させる",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
@@ -210,7 +210,7 @@
       "judgement_span": "誤嚥性肺炎などの感染症を予防する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,29 @@
       "judgement_span": "う歯や歯周病を予防する。",
       "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "口腔ケアをする目的",
+      "rows": [
+        [
+          "食べること",
+          "爽快感や食欲につながる"
+        ],
+        [
+          "感染予防",
+          "口の中の菌を減らす"
+        ],
+        [
+          "歯と歯ぐき",
+          "むし歯や歯周病を防ぐ"
+        ]
+      ],
+      "caption": "口の清潔と潤いを保つ",
+      "after_segment": "09"
     }
   ]
 }

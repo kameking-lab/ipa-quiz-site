@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1型はインスリンの絶対的欠乏により起こる。",
+      "say": "正解は2番。1型では、血糖を下げるインスリンを作る細胞が失われ、インスリンが大きく不足します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "1型糖尿病では膵ベータ細胞が破壊されるなどして、インスリンが絶対的に不足します。",
+      "say": "2番の絶対的欠乏です。すい臓のベータ細胞の働きが失われ、体が必要なインスリンを作れなくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。1型糖尿病は若年で発症することが多いが、成人でも発症します。",
+      "say": "1番の高齢者に多いとする説明は違います。1型は小児や若い年代でもみられ、成人での発症もあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。糖尿病患者の大部分は2型であり、1型は少数です。",
+      "say": "3番の1型の方が多数という説明は逆です。糖尿病の多くは2型です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。糖尿病の代表的な三大合併症は神経障害、網膜症、腎症です。",
+      "say": "4番の脂肪肝を三大合併症とする説明は違います。代表は神経障害、網膜症、腎症です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "1型糖尿病では膵ベータ細胞が破壊されるなどして、インスリンが絶対的に不足します。",
+      "say": "1型はインスリンそのものの不足に着目します。三大合併症は神経、目、腎臓です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1 型は高齢者に多い。",
-      "error_span": "1 型は高齢者に多い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "1 型はインスリンの絶対的欠乏により起こる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2 型よりも1 型の患者が多い。",
-      "error_span": "2 型よりも1 型の患者が多い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "脂肪肝は重要な合併症（三大合併症）である。",
-      "error_span": "脂肪肝は重要な合併症（三大合併症）である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "β",
       "meaning": "ギリシャ文字",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "糖尿病を見分ける手掛かり",
+      "rows": [
+        [
+          "1型",
+          "インスリンの絶対的な不足"
+        ],
+        [
+          "患者の多い型",
+          "2型"
+        ],
+        [
+          "三大合併症",
+          "神経障害・網膜症・腎症"
+        ]
+      ],
+      "caption": "1型の仕組みと主な合併症",
+      "after_segment": "09"
     }
   ]
 }

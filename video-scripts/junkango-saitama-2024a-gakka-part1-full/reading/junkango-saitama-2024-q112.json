@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。膀胱直腸障害に注意する。",
+      "say": "正解は2番。腰の神経が強く圧迫されると、尿や便を出す働きに影響することがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "馬尾が強く圧迫されると排尿・排便の障害を起こすことがあり、早急な評価が必要になります。",
+      "say": "2番の膀胱直腸障害です。尿が出ないなどの変化があれば、神経の強い圧迫も考えて早く伝えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。腰椎の神経根障害では、主に下肢の痛み、しびれや筋力低下を観察します。",
+      "say": "1番の腕のしびれより、腰から出る神経につながる脚のしびれや力の入り方を見ます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。術後は固定部位や術式に合わせ、腰をひねらないよう指示された方法で体位を変える。",
+      "say": "3番の術後すぐ自由に体位を変える説明は違います。治療の方法や術後の指示に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。体重や動作に伴う腰への負担も評価し、必要に応じて体重管理や生活動作の工夫を支援します。",
+      "say": "4番の体重管理が不要という説明は違います。腰にかかる負担を考え、状態に合う生活を支えます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "馬尾が強く圧迫されると排尿・排便の障害を起こすことがあり、早急な評価が必要になります。",
+      "say": "腰椎椎間板ヘルニアでは脚の症状に加え、排尿や排便の変化も見逃さないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "上肢のしびれを観察する。",
-      "error_span": "上肢のしびれを観察する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,41 @@
       "judgement_span": "膀胱直腸障害に注意する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "手術後の体位変換は自分で自由に行ってもらう。",
-      "error_span": "手術後の体位変換は自分で自由に行ってもらう。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "体重コントロールは必要ない。",
-      "error_span": "体重コントロールは必要ない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "腰の神経の圧迫で見る症状",
+      "rows": [
+        [
+          "脚",
+          "痛み、しびれ、力の入りにくさ"
+        ],
+        [
+          "排泄",
+          "尿や便を出す働きの変化に注意"
+        ]
+      ],
+      "caption": "神経がどこにつながるか",
+      "after_segment": "09"
     }
   ]
 }

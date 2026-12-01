@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。照射部位のマークは、許可があるまで消さないように留意する。",
+      "say": "正解は1番。皮膚の印は、毎回、同じ範囲に放射線を当てるための目印です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "皮膚のマークは毎回同じ範囲へ照射するための目印なので、治療担当者の指示があるまで保ちます。",
+      "say": "1番の許可までマークを消さない対応です。消えかけたり見えにくくなったりしたら、自己判断で書き足さず担当者に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。照射部位の皮膚は刺激に弱くなるため、こすらずに清潔を保ち、保湿などは指示に従う。",
+      "say": "2番の弱った皮膚を手入れしない説明は違います。強くこすらず、状態に合うケアを行います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。粘膜の細胞は入れ替わりが速く、放射線による粘膜炎が比較的早期から生じることがあります。",
+      "say": "3番の皮膚の方が粘膜より低い線量で傷むとする説明は違います。一般に粘膜は傷みやすい組織です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。放射線宿酔は照射後早期に生じる悪心や倦怠感などで、数か月後の晩期障害とは区別します。",
+      "say": "4番の放射線宿酔は、照射中や直後に現れる吐き気などです。2か月から3か月後という説明は合いません。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "皮膚のマークは毎回同じ範囲へ照射するための目印なので、治療担当者の指示があるまで保ちます。",
+      "say": "照射位置の印は保ち、皮膚の変化や早い時期の吐き気などを観察します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,49 @@
       "judgement_span": "照射部位のマークは、許可があるまで消さないように留意する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "照射部位の皮膚は脆弱化するためスキンケアは行わない。",
-      "error_span": "照射部位の皮膚は脆弱化するためスキンケアは行わない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "皮膚は粘膜に比べ低線量で放射線障害を受ける。",
-      "error_span": "皮膚は粘膜に比べ低線量で放射線障害を受ける。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "放射線宿酔は2 か月から3 か月後に現れる。",
-      "error_span": "放射線宿酔は2 か月から3 か月後に現れる。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "照射部位のマークと皮膚のケア",
+      "rows": [
+        [
+          "マーク",
+          "指示があるまで消さない"
+        ],
+        [
+          "皮膚",
+          "強くこすらず、状態に合うケア"
+        ]
+      ],
+      "caption": "同じ位置への照射と皮膚の保護",
+      "after_segment": "09"
     }
   ]
 }

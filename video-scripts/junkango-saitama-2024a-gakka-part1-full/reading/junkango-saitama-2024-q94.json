@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。採血や血圧測定はシャント側を避ける。",
+      "say": "正解は2番。透析に使う血管を傷つけたり圧迫したりしないよう、通常の採血や血圧測定は反対側で行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "シャントの閉塞や損傷を防ぐため、通常の採血や血圧測定は反対側で行います。",
+      "say": "2番のシャント側を避ける方法です。シャントは透析用に血液を取り出しやすくした血管の通り道です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食事指導では状態に応じて食塩、水分、カリウム、リンなどを評価し、糖質は糖尿病などがある場合にも調整します。",
+      "say": "3番の糖質だけに注意することではありません。体液量や血液検査に応じて、塩分、水分、カリウムなどを調整します。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。維持血液透析は、一般に1回あたり数時間をかけて行います。",
+      "say": "1番の1時間程度は通常の血液透析として短すぎます。1回に数時間かかることが多いです。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。透析前の体重を目標体重と比較し、体液の増加や必要な除水量を判断します。",
+      "say": "4番の透析前に体重を測らない説明は違います。水分がどれくらい増えたか、除く量を判断する手掛かりになります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "シャントの閉塞や損傷を防ぐため、通常の採血や血圧測定は反対側で行います。",
+      "say": "透析に使うシャントを守り、前後の体重などで水分の出入りを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "1 回の治療にかかる時間は1 時間程度である。",
-      "error_span": "1 回の治療にかかる時間は1 時間程度である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,41 @@
       "judgement_span": "採血や血圧測定はシャント側を避ける。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "食事は糖質に注意する。",
-      "error_span": "食事は糖質に注意する。",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "透析前に体重を測定する必要はない。",
-      "error_span": "透析前に体重を測定する必要はない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "血液透析を受ける人の観察",
+      "rows": [
+        [
+          "シャント側",
+          "通常の採血や血圧測定を避ける"
+        ],
+        [
+          "透析前後",
+          "体重を測り水分の変化を見る"
+        ]
+      ],
+      "caption": "シャントと体液量を分けて確認",
+      "after_segment": "09"
     }
   ]
 }

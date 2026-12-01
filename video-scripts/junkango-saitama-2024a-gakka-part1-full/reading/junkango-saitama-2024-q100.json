@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。座位をとらせる。",
+      "say": "正解は1番。座って少し前にかがむと、鼻の血が喉に流れにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "座位で少し前かがみにすると、血液が喉へ流れにくくなり圧迫しやすいです。",
+      "say": "1番の座位です。少し前に傾け、小鼻の柔らかい部分を押さえやすくします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。頭を後ろに反らすと血液が咽頭へ回りやすくなります。",
+      "say": "2番の頭を後ろへ反らす姿勢では、血が喉に流れやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。口に入った血液は吐き出し、飲み込んで吐き気を起こすのを防ぐ。",
+      "say": "3番の口に回った血液は飲み込まず、吐き出すようにします。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。止血用のガーゼを外す時期と方法は、出血の状態に応じて医療者の指示を受ける。",
+      "say": "4番の鼻に詰めたガーゼを翌日に自分で抜くのは、再出血につながるおそれがあります。抜く方法は指示に従います。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "座位で少し前かがみにすると、血液が喉へ流れにくくなり圧迫しやすいです。",
+      "say": "鼻血のときは座って前かがみになり、血が喉に流れないようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,54 @@
       "judgement_span": "座位をとらせる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "頭を後屈する。",
-      "error_span": "頭を後屈する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "口腔内に回った血液は飲み込むよう説明する。",
-      "error_span": "口腔内に回った血液は飲み込むよう説明する。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "充填したガーゼは、翌日自分で抜くよう説明する。",
-      "error_span": "充填したガーゼは、翌日自分で抜くよう説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "鼻血が出たときの姿勢",
+      "rows": [
+        [
+          "姿勢",
+          "座って少し前かがみ"
+        ],
+        [
+          "圧迫",
+          "柔らかい小鼻を押さえる"
+        ],
+        [
+          "口に回った血",
+          "飲み込まず吐き出す"
+        ]
+      ],
+      "caption": "血を喉へ流しにくくする",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

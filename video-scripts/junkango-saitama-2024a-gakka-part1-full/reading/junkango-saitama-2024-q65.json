@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。病気は身体にとどまらず、精神状態にも影響を及ぼすです。",
+      "say": "正解は4番。病気は体の働きだけでなく、気持ちや家族、仕事での役割にも影響します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "病気は体の機能だけでなく、不安や落ち込みなど精神状態にも影響します。",
+      "say": "4番の精神状態への影響です。痛みや見通しが立たないことは、不安や落ち込みにつながる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。同じ疾患でも、生活背景、価値観、治療経験によって気持ちや反応は異なります。",
+      "say": "1番は病名が同じなら反応も同じとしています。生活や考え方は一人ずつ違います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。病気や治療によって就業を休んだり働き方を変えたりすることがあり、職場での役割にも影響します。",
+      "say": "2番の職場や役割に影響がない説明は違います。休業や役割の変更が必要になることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。家族は介護や家事を担う役割が変わったり、不安や経済的負担を抱えたりすることがあります。",
+      "say": "3番の家族に影響しないという説明も違います。世話や生活の負担が変わる場合があります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "病気は体の機能だけでなく、不安や落ち込みなど精神状態にも影響します。",
+      "say": "患者を理解するには、病名に加え、本人の気持ちや社会生活、家族の変化も見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "同じ疾患の場合は患者の思いや反応は同じである。",
-      "error_span": "同じ疾患の場合は患者の思いや反応は同じである。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "疾患や治療が、職場との繋がりや役割にまで影響を及ぼすことはない。",
-      "error_span": "疾患や治療が、職場との繋がりや役割にまで影響を及ぼすことはない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "患者の疾患や治療が家族に影響を及ぼすことはない。",
-      "error_span": "患者の疾患や治療が家族に影響を及ぼすことはない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,29 @@
       "judgement_span": "病気は身体にとどまらず、精神状態にも影響を及ぼす。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "病気の影響を広く見る",
+      "rows": [
+        [
+          "身体",
+          "痛みや体の機能"
+        ],
+        [
+          "心理",
+          "不安や落ち込みなど"
+        ],
+        [
+          "社会生活",
+          "家族・職場での役割など"
+        ]
+      ],
+      "caption": "病名だけでは分からない変化",
+      "after_segment": "09"
     }
   ]
 }

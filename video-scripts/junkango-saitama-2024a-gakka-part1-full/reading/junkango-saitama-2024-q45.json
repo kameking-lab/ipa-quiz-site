@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。心肺機能の低下です。",
+      "say": "正解は2番。長く動かないと持久力が落ち、心臓や肺の働きも低下します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "過度の安静は全身の持久力を低下させ、心肺機能の低下につながる。",
+      "say": "2番の心肺機能の低下です。体を動かさない生活が続くと、少しの動きでも疲れたり息切れしたりしやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。不動が続くと関節周囲の組織が硬くなり、関節可動域が狭くなりやすいです。",
+      "say": "1番は関節が動く範囲が広がるとしています。使わない関節は動く範囲が狭まることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。筋を長期間使わないと、筋の萎縮や筋力低下が起こります。",
+      "say": "3番の筋肉の肥大は逆です。使わないと筋肉がやせ、力が落ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。安静が続くと活動や腸の動きが減り、便秘が起こりやすいです。",
+      "say": "4番の下痢より、活動の低下では便秘が起きることがあります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "過度の安静は全身の持久力を低下させ、心肺機能の低下につながる。",
+      "say": "安静が長すぎると、心肺機能、筋力、関節の動きなどが低下します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "関節可動域の拡大",
-      "error_span": "関節可動域の拡大",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,45 @@
       "judgement_span": "心肺機能の低下",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "筋肉の肥大",
-      "error_span": "筋肉の肥大",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "下 痢",
-      "error_span": "下 痢",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "長期間動かないと起こる変化",
+      "rows": [
+        [
+          "心肺機能",
+          "低下しやすい"
+        ],
+        [
+          "筋肉",
+          "やせて筋力が落ちる"
+        ],
+        [
+          "関節",
+          "動く範囲が狭まることがある"
+        ]
+      ],
+      "caption": "長すぎる安静の影響",
+      "after_segment": "09"
     }
   ]
 }

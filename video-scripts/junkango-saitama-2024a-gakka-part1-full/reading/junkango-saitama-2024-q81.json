@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。呼吸困難です。",
+      "say": "正解は3番。左心不全では、肺から戻る血液が滞り、息が苦しくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "左心不全では肺静脈圧が上昇し、肺うっ血による呼吸困難を起こす。",
+      "say": "3番の呼吸困難です。左心室がうまく全身へ送れないと、肺の血管に血液がたまり、呼吸しにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。腹水は体静脈のうっ血による所見で、右心不全で生じやすいです。",
+      "say": "1番の腹水はお腹に水がたまる状態で、右心不全などでみられます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肝腫大は肝臓の静脈系のうっ血によって起こることがあり、右心不全に特徴的です。",
+      "say": "2番の肝臓が腫れることも、全身から戻る血液が滞る右心不全でみられます。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。頸静脈怒張は右心系の圧上昇を反映する所見です。",
+      "say": "4番の首の静脈が張ることも、右心側へ戻る血液が滞った兆候です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "左心不全では肺静脈圧が上昇し、肺うっ血による呼吸困難を起こす。",
+      "say": "左心不全でたまりやすいのは肺、右心不全で滞りやすいのは全身側の静脈です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "腹 水",
-      "error_span": "腹 水",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "肝腫大",
-      "error_span": "肝腫大",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,33 @@
       "judgement_span": "呼吸困難",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "頸静脈怒張",
-      "error_span": "頸静脈怒張",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "左心不全と右心不全",
+      "rows": [
+        [
+          "左心不全",
+          "肺にうっ血し、呼吸困難"
+        ],
+        [
+          "右心不全",
+          "全身の静脈にうっ血し、腹水・肝腫大・頸静脈怒張など"
+        ]
+      ],
+      "caption": "血液が手前のどこにたまるか",
+      "after_segment": "09"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。フィンガーティップユニット、エフティーユー、で使用量を確認する。",
+      "say": "正解は3番。軟膏の量を指先の長さで見積もる単位が、フィンガーティップユニットです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エフティーユーはチューブから指先の一定範囲に出した量を基準にし、塗布面積に応じた外用薬の量を見積もる目安です。",
+      "say": "3番のエフティーユーです。指の先から最初の関節まで出した量を一つの目安にし、塗る広さに応じて必要量を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。入浴前の塗布は洗い流されることがあります。皮膚を清潔にした後など、薬剤ごとの指示に沿って使用します。",
+      "say": "1番のシャワー前では、塗った薬が洗い流されます。使う時期は薬の指示に合わせます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。室温は患者の体感や露出する範囲に合わせて調整します。",
+      "say": "2番の18度前後に決める説明は違います。肌を出すので室温は快適な範囲に調整します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。被覆の要否は薬剤、塗布部位と皮膚の状態で異なり、必要に応じて保護材などを用います。",
+      "say": "4番の衛生材料を使わないという一律の説明は違います。皮膚の状態と薬に応じて処置を選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "エフティーユーはチューブから指先の一定範囲に出した量を基準にし、塗布面積に応じた外用薬の量を見積もる目安です。",
+      "say": "薬の量は塗る広さに合わせます。エフティーユーは指先で量の目安を確かめる方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "シャワー浴前に塗布する。",
-      "error_span": "シャワー浴前に塗布する。",
+      "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "室温は18 ℃前後が望ましい。",
-      "error_span": "室温は18 ℃前後が望ましい。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,15 @@
       "judgement_span": "フィンガーティップユニット（FTU）で使用量を確認する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "塗布後に衛生材料は使用しない。",
-      "error_span": "塗布後に衛生材料は使用しない。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,24 @@
       "literal": "FTU",
       "meaning": "アルファベットの表記",
       "reading": "エフティーユー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "figure_marks",
+      "title": "FTUで外用薬の量を確認",
+      "rows": [
+        [
+          "出す場所",
+          "指先から最初の関節まで"
+        ],
+        [
+          "役割",
+          "皮膚に塗る量の目安"
+        ]
+      ],
+      "caption": "塗る面積に合わせる",
+      "after_segment": "09"
     }
   ]
 }

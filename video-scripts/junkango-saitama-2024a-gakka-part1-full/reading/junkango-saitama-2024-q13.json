@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。経皮投与は、肝臓での初回通過効果を受けない。",
+      "say": "正解は3番。皮膚から吸収される薬は、消化管から肝臓に先に入る経路を通りません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "経皮投与で吸収された薬物は体循環へ入り、消化管から門脈を通って肝臓へ至る初回通過を避けられる。",
+      "say": "3番の経皮投与です。薬が全身へ届く前に肝臓で分解されることを初回通過効果といいます。皮膚から吸収された薬はその経路を通りません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。筋肉内注射は一般に血流が多い筋に投与するため、皮下注射より吸収が速い傾向があります。",
+      "say": "1番の皮下注射は、一般には筋肉注射より吸収がゆっくりです。皮下組織より筋肉の方が血流が多いためです。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。直腸内投与の作用発現は薬剤や基剤によって変わり、経口投与より常に遅いとはいえない。",
+      "say": "2番は直腸内投与を常に遅いとしています。薬の種類や剤形で速さは変わります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。舌下の静脈から薬が吸収されると体循環へ直接入るため、飲み込む場合に比べ初回通過を受けにくいです。",
+      "say": "4番の舌下投与は、舌の下の粘膜から吸収され、初回通過を一般に避けます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "経皮投与で吸収された薬物は体循環へ入り、消化管から門脈を通って肝臓へ至る初回通過を避けられる。",
+      "say": "皮膚や舌の下から吸収させると、消化管から門脈を通って最初に肝臓へ行く道を避けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,17 +192,17 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "皮下注射は、筋肉注射に比し薬物の吸収が速い。",
-      "error_span": "皮下注射は、筋肉注射に比し薬物の吸収が速い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "直腸内投与では、経口投与に比し効果の発現が遅い。",
-      "error_span": "直腸内投与では、経口投与に比し効果の発現が遅い。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
@@ -210,15 +210,33 @@
       "judgement_span": "経皮投与は、肝臓での初回通過効果を受けない。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "舌下投与は、肝臓での初回通過効果を受ける。",
-      "error_span": "舌下投与は、肝臓での初回通過効果を受ける。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "初回通過効果が起きる経路",
+      "rows": [
+        [
+          "経口投与",
+          "消化管から門脈を通って肝臓へ向かう"
+        ],
+        [
+          "経皮投与・舌下投与",
+          "皮膚や口の粘膜から体循環へ"
+        ]
+      ],
+      "caption": "全身に届く前に肝臓を通るか",
+      "after_segment": "09"
     }
   ]
 }

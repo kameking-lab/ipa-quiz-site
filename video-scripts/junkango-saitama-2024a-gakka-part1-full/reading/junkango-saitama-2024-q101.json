@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。耳漏、外耳炎です。",
+      "say": "正解は1番。外耳の通り道が炎症を起こすと、耳から分泌物が出ることがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "外耳道が炎症を起こすと、外耳道の分泌物が増えて耳漏がみられることがあります。",
+      "say": "1番の耳漏と外耳炎です。耳漏とは耳の穴から出る液です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。通常の中耳炎では耳痛、発熱、耳漏などが中心で、回転性めまいがあれば内耳への波及なども考える。",
+      "say": "2番のめまいは、一般に平衡感覚を担う内耳などの異常に着目します。中耳炎では耳痛や発熱などが目立ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。耳垢による外耳道閉塞では耳閉感や伝音難聴が主で、強い痛みがあれば外耳道の傷や炎症にも注意します。",
+      "say": "3番の耳あかの詰まりでは、耳がふさがった感じや聞こえにくさが代表的です。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。伝音難聴は外耳や中耳の音の伝達障害であり、内耳の障害では感音難聴が生じうる。",
+      "say": "4番の内耳の障害は感音難聴に関わります。伝音難聴は、外耳や中耳で音の振動を伝えにくくなる難聴です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "外耳道が炎症を起こすと、外耳道の分泌物が増えて耳漏がみられることがあります。",
+      "say": "どこで炎症や音の伝わりにくさが起きるかを考えます。外耳炎では耳漏が出ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,49 @@
       "judgement_span": "耳 漏 外耳炎",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "眩 暈（めまい） 中耳炎",
-      "error_span": "眩 暈（めまい） 中耳炎",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "耳 痛 耳垢閉塞",
-      "error_span": "耳 痛 耳垢閉塞",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "伝音難聴 内耳の障害",
-      "error_span": "伝音難聴 内耳の障害",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "耳の部位と症状",
+      "rows": [
+        [
+          "外耳・中耳",
+          "炎症で耳漏が出ることがあり、音を伝える部分でもある"
+        ],
+        [
+          "内耳",
+          "音を感じ取る。障害は感音難聴など"
+        ]
+      ],
+      "caption": "音を伝える場所と感じ取る場所を区別",
+      "after_segment": "09"
     }
   ]
 }

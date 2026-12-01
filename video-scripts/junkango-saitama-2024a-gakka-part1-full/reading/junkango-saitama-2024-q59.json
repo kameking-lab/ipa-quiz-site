@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。腸蠕動の亢進です。",
+      "say": "正解は1番。お腹を温めると緊張がゆるみ、腸が内容物を送る動きを促すことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "腹部を温めると緊張が和らぎ、腸蠕動が促されることがあります。",
+      "say": "1番の腸蠕動の亢進です。蠕動は腸が縮んだり緩んだりして中身を運ぶ動きです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。加温で局所の血管は拡張し、一般に血流が増える。",
+      "say": "2番は血流が低下するとしています。局所を温めると一般に血管が広がり、血流が増えます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。温罨法は局所の保温や血流改善などが目的であり、発熱時は症状や体温に応じて環境を調整します。",
+      "say": "3番の解熱は体温を下げることで、温めることの目的ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加温で局所の血流や代謝は高まる方向に働く。",
+      "say": "4番の新陳代謝の低下は、温めることで期待する変化とは逆です。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "腹部を温めると緊張が和らぎ、腸蠕動が促されることがあります。",
+      "say": "温罨法は局所を温めるケアで、血流が増え、腹部では腸の動きを促す場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,50 @@
       "judgement_span": "腸蠕動の亢進",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "血流の低下",
-      "error_span": "血流の低下",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "解 熱",
-      "error_span": "解 熱",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "新陳代謝の低下",
-      "error_span": "新陳代謝の低下",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "腹部を温める効果",
+      "rows": [
+        [
+          "温める",
+          "筋肉の緊張が和らぐ"
+        ],
+        [
+          "腸",
+          "中身を送る動きが促される場合がある"
+        ]
+      ],
+      "caption": "温罨法で期待する変化",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

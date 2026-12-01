@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。カテーテルの挿入は無菌操作で行う。",
+      "say": "正解は1番。尿の管を長く入れるときは、尿路へ菌を入れないように無菌操作で挿入します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "留置カテーテルは尿路感染を防ぐため、手指衛生のうえ無菌操作で挿入します。",
+      "say": "1番です。器具や管の先端を汚さずに扱い、尿の通り道に菌を持ち込む危険を減らします。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。6から8エフアールは小児用などの細い規格であり、成人では排液の目的や体格に合う径を選びます。",
+      "say": "2番の6から8フレンチは一般的な成人用として小さめです。患者に合う大きさを選びます。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。女性では一般に大腿部などに固定して、尿道に牽引がかからないようにします。",
+      "say": "3番の女性で上腹部に固定する方法は違います。一般には脚など、引っ張られにくい位置に固定します。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。バッグは膀胱より低い位置に保って尿の逆流を防ぎ、床に直接置かない。",
+      "say": "4番の蓄尿バッグを膀胱より高くすると、尿が逆流するおそれがあります。膀胱より下に保ちます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "留置カテーテルは尿路感染を防ぐため、手指衛生のうえ無菌操作で挿入します。",
+      "say": "無菌操作で挿入し、管を引っ張らず、尿が戻らないようバッグを膀胱より下に置きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "カテーテルの挿入は無菌操作で行う。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "カテーテルのサイズは6 Fr ～8 Fr が一般的である。",
-      "error_span": "カテーテルのサイズは6 Fr ～8 Fr が一般的である。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "女性の場合、カテーテルは上腹部に固定する。",
-      "error_span": "女性の場合、カテーテルは上腹部に固定する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "蓄尿バッグは膀胱より高い位置で固定する。",
-      "error_span": "蓄尿バッグは膀胱より高い位置で固定する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -231,6 +231,29 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "留置カテーテルで尿路感染を防ぐ",
+      "rows": [
+        [
+          "挿入",
+          "無菌操作"
+        ],
+        [
+          "固定",
+          "管が引っ張られない位置"
+        ],
+        [
+          "排液",
+          "バッグを膀胱より下に置く"
+        ]
+      ],
+      "caption": "菌の侵入と尿の逆流を防ぐ",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }

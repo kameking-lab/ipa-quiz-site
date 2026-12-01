@@ -119,7 +119,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。介護老人保健施設です。",
+      "say": "正解は4番。介護老人保健施設は、医療やリハビリを受けながら在宅生活への復帰を目指す施設です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -130,7 +130,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "医療法の医療提供施設には、病院、診療所、介護老人保健施設、介護医療院などが含まれる。",
+      "say": "4番です。医療法で定める医療提供施設に含まれます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -142,7 +142,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。地域包括支援センターは、総合相談や介護予防の支援などを担う地域の窓口です。",
+      "say": "1番の地域包括支援センターは、高齢者の生活全体の相談や支援を担う窓口です。",
       "transform_codes": [
         "label",
         "format",
@@ -155,7 +155,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。介護老人福祉施設は、常時介護が必要な人に生活上の支援を提供する介護保険施設です。",
+      "say": "2番の介護老人福祉施設は特別養護老人ホームで、生活の介護を担う施設です。設問の医療提供施設の列挙とは違います。",
       "transform_codes": [
         "label",
         "format",
@@ -168,7 +168,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。精神保健福祉センターは、都道府県などが精神保健福祉の相談や技術援助を行う拠点です。",
+      "say": "3番の精神保健福祉センターは、精神保健や福祉の相談や支援を担う機関です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "医療法の医療提供施設には、病院、診療所、介護老人保健施設、介護医療院などが含まれる。",
+      "say": "老健と呼ばれる介護老人保健施設は、医療やリハビリを受ける施設として医療法に挙がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,25 +193,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "地域包括支援センター",
-      "error_span": "地域包括支援センター",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "介護老人福祉施設",
-      "error_span": "介護老人福祉施設",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "精神保健福祉センター",
-      "error_span": "精神保健福祉センター",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -219,7 +219,25 @@
       "judgement_span": "介護老人保健施設",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "高齢者の入所施設の役割",
+      "rows": [
+        [
+          "介護老人保健施設",
+          "医療やリハビリ、在宅復帰の支援"
+        ],
+        [
+          "介護老人福祉施設",
+          "生活の介護を中心とする"
+        ]
+      ],
+      "caption": "似た名前を区別する",
+      "after_segment": "09"
     }
   ]
 }

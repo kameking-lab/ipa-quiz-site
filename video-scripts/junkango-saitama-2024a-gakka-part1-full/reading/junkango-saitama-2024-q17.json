@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。水痘です。",
+      "say": "正解は2番。水痘は空中に浮く細かな粒を吸ってうつることがあるため、空気予防策の対象です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "水痘は空気中の微粒子や水疱の内容物との接触などを介して感染するため、感染性がある期間は空気予防策が必要です。",
+      "say": "2番の水痘です。水ぶくれの中身に触れることでもうつるので、接触への対策も行います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。日本脳炎ウイルスは主に蚊に刺されることで感染します。",
+      "say": "1番の日本脳炎は、主にウイルスを持つ蚊に刺されてうつります。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。シー型肝炎は主に感染者の血液への曝露を介して感染します。",
+      "say": "3番のシー型肝炎は、主に血液を介してうつります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。デング熱はデングウイルスを保有する蚊に刺されることで感染します。",
+      "say": "4番のデング熱も、主に感染した蚊に刺されることでうつります。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "水痘は空気中の微粒子や水疱の内容物との接触などを介して感染するため、感染性がある期間は空気予防策が必要です。",
+      "say": "水痘は空気と接触、日本脳炎とデング熱は蚊、シー型肝炎は血液に着目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,9 +192,9 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "日本脳炎",
-      "error_span": "日本脳炎",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
@@ -202,23 +202,23 @@
       "judgement_span": "水 痘",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "C 型肝炎",
-      "error_span": "C 型肝炎",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "デング熱",
-      "error_span": "デング熱",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -226,6 +226,28 @@
       "literal": "C",
       "meaning": "アルファベットの表記",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "感染症と主な感染経路",
+      "rows": [
+        [
+          "水痘",
+          "空気・接触"
+        ],
+        [
+          "日本脳炎・デング熱",
+          "蚊が媒介"
+        ],
+        [
+          "C型肝炎",
+          "主に血液"
+        ]
+      ],
+      "caption": "空気感染の疾患を選ぶ",
+      "after_segment": "09"
     }
   ]
 }

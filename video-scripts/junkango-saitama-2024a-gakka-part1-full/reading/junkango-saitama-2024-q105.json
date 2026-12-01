@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。治療で局所麻酔を使った場合は、感覚が戻るまで飲食を避けるよう説明する。",
+      "say": "正解は4番。歯の治療で麻酔を使った後は、唇や頬の感覚が戻るまで飲食を避けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "感覚が鈍いまま飲食をすると唇や頬をかんだり、熱さに気づかずやけどしたりしやすいです。",
+      "say": "4番です。感覚がないと頬をかんでも気づきにくく、熱い物でやけどすることもあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。う蝕の2度は病変が象牙質に達した状態で、エナメル質に限局するのは1度です。",
+      "say": "1番の2度はエナメル質に限らず、内側の象牙質まで進んだむし歯です。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。プラーク内の細菌は酸を作るが、う蝕の発生には糖の摂取頻度、唾液や歯の状態なども関与します。",
+      "say": "2番のプラークはむし歯に深く関わりますが、歯の表面の菌が糖から酸を作り、その酸で歯が溶ける過程で起こります。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。含嗽だけでは歯面に付いたプラークを十分に除去できないため、歯磨きなどを組み合わせる。",
+      "say": "3番のうがいの方が歯みがきより効果的という説明は違います。歯の表面の汚れは歯ブラシで落とします。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "感覚が鈍いまま飲食をすると唇や頬をかんだり、熱さに気づかずやけどしたりしやすいです。",
+      "say": "麻酔が残る間は、かみ傷とやけどを防ぐため、口の感覚が戻ってから飲食します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,25 +192,25 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "う蝕の2 度はエナメル質に限局したものである。",
-      "error_span": "う蝕の2 度はエナメル質に限局したものである。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "原因はプラークである。",
-      "error_span": "原因はプラークである。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "予防には、ブラッシングより含嗽の方が効果的であると説明する。",
-      "error_span": "予防には、ブラッシングより含嗽の方が効果的であると説明する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     },
     {
       "choice_label": "4",
@@ -218,7 +218,25 @@
       "judgement_span": "治療で局所麻酔を使った場合は、感覚が戻るまで飲食を避けるよう説明する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "歯科の局所麻酔後に注意すること",
+      "rows": [
+        [
+          "麻酔が残る間",
+          "頬や唇をかんだり、熱さに気づかなかったりする"
+        ],
+        [
+          "食べる時期",
+          "感覚が戻ってから、指示に沿って"
+        ]
+      ],
+      "caption": "感覚が戻ったかを確認",
+      "after_segment": "09"
     }
   ]
 }

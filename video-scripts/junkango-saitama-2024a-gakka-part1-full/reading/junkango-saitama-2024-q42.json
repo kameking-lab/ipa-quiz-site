@@ -118,7 +118,7 @@
       "id": "08",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。マンシェットのゴム嚢の中央が、上腕動脈の上にくるように巻くです。",
+      "say": "正解は1番。腕帯の中でふくらむ部分の中央を、上腕の動脈の上に合わせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ゴム嚢の中央を上腕動脈に合わせて巻くと、圧迫が動脈に適切に伝わる。",
+      "say": "1番のゴム嚢と上腕動脈の位置合わせです。ふくらむ部分から動脈へ圧が伝わるように巻きます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -141,7 +141,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。適切な幅と長さのカフを上腕周囲に合わせて選び、上腕の3分の1という基準で巻かない。",
+      "say": "2番の上腕の3分の1を覆うという決め方ではなく、腕の太さに合った幅や長さのものを使います。",
       "transform_codes": [
         "label",
         "format",
@@ -154,7 +154,7 @@
       "id": "11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。上腕を心臓と同じ高さに保つと、位置による血圧値のずれを減らせる。",
+      "say": "3番の腕を心臓より高くすると血圧が低めに出やすくなります。心臓と同じ高さにします。",
       "transform_codes": [
         "label",
         "format",
@@ -167,7 +167,7 @@
       "id": "12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。聴診法では一般に毎秒2から3ミリメートル水銀柱程度を目安に減圧し、音の変化を聞き取る。",
+      "say": "4番の1拍で4ミリメートル水銀柱は速すぎます。減圧をゆっくり行い、音が変わる位置を捉えます。",
       "transform_codes": [
         "label",
         "format",
@@ -180,7 +180,7 @@
       "id": "13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "ゴム嚢の中央を上腕動脈に合わせて巻くと、圧迫が動脈に適切に伝わる。",
+      "say": "腕の太さに合う腕帯を動脈の上に巻き、心臓と同じ高さで測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,31 +194,31 @@
       "judgement_span": "マンシェットのゴム嚢の中央が、上腕動脈の上にくるように巻く。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "09"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "マンシェットは上腕の1/3 を覆う。",
-      "error_span": "マンシェットは上腕の1/3 を覆う。",
+      "error_span": null,
       "reason_mode": "brief",
-      "covered_by": null
+      "covered_by": "10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "上腕は心臓よりも高くする。",
-      "error_span": "上腕は心臓よりも高くする。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1 拍動につき4 mmHg 程度の速さで減圧する。",
-      "error_span": "1 拍動につき4 mmHg 程度の速さで減圧する。",
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "12"
     }
   ],
   "symbols": [
@@ -236,6 +236,29 @@
       "literal": "~",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "上腕で血圧を測る",
+      "rows": [
+        [
+          "腕帯",
+          "腕の太さに合う大きさ"
+        ],
+        [
+          "巻く位置",
+          "ゴム嚢の中央を上腕動脈に合わせる"
+        ],
+        [
+          "測定時",
+          "腕を心臓と同じ高さに保つ"
+        ]
+      ],
+      "caption": "カフの位置と腕の高さを確認",
+      "progressive": true,
+      "after_segment": "09"
     }
   ]
 }
