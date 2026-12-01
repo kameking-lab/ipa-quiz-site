@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from "vitest";
-import { render, fireEvent, createEvent, cleanup } from "@testing-library/react";
+import { render, fireEvent, createEvent, cleanup, screen } from "@testing-library/react";
 
 // QuizPlayer uses next/navigation's useRouter; stub it so it renders in jsdom.
 vi.mock("next/navigation", () => ({
@@ -82,5 +82,44 @@ describe("QuizPlayer — swipe suppresses the synthetic click", () => {
 
     expect(onNext).not.toHaveBeenCalled();
     expect(preventDefault).not.toHaveBeenCalled();
+  });
+
+  it("moves both directions before answering and never swipes past the last question", () => {
+    const previous = vi.fn();
+    const props = { question, mode: "year", total: 3, onNext, onPrevious: previous };
+    const view = render(<QuizPlayer {...props} index={1} />);
+    const main = view.container.querySelector("main")!;
+    fireEvent.touchStart(main, { touches: [{ clientX: 240, clientY: 100 }] });
+    fireEvent.touchEnd(main, { touches: [], changedTouches: [{ clientX: 60, clientY: 108 }] });
+    expect(onNext).toHaveBeenCalledTimes(1);
+    fireEvent.touchStart(main, { touches: [{ clientX: 60, clientY: 100 }] });
+    fireEvent.touchEnd(main, { touches: [], changedTouches: [{ clientX: 240, clientY: 108 }] });
+    expect(previous).toHaveBeenCalledTimes(1);
+    view.rerender(<QuizPlayer {...props} index={2} />);
+    fireEvent.touchStart(main, { touches: [{ clientX: 240, clientY: 100 }] });
+    fireEvent.touchEnd(main, { touches: [], changedTouches: [{ clientX: 60, clientY: 108 }] });
+    expect(onNext).toHaveBeenCalledTimes(1);
+  });
+
+  it("ignores gestures from a choice and cancels after vertical scrolling", () => {
+    const view = render(<QuizPlayer question={question} mode="year" index={0} total={3} onNext={onNext} onPrevious={vi.fn()} />);
+    const radio = screen.getAllByRole("radio")[0];
+    fireEvent.touchStart(radio, { touches: [{ clientX: 240, clientY: 100 }] });
+    fireEvent.touchEnd(radio, { touches: [], changedTouches: [{ clientX: 60, clientY: 108 }] });
+    const main = view.container.querySelector("main")!;
+    fireEvent.touchStart(main, { touches: [{ clientX: 240, clientY: 100 }] });
+    fireEvent.touchMove(main, { touches: [{ clientX: 200, clientY: 160 }] });
+    fireEvent.touchEnd(main, { touches: [], changedTouches: [{ clientX: 60, clientY: 108 }] });
+    expect(onNext).not.toHaveBeenCalled();
+  });
+
+  it("suppresses the follow-up click even with passive touch listeners", () => {
+    render(<QuizPlayer question={question} mode="year" index={0} total={3} onNext={onNext} onPrevious={vi.fn()} />);
+    const main = screen.getByRole("main", { name: "問題と解説" });
+    fireEvent.touchStart(main, { touches: [{ clientX: 240, clientY: 100 }] });
+    fireEvent.touchEnd(main, { touches: [], changedTouches: [{ clientX: 60, clientY: 108 }] });
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    expect(createHistoryStore().getAllEntries()).toHaveLength(0);
+    expect(onNext).toHaveBeenCalledTimes(1);
   });
 });

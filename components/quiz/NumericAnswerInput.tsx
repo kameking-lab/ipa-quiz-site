@@ -5,14 +5,15 @@ import { Button } from "@/components/ui/button";
 import type { Question } from "@/lib/questions/types";
 import { normalizeNumericAnswer } from "@/lib/questions/numeric";
 
-export function NumericAnswerInput({ unit, specification, disabled, onAnswer }: {
+export function NumericAnswerInput({ unit, specification, disabled, onAnswer, initialValue = "" }: {
   unit: string;
   specification?: Question["numericAnswer"];
   disabled: boolean;
+  initialValue?: string;
   onAnswer: (normalized: string) => void;
 }) {
   const id = React.useId();
-  const [value, setValue] = React.useState("");
+  const [value, setValue] = React.useState(initialValue);
   const [invalid, setInvalid] = React.useState(false);
   const submit = () => {
     if (disabled) return;

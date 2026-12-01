@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, renderHook, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { useState } from "react";
 import type { Question } from "@/lib/questions/types";
@@ -29,6 +29,42 @@ beforeEach(() => {
 });
 afterEach(() => { cleanup(); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 describe("existing quiz instrumentation", () => {
+  it("retains the attempt across navigation and excludes time on another question", () => {
+    const hook = renderHook(({ id }) => useQuestionActivity({ ...question, id }, false, true), { initialProps: { id: question.id } });
+    now = 3000;
+    hook.rerender({ id: "another-question" });
+    now = 100000;
+    hook.rerender({ id: question.id });
+    now += 2000;
+    act(() => hook.result.current.recordAnswer(true));
+    expect(getLearningActions()).toMatchObject([{ questionId: question.id, activeMs: 5000 }]);
+    hook.rerender({ id: "another-question" });
+    hook.rerender({ id: question.id });
+    act(() => hook.result.current.recordAnswer(true));
+    expect(getLearningActions()).toHaveLength(1);
+  });
+  it("resumes explanation reading on return and records it only once", () => {
+    function Returning({ id, revealed }: { id: string; revealed: boolean }) {
+      const { recordAnswer, recordExplanation, endRef } = useQuestionActivity({ ...question, id }, revealed, true);
+      return <><button onClick={() => recordAnswer(true)}>answer</button><span ref={endRef} /><button onClick={recordExplanation}>leave</button></>;
+    }
+    const view = render(<Returning id={question.id} revealed={false} />);
+    now = 6000; fireEvent.click(screen.getByText("answer"));
+    view.rerender(<Returning id={question.id} revealed />);
+    now += 2000;
+    view.rerender(<Returning id="another-question" revealed={false} />);
+    now += 100000;
+    view.rerender(<Returning id={question.id} revealed />);
+    act(() => observerCallback([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver));
+    fireEvent.click(screen.getByText("leave"));
+    expect(getLearningActions().filter(a => a.kind === "explanation-read")).toHaveLength(0);
+    now += 3000; fireEvent.click(screen.getByText("leave"));
+    view.rerender(<Returning id="another-question" revealed={false} />);
+    view.rerender(<Returning id={question.id} revealed />);
+    act(() => observerCallback([{ isIntersecting: true } as IntersectionObserverEntry], {} as IntersectionObserver));
+    now += 6000; fireEvent.click(screen.getByText("leave"));
+    expect(getLearningActions().filter(a => a.kind === "explanation-read")).toHaveLength(1);
+  });
   it("does not award idle minutes and records an answer exactly once", () => {
     render(<Harness />); now = 3_600_000;
     expect(getLearningActions()).toEqual([]);

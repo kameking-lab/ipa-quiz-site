@@ -19,6 +19,21 @@ beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); vi.setSystemTime(ne
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 
 describe("mock submission → progress, review and score history", () => {
+  it("moves back and forward with answers intact, and grades only on submission", () => {
+    vi.stubGlobal("confirm", () => true);
+    render(<MockExamRunner questions={questions} config={getMockConfig("ap")} onFinish={vi.fn()} />);
+    expect(screen.getByRole("button", { name: "前の問題" })).toBeDisabled();
+    fireEvent.click(screen.getByRole("button", { name: "ア 名前解決" }));
+    fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
+    fireEvent.click(screen.getByRole("button", { name: "前の問題" }));
+    expect(screen.getByRole("button", { name: "ア 名前解決" })).toHaveAttribute("aria-pressed", "true");
+    expect(createHistoryStore().getAllEntries()).toHaveLength(0);
+    expect(getMockExamHistory()).toHaveLength(0);
+    fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
+    fireEvent.click(screen.getByRole("button", { name: "提出する" }));
+    expect(getMockExamHistory()[0]).toMatchObject({ answered: 1, correct: 1, totalQuestions: 2 });
+    expect(createHistoryStore().getAllEntries()).toHaveLength(2);
+  });
   it("submits on the original deadline even while answers keep changing", async () => {
     render(<MockExamRunner questions={questions} config={{ ...getMockConfig("ap"), minutes: 2 / 60 }} onFinish={vi.fn()} />);
     for (let i = 0; i < 4; i++) {
@@ -59,7 +74,7 @@ describe("mock submission → progress, review and score history", () => {
     localStorage.setItem(LS_KEYS.settings, JSON.stringify({ recordHistory: false }));
     vi.stubGlobal("confirm", () => true);
     render(<MockExamRunner questions={questions} config={getMockConfig("ap")} onFinish={vi.fn()} />);
-    fireEvent.click(screen.getByRole("button", { name: "次へ" }));
+    fireEvent.click(screen.getByRole("button", { name: "次の問題" }));
     fireEvent.click(screen.getByRole("button", { name: "提出する" }));
     expect(getMockExamHistory()).toHaveLength(1);
     expect(localStorage.getItem(LS_KEYS.history)).toBe(before);
