@@ -114,7 +114,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は、選択肢のハ。50ヘルツです。",
+      "say": "正解はハ。50ヘルツです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -126,7 +126,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "同じモータで、周波数と回転数が比例するとして計算します。毎分1000回転は毎分400回転の2.5倍です。もとの20ヘルツに2.5をかけて50ヘルツです。",
+      "say": "ハの50ヘルツを求めます。元の設定は20ヘルツで毎分400回転です。目標は毎分1000回転なので、1000を400で割って2.5倍です。同じモータで比例するとして、20ヘルツに2.5をかけると50ヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "回転数と周波数が比例する条件では、両方に同じ倍率を使います。",
+      "say": "回転数を何倍にするか求め、その倍率を周波数にかけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,6 +218,35 @@
       "literal": "ニ",
       "meaning": "選択肢の記号",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "目標の回転数に必要な周波数",
+      "rows": [
+        [
+          "回転数の倍率",
+          "1,000 ÷ 400 → 2.5"
+        ],
+        [
+          "周波数",
+          "20 × 2.5 → 50 Hz"
+        ]
+      ],
+      "caption": "同じモータで周波数と回転数が比例",
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "元の設定",
+          "20 Hz・400 rpm"
+        ],
+        [
+          "目標",
+          "1,000 rpm"
+        ]
+      ]
     }
   ]
 }

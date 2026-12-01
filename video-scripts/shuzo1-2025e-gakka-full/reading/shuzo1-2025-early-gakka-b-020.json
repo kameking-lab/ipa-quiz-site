@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は、選択肢のニ。桃色に染まるという記述です。",
+      "say": "正解はニ。桃色です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -120,7 +120,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "この検定では、ティーティーシー染色で野生酵母が染まった場合、桃色を選びます。染まらなかった場合は設問の比較から除かれています。",
+      "say": "ニの桃色は、ティーティーシー染色で野生酵母が染まった場合に選ぶ色です。設問では染まらない場合を除いています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。赤く染まる型は、代表的なせいしゅ用の培養酵母と対応します。",
+      "say": "イの赤色は、代表的な清酒用の培養酵母に見られる発色です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "染色結果を読むときは、色だけでなく、染まらない場合を除くという条件も確認します。",
+      "say": "色の判定では、染まらない場合を除く条件を先に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,6 +206,27 @@
       "literal": "ニ",
       "meaning": "選択肢の記号",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "TTC染色の色",
+      "rows": [
+        [
+          "桃色",
+          "設問の野生酵母"
+        ],
+        [
+          "赤色",
+          "代表的な清酒用の培養酵母"
+        ]
+      ],
+      "caption": "染まらない場合は選択から除く"
     }
   ]
 }

@@ -83,7 +83,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。純米酒の麹米の割合は15パーセント以上で、精米歩合の数値上限はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -94,7 +94,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "純米酒の表示基準では、麹米を白米全体の重量の15パーセント以上使用します。純米酒そのものには精米歩合の数値による上限がありません。",
+      "say": "麹米を総米の15パーセント以上とし、精米歩合は任意という文でした。精米歩合は、米を削った後に残る重さの割合です。純米酒そのものにはその上限がなく、麹米に下限があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -104,7 +104,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "麹米の使用割合と、米をどれだけ磨いたかを示す精米歩合は別の指標です。",
+      "say": "15パーセントの条件は、精米歩合ではなく麹米の割合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -115,7 +115,7 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "純米酒を製造するには、総米の重量に対する麹米の重量の割合を15%以上とすれば、白米の精米歩合は任意でよい",
+      "judgement_span": "麹米の重量の割合を15%以上",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason",
@@ -124,7 +124,7 @@
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "純米酒を製造するには、総米の重量に対する麹米の重量の割合を15%以上とすれば、白米の精米歩合は任意でよい",
+      "judgement_span": "麹米の重量の割合を15%以上",
       "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason",
@@ -152,6 +152,24 @@
       "literal": "×",
       "meaning": "記述が誤りだという選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "純米酒の2つの割合",
+      "rows": [
+        [
+          "麹米の重量割合",
+          "15%以上"
+        ],
+        [
+          "精米歩合",
+          "数値による上限なし"
+        ]
+      ],
+      "caption": "規定される割合を確認"
     }
   ]
 }

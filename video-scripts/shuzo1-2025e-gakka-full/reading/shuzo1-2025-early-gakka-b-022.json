@@ -115,7 +115,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は、選択肢のイ。4キロワットです。",
+      "say": "正解はイ。4キロワットです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -127,7 +127,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "電流の20アンペアを二乗すると400です。これに抵抗の10オームをかけると4000ワットです。1000で割って4キロワットになります。",
+      "say": "イの4キロワットを求めます。電流は20アンペア、抵抗は10オームです。電流を2乗すると400です。抵抗の10をかけると4000ワットです。1000で割れば4キロワットです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。4000はワットでの数値です。キロワットで答えるには単位を換算します。",
+      "say": "ニの4000は、ワットでの数値をそのままキロワットとしたものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "式で求めたワットをキロワットに直すには、1000で割ります。",
+      "say": "電力を計算したら、選択肢の単位に合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -229,6 +229,46 @@
       "literal": "ニ",
       "meaning": "選択肢の記号",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2"
+      ],
+      "kind": "calc",
+      "title": "モータの電力と単位",
+      "rows": [
+        [
+          "電流を2乗",
+          "20 × 20 → 400"
+        ],
+        [
+          "抵抗をかける",
+          "400 × 10 → 4,000 W"
+        ],
+        [
+          "単位を換算",
+          "4,000 ÷ 1,000 → 4 kW"
+        ]
+      ],
+      "caption": "4,000はワットでの数値",
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "電流",
+          "20 A"
+        ],
+        [
+          "抵抗",
+          "10 Ω"
+        ],
+        [
+          "換算",
+          "1 kWは1,000 W"
+        ]
+      ]
     }
   ]
 }

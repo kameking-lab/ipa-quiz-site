@@ -81,7 +81,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。酒造年度は7月1日から翌年6月30日です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -92,7 +92,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "国税庁の通達でいう酒造年度は、毎年7月1日から翌年6月30日までです。",
+      "say": "10月に始まり翌年9月まで、という文でした。酒造年度は、酒造りに関する数量をまとめる期間です。国税庁の通達では、始まりを7月1日としています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -102,7 +102,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "酒造年度は暦年とも、4月から始まる会計年度とも区切りが異なります。",
+      "say": "暦年や会計年度と混同せず、この期間の始まりを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -113,8 +113,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "10月から翌年の9月まで",
-      "error_span": "10月から翌年の9月まで",
+      "judgement_span": "10月から翌年の9月",
+      "error_span": "10月から翌年の9月",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason",
       "judgement_source_ref": "prompt"
@@ -122,8 +122,8 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "10月から翌年の9月まで",
-      "error_span": "10月から翌年の9月まで",
+      "judgement_span": "10月から翌年の9月",
+      "error_span": "10月から翌年の9月",
       "reason_mode": "detailed",
       "covered_by": "reason",
       "judgement_source_ref": "prompt"
@@ -145,6 +145,24 @@
       "literal": "×",
       "meaning": "記述が誤りだという選択肢",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "imeline",
+      "title": "酒造年度の期間",
+      "rows": [
+        [
+          "初日",
+          "7月1日"
+        ],
+        [
+          "最終日",
+          "翌年6月30日"
+        ]
+      ],
+      "caption": "10月開始ではない"
     }
   ]
 }
