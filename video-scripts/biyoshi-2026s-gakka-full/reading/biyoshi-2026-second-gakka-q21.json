@@ -1,0 +1,227 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=11",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=11"
+  },
+  "original": {
+    "prompt": "【衛生管理技術】次の文章の　　内に入る語句の組合せのうち、正しいものはどれか。\n「消毒には、[A]な方法と[B]な方法がある。[A]消毒法は熱や[C]などの作用により、[B]消毒法は[D]の作用により、病原微生物の成分を変化させる。」",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A 理学的 ― B 化学的 ― C 薬品 ― D 紫外線"
+      },
+      {
+        "label_official": "2",
+        "text": "A 理学的 ― B 化学的 ― C 紫外線 ― D 薬品"
+      },
+      {
+        "label_official": "3",
+        "text": "A 化学的 ― B 理学的 ― C 薬品 ― D 紫外線"
+      },
+      {
+        "label_official": "4",
+        "text": "A 化学的 ― B 理学的 ― C 紫外線 ― D 薬品"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "消毒の分類と作用について、空欄に入る語句の正しい組合せを一つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。消毒法の分類。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の文章の空欄に入る語句の組合せのうち、正しいものはどれか。「消毒には、空欄エーな方法と空欄ビーな方法がある。空欄エー消毒法は熱や空欄シーなどの作用により、空欄ビー消毒法は空欄ディーの作用により、病原微生物の成分を変化させる。」",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、空欄エーは、理学的。空欄ビーは、化学的。空欄シーは、薬品。空欄ディーは、紫外線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、空欄エーは、理学的。空欄ビーは、化学的。空欄シーは、紫外線。空欄ディーは、薬品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、空欄エーは、化学的。空欄ビーは、理学的。空欄シーは、薬品。空欄ディーは、紫外線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、空欄エーは、化学的。空欄ビーは、理学的。空欄シーは、紫外線。空欄ディーは、薬品。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消毒の分類と作用について、空欄に入る語句の正しい組合せを一つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番「空欄エーは、理学的。空欄ビーは、化学的。空欄シーは、紫外線。空欄ディーは、薬品」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エー理学的、ビー化学的、シー紫外線、ディー薬品で、すべて正しい組合せです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、理学的、化学的の順は合っていますが、シーに薬品、ディーに紫外線を入れており逆です。薬品は化学的消毒法、紫外線は理学的消毒法の作用なので誤りです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エーが化学的、ビーが理学的となっており逆です。シー、ディーも入れ替わっているため誤りです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、シー、ディーは合っていますが、エーが化学的、ビーが理学的となっており逆です。熱や紫外線による方法は理学的消毒法なので誤りです。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "理学的消毒では物理的な作用を、化学的消毒では薬品の作用を利用します。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A 理学的 ― B 化学的 ― C 薬品 ― D 紫外線",
+      "error_span": "A 理学的 ― B 化学的 ― C 薬品 ― D 紫外線",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "A 理学的 ― B 化学的 ― C 紫外線 ― D 薬品",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "A 化学的 ― B 理学的 ― C 薬品 ― D 紫外線",
+      "error_span": "A 化学的 ― B 理学的 ― C 薬品 ― D 紫外線",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "A 化学的 ― B 理学的 ― C 紫外線 ― D 薬品",
+      "error_span": "A 化学的 ― B 理学的 ― C 紫外線 ― D 薬品",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ディー"
+    },
+    {
+      "literal": "[ ]",
+      "meaning": "語句を入れる空欄",
+      "reading": "空欄"
+    }
+  ]
+}

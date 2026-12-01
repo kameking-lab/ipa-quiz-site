@@ -1,0 +1,212 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q38",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=17",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=17"
+  },
+  "original": {
+    "prompt": "香粧品におけるクリームに関する次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クリームには、必ず油脂が配合される。"
+      },
+      {
+        "label_official": "2",
+        "text": "バニシングクリームは、O/W型クリームである。"
+      },
+      {
+        "label_official": "3",
+        "text": "クレンジングクリームには、水で洗い流せるものはない。"
+      },
+      {
+        "label_official": "4",
+        "text": "クリームには、必ず水が配合される。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "香粧品におけるクリームに関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問38。香粧品のクリーム。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "香粧品におけるクリームに関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、クリームには、必ず油脂が配合される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、バニシングクリームは、オー毎ダブリュー型クリームである。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、クレンジングクリームには、水で洗い流せるものはない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、クリームには、必ず水が配合される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "香粧品におけるクリームに関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+      "transform_codes": []
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番「バニシングクリームは、オー毎ダブリュー型クリームである」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、正しい記述です。バニシングクリームは弱油性クリームの代表で、水の中に油性成分が分散するオー毎ダブリュー型、水中油型、です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、水溶性ポリマーなどで形を保ち、油剤を配合しない無油性クリームもあります。したがって油脂が必ず配合されるとはいえません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、水やぬるま湯で洗い流すよう設計されたクレンジングクリームがあります。「水で洗い流せるものはない」という否定が誤りです。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、非乳化性の無水クリームもあり、ハードメークを落とす用途などに使われます。水は全てのクリームに必須ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "バニシングクリームは、水を外側の相とするオー毎ダブリュー型、水中油型、のクリームなので、イが正解です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "クリームには、必ず油脂が配合される。",
+      "error_span": "クリームには、必ず油脂が配合される。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "バニシングクリームは、O/W型クリームである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "クレンジングクリームには、水で洗い流せるものはない。",
+      "error_span": "クレンジングクリームには、水で洗い流せるものはない。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "クリームには、必ず水が配合される。",
+      "error_span": "クリームには、必ず水が配合される。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "O",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "オー"
+    },
+    {
+      "literal": "W",
+      "meaning": "略号・文字・単位の読み",
+      "reading": "ダブリュー"
+    },
+    {
+      "literal": "/",
+      "meaning": "比、単位の分母、または併記",
+      "reading": "毎"
+    }
+  ]
+}

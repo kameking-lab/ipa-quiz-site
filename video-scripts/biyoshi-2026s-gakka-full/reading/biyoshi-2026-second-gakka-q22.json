@@ -1,0 +1,202 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q22",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=11",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=11",
+    "law_reference_date": "2026-09-06"
+  },
+  "original": {
+    "prompt": "消毒・殺菌に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "蒸気消毒は、煮沸消毒より長い時間を要する。"
+      },
+      {
+        "label_official": "2",
+        "text": "消毒薬の反応は、乾燥した状態では進行しにくい。"
+      },
+      {
+        "label_official": "3",
+        "text": "消毒薬水溶液の温度は、低いほど効果が高い。"
+      },
+      {
+        "label_official": "4",
+        "text": "同じ時間と温度であれば、湿熱の方が乾熱より効果が高い。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "消毒、殺菌に関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。消毒と殺菌。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消毒、殺菌に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、蒸気消毒は、煮沸消毒より長い時間を要する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、消毒薬の反応は、乾燥した状態では進行しにくい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、消毒薬水溶液の温度は、低いほど効果が高い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、同じ時間と温度であれば、湿熱の方が乾熱より効果が高い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消毒、殺菌に関する次の記述のうち、誤っているものはどれか。1つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番「消毒薬水溶液の温度は、低いほど効果が高い」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、誤りで、これが正解です。一般に温度が高いほど化学反応は進みやすく、低いほど消毒効果が高まるという関係ではありません。指定された使用条件を守る必要があります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、正しい記述です。本問の美容器具の標準法では、施行規則第25条第2号ロの煮沸が沸騰後2分以上、同号ハの湿熱が80度を超えて10分以上なので、湿熱の蒸気消毒の方が長い時間を要します。高圧蒸気滅菌の所要時間一般を比較する問題ではありません。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、正しい記述です。薬剤は水分のある状態で微生物と接触し反応するため、乾燥状態では反応が進みにくくなります。指定濃度の水溶液として使用します。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、正しい記述です。湿熱では水分が熱の伝達や微生物のタンパク質変性を助けるため、同一の温度、時間で比べると乾熱より殺菌効果が高くなります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "消毒薬の化学反応は一般に温度上昇で進みやすく「低いほど効果が高い」とはなりません。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "蒸気消毒は、煮沸消毒より長い時間を要する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "消毒薬の反応は、乾燥した状態では進行しにくい。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "消毒薬水溶液の温度は、低いほど効果が高い。",
+      "error_span": "消毒薬水溶液の温度は、低いほど効果が高い。",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "同じ時間と温度であれば、湿熱の方が乾熱より効果が高い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "3番は、誤りで、これが正解です。一般に温度が高いほど化学反応は進みやすく、低いほど消毒効果が高まるという関係ではありません。指定された使用条件を守る必要があります。",
+      "source": "https://laws.e-gov.go.jp/api/2/law_data/410M50000100007?asof=2026-09-06"
+    }
+  ]
+}

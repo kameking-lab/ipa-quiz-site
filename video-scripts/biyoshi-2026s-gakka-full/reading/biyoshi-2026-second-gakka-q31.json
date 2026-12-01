@@ -1,0 +1,195 @@
+{
+  "question_id": "biyoshi-2026-second-gakka-q31",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=15",
+    "answer_url": "https://www.rbc.or.jp/wp-content/uploads/2026/09/54bhikki.pdf#page=15"
+  },
+  "original": {
+    "prompt": "【皮膚科学】色素細胞に関する次の記述のうち、正しいものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "表皮の基底層の細胞を守るために、角質層に最も多く分布する。"
+      },
+      {
+        "label_official": "2",
+        "text": "ケラチンを基底細胞に与え、核帽を形成する。"
+      },
+      {
+        "label_official": "3",
+        "text": "色素細胞の数の多少により、皮膚の色の濃淡が決まる。"
+      },
+      {
+        "label_official": "4",
+        "text": "紫外線の刺激を受けると酵素が活性化し、色素が産生される。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "皮膚科学、色素細胞に関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。皮膚の色素細胞。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "色素細胞に関する次の記述のうち、正しいものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、表皮の基底層の細胞を守るために、角質層に最も多く分布する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、ケラチンを基底細胞に与え、核帽を形成する。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、色素細胞の数の多少により、皮膚の色の濃淡が決まる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、紫外線の刺激を受けると酵素が活性化し、色素が産生される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "皮膚科学、色素細胞に関する次の記述のうち、正しいものはどれか。1つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ]
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番「紫外線の刺激を受けると酵素が活性化し、色素が産生される」という選択肢です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、紫外線の刺激で酵素、チロシナーゼ、が活性化し、メラニンが産生されます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、色素細胞は基底層に存在する細胞で、角質層に最も多く分布するわけではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、基底細胞に色素、メラニン、を与え、核帽を形成するのが色素細胞の働きです。ケラチンを与えるという記述は逆で、合致しません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、皮膚の色の濃淡は、色素細胞の数ではなく、産生されるメラニンの量や質などで決まります。人種が違っても色素細胞の数は大きく変わりません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "色素細胞、メラノサイト、は表皮の基底層に存在します。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "表皮の基底層の細胞を守るために、角質層に最も多く分布する。",
+      "error_span": "表皮の基底層の細胞を守るために、角質層に最も多く分布する。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ケラチンを基底細胞に与え、核帽を形成する。",
+      "error_span": "ケラチンを基底細胞に与え、核帽を形成する。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "色素細胞の数の多少により、皮膚の色の濃淡が決まる。",
+      "error_span": "色素細胞の数の多少により、皮膚の色の濃淡が決まる。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "紫外線の刺激を受けると酵素が活性化し、色素が産生される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ]
+}
