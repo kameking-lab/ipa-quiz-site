@@ -1,0 +1,751 @@
+{
+  "question_id": "sogo-ryoko-2026-kaigai-q7",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "以下の要件（1.〜3.）に基づき、往路・復路とも Semi‑Flex S 運賃を適用した場合、往路の運賃算出のための計算式は、次のうちどれか。",
+    "conditions": [
+      "掲載の運航便、運賃・規則は2026年5月15日現在。ジェーエルのエコノミークラス、大人1名。往路と復路にはセミフレックス・エスかセミフレックス・エヌを適用します。必要な途中降機料金エスとサーチャージ・キューを計算式に含めます。航空券の予約完了日、発券日、購入日は2026年5月20日、水曜日。発券と販売は日本です。運賃は本来エヌユーシー額で計算しますが、この設問では円で計算します。",
+      "1．旅程： 発・着\nTOKYO(TYO)−SAN FRANCISCO(SFO) JL002 10JUL(金) 16：20 10：05\nSAN FRANCISCO(SFO)−SEATTLE(SEA) AS630 12JUL(日) 12：27 14：35\nSEATTLE(SEA)−HONOLULU(HNL) AS626 14JUL(火) 10：55 14：04\nHONOLULU(HNL)−TOKYO(TYO) JL071 18JUL(土) 16：35 19：45+1\n\n2．運賃計算上の折り返し地点：SEA\n\n3．各区間の TPM と MPM：\n\n・各区間 TPM TYO−5130(PA)−SFO−679−SEA−2678−HNL−3831(PA)−TYO\n\n・MPM TYO−SEA 5730(PA) ※資料3.（5）参照\n\n（参考）各区間のTPMの合計：TYO−SFO−SEA 5809、SEA−HNL−TYO 6509"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "223,000 円×1/2＋7,500 円"
+      },
+      {
+        "label_official": "b",
+        "text": "223,000 円×1/2＋7,500 円＋60,000 円"
+      },
+      {
+        "label_official": "c",
+        "text": "223,000 円×1/2×1.05＋7,500 円"
+      },
+      {
+        "label_official": "d",
+        "text": "223,000 円×1/2×1.05＋7,500 円＋60,000 円"
+      }
+    ],
+    "answer_official_label": "b"
+  },
+  "ask": {
+    "text": "往路・復路ともセミフレックス・エスの場合の、往路の運賃計算式を一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問7。北米航空運賃の往路計算。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "掲載の運航便、運賃・規則は2026年5月15日現在。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ジェーエルのエコノミークラス、大人1名。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "往路と復路にはセミフレックス・エスかセミフレックス・エヌを適用します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "必要な途中降機料金エスとサーチャージ・キューを計算式に含めます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-5",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "航空券の予約完了日、発券日、購入日は2026年5月20日、水曜日。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-6",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "発券と販売は日本です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-7",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "運賃は本来エヌユーシー額で計算しますが、この設問では円で計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-1",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "要件1は旅程です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "東京、ティーワイオー発、サンフランシスコ、エスエフオー着のジェーエル・ゼロゼロ2便。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-3",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "7月10日、金曜日、16時20分発、10時05分着。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "サンフランシスコ、エスエフオー発、シアトル、エスイーエー着のエーエス630便。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "7月12日、日曜日、12時27分発、14時35分着。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-6",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "シアトル、エスイーエー発、ホノルル、エイチエヌエル着のエーエス626便。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-7",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "7月14日、火曜日、10時55分発、14時04分着。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-8",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ホノルル、エイチエヌエル発、東京、ティーワイオー着のジェーエル・ゼロ71便。",
+      "transform_codes": [
+        "label",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-9",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "7月18日、土曜日、16時35分発、翌日19時45分着。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-10",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "要件2。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-11",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "運賃計算上の折り返し地点は、エスイーエー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-12",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "各区間のティーピーエムは、東京からサンフランシスコが太平洋経由5130マイル、サンフランシスコからシアトルが679マイル、シアトルからホノルルが2678マイル、ホノルルから東京が太平洋経由3831マイル。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-13",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "東京とシアトルのエムピーエムは太平洋経由5730マイルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-14",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ティーピーエムの往路合計は東京からサンフランシスコ経由で5809マイル、復路合計はシアトルからホノルル経由で6509マイル。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-15",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "資料3の5項、特定経路を参照します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "先ほど読んだ要件に基づき、往路・復路ともセミフレックスエス運賃を適用した場合、往路の運賃算出のための計算式は、次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "往路は最初の国際線の出発日、復路は最後の国際線の出発日を運賃の期間に使います。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-2",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "曜日による割当てには、往路の最初と復路の最後の太平洋区間の出発日を使い、それぞれ往復運賃の半額を適用します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-3",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "往路の週末額は土曜から月曜、平日額は火曜から金曜。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-4",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "復路の週末額は金曜と土曜、平日額は日曜から木曜です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-5",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "米国とカナダ内では往路、復路それぞれ1回まで途中降機、2回まで乗り換えが可能です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-6",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "途中降機は原則無料ですが、各方向の日本発着太平洋区間の出発日が2026年6月5日から7月19日の場合は1回60000円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-7",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "ハワイ経由は途中降機の有無にかかわらず片道30000円。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-8",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "特定便サーチャージは東京からサンフランシスコのジェーエルゼロゼロ2便で、エスとエヌとも片道7500円です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-9",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "日本発着国際線はジェーエル便のみ、米国内はジェーエル、エーエー、エーエス、ダブリューエス、ビー6、ピーディー便に限ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-10",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "距離計算は適用し、エイチアイピーの確認は適用しません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-11",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "運賃計算上の折り返し地点は乗り換え、途中降機の回数に含めません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-12",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "区間内の中間地点で24時間を超えて滞在すると途中降機、24時間以内なら乗り継ぎです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "適用期間はエス、エヌとも往路5月5日から7月16日、復路5月10日から8月8日です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "運賃は週末額、平日額の順です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-3",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "シアトルとロサンゼルスのエスは243000円、223000円、エヌは227000円、207000円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-4",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "サンフランシスコのエスは242200円、222200円、エヌは220200円、200200円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-3",
+      "role": "condition",
+      "source_ref": "figure-3",
+      "say": "区間距離マイルのティーピーエムの合計が最大許容マイルのエムピーエム以内なら直行運賃を使います。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-3-2",
+      "role": "condition",
+      "source_ref": "figure-3",
+      "say": "超えるときは合計を最大許容マイルで割り、1.00を超え1.05以下は5パーセント、1.05を超え1.10以下は10パーセント、1.10を超え1.15以下は15パーセント、1.15を超え1.20以下は20パーセント、1.20を超え1.25以下は25パーセントの割増し。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-3-3",
+      "role": "condition",
+      "source_ref": "figure-3",
+      "say": "1.25を超える場合は最も安い結合運賃を使います。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-3-4",
+      "role": "condition",
+      "source_ref": "figure-3",
+      "say": "特定経路では距離計算を行わず直行運賃を使います。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-3-5",
+      "role": "condition",
+      "source_ref": "figure-3",
+      "say": "日本とシアトルの間では、ロサンゼルスまたはサンフランシスコ経由が特定経路です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。223000円の半額たす7500円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。223000円の半額たす7500円たす60000円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。223000円の半額かける1.05たす7500円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。223000円の半額かける1.05たす7500円たす60000円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "往路・復路ともセミフレックス・エスの場合の、往路の運賃計算式を一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-b",
+      "role": "reveal",
+      "source_ref": "choices[b]",
+      "say": "正解はビー。223000円の半額たす7500円たす60000円です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "東京からサンフランシスコを経由してシアトルへ行く往路は特定経路です。距離割増しはせず、金曜発なので223000円の半分です。ジェーエル・ゼロゼロ2便の7500円と、サンフランシスコでの24時間を超える途中降機の60000円を加えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。エスエフオー到着からエスイーエーへの出発までは24時間を超え、7月10日の太平洋区間は有料期間内なので、60000円の途中降機料金が必要です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。日本からエスエフオーからエスイーエーは特定経路のため5パーセントの距離割増しは不要です。エスエフオーの途中降機60000円は加えます。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。途中降機と指定便の加算は正しいですが、エスエフオー経由の特定経路では距離割増しをしません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "特定経路が適用されても、指定便と有料の途中降機の加算は必要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "incorrect",
+      "judgement_span": "223,000 円×1/2＋7,500 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "223,000 円×1/2＋7,500 円＋60,000 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "223,000 円×1/2×1.05＋7,500 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "223,000 円×1/2×1.05＋7,500 円＋60,000 円",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TYO",
+      "meaning": "英字の読み",
+      "reading": "ティーワイオー"
+    },
+    {
+      "literal": "SFO",
+      "meaning": "英字の読み",
+      "reading": "エスエフオー"
+    },
+    {
+      "literal": "SEA",
+      "meaning": "英字の読み",
+      "reading": "エスイーエー"
+    },
+    {
+      "literal": "AS",
+      "meaning": "英字の読み",
+      "reading": "エーエス"
+    },
+    {
+      "literal": "HNL",
+      "meaning": "英字の読み",
+      "reading": "エイチエヌエル"
+    },
+    {
+      "literal": "S",
+      "meaning": "英字の読み",
+      "reading": "エス"
+    },
+    {
+      "literal": "%",
+      "meaning": "数量の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-3",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題で使う運賃表、運賃規則、途中降機料金とサーチャージ",
+      "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf#page=4"
+    },
+    {
+      "claim": "途中降機と乗り換えの区別、距離計算、特定経路",
+      "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf#page=6"
+    },
+    {
+      "claim": "北米航空運賃の往路計算の判定根拠",
+      "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
+    }
+  ]
+}

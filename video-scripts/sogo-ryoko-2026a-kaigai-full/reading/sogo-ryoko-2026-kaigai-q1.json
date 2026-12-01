@@ -1,0 +1,794 @@
+{
+  "question_id": "sogo-ryoko-2026-kaigai-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "以下の要件（1.〜4.）に基づき、次のうち、往路・復路に適用可能となる運賃算出のための計算式で、最も安価なものはどれか。",
+    "conditions": [
+      "掲載の運航便、運賃・規則は2026年5月15日現在。エヌエイチのエコノミークラスで大人1名。往路と復路にはスタンダード・ブイ、バリュー・キュー、バリュー・エルのいずれかを適用します。発券と販売は日本です。必要な途中降機料金エスとサーチャージ・キューを計算式に含め、全クラスに空席があるものとします。運賃は本来エヌユーシー額で計算しますが、この設問では円で計算します。",
+      "1．旅程： 発・着\nTOKYO(TYO)−FRANKFURT(FRA) NH223 06JUL(月) 09：40 17：25\nFRANKFURT(FRA)−TOKYO(TYO) NH204 13JUL(月) 12：10 08：10+1\n\n2．運賃計算上の折り返し地点 ：FRA\n\n3．航空券の予約完了日・発券日・購入日：2026 年 6 月 20 日（土）\n\n4．旅客の要望事項 ：予約・購入時点で、手配できる最も安価な航空券を希望する。"
+    ],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "往路 121,000 円×1/2＋5,000 円 ｜ 復路 121,000 円×1/2"
+      },
+      {
+        "label_official": "b",
+        "text": "往路 121,000 円×1/2＋5,000 円 ｜ 復路 215,000 円×1/2"
+      },
+      {
+        "label_official": "c",
+        "text": "往路 215,000 円×1/2＋5,000 円 ｜ 復路 215,000 円×1/2"
+      },
+      {
+        "label_official": "d",
+        "text": "往路 339,000 円×1/2＋5,000 円 ｜ 復路 319,000 円×1/2"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "欧州便の往路と復路に適用できる中で、最も安価な運賃計算式を一つ選べ。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問1。欧州往復航空運賃。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "掲載の運航便、運賃・規則は2026年5月15日現在。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-2",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エヌエイチのエコノミークラスで大人1名。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "往路と復路にはスタンダード・ブイ、バリュー・キュー、バリュー・エルのいずれかを適用します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-4",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "発券と販売は日本です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-5",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "必要な途中降機料金エスとサーチャージ・キューを計算式に含め、全クラスに空席があるものとします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1-6",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "運賃は本来エヌユーシー額で計算しますが、この設問では円で計算します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-1",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "要件1は旅程です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "東京、ティーワイオー発、フランクフルト、エフアールエー着のエヌエイチ223便。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-3",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "7月6日、月曜日、9時40分発、17時25分着。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-4",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "フランクフルト、エフアールエー発、東京、ティーワイオー着のエヌエイチ204便。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-5",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "7月13日、月曜日、12時10分発、翌日8時10分着。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-6",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "要件2。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-7",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "運賃計算上の折り返し地点は、エフアールエー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-8",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "要件3。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-9",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "航空券の予約完了日・発券日・購入日は、2026年6月20日、土。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-10",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "要件4。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2-11",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "旅客の要望事項は、予約・購入時点で、手配できる最も安価な航空券を希望する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "先ほど読んだ要件に基づき、次のうち、往路・復路に適用可能となる運賃算出のための計算式で、最も安価なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "往路は最初の国際線の出発日、復路は最後の国際線の出発日を使い、往復運賃の半額をそれぞれ適用します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-2",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "スタンダード・ブイとバリュー・エルの往路は土曜と日曜が週末額、月曜から金曜が平日額。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-3",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "バリュー・キューの往路は土曜から月曜が週末額、火曜から金曜が平日額です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-4",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "復路は三種類とも金曜と土曜が週末額、日曜から木曜が平日額です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-5",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "スタンダード・ブイとバリュー・エルは、旅行開始7日前までに予約します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-6",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "旅行開始の29日以前の予約は完了後7日以内、28日から7日前の予約は完了後72時間以内で、旅行開始7日前までに発券します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-7",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "バリュー・キューは旅行開始前までに予約します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-8",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "旅行開始の29日以前の予約は完了後7日以内、28日前から旅行開始前の予約は完了後72時間以内で、旅行開始前までに発券します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-9",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "どの運賃でも旅行全体の予約が確定していることが条件です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-10",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "必要旅行日数は三種類とも3日発・開始。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-11",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "スタンダード・ブイとバリュー・エルの復路は、往路の最初の国際線の出発日の次の日曜日以降に出発します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-12",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "最長は12か月発・開始です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-13",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "バリュー・キューは欧州内で往路と復路それぞれ2回まで乗り換え、1回まで途中降機できます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-14",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "スタンダード・ブイとバリュー・エルで乗り換えと途中降機が可能な都市は、フランクフルト、ミュンヘン、デュッセルドルフ、ブリュッセル、ロンドン、パリ、ジュネーブ、ウィーン、チューリッヒ、ローマ、ミラノ、ストックホルム、イスタンブールです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-15",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "それぞれの方向で乗り換えは2回、途中降機は1回までです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-16",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "途中降機は、どの運賃でも1回20000円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-17",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "日本発着の国際線はエヌエイチ便で、他社運航のコードシェアはエルエイチ、エルエックス、オーエス、ダブリューケー便に限ります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-18",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "距離計算とエイチアイピーの確認は適用しません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-19",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "スタンダード・ブイは他の運賃と結合できません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-20",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "バリュー・キューとバリュー・エルの半額は結合できます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-21",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "予約、発券、必要旅行日数、最長旅行期間、取消し、払戻しには厳しい方の規則を全旅程に適用します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-22",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "適用期間、曜日、途中降機、乗り換え、サーチャージ、経路、運賃計算、予約変更は運賃計算区間ごとに判断します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-23",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "運賃計算上の折り返し地点は乗り換え、途中降機の回数に含めません。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1-24",
+      "role": "condition",
+      "source_ref": "figure-1",
+      "say": "区間内の中間地点で24時間を超えて滞在すると途中降機、24時間以内なら乗り継ぎです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "往路と復路の往復運賃表を、週末額、平日額の順で読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "フランクフルト、ミュンヘン、ジュネーブの欄では、スタンダード・ブイは235000円、215000円。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-3",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "バリュー・キューは339000円、319000円。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-4",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "バリュー・エルは141000円、121000円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-5",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "ニースの欄は、スタンダード・ブイが240000円、220000円。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-6",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "バリュー・キューが344000円、324000円。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-7",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "バリュー・エルが146000円、126000円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-8",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "スタンダード・ブイとバリュー・エルの適用期間は往路5月3日から7月31日、復路5月10日から7月31日。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-9",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "バリュー・キューは往路、復路とも4月1日から11月30日です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-10",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "特定便の片道サーチャージは、東京発フランクフルト行きのエヌエイチ203、223便が5000円、フランクフルト発東京行きのエヌエイチ5854便が2500円、ミュンヘン発東京行きのエヌエイチ218便が5000円です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2-11",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "いずれもブイ、キュー、エルクラスに適用します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。往路は、121000円の半額たす5000円。これに復路の、121000円の半額。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。往路は、121000円の半額たす5000円。これに復路の、215000円の半額。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。往路は、215000円の半額たす5000円。これに復路の、215000円の半額。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。往路は、339000円の半額たす5000円。これに復路の、319000円の半額。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "欧州便の往路と復路に適用できる中で、最も安価な運賃計算式を一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-a",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。往路は、121000円の半額たす5000円。これに復路の、121000円の半額です。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "7月6日の月曜日発と13日の月曜日発には、バリュー・エルの平日運賃を往復とも適用できます。20日の発券は旅行開始の7日前までに済み、復路も出発後最初の日曜日を過ぎています。往路の223便には5000円のサーチャージを加えます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。往復のスタンダード・ブイは条件に合うものの、往復ともバリュー・エルを利用した方が安くなります。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。月曜発のバリュー・キュー往路は週末扱いですが、両方向とも利用できるバリュー・エルより割高です。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。121000円のバリュー・エルと215000円のスタンダード・ブイは結合できません。",
+      "transform_codes": [
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "指定便の加算を含めると、条件に合う最安の往復運賃は126000円です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "往路 121,000 円×1/2＋5,000 円 ｜ 復路 121,000 円×1/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "往路 121,000 円×1/2＋5,000 円 ｜ 復路 215,000 円×1/2",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "往路 215,000 円×1/2＋5,000 円 ｜ 復路 215,000 円×1/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "往路 339,000 円×1/2＋5,000 円 ｜ 復路 319,000 円×1/2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TYO",
+      "meaning": "英字の読み",
+      "reading": "ティーワイオー"
+    },
+    {
+      "literal": "FRA",
+      "meaning": "英字の読み",
+      "reading": "エフアールエー"
+    },
+    {
+      "literal": "NH",
+      "meaning": "英字の読み",
+      "reading": "エヌエイチ"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題で使う運賃表、運賃規則、途中降機料金とサーチャージ",
+      "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf#page=2"
+    },
+    {
+      "claim": "途中降機と乗り換えの区別、距離計算、特定経路",
+      "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf#page=6"
+    },
+    {
+      "claim": "欧州往復航空運賃の判定根拠",
+      "source": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-documents.pdf"
+    }
+  ]
+}

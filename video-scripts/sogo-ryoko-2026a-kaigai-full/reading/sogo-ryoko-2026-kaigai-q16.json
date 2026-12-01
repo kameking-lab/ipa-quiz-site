@@ -1,0 +1,167 @@
+{
+  "question_id": "sogo-ryoko-2026-kaigai-q16",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-04.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "日本人旅行者が個人的使用のため、帰国時に携帯して輸入する次の物品のうち、検疫を受けることが必要なもの又は持ち込みが禁止されているものをすべて選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "韓国で購入したプルコギ入りキンパ（韓国式海苔巻き）"
+      },
+      {
+        "label_official": "b",
+        "text": "ハンガリーで購入したアカシア蜂蜜（透明なガラス瓶に入ったもの）"
+      },
+      {
+        "label_official": "c",
+        "text": "台湾で購入したからすみ（ボラの卵巣を塩漬けし、乾燥させたもの）"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "帰国時の携帯品で、検疫を受けることが必要なもの又は持ち込みが禁止されているものをすべて選びなさい。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問16。携帯品の検疫。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本人旅行者が個人的使用のため、帰国時に携帯して輸入する次の物品のうち、検疫を受けることが必要なもの又は持ち込みが禁止されているものをすべて選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。韓国で購入したプルコギ入りキンパ、韓国式海苔巻き。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。ハンガリーで購入したアカシア蜂蜜、透明なガラス瓶に入ったもの。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。台湾で購入したからすみ、ボラの卵巣を塩漬けし、乾燥させたもの。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "帰国時の携帯品で、検疫を受けることが必要なもの又は持ち込みが禁止されているものをすべて選びなさい。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-a",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。韓国で購入したプルコギ入りキンパ、韓国式海苔巻き、です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "プルコギを含む食品は肉製品を含むため、検査証明等の条件に従った動物検疫の対象です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。蜂蜜は、この設問の旅客携帯品に関する動物検疫の肉製品等の対象に含まれません。",
+      "transform_codes": [],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。からすみは魚卵を塩漬け・乾燥した加工品で、設問の動植物検疫の対象ではありません。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "プルコギを含む食品は肉製品を含むため、検査証明等の条件に従った動物検疫の対象です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "韓国で購入したプルコギ入りキンパ（韓国式海苔巻き）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "ハンガリーで購入したアカシア蜂蜜（透明なガラス瓶に入ったもの）",
+      "error_span": "ハンガリーで購入したアカシア蜂蜜（透明なガラス瓶に入ったもの）",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "台湾で購入したからすみ（ボラの卵巣を塩漬けし、乾燥させたもの）",
+      "error_span": "台湾で購入したからすみ（ボラの卵巣を塩漬けし、乾燥させたもの）",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-c"
+      ]
+    }
+  ]
+}
