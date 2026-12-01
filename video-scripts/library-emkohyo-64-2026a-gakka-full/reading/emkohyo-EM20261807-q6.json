@@ -128,7 +128,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0点75です。",
+      "say": "正解は3番。ピーク幅は、ビーがエーの約0.75倍です。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "保持時間が同じなら、ピーク幅は理論段数の平方根に反比例します。ビーの幅をエーの幅で割った比は、5000を9000で割った値の平方根です。約0点745なので、0点75が最も近い値です。",
+      "say": "3番は0.75です。成分が検出されるまでの時間は同じで、理論段数はエーが5000、ビーが9000です。理論段数はピークが鋭いほど大きくなる値です。同じ時間で比べると、ピーク幅は理論段数の平方根に反比例します。5000を9000で割り、その平方根を取ると約0.75です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同じ保持時間で比べると、理論段数が多いカラムほどピーク幅は狭くなります。",
+      "say": "分離の鋭さを表す理論段数が大きいほど、同じ保持時間でのピーク幅は狭くなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.38",
-      "error_span": "0.38",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.56",
-      "error_span": "0.56",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "1.34",
-      "error_span": "1.34",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -189,7 +189,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "1.80",
-      "error_span": "1.80",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -250,6 +250,35 @@
     {
       "claim": "日本薬局方の理論段数N＝5.54(tR/wh)²より、保持時間が同じならピーク幅は√Nに反比例する。WB/WA＝√(5000/9000)≒0.745で肢3。",
       "source": "https://www.pmda.go.jp/files/000242610.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "理論段数からピーク幅の比へ",
+      "rows": [
+        [
+          "保持時間",
+          "AとBで同じ"
+        ],
+        [
+          "幅の比",
+          "W_B/W_A = √(N_A/N_B)"
+        ],
+        [
+          "代入",
+          "√(5,000/9,000) ≈ 0.75"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "理論段数 A 5,000、B 9,000",
+        "保持時間は同じ"
+      ]
     }
   ]
 }

@@ -121,7 +121,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。検知管は硫化水素用検知管、妨害を示す物質は二酸化窒素です。",
+      "say": "正解は5番。硫化水素用の検知管と二酸化窒素の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "硫化水素用検知管では、共存する二酸化窒素が酸化作用で硫化水素を消費するなどして変色層を短くし、指示値を低くするマイナスの妨害を示すとされる。公式正答であり、対象とマイナス妨害の組合せとして正しい。",
+      "say": "5番は、硫化水素用の検知管と二酸化窒素です。検知管は、管の中の色の変化から空気の濃度を読み取る道具です。共存するガスの影響で本来より低く表示されることを、マイナスの妨害といいます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アクリロニトリル用検知管は、酸化分解で生じるシアン化水素を検出する原理です。共存するシアン化水素も同じように変色させて指示値を高くするプラスの妨害になるので、マイナスの妨害の組合せとして誤り。",
+      "say": "1番のアクリロニトリル用とシアン化水素の組合せは、ここで問われる測定値が下がる例に当たりません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ベンゼン用検知管は、トルエンなどの芳香族炭化水素とも同じ試薬で反応して変色層を伸ばすため、トルエンは一般にプラスの妨害を与える。マイナスの妨害を示す物質との組合せとしては誤り。",
+      "say": "2番のベンゼン用とトルエンの組合せでは、他の成分が管に反応すると高めの読み取りにつながります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。塩化ビニル用検知管は、塩化ビニルを酸化分解して生じる塩化水素を検出する。共存する塩化水素はそのまま変色に加わりプラスの妨害になるので、マイナスの妨害との組合せとしては誤りです。",
+      "say": "3番の塩化ビニル用と塩化水素の組合せは、この設問のマイナスの妨害の例には当たりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -163,7 +163,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。フッ化水素用検知管は、酸性ガスによるピーエイチ指示薬の変色を利用する。硝酸のような酸性物質も同じ向きに変色させてプラスの妨害になるので、指示値を下げるマイナスの妨害の組合せではありません。",
+      "say": "4番のフッ化水素用と硝酸の組合せでは、測定対象と別の酸性の成分が発色に影響する点に注意します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硫化水素用検知管では、二酸化窒素がマイナスの妨害を示す組合せが正しいです。",
+      "say": "検知管の説明表では、どの成分が妨害するかと、測定値が高く出るか低く出るかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -183,32 +183,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "アクリロニトリル用検知管 シアン化水素",
-      "error_span": "アクリロニトリル用検知管 シアン化水素",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ベンゼン用検知管 トルエン",
-      "error_span": "ベンゼン用検知管 トルエン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "塩化ビニル用検知管 塩化水素",
-      "error_span": "塩化ビニル用検知管 塩化水素",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "フッ化水素用検知管 硝酸",
-      "error_span": "フッ化水素用検知管 硝酸",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -246,6 +246,34 @@
     {
       "claim": "硫化水素用検知管では、二酸化窒素がマイナスの妨害を示す組合せが正しい",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74087000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "検知管のマイナスの妨害",
+      "rows": [
+        [
+          "検知管の信号",
+          "試薬の色の変化"
+        ],
+        [
+          "マイナスの妨害",
+          "真の濃度より低く表示"
+        ],
+        [
+          "確認の対象",
+          "検知管と共存物質の組合せ"
+        ]
+      ]
     }
   ]
 }

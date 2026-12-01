@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは定量下限濃度、ビーは最終試料液の総量、シーは管理濃度です。",
+      "say": "正解は1番。定量下限濃度、最終試料液の総量、管理濃度の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "定量下限濃度に最終試料液の総量を掛けると、定量に必要な物質量がマイクログラムで求まります。これを、空気中の管理濃度の10分の1で割ると、必要最小吸引空気量をリットルで求められます。",
+      "say": "1番は、定量下限濃度、最終試料液の総量、管理濃度です。正しく量を測れる最低の濃度に、分析に使う液の総量を掛けると、必要な成分の質量が出ます。これを管理濃度の10分の1で割ると、その質量を集めるのに必要な空気量が求まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エー、ビーは正しいが、シーの抑制濃度は局所排気装置の性能判定に用いるフード外側の気中濃度であり、作業環境測定結果の評価基準ではありません。測定結果は管理濃度と比較して評価し、定量下限値が管理濃度の10分の1を上回らないようにするので、シーは管理濃度です。",
+      "say": "2番の定量下限と最終試料液は合っていますが、空気側は抑制濃度でなく管理濃度を基準にします。",
       "transform_codes": [
         "label",
         "format"
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビーの最終試料液量とシーの管理濃度は正しいが、エーは検出下限濃度ではなく定量下限濃度です。作業環境評価基準は定量下限に満たない測定点では定量下限の値を測定値とみなすとしており、管理濃度の10分の1を定量できる量の算定には定量下限を用います。",
+      "say": "3番の検出下限は存在を見つけられる最低濃度で、量まで求められる定量下限とは意味が違います。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。吸引流量かける捕集時間は実際に吸引した空気量、エル、そのもので、必要最小量を決める分析側の定量下限と試料液量が入っていない。単位もエル割る、ミリグラム毎立方メートル、となってエルにならず、定量下限量割る、0点1かける管理濃度、という式の形と合わない。",
+      "say": "4番の吸引流量と捕集時間を掛けると、すでに採った空気量です。この式の分子は必要な成分の質量です。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。吸引流量かける捕集液の量はリットル毎分かけるミリリットルで意味のある量にならず、シーも管理濃度ではなく局所排気装置の性能判定に用いる抑制濃度です。必要最小吸引空気量は定量下限濃度かける最終試料液量割る、0点1かける管理濃度、で求める。",
+      "say": "5番の吸引流量と捕集液の量の積は、測定に必要な成分の質量になりません。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "必要な空気量は、定量に必要な量を、評価の目標にする空気中濃度で割って求めます。",
+      "say": "測れる成分の質量を先に求め、その質量を空気の基準濃度で割って必要な体積を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,23 +218,23 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "定量下限濃度 最終試料液の総量 抑制濃度",
-      "error_span": "定量下限濃度 最終試料液の総量 抑制濃度",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "検出下限濃度 最終試料液の総量 管理濃度",
-      "error_span": "検出下限濃度 最終試料液の総量 管理濃度",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "吸引流量 捕集時間 管理濃度",
-      "error_span": "吸引流量 捕集時間 管理濃度",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -242,8 +242,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "吸引流量 捕集液の量 抑制濃度",
-      "error_span": "吸引流量 捕集液の量 抑制濃度",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -340,6 +340,42 @@
     {
       "claim": "定量下限濃度（µg/mL）×最終試料液の総量（mL）で定量下限量（µg）を求め、管理濃度の10分の1（mg/m³＝µg/L）で割ると必要最小吸引空気量Q（L）になる。肢1。",
       "source": "https://wakayamas.johas.go.jp/wp/wp-content/uploads/2022/09/sagyokanri-202006-01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "calc",
+      "title": "必要最小吸引空気量",
+      "rows": [
+        [
+          "A",
+          "定量下限濃度（µg/mL）"
+        ],
+        [
+          "B",
+          "最終試料液の総量（mL）"
+        ],
+        [
+          "C",
+          "管理濃度（mg/m³ = µg/L）"
+        ],
+        [
+          "空気量",
+          "Q = A × B ÷ (0.1 × C)"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "空気側の基準は管理濃度の0.1倍"
+      ]
     }
   ]
 }

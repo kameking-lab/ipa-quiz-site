@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。炎光光度検出器は、窒素や硫黄を含む化合物に選択性がある。",
+      "say": "正解は4番。誤りは、炎光光度検出器が窒素と硫黄を選んで検出するという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "炎光光度検出器は、元素ごとに異なる発光を利用する検出器です。代表的な検出対象は硫黄とリンで、窒素と硫黄の組合せは誤りです。",
+      "say": "4番は、炎光光度検出器の対象を窒素と硫黄としています。この検出器は、試料を炎に入れたときに元素が出す光を測ります。代表的な検出対象はリンと硫黄です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水素炎イオン化検出器、エフアイディー、では、試料成分が水素と共に高温の炎に運ばれて熱分解し、炭素が陽イオンと電子になって電流を生じる。この燃焼、イオン化で生じた電流を測るので、炎中でイオン化する物質のみが検出対象となります。",
+      "say": "1番の水素炎イオン化検出器は、炎の中に入れた試料がイオンになったときの電流を測ります。",
       "transform_codes": [
         "label",
         "format"
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。電子捕獲型検出器、イーシーディー、はハロゲン化合物などの親電子性化合物が電子を捕獲して電離電流を減少させる原理で、親電子性、電子親和力、の大きい特定の物質に選択的に極めて高い感度を示します。記述は原理と一致します。",
+      "say": "2番の電子捕獲型検出器は、電子を強く引きつける成分があると、電流が変わることを利用します。",
       "transform_codes": [
         "label",
         "format"
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。環境省の測定方法マニュアルは、エフアイディーは定量性に優れる一方、イーシーディーは一部の物質に非常に高感度だが定量範囲が狭いと説明している。イーシーディーの直線性を示す範囲がエフアイディーより狭いという記述はこれと一致します。",
+      "say": "3番の電子捕獲型で信号が濃度に比例する範囲は、水素炎イオン化検出器より狭くなります。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。質量分析計はガスクロマトグラフで分離した成分をイオン化して質量を測るため、分子量測定、元素組成、構造解析等の定性分析ができます。分子構造の情報を得られるという記述は適切で、本問の正答ではありません。",
+      "say": "5番の質量分析計では、分子からできたイオンの重さなどが、分子のつくりを調べる手がかりになります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "炎光光度検出器は、リンや硫黄の発光を利用する検出器です。",
+      "say": "検出器を見分けるには、炎から出る光か、電流か、イオンの質量かを押さえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "水素炎イオン化検出器は、水素炎中で燃焼しイオン化する物質のみを検出する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子捕獲型検出器は、電子親和力の強い物質が高感度で検出される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -205,14 +205,14 @@
       "verdict": "incorrect",
       "judgement_span": "電子捕獲型検出器の直線性を示す測定範囲は、水素炎イオン化検出器よりも狭い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "炎光光度検出器は、窒素や硫黄を含む化合物に選択性がある。",
-      "error_span": "炎光光度検出器は、窒素や硫黄を含む化合物に選択性がある。",
+      "judgement_span": "窒素や硫黄",
+      "error_span": "窒素や硫黄",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "質量分析計は、分子構造情報を収集できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -261,6 +261,38 @@
     {
       "claim": "炎光光度検出器（FPD）が選択的に検出するのは硫黄化合物やりん化合物で、窒素化合物に選択的に応答するのは熱イオン化検出器（FTD）。肢4が誤り。",
       "source": "https://www.nies.go.jp/pr/publications/news/8/8-4/8-4-11.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "ガスクロマトグラフの検出器",
+      "rows": [
+        [
+          "水素炎イオン化",
+          "イオンが生む電流"
+        ],
+        [
+          "電子捕獲型",
+          "電子を捕まえたときの電流変化"
+        ],
+        [
+          "炎光光度",
+          "硫黄・リンが出す光"
+        ],
+        [
+          "質量分析",
+          "イオンの質量と電荷の比"
+        ]
+      ]
     }
   ]
 }

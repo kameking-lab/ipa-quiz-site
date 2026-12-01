@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ピーの添字ビー、次いで、ピーの添字エー、次いで、ピーの添字シーの順です。",
+      "say": "正解は2番。分圧は、ビー、エー、シーの順に大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "入れた1グラムがすべて気化するとして、物質量と温度を使って圧力を計算します。エーは約23キロパスカルですが、飽和蒸気圧の15キロパスカルまでしか上がりません。ビーは約21キロパスカル、シーは約8点6キロパスカルで、ともに飽和蒸気圧を下回ります。大きい順はビー、エー、シーです。",
+      "say": "2番は、ビー、エー、シーの順です。どの容器も2リットルで、試料は1グラム、温度は20度です。全部が蒸発すると仮定し、1グラムをそれぞれのモル質量で割ってモル数を出します。そのモル数に気体定数と絶対温度を掛けて体積で割ると、エーは約23、ビーは約21、シーは約8.6キロパスカルです。飽和蒸気圧は順に15、59、54なので、エーだけが上限の15までにとどまります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ピーの添字エーを最大としているが、アクリロニトリルは全量気化すると約23点0キロパスカルとなり飽和蒸気圧15キロパスカルを超えるため、液が残って分圧は15キロパスカルにとどまる。酸化プロピレンの約21点0キロパスカルより小さく、ピーの添字エー、ピーの添字シー、ピーの添字ビーの順にはならない。",
+      "say": "1番のエーが最大としていますが、エーは飽和蒸気圧の15キロパスカルを超えません。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ピーの添字ビーが最大である点は正しいが、ヨウ化メチルはモル質量142と大きく1グラムでは約0点0070モルしかないため、全量気化しても約8点6キロパスカルです。ピーの添字エーの15キロパスカルより小さく、ピーの添字シー、ピーの添字エーとする並びは誤り。",
+      "say": "3番のビーが最大でも、シーの8.6キロパスカルはエーの15より小さくなります。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。飽和蒸気圧の大きさだけでなく物質量が効く。ヨウ化メチル1グラムは約0点0070モルで分圧は約8点6キロパスカルと3物質中最小であり、ピーの添字シーを最大とするこの並びは成り立たない。",
+      "say": "4番のシーが最大としていますが、シーは全部が蒸発しても約8.6キロパスカルです。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ヨウ化メチルは飽和蒸気圧54キロパスカルでも1グラムを全量気化させて約8点6キロパスカルにしかならないため最小です。一方アクリロニトリルは飽和蒸気圧15キロパスカルで頭打ちとなるがピーの添字シーより大きく、ピーの添字シー、ピーの添字ビー、ピーの添字エーにはならない。",
+      "say": "5番のシーを最大、エーを最小としていますが、計算ではビーが最大で、シーが最小です。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -219,7 +219,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全量が気化したと仮定した圧力が飽和蒸気圧を上回るときは、飽和蒸気圧を使います。",
+      "say": "全量が気体になった場合の圧力と飽和蒸気圧を比べ、容器ごとに小さい方を採用します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -229,8 +229,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ＰＡ＞ＰＣ＞ＰＢ",
-      "error_span": "ＰＡ＞ＰＣ＞ＰＢ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -245,24 +245,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ＰＢ＞ＰＣ＞ＰＡ",
-      "error_span": "ＰＢ＞ＰＣ＞ＰＡ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ＰＣ＞ＰＡ＞ＰＢ",
-      "error_span": "ＰＣ＞ＰＡ＞ＰＢ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ＰＣ＞ＰＢ＞ＰＡ",
-      "error_span": "ＰＣ＞ＰＢ＞ＰＡ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -378,6 +378,44 @@
     {
       "claim": "1gを全量気化させたときの圧力をPV＝nRTで求め、飽和蒸気圧を超える物質は飽和蒸気圧で頭打ちになる。PA＝15kPa（計算23.0kPa）、PB≒21.0kPa、PC≒8.6kPaでPB＞PA＞PC、肢2。",
       "source": "https://oilgas-info.jogmec.go.jp/termlist/1000843/1000965.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "calc",
+      "title": "各容器での分圧",
+      "rows": [
+        [
+          "A",
+          "min(23, 15) = 15 kPa"
+        ],
+        [
+          "B",
+          "min(21, 59) ≈ 21 kPa"
+        ],
+        [
+          "C",
+          "min(8.6, 54) ≈ 8.6 kPa"
+        ],
+        [
+          "大きい順",
+          "B ＞ A ＞ C"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "各容器2 L・試料1 g・20 ℃",
+        "モル質量 A 53、B 58、C 142 g/mol",
+        "飽和蒸気圧 A 15、B 59、C 54 kPa"
+      ]
     }
   ]
 }

@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エー、フェニル基。ビー、ベンゼン環の炭素に酸素が一重結合し、その酸素から外への結合が伸びています。",
+      "say": "正解は1番。誤りは、酸素を介してつながるベンゼン環をフェニル基とする組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "フェニル基は、ベンゼン環の炭素から外へ直接結合が出ます。1番の構造では間に酸素があり、フェノキシ基です。",
+      "say": "1番は、フェニル基と書かれていますが、図ではベンゼン環から出る結合の途中に酸素があります。酸素をはさんでつながるのはフェノキシ基です。フェニル基では環の炭素が直接つながります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。原図の式は炭素がシーイコールオーの二重結合とNHの添字2を持つマイナスCONHの添字2、で、税関の官能基解説の第1アミド、マイナスCONH2、と一致します。アミノ基が酸基と結合した形がアミドであり、アミド基を表す式として適切です。",
+      "say": "2番のアミド基は、酸素と二重結合した炭素に、窒素が直接つながっています。",
       "transform_codes": [
         "formula",
         "label",
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。原図の式は炭素に酸素が二重結合し、残る2本の結合手が他の原子団につながる、シーイコールオーで、税関の官能基解説の、カルボニル基、シーイコールオー、と一致します。ケトンやアルデヒドに含まれる基です。",
+      "say": "3番のカルボニル基は、炭素と酸素が二重結合した部分です。",
       "transform_codes": [
         "formula",
         "label",
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シアノ基の結合手は炭素にあり、炭素と窒素は三重結合です。",
+      "say": "4番のシアノ基には、炭素と窒素の三重結合があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ニトロ基は窒素に酸素2個が結合したマイナスNOの添字2、で、税関の官能基解説も、ニトロ基、NO2、例、CHの添字3、NOの添字2、ニトロメタン、と示している。名称と式の対応は適切で、誤りを選ぶ本問の正答ではありません。",
+      "say": "5番のニトロ基は、窒素1個と酸素2個を含み、窒素で分子につながります。",
       "transform_codes": [
         "formula",
         "format"
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "環の外への結合に酸素が入るかどうかで、官能基の名称が変わります。",
+      "say": "ベンゼン環から外への結合をたどり、途中に酸素があるかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -212,8 +212,8 @@
       "choice_label": "1",
       "verdict": "correct",
       "judgement_span": "Ⓐ フェニル基　Ⓑ 上の「問13・選択肢1の図表」",
-      "error_span": "Ⓐ フェニル基　Ⓑ 上の「問13・選択肢1の図表」",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⓐ アミド基　Ⓑ 上の「問13・選択肢2の図表」",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⓐ カルボニル基　Ⓑ 上の「問13・選択肢3の図表」",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ⓐ ニトロ基　Ⓑ －NO₂",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -325,6 +325,34 @@
     {
       "claim": "フェニル基は芳香族炭化水素（ベンゼン）から水素原子1個を除いた原子団C₆H₅－で酸素を含まない。肢1の図はベンゼン環が－O－を介して結合した形（フェノキシ基）なので誤り。",
       "source": "https://www.aist.go.jp/aist_j/press_release/pr2016/pr20160323_2/pr20160323_2.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "フェニル基とフェノキシ基",
+      "rows": [
+        [
+          "フェニル基",
+          "C₆H₅–"
+        ],
+        [
+          "フェノキシ基",
+          "C₆H₅–O–"
+        ],
+        [
+          "識別点",
+          "環と外部の間の酸素"
+        ]
+      ]
     }
   ]
 }

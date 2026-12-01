@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。スプリット注入法です。",
+      "say": "正解は3番。高濃度の試料には、スプリット注入法が適しています。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "適切、正解。スプリット注入法は、気化した試料の一部、例えば1割る50から1割る100程度、だけをカラムに導入し、残りの大部分をベントする。キャピラリーカラムは固定相が少なく少量の試料しか導入できないため、試料の成分濃度が高い場合にはスプリット注入法を用います。",
+      "say": "3番は、スプリット注入法です。キャピラリーカラムは細い管なので、試料が入りすぎると成分をうまく分けられません。スプリットでは入り口で試料を分け、一部だけを管へ送ります。",
       "transform_codes": [
         "number_unit",
         "formula",
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。環境省マニュアルは、固体吸着マイナス加熱脱着法を、捕集した試料の全量を分析に供するので低濃度試料の分析に適した方法と位置づけ、全量導入では濃度の高い試料でカラムの負荷量を超えるおそれがあると注意している。高濃度試料に最も適した方法ではありません。",
+      "say": "1番の加熱脱着法は、捕集材に付けた微量成分を熱で離して装置に送る方法です。",
       "transform_codes": [
         "formula"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。プログラム昇温気化注入法、PTV、は、環境省マニュアルで、試験液をカラムに全量又は大部分入れられる構造の試料導入部の一つに挙げられている。全量近くを導入する方式なので、試料の一部だけを送ってカラムの過負荷を避ける高濃度試料向けの方法ではありません。",
+      "say": "2番のプログラム昇温気化注入法は、入り口の温度を段階的に変えて試料を気化します。問題の条件では試料を分けて送る点が決め手です。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。スプリットレス注入法は、加熱気化した試料の大部分をカラムへ導入する注入法で、大部分をカラムに入れられるので微量分析に向いている。少量しか受け入れられないキャピラリーカラムに高濃度試料の大部分を入れることになり、高濃度試料向けではありません。",
+      "say": "4番のスプリットレス注入法は、ほとんど全量をカラムへ送るので、薄い試料に向きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。直接注入法は、試料を分割せずに全量をカラムへ導入する方式、オンカラム注入等です。全量が入るため高濃度試料ではカラムの負荷量を超えて過負荷を招きやすく、試料の一部だけを送るスプリット注入法のほうが高濃度試料に適する。",
+      "say": "5番の直接注入法は、試料をカラムに直接入れるので、ここで必要な入れすぎを防ぐ分流がありません。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "正解は肢3。",
+      "say": "細いカラムに入る量を抑えたいときは、試料を途中で分けるスプリット注入を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,15 +190,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "加熱脱着法",
-      "error_span": "加熱脱着法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "プログラム昇温気化注入法",
-      "error_span": "プログラム昇温気化注入法",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -214,16 +214,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "スプリットレス注入法",
-      "error_span": "スプリットレス注入法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "直接注入法",
-      "error_span": "直接注入法",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -256,6 +256,34 @@
     {
       "claim": "キャピラリーカラムは少量の試料しか受け入れられないため、高濃度試料は気化した試料の一部だけをカラムへ送るスプリット注入法で分析する。正解は肢3。",
       "source": "https://www.env.go.jp/air/report/h19-03/manual/m05_6.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "濃度に応じた試料導入",
+      "rows": [
+        [
+          "高濃度",
+          "一部を送るスプリット"
+        ],
+        [
+          "低濃度",
+          "ほぼ全量を送るスプリットレス"
+        ],
+        [
+          "捕集材から取り出す",
+          "加熱脱着"
+        ]
+      ]
     }
   ]
 }

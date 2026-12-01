@@ -121,7 +121,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。フッ化水素アセトンです。",
+      "say": "正解は1番。誤りは、フッ化水素の分析用標準原液にアセトンを組み合わせる記述です。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "フッ化水素は液体捕集方法で水溶液に捕集し、吸光光度法でフッ化物イオンを発色させて定量する。標準原液もフッ化ナトリウム等の無機フッ化物を水に溶かして調製するため、アセトンを溶媒とするこの組合せが誤りです。",
+      "say": "1番は、フッ化水素とアセトンの組合せです。この分析で濃さを比べる基準は、水溶液にあるフッ化物イオンです。水に溶けたフッ化物を基準にするため、アセトンの組合せが適しません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ペンタクロロフェノールは水に溶けにくい弱酸性のフェノール類だが、水酸化ナトリウム溶液中ではナトリウム塩、フェノラート、として溶ける。測定基準でもPCPとそのナトリウム塩が対象で、公式正答上この組合せは適切とされる。",
+      "say": "2番のペンタクロロフェノールには水酸化ナトリウム溶液を使い、成分を塩の形にして溶かします。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。クロロメチルメチルエーテルは水と速やかに反応して加水分解するため、水系で標準原液を作ると目的物質自体が分解してしまう。アセトンのような非水系溶媒を用いる組合せは、公式正答上適切なものとして扱われる。",
+      "say": "3番のクロロメチルメチルエーテルは水で分解しやすいので、水を使わないアセトンとの組合せです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。オーラミンはろ過捕集方法で採取し吸光光度分析方法で定量する塩基性の黄色色素で、メタノールによく溶ける。メタノールを標準原液の溶媒とするこの組合せは、公式正答上適切なものとして扱われる。",
+      "say": "4番のオーラミンは色素の一種で、標準原液にメタノールを使います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ニトログリコールは液体捕集方法の場合に吸光光度分析方法で分析する硝酸エステルで、水にもある程度溶ける。低濃度の標準原液であれば精製水で調製でき、公式正答上この組合せは適切なものとして扱われる。",
+      "say": "5番のニトログリコールは、この分析の標準原液に精製水を使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フッ化水素の吸光光度分析の標準原液はフッ化物を水に溶かして作るため、アセトンとの組合せ。",
+      "say": "標準原液の溶媒は、基準となる成分が溶け、その量が変わらないように選びます。",
       "transform_codes": [
         "format"
       ],
@@ -184,8 +184,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "フッ化水素アセトン",
-      "error_span": "フッ化水素アセトン",
+      "judgement_span": "アセトン",
+      "error_span": "アセトン",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "ペンタクロロフェノール水酸化ナトリウム溶液",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "クロロメチルメチルエーテルアセトン",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "オーラミンメタノール",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "ニトログリコール精製水",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -238,6 +238,34 @@
     {
       "claim": "フッ化水素の吸光光度分析の標準原液はフッ化物を水に溶かして作るため、アセトンとの組合せ(肢1)が誤り。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=74087000"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "標準原液と溶媒",
+      "rows": [
+        [
+          "フッ化物イオン",
+          "水溶液"
+        ],
+        [
+          "オーラミン",
+          "メタノール"
+        ],
+        [
+          "ニトログリコール",
+          "精製水"
+        ]
+      ]
     }
   ]
 }

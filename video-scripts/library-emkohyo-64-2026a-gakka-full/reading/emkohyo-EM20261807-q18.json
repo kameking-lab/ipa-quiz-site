@@ -120,7 +120,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。オルトフタロジニトリルです。",
+      "say": "正解は3番。ろ過と固体捕集を併用するのは、オルトフタロジニトリルです。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "作業環境測定基準のオルトフタロジニトリルの欄は、固体捕集方法及びろ過捕集方法、と明記し、2方法の併用を指定する。2013年の厚生労働省通達は、揮発性が高く気体状成分も精度よく捕集するため、ろ過捕集方法と気体の捕集に適した固体捕集方法を組み合わせたと説明する。",
+      "say": "3番は、オルトフタロジニトリルです。ろ紙で粒子を捕まえ、固体の捕集材で蒸気を捕まえます。この物質は両方の状態を集める必要があるので、2つを組み合わせます。",
       "transform_codes": [
         "label",
         "format"
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。作業環境測定基準の別表では、エチルベンゼンの試料採取方法は固体捕集方法又は直接捕集方法です。又は、で示された代替方法であり、ろ過捕集方法と固体捕集方法を組み合わせる規定ではないため該当しない。",
+      "say": "1番のエチルベンゼンは、固体捕集か直接捕集のどちらかを使います。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。作業環境測定基準のアクリロニトリルの欄は、液体捕集方法、固体捕集方法又は直接捕集方法を指定する。別表で指定された試料採取方法にろ過捕集方法は含まれず、固体捕集方法との併用も指定されていないため該当しない。",
+      "say": "2番のアクリロニトリルは、液体、固体、直接の捕集方法から選びます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。作業環境測定基準の塩化ビニルの欄は固体捕集方法又は直接捕集方法を指定する。又は、で示された代替方法であり、ろ過捕集方法と固体捕集方法の併用は指定されていないため、この問題の組合せには該当しない。",
+      "say": "4番の塩化ビニルは、固体捕集か直接捕集を使う区分です。",
       "transform_codes": [
         "format"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。作業環境測定基準のオルトトルイジンの欄は試料採取方法を固体捕集方法と指定する。ろ過捕集方法は記載されておらず、固体捕集方法との併用を定めるオルトフタロジニトリルとは異なります。",
+      "say": "5番のオルトトルイジンは、固体捕集を行う区分です。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "厚生労働省の2013年通達も、気体状成分を精度よく捕集するための組合せと説明する。",
+      "say": "相補型とは、2つの捕集方法で、片方だけでは取り逃がす成分を補うという意味です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,16 +189,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "エチルベンゼン",
-      "error_span": "エチルベンゼン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "アクリロニトリル",
-      "error_span": "アクリロニトリル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -213,16 +213,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "塩化ビニル",
-      "error_span": "塩化ビニル",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "o-トルイジン",
-      "error_span": "o-トルイジン",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -246,6 +246,34 @@
     {
       "claim": "作業環境測定基準が固体捕集方法とろ過捕集方法の併用を定めるのはオルト―フタロジニトリル（肢3）。厚生労働省の2013年通達も、気体状成分を精度よく捕集するための組合せと説明する。",
       "source": "https://www.mhlw.go.jp/bunya/roudoukijun/anzeneisei50/dl/03-02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "相補型ろ過捕集",
+      "rows": [
+        [
+          "ろ紙",
+          "粒子を捕まえる"
+        ],
+        [
+          "固体の捕集材",
+          "蒸気を捕まえる"
+        ],
+        [
+          "両方を使う例",
+          "o-フタロジニトリル"
+        ]
+      ]
     }
   ]
 }

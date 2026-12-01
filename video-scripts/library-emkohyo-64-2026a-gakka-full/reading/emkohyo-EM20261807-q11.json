@@ -133,7 +133,7 @@
       "id": "s9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。0点2、ミリグラム毎立方メートルです。",
+      "say": "正解は2番。空気中の濃度は、1立方メートル当たり約0.2ミリグラムです。",
       "transform_codes": [
         "number_unit",
         "format",
@@ -145,7 +145,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピーク面積の比は1700割る5300です。標準液の濃度0点25にこの比を掛けると、試料液は約0点0802マイクログラム毎ミリリットルです。25ミリリットル分は約2マイクログラム。採取した空気10リットルで割って、0点20ミリグラム毎立方メートルとなります。",
+      "say": "2番は、1立方メートル当たり0.2ミリグラムです。試料液は25ミリリットルで、ピーク面積は1700です。濃度が1ミリリットル当たり0.25マイクログラムの標準液は5300です。0.25に1700を掛けて5300で割ると、試料液の濃度は約0.080です。これに25を掛けて、含まれる量は約2マイクログラムです。毎分1リットルで10分採ったので、空気は10リットルです。2を10で割った値は、1立方メートル当たり0.2ミリグラムと同じです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試料液の濃度から捕集した物質の量を求め、採取した空気の体積で割ります。",
+      "say": "標準液との信号の比から試料液の濃度を出し、液に含まれた質量を空気の体積で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.1 mg･m⁻³",
-      "error_span": "0.1 mg･m⁻³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -179,7 +179,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "0.4 mg･m⁻³",
-      "error_span": "0.4 mg･m⁻³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -187,7 +187,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "0.6 mg･m⁻³",
-      "error_span": "0.6 mg･m⁻³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -195,7 +195,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "0.8 mg･m⁻³",
-      "error_span": "0.8 mg･m⁻³",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -275,6 +275,40 @@
     {
       "claim": "試料液濃度＝0.25×1700/5300≒0.0802µg/mL、捕集量＝0.0802×25mL≒2.0µg、吸引空気量＝1.0L/min×10min＝10L。2.0µg÷10L＝0.20µg/L＝0.20mg/m³で肢2。",
       "source": "https://www.pmda.go.jp/files/000242610.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "ピーク面積から空気中濃度へ",
+      "rows": [
+        [
+          "試料液の濃度",
+          "0.25 × 1,700 ÷ 5,300 ≈ 0.080 µg/mL"
+        ],
+        [
+          "捕集した質量",
+          "0.080 × 25 ≈ 2 µg"
+        ],
+        [
+          "捕集した空気",
+          "1.0 × 10 = 10 L"
+        ],
+        [
+          "空気中の濃度",
+          "2 µg ÷ 10 L = 0.2 mg/m³"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "試料液25 mL、面積1,700",
+        "標準液0.25 µg/mL、面積5,300",
+        "流量1.0 L/min、10分"
+      ]
     }
   ]
 }
