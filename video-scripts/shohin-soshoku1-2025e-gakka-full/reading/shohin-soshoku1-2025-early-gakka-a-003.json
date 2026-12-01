@@ -1,0 +1,150 @@
+{
+  "question_id": "shohin-soshoku1-2025-early-gakka-a-003",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B91-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-B91-%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%EF%BC%88%E5%95%86%E5%93%81%E8%A3%85%E9%A3%BE%E5%B1%95%E7%A4%BA%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "セールスプロモーションは、需要を喚起し、販売を拡大するための手段であり、その対象は消費者に限定される。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいか、誤りか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。販売促進の対象。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー群3番。セールスプロモーションは、需要を喚起し、販売を拡大するための手段であり、その対象は消費者に限定される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいか、誤りか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "販売促進の対象には、最終消費者に加えて流通や販売に関わる相手も含まれます。消費者に限定するという部分が誤りです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "販売促進の相手は、買う人に加えて、流通や販売を担う人にも及びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "セールスプロモーションは、需要を喚起し、販売を拡大するための手段であり、その対象は消費者に限定される。",
+      "error_span": "セールスプロモーションは、需要を喚起し、販売を拡大するための手段であり、その対象は消費者に限定される。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "セールスプロモーションは、需要を喚起し、販売を拡大するための手段であり、その対象は消費者に限定される。",
+      "error_span": "セールスプロモーションは、需要を喚起し、販売を拡大するための手段であり、その対象は消費者に限定される。",
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A群 3",
+      "meaning": "公式問題用紙の群と問番号",
+      "reading": "エー群3番"
+    },
+    {
+      "literal": "○",
+      "meaning": "真偽法で正しい記述を選ぶ記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法で誤っている記述を選ぶ記号",
+      "reading": "ばつ"
+    }
+  ]
+}
