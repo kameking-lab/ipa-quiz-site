@@ -1,0 +1,402 @@
+{
+  "question_id": "radio21-riku-tech2-2026-07-kiso-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech2/2026-07/riku-gi-2-kiso.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech2/2026-07/riku-gi-2-kiso-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の図は、半導体素子の図記号とその名称の組合せを示したものである。このうち正しいものを1、誤っているものを2として解答せよ。",
+    "conditions": [
+      "ア　図示された、陰極線の下端だけが左へ折れたダイオードの図記号―バラクタダイオード",
+      "イ　図示された、2本の矢印がダイオードへ向かう図記号―発光ダイオード",
+      "ウ　図示された、陰極線の上下端がともに左へ折れた図記号―ツェナーダイオード",
+      "エ　図示された、接合容量を表す平行電極を伴うダイオードの図記号―可変容量ダイオード",
+      "オ　図示された、左右の端子に加えて素子の下方へ第3端子を引き出した図記号―エサキダイオード"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "ア2、イ2、ウ2、エ1、オ2",
+    "answer_official_slots": {
+      "ア": "2",
+      "イ": "2",
+      "ウ": "2",
+      "エ": "1",
+      "オ": "2"
+    },
+    "answer_mode": "binary"
+  },
+  "ask": {
+    "text": "半導体素子の図記号の各記述に当てはまる番号を選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。半導体素子の図記号。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "五つの半導体素子の記号を、陰極線の形、矢印の向き、端子の数で読み分けます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の図は、半導体素子の図記号とその名称の組合せを示したものである。このうち正しいものを1、誤っているものを2として解答せよ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述あ。陰極線の下端だけが左へ折れたダイオードの図記号、バラクタダイオード。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述い。2本の矢印がダイオードへ向かう図記号、発光ダイオード。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述う。陰極線の上下端がともに左へ折れた図記号、ツェナーダイオード。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "記述え。接合容量を表す平行電極を伴うダイオードの図記号、可変容量ダイオード。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "記述お。左右の端子に加えて素子の下方へ第3端子を引き出した図記号、エサキダイオード。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "半導体素子の図記号の各記述に当てはまる番号を選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-あ",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述あの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-い",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述いの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-う",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述うの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-え",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述えの正解は1番。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-お",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述おの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-あ",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述あ。名称、バラクタダイオード、に対して図記号が一致していない。バラクタは可変容量ダイオードであり、通常は容量を示す平行電極を伴うので、2が適用される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-い",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述い。素子へ向かう矢印は入射光を示し、図記号はフォトダイオードを表します。名称が、発光ダイオード、なので組合せは誤りであり、2が適用される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-う",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述う。上下端が同じ陽極側へ折れた陰極線はエサキ、トンネル、ダイオードの記号を示します。名称が、ツェナーダイオード、となっているため組合せは誤りで、2が適用される。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-え",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述え。図にはダイオードの接合部に容量性を示す平行電極が描かれており、逆電圧によって接合容量が変化する可変容量ダイオードを表します。名称と一致するため、1が適用される。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-お",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述お。下方の折れ線は独立した第3端子を表し、エサキダイオードの陰極線の形を表すものではありません。2端子のエサキダイオードという名称と不一致なので、誤りを示す2が適用される。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正答は、記述あが2番、記述いが2番、記述うが2番、記述えが1番、記述おが2番です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "slot_label": "ア",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図示された、陰極線の下端だけが左へ折れたダイオードの図記号―バラクタダイオード",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "ア",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図示された、陰極線の下端だけが左へ折れたダイオードの図記号―バラクタダイオード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図示された、2本の矢印がダイオードへ向かう図記号―発光ダイオード",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図示された、2本の矢印がダイオードへ向かう図記号―発光ダイオード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図示された、陰極線の上下端がともに左へ折れた図記号―ツェナーダイオード",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図示された、陰極線の上下端がともに左へ折れた図記号―ツェナーダイオード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "図示された、接合容量を表す平行電極を伴うダイオードの図記号―可変容量ダイオード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図示された、接合容量を表す平行電極を伴うダイオードの図記号―可変容量ダイオード",
+      "error_span": "誤っている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図示された、左右の端子に加えて素子の下方へ第3端子を引き出した図記号―エサキダイオード",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-お"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図示された、左右の端子に加えて素子の下方へ第3端子を引き出した図記号―エサキダイオード",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-お"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "―",
+      "meaning": "数式・単位・記号・書面参照の読み方",
+      "reading": "、"
+    },
+    {
+      "literal": "図示された、",
+      "meaning": "数式・単位・記号・書面参照の読み方",
+      "reading": ""
+    },
+    {
+      "literal": "「",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ]
+}

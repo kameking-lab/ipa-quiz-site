@@ -1,0 +1,366 @@
+{
+  "question_id": "radio21-riku-tech2-2026-07-kogaku-a-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech2/2026-07/riku-gi-2-kogaku-a.pdf",
+    "answer_url": "https://www.kakomon-ai.jp/exam-library/nichimu/riku-tech2/2026-07/riku-gi-2-kogaku-a-kaito.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、デジタル方式のオシロスコープの一般的な特徴について述べたものである。このうち正しいものを1、誤っているものを2として解答せよ。",
+    "conditions": [
+      "ア　アナログ方式による観測に比べ、観測データの解析や処理が容易に行える。",
+      "イ　入力波形をA/D変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される。",
+      "ウ　標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである。",
+      "エ　単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる。",
+      "オ　単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "正しい"
+      },
+      {
+        "label_official": "2",
+        "text": "誤っている"
+      }
+    ],
+    "answer_official_label": "ア1、イ1、ウ2、エ2、オ1",
+    "answer_official_slots": {
+      "ア": "1",
+      "イ": "1",
+      "ウ": "2",
+      "エ": "2",
+      "オ": "1"
+    },
+    "answer_mode": "binary"
+  },
+  "ask": {
+    "text": "デジタルオシロスコープの各記述に当てはまる番号を選んでください。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。デジタルオシロスコープ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、デジタル方式のオシロスコープの一般的な特徴について述べたものである。このうち正しいものを1、誤っているものを2として解答せよ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "記述あ。アナログ方式による観測に比べ、観測データの解析や処理が容易に行える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "記述い。入力波形をアナログからデジタルへの変換変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-3",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "記述う。標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-4",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "記述え。単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-5",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "記述お。単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。誤っている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "デジタルオシロスコープの各記述に当てはまる番号を選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-あ",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述あの正解は1番。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-い",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述いの正解は1番。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reveal-う",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述うの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-え",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "記述えの正解は2番。誤っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reveal-お",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "記述おの正解は1番。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-あ",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述あ。数値化した標本を保存でき、平均、数値演算、周波数解析などを行いやすい。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-い",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述い。アナログからデジタルへの変換変換で得た時系列標本をメモリへ記録し、読み出して表示するのが基本動作。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-う",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述う。適切な判定は誤り。サンプリング周波数の2倍、は逆で、理想的なナイキスト上限はエフエス割る2。実際の波形観測にはさらに余裕が必要。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-え",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "記述え。適切な判定は誤り。非周期の単発波形は一回の取得で記録するリアルタイムサンプリングを用いる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-お",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "記述お。一回だけの現象でも、取得標本をメモリへ保持し繰り返し読めば静止表示できます。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正答は、記述あが1番、記述いが1番、記述うが2番、記述えが2番、記述おが1番です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "slot_label": "ア",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "アナログ方式による観測に比べ、観測データの解析や処理が容易に行える。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "ア",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "アナログ方式による観測に比べ、観測データの解析や処理が容易に行える。",
+      "error_span": "誤っている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-あ"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "入力波形をA/D変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "イ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "入力波形をA/D変換によりデジタル信号にしてメモリに順次記録し、そのデータは観測波形としてディスプレイに表示される。",
+      "error_span": "誤っている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-い"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "ウ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "標本化定理によれば、直接観測することが可能な周波数の上限はサンプリング周波数の2倍までである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-う"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる。",
+      "error_span": "正しい",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "エ",
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "単発性のパルスなど周期性のない波形に対しては、等価時間サンプリングを用いて観測できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-え"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-お"
+    },
+    {
+      "slot_label": "オ",
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "単発現象でも、メモリに記録した波形情報を読み出すことによって静止波形として観測できる。",
+      "error_span": "誤っている",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-お"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A/D",
+      "meaning": "文中の表記",
+      "reading": "アナログからデジタルへの変換"
+    },
+    {
+      "literal": "fs",
+      "meaning": "英字または略記",
+      "reading": "エフエス"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算、範囲または参照の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "「",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ]
+}
