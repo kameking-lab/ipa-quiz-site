@@ -1,0 +1,221 @@
+{
+  "question_id": "takken-2017-october-gakka-q18",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/H29-q_a.pdf#page=10",
+    "answer_url": "https://www.retio.or.jp/wp-content/uploads/2024/10/H29-q_a.pdf#page=27",
+    "law_reference_date": "2017-04-01"
+  },
+  "original": {
+    "prompt": "建築基準法に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "鉄筋コンクリート造であって、階数が2の住宅を新築する場合において、特定行政庁が、安全上、防火上及び避難上支障がないと認めたときは、検査済証の交付を受ける前においても、仮に、当該建築物を使用することができる。"
+      },
+      {
+        "label_official": "2",
+        "text": "長屋の各戸の界壁は、小屋裏又は天井裏に達するものとしなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "下水道法に規定する処理区域内においては、便所は、汚水管が公共下水道に連結された水洗便所としなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "ホテルの用途に供する建築物を共同住宅（その用途に供する部分の床面積の合計が300m2）に用途変更する場合、建築確認は不要である。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築基準法では、用途変更時の建築確認について、誤っているものはどれか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q18.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問18。用途変更時の建築確認。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。鉄筋コンクリート造であって、階数が2の住宅を新築する場合において、特定行政庁が、安全上、防火上及び避難上支障がないと認めたときは、検査済証の交付を受ける前においても、仮に、当該建築物を使用することができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。長屋の各戸の界壁は、小屋裏又は天井裏に達するものとしなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。下水道法に規定する処理区域内においては、便所は、汚水管が公共下水道に連結された水洗便所としなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ホテルの用途に供する建築物を共同住宅、その用途に供する部分の床面積の合計が300平方メートル、に用途変更する場合、建築確認は不要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q18.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法では、用途変更時の建築確認について、誤っているものはどれか。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q18.08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。「ホテルの用途に供する建築物を共同住宅、その用途に供する部分の床面積の合計が300平方メートル、に用途変更する場合、建築確認は不要である」です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「ホテルの用途に供する建築物を共同住宅、その用途に供する部分の床面積の合計が300平方メートル、に用途変更する場合、建築確認は不要である」という内容でした。共同住宅は、建築基準法の特殊建築物の1つです。出題当時は、用途を変える部分が100平方メートルを超えると、類似用途などの例外がない限り建築確認が必要です。この設問ではホテルから300平方メートルを共同住宅に変えるため、確認が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q18.10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "共同住宅は、建築基準法の特殊建築物の1つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "鉄筋コンクリート造であって、階数が2の住宅を新築する場合において、特定行政庁が、安全上、防火上及び避難上支障がないと認めたときは、検査済証の交付を受ける前においても、仮に、当該建築物を使用することができる。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.09"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "長屋の各戸の界壁は、小屋裏又は天井裏に達するものとしなければならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "下水道法に規定する処理区域内においては、便所は、汚水管が公共下水道に連結された水洗便所としなければならない。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q18.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ホテルの用途に供する建築物を共同住宅（その用途に供する部分の床面積の合計が300m2）に用途変更する場合、建築確認は不要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q18.09"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "用途変更時の建築確認の判断に関する出題時点の法令",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q18.09"
+      ],
+      "kind": "compare",
+      "title": "用途変更時の建築確認",
+      "rows": [
+        [
+          "設問で比べる点",
+          "ホテルの用途に供する建築物を共同住宅（その用途に供する部分の床面積の合計が300m2"
+        ],
+        [
+          "判断の基準",
+          "共同住宅は、建築基準法の特殊建築物の1つです"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
