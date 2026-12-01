@@ -1,0 +1,241 @@
+{
+  "question_id": "kikai-hozen-setsubi1-2025-round2-gakka-032",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_mondai.pdf#page=5",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "周波数範囲200Hz、解析ライン数400、平均化回数10回、オーバラップなしのFFT解析における全データのサンプリングに要するもっとも短い時間として、適切な数値はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "10s"
+      },
+      {
+        "label_official": "イ",
+        "text": "20s"
+      },
+      {
+        "label_official": "ウ",
+        "text": "30s"
+      },
+      {
+        "label_official": "エ",
+        "text": "40s"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "周波数解析の測定時間に関して、該当するものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問32。周波数解析の測定時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "周波数範囲200ヘルツ、解析ライン数400、平均化回数10回、オーバラップなしのエフエフティー解析における全データのサンプリングに要するもっとも短い時間として、適切な数値はどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、10秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、20秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、30秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、40秒。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "周波数解析の測定時間に関して、該当するものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は記号イ。20秒です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "1回のデータ長は解析ライン数割る周波数範囲イコール400割る200イコール2秒です。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。周波数分解能は200割る400イコール0.5ヘルツで、1回に2秒必要です。10回の平均化には20秒かかるため10秒では不足します。",
+      "transform_codes": [
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "重なりなしで10回取得するので20秒です。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "10s",
+      "error_span": "10s",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "20s",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "30s",
+      "error_span": "30s",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "40s",
+      "error_span": "40s",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "Hz",
+      "meaning": "数値に付く単位・変数",
+      "reading": "ヘルツ"
+    },
+    {
+      "literal": "FFT",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "エフエフティー"
+    },
+    {
+      "literal": "s",
+      "meaning": "数値に付く単位・変数",
+      "reading": "秒"
+    },
+    {
+      "literal": "ア",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "/",
+      "meaning": "分数・除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "÷",
+      "meaning": "除算",
+      "reading": "割る"
+    },
+    {
+      "literal": "=",
+      "meaning": "等しい",
+      "reading": "イコール"
+    }
+  ]
+}

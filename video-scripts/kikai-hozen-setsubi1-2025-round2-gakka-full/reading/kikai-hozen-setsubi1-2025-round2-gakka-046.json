@@ -1,0 +1,271 @@
+{
+  "question_id": "kikai-hozen-setsubi1-2025-round2-gakka-046",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_mondai.pdf#page=9",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "転がり軸受の転動体自転周波数を求める計算式として、適切なものはどれか。ただし、fᵣ：内輪回転周波数、d：転動体直径、z：転動体個数、D：軸受のピッチ円径、α：接触角とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(z・fᵣ/2)(1－(d/D)cosα)"
+      },
+      {
+        "label_official": "イ",
+        "text": "(D・fᵣ/(2d))(1－(d²/D²)cos²α)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(fᵣ/2)(1－(d/D)cosα)"
+      },
+      {
+        "label_official": "エ",
+        "text": "(z・fᵣ/2)(1＋(d/D)cosα)"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "転動体の自転周波数に関して、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問46。転動体の自転周波数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "四つの式は、先頭の分数に、かっこ内のまとまりをかける形です。分数に続けて、かっこ内を読みます。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "転がり軸受の転動体自転周波数を求める計算式として、適切なものはどれか。ただし、下付きアールのエフは内輪回転周波数、小文字のディーは転動体直径、ゼットは転動体個数、大文字のディーは軸受のピッチ円径、アルファは接触角とする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、ゼットかける下付きアールのエフを二で割り、その値に、あとのかっこ内をかけます。かっこ内は、一から、小文字のディーを大文字のディーで割った値にコサインアルファをかけたものを引いた値です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、大文字のディーかける下付きアールのエフを、小文字のディーの二倍で割り、その値に、あとのかっこ内をかけます。かっこ内は、一から、小文字のディーの二乗を大文字のディーの二乗で割った値に、コサインアルファの二乗をかけたものを引いた値です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "choice-07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、下付きアールのエフを二で割り、その値に、あとのかっこ内をかけます。かっこ内は、一から、小文字のディーを大文字のディーで割った値にコサインアルファをかけたものを引いた値です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "choice-08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ゼットかける下付きアールのエフを二で割り、その値に、あとのかっこ内をかけます。かっこ内は、一に、小文字のディーを大文字のディーで割った値にコサインアルファをかけたものを足した値です。",
+      "transform_codes": [
+        "figure",
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "ask-09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "転動体の自転周波数に関して、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解は記号イ。大文字のディーかける下付きアールのエフを。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "転動体の自転には、内輪の回転周波数に加えて、転動体径とピッチ円径の比、接触角が関わります。記号イでは、先頭の分数にピッチ円径と転動体径が入り、かっこ内では直径の比とコサインがそれぞれ二乗になります。",
+      "transform_codes": [],
+      "choice_label": "イ"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "記号ア。転動体の個数をかけたこの式は、外輪での転動体の通過周波数に対応します。",
+      "transform_codes": [],
+      "choice_label": "ア"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "記号ウ。内輪の回転周波数を二で割って始まるこの式は、保持器の公転周波数に対応します。",
+      "transform_codes": [],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "転動体そのものの自転を求める式なので、転動体の個数をかけた式と区別します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "(z・fᵣ/2)(1－(d/D)cosα)",
+      "error_span": "(z・fᵣ/2)(1－(d/D)cosα)",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "(D・fᵣ/(2d))(1－(d²/D²)cos²α)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(fᵣ/2)(1－(d/D)cosα)",
+      "error_span": "(fᵣ/2)(1－(d/D)cosα)",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(z・fᵣ/2)(1＋(d/D)cosα)",
+      "error_span": "(z・fᵣ/2)(1＋(d/D)cosα)",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ア",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ア"
+    },
+    {
+      "literal": "イ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "イ"
+    },
+    {
+      "literal": "ウ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ウ"
+    },
+    {
+      "literal": "エ",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "エ"
+    },
+    {
+      "literal": "f",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "エフ"
+    },
+    {
+      "literal": "d",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "ディー"
+    },
+    {
+      "literal": "z",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "ゼット"
+    },
+    {
+      "literal": "D",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "ディー"
+    },
+    {
+      "literal": "α",
+      "meaning": "角度の記号",
+      "reading": "アルファ"
+    },
+    {
+      "literal": "ᵣ",
+      "meaning": "添え字",
+      "reading": "下付きアール"
+    },
+    {
+      "literal": ":",
+      "meaning": "書式上の区切り",
+      "reading": "、"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "formula",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

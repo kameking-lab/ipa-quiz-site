@@ -1,0 +1,179 @@
+{
+  "question_id": "kikai-hozen-setsubi1-2025-round2-gakka-014",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_mondai.pdf#page=3",
+    "answer_url": "https://www.kikaihozenshi.jp/pdf/2025/2025_1kyu_setubi_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "下図は、新QC七つ道具のうち、連関図法の概念図である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（〇）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "品質管理の概念図について、記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。品質管理の概念図。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "複数の四角い枠を矢印で結んだ概念図です。上から下、横、斜めに矢印が伸び、中央の灰色の枠には複数の枠から矢印が集まります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "説明した図は、新キューシー七つ道具のうち、連関図法の概念図である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-05",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "choice-06",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "ask-07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "品質管理の概念図について、記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-08",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "reason-09",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "図は複数の要因間の因果関係を矢印で結び、絡み合う原因を整理する連関図法です。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "summary-10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "単純な一方向の枝分かれとは形が異なります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "下図は、新QC七つ道具のうち、連関図法の概念図である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-09"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "下図は、新QC七つ道具のうち、連関図法の概念図である。",
+      "error_span": "下図は、新QC七つ道具のうち、連関図法の概念図である。",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "QC",
+      "meaning": "原文の英字記号、略語または単位",
+      "reading": "キューシー"
+    },
+    {
+      "literal": "（〇）",
+      "meaning": "真偽の記号",
+      "reading": "、まる"
+    },
+    {
+      "literal": "○",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "まる"
+    },
+    {
+      "literal": "（×）",
+      "meaning": "真偽の記号",
+      "reading": "、ばつ"
+    },
+    {
+      "literal": "×",
+      "meaning": "選択肢の公式ラベル",
+      "reading": "ばつ"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}
