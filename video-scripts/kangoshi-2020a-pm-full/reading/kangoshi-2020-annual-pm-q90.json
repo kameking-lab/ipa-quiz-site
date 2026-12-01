@@ -6,13 +6,15 @@
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp210416-05seitou.pdf"
   },
   "original": {
-    "prompt": "次亜塩素酸ナトリウム液の希釈",
-    "conditions": [],
+    "prompt": "6%の次亜塩素酸ナトリウム液を用いて、0.1%の次亜塩素酸ナトリウム液を1,000 mL作るために必要な6%の液の量を求めよ。",
+    "conditions": [
+      "ただし、小数点以下の数値が得られた場合には、小数点以下第1位を四捨五入すること。答えはミリリットルで記入する。"
+    ],
     "choices": [],
     "answer_official_label": "17"
   },
   "ask": {
-    "text": "看護師について、当てはまるものはどれか。",
+    "text": "次亜塩素酸ナトリウム液の希釈について、当てはまるものはどれか。",
     "direction": "other",
     "selection": "one"
   },
@@ -21,7 +23,7 @@
       "id": "title",
       "role": "title",
       "source_ref": "prompt",
-      "say": "問90。看護師。",
+      "say": "問90。次亜塩素酸ナトリウム液の希釈。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -29,7 +31,17 @@
       "id": "prompt",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "次亜塩素酸ナトリウム液の希釈。",
+      "say": "6パーセントの次亜塩素酸ナトリウム液を用いて、0.1パーセントの次亜塩素酸ナトリウム液を1000ミリリットル作るために必要な6パーセントの液の量を求めよ。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ただし、小数点以下の数値が得られた場合には、小数点以下第1位を四捨五入すること。答えはミリリットルで記入する。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -37,7 +49,7 @@
       "id": "ask",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "看護師について、当てはまるものはどれか。",
+      "say": "次亜塩素酸ナトリウム液の希釈について、当てはまるものはどれか。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -57,7 +69,7 @@
       "id": "reason-number",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "記入する答えは17です。希釈前後で溶質の量を等しくする。6パーセントの原液量は0.1わる6かける1000で、指定の丸めに従うと17ミリリットル。希釈前後で溶質の量を等しくする。6パーセントの原液量は0.1わる6かける1000で、指定の丸めに従うと17ミリリットル。",
+      "say": "記入する答えは17です。条件を整理します。原液の濃度は6パーセント。作る液の濃度は0.1パーセント。作る液の量は1000ミリリットル。希釈しても含まれる量は一定は、原液量かける6パーセントイコール1000ミリリットルかける0.1パーセント。必要な原液量は、1000かける0.1わる6イコール約16.67ミリリットル。小数第1位を四捨五入は、17ミリリットル。希釈前後で溶質の量を等しくする。6パーセントの原液量は0.1わる6かける1000で、指定の丸めに従うと17ミリリットル。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -68,11 +80,8 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "6パーセントの原液量は0.1わる6かける1000で、指定の丸めに従うと17ミリリットル。",
-      "transform_codes": [
-        "formula",
-        "number_unit"
-      ],
+      "say": "原液の濃さと量を掛けた値は、薄めた液の濃さと量を掛けた値に等しくなります。",
+      "transform_codes": [],
       "choice_label": null
     }
   ],
@@ -97,6 +106,47 @@
       "literal": "÷",
       "meaning": "演算・対応を示す記号",
       "reading": "わる"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・対応を示す記号",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-number",
+      "kind": "calc",
+      "title": "次亜塩素酸ナトリウム液の希釈",
+      "rows": [
+        [
+          "希釈しても含まれる量は一定",
+          "原液量 × 6% = 1,000 mL × 0.1%"
+        ],
+        [
+          "必要な原液量",
+          "1,000 × 0.1 ÷ 6 = 約16.67 mL"
+        ],
+        [
+          "小数第1位を四捨五入",
+          "17 mL"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "原液の濃度",
+          "6%"
+        ],
+        [
+          "作る液の濃度",
+          "0.1%"
+        ],
+        [
+          "作る液の量",
+          "1,000 mL"
+        ]
+      ]
     }
   ]
 }
