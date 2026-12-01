@@ -1,0 +1,336 @@
+{
+  "question_id": "khk-hanbai2-2024-annual-gas-technology-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.khk.or.jp/Portals/0/khk/exam/2024/R6ACKY-W.pdf#page=3",
+    "answer_url": "https://www.khk.or.jp/Portals/0/khk/exam/2024/R6fy_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "LP ガスの消費量が 56 kW の燃焼器を全負荷で 20 分間使用した。このとき消費した LP ガスは、およそ何 kg か。ただし、LP ガスの 1 kg 当たりの発熱量を 50 MJ とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.9 kg"
+      },
+      {
+        "label_official": "2",
+        "text": "1.1 kg"
+      },
+      {
+        "label_official": "3",
+        "text": "1.3 kg"
+      },
+      {
+        "label_official": "4",
+        "text": "1.5 kg"
+      },
+      {
+        "label_official": "5",
+        "text": "1.7 kg"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "高圧ガスの保安として最も近い値を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。高圧ガスの保安。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エルピーガスの消費量が56キロワットの燃焼器を全負荷で20分間使用した。このとき消費したエルピーガスは、およそ何kgか。ただし、エルピーガスの1キログラム当たりの発熱量を50エムジェーとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.9キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1.1キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.3キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.5キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1.7キログラム。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "高圧ガスの保安として最も近い値を1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。1.3キログラム。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容を振り返ります。1.3キログラム。条件は56キロワットの燃焼器を20分使うことです。ガス1キログラムの発熱量は50メガジュールです。56キロワットは、1秒に56キロジュールです。20分を1200秒に直して掛けると、67200キロジュールです。67.2メガジュールを50で割ると1.344キログラム、約1.3キログラムです。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容を振り返ります。0.9キログラム。計算値に最も近いのは1.3キログラムです。必要熱量は56kJ、sかける20かける60sイコール67200kJイコール67.2エムジェー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容を振り返ります。1.1キログラム。計算値に最も近いのは1.3キログラムです。必要熱量は56kJ、sかける20かける60sイコール67200kJイコール67.2エムジェー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容を振り返ります。1.5キログラム。計算値に最も近いのは1.3キログラムです。必要熱量は56kJ、sかける20かける60sイコール67200kJイコール67.2エムジェー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-5",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容を振り返ります。1.7キログラム。計算値に最も近いのは1.3キログラムです。必要熱量は56kJ、sかける20かける60sイコール67200kJイコール67.2エムジェー。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "時間と出力から熱量を出し、1キログラム分の発熱量で割ります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.9 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1.1 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "1.3 kg",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-3"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.5 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-4"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1.7 kg",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-5"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-3",
+      "kind": "calc",
+      "title": "高圧ガスの保安",
+      "rows": [
+        [
+          "使用時間",
+          "20 × 60 ＝ 1,200秒"
+        ],
+        [
+          "全体の熱量",
+          "56 × 1,200 ＝ 67,200 kJ ＝ 67.2 MJ"
+        ],
+        [
+          "消費質量",
+          "67.2 ÷ 50 ＝ 1.344 kg"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "出力56 kW",
+        "使用20分",
+        "発熱量50 MJ/kg"
+      ],
+      "caption": "条件の数を単位ごとにそろえる"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kW",
+      "meaning": "動力",
+      "reading": "キロワット"
+    },
+    {
+      "literal": "kg",
+      "meaning": "質量",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "LP",
+      "meaning": "原文の英字",
+      "reading": "エルピー"
+    },
+    {
+      "literal": "MJ",
+      "meaning": "原文の英字",
+      "reading": "エムジェー"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ]
+}
