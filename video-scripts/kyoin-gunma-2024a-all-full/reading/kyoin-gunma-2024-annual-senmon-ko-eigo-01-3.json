@@ -1,0 +1,253 @@
+{
+  "question_id": "kyoin-gunma-2024-annual-senmon-ko-eigo-01-3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/643802.pdf",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/643802.pdf#page=11"
+  },
+  "original": {
+    "prompt": "次の会話が成り立つように、（　）に当てはまるものとして最も適切なものを、ア〜エから1つ選び、記号で答えなさい。\nA: Have you filled out your tax forms yet?\nB: (　). They’re so confusing that I’m discouraged before I start!",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "Don’t remind me of that"
+      },
+      {
+        "label_official": "イ",
+        "text": "I expect so"
+      },
+      {
+        "label_official": "ウ",
+        "text": "Sure, I have"
+      },
+      {
+        "label_official": "エ",
+        "text": "You bet"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "会話の空欄に当てはまる最も適切な語句を選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。税務書類の会話。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の会話が成り立つように、空欄に当てはまるものとして最も適切なものを、アからエまでの中から1つ選び、記号で答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "エーさん。 Have you filled out your tax forms yet?",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q3.04",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "ビーさん。 空欄. They’re so confusing that I’m discouraged before I start!",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。Don’t remind me of that。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。I expect so。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。Sure, I have。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。You bet。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q3.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "会話の空欄に当てはまる最も適切な語句を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。Don’t remind me of that。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アの内容は、Don’t remind me of thatです。そのことを思い出させないで、という意味です。税務書類が難しく、取り掛かる前から気がめいっているという説明に合う。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q3.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの内容は、I expect soです。たぶんそうだと思う、という返答だが、自分がまだ取り掛かっていないことを続けて話す文脈には合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q3.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウの内容は、Sure, I haveです。書類の記入を終えたことをはっきり肯定するので、まだ始めていないという次の文と矛盾する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q3.14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エの内容は、You betです。もちろん、と強く肯定する表現で、この質問への返答では記入済みという意味になり、後続の文と矛盾する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q3.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "税務書類が難しく、取り掛かる前から気がめいっているという説明に合う。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "Don’t remind me of that",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "I expect so",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "Sure, I have",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "You bet",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q3.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.11",
+        "q3.15"
+      ],
+      "kind": "compare",
+      "title": "税務書類の会話",
+      "rows": [
+        [
+          "判断のポイント",
+          "「そのことを思い出させないで」という意味です。税務書類が難しく、取り掛かる前から気がめいっているという説明に合う"
+        ],
+        [
+          "該当する選択肢",
+          "ア Don’t remind me of that"
+        ]
+      ]
+    }
+  ]
+}

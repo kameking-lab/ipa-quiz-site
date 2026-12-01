@@ -1,0 +1,315 @@
+{
+  "question_id": "kyoin-gunma-2024-annual-kyotsu-14",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/643768.pdf",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/643768.pdf#page=16"
+  },
+  "original": {
+    "prompt": "1つの面に「☆」、2つの面に「△」、3つの面に「○」のマークが書かれた正六面体のサイコロが2つある。この2つのサイコロを同時に投げたとき、出る確率が一番高いマークの組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "☆・☆"
+      },
+      {
+        "label_official": "2",
+        "text": "△・△"
+      },
+      {
+        "label_official": "3",
+        "text": "○・○"
+      },
+      {
+        "label_official": "4",
+        "text": "△・○"
+      },
+      {
+        "label_official": "5",
+        "text": "☆・○"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "2つのサイコロで出る確率が最も高いマークの組合せを選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。サイコロ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "1つの面に、白い星、2つの面に、三角、3つの面に、まる、のマークが書かれた正六面体のサイコロが2つある。この2つのサイコロを同時に投げたとき、出る確率が一番高いマークの組合せはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。白い星、白い星。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。三角、三角。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。まる、まる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。三角、まる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。白い星、まる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q14.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2つのサイコロで出る確率が最も高いマークの組合せを選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。三角、まる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、三角、まるです。条件はサイコロが2個です。どちらも星が1面、三角が2面、丸が3面です。順番まで分けると、結果は6かける6で36通りです。三角と丸の組合せは、先が三角なら2かける3で6通りです。先が丸の場合も6通りなので、合わせて12通りです。これは、丸同士の9通りなど、ほかの組合せより多いです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q14.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、白い星、白い星です。両方が白い星となるのは1かける1イコール1通りで、36通りのうち1通りです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q14.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、三角、三角です。両方が三角になるのは2かける2イコール4通りで、最も多い組合せではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q14.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、まる、まるです。両方がまるになるのは3かける3イコール9通りです。順序を入れ替えられる三角、まるの12通りより少ない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q14.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、白い星、まるです。白い星、まるの順とまる、白い星の順を合わせて2かける1かける3イコール6通りになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q14.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これは、丸同士の9通りなど、ほかの組合せより多いです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "☆・☆",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "△・△",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "○・○",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "△・○",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "☆・○",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q14.14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "☆",
+      "meaning": "図の形・マーク",
+      "reading": "白い星"
+    },
+    {
+      "literal": "△",
+      "meaning": "図の形・マーク",
+      "reading": "三角"
+    },
+    {
+      "literal": "○",
+      "meaning": "図の形・マーク",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・関係・移動",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係・移動",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q14.10",
+      "kind": "calc",
+      "title": "サイコロ",
+      "rows": [
+        [
+          "三角の後に丸",
+          "2 × 3 ＝ 6通り"
+        ],
+        [
+          "丸の後に三角",
+          "3 × 2 ＝ 6通り"
+        ],
+        [
+          "順序を合わせる",
+          "12通り / 36通り"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "サイコロ",
+          "2個"
+        ],
+        [
+          "星、三角、丸の面",
+          "1面、2面、3面"
+        ]
+      ]
+    }
+  ]
+}
