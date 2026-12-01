@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[1]"
       ],
-      "say": "正解は1番です。クライエントの発言内容の中核部分をまとめて返すという記述です。",
+      "say": "正解は1番。相談者が話した内容の中心を、短い言葉にして返すことです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "発言内容の中核部分を短くまとめて返すのが言い換えの説明として妥当です。",
+      "say": "1番は、発言の中心部分をまとめて返すという説明です。言い換えは、長い話から大事な点を取り出し、聞き取った意味を相手に確かめます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "発言に含まれる感情を鏡のように返すのは、感情の反映、であり、言い換えではありません。",
+      "say": "2番は、気持ちを鏡のように返す方法でした。たとえば悔しかったのですね、と返すのは感情の反映です。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "表情、姿勢、しぐさなどを受け止めるのは、かかわり行動やクライエント観察技法に当たる内容です。",
+      "say": "3番は、表情、姿勢、しぐさを受け止めるという説明です。言葉以外の手がかりにも注意する、観察やかかわりの技法です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "他者がクライエントをどう見ているかを伝えるのは、フィードバック、に当たり、言い換えではありません。",
+      "say": "4番は、他の人からどう見えているかを伝える方法でした。相手に外からの見え方を返す、フィードバックに当たります。",
       "transform_codes": [
         "format"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "言い換えは、話の中核がどう伝わったかを短く返して確かめる技法です。",
+      "say": "言い換えでは話の中身の要点を返し、感情の反映ではその話にこもった気持ちを返します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -169,7 +169,7 @@
       "verdict": "correct",
       "judgement_span": "クライエントの発言内容の中核部分をまとめて返す。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "クライエントの発言内容の感情部分を鏡映的に返す。",
       "error_span": "クライエントの発言内容の感情部分を鏡映的に返す。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "クライエントの表情、姿勢、しぐさなどを受け止める。",
       "error_span": "クライエントの表情、姿勢、しぐさなどを受け止める。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,8 +193,38 @@
       "verdict": "incorrect",
       "judgement_span": "他者がクライエントをどう見ているかを伝える。",
       "error_span": "他者がクライエントをどう見ているかを伝える。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "面談で何を受け止め、返すか",
+      "rows": [
+        [
+          "言い換え",
+          "発言の中身の要点"
+        ],
+        [
+          "感情の反映",
+          "言葉にこもった気持ち"
+        ],
+        [
+          "観察",
+          "表情、姿勢、しぐさ"
+        ],
+        [
+          "フィードバック",
+          "他者から見た様子"
+        ]
+      ]
     }
   ]
 }

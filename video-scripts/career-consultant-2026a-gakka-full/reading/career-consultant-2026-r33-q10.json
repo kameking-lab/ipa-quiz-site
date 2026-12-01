@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[2]"
       ],
-      "say": "正解は2番です。遂行行動の達成です。",
+      "say": "正解は2番。自分でやり遂げた成功の経験です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "遂行行動の達成、実際にやり遂げた成功体験、は4つの情報源の一つで、最も強力とされています。",
+      "say": "2番は、遂行行動の達成でした。自己効力感とは、ある行動を自分でもできそうだという見通しです。例えば一度人前で発表できた経験は、次も発表できるという感覚を支えます。",
       "transform_codes": [
         "format"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "内発的動機は、デシらの動機づけ研究で用いられる概念であり、自己効力感の4つの情報源には含まれない。",
+      "say": "1番は、内発的動機でした。楽しい、面白いという理由で取り組む気持ちで、できるという見通しとは区別します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "自己決定性は、デシとライアンの自己決定理論の概念であり、自己効力感の情報源ではありません。",
+      "say": "3番は、自己決定性でした。自分で選んで行動するという考え方で、別の動機づけの理論の用語です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "外発的動機も動機づけ研究の概念であり、自己効力感の4つの情報源には含まれない。",
+      "say": "4番は、外発的動機です。ごほうびなど外から与えられる理由で動くことで、バンデューラの四つの情報源には入りません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自己効力感は、実際の経験や、他者の行動を見た経験などを手掛かりに形成されます。",
+      "say": "自分にもできるという見通しを支える情報の一つは、自分で実際にやり遂げた経験です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -165,7 +165,7 @@
       "verdict": "incorrect",
       "judgement_span": "内発的動機",
       "error_span": "内発的動機",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "自己決定性",
       "error_span": "自己決定性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,8 +189,38 @@
       "verdict": "incorrect",
       "judgement_span": "外発的動機",
       "error_span": "外発的動機",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "自己効力感を支える4つの情報源",
+      "rows": [
+        [
+          "達成経験",
+          "自分でやり遂げた"
+        ],
+        [
+          "代理経験",
+          "他の人ができるのを見た"
+        ],
+        [
+          "言語的説得",
+          "人から励まされた"
+        ],
+        [
+          "心身の状態",
+          "緊張や気分から判断する"
+        ]
+      ]
     }
   ]
 }

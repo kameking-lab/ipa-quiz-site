@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[2]"
       ],
-      "say": "正解は2番です。十分な情報を得るという記述です。",
+      "say": "正解は2番。決定に必要な情報を十分に得ることです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "目的を明確にした後、意思決定に必要な情報を十分に収集することは、連続的意思決定プロセスの基本ステップです。",
+      "say": "2番は、十分な情報を得るという項目でした。選んだらどうなるかを比べるには、まず情報を集めて、選べる道を整理します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "前期理論では、情報をもとに可能な選択肢を挙げ、それぞれの結果を予測、評価して選ぶという段階を踏む。最良の選択肢に気づく、ことはステップとして定められていない。",
+      "say": "1番は、最良の選択肢に気づくという内容です。直感で気づく段階ではなく、情報からそれぞれの結果を予測して選びます。",
       "transform_codes": [
         "format"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "積極的不確実性、はジェラットが後期、1989年、に提唱した考え方であり、前期の連続的意思決定プロセスのステップではありません。",
+      "say": "3番は、積極的不確実性でした。将来が不確かでも柔軟に考えるという、ジェラットの後期の発想です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "キャリアにカオス理論を取り入れたのはプライアーとブライトらであり、ジェラットの連続的意思決定プロセスの段階ではありません。",
+      "say": "4番は、カオス理論で結果を評価するという内容でした。この考え方をキャリアに取り入れたのは、プライアーやブライトです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "意思決定は一度きりの選択ではなく、新しい情報を得て見直せる連続した過程です。",
+      "say": "ジェラットの連続的な意思決定では、目的をはっきりさせて情報を集め、選んだ結果を見積もります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "最良の選択肢に気づく。",
       "error_span": "最良の選択肢に気づく。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -175,7 +175,7 @@
       "verdict": "correct",
       "judgement_span": "十分な情報を得る。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -183,7 +183,7 @@
       "verdict": "incorrect",
       "judgement_span": "情報の積極的不確実性を検討する。",
       "error_span": "情報の積極的不確実性を検討する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -191,8 +191,34 @@
       "verdict": "incorrect",
       "judgement_span": "カオス理論の観点から結果の望ましさを評価する。",
       "error_span": "カオス理論の観点から結果の望ましさを評価する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "ジェラットの意思決定",
+      "rows": [
+        [
+          "1. 目的",
+          "何を決めたいか確認"
+        ],
+        [
+          "2. 情報",
+          "必要な情報を集める"
+        ],
+        [
+          "3. 比較",
+          "選択肢と予想される結果を比べる"
+        ]
+      ]
     }
   ]
 }

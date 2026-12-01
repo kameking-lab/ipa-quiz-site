@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[2]"
       ],
-      "say": "正解は2番です。相談者とキャリアコンサルタント、相談者と関連のある関係者や組織、それぞれのために実施されるという記述です。",
+      "say": "正解は2番。相談者と担当者、さらに関係者や組織のために相談を振り返ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "総括は、相談者とキャリアコンサルタント、相談者と関わる関係者や組織のそれぞれのために実施されるものです。",
+      "say": "2番は、相談した本人だけでなく、担当者や関係者、組織にも総括が役立つという内容です。総括とは、相談を通じて何が変わったかを振り返り、今後に生かすことです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "相談者の行動が実際に変わったかどうかは、相談の成果を判断する重要な観点です。",
+      "say": "1番は、本人の行動が変わったかは重要でないという内容です。求人に応募するなど、実際の行動も相談の成果を判断する材料です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "相談者の主観的評価だけでなく、目標の達成度など客観的な観点も含めて行います。",
+      "say": "3番は、本人の感じ方だけで評価するという内容です。本人の受け止めに加え、目標をどこまで達成できたかを確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "進歩や成果の評価は、キャリアコンサルタントが一方的に行うものではなく、相談者自身が自己評価できるよう支援することが重視されます。",
+      "say": "4番は、相談員が成果を評価する役割を担うという説明です。相談員が一方的に決めず、本人が自分の変化を振り返れるようにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "総括では、相談で生まれた変化を整理し、次に生かせる情報にします。",
+      "say": "相談の総括では、本人が感じた変化と、行動や目標の達成を一緒に確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -163,7 +163,7 @@
       "verdict": "incorrect",
       "judgement_span": "実際に相談者の行動が変わったかどうかは重要ではない。",
       "error_span": "実際に相談者の行動が変わったかどうかは重要ではない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -171,7 +171,7 @@
       "verdict": "correct",
       "judgement_span": "相談者とキャリアコンサルタント、相談者と関連のある関係者や組織、それぞれのために実施される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     },
     {
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "相談者の主観的評価のみに基づいて行われる。",
       "error_span": "相談者の主観的評価のみに基づいて行われる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -187,8 +187,34 @@
       "verdict": "incorrect",
       "judgement_span": "相談者の進歩や成果を評価するのは、キャリアコンサルタントの役割である。",
       "error_span": "相談者の進歩や成果を評価するのは、キャリアコンサルタントの役割である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "相談の終わりに確かめること",
+      "rows": [
+        [
+          "本人の見方",
+          "自分で成長を振り返る"
+        ],
+        [
+          "行動の変化",
+          "目標に沿って何ができたかを確かめる"
+        ],
+        [
+          "今後",
+          "相談者や関係者の支援に生かす"
+        ]
+      ]
     }
   ]
 }

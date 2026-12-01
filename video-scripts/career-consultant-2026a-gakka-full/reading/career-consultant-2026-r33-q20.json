@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[4]"
       ],
-      "say": "正解は4番です。労働力人口を15歳以上人口で割って、100を掛けて求める。",
+      "say": "正解は4番。労働力人口を15歳以上人口で割り、100を掛けます。",
       "transform_codes": [
         "format"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "労働力人口には、就業者と完全失業者が含まれます。この人数を15歳以上の人口で割り、100を掛けて割合を求めます。",
+      "say": "4番は、労働力人口を15歳以上の人口で割る式です。条件は、15歳以上を全体とし、就業者と完全失業者を数えることです。二つを足して15歳以上人口で割り、100を掛けてパーセントにします。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "15歳以上人口に占める就業者の割合は就業率であり、労働力率ではありません。",
+      "say": "2番は、働いている人だけを15歳以上人口で割る式です。失業して仕事を探す人は数えないので、これは就業率になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "労働力率を求めるときは、分母の人口と分子の労働力人口を区別します。",
+      "say": "労働力率では、働いている人と、働きたいのにまだ仕事が見つかっていない完全失業者を合わせます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -157,7 +157,7 @@
       "verdict": "incorrect",
       "judgement_span": "就業者数／15 歳以上人口 ✕100 で求められる。",
       "error_span": "就業者数／15 歳以上人口 ✕100 で求められる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -181,6 +181,35 @@
     {
       "claim": "労働力率の算出方法",
       "source": "https://www.stat.go.jp/data/roudou/definit.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "労働力率の計算",
+      "rows": [
+        [
+          "分子",
+          "就業者数 ＋ 完全失業者数"
+        ],
+        [
+          "分母",
+          "15歳以上人口"
+        ],
+        [
+          "労働力率",
+          "分子 ÷ 分母 × 100"
+        ]
+      ],
+      "pinned_numbers": [
+        "分母 15歳以上人口",
+        "百分率への換算 100倍"
+      ],
+      "progressive": true
     }
   ]
 }

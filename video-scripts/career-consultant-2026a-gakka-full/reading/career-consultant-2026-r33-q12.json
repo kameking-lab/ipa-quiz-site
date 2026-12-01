@@ -112,7 +112,7 @@
       "source_ref": [
         "choices[1]"
       ],
-      "say": "正解は1番です。フロイト、イニシャルはエス。キーワードは前意識。",
+      "say": "正解は1番。フロイトと前意識の組み合わせです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "前意識は、ふだんは意識されていないが注意を向ければ思い出せる領域であり、フロイトの局所論の概念です。",
+      "say": "1番は、フロイトと前意識でした。前意識は、今は意識していなくても、注意を向けると思い出せることです。例えば、聞かれて思い出せる昨日の出来事が当たります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "バーンは交流分析の創始者で、キーワードは自我状態、ピー、エー、シー、ストローク、ゲーム、脚本などです。ゲシュタルト、ワークはパールズのゲシュタルト療法の技法です。",
+      "say": "2番は、バーンとゲシュタルト・ワークです。バーンは、会話ややり取りを分析する交流分析を提唱しました。",
       "transform_codes": [
         "number_unit"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "パールズはゲシュタルト療法の提唱者で、今ここ、での気づきやエンプティ、チェアなどが知られる。系統的脱感作法はウォルピが開発した行動療法の技法です。",
+      "say": "3番は、パールズと系統的脱感作法でした。段階を追って恐怖に慣れるこの方法は、ウォルピの行動療法の技法です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エリスは論理療法、アールイービーティー、の提唱者で、エービーシー、ディーイー、理論や非合理的信念がキーワードです。ミラクルクエスチョンは、ド、シェイザーとバーグらの解決志向アプローチの技法です。",
+      "say": "4番は、エリスとミラクルクエスチョンです。エリスは考え方に働きかける論理療法を提唱し、ミラクルクエスチョンは解決志向の技法です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "理論の用語は、その言葉が指す働きと提唱者を組にして覚えます。",
+      "say": "心理療法の提唱者は、何を観察し、どう働きかける理論なのかと結びつけると区別できます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "バーン（Berne, E.）・・・ゲシュタルト・ワーク",
       "error_span": "バーン（Berne, E.）・・・ゲシュタルト・ワーク",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "パールズ（Perls, F. S.）・・・系統的脱感作法",
       "error_span": "パールズ（Perls, F. S.）・・・系統的脱感作法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "エリス（Ellis, A.）・・・ミラクルクエスチョン",
       "error_span": "エリス（Ellis, A.）・・・ミラクルクエスチョン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -227,6 +227,36 @@
       "literal": "DE",
       "meaning": "英字表記",
       "reading": "英字の読み"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "提唱者と理論",
+      "rows": [
+        [
+          "フロイト",
+          "前意識、精神分析"
+        ],
+        [
+          "バーン",
+          "交流分析"
+        ],
+        [
+          "パールズ",
+          "ゲシュタルト療法"
+        ],
+        [
+          "エリス",
+          "論理療法"
+        ]
+      ]
     }
   ]
 }
