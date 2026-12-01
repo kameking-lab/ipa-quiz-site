@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。腹水による食欲不振、という肢です。",
+      "say": "正解は2番。最も適応になりにくいのは、腹水による食欲不振です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "緩和的照射は腫瘍の縮小を通じて出血、痛み、脳症状、脊髄圧迫などを軽減する。腹水自体による食欲不振は局所照射で改善しにくく、選択肢では2が最も適応になりにくい。",
+      "say": "緩和的な照射では、腫瘍が起こす症状を軽くするため、その場所に放射線を当てます。2番は、お腹に液体がたまる腹水で食欲が落ちた場合でした。腹水自体を局所の照射で減らすのは難しいため、この中では選びにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。腫瘍からの出血に対して止血目的の照射が行われる。",
+      "say": "1番は胃がんによる出血でした。出血している腫瘍に当て、血を止める目的で使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。多発性脳転移による症状や進行を抑える目的で脳への照射を検討する。",
+      "say": "3番は脳に転移がいくつもある場合でした。脳の症状や病気の進み方を抑えるために検討します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。有痛性骨転移の疼痛緩和は放射線治療の代表的な適応である。",
+      "say": "4番は骨の転移が痛む場合でした。痛む場所に照射し、痛みを軽くする代表的な使い方です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。脊髄圧迫による神経障害の防止、軽減のため、緊急の治療として照射が検討される。",
+      "say": "5番は骨の転移が脊髄を圧迫する場合でした。神経が傷むのを防ぐため、急いで照射を検討することがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "緩和照射は、局所の腫瘍による症状を軽減する治療です。",
+      "say": "緩和照射は、腫瘍が直接起こす出血、痛み、神経の圧迫などに向いています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "胃癌による出血",
       "error_span": "胃癌による出血",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "疼痛を有する転移性骨腫瘍",
       "error_span": "疼痛を有する転移性骨腫瘍",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q24/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "緩和照射で軽くしたい症状",
+      "rows": [
+        [
+          "腫瘍のある部位に照射",
+          "出血、痛み、圧迫など"
+        ],
+        [
+          "腹水による食欲不振",
+          "腹水自体は局所照射で改善しにくい"
+        ]
+      ]
     }
   ]
 }

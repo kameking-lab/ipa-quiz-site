@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番と4番。ペースメーカ、硫酸バリウム、という肢です。",
+      "say": "正解は3番と4番。ペースメーカーと硫酸バリウムで、信号が欠けます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "骨シンチグラフィで集積欠損、コールド、となるのは、放射線を遮蔽、吸収する物体が体表や体内にある場合である。金属、ペースメーカなど、や高密度の造影剤、硫酸バリウム、が該当する。一方、乳腺や尿汚染、投与部位漏れは集積増加、ホット、となる。",
+      "say": "骨シンチグラフィでは、体から出る放射線を測って骨の様子を見ます。3番のペースメーカーの金属と、4番の硫酸バリウムという濃い造影剤は、放射線をさえぎります。その後ろでは装置に届く信号が減るため、欠損に見えます。授乳中の乳房や、尿や投与薬が漏れた所では、逆に信号が強くなる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "体内の放射能の増加と、放射線の吸収による欠損を区別します。",
+      "say": "放射線をさえぎる物は暗い欠損を作り、検査薬が集まった場所は明るく見えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -246,6 +246,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q20/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "骨シンチグラフィで信号が変わる理由",
+      "rows": [
+        [
+          "信号が欠ける",
+          "金属や硫酸バリウムで放射線がさえぎられる"
+        ],
+        [
+          "信号が増える",
+          "薬の集積、尿や薬液の漏れ"
+        ]
+      ]
     }
   ]
 }

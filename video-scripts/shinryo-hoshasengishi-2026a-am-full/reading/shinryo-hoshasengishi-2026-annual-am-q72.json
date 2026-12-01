@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。波高弁別レベルを超えたパルスの数を計数する、という肢です。",
+      "say": "正解は5番。波の高さが設定した基準を超えたときに数えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ジーエム計数管の放電後は回復までパルス波高が変化する。計数回路は設定した波高弁別レベルを超えるパルスを数えるので5番が正しい。",
+      "say": "ジーエム計数管は、放射線が入ると短い電圧の波を出します。5番は、その波が設定した高さを超えたときに1回と数えるという記述でした。放電の直後は検出が回復しきらず、波が出ても低くなることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。分解時間は放電後に再び弁別レベルを超えるパルスを得られるまでの最短時間。提示画像のビーの長い区間をそのまま分解時間とする説明は不適切。",
+      "say": "1番はビーの区間を分解時間とする記述でした。分解時間は、次の波が数えられる高さまで戻るのに必要な時間です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。計数できない区間が短いほど次の事象を検出しやすく、数え落としは少なくなる。『短いほど多い』は逆。",
+      "say": "2番はエーの区間が短いほど数え落としが増えるという記述でした。検出できない時間が短ければ、次の波を数えやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ジーエム領域の波高は入射粒子のエネルギーに比例せず、ベータ線エネルギーを得られない。",
+      "say": "3番は波からベータ線のエネルギーが分かるという記述でした。この装置の波の高さは、放射線のエネルギーに比例しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。放射能の強さは主に単位時間の計数と関係し、各パルスの波高に比例しない。",
+      "say": "4番は波の高さが放射能に比例するという記述でした。放射能の強さに関係するのは、一定時間に数えた回数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "パルスを数える仕組みと、波高から分かる情報を区別します。",
+      "say": "ジーエム計数管では波の高さを基準と照らし合わせ、超えた波の回数を数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "A が短いほど数え落としが多くなる。",
       "error_span": "A が短いほど数え落としが多くなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "図からβ 線のエネルギーを取得できる。",
       "error_span": "図からβ 線のエネルギーを取得できる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "出力電圧の高さは放射能の強さに比例する。",
       "error_span": "出力電圧の高さは放射能の強さに比例する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -337,6 +337,27 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "GM計数管で波を数える条件",
+      "rows": [
+        [
+          "波が低い",
+          "設定した高さ以下なら数えない"
+        ],
+        [
+          "波が高い",
+          "設定した高さを超えたら1回と数える"
+        ],
+        [
+          "放射能の強さの手掛かり",
+          "一定時間の計数"
+        ]
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。出力像変換部では入力時の約100 倍に増幅された可視光に変換される、という肢です。",
+      "say": "正解は5番。誤りは、出力像の明るさの増幅を約100倍とする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "イメージインテンシファイアでは、エックス線を光、光を電子に変え、電子の加速と像の縮小で出力像を明るくします。輝度増強は通常数千倍程度で、約百倍とする五番が誤りです。",
+      "say": "イメージインテンシファイアは、エックス線で作った像を明るくする装置です。光をいったん電子の並びに変え、電子を加速し、狭い範囲に集めて再び光にします。5番は明るさが約100倍になるという記述でした。通常は、数千倍の規模で明るくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。真空管状の容器に変換、電子光学系を収納する。",
+      "say": "1番は管状の容器に収めるという記述でした。容器の中を真空にして、電子を動かします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。入力蛍光面でエックス線を可視光へ変換する。",
+      "say": "2番はエックス線を光に変えるという記述でした。初めに蛍光面で、エックス線を目に見える光にします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。入力窓には吸収を抑える薄いアルミニウム等を用いる。",
+      "say": "3番は入力窓にアルミニウムを使うという記述でした。薄くしてエックス線が吸収されにくいようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。エックス線、電子パターン、出力像の各変換部で構成される。",
+      "say": "4番は、エックス線の変換、電子への変換、出力像への変換の3つで構成されるという記述でした。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "輝度増強は、電子の加速と像の縮小によって得られます。",
+      "say": "入力した像を電子に変えて集め、再び光にすることで像を大きく明るくします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "管状の容器に収納されている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "correct",
       "judgement_span": "X 線変換部、電子パターン変換部、出力像変換部からなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q75/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "イメージインテンシファイアの流れ",
+      "rows": [
+        [
+          "入力",
+          "X線を蛍光面で光に変える"
+        ],
+        [
+          "途中",
+          "光から電子を作り、加速して集める"
+        ],
+        [
+          "出力",
+          "電子から明るい光の像を作る"
+        ]
+      ]
     }
   ]
 }

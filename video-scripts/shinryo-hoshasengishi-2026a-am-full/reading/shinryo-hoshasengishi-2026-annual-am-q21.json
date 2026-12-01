@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。局所的な治療ができる、という肢です。",
+      "say": "正解は1番。狙った場所に放射線を当てる、局所治療ができます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "外部放射線治療は体外から標的に線量を集中して行う局所療法である。全身状態や腫瘍の性質に応じて適応を判断し、機能や形態を温存できることも利点となる。",
+      "say": "外部放射線治療では、体の外から腫瘍などに放射線を当てます。1番は局所的に治療できるという記述でした。必要な場所に線量を集め、周りの組織への影響を抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。年齢だけで適応が否定されるわけではなく、高齢者にも全身状態等に応じて行われる。",
+      "say": "2番は高齢者に使えないという記述でした。年齢に加え、全身の状態や病気の性質を見て決めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。良性疾患でもケロイドなど放射線治療が用いられる場合があるため、一律に適応外ではない。",
+      "say": "3番は良性腫瘍には使わないという記述でした。悪性でなくても、病変や条件に応じて放射線治療を行う場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。臓器を切除せずに治療でき、機能や形態の温存を目指せる。",
+      "say": "4番は臓器の働きや形を保てないという記述でした。切り取らずに治療するため、形や働きを保てる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。腫瘍制御は病期、部位、組織型等で異なり、手術より常に確実性が高いとはいえない。",
+      "say": "5番は手術より確実に腫瘍を抑えるという記述でした。どの治療が有効かは、腫瘍の部位や種類、広がりで変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "年齢だけでなく、標的と全身状態から治療の適応を判断します。",
+      "say": "外から狙った部位を治療できるため、病気に応じて臓器の形や働きを残せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "高齢者には適応がない。",
       "error_span": "高齢者には適応がない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "臓器の機能や形態を温存できない。",
       "error_span": "臓器の機能や形態を温存できない。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "手術療法と比較して腫瘍制御の確実性が高い。",
       "error_span": "手術療法と比較して腫瘍制御の確実性が高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -290,6 +290,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q21/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "外からの放射線で行う局所治療",
+      "rows": [
+        [
+          "照射する場所",
+          "腫瘍など狙った範囲"
+        ],
+        [
+          "周りの組織",
+          "影響を抑え、臓器の働きや形を保つ場合がある"
+        ]
+      ]
     }
   ]
 }

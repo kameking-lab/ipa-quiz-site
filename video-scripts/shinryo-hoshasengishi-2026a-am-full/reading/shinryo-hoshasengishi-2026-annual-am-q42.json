@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。上腸間膜静脈、という肢です。",
+      "say": "正解は5番。腸から血液を集める上腸間膜静脈です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "上腸間膜静脈は腸管からの静脈血を集め、脾静脈と合流して門脈を形成する。",
+      "say": "門脈は、消化管などから集めた血液を肝臓に運ぶ静脈です。5番の上腸間膜静脈は、小腸などから血液を集めます。脾臓の静脈と合わさって、門脈になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。奇静脈は上大静脈へ流入する。",
+      "say": "1番の奇静脈は、胸の壁などから血液を集め、上大静脈へ流れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。腎静脈は下大静脈へ流入する。",
+      "say": "2番の腎静脈は、腎臓の血液を下大静脈へ流します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。肺静脈は左心房へ流入する。",
+      "say": "3番の肺静脈は、肺からの血液を心臓の左心房へ戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。下大静脈は右心房へ流入し、門脈へは入らない。",
+      "say": "4番の下大静脈は、体の下半分からの血液などを心臓の右心房へ戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "門脈は消化管などから肝臓へ血液を運びます。",
+      "say": "腸からの上腸間膜静脈と脾静脈が合流し、門脈として肝臓へ向かいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "奇静脈",
       "error_span": "奇静脈",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "腎静脈",
       "error_span": "腎静脈",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "肺静脈",
       "error_span": "肺静脈",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "下大静脈",
       "error_span": "下大静脈",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q42/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "門脈へ集まる血液",
+      "rows": [
+        [
+          "腸から",
+          "上腸間膜静脈"
+        ],
+        [
+          "脾臓から",
+          "脾静脈"
+        ],
+        [
+          "合流した先",
+          "門脈から肝臓へ"
+        ]
+      ]
     }
   ]
 }

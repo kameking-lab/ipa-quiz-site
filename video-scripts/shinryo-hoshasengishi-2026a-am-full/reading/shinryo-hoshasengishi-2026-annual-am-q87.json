@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。二重造影では胃小区を描出する、という肢です。",
+      "say": "正解は2番。二重造影では、胃の表面の細かい模様である胃小区が写ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "二重造影ではバリウムが粘膜に薄く付着し、ガスで胃を展開して胃小区等の細かい粘膜構造を描出する。",
+      "say": "胃の粘膜の表面には、細かく区切られた模様があります。2番の二重造影では、バリウムを薄く表面に付け、気体で胃を広げます。表面の細かい凹凸がバリウムで縁取られ、胃小区が写ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。発泡剤で主に二酸化炭素を発生させ、窒素ではない。",
+      "say": "1番は窒素で胃を広げるという記述でしたが、発泡剤で主に二酸化炭素を発生させます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。二重造影の通常の使用量として500 ミリリットルは過大。",
+      "say": "3番はバリウムを500ミリリットル使うという記述でした。二重造影で通常使う量としては多すぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。半立位第2斜位は主に胃上部を展開し、幽門部の描出法という説明は不適切。",
+      "say": "4番は半分起こした第2斜位で胃の出口を写すという記述でした。この姿勢では主に胃の上部を広げます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ブラウン法の前処置は注腸造影など下部消化管検査で用いる。",
+      "say": "5番のブラウン法による前処置は、大腸に造影剤を入れる下部の検査などで用います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "二重造影では、薄いバリウムとガスで粘膜を描出します。",
+      "say": "薄いバリウムと気体を組み合わせると、胃の表面の細かい模様を写せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "窒素で胃を膨らませる。",
       "error_span": "窒素で胃を膨らませる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "硫酸バリウムの使用量は500 mL 程度である。",
       "error_span": "硫酸バリウムの使用量は500 mL 程度である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "Brown〈ブラウン〉法による前処置を実施する。",
       "error_span": "Brown〈ブラウン〉法による前処置を実施する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -315,6 +315,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q87/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "胃の二重造影の仕組み",
+      "rows": [
+        [
+          "バリウム",
+          "粘膜に薄く付着"
+        ],
+        [
+          "ガス",
+          "胃を広げる"
+        ],
+        [
+          "結果",
+          "胃小区などが写る"
+        ]
+      ]
     }
   ]
 }

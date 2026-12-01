@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。白血球数、という肢です。",
+      "say": "正解は4番。感染への反応で、白血球数が増えやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "細菌性肺炎では感染に対する炎症反応で、とくに好中球を中心とした白血球数の増加が起こりやすい。",
+      "say": "白血球は、体に入った病原体に対処する血液の細胞です。4番の白血球数は、細菌性肺炎で上がりやすい値です。特に、細菌を取り込む好中球が増えることが手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。赤血球数の増加は細菌性肺炎の典型的な炎症所見ではない。",
+      "say": "1番の赤血球数は、酸素を運ぶ細胞の数で、肺炎で典型的に増える項目ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。血色素量は貧血等の指標で、細菌性肺炎による異常高値の代表ではない。",
+      "say": "2番の血色素量は、酸素を運ぶヘモグロビンの量です。主に貧血などの評価に使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ヘマトクリットは赤血球の容積比で、典型的な感染指標ではない。",
+      "say": "3番のヘマトクリット値は、血液の量のうち赤血球が占める割合です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。血小板が反応性に増える場合はあるが、本問で可能性が高い代表的指標は白血球数である。",
+      "say": "5番の血小板数も炎症に反応して増える場合がありますが、細菌性肺炎で代表的に増えるのは白血球です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "感染に対する炎症反応と、血球の変化を結び付けます。",
+      "say": "細菌性肺炎を調べる血液検査では、炎症に反応する白血球、特に好中球に着目します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "赤血球数",
       "error_span": "赤血球数",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "ヘマトクリット値",
       "error_span": "ヘマトクリット値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "血小板数",
       "error_span": "血小板数",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -290,6 +290,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q47/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "細菌性肺炎で着目する血液の細胞",
+      "rows": [
+        [
+          "白血球",
+          "感染に反応して増えやすい"
+        ],
+        [
+          "好中球",
+          "白血球のうち、細菌への対応を担う"
+        ]
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。造血細胞は高感受性である、という肢です。",
+      "say": "正解は5番。造血細胞は放射線の影響を受けやすい細胞です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "一般に分裂が盛んで未分化な細胞ほど放射線感受性が高い。造血細胞は増殖が盛んなため高感受性である。",
+      "say": "感受性は、同じ線量でどの程度影響が出やすいかです。5番の造血細胞は、血液の細胞を供給するため、盛んに増えます。一般に、まだ役割が決まりきっておらず、分裂する力が高い細胞は、放射線の影響を受けやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。細胞の大きさは感受性を一律に決める指標ではない。",
+      "say": "1番は細胞が大きいほど影響を受けるという記述でした。大きさだけで影響の受けやすさは決まりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。一般に分化度が低いほど感受性が高く、肢は逆。",
+      "say": "2番は役割が決まった細胞ほど受けやすいという記述でした。一般には、役割が決まる前の細胞のほうが受けやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。一般に分裂能が高いほど感受性が高く、肢は逆。",
+      "say": "3番は分裂する力が低いほど受けやすいという記述でした。一般に、盛んに分裂する細胞のほうが影響を受けやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。成熟神経細胞は分裂が乏しく、比較的低感受性。",
+      "say": "4番は神経細胞が影響を受けやすいという記述でした。成熟した神経細胞はほとんど分裂しないため、比較的影響を受けにくい細胞です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "分裂が盛んで未分化な細胞ほど、一般に放射線感受性が高くなります。",
+      "say": "細胞の放射線感受性は、一般に、役割がどの程度決まり、どれだけ分裂するかと関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "細胞が大きいほど高い。",
       "error_span": "細胞が大きいほど高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "分化度が高いほど高い。",
       "error_span": "分化度が高いほど高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "分裂能が低いほど高い。",
       "error_span": "分裂能が低いほど高い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -290,6 +290,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q59/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "放射線に対する細胞の感受性",
+      "rows": [
+        [
+          "造血細胞",
+          "盛んに分裂し、感受性が高い"
+        ],
+        [
+          "成熟した神経細胞",
+          "分裂が少なく、比較的低い"
+        ]
+      ]
     }
   ]
 }

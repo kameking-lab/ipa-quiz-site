@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。ダイナミックシーティー 検査では非イオン性水溶性ヨード造影剤を使用する、という肢です。",
+      "say": "正解は5番。非イオン性水溶性ヨード造影剤を使ってダイナミック撮影を行います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "腹部ダイナミックシーティーでは非イオン性水溶性ヨード造影剤を静注し、時相ごとに撮影する。通常は両上肢を挙上して体幹のアーチファクトを減らす。",
+      "say": "ダイナミックシーティーは、血管に造影剤を入れ、時間を変えて何度か撮る方法です。5番は、水に溶けるヨード造影剤を使うという記述でした。時間ごとの写り方から、血管や臓器の血流の違いを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。一般的な腹部シーティーで心電同期を通常用いるわけではない。",
+      "say": "1番の心電同期は、心臓の動きに撮影を合わせます。一般の腹部撮影で通常は行いません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。造影前に一律の水分制限を行わず、脱水を避ける。食事制限とは区別する。",
+      "say": "2番は水分制限でした。食事の制限と分けて考え、一律に水分を制限せず脱水を避けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。胸骨上窩は腹部の撮影範囲、位置決めの基準として不適切。",
+      "say": "3番の胸骨上窩は胸の骨の上にあるくぼみで、腹部の位置決めには適しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。両手を体幹横に下ろすと高吸収体によるアーチファクトを生じやすく、可能なら挙上する。",
+      "say": "4番は両腕を体の横に下ろすという記述でした。腕の骨で筋状の影が出ないよう、可能なら腕を上げます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "腹部ダイナミックシーティーは、造影後の時相を追う検査です。",
+      "say": "腹部ダイナミックシーティーでは、造影剤が血管や臓器を移動する様子を時間ごとに撮ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "心電同期撮影を行う。",
       "error_span": "心電同期撮影を行う。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "位置決めの基準点は胸骨上窩とする。",
       "error_span": "位置決めの基準点は胸骨上窩とする。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -295,6 +295,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q89/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "腹部ダイナミックCT",
+      "rows": [
+        [
+          "静脈から",
+          "非イオン性水溶性ヨード造影剤を注入"
+        ],
+        [
+          "時間を変えて撮影",
+          "血管や臓器の写り方を調べる"
+        ]
+      ]
     }
   ]
 }

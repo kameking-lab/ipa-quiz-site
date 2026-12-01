@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。六点八掛ける十のマイナス三乗グレイです。",
+      "say": "正解は4番。空気カーマは6点8かける10のマイナス3乗グレイです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "空気カーマは、照射線量に、一電離対を作る平均エネルギーを電気素量で割った値を掛けて求めます。与えられた換算から、その値は一クーロン当たり三十四ジュールです。二点零掛ける十のマイナス四乗に三十四を掛けて、六点八掛ける十のマイナス三乗グレイです。",
+      "say": "条件は、照射線量が1キログラム当たり2点0かける10のマイナス4乗クーロンです。空気の分子から電子を1個離すのに平均34電子ボルトを使い、その電子1個の電気の量は1点6かける10のマイナス19乗クーロンです。34電子ボルトをジュールに直し、電気の量で割ると、1クーロン当たり34ジュールになります。照射線量に34を掛けると、4番の値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "照射線量から空気カーマへは、エネルギーと電荷の換算をそろえます。",
+      "say": "照射線量で表した電気の量を、クーロン当たりのジュールを使ってエネルギーに換算します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -311,6 +311,33 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q71/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "照射線量から空気カーマへ",
+      "rows": [
+        [
+          "1対を作るエネルギー",
+          "34 × 1.6 × 10⁻¹⁹ J"
+        ],
+        [
+          "電荷当たり",
+          "上の値 ÷（1.6 × 10⁻¹⁹ C）＝ 34 J/C"
+        ],
+        [
+          "空気カーマ",
+          "2.0 × 10⁻⁴ C/kg × 34 J/C ＝ 6.8 × 10⁻³ Gy"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "2.0 × 10⁻⁴ C/kg",
+        "空気のW値34 eV",
+        "電気素量1.6 × 10⁻¹⁹ C"
+      ]
     }
   ]
 }

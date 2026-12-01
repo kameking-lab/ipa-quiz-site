@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番と2番。オージェ電子と競合して放出される、原子番号が高いほど波長が短くなる、という肢です。",
+      "say": "正解は1番と2番。オージェ電子の放出と競合し、原子番号が大きいほど波長が短くなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "内殻空孔を外殻電子が埋めるとき、特性エックス線とオージェ電子の放出が競合する。原子番号が高いほど遷移エネルギーが大きく波長が短い。",
+      "say": "原子の内側の電子が抜けると、外側の電子がその空いた場所に移れます。1番は、余ったエネルギーをエックス線として出す場合と、別の電子を飛ばす場合が競合するという記述でした。2番は、同じ種類の移り方を比べたとき、原子番号が大きいほど出るエネルギーが大きく、波長は短い、という記述でした。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。殻間のエネルギー差に対応する線スペクトルである。",
+      "say": "3番は連続したスペクトルという記述でした。電子が移る場所の差で決まる値なので、決まったエネルギーに線が現れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。内殻空孔を埋める電子遷移で発生する。中性子との相互作用を直接の機序とする説明は不適切。",
+      "say": "4番は中性子との相互作用で生じるという記述でした。直接の仕組みは、外側の電子が内側の空いた場所に移ることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。原子核の電場で電子が減速して発生するのは制動エックス線。",
+      "say": "5番は電子が原子核の近くで減速する場合でした。そのとき出るのは制動エックス線です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "特性エックス線は、電子殻のエネルギー差に対応する線スペクトルです。",
+      "say": "特性エックス線は、電子が内側へ移るときの差のエネルギーで生じます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "中性子と物質との相互作用によって発生する。",
       "error_span": "中性子と物質との相互作用によって発生する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子が原子核のクーロン力によって減速する過程で発生する。",
       "error_span": "電子が原子核のクーロン力によって減速する過程で発生する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -279,6 +279,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q62/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "電子が内側の空席へ移るとき",
+      "rows": [
+        [
+          "エネルギーの出方1",
+          "特性X線を出す"
+        ],
+        [
+          "エネルギーの出方2",
+          "別の電子が飛び出す"
+        ],
+        [
+          "原子番号が大きい",
+          "特性X線は波長が短くなる"
+        ]
+      ]
     }
   ]
 }

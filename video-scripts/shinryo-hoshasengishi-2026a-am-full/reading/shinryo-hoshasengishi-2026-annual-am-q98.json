@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。免許の登録事項の変更は30 日以内に訂正を申請する、という肢です。",
+      "say": "正解は2番。免許の登録内容が変わったら、30日以内に訂正を申請します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "登録事項を変更したときの訂正申請は、施行令で三十日以内とされています。免許証の返納や死亡時の登録削除とは、手続と期限を分けて押さえます。",
+      "say": "免許の登録内容が変わった場合は、役所の記録も訂正します。2番は、そのための申請を30日以内にするという記述でした。登録の訂正と、手元の免許証を返す手続では期限が違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。一番について。免許を与えるのは厚生労働大臣です。都道府県知事は申請の経由先です。",
+      "say": "1番は都道府県知事が免許証を交付するという記述でした。免許を与えるのは厚生労働大臣で、知事は申請を取り次ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。三番について。免許取消し時の免許証返納は、三十日以内ではなく十日以内です。",
+      "say": "3番は取り消された免許証を30日以内に返すという記述でした。返す期限は10日以内です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番について。再交付後に見つかった旧免許証も、十日以内に返納します。",
+      "say": "4番は、再交付後に見つかった古い免許証を30日以内に返すという記述でした。この返納も10日以内です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。五番について。死亡時の登録削除の申請は、三十日以内です。",
+      "say": "5番は亡くなった場合の登録削除を10日以内に申請するという記述でした。削除の申請は30日以内です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "訂正と返納、登録削除は手続ごとに期限を確認します。",
+      "say": "登録の訂正や死亡時の削除と、免許証を返す手続では期限が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "免許を取り消された者は免許証を30 日以内に返納する。",
       "error_span": "免許を取り消された者は免許証を30 日以内に返納する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -248,7 +248,7 @@
       "verdict": "incorrect",
       "judgement_span": "免許証の再交付後に発見した旧免許証は30 日以内に返納する。",
       "error_span": "免許証の再交付後に発見した旧免許証は30 日以内に返納する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "死亡したときは10 日以内に診療放射線技師籍の登録削除を申請する。",
       "error_span": "死亡したときは10 日以内に診療放射線技師籍の登録削除を申請する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -299,6 +299,23 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=80013000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "診療放射線技師の免許の手続",
+      "rows": [
+        [
+          "登録の変更・死亡時の削除",
+          "30日以内に申請"
+        ],
+        [
+          "取消し・再交付後に旧免許証を発見",
+          "10日以内に返納"
+        ]
+      ]
     }
   ]
 }

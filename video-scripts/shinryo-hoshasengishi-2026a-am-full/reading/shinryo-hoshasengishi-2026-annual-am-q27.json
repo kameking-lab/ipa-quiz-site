@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。光照射野と放射線照射野の一致、という肢です。",
+      "say": "正解は5番。光で示す照射野と、実際の放射線の照射野が一致することです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "光照射野と放射線照射野の一致は、位置、形状が合っているかを確認する幾何学的管理である。他の肢は線量や出力の管理項目である。",
+      "say": "幾何学的管理では、照射の量より、当てる範囲の位置や形を確かめます。5番は、患者に光で示した範囲と、実際に放射線が当たる範囲が一致するという項目でした。線量の値が安定しているかを確かめる項目とは、見る対象が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "幾何学的な管理と、線量や出力の管理を区別します。",
+      "say": "照射の位置や形を管理するには、光で示した範囲と実際に当たる範囲を照らし合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -251,6 +251,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q27/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "直線加速器で管理する項目",
+      "rows": [
+        [
+          "幾何学的管理",
+          "照射する位置・形"
+        ],
+        [
+          "線量の管理",
+          "出力や線量の値"
+        ]
+      ]
     }
   ]
 }

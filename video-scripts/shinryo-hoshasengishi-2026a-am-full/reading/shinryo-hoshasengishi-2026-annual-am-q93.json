@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。括弧、エフピー足すティーエヌ、括弧閉じ、分のエフピー、という肢です。",
+      "say": "正解は2番。実際の陰性例のうち、誤って陽性とされた割合です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "偽陽性率は、実際には陰性の例のうち、陽性と判定した例の割合です。実際の陰性は偽陽性と真陰性の和なので、エフピーとティーエヌの和を分母、エフピーを分子にします。",
+      "say": "実際は陰性の人を陽性と判定するのが、偽陽性です。2番では、分子にその人数、エフピーを置きます。分母は、実際に陰性だった人全員です。誤って陽性としたエフピーと、正しく陰性としたティーエヌを足します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。一番は、実際の陽性例に対する偽陰性の割合で、偽陰性率です。",
+      "say": "1番は、実際の陽性例のうち、誤って陰性とした割合で、偽陰性率です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。三番は、実際の陰性例に対する真陰性の割合で、特異度です。",
+      "say": "3番は、実際の陰性例のうち、正しく陰性とした割合で、特異度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番は、実際の陽性例に対する真陽性の割合で、感度です。",
+      "say": "4番は、実際の陽性例のうち、正しく陽性とした割合で、感度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。五番は、陽性と判定された例に対する真陽性の割合で、陽性的中率です。",
+      "say": "5番は、検査で陽性とされた人のうち、実際も陽性だった割合で、陽性的中率です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "実際の状態を分母、判定結果を分子として率を整理します。",
+      "say": "偽陽性率では、実際に陰性の人たちの中から、誤って陽性にした人を数えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "FN/(FN＋TP)",
       "error_span": "FN/(FN＋TP)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "TN/(FP＋TN)",
       "error_span": "TN/(FP＋TN)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "TP/(FN＋TP)",
       "error_span": "TP/(FN＋TP)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "TP/(FP＋TP)",
       "error_span": "TP/(FP＋TP)",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -350,6 +350,32 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q93/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "偽陽性率の分母と分子",
+      "rows": [
+        [
+          "分子",
+          "誤って陽性とした人数 FP"
+        ],
+        [
+          "分母",
+          "実際は陰性の人数 FP ＋ TN"
+        ],
+        [
+          "偽陽性率",
+          "FP ÷（FP ＋ TN）"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "FP：偽陽性",
+        "TN：真陰性"
+      ]
     }
   ]
 }

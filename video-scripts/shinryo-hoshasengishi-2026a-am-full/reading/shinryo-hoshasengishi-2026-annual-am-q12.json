@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。括弧、ティービー足すティーピー、括弧閉じ、分の、ティービー掛けるティーピー、という肢です。",
+      "say": "正解は5番。両方の半減期を掛け、両方を足した値で割ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "放射性物質は、物理的な壊変と生物学的な排泄の両方によって減ります。そのため、有効半減期の逆数は、物理的半減期の逆数と生物学的半減期の逆数の和です。これを整理すると、両半減期の積を両半減期の和で割った式になります。",
+      "say": "半減期とは、量が半分になる時間です。ここでは放射性物質自体が別の核に変わることと、物質が体の外に出ていくことの両方が起こります。2つの半減期の逆数を足すと、合わさった減り方になります。5番は、その減り方の逆数を取って時間に戻した式です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。三番の式は有効半減期の逆数です。半減期そのものではありません。",
+      "say": "3番は、2つの半減期の逆数を足す式でした。得られるのは減り方の目安であり、時間にするには全体の逆数を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "有効半減期は、二つの半減期の積を和で割ります。",
+      "say": "2種類の減り方を先に足し、逆数を取って、半分になる時間に戻します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -317,6 +317,32 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q12/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "2つの半減期から有効半減期を求める",
+      "rows": [
+        [
+          "減る理由",
+          "核の壊変と体外への排出"
+        ],
+        [
+          "減り方の和",
+          "1/Tp ＋ 1/Tb"
+        ],
+        [
+          "有効半減期",
+          "Tp × Tb ÷（Tp ＋ Tb）"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "Tp＝物理的半減期",
+        "Tb＝生物学的半減期"
+      ]
     }
   ]
 }

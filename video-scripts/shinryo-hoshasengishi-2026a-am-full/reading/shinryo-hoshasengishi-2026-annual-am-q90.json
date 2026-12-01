@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。シー分の、括弧、エー足すビー、括弧閉じ、という肢です。",
+      "say": "正解は1番。エーとビーを足した値を、シーで割ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "心胸郭比は心陰影の最大横径を胸郭内の最大横径で割った値です。心陰影の幅はエーとビーの和、胸郭幅はシーなので、シー分の、エー足すビーとなります。",
+      "say": "心胸郭比は、胸の内側の横幅に対し、心臓の影がどれだけ広いかです。条件は、中央から心臓の右端と左端までがエーとビー、胸の内側の最大幅がシーです。エーとビーを足すと、心臓の影全体の幅になります。この幅をシーで割る式が1番です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "心胸郭比は心陰影の最大横径を胸郭内の最大横径で割った値です。",
+      "say": "中央から左右に測った長さを足して心臓の幅を出し、胸の内側の幅で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -383,6 +383,32 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "心胸郭比の求め方",
+      "rows": [
+        [
+          "心陰影の横幅",
+          "A ＋ B"
+        ],
+        [
+          "胸郭内の最大横幅",
+          "C"
+        ],
+        [
+          "心胸郭比",
+          "（A ＋ B）÷ C"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "A・B：心陰影の左右の長さ",
+        "C：胸郭内の最大幅"
+      ]
     }
   ]
 }

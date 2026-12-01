@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。アイジージー、という肢です。",
+      "say": "正解は4番。アイジージーは母親から胎児へ渡れます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "アイジージーは胎盤のエフシー受容体を介して母体から胎児へ移行し、出生後初期の受動免疫を担う。",
+      "say": "抗体は、体が細菌やウイルスなどを見分けるために作るたんぱく質です。4番のアイジージーは、胎盤にある受け渡し用の受容体を通れます。そのため、赤ちゃんは生まれてしばらく、母親から受け取った抗体を使えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。アイジーエーは主に粘膜分泌液や母乳に存在し、胎盤を通過する主要抗体ではない。",
+      "say": "1番のアイジーエーは、のどや腸などの粘膜の分泌液や母乳に多い抗体です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。アイジーディーは主にビー細胞表面の受容体として働く。",
+      "say": "2番のアイジーディーは、主にビー細胞の表面にあり、外からの情報を受け取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。アイジーイーはアレルギーや寄生虫防御に関わり、胎盤通過抗体ではない。",
+      "say": "3番のアイジーイーは、アレルギー反応や寄生虫への防御に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。アイジーエムは大きな五量体で胎盤を通過しない。",
+      "say": "5番のアイジーエムは、ふつう抗体が5つつながった大きな形であり、胎盤を通りません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "胎盤を通過して胎児へ移る抗体は、アイジージーです。",
+      "say": "胎盤から胎児に渡るのはアイジージーで、母乳などで働くアイジーエーと区別します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "IgA",
       "error_span": "IgA",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "IgD",
       "error_span": "IgD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "IgE",
       "error_span": "IgE",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "IgM",
       "error_span": "IgM",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -315,6 +315,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q43/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "母親から子へ届く抗体",
+      "rows": [
+        [
+          "IgG",
+          "胎盤を通る"
+        ],
+        [
+          "IgA",
+          "母乳や粘膜の分泌液などに含まれる"
+        ]
+      ]
     }
   ]
 }

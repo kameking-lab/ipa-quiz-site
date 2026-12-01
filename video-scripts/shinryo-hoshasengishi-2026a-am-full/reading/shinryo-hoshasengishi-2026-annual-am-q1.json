@@ -153,7 +153,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。画像信号はフーリエ変換後の虚数成分と実数成分の両方を用いて表される、という肢です。",
+      "say": "正解は4番。変換後の実数成分と虚数成分の両方を使います。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -165,7 +165,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エムアールアイの生データは実数成分と虚数成分をもつ複素数データとしてケー空間に収められる。これをフーリエ変換すると複素数の画像データが得られ、位相画像や絶対値画像などの表示には実数成分と虚数成分の両方が使われる。",
+      "say": "エムアールアイの生データには、数の向きを表す情報もあります。実数と虚数を組み合わせると、その向きと大きさを一緒に扱えます。4番は、フーリエ変換で画像のデータにした後、両方の成分を使うという記述でした。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。エムアールアイの信号値はシーティー値のように物質ごとに決まった値をもたない。表示値は撮像条件や再構成のスケーリングで任意に変わる。空気は信号がほぼ0だが、水が1000近傍と決まっているわけではない。",
+      "say": "2番は、水の信号が1000近くと決まるという記述でした。エムアールアイの明るさは撮影条件や表示の調整で変わり、物質ごとに固定した値はありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。信号強度は存在比だけでなくテスラ1、ティー2、プロトン密度、撮像法で決まる。水が常に最高信号になるわけではなく、強調法によっては脂肪や造影された組織のほうが高信号になる。",
+      "say": "5番は、水が体に多いので必ず最も明るいという記述でした。ティー1やティー2は、信号が時間とともにどう変わるかを表します。水や脂肪の明るさは、これらの性質と撮像の設定で変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "生データの空間と画像の空間を分けて押さえましょう。",
+      "say": "エムアールアイでは、実数と虚数を含む生データを変換し、その両成分から画像を作ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -294,6 +294,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q1/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "MRIの生データから画像まで",
+      "rows": [
+        [
+          "k空間",
+          "実数・虚数を含む生データ"
+        ],
+        [
+          "フーリエ変換",
+          "位置ごとの画像データに変換"
+        ],
+        [
+          "画像",
+          "両成分から信号の大きさなどを求める"
+        ]
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。参考レベル、という肢です。",
+      "say": "正解は4番。現存被ばくの防護に使う、参考レベルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "アイシーアールピー 2007年勧告では現存被ばく状況の最適化に参考レベルを用いる。線量限度や線量拘束値は計画被ばく状況での概念と区別する。",
+      "say": "現存被ばく状況とは、防護を考える時点ですでに被ばくが起こる条件があることです。4番の参考レベルは、この状況で被ばくをどこまで減らせるか考える目安です。2007年勧告では、この値を使い、対策を改善します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。線量限度は主に計画被ばく状況の職業、公衆被ばくへ適用する。",
+      "say": "1番の線量限度は、主に計画して行う活動での、一般の人や働く人の被ばくに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。耐容線量は放射線治療で正常組織への線量を考える概念。",
+      "say": "2番の耐容線量は、放射線治療で正常な組織が受けられる線量を考える用語です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。介入レベルは従来の介入体系の用語で、本勧告で選ぶのは参考レベル。",
+      "say": "3番の介入レベルは、従来の体系で、対策を始めるか判断するために使われた用語です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。線量拘束値は主に計画被ばく状況の線源関連の最適化に用いる。",
+      "say": "5番の線量拘束値は、主に計画する被ばくで、個々の線源からの影響を抑える目安です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "被ばく状況ごとに、防護で使う線量の指標が異なります。",
+      "say": "すでに存在する被ばくへの対策では、参考レベルを目安に防護を改善します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "線量限度",
       "error_span": "線量限度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "耐容線量",
       "error_span": "耐容線量",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "介入レベル",
       "error_span": "介入レベル",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "線量拘束値",
       "error_span": "線量拘束値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -310,6 +310,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q96/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "2007年勧告の被ばくの扱い",
+      "rows": [
+        [
+          "現存被ばく",
+          "参考レベルを目安に改善"
+        ],
+        [
+          "計画被ばく",
+          "線量限度や線量拘束値を扱う"
+        ]
+      ]
     }
   ]
 }

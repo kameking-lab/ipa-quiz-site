@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。導電性ワイヤーを内在したカテーテルは、発熱の原因となる、という肢です。",
+      "say": "正解は4番。電気を通すワイヤーを含む管は熱を持つことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "導電性ワイヤーはエムアールアイの高周波電磁場で電流が誘導され、発熱、熱傷の原因となる。条件付き機器は個別の使用条件と実施施設の体制を守る必要がある。",
+      "say": "エムアールアイは、強い磁石に加え、高い周波数の電波を使います。4番は電気を通すワイヤーのあるカテーテルが発熱するという記述でした。電波の影響でワイヤーに電流が流れ、熱を持ってやけどを起こすおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。磁性体を含む救命器具の持込みを避け、救命処置は安全な場所へ搬出して行う。",
+      "say": "1番は検査室内で救命処置するという記述でした。磁石に引かれる器具を使う可能性があるため、安全な場所へ移動して対応します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。人体の発熱に主に関与するのはアールエフ、高周波、であり、傾斜磁場が主因ではない。",
+      "say": "2番は磁場の強さの傾きが発熱の主因という記述でした。主に高周波の電波が発熱に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。胎児や乳児に対する安全性が一律に確立しているとはいえず、適応と条件の慎重な判断が必要である。",
+      "say": "3番は胎児や乳児も安全性が確立しているという記述でした。状態と検査の必要性、設定を慎重に判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。撮影条件だけでなく、機器確認、監視、施設要件等も必要で、すべての施設で可能とはいえない。",
+      "say": "5番は条件付き機器ならどの施設でも検査できるという記述でした。装置の条件に加え、機器を確認し患者を監視する施設の体制も必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "エムアールアイでは吸引だけでなく、導電体による発熱にも注意します。",
+      "say": "エムアールアイでは、体に入っている物が電気を通すかと、安全に検査できる条件を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "人体の発熱は主に傾斜磁場によって生じる。",
       "error_span": "人体の発熱は主に傾斜磁場によって生じる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "胎児や乳児に対する安全性は確立されている。",
       "error_span": "胎児や乳児に対する安全性は確立されている。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -300,6 +300,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q39/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "MRIと電気を通す医療器具",
+      "rows": [
+        [
+          "高周波の電波",
+          "ワイヤーに電流が流れる場合がある"
+        ],
+        [
+          "発熱",
+          "熱傷のおそれ"
+        ],
+        [
+          "検査前",
+          "器具と施設の条件を確認"
+        ]
+      ]
     }
   ]
 }

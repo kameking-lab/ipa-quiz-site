@@ -143,7 +143,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。放射線治療中に患者が体調不良を訴えたため、一時的に治療を中断した、という肢です。",
+      "say": "正解は4番。患者が体調不良を訴えたとき、治療を一時中断できます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -155,7 +155,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "患者が体調不良を訴えたとき、安全のために一時的に照射を中断し、医師に報告して指示を受けることは診療放射線技師が行える。診断、独自の検査追加、無免許業務等とは区別する。",
+      "say": "診療放射線技師は、医師などの指示に基づいて人体に放射線を当てます。4番は、治療中に患者の具合が悪くなり、安全のためにいったん止めるという対応でした。中断後は医師に報告し、指示を受けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。医師等の指示を受けずに自己判断で追加照射、撮影を決めることはできない。",
+      "say": "1番は、異常な影を見て自分の判断で別方向の撮影を増やすという対応でした。照射を追加するには医師などの指示が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。国家試験合格だけでなく、免許の登録を受けてから業務を開始する。",
+      "say": "2番は、試験に合格した時点で働き始めるという対応でした。技師の免許を受けて登録されてから業務を始めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -188,7 +188,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。人体への放射線照射を看護師に代行させることはできない。",
+      "say": "3番は、看護師に照射を代わってもらうという対応でした。人手不足であっても、この照射を看護師には任せられません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -199,7 +199,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。癌の告知と治療適応の説明は医師の判断、説明に委ね、技師が独自に告知しない。",
+      "say": "5番は、技師が自分の判断でがんを告知するという対応でした。診断を伝え、治療の適応を説明するのは医師です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "患者の安全確保と、医師の指示の下で行う業務を押さえます。",
+      "say": "患者を守るため照射はいったん止められ、追加の検査や治療の判断は医師などの指示に従います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "国家試験合格を確認したので、すぐに診療放射線技師業務を開始した。",
       "error_span": "国家試験合格を確認したので、すぐに診療放射線技師業務を開始した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "人員が不足していたため、看護師に照射スイッチを押すように依頼した。",
       "error_span": "人員が不足していたため、看護師に照射スイッチを押すように依頼した。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "未告知の癌患者に放射線治療の適応について問いただされたため、告知し た。",
       "error_span": "未告知の癌患者に放射線治療の適応について問いただされたため、告知し た。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -295,6 +295,23 @@
     {
       "claim": "免許と指示下での業務。第三条、第二十六条。",
       "source": "https://www.mhlw.go.jp/web/t_doc?dataId=80012000&dataType=0&pageNo=1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "放射線治療中に体調が悪くなったら",
+      "rows": [
+        [
+          "まず",
+          "安全のため照射を一時中断"
+        ],
+        [
+          "次に",
+          "医師に報告し指示を受ける"
+        ]
+      ]
     }
   ]
 }

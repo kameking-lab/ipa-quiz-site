@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。二百四十ジュールです。",
+      "say": "正解は4番。この試験で用いる線量の目安では、240ジュールです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "この問では半致死線量を約四グレイとして計算します。一グレイは一キログラム当たり一ジュールなので、六十キログラムに四を掛けると、二百四十ジュールです。",
+      "say": "吸収線量は、体重などの重さ当たりに受け取った放射線のエネルギーです。設問の体重は60キログラムで、試験の計算では線量の目安を4グレイとします。1グレイは1キログラム当たり1ジュールです。4と60を掛けると、4番の240ジュールになります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "この問では半致死線量を約四グレイとして計算します。",
+      "say": "グレイを重さ当たりのジュールと考え、重さを掛けると吸収エネルギーが求まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -286,6 +286,28 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q57/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "線量から吸収エネルギーへの換算",
+      "rows": [
+        [
+          "単位の関係",
+          "1 Gy ＝ 1 J/kg"
+        ],
+        [
+          "体重を掛ける",
+          "4 J/kg × 60 kg ＝ 240 J"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "体重60 kg",
+        "試験の線量の目安4 Gy"
+      ]
     }
   ]
 }

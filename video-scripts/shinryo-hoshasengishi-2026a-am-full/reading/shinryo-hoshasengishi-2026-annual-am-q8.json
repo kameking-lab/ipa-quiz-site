@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。拡散強調像、高信号、ティー2強調像、等信号、という肢です。",
+      "say": "正解は2番。拡散強調像では明るく、ティー2強調像では周りと同じ程度です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "超急性期、発症1から6時間、の脳梗塞では、細胞毒性浮腫により水分子の拡散が制限され、拡散強調像で高信号になる。この時期は血管原性浮腫がまだ目立たず、ティー2強調像では等信号のことが多い。",
+      "say": "脳梗塞で血流が止まると、早い時期には水が細胞内にたまり、動きにくくなります。2番は、発症1時間から6時間では拡散強調像が高信号で、ティー2強調像は等信号という組み合わせでした。水の動きに敏感な像では先に変化を見つけられ、組織全体の水の増加を示す変化はまだ目立ちにくいためです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "発症時刻によって画像に現れる変化が異なります。",
+      "say": "発症から数時間の脳梗塞では、水の動きが制限される変化が拡散強調像で先に目立ちます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -266,6 +266,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q8/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "発症1〜6時間の脳梗塞の信号",
+      "rows": [
+        [
+          "拡散強調像",
+          "水が動きにくくなり高信号"
+        ],
+        [
+          "T2強調像",
+          "この時期は等信号が多い"
+        ]
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。七十六点零キロワットです。",
+      "say": "正解は2番。公称最大電力は76キロワットです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "リプル百分率が十パーセント以上なので、公称最大電力には管電圧と管電流の積に零点九五を掛けます。百キロボルト掛ける零点八アンペア掛ける零点九五で、七十六キロワットです。電力なので、撮影時間をさらに掛けません。",
+      "say": "条件は管電圧100キロボルト、管電流800ミリアンペア、時間0点1秒、電圧の波打ちを表すリプルが12パーセントです。800ミリアンペアを0点8アンペアに直します。電圧と電流を掛けると80キロワットです。リプルが10パーセント以上なので、この計算では0点95を掛け、2番の76キロワットになります。電力を求めるので、時間は掛けません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。三番の八十キロワットは、管電圧と管電流をそのまま掛けた値です。リプル十二パーセントに対応する係数を掛ける必要があります。",
+      "say": "3番の80キロワットは電圧と電流を掛けた所までです。波打ちに応じた係数も掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "公称最大電力では管電圧リプルに対応する係数を使います。",
+      "say": "電圧と電流から電力を出し、リプルの条件に応じて補正します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -297,6 +297,33 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q74/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "公称最大電力の計算",
+      "rows": [
+        [
+          "電流を換算",
+          "800 mA ＝ 0.8 A"
+        ],
+        [
+          "電圧と電流を掛ける",
+          "100 kV × 0.8 A ＝ 80 kW"
+        ],
+        [
+          "リプルの補正",
+          "80 × 0.95 ＝ 76 kW"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "100 kV、800 mA",
+        "撮影0.1 s",
+        "リプル12%"
+      ]
     }
   ]
 }

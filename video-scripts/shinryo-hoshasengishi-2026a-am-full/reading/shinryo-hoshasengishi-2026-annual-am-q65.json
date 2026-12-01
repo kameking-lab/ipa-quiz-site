@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。二ボルトです。",
+      "say": "正解は3番。ピー点は接地より2ボルト高くなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ピー点の電位をブイボルトとします。ピー点から出る電流は、一オームの枝がブイアンペア、二オームの枝がブイ引く十六を二で割ったアンペア、定電流源が五アンペアです。この三つの和を零として解くと、ブイは二ボルトです。",
+      "say": "条件は、ピー点から地面へ流れる定電流が5アンペア、別の枝に1オーム、もう1つに2オームと16ボルトの電源です。ピー点から出る向きを正として、電位をブイとします。1オームの枝はブイ。2オームの枝は、電位差ブイ引く16を2で割ります。これらに定電流の5を足し、流れ出る分と入る分を合わせてゼロとします。式全体を2倍して整理すると、ブイの3倍は6です。3で割ると3番の2ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "節点へ入る電流と出る電流を一致させます。",
+      "say": "分かれ道では電流がたまらないので、入る電流と出る電流を足し合わせて電位を解きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -303,6 +303,37 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "P点から出る電流を足す",
+      "rows": [
+        [
+          "1 Ωの枝",
+          "V A"
+        ],
+        [
+          "2 Ωと16 Vの枝",
+          "（V − 16）÷ 2 A"
+        ],
+        [
+          "電流源",
+          "5 A"
+        ],
+        [
+          "電流のつり合い",
+          "V ＋（V − 16）÷ 2 ＋ 5 ＝ 0。V ＝ 2 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "定電流5 A",
+        "抵抗1 Ω・2 Ω",
+        "電源16 V"
+      ]
     }
   ]
 }

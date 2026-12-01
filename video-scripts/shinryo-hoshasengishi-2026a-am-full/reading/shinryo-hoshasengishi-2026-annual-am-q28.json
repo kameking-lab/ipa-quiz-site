@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。15 メガ電子ボルト電子線、という肢です。",
+      "say": "正解は3番。浅い所で線量が高く、深くなると急に下がる15メガ電子ボルトの電子線です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "別冊番号7ビーでは高線量領域が浅部に広がり、一定の深さ以降は線量が急速に低下している。有限の飛程を持つ電子線の特徴で、正解は15 メガ電子ボルト電子線である。",
+      "say": "等線量曲線は、同じ量の放射線を受ける位置を線で結んだものです。3番の電子線は、浅い範囲で広く高い値を示し、一定の深さから急に下がります。この像の線の広がりがその特徴です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。コバルトガンマ線は深部へ減衰しながら到達し、提示画像のような有限飛程での急減ではない。",
+      "say": "1番のコバルトのガンマ線は光子線です。深い所に向かって、線量が徐々に弱くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。4 メガボルトエックス線も光子線であり、深部への線量の尾が続く。",
+      "say": "2番の4メガボルトエックス線も光子線で、電子線ほどはっきりとした深さで急減しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。炭素線なら入口部より深部のブラッグピーク付近に線量を集中する。図ビーの浅部の広い高線量域とは異なる。",
+      "say": "4番の炭素線では、止まる前の深い位置に線量が高い範囲が現れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。陽子線も深部のブラッグピークを利用する。図ビーは電子線の浅い有限飛程を表す。",
+      "say": "5番の陽子線も、粒子が止まる直前で線量が高くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "深部での線量の減り方が線種を見分ける手がかりです。",
+      "say": "浅い場所で高く、決まった深さを過ぎると急に弱まる像なら、電子線の特徴を考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "⁶⁰Coγ 線",
       "error_span": "⁶⁰Coγ 線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "250 MeV 炭素線",
       "error_span": "250 MeV 炭素線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -277,7 +277,7 @@
       "verdict": "incorrect",
       "judgement_span": "250 MeV 陽子線",
       "error_span": "250 MeV 陽子線",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -367,6 +367,27 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "深さで変わる放射線の特徴",
+      "rows": [
+        [
+          "電子線",
+          "浅い範囲で高く、その後急減"
+        ],
+        [
+          "光子線",
+          "深い所まで線量が徐々に下がる"
+        ],
+        [
+          "炭素線・陽子線",
+          "止まる前の深い位置で高くなる"
+        ]
+      ]
     }
   ]
 }

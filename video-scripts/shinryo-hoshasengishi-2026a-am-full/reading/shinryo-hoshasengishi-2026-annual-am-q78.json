@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。ステップアンドシュート方式では一定の角度ごとにエックス線管を止めて撮影する、という肢です。",
+      "say": "正解は5番。一定の角度ごとに管を止めて撮ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "トモシンセシスは限られた角度範囲の投影から断層像を再構成する。ステップアンドシュートでは一定角度ごとに管球を停止して撮影する。",
+      "say": "トモシンセシスは、限られた角度で何枚か撮り、深さごとの像を作る方法です。5番では、管を決めた角度まで動かし、止めてから撮る操作を繰り返します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。通常は数十度程度の限られた振り角で、120度以上を要する説明は誤り。",
+      "say": "1番は120度以上という記述でしたが、通常は数十度ほどの狭い範囲を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。断層厚や深さ方向の分解能は振り角に依存する。",
+      "say": "2番は断面の厚さが角度に依存しないという記述でした。角度の範囲で、深さの違う部分を見分ける力が変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。循環器用装置での回転撮影によるコーンビームシーティーとは区別する。",
+      "say": "3番は循環器用の撮影装置でした。循環器用装置を回転させるコーンビームシーティーとは別の撮影です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。位置や幾何学条件の違いで空間分解能は変化し、回転中心と離れた位置で一律に同等とはいえない。",
+      "say": "4番は中心と離れた場所で同じ細かさという記述でした。位置が変わると撮る方向との関係が変わり、細かさも変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "撮影中に管球を止める方式が、ステップアンドシュートです。",
+      "say": "ステップアンドシュートでは、管を動かし、止めて撮る操作を繰り返します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "振り角は120 度以上である。",
       "error_span": "振り角は120 度以上である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -295,6 +295,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q78/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "トモシンセシスの撮影手順",
+      "rows": [
+        [
+          "移動",
+          "管を決められた角度へ"
+        ],
+        [
+          "停止",
+          "止めた状態で撮影"
+        ],
+        [
+          "再構成",
+          "複数の方向から断層を作る"
+        ]
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。検出量子数、という肢です。",
+      "say": "正解は3番。検出器が受け取ったエックス線の粒の数です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "検出されるエックス線の量子数には統計的なゆらぎがあります。検出量子数が少ないほど相対的なゆらぎが大きくなり、画像の量子雑音が目立ちます。",
+      "say": "画像では、同じ明るさになるはずの所にも、細かなばらつきが出ます。エックス線が一粒ずつ、偶然のばらつきを伴って届くためです。3番は受け取った粒の数でした。少ない粒から画像を作るほど、数のばらつきが割合として大きくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。構造雑音も存在するが、通常の撮影条件で支配的な量子雑音の要因ではない。",
+      "say": "1番の構造雑音は、検出器などの構造による模様です。通常の撮影では、粒が届く数によるばらつきのほうが大きく関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。焦点寸法は主に幾何学的不鮮鋭と空間分解能へ影響する。",
+      "say": "2番の焦点寸法は、エックス線が作られる範囲の大きさです。主に像の輪郭がぼやける度合いに関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。量子化雑音は階調変換に由来するが、本問で最も影響する要因ではない。",
+      "say": "4番の量子化雑音は、測った値を限られたデジタルの段階に分けるときに出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。デクセル寸法はサンプリングや空間分解能に関係するが、雑音の主要因としては検出量子数を選ぶ。",
+      "say": "5番のデクセル寸法は、検出器の小さな区画の大きさです。主に小さいものを別々に写す力に関わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "検出量子数は、画像の量子雑音に大きく影響します。",
+      "say": "検出するエックス線の粒が少なくなると、画像のざらつきが目立ちやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "焦点寸法",
       "error_span": "焦点寸法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "量子化雑音",
       "error_span": "量子化雑音",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "dexel〈detector element〉寸法",
       "error_span": "dexel〈detector element〉寸法",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -320,6 +320,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q94/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "FPDの量子雑音",
+      "rows": [
+        [
+          "検出する粒が少ない",
+          "数のばらつきが割合として大きい"
+        ],
+        [
+          "画像",
+          "同じはずの場所に明るさの差が出る"
+        ]
+      ]
     }
   ]
 }

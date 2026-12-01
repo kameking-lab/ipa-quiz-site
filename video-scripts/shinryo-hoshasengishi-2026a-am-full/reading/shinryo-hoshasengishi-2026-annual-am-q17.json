@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。ヨウ素百三十一標識のアドステロール、という肢です。",
+      "say": "正解は4番。30秒以上かけるのはヨウ素131のアドステロールです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ヨウ素百三十一のアドステロールは、三十秒以上かけてゆっくり静注することが指定されています。投与速度も放射性医薬品ごとに確認する必要があります。",
+      "say": "放射性医薬品は、体の中のどこに集まるかを画像で調べるために使います。4番のヨウ素131アドステロールは、副腎の外側を調べる製剤です。この製剤では、30秒以上かけて静脈にゆっくり投与します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。テクネチウム九十九エム、イーシーディーは脳血流用で、本問の30秒以上という投与方法の対象ではない。",
+      "say": "1番のテクネチウム99エム イーシーディーは、脳の血流を調べる製剤です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。テクネチウム九十九エム、ミビは心筋等の画像診断用で、本問の対象製剤ではない。",
+      "say": "2番のテクネチウム99エム ミビは、心臓の筋肉の画像などに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ヨウ素百二十三、エムアイビージーは交感神経、副腎髄質等の画像診断用で、本問の対象製剤ではない。",
+      "say": "3番のヨウ素123エムアイビージーは、副腎の内側や交感神経などを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。塩化タリウム二百一は心筋血流等の画像診断用で、本問の対象製剤ではない。",
+      "say": "5番の塩化タリウム201は、心臓の筋肉に流れる血液などを調べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "放射性医薬品は、種類ごとの投与方法を守ります。",
+      "say": "薬が集まる場所や静脈に入れる速さは、製剤ごとに確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "⁹⁹ᵐTc－ECD",
       "error_span": "⁹⁹ᵐTc－ECD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "⁹⁹ᵐTc－MIBI",
       "error_span": "⁹⁹ᵐTc－MIBI",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "¹²³I－MIBG",
       "error_span": "¹²³I－MIBG",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "²⁰¹TlCl",
       "error_span": "²⁰¹TlCl",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -354,6 +354,23 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://pins.japic.or.jp/pdf/newPINS/00005843.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "副腎皮質を調べる放射性医薬品",
+      "rows": [
+        [
+          "薬剤",
+          "ヨウ素131 アドステロール"
+        ],
+        [
+          "静脈投与",
+          "30秒以上かける"
+        ]
+      ]
     }
   ]
 }

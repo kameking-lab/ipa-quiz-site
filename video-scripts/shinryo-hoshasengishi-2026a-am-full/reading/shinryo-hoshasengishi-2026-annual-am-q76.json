@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。ティーエフティー スイッチングで信号を読み取る、という肢です。",
+      "say": "正解は2番。薄膜トランジスタのスイッチを使って信号を読み取ります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エフピーディーは画素ごとに蓄えた電荷をティーエフティーで順次読み出す。直接方式は主にアモルファスセレン、間接方式はシンチレータとフォトダイオードで変換する。",
+      "say": "エフピーディーは、エックス線撮影に使う平らなデジタル検出器です。2番のティーエフティーは、薄い膜で作った電気のスイッチです。画素にたまった電気を、順番に取り出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。エフピーディーは一般にシーアールより量子検出効率が高い。",
+      "say": "1番はシーアールより放射線を効率よく検出できないという記述でした。一般に、この平らな検出器のほうが効率は高くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。輝尽性蛍光体はシーアールで用い、直接変換エフピーディーにはアモルファスセレン等を用いる。",
+      "say": "3番は直接変換に輝尽性蛍光体を使うという記述でした。その蛍光体はシーアールで使います。直接方式にはアモルファスセレンなどを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。エフピーディーは読み取り機への搬送が不要で、通常シーアールより速く画像表示できる。",
+      "say": "4番は撮影から表示までに長くかかるという記述でした。別の読み取り機へ運ばずに、その場で信号を取り出せます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。温度への配慮は特にセレンを用いる直接方式で重要であり、間接方式の方が常時温度管理を要するという比較は逆。",
+      "say": "5番は間接方式のほうが常に温度管理を要するという記述でした。温度への配慮は、特にセレンを使う直接方式で大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "検出器では、エックス線の変換方法と信号の読み出し方法を区別します。",
+      "say": "平らな検出器では、画素にたまった電気をティーエフティーのスイッチで読み出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "量子検出効率はCR に比べ低い。",
       "error_span": "量子検出効率はCR に比べ低い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "CR 方式に比べ撮影してから画像表示までの時間が長い。",
       "error_span": "CR 方式に比べ撮影してから画像表示までの時間が長い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "間接変換方式は直接変換方式に比べ常時温度管理が必要である。",
       "error_span": "間接変換方式は直接変換方式に比べ常時温度管理が必要である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -310,6 +310,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q76/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "FPDが画像を取り出す流れ",
+      "rows": [
+        [
+          "検出器",
+          "X線を受け、画素に電荷をためる"
+        ],
+        [
+          "読出し",
+          "TFTで画素ごとに順次読み出す"
+        ]
+      ]
     }
   ]
 }

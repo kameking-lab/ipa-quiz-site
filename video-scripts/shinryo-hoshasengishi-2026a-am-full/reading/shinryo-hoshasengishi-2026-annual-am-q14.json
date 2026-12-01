@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。ビージーオー に比べ相対発光量が大きい、という肢です。",
+      "say": "正解は1番。エルエスオーは、ビージーオーより光を多く出します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エルエスオーは、ビージーオーより相対発光量が大きいシンチレータです。比較する相手がビージーオーか、ヨウ化ナトリウムのタリウム添加結晶かに注意します。",
+      "say": "シンチレータは、放射線を受けて光を出す検出器の材料です。1番は、エルエスオーの光の量がビージーオーより多いという記述でした。放射線から同じ量のエネルギーを受けたときの発光を比べています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。二番は逆です。エルエスオーはビージーオーより発光減衰時間が短い結晶です。",
+      "say": "2番は、ビージーオーよりも光が長く続くという記述でした。エルエスオーの光は、より短時間で弱まります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。三番も逆で、エルエスオーの密度はタリウム添加ヨウ化ナトリウムより高くなります。",
+      "say": "3番は、タリウムを加えたヨウ化ナトリウムより密度が低いという記述でした。密度はエルエスオーのほうが高いです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番の相対発光量は、タリウム添加ヨウ化ナトリウムを基準にするとエルエスオーのほうが小さくなります。",
+      "say": "4番は、タリウムを加えたヨウ化ナトリウムより光が多いという記述でした。この相手と比べるとエルエスオーのほうが少なくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。五番のエネルギー分解能は、一般にタリウム添加ヨウ化ナトリウムのほうが優れます。",
+      "say": "5番は、タリウムを加えたヨウ化ナトリウムより、放射線のエネルギーを細かく見分けられるという記述でした。この比較では、一般にヨウ化ナトリウムのほうが優れます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "シンチレータの特徴は、比較する結晶をそろえて覚えましょう。",
+      "say": "発光量を比べると、エルエスオーはビージーオーより多く、タリウム入りヨウ化ナトリウムより少なくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "BGO に比べ発光減衰時間が長い。",
       "error_span": "BGO に比べ発光減衰時間が長い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "NaI（Tl）に比べ密度が低い。",
       "error_span": "NaI（Tl）に比べ密度が低い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -315,6 +315,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q14/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "LSOを2種類の結晶と比べる",
+      "rows": [
+        [
+          "BGOと比較",
+          "発光量が多く、光が早く弱まる"
+        ],
+        [
+          "NaI（Tl）と比較",
+          "密度は高く、発光量は少ない"
+        ]
+      ]
     }
   ]
 }

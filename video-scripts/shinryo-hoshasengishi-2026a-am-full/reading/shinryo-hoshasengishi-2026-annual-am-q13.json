@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。両サブウインドウのカウントをそれぞれの幅で割り、和にダブリュー一を掛けて二で割る式です。",
+      "say": "正解は3番。両側のカウントをそれぞれ幅で割り、平均に中央の幅を掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "両側のサブウインドウについて、それぞれカウントを幅で割り、単位エネルギー当たりの計数密度を出します。その二つの平均にメインウインドウ幅を掛けるので、三番の式になります。",
+      "say": "エネルギーの範囲を3つに分け、中央の両側で散乱した信号を測ります。中央の幅はダブリュー1、低い側の幅はダブリュー2、高い側はダブリュー3です。3番は、両側で数えた回数を各幅で割り、幅当たりの回数を平均する式でした。中央の幅を掛けると、中央に混じる散乱の回数を見積もれます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。一番はサブウインドウ幅で割っていません。幅の違いを補正して計数密度にする必要があります。",
+      "say": "1番は、両側の回数を各幅で割らずに、中央の幅を掛けていました。先に幅当たりの回数を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。二番はカウントの和を幅の和で割っています。各サブウインドウの計数密度を個別に求めて平均する式とは異なります。",
+      "say": "2番は回数の合計を幅の合計で割る式でした。左右で別々に密度を求め、同じ重みで平均する式とは違います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番は二で割る操作がないため、二つの計数密度の平均ではなく和を用い、二倍の過大評価になります。",
+      "say": "4番は、両側の密度を足すだけで2で割らず、平均の2倍になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。五番は幅をカウントで割り、計数密度の逆数にしています。カウントを幅で割るのが正しい向きです。",
+      "say": "5番は、幅を回数で割っていました。欲しいのは幅1単位に入る回数なので、回数を幅で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "計数密度を求め、平均を取り、メインウインドウ幅を掛けます。",
+      "say": "散乱を見積もるには、両側の幅当たりの回数を求め、平均して中央の幅に合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -385,6 +385,33 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q13/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "TEW法で中央の散乱成分を推定する",
+      "rows": [
+        [
+          "左右の幅当たりの回数",
+          "Clow ÷ W2、Chigh ÷ W3"
+        ],
+        [
+          "左右の平均",
+          "（Clow ÷ W2 ＋ Chigh ÷ W3）÷ 2"
+        ],
+        [
+          "中央の幅に換算",
+          "平均 × W1"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "中央の幅W1",
+        "低側：ClowとW2",
+        "高側：ChighとW3"
+      ]
     }
   ]
 }

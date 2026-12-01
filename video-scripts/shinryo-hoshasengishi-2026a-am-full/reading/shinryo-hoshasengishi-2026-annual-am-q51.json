@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。ディーダイマー増加、という肢です。",
+      "say": "正解は2番。血の塊が分解されるときの、ディーダイマーが増えます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ディーアイシーでは全身で凝固が活性化して血栓を作り、凝固因子や血小板を消費する。できた架橋フィブリンの分解が増えるためディーダイマーが増加する。",
+      "say": "ディーアイシーでは、全身の小さな血管で血の塊ができ、塊を作る材料が使われます。2番のディーダイマーは、血の塊を支えるフィブリンが分解されたときにできる物質です。塊の分解も増えるため、血液中の値が上がります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。血小板は消費されるため一般に減少する。",
+      "say": "1番は血小板の数が増えるという記述でした。血小板は塊を作るために使われるので、一般に減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。フィブリノゲンは凝固で消費され、典型的には低下する。",
+      "say": "3番はフィブリノゲンが増えるという記述でした。塊の材料として消費され、典型的には減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。線溶でプラスミノゲンが消費されるため、増加を典型所見としない。",
+      "say": "4番はプラスミノゲンが増えるという記述でした。この物質は塊を分解する仕組みで使われ、増加は典型的ではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。凝固因子消費によってエーピーテスラテスラは延長し得るため、短縮を典型所見としない。",
+      "say": "5番はエーピーティーティーが短くなるという記述でした。これは血液が固まるまでの時間を調べる検査です。血を固める材料が減るので、むしろ時間が延びる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "凝固と線溶が進むと、消費されるものと増えるものが生じます。",
+      "say": "血の塊ができて壊れると、作る材料は減り、壊した跡のディーダイマーは増えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "血小板数増加",
       "error_span": "血小板数増加",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "フィブリノゲン増加",
       "error_span": "フィブリノゲン増加",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "プラスミノゲン増加",
       "error_span": "プラスミノゲン増加",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -320,6 +320,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q51/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "DICで増える物と減る物",
+      "rows": [
+        [
+          "塊を作る材料",
+          "血小板などが消費される"
+        ],
+        [
+          "塊の分解でできる物",
+          "Dダイマーが増える"
+        ],
+        [
+          "固まるまでの時間",
+          "APTTが延長する場合がある"
+        ]
+      ]
     }
   ]
 }

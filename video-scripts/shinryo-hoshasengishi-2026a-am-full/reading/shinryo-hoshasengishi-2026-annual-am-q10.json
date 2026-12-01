@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。音響陰影、という肢です。",
+      "say": "正解は2番。結節の奥に延びる音響陰影です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "矢印は結節の後方に続く低エコーの帯を示しています。超音波を強く減衰、反射させる部分の後ろで信号が弱くなるため、音響陰影と判断します。",
+      "say": "超音波が強く反射したり弱まったりすると、その奥には十分に届きません。2番の音響陰影は、奥から戻る反射が減って、暗い帯になる現象です。この像では、甲状腺の結節の中央の奥に帯が延びています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ハローは結節を取り囲む低エコーの縁であり、結節後方へ延びる帯ではない。",
+      "say": "1番のハローは結節を取り囲む暗い縁です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。側方陰影は結節の両側縁から後方へ生じる陰影で、提示画像の中央後方の陰影とは異なる。",
+      "say": "3番の側方陰影は、結節の左右の縁から奥に伸びる影です。この例では結節の中央の奥に暗い帯が続きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。多重反射では深さ方向に反復するエコーが現れる。提示画像は反復エコーではない。",
+      "say": "4番の多重反射は、超音波が往復し、深い方向に繰り返し像が出る現象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。サイドローブは主ビーム外の強い反射体による偽像であり、提示画像の後方の帯状欠損とは異なる。",
+      "say": "5番のサイドローブは、主なビームの外に向かった弱い超音波で、実際と違う場所に像が出ることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "結節の周囲か、後方かという位置関係で陰影を整理します。",
+      "say": "超音波が物を通りにくいと、その物の奥に音響陰影ができます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハロー",
       "error_span": "ハロー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "多重反射",
       "error_span": "多重反射",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -342,6 +342,27 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "超音波像で暗い場所を見分ける",
+      "rows": [
+        [
+          "結節の中央の奥",
+          "音響陰影"
+        ],
+        [
+          "結節の周囲",
+          "ハロー"
+        ],
+        [
+          "結節の両端の奥",
+          "側方陰影"
+        ]
+      ]
     }
   ]
 }

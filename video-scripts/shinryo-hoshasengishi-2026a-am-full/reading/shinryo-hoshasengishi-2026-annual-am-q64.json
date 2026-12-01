@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。音響インピーダンスの差が大きい境界面では反射が強くなる、という肢です。",
+      "say": "正解は4番。音響インピーダンスに差が大きい境界ほど、反射が強くなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "音響インピーダンスは密度と音速の積。両媒質の音響インピーダンス差が大きい境界ほど反射が強い。",
+      "say": "音響インピーダンスは、物質の密度と、その中を音が進む速さを掛けた値です。4番は、この値が大きく異なる物質の境で、超音波が強くはね返るという記述でした。値の違いが小さい境界では、反射も小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。空気と生体の境界では強く反射され、空気中での減衰も大きい。",
+      "say": "1番は空気中を通りやすいという記述でした。空気と体の境では反射が強く、空気の中でも超音波が弱まりやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。組織中で吸収、散乱により減衰し、自動的に増幅されない。",
+      "say": "2番は組織に入ると強くなるという記述でした。組織に吸収されたり散らばったりして、通常は弱くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。一般に水中の音速は脂肪組織より速い。",
+      "say": "3番は水のほうが脂肪より伝わるのが遅いという記述でした。一般には、水のほうが速く伝わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ドプラ効果は音源、反射体の運動による観測周波数の変化で、骨での乱反射ではない。",
+      "say": "5番は骨で乱反射することをドプラ効果としていました。音源や反射する物が動き、観測される周波数が変わることです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "音響インピーダンスの差は、境界での反射に関係します。",
+      "say": "超音波の反射は、境界を作る2つの物質の音響インピーダンスの差で変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "組織中を進むにつれて増幅される。",
       "error_span": "組織中を進むにつれて増幅される。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "伝播速度は脂肪組織よりも水中の方が遅い。",
       "error_span": "伝播速度は脂肪組織よりも水中の方が遅い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q64/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "超音波が境界面で反射する理由",
+      "rows": [
+        [
+          "音響インピーダンス",
+          "密度 × 音速"
+        ],
+        [
+          "2つの物質の差が大きい",
+          "反射が強い"
+        ],
+        [
+          "差が小さい",
+          "反射も小さい"
+        ]
+      ]
     }
   ]
 }

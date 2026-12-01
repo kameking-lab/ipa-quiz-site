@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。30パーセント、という肢です。",
+      "say": "正解は3番。24時間後の摂取率30パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ヨウ化ナトリウム、ヨウ素百二十三の二十四時間後の甲状腺摂取率は、おおむね十から四十パーセントが正常範囲です。三十パーセントはこの範囲に入ります。",
+      "say": "甲状腺は、ホルモンを作るためにヨウ素を取り込みます。摂取率は、投与したヨウ素のうち甲状腺に集まった割合です。3番は30パーセントでした。ヨウ素123のヨウ化ナトリウムを使った24時間後の目安は約10から40パーセントで、30はその間に入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "甲状腺摂取率は、測定時刻と値を組にして判断します。",
+      "say": "正常範囲は測る時刻も合わせて考え、この問の24時間後には30パーセントが入ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -256,6 +256,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q18/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "ヨウ素123の甲状腺摂取率",
+      "rows": [
+        [
+          "測る時刻",
+          "投与の24時間後"
+        ],
+        [
+          "正常の目安",
+          "約10〜40%"
+        ],
+        [
+          "正答",
+          "30%"
+        ]
+      ]
     }
   ]
 }

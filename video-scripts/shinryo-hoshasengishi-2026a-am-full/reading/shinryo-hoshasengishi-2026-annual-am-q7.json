@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。肺動脈幹、という肢です。",
+      "say": "正解は4番。腫瘤は肺動脈幹の前面に接します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "肺動脈幹と上行大動脈が描出された胸部横断像です。前縦隔の腫瘤は、上行大動脈の左側にある肺動脈幹の前面に接しています。",
+      "say": "縦隔とは、左右の肺の間です。その前側にできた塊は、心臓から肺に向かう血管の根元に接しています。4番の肺動脈幹は、上行大動脈の左側で、その塊のすぐ後ろにあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。右心房は提示された断面より尾側にあり、示された腫瘤に接する構造ではない。",
+      "say": "1番の右心房は、この断面より足側に位置する部屋です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。左心室もより尾側であり、提示された断面の腫瘤接触部ではない。",
+      "say": "2番の左心室も、ここで塊が接する血管より足側にあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。上大静脈は患者右側を走行し、提示画像の腫瘤が接する中央左寄りの血管ではない。",
+      "say": "3番の上大静脈は体の右側を走る血管です。塊が接するのは中央より左寄りの血管です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。上行大動脈は肺動脈幹の右側の円形血管で、提示画像で腫瘤が直接接する血管ではない。",
+      "say": "5番の上行大動脈は、肺動脈幹の右側に丸く見えます。塊と直接接するのは、その左隣です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -231,7 +231,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "前縦隔腫瘤と肺動脈幹の位置関係が判断の軸です。",
+      "say": "左右の肺の間で、上行大動脈の左側にある肺動脈幹と塊の位置関係を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "右心房",
       "error_span": "右心房",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "左心室",
       "error_span": "左心室",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -357,6 +357,23 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "前縦隔腫瘤と2本の血管",
+      "rows": [
+        [
+          "肺動脈幹",
+          "上行大動脈の左側。腫瘤が前面に接する"
+        ],
+        [
+          "上行大動脈",
+          "肺動脈幹の右側"
+        ]
+      ]
     }
   ]
 }

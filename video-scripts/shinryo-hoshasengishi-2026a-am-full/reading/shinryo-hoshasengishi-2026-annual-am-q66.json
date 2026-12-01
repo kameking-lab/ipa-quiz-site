@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。十ワットです。",
+      "say": "正解は3番。平均して消費する電力は10ワットです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "消費電力は、電圧と電流の実効値の積に力率を掛けます。正弦波の実効値は最大値をルート二で割った値です。八掛ける五を二で割り、さらに位相差三分の一パイの余弦、つまり二分の一を掛けると、十ワットです。",
+      "say": "条件は電圧の最大が8ボルト、電流の最大が5アンペア、波のずれが3分のパイです。交流の実効値は、同じ熱を出す直流に換算した値です。それぞれ最大値をルート2で割ります。2つを掛けると20。波のずれを表す力率は、3分のパイの余弦で0点5です。20に0点5を掛けると、3番の10ワットです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番の二十は電圧と電流の実効値の積で、皮相電力に相当します。消費電力には力率を掛けます。",
+      "say": "4番の20は、電圧と電流を実効値にして掛けた所まででした。実際の電力を出すには波のずれも反映します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。五番の四十は最大電圧と最大電流の積です。平均の消費電力とは異なります。",
+      "say": "5番の40は、最大値の8と5を掛けただけの値です。実効値に直す操作が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "交流の消費電力には実効値と力率を使います。",
+      "say": "電圧と電流を実効値に直して掛け、波のずれを反映する力率を掛けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -345,6 +345,33 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "交流回路の平均消費電力",
+      "rows": [
+        [
+          "実効値の積",
+          "（8 ÷ √2）×（5 ÷ √2）＝ 20"
+        ],
+        [
+          "力率",
+          "cos（π/3）＝ 0.5"
+        ],
+        [
+          "平均消費電力",
+          "20 × 0.5 ＝ 10 W"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "最大電圧8 V",
+        "最大電流5 A",
+        "位相差π/3 rad"
+      ]
     }
   ]
 }

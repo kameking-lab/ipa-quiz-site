@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。イメージ改善係数、ティーティー分のティーピーの二乗です。",
+      "say": "正解は3番。一次放射線透過率の二乗を、全放射線透過率で割る式です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "イメージ改善係数は、一次放射線透過率の二乗を全放射線透過率で割った値です。したがって、ティーティー分のティーピーの二乗が正解です。",
+      "say": "グリッドは、まっすぐ進んだ一次線を通し、曲がって入る散乱線を減らす部品です。3番のイメージ改善係数は、一次線の透過率ティーピーを二乗し、一次線と散乱線を合わせた透過率ティーティーで割ります。グリッドを付けたとき、信号の見分けやすさがどう変わるかに関わる指標です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。一番のグリッド比は、高さを間隔で割るので、大文字ディー分のエイチです。",
+      "say": "1番は、間隔と厚さの和を高さで割る式でした。グリッド比は、吸収する板の高さを板と板の間隔で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。二番のグリッド密度は、間隔とはくの厚さを足した値の逆数です。大文字ディーと小文字ディーの和を分母にします。",
+      "say": "2番は、板の間隔だけの逆数でした。板の本数を長さ当たりで求めるため、間隔に板1枚の厚さを足した値の逆数を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番のグリッド露出係数は、全放射線透過率の逆数です。一次放射線透過率の逆数ではありません。",
+      "say": "4番は一次線の透過率の逆数でした。露出を何倍にするかは、全放射線の透過率の逆数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。五番のコントラスト改善比は、全放射線透過率を分母、一次放射線透過率を分子にします。散乱放射線透過率を分子にはしません。",
+      "say": "5番は散乱線の透過率を全体で割る式でした。コントラスト改善比の分子に置くのは一次線の透過率です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "グリッドの指標は分子と分母の透過率を分けて覚えましょう。",
+      "say": "グリッドの式は、形を表す長さと、性能を表す透過率を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "グリッド露出係数：1/Tp",
       "error_span": "グリッド露出係数：1/Tp",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "コントラスト改善比：Ts/Tt",
       "error_span": "コントラスト改善比：Ts/Tt",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -365,6 +365,37 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q77/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "散乱線除去グリッドの主な式",
+      "rows": [
+        [
+          "イメージ改善係数",
+          "Tp² ÷ Tt"
+        ],
+        [
+          "グリッド比",
+          "h ÷ D"
+        ],
+        [
+          "グリッド露出係数",
+          "1 ÷ Tt"
+        ],
+        [
+          "コントラスト改善比",
+          "Tp ÷ Tt"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "Tp：一次線の透過率",
+        "Tt：全放射線の透過率",
+        "h：板の高さ、D：板の間隔"
+      ]
     }
   ]
 }

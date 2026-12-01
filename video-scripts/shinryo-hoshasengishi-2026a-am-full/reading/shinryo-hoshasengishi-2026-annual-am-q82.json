@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。機器の構成要素の性能変化の早期発見をする、という肢です。",
+      "say": "正解は3番。機器の構成部分の性能が変わったことを早く見つけます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "不変性試験は基準となる機器性能が維持されているか定期的に調べ、構成要素の性能変化を早期に見つける試験である。",
+      "say": "不変性試験は、初めに得た値を基準にして同じ測定を繰り返します。3番は、性能の変化を早く発見するという記述でした。故障や画質の悪化が大きくなる前に変化に気付けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。契約仕様を満たすかを確認するのは受入試験。",
+      "say": "1番の契約仕様の確認は、機器を受け取るときの受入試験です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。特定時点の性能を詳細に確認するのは状態試験。",
+      "say": "2番のある時点の性能確認は、その時点の状態試験です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。大幅な改造後の性能、仕様確認は受入試験等で行う。",
+      "say": "4番の大きな改造の後は、装置が求められた性能を満たすか確かめる試験を行います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。製品の品質適合性全般の確認と、使用中機器の性能維持を追う不変性試験は異なる。",
+      "say": "5番は製品の必要な品質を満たすかという記述でした。不変性試験は使用中の変化を追うものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "受入試験、状態試験、不変性試験の目的を区別します。",
+      "say": "機器を使う間に同じ測定を繰り返し、基準からのずれを見つけます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "契約仕様を満たしているかを確認する。",
       "error_span": "契約仕様を満たしているかを確認する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "特定の時点における機器の性能を確認する。",
       "error_span": "特定の時点における機器の性能を確認する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q82/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "機器の性能試験の目的",
+      "rows": [
+        [
+          "受入試験",
+          "契約上の性能を確かめる"
+        ],
+        [
+          "状態試験",
+          "ある時点の性能を確かめる"
+        ],
+        [
+          "不変性試験",
+          "使用中に起こる変化を追う"
+        ]
+      ]
     }
   ]
 }

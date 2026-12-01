@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。モダリティワークリストマネジメント、エムダブリューエム、という肢です。",
+      "say": "正解は4番。撮影装置へ検査予定を渡すモダリティ ワークリスト マネジメントです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エムダブリューエムはアールアイエス等の検査依頼情報を撮影装置が取得するワークリスト機能で、患者情報や検査情報の手入力を減らす。",
+      "say": "ダイコムは、撮影装置などが医療画像や検査情報をやり取りするための決まりです。4番のエムダブリューエムは、検査依頼をまとめた一覧を撮影装置に渡します。患者の名前や検査の内容を装置で入れ直す作業を減らせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。ストレージは画像等を保存、送信する機能である。",
+      "say": "1番のストレージは、画像などを送って保存する機能です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。ベリフィケーションはダイコム通信の接続確認を行う機能である。",
+      "say": "2番のベリフィケーションは、相手の装置と通信できるか確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。キューアールは保存された画像等の検索、取得の機能である。",
+      "say": "3番のキューアールは、保存した画像などを探して取り出します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。エムピーピーエスは装置で行った検査の実施状況や結果の情報を報告する機能で、検査前のワークリストではない。",
+      "say": "5番のエムピーピーエスは、撮影装置で検査をどこまで行ったかを報告する機能です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "検査前の情報提供と、実施後の報告を区別しましょう。",
+      "say": "検査前に予定を受け取る機能がエムダブリューエムで、検査を行った状況を戻す機能がエムピーピーエスです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "storage",
       "error_span": "storage",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "verification",
       "error_span": "verification",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "query and retrieve〈Q/R〉",
       "error_span": "query and retrieve〈Q/R〉",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "modality performed procedure step〈MPPS〉",
       "error_span": "modality performed procedure step〈MPPS〉",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -360,6 +360,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q34/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "DICOMで扱う検査の情報",
+      "rows": [
+        [
+          "撮影前：MWM",
+          "検査の依頼情報を撮影装置が取得"
+        ],
+        [
+          "撮影中や撮影後：MPPS",
+          "検査の実施状況を報告"
+        ]
+      ]
     }
   ]
 }

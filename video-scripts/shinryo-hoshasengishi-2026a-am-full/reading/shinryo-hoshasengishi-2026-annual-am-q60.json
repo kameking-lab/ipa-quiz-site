@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。秒速二点二掛ける十の三乗メートルです。",
+      "say": "正解は2番。最も近いのは毎秒2200メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "運動エネルギーは質量掛ける速度の二乗の二分の一です。速度は、エネルギーの二倍を質量で割った値の平方根になります。零点零二五電子ボルトをジュールへ換算して計算すると、秒速約二千百七十メートルです。二点二掛ける十の三乗が最も近い値です。",
+      "say": "条件は、中性子の運動エネルギーが0点025電子ボルト、質量が1点7かける10のマイナス27乗キログラムです。1電子ボルトは1点6かける10のマイナス19乗ジュールなので、エネルギーは4点0かける10のマイナス21乗ジュールになります。これを2倍して質量で割ると、速さの二乗が出ます。平方根を取って毎秒約2170メートルとなり、2番が最も近い値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。三番は速度の二乗に相当する値です。エネルギーから速度を求める最後の段階で、平方根を取る必要があります。",
+      "say": "3番は4点7かける10の6乗でした。これは速さの二乗に近い値で、速さに戻すには平方根を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "エネルギーをジュールに直し、最後に平方根を取ります。",
+      "say": "電子ボルトをジュールに直し、速さの二乗を求めてから平方根を取ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -297,6 +297,33 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q60/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "運動エネルギーから中性子の速さを求める",
+      "rows": [
+        [
+          "エネルギーを換算",
+          "0.025 × 1.6 × 10⁻¹⁹ ＝ 4.0 × 10⁻²¹ J"
+        ],
+        [
+          "速さの2乗",
+          "2 × 4.0 × 10⁻²¹ ÷（1.7 × 10⁻²⁷）≈ 4.7 × 10⁶"
+        ],
+        [
+          "平方根",
+          "約2.17 × 10³ m/s"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "0.025 eV",
+        "中性子1.7 × 10⁻²⁷ kg",
+        "1 eV＝1.6 × 10⁻¹⁹ J"
+      ]
     }
   ]
 }

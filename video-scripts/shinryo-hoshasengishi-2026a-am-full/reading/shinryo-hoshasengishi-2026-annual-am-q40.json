@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。ミトコンドリア、という肢です。",
+      "say": "正解は4番。エネルギーを取り出すミトコンドリアです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ミトコンドリアは電子伝達系と酸化的リン酸化によるエーティーピー産生を担う。細胞のエネルギー産生に最も深く関わるのは4。",
+      "say": "細胞は、エーティーピーという物質に一時的にエネルギーをためて使います。4番のミトコンドリアは、栄養から取り出したエネルギーでエーティーピーを多く作る場所です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。核は主に遺伝情報の保存や発現の調節を担います。エネルギー産生を主に担う小器官とは役割が異なります。",
+      "say": "1番の核は、主に遺伝情報を保管し、いつ使うかを調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。小胞体はタンパク質や脂質の合成、物質の輸送などを担います。",
+      "say": "2番の小胞体は、たんぱく質や脂質を作ったり、物質を運んだりします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。リボソームはタンパク質を合成する場です。",
+      "say": "3番のリボソームは、遺伝情報をもとにたんぱく質を組み立てる場所です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。ゴルジ体はタンパク質などを修飾し、仕分けや分泌に関わります。",
+      "say": "5番のゴルジ体は、できたたんぱく質などに手を加え、行き先に仕分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "エネルギー産生を担う中心的な小器官は、ミトコンドリアです。",
+      "say": "ミトコンドリアは、栄養のエネルギーを、細胞が使えるエーティーピーに移します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "核",
       "error_span": "核",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "小胞体",
       "error_span": "小胞体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "リボソーム",
       "error_span": "リボソーム",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "Golgi〈ゴルジ〉体",
       "error_span": "Golgi〈ゴルジ〉体",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -301,6 +301,31 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q40/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "細胞内の役割分担",
+      "rows": [
+        [
+          "ミトコンドリア",
+          "ATPを作る"
+        ],
+        [
+          "核",
+          "遺伝情報を保管・調節"
+        ],
+        [
+          "リボソーム",
+          "たんぱく質を作る"
+        ],
+        [
+          "ゴルジ体",
+          "加工して仕分ける"
+        ]
+      ]
     }
   ]
 }

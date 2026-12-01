@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。リスク評価には日本の原爆被爆者データが用いられている、という肢です。",
+      "say": "正解は3番。日本の原爆被爆者を長期に追跡したデータが使われます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "放射線発がんのリスク評価では日本の原爆被爆者の長期追跡データが重要な根拠となる。発がんは確率的影響として扱い、防護上はしきい値なしのモデルを用いる。",
+      "say": "放射線とがんの関係は、被ばくした人を時間をかけて調べ、がんになった人の割合を比較して評価します。3番は、リスク評価に日本の原爆被爆者のデータを使うという記述でした。時間がたってから現れるがんの影響を調べる上で重要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。リスクは性別、年齢、臓器等で異なり、男性が女性の一律2倍ではない。",
+      "say": "1番は男性のリスクが女性の2倍という記述でした。性別だけでなく臓器や被ばく時の年齢などで変わり、一律に2倍にはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。固形癌は長い潜伏期間を経てリスク増加が続き、7から8年に一律のピークを置く説明は不適切。",
+      "say": "2番は固形がんが7年から8年後にピークを迎えるという記述でした。発生までに時間がかかり、その後もリスクの増加が続きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。過剰相対リスクと過剰絶対リスクは目的に応じて用い、絶対リスクが常に適するとはいえない。",
+      "say": "4番は絶対リスクのほうが適しているという記述でした。実際に何人増えたかと、元の割合に対して何倍かは、調べる目的に応じて使い分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。皮膚か否かでしきい値の有無を分けるものではなく、防護上はしきい値なしとして扱う。",
+      "say": "5番は皮膚以外のがんには、影響が出始める決まった線量があるという記述でした。防護では、臓器をこう区別せず、線量の下限を置かないモデルを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "放射線発がんの評価には、長期の疫学調査が用いられます。",
+      "say": "放射線発がんは長期の追跡資料を根拠にし、どんな集団や臓器のリスクかを確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -295,6 +295,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q58/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "放射線発がんをどう評価するか",
+      "rows": [
+        [
+          "重要な資料",
+          "原爆被爆者の長期追跡"
+        ],
+        [
+          "影響の違い",
+          "年齢や臓器などで変わる"
+        ],
+        [
+          "リスクの見方",
+          "人数の増加か、元の割合に対する倍率か"
+        ]
+      ]
     }
   ]
 }

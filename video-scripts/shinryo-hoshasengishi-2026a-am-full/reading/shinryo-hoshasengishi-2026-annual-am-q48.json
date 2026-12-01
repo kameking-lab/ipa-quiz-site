@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。多発性硬化症、という肢です。",
+      "say": "正解は1番。若い成人に比較的多い、多発性硬化症です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "多発性硬化症は、若年成人に発症することが多い脱髄疾患です。他の選択肢の疾患は高齢者に多く、一番が該当します。",
+      "say": "神経の一部には、電線の覆いのような組織があり、電気の合図を伝えやすくします。1番の多発性硬化症は、その覆いが傷む病気です。高齢者と比べ、若い成人に発症しやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。慢性硬膜下血腫は高齢者の脳萎縮等を背景に生じやすい。",
+      "say": "2番の慢性硬膜下血腫は、脳を包む膜の内側に血がたまる病気です。脳が縮みやすい高齢者で多くみられます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。特発性正常圧水頭症は主に高齢者に生じる。",
+      "say": "3番の特発性正常圧水頭症は、脳の中の液がたまる病気で、主に高齢者に起きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。パーキンソン病の発症は中高年以降に多い。",
+      "say": "4番のパーキンソン病は動きが遅くなるなどの症状が出る病気で、中高年以降の発症が多くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。アルツハイマー型認知症の頻度は加齢とともに増加する。",
+      "say": "5番のアルツハイマー型認知症は、記憶などが低下する病気で、年齢が高くなると多くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "疾患ごとに好発年齢を整理しましょう。",
+      "say": "年齢による比較では、多発性硬化症が若い成人に比較的多いことを手掛かりにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "特発性正常圧水頭症",
       "error_span": "特発性正常圧水頭症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "Parkinson〈パーキンソン〉病",
       "error_span": "Parkinson〈パーキンソン〉病",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "Alzheimer〈アルツハイマー〉型認知症",
       "error_span": "Alzheimer〈アルツハイマー〉型認知症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -325,6 +325,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q48/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "発症する年齢の傾向",
+      "rows": [
+        [
+          "若い成人に多い",
+          "多発性硬化症"
+        ],
+        [
+          "高齢者に多い例",
+          "慢性硬膜下血腫、正常圧水頭症、認知症"
+        ]
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。コントラスト応答、という肢です。",
+      "say": "正解は5番。明るさの変わり方を調べるコントラスト応答です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "各階調の輝度変化をダイコムジーエスディーエフ等の理論的な応答と比較して求めるのがコントラスト応答である。",
+      "say": "階調とは、暗いところから明るいところまでの段階です。5番はコントラスト応答でした。隣の段階へ変えたときに明るさがどのように変化するか、実測と、見分けやすさを考えて決めた基準とを比べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。解像度は細部や画素を分離して表示する能力で、階調輝度の理論値との差ではない。",
+      "say": "1番の解像度は、近くにある細かい物を別々に映せるかです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。輝度比は最大輝度と最小輝度の比である。",
+      "say": "2番の輝度比は、最も明るい値が最も暗い値の何倍かです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。最大輝度は最も明るい表示での輝度値である。",
+      "say": "3番の最大輝度は、画面を最も明るく表示したときの値です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。輝度均一性は表示面の位置による輝度のばらつきを評価する。",
+      "say": "4番の輝度均一性は、表示面での位置による明るさの差がどのくらいあるかです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "階調間の輝度変化と理論値の関係を見るのがコントラスト応答です。",
+      "say": "表示の明るさを段階ごとに変え、その変化を基準と比べる評価がコントラスト応答です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "解像度",
       "error_span": "解像度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "輝度比",
       "error_span": "輝度比",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "最大輝度",
       "error_span": "最大輝度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "輝度均一性",
       "error_span": "輝度均一性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q35/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "画像診断用画面の明るさの指標",
+      "rows": [
+        [
+          "コントラスト応答",
+          "明るさの段階ごとの変化を基準と比較"
+        ],
+        [
+          "輝度比",
+          "最大輝度と最小輝度の比"
+        ],
+        [
+          "輝度均一性",
+          "画面の場所による明るさの差"
+        ]
+      ]
     }
   ]
 }

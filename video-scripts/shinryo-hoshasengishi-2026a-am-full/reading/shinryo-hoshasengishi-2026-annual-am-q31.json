@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。バックプロパゲーション、という肢です。",
+      "say": "正解は5番。誤差を後ろから伝える、バックプロパゲーションです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "出力と正解との誤差を出力層から入力側へ伝え、勾配に基づいて各層の重みを更新する方法がバックプロパゲーション、誤差逆伝播法、である。",
+      "say": "ニューラルネットワークでは、入力を受けて各層が計算し、最後の層が答えを出します。5番は、答えと正解のずれを最後の層から手前へ伝える方法でした。その情報を使い、各層で入力が結果に与える影響を調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。クラスを分離する線形判別関数を求める方法で、層を逆にたどる重み更新ではない。",
+      "say": "1番の線形判別分析は、グループを線や平面で分ける境界を求めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。多数の決定木を組み合わせる学習法である。",
+      "say": "2番のランダムフォレストは、条件で枝分かれする判断を多数組み合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。確率をロジスティック関数で表す回帰法で、設問のニューラルネットワーク学習法ではない。",
+      "say": "3番のロジスティック回帰は、ある結果になる確率を計算する方法です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。マージンを用いる分類法で、設問の誤差逆伝播とは異なる。",
+      "say": "4番のサポートベクターマシンでは、グループの境界とデータの間の余裕を使って分類します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "誤差を出力側から逆方向へ伝えるのが、誤差逆伝播法です。",
+      "say": "バックプロパゲーションでは、出力のずれを出発点に、各層の計算に使う重みを調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "線形判別分析",
       "error_span": "線形判別分析",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランダムフォレスト",
       "error_span": "ランダムフォレスト",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "ロジスティック回帰",
       "error_span": "ロジスティック回帰",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "サポートベクターマシン",
       "error_span": "サポートベクターマシン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q31/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "ニューラルネットワークで重みを調整する流れ",
+      "rows": [
+        [
+          "出力側",
+          "答えと正解のずれを計算"
+        ],
+        [
+          "入力側へ",
+          "各層へ逆向きに情報を伝える"
+        ],
+        [
+          "更新",
+          "各層の重みを調整"
+        ]
+      ]
     }
   ]
 }

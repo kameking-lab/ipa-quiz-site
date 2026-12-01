@@ -164,7 +164,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。マイナス三ボルトです。",
+      "say": "正解は2番。3秒後はマイナス3ボルトです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "抵抗を入力側、コンデンサを帰還側に持つ反転積分回路です。抵抗と静電容量の積は零点零二秒です。初期出力を零とすると、入力零点零二ボルトに三秒を掛け、零点零二秒で割り、反転のマイナスを付けて、出力はマイナス三ボルトです。",
+      "say": "条件は入力が20ミリボルトで、入力側の抵抗が10キロオーム、戻り道のコンデンサが2マイクロファラドです。このつなぎ方では、一定の入力が続くほど出力が反対向きに変わります。抵抗と容量を掛けると0点02秒です。入力を0点02ボルトに直し、3秒を掛け、0点02秒で割ります。反対向きなのでマイナスが付き、2番のマイナス3ボルトです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番のプラス三ボルトは、反転積分回路のマイナス符号を落とした値です。",
+      "say": "4番はプラス3ボルトでした。大きさは合いますが、反転する回路なので符号が反対です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "反転積分では出力の符号にも注意します。",
+      "say": "反転積分回路では、入力が続いた時間で出力の大きさが変わり、符号は入力と逆になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -344,6 +344,33 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "反転積分回路の3秒後の出力",
+      "rows": [
+        [
+          "抵抗と容量の積",
+          "10,000 Ω × 0.000002 F ＝ 0.02 s"
+        ],
+        [
+          "入力を換算",
+          "20 mV ＝ 0.02 V"
+        ],
+        [
+          "出力",
+          "−0.02 V × 3 s ÷ 0.02 s ＝ −3 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "入力20 mV",
+        "時刻3 s",
+        "抵抗10 kΩ、容量2 μF"
+      ]
     }
   ]
 }

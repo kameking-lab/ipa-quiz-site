@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。ケミカルシフトアーチファクト、という肢です。",
+      "say": "正解は4番。誤りは、ケミカルシフトをエックス線シーティーに挙げることです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ケミカルシフトは水と脂肪の共鳴周波数差に由来するエムアールアイのアーチファクトで、エックス線シーティーのものではない。",
+      "say": "アーチファクトとは、体にはない模様が画像に出ることです。4番のケミカルシフトは、水と脂肪で信号の周波数が異なるため、像の位置がずれる現象です。この仕組みはエムアールアイで起こります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。金属による強い吸収等がシーティーにメタルアーチファクトを生む。",
+      "say": "1番のメタルアーチファクトは、金属がエックス線を強く吸収することなどで起きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。検出器の感度不均一等がシーティーのリングアーチファクトを生む。",
+      "say": "2番のリングアーチファクトは、検出器の感度の差などが輪の模様になるものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。高吸収物体や投影データの不足等でシーティーのストリークが生じる。",
+      "say": "3番のストリークは、強くエックス線を吸収する物やデータの不足などでできる筋状の模様です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。低エネルギー光子の選択的吸収による線質硬化がシーティーにアーチファクトを生む。",
+      "say": "5番のビームハードニングは、弱いエックス線が先に吸収され、残った線の平均エネルギーが上がるために起きます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "水と脂肪の共鳴周波数差は、エムアールアイの現象です。",
+      "say": "水と脂肪の信号の周波数差で像がずれる場合は、エムアールアイの現象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "メタルアーチファクト",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "リングアーチファクト",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "correct",
       "judgement_span": "ストリークアーチファクト",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -295,6 +295,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q80/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "人工的な画像の模様",
+      "rows": [
+        [
+          "MRIのケミカルシフト",
+          "周波数差で水と脂肪の像がずれる"
+        ],
+        [
+          "CTのリング",
+          "検出器の感度のばらつきなど"
+        ],
+        [
+          "CTのビームハードニング",
+          "低エネルギーの成分が先に吸収"
+        ]
+      ]
     }
   ]
 }

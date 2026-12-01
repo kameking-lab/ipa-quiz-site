@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。緊張性気胸胸腔穿刺、という肢です。",
+      "say": "正解は2番。緊張性気胸に対する胸腔穿刺です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "緊張性気胸は胸腔内圧の上昇によって静脈還流が減少する閉塞性ショックを起こす。緊急の胸腔減圧が必要で、胸腔穿刺の組合せが正しい。",
+      "say": "ショックとは、血液が十分に巡らず臓器に酸素が届きにくい状態です。2番は緊張性気胸に胸腔穿刺を組み合わせていました。肺の外側に空気がたまり、心臓へ血液が戻るのを妨げます。医療者が胸の中の圧力を急いで下げる治療が必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。敗血症性ショックでは感染源対処、抗菌薬、循環管理を行う。抗血小板薬は初期治療の主薬ではない。",
+      "say": "1番は敗血症に抗血小板薬を組み合わせていました。感染がもとの場合は、感染への治療と血液の循環の管理を優先します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。急性心筋梗塞では再灌流と循環管理が中心で、副腎皮質ホルモン剤との組合せは適切ではない。",
+      "say": "3番は心筋梗塞に副腎皮質ホルモン剤を組み合わせていました。詰まった血管の流れを戻し、循環を支える処置が中心です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。大動脈瘤破裂は出血性ショックで、抗凝固薬は出血を悪化させるおそれがある。",
+      "say": "4番は大動脈瘤の破裂に抗凝固薬を組み合わせていました。大きな血管から出血しているため、血液を固まりにくくすると悪化するおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。アナフィラキシーではアドレナリンを用いる。硫酸アトロピンとの組合せは誤り。",
+      "say": "5番はアナフィラキシーにアトロピンを組み合わせていました。強いアレルギー反応の初期治療に使うのはアドレナリンです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "ショックは原因に対応した初期治療を選びます。",
+      "say": "緊張性気胸では、胸の中にたまった空気による圧迫を急いで減らします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q37/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "緊張性気胸からショックが起こる流れ",
+      "rows": [
+        [
+          "肺の外側",
+          "空気がたまり圧力が上がる"
+        ],
+        [
+          "心臓",
+          "血液が戻りにくくなる"
+        ],
+        [
+          "初期治療",
+          "胸腔の圧力を急いで下げる"
+        ]
+      ]
     }
   ]
 }

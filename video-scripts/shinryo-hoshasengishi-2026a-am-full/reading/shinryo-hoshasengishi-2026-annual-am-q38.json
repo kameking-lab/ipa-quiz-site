@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番と5番。重篤な甲状腺疾患、ヨード過敏症の既往歴、という肢です。",
+      "say": "正解は4番と5番。重篤な甲状腺疾患と、ヨードへの過敏症の既往です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ヨード造影剤の血管内投与では、重篤な甲状腺疾患とヨード又はヨード造影剤に対する過敏症の既往が禁忌とされる。",
+      "say": "禁忌とは、その薬を使ってはいけない条件です。4番は重い甲状腺の病気があることでした。ヨードは甲状腺の働きに影響します。5番はヨード過敏症の既往でした。ヨード造影剤で強い過敏反応が起こるおそれがあるため、これまでの反応を確認します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。小児であること自体は禁忌ではなく、適応と投与量等を慎重に判断する。",
+      "say": "1番は子どもでしたが、年齢だけで一律に使えないわけではなく、必要性や投与する量を判断します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。妊婦では必要性を慎重に判断するが、妊娠だけを血管内投与の一律の禁忌とはしない。",
+      "say": "2番は妊婦でした。検査の必要性と影響を考慮しますが、この条件だけで血管内投与を一律に禁止するものではありません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。腸閉塞は本問の血管内投与の禁忌に当たらない。消化管造影剤の投与経路と区別する。",
+      "say": "3番は腸閉塞でした。ここで問うのは血管に入れる造影剤なので、消化管に入れる検査の条件とは別です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "血管内投与の禁忌と、慎重に判断する対象を区別します。",
+      "say": "ヨード造影剤を血管に入れる前は、重い甲状腺の病気と、過去の過敏反応を確かめます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "小　児",
       "error_span": "小　児",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -279,6 +279,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q38/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "血管内ヨード造影剤の禁忌",
+      "rows": [
+        [
+          "重篤な甲状腺疾患",
+          "ヨードが甲状腺に影響"
+        ],
+        [
+          "ヨード過敏症の既往",
+          "強い過敏反応のおそれ"
+        ]
+      ]
     }
   ]
 }

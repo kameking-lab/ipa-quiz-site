@@ -230,7 +230,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。6 8 7 4 6、という肢です。",
+      "say": "正解は3番。左から6、8、7、4、6です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -242,7 +242,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "エムアイピーは投影方向で最大の画素値を採ります。縦方向の投影なので列ごとに最大を取り、左から六、八、七、四、六となります。",
+      "say": "エムアイピーは、同じ方向に並ぶ画素の中から、最も大きい値を残す方法です。条件は5行5列で、縦方向に投影します。左端から列ごとに比べると、最大は順に6、8、7、4、6です。3番の数列と一致します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。一番は列ごとの最小値です。最小値投影と最大値投影を区別します。",
+      "say": "1番は列ごとに一番小さい値を並べた数列でした。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -264,7 +264,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。二番は列ごとの平均値です。エムアイピーで使うのは平均ではなく最大値です。",
+      "say": "2番は列ごとの平均を並べた数列でした。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -275,7 +275,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。四番は行ごとの最大値です。指定された縦方向では、行ではなく列ごとに最大を取ります。",
+      "say": "4番は、行ごとに最大値を選ぶ数列でした。この問は縦に沿うので、比べるのは列です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -286,7 +286,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。五番は列ごとの合計値です。最大値を採る投影とは異なります。",
+      "say": "5番は列の値を足した数列でした。最大値を取り出す方式では合計しません。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -297,7 +297,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "投影する方向と、採用する画素値の規則を確認します。",
+      "say": "縦方向の最大値投影では、各列の中で最も大きい値を順に並べます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -311,7 +311,7 @@
       "verdict": "incorrect",
       "judgement_span": "0　1　2　2　1",
       "error_span": "0　1　2　2　1",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -319,7 +319,7 @@
       "verdict": "incorrect",
       "judgement_span": "3　4　5　3　4",
       "error_span": "3　4　5　3　4",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -408,6 +408,31 @@
     {
       "claim": "公式の関連資料。図と採点の取扱い、法令等の確認。",
       "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-06a_01.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "MIPで5列の最大値を取り出す",
+      "rows": [
+        [
+          "投影方向",
+          "縦なので比較は列ごと"
+        ],
+        [
+          "採用する値",
+          "各列の最大値"
+        ],
+        [
+          "左からの結果",
+          "6、8、7、4、6"
+        ]
+      ],
+      "pinned_numbers": [
+        "5行×5列",
+        "投影は縦方向"
+      ]
     }
   ]
 }

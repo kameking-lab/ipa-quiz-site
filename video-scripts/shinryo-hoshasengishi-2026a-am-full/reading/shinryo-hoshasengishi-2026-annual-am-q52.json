@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。有棘細胞癌、という肢です。",
+      "say": "正解は3番。放射線による慢性の皮膚炎から、有棘細胞癌が生じる場合があります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "慢性放射線皮膚炎や慢性潰瘍、瘢痕は有棘細胞癌の発生母地となり得る。",
+      "say": "先行病変は、がんができる前にその場所にある変化です。3番の有棘細胞癌は、皮膚の表面を作る細胞に由来します。放射線による皮膚の傷みが長く続くと、その場所ががんの発生につながることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。悪性黒色腫はメラノサイト由来で、慢性放射線皮膚炎を典型的な先行病変とする答えではない。",
+      "say": "1番の悪性黒色腫は、皮膚に色を付ける細胞に由来するがんです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。カポジ肉腫はエイチエイチボルト、8等と関連する血管系の腫瘍である。",
+      "say": "2番のカポジ肉腫は、血管に関わる腫瘍です。ヒトヘルペスウイルス8型、エイチエイチブイ エイトとの関連が知られています。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。メルケル細胞癌は皮膚の神経内分泌癌で、本問の慢性皮膚傷害からの典型的発癌ではない。",
+      "say": "4番のメルケル細胞癌は、皮膚にできる神経内分泌系のがんです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。成人ティー細胞白血病はエイチテスラエルボルト、1と関連し、慢性放射線皮膚炎から生じる癌ではない。",
+      "say": "5番の成人ティー細胞白血病は、血液のティー細胞に起こる病気です。エイチティーエルブイ ワンというウイルスと関係します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "慢性の皮膚障害が、発がんの母地になることがあります。",
+      "say": "放射線で皮膚が長く傷んでいる場所から生じ得るのは、この選択肢では有棘細胞癌です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "悪性黒色腫",
       "error_span": "悪性黒色腫",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "メルケル細胞癌",
       "error_span": "メルケル細胞癌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q52/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "慢性放射線皮膚炎からの変化",
+      "rows": [
+        [
+          "先行病変",
+          "皮膚の傷みが長く続く"
+        ],
+        [
+          "その場所で生じ得るがん",
+          "有棘細胞癌"
+        ]
+      ]
     }
   ]
 }

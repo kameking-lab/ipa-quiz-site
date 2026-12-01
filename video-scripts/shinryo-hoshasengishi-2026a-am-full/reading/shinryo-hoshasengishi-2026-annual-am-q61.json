@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。窒素十五、酸素十六、という肢です。",
+      "say": "正解は4番。窒素15と酸素16は、どちらも中性子が8個です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "同中性子体は中性子の数が等しい核種の組合せです。窒素十五は質量数十五から原子番号七を引いて八個、酸素十六は十六から八を引いて八個で、一致します。",
+      "say": "原子の核にある陽子と中性子を合わせた数が質量数です。元素を決める原子番号は陽子の数なので、引き算で中性子の数が出ます。4番の窒素15は、15から陽子7を引いて8個。酸素16は、16から8を引いて8個なので、同じです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。炭素十二は中性子6、酸素十六は8で一致しない。",
+      "say": "1番の炭素12と酸素16は、中性子が6個と8個で異なります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。炭素十三は7、炭素十四は8。同位体の組合せ。",
+      "say": "2番の炭素13と炭素14は、中性子が7個と8個で、同じ炭素の同位体です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。窒素十四は7、炭素十四は8。質量数が等しい同重体。",
+      "say": "3番の窒素14と炭素14は、中性子が7個と8個で、質量数だけが同じです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。酸素十六は8、窒素十六は9。質量数が等しい同重体。",
+      "say": "5番の酸素16と窒素16も、中性子は8個と9個で、共通するのは質量数です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "質量数から原子番号を引いて、中性子数を比べます。",
+      "say": "同中性子体は、質量数から原子番号を引いた数が一致する組み合わせです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "¹²C／¹⁶O",
       "error_span": "¹²C／¹⁶O",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "¹³C／¹⁴C",
       "error_span": "¹³C／¹⁴C",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "¹⁴N／¹⁴C",
       "error_span": "¹⁴N／¹⁴C",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "¹⁶O／¹⁶N",
       "error_span": "¹⁶O／¹⁶N",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -330,6 +330,32 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q61/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "中性子の数を求める",
+      "rows": [
+        [
+          "窒素15",
+          "15 − 7 ＝ 8個"
+        ],
+        [
+          "酸素16",
+          "16 − 8 ＝ 8個"
+        ],
+        [
+          "判定",
+          "中性子数が同じ"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "窒素の原子番号7",
+        "酸素の原子番号8"
+      ]
     }
   ]
 }

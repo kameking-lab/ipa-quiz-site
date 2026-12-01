@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。全撮影範囲のシーティーディーアイボリュームを積算した値である、という肢です。",
+      "say": "正解は4番。シーティーディーアイ ボリュームを撮影範囲全体で積算します。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "ディーエルピーはシーティーディーアイボリュームを撮影長にわたって積算した線量長積で、単位はミリグレイ、センチメートル。実効線量そのものではない。",
+      "say": "シーティーディーアイ ボリュームは、どの程度の線量で撮ったかを表す装置の指標です。4番のディーエルピーは、撮った長さ全体について積算した値です。同じ条件で長く撮れば増えます。単位はミリグレイ センチメートルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。実効線量を推定するには部位別の換算等が必要で、ディーエルピー自体とは異なる。",
+      "say": "1番は1回の撮影の実効線量でした。体への影響を示す実効線量には、部位ごとの換算などが必要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "線量長積は撮影範囲を含む指標で、実効線量そのものではありません。",
+      "say": "ディーエルピーには、撮影の線量指標と撮影した範囲の長さの両方が反映されます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -277,6 +277,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q86/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "DLPに反映される撮影範囲",
+      "rows": [
+        [
+          "撮影の線量指標",
+          "CTDIvol"
+        ],
+        [
+          "組み合わせるもの",
+          "撮影範囲の長さ"
+        ],
+        [
+          "DLPの単位",
+          "mGy·cm"
+        ]
+      ]
     }
   ]
 }

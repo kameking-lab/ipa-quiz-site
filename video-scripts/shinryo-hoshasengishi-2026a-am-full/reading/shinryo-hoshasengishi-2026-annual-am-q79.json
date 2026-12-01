@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。自動露出機構を備える、という肢です。",
+      "say": "正解は2番。乳房の状態に合わせる自動露出機構があります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "乳房用エックス線装置は乳房厚、組織の違いに対応する自動露出機構を備える。低い管電圧を使うが、高電圧発生装置である点は一般撮影装置と同じ。",
+      "say": "露出は、画像に必要な量の放射線を当てることです。2番では、乳房の厚さや組織の違いに合わせて、適切な量になるよう自動で調整します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。小焦点と乳房支持台による拡大撮影が可能。",
+      "say": "1番は拡大撮影ができないという記述でした。エックス線が出る点を小さくし、専用の台で拡大撮影できます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。インバータ方式でもエックス線発生に高電圧を用いるため、低電圧装置という分類は誤り。",
+      "say": "3番は低電圧装置という記述でした。一般撮影より低めの管電圧を使いますが、エックス線を出す高電圧発生装置です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。エックス線管長軸は胸壁側から乳頭側へ向かう配置で、撮影台に平行とする記述は誤り。",
+      "say": "4番は管の長い軸を撮影台と平行にするという記述でした。実際には胸壁側まで写すよう、管の向きと撮影台の位置を設定します。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。低エネルギーエックス線を通す放射窓には主にベリリウムを用い、タングステンではない。",
+      "say": "5番は放射窓がタングステンという記述でした。低いエネルギーのエックス線を通す窓には、主にベリリウムを使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "低い管電圧で撮影する装置も、高電圧発生装置を使います。",
+      "say": "乳房の厚さや組織が異なっても、画像を作るのに必要な露出を得られるようにします。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q79/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "乳房用X線装置の仕組み",
+      "rows": [
+        [
+          "自動露出",
+          "乳房の厚さ・組織に合わせる"
+        ],
+        [
+          "拡大撮影",
+          "小焦点と専用台を使う"
+        ],
+        [
+          "放射窓",
+          "低エネルギーのX線を通しやすい材料"
+        ]
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。総ろ過はエックス線が透過する部分の取り外しできない物質による線質等価ろ過である、という肢です。",
+      "say": "正解は5番。誤りは、外せない部品を通る分だけを総ろ過とする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "取り外せない管壁、窓等によるろ過は固有ろ過。総ろ過は固有ろ過と付加ろ過等を合わせたものなので5番が誤り。",
+      "say": "ろ過とは、エックス線が部品を通るとき、通りにくい成分が減ることです。5番は、外せない部品を通った分が総ろ過だという記述でした。そこまでが固有ろ過です。総ろ過は、後から加えたフィルターなどのろ過も含みます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。放射口は有用エックス線束を取り出す開口部。",
+      "say": "1番の放射口は、使うエックス線を装置から取り出すための開口部です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。焦点外エックス線は実焦点以外の部分へ電子が当たり発生するエックス線。",
+      "say": "2番の焦点外エックス線は、電子が予定の焦点の外に当たって出た線です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。ターゲット角は実焦点面と基準軸のなす角。",
+      "say": "3番のターゲット角は、電子が当たる面と、取り出す線の基準軸が作る角度です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。実焦点は加速粒子が当たるターゲット上の領域。",
+      "say": "4番の実焦点は、加速した粒子がターゲット表面に実際に当たる範囲です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "総ろ過には、固有ろ過と付加ろ過などが含まれます。",
+      "say": "取り外せない部品のろ過が固有ろ過で、加えたフィルターなども足した値が総ろ過です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "放射口はX 線を通過させる開口部である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "correct",
       "judgement_span": "焦点外X 線は実焦点外から放射されるX 線である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "correct",
       "judgement_span": "ターゲット角は実焦点面と基準軸とがなす角である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "correct",
       "judgement_span": "実焦点は加速粒子が当たるターゲットの表面部分である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q73/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "compare",
+      "title": "固有ろ過と総ろ過の範囲",
+      "rows": [
+        [
+          "固有ろ過",
+          "外せない窓や管壁など"
+        ],
+        [
+          "総ろ過",
+          "固有ろ過に付加ろ過などを加える"
+        ]
+      ]
     }
   ]
 }

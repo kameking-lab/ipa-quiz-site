@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。照射野を広くすると画像コントラストが低下する、という肢です。",
+      "say": "正解は2番。当てる範囲を広げると、画像の濃淡の差が小さくなります。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "照射野が広いほど散乱線が増え、被写体コントラストが低下する。距離、管電圧、管電流、エアギャップの作用を区別する。",
+      "say": "照射野はエックス線を当てる範囲です。2番のように広げると、体の広い部分に当たった線が散らばり、検出器に届きます。影が重なるようになり、画像の濃淡の差が小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。他条件が同じなら撮影距離を長くすると拡大率は1に近づき小さくなる。",
+      "say": "1番は撮影までの距離が長いほど像が拡大するという記述でしたが、ほかの条件が同じなら拡大は小さくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。管電圧が高いほどエックス線エネルギーが高くなり、透過性は増す。",
+      "say": "3番は管電圧が高いと通り抜けにくいという記述でした。線のエネルギーが上がり、むしろ通りやすくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。管電流は主にエックス線量を変え、光子エネルギーを高くしない。",
+      "say": "4番は管電流でエックス線のエネルギーが上がるという記述でした。主に変わるのは線の量です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。エアギャップは散乱線が検出器を外れるようにし、到達散乱線を減らす。",
+      "say": "5番は体と検出器の間を空けると散乱線が増えるという記述でした。斜めの線が検出器から外れるため減ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "管電圧、管電流、照射野は、それぞれ異なる要因を変えます。",
+      "say": "照射野が広がると散乱線が増え、明るさや濃さの違いが見分けにくくなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "撮影距離が長いほど画像の拡大率が大きくなる。",
       "error_span": "撮影距離が長いほど画像の拡大率が大きくなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "管電流が大きいほど入射X 線のエネルギーは高くなる。",
       "error_span": "管電流が大きいほど入射X 線のエネルギーは高くなる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -290,6 +290,27 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q83/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "steps",
+      "title": "照射野を広げたときの画像",
+      "rows": [
+        [
+          "照射野を広げる",
+          "体のより広い範囲に当たる"
+        ],
+        [
+          "散乱線が増える",
+          "曲がった線も検出器に届く"
+        ],
+        [
+          "画像",
+          "濃淡の差が小さくなる"
+        ]
+      ]
     }
   ]
 }

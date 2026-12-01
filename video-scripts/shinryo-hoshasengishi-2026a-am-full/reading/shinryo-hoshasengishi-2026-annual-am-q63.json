@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番と5番。制動放射、チェレンコフ放射、という肢です。",
+      "say": "正解は1番と5番。電子が減速する制動放射と、チェレンコフ放射です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "電子は原子核の電場で減速すると制動放射を生じ、媒質中の光の位相速度を超えて進むとチェレンコフ放射を生じる。",
+      "say": "電子は、物質に入ると周囲の電気の力などの影響を受けます。1番の制動放射は、原子核の電場で電子が減速したときに出る放射線です。5番はチェレンコフ放射でした。物質の中で電子の速さが、その物質中での光の速さを超えると光が出ます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。光核反応は光子と原子核との相互作用。",
+      "say": "2番の光核反応は、光の粒である光子が原子核と反応するものです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。電子対生成は光子から電子と陽電子を生じる過程。",
+      "say": "3番の電子対生成は、光子から電子と、反対の電気を帯びた陽電子が生まれる現象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。コンプトン散乱は入射光子と電子との相互作用。",
+      "say": "4番のコンプトン散乱は、入ってきた光子が電子にエネルギーを渡し、向きを変える現象です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "入射する粒子が電子か光子かを区別します。",
+      "say": "電子が入って起こる作用と、光子が入って起こる作用を見分けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "光核反応",
       "error_span": "光核反応",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -228,7 +228,7 @@
       "verdict": "incorrect",
       "judgement_span": "電子対生成",
       "error_span": "電子対生成",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -236,7 +236,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンプトン散乱",
       "error_span": "コンプトン散乱",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_4"
     },
     {
@@ -299,6 +299,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q63/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "電子が物質を通るときに起こる放射",
+      "rows": [
+        [
+          "制動放射",
+          "原子核の電場で電子が減速"
+        ],
+        [
+          "チェレンコフ放射",
+          "電子が媒質中の光の速さを超える"
+        ]
+      ]
     }
   ]
 }

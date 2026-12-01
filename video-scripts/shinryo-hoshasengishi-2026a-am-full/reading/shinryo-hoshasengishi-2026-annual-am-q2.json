@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。零点五ミリメートルです。",
+      "say": "正解は2番。最小の厚さは0点5ミリメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "スライス厚は、バンド幅を位置当たりの共鳴周波数の変化で割って求めます。水素の磁気回転比を用いると、この傾斜磁場では一ミリメートル当たり約八百五十二ヘルツです。四百二十六を八百五十二で割ると、零点五ミリメートルになります。",
+      "say": "2番の0点5ミリメートルは、選ぶ周波数の幅を位置による周波数の変化で割った結果です。条件は、幅426ヘルツ、磁場の変化が1メートル当たり20ミリテスラです。水素では磁場1テスラ当たり周波数は約42点6メガヘルツ変わります。これを使うと、位置が1ミリメートルずれるごとに852ヘルツ変わります。426を852で割ると、厚さは0点5ミリメートルです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "スライス厚はバンド幅に比例し、傾斜磁場強度に反比例します。",
+      "say": "位置1ミリメートル当たりの周波数の変化を出し、選ぶ幅をその値で割ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -286,6 +286,33 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q2/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "最小スライス厚を求める",
+      "rows": [
+        [
+          "磁場の変化",
+          "20 mT/m ＝ 0.020 T/m"
+        ],
+        [
+          "周波数の変化",
+          "42.6 MHz/T × 0.020 T/m ＝ 852 Hz/mm"
+        ],
+        [
+          "厚さ",
+          "426 ÷ 852 ＝ 0.5 mm"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "幅426 Hz",
+        "傾斜20 mT/m",
+        "水素42.6 MHz/T"
+      ]
     }
   ]
 }

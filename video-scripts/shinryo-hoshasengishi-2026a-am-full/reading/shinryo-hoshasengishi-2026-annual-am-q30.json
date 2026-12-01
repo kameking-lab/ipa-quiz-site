@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番と4番。子宮頸癌、前立腺癌、という肢です。",
+      "say": "正解は3番と4番。子宮頸がんと前立腺がんです。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "密封小線源治療は線源を腫瘍近傍に配置する治療で、子宮頸癌の腔内照射と前立腺癌の組織内照射が代表的な適応である。",
+      "say": "密封小線源治療は、放射線を出す小さな線源を、腫瘍の近くに置く方法です。3番の子宮頸がんでは、子宮などの中に入れた器具を使います。4番の前立腺がんでは、前立腺の組織に線源を配置する方法があります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。喉頭癌では外部照射や手術が標準的で、本問の代表的な小線源適応ではない。",
+      "say": "1番の喉頭がんは、のどの声を出す部分のがんです。外からの照射や手術が主な選択肢です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choiceExplanations[2]",
-      "say": "2番について。卵巣癌は手術と薬物療法が中心で、子宮頸癌のような腔内照射の代表的適応ではない。",
+      "say": "2番の卵巣がんでは、手術と薬の治療が中心になります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。悪性リンパ腫は薬物療法や外部照射が中心で、密封小線源の代表的適応ではない。",
+      "say": "5番の悪性リンパ腫では薬の治療や外からの照射を使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "線源を腫瘍の近くへ置く治療の代表的な適応を押さえます。",
+      "say": "密封小線源を腫瘍の近くに置く代表例は、子宮頸がんの腔内照射と、前立腺がんの組織内照射です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -212,7 +212,7 @@
       "verdict": "incorrect",
       "judgement_span": "喉頭癌",
       "error_span": "喉頭癌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "卵巣癌",
       "error_span": "卵巣癌",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_2"
     },
     {
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "悪性リンパ腫",
       "error_span": "悪性リンパ腫",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_5"
     }
   ],
@@ -279,6 +279,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q30/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "密封小線源治療の代表例",
+      "rows": [
+        [
+          "子宮頸がん",
+          "体の空洞に入れた器具から照射"
+        ],
+        [
+          "前立腺がん",
+          "前立腺の組織内に線源を置く"
+        ]
+      ]
     }
   ]
 }

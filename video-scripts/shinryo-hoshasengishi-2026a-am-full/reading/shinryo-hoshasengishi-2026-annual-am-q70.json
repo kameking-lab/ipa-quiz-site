@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。一点零二です。",
+      "say": "正解は4番。補正係数は約1点02です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "温度は絶対温度に直して、測定時を基準時で割ります。圧力は基準時を測定時で割り、この二つを掛けます。二百九十八点一五を二百九十五点一五で割り、百一点三を百で割った値を掛けると、約一点零二三三です。",
+      "say": "電離箱の空気の量は、温度と気圧で変化します。測定したときは25度で100キロパスカル、校正したときは22度で101点3キロパスカルです。まず両方の温度に273点15を足し、絶対温度にします。測定時の298点15を基準の295点15で割ります。次に、基準気圧101点3を測定時の100で割ります。2つを掛けると約1点023で、4番の1点02が最も近くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "温度を絶対温度に直してから大気補正します。",
+      "say": "温度の比には測定時を上に、気圧の比には基準時を上に置いて掛け合わせます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -256,6 +256,36 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q70/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "calc",
+      "title": "電離箱の温度・気圧補正",
+      "rows": [
+        [
+          "絶対温度",
+          "測定298.15 K、基準295.15 K"
+        ],
+        [
+          "温度の比",
+          "298.15 ÷ 295.15"
+        ],
+        [
+          "気圧の比",
+          "101.3 ÷ 100.0"
+        ],
+        [
+          "補正係数",
+          "2つの比を掛けて約1.02"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "測定25.0 ℃、100.0 kPa",
+        "基準22.0 ℃、101.3 kPa"
+      ]
     }
   ]
 }

@@ -142,7 +142,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。加速過分割照射は増殖が遅い腫瘍に有効である、という肢です。",
+      "say": "正解は2番。誤りは、増殖の遅い腫瘍に加速過分割照射が有効だとする記述です。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -154,7 +154,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "加速過分割照射は治療期間を短縮し、治療中の腫瘍細胞の再増殖を抑える方法である。増殖が速い腫瘍で意義があり、増殖が遅い腫瘍に有効とする2番が誤り。",
+      "say": "加速過分割照射は、小分けの照射を短い治療期間に行う方法です。2番は、増える速さが遅い腫瘍に有効という記述でした。短い期間にする狙いは、治療の途中で腫瘍が再び増える時間を減らすことです。増えやすい腫瘍でこの利点が重要です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choiceExplanations[1]",
-      "say": "1番について。温熱はディーエヌエー損傷修復などを妨げ、放射線の作用を増強するため正しい。",
+      "say": "1番の温熱療法は、組織を温め、放射線で傷ついた細胞の修復などを妨げて効果を強めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choiceExplanations[3]",
-      "say": "3番について。シスプラチンはディーエヌエーに作用し、放射線増感効果を示す。",
+      "say": "3番のシスプラチンは、細胞の遺伝情報を持つディーエヌエーに作用し、放射線への反応を強めます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choiceExplanations[4]",
-      "say": "4番について。治療期間が延びると腫瘍の再増殖が進み、局所制御が低下することがある。",
+      "say": "4番は治療期間が延びると効果が落ちるという記述でした。腫瘍が治療の途中で増える時間が長くなることがあります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -198,7 +198,7 @@
       "id": "reason_5",
       "role": "reason",
       "source_ref": "choiceExplanations[5]",
-      "say": "5番について。適切な適応の定位照射では高線量を標的に集中し、高い局所制御効果を得られる。",
+      "say": "5番の定位放射線照射は、位置を精密に定め、選んだ範囲へ線量を集める方法です。適した症例ではその場所のがんを強く抑えます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "加速照射は、治療中の腫瘍の再増殖に対処します。",
+      "say": "治療を短くする狙いは、治療中に腫瘍が増え直す機会を減らすことです。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -223,7 +223,7 @@
       "verdict": "correct",
       "judgement_span": "温熱療法は放射線増感効果を示す。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "correct",
       "judgement_span": "シスプラチン（白金製剤）は放射線増感効果を示す。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason_3"
     },
     {
@@ -300,6 +300,23 @@
     {
       "claim": "原データの解説と選択肢別解説を読み上げ向けに整形。新たな事実は追加しない。",
       "source": "git:f58c883a1f3352c70e8d4b210ca13ef991bc0fa9:data/questions/shinryo-hoshasengishi/2026-annual-am-completion.json#shinryo-hoshasengishi-2026-annual-am-q22/explanation,choiceExplanations"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason",
+      "kind": "table",
+      "title": "治療期間を短くする利点",
+      "rows": [
+        [
+          "加速過分割照射",
+          "照射を小分けにして期間を短くする"
+        ],
+        [
+          "狙い",
+          "治療中の腫瘍の再増殖を抑える"
+        ]
+      ]
     }
   ]
 }
