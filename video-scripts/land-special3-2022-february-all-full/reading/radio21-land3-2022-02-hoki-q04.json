@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、10日です。",
+      "say": "正解は2番。古い免許証が見つかった日から10日以内です。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "再交付後に旧証を発見したときは発見から10日以内にその旧証を返納。",
+      "say": "2番は10日でした。再交付は失くした免許証の代わりを受け取ることです。元の免許証が出てきたら、その免許証を発見の日から10日以内に総務大臣へ返します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。51条の返納期限は7日ではない。",
+      "say": "1番は7日でした。7日目に返せば間に合いますが、決められた期限は10日以内です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。14日ではなく10日以内。",
+      "say": "3番は14日でした。発見から2週間待つと、定められた期限の10日を過ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。30日ではなく10日以内。",
+      "say": "4番は30日でした。30日では、発見してから返してよい期限を過ぎています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -154,7 +154,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "再交付後に旧証を発見したときは発見から10日以内にその旧証を返納。",
+      "say": "再交付の日からではなく、失くしたほうの免許証を見つけた日から期限を数えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "１４日",
       "error_span": "１４日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -189,8 +189,26 @@
       "verdict": "incorrect",
       "judgement_span": "３０日",
       "error_span": "３０日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "timeline",
+      "title": "失くした免許証が見つかったとき",
+      "rows": [
+        [
+          "発見の日",
+          "期限を数え始める"
+        ],
+        [
+          "発見から10日以内",
+          "総務大臣へ返納"
+        ]
+      ],
+      "caption": "返納するのは元の免許証"
     }
   ]
 }
