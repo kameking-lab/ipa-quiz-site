@@ -1,0 +1,225 @@
+{
+  "question_id": "kenki2-2026-annual-第4種-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/6_2kyu_1ji_4sju_shikenmondai.pdf#page=4",
+    "answer_url": "https://jcmanet-shiken.jp/gijutsu-kentei-shiken/wp-content/uploads/2026/06/19_2kyu_1ji_seikai.pdf"
+  },
+  "original": {
+    "prompt": "締固め機械の故障に関する「故障内容」と「主な故障原因」の組合せとして次のうち、適切でないものはどれか。（故障内容）（主な故障原因）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "変速機歯車のかみ合いが外れやすい。／歯車の摩耗"
+      },
+      {
+        "label_official": "2",
+        "text": "クラッチの切れが悪い。／ライニングへの油脂の付着"
+      },
+      {
+        "label_official": "3",
+        "text": "タイヤにフラットスポットが生じる。／気温が低い時期の長時間の駐車"
+      },
+      {
+        "label_official": "4",
+        "text": "ブレーキがロックしたまま固着する。／マスタシリンダバルブの不良"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "故障内容と主な故障原因の組合せで、適切でないものはどれですか。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問十。締固め機械の故障原因。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "締固め機械の故障について、故障内容と主な故障原因の組合せとして、適切でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番、故障内容は、変速機歯車のかみ合いが外れやすい。主な故障原因は、歯車の摩耗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番、故障内容は、クラッチの切れが悪い。主な故障原因は、ライニングへの油脂の付着。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番、故障内容は、タイヤにフラットスポットが生じる。主な故障原因は、気温が低い時期の長時間の駐車。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番、故障内容は、ブレーキがロックしたまま固着する。主な故障原因は、マスタシリンダバルブの不良。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "故障内容と主な故障原因の組合せで、適切でないものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は二番。故障内容は、クラッチの切れが悪い、主な故障原因は、ライニングへの油脂の付着です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ライニングへの油脂付着は主に滑りの原因。切れ不良との組合せが不適切。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "一番は、歯車の摩耗は保持、かみ合い状態を悪化させる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "三番は、低温で長く接地させるとタイヤの変形が残ることがある。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "四番は、弁不良で残圧が抜けないと、ブレーキが解除されない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "クラッチの滑りと切れの悪さは別の症状です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "変速機歯車のかみ合いが外れやすい。／歯車の摩耗",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "クラッチの切れが悪い。／ライニングへの油脂の付着",
+      "error_span": "クラッチの切れが悪い。／ライニングへの油脂の付着",
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "タイヤにフラットスポットが生じる。／気温が低い時期の長時間の駐車",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ブレーキがロックしたまま固着する。／マスタシリンダバルブの不良",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "中点",
+      "reading": "、"
+    }
+  ]
+}
