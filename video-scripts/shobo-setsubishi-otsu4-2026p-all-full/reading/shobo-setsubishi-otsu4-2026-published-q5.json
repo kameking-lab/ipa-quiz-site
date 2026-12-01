@@ -1,0 +1,174 @@
+{
+  "question_id": "shobo-setsubishi-otsu4-2026-published-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf#page=3",
+    "answer_url": "https://www.shoubo-shiken.or.jp/pdf_files/shoubou_otsu.pdf#page=23",
+    "law_reference_date": null
+  },
+  "original": {
+    "prompt": "消防用設備等が設備等技術基準に従って維持されていない場合、消防長又は消防署長から必要な措置を行うよう命令を受ける者として、消防法令上、正しいものは次のうちどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "防火対象物の関係者で権原を有する者"
+      },
+      {
+        "label_official": "2",
+        "text": "防火対象物の工事責任者"
+      },
+      {
+        "label_official": "3",
+        "text": "当該消防用設備等を工事した消防設備士"
+      },
+      {
+        "label_official": "4",
+        "text": "当該消防用設備等を点検した消防設備士"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "消防法令上、必要な措置の命令を受ける者として正しいものはどれですか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。消防用設備等の維持命令。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "消防用設備等が設備等技術基準に従って維持されていない場合、消防長又は消防署長から必要な措置を行うよう命令を受ける者として、消防法令上、正しいものは選択肢のうちどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、防火対象物の関係者で権原を有する者。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、防火対象物の工事責任者。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、当該消防用設備等を工事した消防設備士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、当該消防用設備等を点検した消防設備士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "消防法令上、必要な措置の命令を受ける者として正しいものはどれですか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。防火対象物の関係者で権原を有する者です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "必要な措置の命令を受けるのは、防火対象物の関係者で権原を有する者です。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "s10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "維持命令では、工事や点検を担当したかより、必要な措置を行う権原があるかが判断の軸です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "防火対象物の関係者で権原を有する者",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "防火対象物の工事責任者",
+      "error_span": "防火対象物の工事責任者",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "当該消防用設備等を工事した消防設備士",
+      "error_span": "当該消防用設備等を工事した消防設備士",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "当該消防用設備等を点検した消防設備士",
+      "error_span": "当該消防用設備等を点検した消防設備士",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "次のうち",
+      "meaning": "選択肢を指す参照",
+      "reading": "選択肢のうち"
+    }
+  ]
+}
