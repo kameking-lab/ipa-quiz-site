@@ -1,0 +1,274 @@
+{
+  "question_id": "chori-ehime-2022-annual-gakka-q53",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.ehime.jp/uploaded/attachment/104178.pdf#page=15",
+    "answer_url": "https://www.pref.ehime.jp/uploaded/attachment/104183.pdf#page=1",
+    "law_reference_date": "2022-08-03"
+  },
+  "original": {
+    "prompt": "米の炊飯に関する次の記述のうち、適切なものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "炊き上がりの米飯の量は、もとの米の重量の3～4倍になる。"
+      },
+      {
+        "label_official": "2",
+        "text": "洗米後、すぐに加熱を始めると、炊きあがりの米飯にムラができる。"
+      },
+      {
+        "label_official": "3",
+        "text": "でんぷんの糊化が完了するには、80℃以上で 10 分間の加熱が必要である。"
+      },
+      {
+        "label_official": "4",
+        "text": "加熱後の蒸らしは、炊飯後一旦軽くかきまぜてから行う。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "米の炊飯について、適切なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問53。米の炊飯。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "米の炊飯に関する次の記述のうち、適切なものを1つ選びなさい。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。炊き上がりの米飯の量は、もとの米の重量の3から4倍になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。洗米後、すぐに加熱を始めると、炊きあがりの米飯にムラができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。でんぷんの糊化が完了するには、80度以上で10分間の加熱が必要である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。加熱後の蒸らしは、炊飯後一旦軽くかきまぜてから行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "米の炊飯について、適切なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。洗米後、すぐに加熱を始めると、炊きあがりの米飯にムラができる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、洗米後、すぐに加熱を始めると、炊きあがりの米飯にムラができる、という内容でした。洗米後に十分な吸水時間を取ると米の内部まで均一に水が行き渡り、炊きむらを抑えられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、炊き上がりの米飯の量は、もとの米の重量の3から4倍になる、という内容でした。炊いた白米の重量は通常、生米の約2倍強です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、でんぷんの糊化が完了するには、80度以上で10分間の加熱が必要である、という内容でした。糊化とは、でんぷんが水と熱で膨らんでのり状になることです。炊飯のでんぷんの糊化には十分な水分と加熱が必要で、80度で10分という条件だけでは芯まで糊化させにくい。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、加熱後の蒸らしは、炊飯後一旦軽くかきまぜてから行う、という内容でした。蒸らしている間はふたを閉めて水分をなじませる。混ぜて余分な水蒸気を逃すのは蒸らした後です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "洗米後に十分な吸水時間を取ると米の内部まで均一に水が行き渡り、炊きむらを抑えられます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "炊き上がりの米飯の量は、もとの米の重量の3～4倍になる。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "洗米後、すぐに加熱を始めると、炊きあがりの米飯にムラができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "でんぷんの糊化が完了するには、80℃以上で 10 分間の加熱が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "加熱後の蒸らしは、炊飯後一旦軽くかきまぜてから行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "title": "問53。米の炊飯。",
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "米の炊飯",
+      "rows": [
+        [
+          "2番",
+          "炊きむらを抑えられる"
+        ],
+        [
+          "1番",
+          "炊いた白米の重量は通常、生米の約2倍強である"
+        ],
+        [
+          "3番",
+          "80℃で10分という条件だけでは芯まで糊化させにくい"
+        ]
+      ],
+      "active": {
+        "s09": 0,
+        "s10": 1,
+        "s11": 2
+      },
+      "caption": "米の炊飯"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "度"
+    },
+    {
+      "literal": "～",
+      "meaning": "問題文または選択肢の表記",
+      "reading": "から"
+    }
+  ]
+}
