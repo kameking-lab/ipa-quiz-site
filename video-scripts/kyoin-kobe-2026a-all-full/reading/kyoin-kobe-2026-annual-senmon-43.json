@@ -1,0 +1,317 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-senmon-43",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/03_shogakkou.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/03shougakkou_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "Cさんは、5種類の水溶液（食塩水、うすい塩酸、うすいアンモニア水、炭酸水、石灰水）の入った試験管ア～オを3つの方法で調べ、その結果を下の表にまとめた。ア～オの試験管に入っている水溶液の適切な組合せを選べ。",
+    "conditions": [
+      "| 試験管 | ア | イ | ウ | エ | オ |\n| --- | --- | --- | --- | --- | --- |\n| におい | つんとしたにおい | つんとしたにおい | なし | なし | なし |\n| 蒸発させたとき | 残らない | 残らない | 残らない | 白いものが残った | 白いものが残った |\n| BTB溶液の変化 | 青色 | 黄色 | 黄色 | 青色 | 緑色 |"
+    ],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "うすいアンモニア水／うすい塩酸／食塩水／石灰水／炭酸水"
+      },
+      {
+        "label_official": "②",
+        "text": "うすい塩酸／うすいアンモニア水／炭酸水／石灰水／食塩水"
+      },
+      {
+        "label_official": "③",
+        "text": "うすい塩酸／うすいアンモニア水／食塩水／石灰水／炭酸水"
+      },
+      {
+        "label_official": "④",
+        "text": "うすいアンモニア水／うすい塩酸／炭酸水／石灰水／食塩水"
+      },
+      {
+        "label_official": "⑤",
+        "text": "うすいアンモニア水／うすい塩酸／炭酸水／食塩水／石灰水"
+      }
+    ],
+    "answer_official_label": "④"
+  },
+  "ask": {
+    "text": "各試験管に入っている水溶液の適切な組合せを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。水溶液の識別。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "シーさんは、五種類の水溶液、食塩水、うすい塩酸、うすいアンモニア水、炭酸水、石灰水、の入った試験管アからオを三つの方法で調べ、その結果を読み上げる表にまとめた。アからオの試験管に入っている水溶液の適切な組合せを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "試験管ごとに、におい、蒸発後の残り、ビーティービー溶液の色を読みます。アはつんとしたにおい、残らない、青。イはつんとしたにおい、残らない、黄色。ウはにおいなし、残らない、黄色。エはにおいなし、白いものが残った、青。オはにおいなし、白いものが残った、緑です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。うすいアンモニア水、うすい塩酸、食塩水、石灰水、炭酸水。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。うすい塩酸、うすいアンモニア水、炭酸水、石灰水、食塩水。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。うすい塩酸、うすいアンモニア水、食塩水、石灰水、炭酸水。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。うすいアンモニア水、うすい塩酸、炭酸水、石灰水、食塩水。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "8",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。うすいアンモニア水、うすい塩酸、炭酸水、食塩水、石灰水。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "各試験管に入っている水溶液の適切な組合せを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10",
+      "role": "reveal",
+      "source_ref": "choices[④]",
+      "say": "正解は四番。うすいアンモニア水、うすい塩酸、炭酸水、石灰水、食塩水です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "ビーティービー溶液は酸性で黄色、中性で緑色、アルカリ性で青色です。刺激臭があり青いアはうすいアンモニア水、黄色いイはうすい塩酸です。刺激臭がなく黄色いウは炭酸水です。白いものが残り青いエは石灰水、緑色のオは食塩水です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "ウはビーティービー溶液が黄色なので酸性の炭酸水です。オは緑色で中性を示し、蒸発後に塩が残る食塩水です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "13",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "つんとしたにおいがある二つのうち、ビーティービー溶液が青になるアはアルカリ性のアンモニア水、黄色のイは酸性の塩酸です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "14",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "アとイは逆であり、ウも酸性の炭酸水、オは中性の食塩水となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "15",
+      "role": "reason",
+      "source_ref": "choices[⑤]",
+      "say": "白いものが残った二つのうち、青色のエはアルカリ性の石灰水、緑色のオは中性の食塩水です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "16",
+      "role": "summary",
+      "source_ref": "choices[④]",
+      "say": "色で液性を調べ、においと蒸発後の残留物でさらに区別します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "incorrect",
+      "judgement_span": "うすいアンモニア水／うすい塩酸／食塩水／石灰水／炭酸水",
+      "error_span": "うすいアンモニア水／うすい塩酸／食塩水／石灰水／炭酸水",
+      "reason_mode": "detailed",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "うすい塩酸／うすいアンモニア水／炭酸水／石灰水／食塩水",
+      "error_span": "うすい塩酸／うすいアンモニア水／炭酸水／石灰水／食塩水",
+      "reason_mode": "detailed",
+      "covered_by": "13"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "うすい塩酸／うすいアンモニア水／食塩水／石灰水／炭酸水",
+      "error_span": "うすい塩酸／うすいアンモニア水／食塩水／石灰水／炭酸水",
+      "reason_mode": "brief",
+      "covered_by": "14"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "correct",
+      "judgement_span": "うすいアンモニア水／うすい塩酸／炭酸水／石灰水／食塩水",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "うすいアンモニア水／うすい塩酸／炭酸水／食塩水／石灰水",
+      "error_span": "うすいアンモニア水／うすい塩酸／炭酸水／食塩水／石灰水",
+      "reason_mode": "brief",
+      "covered_by": "15"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "英字の記号または略号",
+      "reading": "シー"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    },
+    {
+      "literal": "BTB",
+      "meaning": "指示薬の略号",
+      "reading": "ビーティービー"
+    }
+  ]
+}

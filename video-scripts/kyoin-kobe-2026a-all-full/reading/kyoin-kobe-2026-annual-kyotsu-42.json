@@ -1,0 +1,289 @@
+{
+  "question_id": "kyoin-kobe-2026-annual-kyotsu-42",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.city.kobe.lg.jp/documents/85876/01_kyoushoku.pdf",
+    "answer_url": "https://www.city.kobe.lg.jp/documents/85876/01kyoshoku_kaitou.pdf"
+  },
+  "original": {
+    "prompt": "次の年表は、我が国でこれまで開催された国際博覧会に関するものである。（ア）～（ウ）にあてはまる博覧会の名称について適切な組合せを選べ。\n1970年　大阪万博\n1975年　（ア）\n1985年　（イ）\n1990年　大阪園芸博\n2005年　（ウ）\n2025年　大阪・関西万博",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "①",
+        "text": "（ア）沖縄海洋博 ／（イ）つくば博 ／（ウ）愛・地球博"
+      },
+      {
+        "label_official": "②",
+        "text": "（ア）つくば博 ／（イ）沖縄海洋博 ／（ウ）国際園芸博"
+      },
+      {
+        "label_official": "③",
+        "text": "（ア）つくば博 ／（イ）沖縄海洋博 ／（ウ）愛・地球博"
+      },
+      {
+        "label_official": "④",
+        "text": "（ア）つくば博 ／（イ）愛・地球博 ／（ウ）国際園芸博"
+      },
+      {
+        "label_official": "⑤",
+        "text": "（ア）沖縄海洋博 ／（イ）つくば博 ／（ウ）国際園芸博"
+      }
+    ],
+    "answer_official_label": "①"
+  },
+  "ask": {
+    "text": "空欄アから空欄ウにあてはまる博覧会の名称について適切な組合せを選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。日本の国際博覧会。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の年表は、我が国でこれまで開催された国際博覧会に関するものである。空欄アから空欄ウにあてはまる博覧会の名称について適切な組合せを選べ。千九百七十年、大阪万博。千九百七十五年、空欄ア。千九百八十五年、空欄イ。千九百九十年、大阪園芸博。二千五年、空欄ウ。二千二十五年、大阪、関西万博。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[①]",
+      "say": "一番。空欄ア沖縄海洋博、空欄イつくば博、空欄ウ愛、地球博。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[②]",
+      "say": "二番。空欄アつくば博、空欄イ沖縄海洋博、空欄ウ国際園芸博。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[③]",
+      "say": "三番。空欄アつくば博、空欄イ沖縄海洋博、空欄ウ愛、地球博。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[④]",
+      "say": "四番。空欄アつくば博、空欄イ愛、地球博、空欄ウ国際園芸博。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "7",
+      "role": "choice",
+      "source_ref": "choices[⑤]",
+      "say": "五番。空欄ア沖縄海洋博、空欄イつくば博、空欄ウ国際園芸博。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "⑤"
+    },
+    {
+      "id": "8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "空欄アから空欄ウにあてはまる博覧会の名称について適切な組合せを選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "9",
+      "role": "reveal",
+      "source_ref": "choices[①]",
+      "say": "正解は一番。空欄ア沖縄海洋博、空欄イつくば博、空欄ウ愛、地球博です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[①]",
+      "say": "千九百七十五年は沖縄国際海洋博覧会、千九百八十五年はつくば科学万博、二千五年は愛知で開かれた愛、地球博です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "①"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[②]",
+      "say": "つくば博と沖縄海洋博の順番が逆であり、二千五年は愛、地球博です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "②"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[③]",
+      "say": "二千五年の愛、地球博は合うが、沖縄海洋博が千九百七十五年、つくば博が千九百八十五年です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "③"
+    },
+    {
+      "id": "13",
+      "role": "reason",
+      "source_ref": "choices[④]",
+      "say": "つくば博は千九百八十五年で、愛、地球博は二千五年に開催された。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "④"
+    },
+    {
+      "id": "14",
+      "role": "summary",
+      "source_ref": "choices[①]",
+      "say": "千九百七十五年は沖縄国際海洋博覧会、千九百八十五年はつくば科学万博、二千五年は愛知で開かれた愛、地球博です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "①",
+      "verdict": "correct",
+      "judgement_span": "（ア）沖縄海洋博 ／（イ）つくば博 ／（ウ）愛・地球博",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "10"
+    },
+    {
+      "choice_label": "②",
+      "verdict": "incorrect",
+      "judgement_span": "（ア）つくば博 ／（イ）沖縄海洋博 ／（ウ）国際園芸博",
+      "error_span": "（ア）つくば博 ／（イ）沖縄海洋博 ／（ウ）国際園芸博",
+      "reason_mode": "brief",
+      "covered_by": "11"
+    },
+    {
+      "choice_label": "③",
+      "verdict": "incorrect",
+      "judgement_span": "（ア）つくば博 ／（イ）沖縄海洋博 ／（ウ）愛・地球博",
+      "error_span": "（ア）つくば博 ／（イ）沖縄海洋博 ／（ウ）愛・地球博",
+      "reason_mode": "brief",
+      "covered_by": "12"
+    },
+    {
+      "choice_label": "④",
+      "verdict": "incorrect",
+      "judgement_span": "（ア）つくば博 ／（イ）愛・地球博 ／（ウ）国際園芸博",
+      "error_span": "（ア）つくば博 ／（イ）愛・地球博 ／（ウ）国際園芸博",
+      "reason_mode": "brief",
+      "covered_by": "13"
+    },
+    {
+      "choice_label": "⑤",
+      "verdict": "incorrect",
+      "judgement_span": "（ア）沖縄海洋博 ／（イ）つくば博 ／（ウ）国際園芸博",
+      "error_span": "（ア）沖縄海洋博 ／（イ）つくば博 ／（ウ）国際園芸博",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（ア）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄ア"
+    },
+    {
+      "literal": "（ウ）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄ウ"
+    },
+    {
+      "literal": "（イ）",
+      "meaning": "空欄または参照ラベル",
+      "reading": "空欄イ"
+    },
+    {
+      "literal": "～",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "①",
+      "meaning": "公式選択肢のラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "②",
+      "meaning": "公式選択肢のラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "③",
+      "meaning": "公式選択肢のラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "④",
+      "meaning": "公式選択肢のラベル",
+      "reading": "四番"
+    },
+    {
+      "literal": "⑤",
+      "meaning": "公式選択肢のラベル",
+      "reading": "五番"
+    }
+  ]
+}
