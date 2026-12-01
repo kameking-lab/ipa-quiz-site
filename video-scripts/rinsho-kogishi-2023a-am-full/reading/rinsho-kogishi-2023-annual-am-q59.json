@@ -81,11 +81,12 @@
       "id": "q59.05",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。A·¬B·C たす ¬A·B·C。",
+      "say": "1番。A、論理積、Bの否定、論理積、シー、論理和、Aの否定、論理積、B、論理積、シー。",
       "transform_codes": [
         "label",
         "format",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "1",
       "pause_after_sec": 0.8
@@ -94,11 +95,12 @@
       "id": "q59.06",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。A·B たす ¬A·¬B、·C。",
+      "say": "2番。かっこ、A、論理積、B、論理和、Aの否定、論理積、Bの否定、かっことじ、論理積、シー。",
       "transform_codes": [
         "label",
         "format",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "2",
       "pause_after_sec": 0.8
@@ -107,11 +109,12 @@
       "id": "q59.07",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。A·B たす ¬、A·B、·¬C。",
+      "say": "3番。かっこ、A、論理積、B、論理和、かっこ、A、論理積、B、かっことじの否定、かっことじ、論理積、シーの否定。",
       "transform_codes": [
         "label",
         "format",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "3",
       "pause_after_sec": 0.8
@@ -120,11 +123,12 @@
       "id": "q59.08",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。A たす B、·、¬A たす ¬B、·¬C。",
+      "say": "4番。かっこ、A、論理和、B、かっことじ、論理積、かっこ、Aの否定、論理和、Bの否定、かっことじ、論理積、シーの否定。",
       "transform_codes": [
         "label",
         "format",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "4",
       "pause_after_sec": 0.8
@@ -133,11 +137,12 @@
       "id": "q59.09",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。A たす B、·¬、A たす B、·C。",
+      "say": "5番。かっこ、A、論理和、B、かっことじ、論理積、かっこ、A、論理和、B、かっことじの否定、論理積、シー。",
       "transform_codes": [
         "label",
         "format",
-        "number_unit"
+        "number_unit",
+        "formula"
       ],
       "choice_label": "5",
       "pause_after_sec": 0.8
@@ -156,7 +161,7 @@
       "id": "q59.11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は、4番。A たす B、·、¬A たす ¬B、·¬Cです。",
+      "say": "正解は、4番。かっこ、A、論理和、B、かっことじ、論理積、かっこ、Aの否定、論理和、Bの否定、かっことじ、論理積、シーの否定です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +172,7 @@
       "id": "q59.12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、A たす B、·、¬A たす ¬B、·¬Cという内容でした。AかBの一方にだけ属する部分を選び、Cを除外している。",
+      "say": "4番は、かっこ、A、論理和、B、かっことじ、論理積、かっこ、Aの否定、論理和、Bの否定、かっことじ、論理積、シーの否定という内容でした。AかBの一方にだけ属する部分を選び、Cを除外している。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -178,7 +183,7 @@
       "id": "q59.13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、A·¬B·C たす ¬A·B·Cという内容でした。Cに属する領域を選ぶ式。網掛けはCの外側にある。",
+      "say": "1番は、A、論理積、Bの否定、論理積、シー、論理和、Aの否定、論理積、B、論理積、シーという内容でした。Cに属する領域を選ぶ式。網掛けはCの外側にある。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -189,7 +194,7 @@
       "id": "q59.14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、A·B たす ¬A·¬B、·Cという内容でした。Cに加えて、AとBがともに真またはともに偽の領域を選ぶ。",
+      "say": "2番は、かっこ、A、論理積、B、論理和、Aの否定、論理積、Bの否定、かっことじ、論理積、シーという内容でした。Cに加えて、AとBがともに真またはともに偽の領域を選ぶ。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -200,7 +205,7 @@
       "id": "q59.15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、A·B たす ¬、A·B、·¬Cという内容でした。括弧内は常に真なのでCの外側全部になり、網掛けより広い。",
+      "say": "3番は、かっこ、A、論理積、B、論理和、かっこ、A、論理積、B、かっことじの否定、かっことじ、論理積、シーの否定という内容でした。括弧内は常に真なのでCの外側全部になり、網掛けより広い。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -211,7 +216,7 @@
       "id": "q59.16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、A たす B、·¬、A たす B、·Cという内容でした。A たす Bとその否定の積は常に偽となり、図の領域を表せない。",
+      "say": "5番は、かっこ、A、論理和、B、かっことじ、論理積、かっこ、A、論理和、B、かっことじの否定、論理積、シーという内容でした。A たす Bとその否定の積は常に偽となり、図の領域を表せない。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -286,36 +291,52 @@
     {
       "after_segment": [
         "q59.12",
-        "q59.13",
-        "q59.14",
-        "q59.15"
+        "q59.13"
       ],
-      "kind": "compare",
+      "kind": "calc",
       "title": "臨床工学の基礎",
       "rows": [
         [
-          "4番",
-          "AかBの一方にだけ属する部分を選び、Cを除外している"
+          "前半",
+          "AまたはBのどちらか一方"
         ],
         [
-          "1番",
-          "Cに属する領域を選ぶ式"
-        ],
-        [
-          "2番",
-          "Cに加えて、AとBがともに真またはともに偽の領域を選ぶ"
-        ],
-        [
-          "3番",
-          "括弧内は常に真なのでCの外側全部になり、網掛けより広い"
+          "後半",
+          "Cの外側に限定"
         ]
       ],
-      "active": {
-        "q59.12": 0,
-        "q59.13": 1,
-        "q59.14": 2,
-        "q59.15": 3
-      }
+      "pinned_numbers": [
+        "網掛け領域",
+        "変数 A、B、C"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A·¬B·C ＋ ¬A·B·C",
+      "meaning": "選択肢の式",
+      "reading": "A、論理積、Bの否定、論理積、シー、論理和、Aの否定、論理積、B、論理積、シー"
+    },
+    {
+      "literal": "(A·B ＋ ¬A·¬B)·C",
+      "meaning": "選択肢の式",
+      "reading": "かっこ、A、論理積、B、論理和、Aの否定、論理積、Bの否定、かっことじ、論理積、シー"
+    },
+    {
+      "literal": "(A·B ＋ ¬(A·B))·¬C",
+      "meaning": "選択肢の式",
+      "reading": "かっこ、A、論理積、B、論理和、かっこ、A、論理積、B、かっことじの否定、かっことじ、論理積、シーの否定"
+    },
+    {
+      "literal": "(A＋B)·(¬A＋¬B)·¬C",
+      "meaning": "選択肢の式",
+      "reading": "かっこ、A、論理和、B、かっことじ、論理積、かっこ、Aの否定、論理和、Bの否定、かっことじ、論理積、シーの否定"
+    },
+    {
+      "literal": "(A＋B)·¬(A＋B)·C",
+      "meaning": "選択肢の式",
+      "reading": "かっこ、A、論理和、B、かっことじ、論理積、かっこ、A、論理和、B、かっことじの否定、論理積、シー"
     }
   ]
 }
