@@ -1,0 +1,260 @@
+{
+  "question_id": "chintai-2021-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.chintaikanrishi.jp/assets/common/else/past_question_2021.pdf#page=7",
+    "answer_url": "https://www.chintaikanrishi.jp/assets/common/else/past_answer_2021.pdf",
+    "law_reference_date": "2021-04-01"
+  },
+  "original": {
+    "prompt": "住宅の居室に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "住宅の居室とは、人が長時間いる場所のことであり、居間や寝室等が該当\nし、便所は除かれる。"
+      },
+      {
+        "label_official": "2",
+        "text": "住宅の居室には、原則として、床面積の 20 分の１以上の換気に有効な開口\n部が必要である。"
+      },
+      {
+        "label_official": "3",
+        "text": "襖等常に解放できるもので間仕切られた２つの居室は、換気に関し、１室\nとみなすことはできない。"
+      },
+      {
+        "label_official": "4",
+        "text": "共同住宅では、その階における居室の床面積の合計が 100 平方メートル（耐\n火、準耐火構造の場合は 200 平方メートル）を超える場合は、避難するため\nの直通階段を２つ以上設けなければならない。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "住宅の居室に関する次の記述のうち、誤っているものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。建築基準法の定義。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "住宅の居室に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、住宅の居室とは、人が長時間いる場所のことであり、居間や寝室等が該当。し、便所は除かれる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、住宅の居室には、原則として、床面積の20分の1以上の換気に有効な開口。部が必要である。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、襖等常に解放できるもので間仕切られた2つの居室は、換気に関し、1室。とみなすことはできない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、共同住宅では、その階における居室の床面積の合計が100平方メートル、耐。火、準耐火構造の場合は200平方メートル、を超える場合は、避難するため。の直通階段を2つ以上設けなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "住宅の居室に関する次の記述のうち、誤っているものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.c08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番です。3番は、襖等常に解放できるもので間仕切られた2つの居室は、換気に関し、1室。とみなすことはできない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.c09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、襖等常に解放できるもので間仕切られた2つの居室は、換気に関し、1室。とみなすことはできないという内容でした。ふすまなど随時開放できる仕切りなら、換気の規定の適用上は二室を一室とみなせる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.c10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、住宅の居室とは、人が長時間いる場所のことであり、居間や寝室等が該当。し、便所は除かれるという内容でした。居室は継続的に使う部屋を指し、住戸の居間、寝室が該当する。便所はこの意味での居室に含まれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.c11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、住宅の居室には、原則として、床面積の20分の1以上の換気に有効な開口。部が必要であるという内容でした。居室の換気に有効な開口部は床面積の20分の1以上が原則。基準に適合する換気設備を設ける場合には例外があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.c12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、共同住宅では、その階における居室の床面積の合計が100平方メートル、耐。火、準耐火構造の場合は200平方メートル、を超える場合は、避難するため。の直通階段を2つ以上設けなければならないという内容でした。共同住宅では、避難階以外の階で一定の居室面積を超えると、2以上の直通階段が必要となります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.c13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "建築基準法第28条第4項では、ふすまなど随時開放できるもので仕切られた二室を、採光、換気の規定の適用上、一室とみなす。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "住宅の居室とは、人が長時間いる場所のことであり、居間や寝室等が該当\nし、便所は除かれる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "住宅の居室には、原則として、床面積の 20 分の１以上の換気に有効な開口\n部が必要である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "襖等常に解放できるもので間仕切られた２つの居室は、換気に関し、１室\nとみなすことはできない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "共同住宅では、その階における居室の床面積の合計が 100 平方メートル（耐\n火、準耐火構造の場合は 200 平方メートル）を超える場合は、避難するため\nの直通階段を２つ以上設けなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q12.c12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.c09",
+        "q12.c10",
+        "q12.c11",
+        "q12.c12"
+      ],
+      "kind": "compare",
+      "title": "建築基準法の定義",
+      "rows": [
+        [
+          "3番",
+          "ふすまなど随時開放できる仕切りなら、換気の規定の適用上は二室を一室とみなせる"
+        ],
+        [
+          "1番",
+          "居室は継続的に使う部屋を指し、住戸の居間・寝室が該当する"
+        ],
+        [
+          "2番",
+          "居室の換気に有効な開口部は床面積の20分の1以上が原則"
+        ],
+        [
+          "4番",
+          "共同住宅では、避難階以外の階で一定の居室面積を超えると、2以上の直通階段が必要となります"
+        ]
+      ],
+      "active": {
+        "q12.c09": 0,
+        "q12.c10": 1,
+        "q12.c11": 2,
+        "q12.c12": 3
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "建築基準法の定義",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}
