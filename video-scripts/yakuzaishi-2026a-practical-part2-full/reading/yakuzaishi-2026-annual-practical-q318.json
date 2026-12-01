@@ -219,7 +219,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[1,4]",
-      "say": "正解は1番と4番。指示どおりの使用と、使用初期の皮膚刺激感についての説明です。",
+      "say": "正解は1番と4番。指示された回数で使い、使い始めに刺激を感じる場合があると伝えます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -231,7 +231,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1,4]",
-      "say": "タクロリムス軟膏は指示された用法で使うことが大切です。使用初期の灼熱感やほてりなどの皮膚刺激感は、起こりうる副作用として説明します。",
+      "say": "タクロリムス軟膏は、皮膚の炎症を抑える塗り薬です。1番は、塗る回数を自分で変えず指示を守るという説明でした。回数を変えると十分に効かないことがあります。4番は、使い始めに刺激を感じるという説明でした。皮膚が熱く感じる、ひりひりする、といった変化が起こる場合があります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -242,7 +242,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。眼に入らないように注意しますが、眼の周囲の皮膚への使用を一律に禁止する説明ではありません。",
+      "say": "2番は、目の周りには絶対に塗れないという説明でしたが、皮膚に塗る場合にも薬が目に入らないよう注意するのが要点です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -254,7 +254,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。びらんや潰瘍面では吸収が増えるため、使用できるという説明は不適切です。",
+      "say": "3番は、びらんや潰瘍に使えるという説明でした。皮膚の表面がただれたり深く傷ついたりしていると、薬が体に吸収されやすくなるため使いません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -266,7 +266,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。毛細血管拡張、皮膚萎縮、緑内障などはステロイド外用薬で注意する事項です。タクロリムス軟膏の説明としては不適切です。",
+      "say": "5番は、皮膚が薄くなることや緑内障などに注意するという説明でした。これらはステロイドの塗り薬で注意する内容です。この軟膏では使い始めの刺激などに気を付けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -278,7 +278,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "タクロリムス軟膏は指示どおりに使い、初期の刺激感と塗る部位への注意を伝えます。",
+      "say": "この軟膏では、塗る回数、塗る場所、最初の刺激感を説明します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -314,7 +314,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "使用初期に皮膚刺激感を感じることがある。",
+      "judgement_span": "使用初期に皮膚刺激感",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -349,6 +349,23 @@
     {
       "claim": "解説の製剤特性・制度・使用上の注意。原文に含まれる説明はsource_pathのexplanation及びchoiceExplanationsも参照。",
       "source": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/730155_2699709M2024_3_07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "table",
+      "title": "タクロリムス軟膏の服薬指導",
+      "rows": [
+        [
+          "使い方",
+          "回数は指示どおり"
+        ],
+        [
+          "使い始め",
+          "ひりひり感やほてりが出る場合がある"
+        ]
+      ]
     }
   ]
 }

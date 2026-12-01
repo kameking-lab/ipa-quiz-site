@@ -153,7 +153,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[1,5]",
-      "say": "正解は1番と5番。再発防止を目的とすることと、当事者以外からの報告もよいことです。",
+      "say": "正解は1番と5番。再発防止のために作り、当事者以外も報告できます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -165,7 +165,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1,5]",
-      "say": "インシデントレポートは、事例を共有、分析して再発防止や医療安全の向上に役立てるための報告で、当事者以外の発見者が報告してもかまいません。",
+      "say": "インシデントとは、事故につながりかねなかった出来事です。1番は、同じことを繰り返さないために報告するという記述でした。報告を集めて、仕事の手順などを改善します。5番は、当事者以外も報告できるという記述でした。間違いに気付いた人からの連絡も、原因を見つける手掛かりです。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -176,7 +176,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。インシデントレポートは施設内の医療安全管理のために作成する報告で、保健所に提出するものではありません。",
+      "say": "2番は、保健所に提出するという記述でした。この設問の報告は、施設の中で安全を改善するために作ります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。薬剤に関連するインシデントは報告の中でも多く、まれではありません。",
+      "say": "3番は、薬に関する報告がまれだという記述でした。薬の取り違えなどは、医療安全の報告でよく扱われる問題です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -200,7 +200,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "インシデント報告は責任追及ではなく再発防止のために行います。",
+      "say": "インシデントを見つけた人が事実を伝え、施設全体で次の事故を防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -244,10 +244,31 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "当事者以外が報告してもよい。",
+      "judgement_span": "当事者以外が報告",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "steps",
+      "title": "インシデント報告の活用",
+      "rows": [
+        [
+          "発見",
+          "当事者以外からも報告"
+        ],
+        [
+          "分析",
+          "原因や起きた状況を共有"
+        ],
+        [
+          "改善",
+          "同じ事例の再発を防ぐ"
+        ]
+      ]
     }
   ]
 }

@@ -264,7 +264,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[1,3]",
-      "say": "正解は1番と3番。処方追加だけでは調剤基本料が変わらないことと、服薬情報の収集、評価、記録に対する薬学管理料です。",
+      "say": "正解は1番と3番。処方を追加しただけでは基本料が変わらず、服薬情報の記録などは薬学管理料に入ります。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -276,7 +276,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1,3]",
-      "say": "調剤基本料は薬局の区分などで決まり、処方内容が増えても変わりません。薬剤服用歴の記録などに関する費用は、薬学管理料の項目です。",
+      "say": "保険調剤の費用には、調剤を行う費用や、薬そのものの費用などがあります。1番は、処方3の追加で調剤基本料が変わらないという記述でした。基本料は薬局の区分などで決まります。3番は、薬をどう飲んでいるかを確かめて記録する仕事が、薬学管理料で扱われるという記述でした。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -287,7 +287,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。説明や指導、情報の収集、記録などに対する費用は、調剤技術料ではなく薬学管理料の項目です。",
+      "say": "2番は、患者への薬の説明や指導は調剤技術料に入るという記述でした。説明したり、どう使っているかを確認したりする仕事は、薬学管理料に分類されます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -299,7 +299,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。開局時間外の対応による費用は、薬剤料ではなく、調剤技術料に含まれる加算の項目です。",
+      "say": "4番は、開局時間外に処方箋を受け取った分が薬剤料に加わるという記述でした。時間外の対応は、調剤技術料に含まれる加算で扱います。薬剤料は薬自体の費用です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -311,7 +311,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。診療報酬、調剤報酬では1点は10円です。",
+      "say": "5番は報酬の1点が100円という記述でしたが、1点は10円です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -323,7 +323,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "保険調剤の費用は、調剤技術料、薬学管理料、薬剤料に分けると整理できます。",
+      "say": "調剤の作業、患者への服薬支援、薬自体の費用を分けて考えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -367,7 +367,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "1 点の単価は 100 円です。",
+      "judgement_span": "100 円",
       "error_span": "1 点の単価は 100 円です。",
       "reason_mode": "brief",
       "covered_by": "reason_4"
@@ -394,6 +394,27 @@
     {
       "claim": "調剤基本料、薬学管理料、薬剤料の区分と1点10円",
       "source": "https://www.pref.osaka.lg.jp/o100080/kokuho/iryouseido/ryousyuu-yaku.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "term_list",
+      "title": "保険調剤の費用の区分",
+      "rows": [
+        [
+          "調剤技術料",
+          "調剤基本料、時間外対応の加算"
+        ],
+        [
+          "薬学管理料",
+          "服薬状況の確認、指導、記録"
+        ],
+        [
+          "薬剤料",
+          "薬そのものの費用"
+        ]
+      ]
     }
   ]
 }

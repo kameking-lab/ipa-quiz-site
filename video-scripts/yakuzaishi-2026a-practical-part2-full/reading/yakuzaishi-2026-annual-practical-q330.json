@@ -252,7 +252,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[2,3]",
-      "say": "正解は2番と3番。抑肝散と、テルミサルタン、ヒドロクロロチアジド配合錠の中止提案です。",
+      "say": "正解は2番と3番。抑肝散と、テルミサルタン・ヒドロクロロチアジド配合錠の中止を医師に提案します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -264,7 +264,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[2,3]",
-      "say": "血圧上昇、むくみ、著しい低カリウム血症から、偽アルドステロン症を疑います。甘草を含む抑肝散が原因となり得るため中止を提案します。ヒドロクロロチアジドはカリウムの排泄を増やし、低カリウム血症を悪化させるため、配合錠も見直します。",
+      "say": "血圧が上がり、むくみがあり、血液のカリウムは3点8から2点3ミリ当量毎リットルに下がりました。2番は、甘草を含む抑肝散の中止でした。甘草の影響で、塩分と水分をため込み、カリウムを失うことがあります。これを偽アルドステロン症と呼びます。3番は、利尿薬を含む配合錠の中止でした。尿を増やすその成分もカリウムを下げるため、併せて見直します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -275,7 +275,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。カリウム 2.3 ミリ当量、パー、リットルと著明な低値であり、塩化カリウムの減量はさらに低カリウム血症を悪化させます。",
+      "say": "4番は、塩化カリウムの錠剤を減らす提案でした。すでにカリウムは大きく下がっており、補う薬を減らすと不足が悪化するおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -287,7 +287,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。フロセミドはループ利尿薬でカリウム排泄を促進し、低カリウム血症をさらに悪化させるため追加は適切ではありません。",
+      "say": "5番は、尿を増やすフロセミドを追加する提案でした。尿へのカリウムの排出が増え、血液中のカリウムがさらに下がるおそれがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -299,7 +299,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "低カリウム血症と血圧上昇を併せて捉え、甘草と利尿薬の影響を確認します。",
+      "say": "血圧とむくみの変化を、カリウムの低下や服用中の薬と結び付けます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -319,7 +319,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "抑肝散エキス顆粒を中止する。",
+      "judgement_span": "抑肝散エキス顆粒",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -327,7 +327,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "テルミサルタン・ヒドロクロロチアジド配合錠を中止する。",
+      "judgement_span": "テルミサルタン・ヒドロクロロチアジド配合錠",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -430,6 +430,31 @@
     {
       "claim": "抑肝散の偽アルドステロン症、低カリウム血症、血圧上昇",
       "source": "https://www.pmda.go.jp/PmdaSearch/iyakuDetail/ResultDataSetPDF/460026_5200139D1037_1_19"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "table",
+      "title": "血圧とカリウムの変化",
+      "rows": [
+        [
+          "血圧",
+          "142/85 → 155/90 mmHg"
+        ],
+        [
+          "カリウム",
+          "3.8 → 2.3 mEq/L"
+        ],
+        [
+          "見直す薬",
+          "甘草入りの抑肝散、利尿薬入りの配合錠"
+        ]
+      ],
+      "pinned_numbers": [
+        "血圧 142/85 → 155/90 mmHg",
+        "K 3.8 → 2.3 mEq/L"
+      ]
     }
   ]
 }

@@ -252,7 +252,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[2,3]",
-      "say": "正解は2番と3番。流速の設定を患者や家族が変更できないことと、ロックアウトタイム中は追加投与されないことです。",
+      "say": "正解は2番と3番。流れる速さは患者や家族が変えられず、一定の間はボタンを押しても薬が追加されません。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -264,7 +264,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[2,3]",
-      "say": "ピーシーエーポンプは流速などの設定を患者や家族が変えられない仕様です。ロックアウトタイム中はボタンを押しても薬剤は投与されません。",
+      "say": "ピーシーエーポンプは、痛みが強いときに、患者がボタンで追加の鎮痛を求められる機器です。2番は、液が流れる速さは患者や家族が変更できない、という説明でした。3番は、ロックアウトタイムに押しても追加されない、という説明でした。追加できない時間を設け、薬が短い間に入りすぎることを防ぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -275,7 +275,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シリンジ内の薬剤の交換やセットは、家族が行うよう案内する内容ではありません。医療者が対応する内容として説明します。",
+      "say": "1番は薬がなくなったら家族が薬をセットするという説明でしたが、この症例で薬を交換するのは医療者です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -287,7 +287,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。薬剤師は麻薬を患者宅へ届けることができます。毎回薬局に取りに来る必要はありません。",
+      "say": "4番は、薬剤師が薬を家に持って来られないので毎回取りに来るという説明でした。薬剤師は、医療用麻薬を患者宅へ届けられます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -299,7 +299,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。モルヒネ塩酸塩注射液は冷蔵保管が必要な薬剤ではありません。冷蔵庫で保管するという説明は不適切です。",
+      "say": "5番は、未使用の薬を冷蔵庫で保管するという説明でした。この設問のモルヒネ塩酸塩注射液に、冷蔵保存は求められていません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -311,7 +311,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "在宅の自己調節鎮痛では、設定の保護と過量投与を防ぐ仕組みを説明します。",
+      "say": "ポンプで追加の鎮痛を求める操作と、薬が入りすぎないための設定を分けて説明します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -339,7 +339,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "ロックアウトタイム中はPCAボタンを押しても薬剤が出ない構造になっています。",
+      "judgement_span": "ロックアウトタイム中",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -397,6 +397,27 @@
     {
       "claim": "解説の製剤特性・制度・使用上の注意。原文に含まれる説明はsource_pathのexplanation及びchoiceExplanationsも参照。",
       "source": "https://www.mhlw.go.jp/bunya/iyakuhin/yakubuturanyou/dl/mayaku_kanri_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "compare",
+      "title": "PCAポンプでできる操作",
+      "rows": [
+        [
+          "患者のボタン",
+          "痛みが強いときに追加を求める"
+        ],
+        [
+          "薬が入る速さ",
+          "患者や家族は設定を変更できない"
+        ],
+        [
+          "追加を止める時間",
+          "ボタンを押しても追加されない"
+        ]
+      ]
     }
   ]
 }

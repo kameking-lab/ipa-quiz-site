@@ -165,7 +165,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[4,5]",
-      "say": "正解は4番と5番。同意説明の補助と、来院スケジュール管理です。",
+      "say": "正解は4番と5番。治験の同意説明を手伝い、参加者の来院予定を管理します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -177,7 +177,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[4,5]",
-      "say": "シーアールシーは治験責任医師の指導のもとで、治験が円滑に実施されるよう被験者対応や事務的業務を支援します。具体的には、同意説明の補助や来院スケジュールの管理などが含まれます。",
+      "say": "治験は、薬の効き目や安全性を人で確かめる試験です。治験コーディネーターは、医師や参加者の間に入り、試験を進める手助けをします。4番は、責任医師が参加者に同意の説明をするときの補助でした。5番は、試験で必要な来院の予定を調整する仕事でした。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -188,7 +188,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。治験実施計画書は、治験依頼者や治験責任医師が作成します。シーアールシーの業務ではないため誤りです。",
+      "say": "1番は、治験の内容や進め方を書いた実施計画書を作る仕事でした。この計画を作るのは、治験を依頼する側や責任医師です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -200,7 +200,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ジーエルピーは非臨床の安全性試験に関する基準です。臨床試験を支援するシーアールシーの業務ではなく、誤りです。",
+      "say": "2番は、ジーエルピーの基準で安全性の試験をする仕事でした。これは人で試験する前の非臨床試験の基準です。参加者を支援する仕事とは段階が異なります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -212,7 +212,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。実施の可否は治験審査委員会の委員が審議して判断します。シーアールシーが判断する立場にはなく、誤りです。",
+      "say": "3番は、治験を行ってよいかを判断する仕事でした。その判断は治験審査委員会が、参加者の安全などを審議して行います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -224,7 +224,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "治験コーディネーターは、説明の補助と来院管理を通じて治験を支えます。",
+      "say": "治験コーディネーターは、参加者が説明を理解し、予定どおり試験に参加できるよう支えます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -271,7 +271,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "治験責任医師による同意説明の補助を行う。",
+      "judgement_span": "同意説明の補助",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -279,7 +279,7 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "被験者の来院スケジュール管理を行う。",
+      "judgement_span": "来院スケジュール管理",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -311,6 +311,23 @@
     {
       "claim": "治験コーディネーターによる説明支援とスケジュール調整",
       "source": "https://shigoto.mhlw.go.jp/Occupation/Detail?occupationId=407"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "table",
+      "title": "治験コーディネーターの仕事",
+      "rows": [
+        [
+          "参加前",
+          "責任医師の同意説明を補助"
+        ],
+        [
+          "参加中",
+          "来院予定や連絡を調整"
+        ]
+      ]
     }
   ]
 }

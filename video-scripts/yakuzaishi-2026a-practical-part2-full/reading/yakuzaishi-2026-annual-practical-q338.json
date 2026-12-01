@@ -263,7 +263,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[3,4]",
-      "say": "正解は3番と4番。緊急時は衣服の上から注射できることと、注射部位に垂直に針を刺すことです。",
+      "say": "正解は3番と4番。緊急時は衣服の上から使え、針は注射する場所に垂直に当てます。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -275,7 +275,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[3,4]",
-      "say": "エピペンは緊急時に、衣服の上からでも大腿部前外側に注射できます。注射時は注射部位に対して垂直に針を刺します。",
+      "say": "エピペンは、強いアレルギー反応の緊急時に使う自己注射薬です。3番は、急ぐときには衣服を着たままでも使える、という記述でした。4番は、針を刺す方向を皮膚に対して垂直にする、という記述でした。太ももの前の外側に、まっすぐ当てて使います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -286,7 +286,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エピペンは使用前に振る必要はありません。",
+      "say": "1番は使う前によく振るという記述でしたが、この製品を使用前に振る必要はありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -298,7 +298,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。通常は臀部ではなく、大腿部の前外側に注射します。",
+      "say": "2番は、お尻に注射するという記述でした。指定された部位は、太ももの前の外側です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -310,7 +310,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。1回使い切りの製剤で、注射後に残液があっても繰り返し使用できません。",
+      "say": "5番は、液が残っている間は繰り返し使うという記述でした。1回使うための器具なので、液が残っていても再使用しません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -322,7 +322,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エピペンは大腿部の前外側に垂直に使い、使用済みのものは再使用しません。",
+      "say": "エピペンは指定された太ももの部位に垂直に使う、1回分の器具です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -358,7 +358,7 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "注射部位に垂直に針を刺す。",
+      "judgement_span": "注射部位に垂直",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -393,6 +393,27 @@
     {
       "claim": "エピペンの大腿部前外側への垂直な使用と一回使い切り",
       "source": "https://www.epipen.jp/download/EPI_ShiyouJouhou.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "steps",
+      "title": "エピペンを使う場所と向き",
+      "rows": [
+        [
+          "場所",
+          "太ももの前外側"
+        ],
+        [
+          "方向",
+          "皮膚に対して垂直"
+        ],
+        [
+          "緊急時",
+          "衣服の上からも使用可"
+        ]
+      ]
     }
   ]
 }

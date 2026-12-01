@@ -253,7 +253,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[1,3]",
-      "say": "正解は1番と3番。許可を受けた薬局からの不足分の譲受けと、患者や同居家族からは譲受証を受け取る必要がないという記述です。",
+      "say": "正解は1番と3番。許可を得た薬局間での不足分の譲受けと、患者や同居家族からの譲受証が不要という記述です。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -265,7 +265,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1,3]",
-      "say": "麻薬小売業者は、共同で都道府県知事の許可を受ければ、不足する麻薬を相互に譲り受けられます。患者や家族は譲受証を交付する対象ではありません。",
+      "say": "麻薬小売業者とは、処方に基づいて医療用麻薬を調剤する免許を受けた薬局の開設者です。1番は、薬が足りないとき、あらかじめ一緒に知事の許可を取った薬局から譲り受けられるという記述でした。3番は、患者や同居家族の返却では、譲受証を受け取らなくてよいという記述でした。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -276,7 +276,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。麻薬処方箋に患者の住所の記載がない場合は、毎回、処方医に確認が必要です。",
+      "say": "2番は、同じ薬を繰り返し受け取るなら、処方箋に住所がなくても医師への確認は要らない、という記述でした。麻薬の処方箋に必要な情報なので、記載がなければその都度処方医に確認します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -288,7 +288,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。薬局の麻薬管理は、薬剤師である麻薬小売業者自身か管理薬剤師が行います。麻薬管理者を置くという制度とは区別します。",
+      "say": "4番は、薬局に麻薬管理者を置くという記述でした。薬局では、薬剤師である開設者か管理薬剤師が麻薬を管理します。麻薬管理者を置く制度とは役割が違います。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -300,7 +300,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。調剤は、麻薬小売業者の免許を受けた薬局で行います。患者の転居先が他の都道府県でも、調剤できなくなるわけではありません。",
+      "say": "5番は、患者が東京都外へ転居したら薬局で調剤できないという記述でしたが、薬局が免許を受けていれば、患者の転居だけを理由に調剤できなくなることはありません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -312,7 +312,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "麻薬の取扱いは、薬局間の譲渡、患者への交付、処方箋の確認を分けて考えます。",
+      "say": "薬局同士のやり取り、患者からの返却、処方箋の記載には、それぞれのルールがあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -324,7 +324,7 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "在庫量の不足のため調剤できない場合は、あらかじめ共同で都知事の許可を受けた麻薬小売業者の薬局から譲り受けることができる。",
+      "judgement_span": "あらかじめ共同で都知事の許可",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -340,7 +340,7 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "患者又は同居している家族から、麻薬の譲受証を受け取る必要はない。",
+      "judgement_span": "麻薬の譲受証を受け取る必要はない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -398,6 +398,23 @@
     {
       "claim": "解説の製剤特性・制度・使用上の注意。原文に含まれる説明はsource_pathのexplanation及びchoiceExplanationsも参照。",
       "source": "https://www.mhlw.go.jp/bunya/iyakuhin/yakubuturanyou/dl/mayaku_kanri_02.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "compare",
+      "title": "医療用麻薬の受け渡し",
+      "rows": [
+        [
+          "薬局間の不足分",
+          "あらかじめ共同で許可を得る"
+        ],
+        [
+          "患者・同居家族の返却",
+          "譲受証は不要"
+        ]
+      ]
     }
   ]
 }

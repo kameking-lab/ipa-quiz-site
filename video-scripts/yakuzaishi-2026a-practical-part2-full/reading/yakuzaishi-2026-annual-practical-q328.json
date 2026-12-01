@@ -208,7 +208,7 @@
       "id": "reveal_1",
       "role": "reveal",
       "source_ref": "choices[1,2]",
-      "say": "正解は1番と2番。口の中の残りを取り除くことと、経過時間と状態の記録です。",
+      "say": "正解は1番と2番。口に残った物を取り除き、何分たったかと子どもの様子を記録します。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -220,7 +220,7 @@
       "id": "reason_1",
       "role": "reason",
       "source_ref": "choices[1,2]",
-      "say": "口の中に残ったたばこを除き、追加の摂取を防ぎます。口に含んだ時刻やその後の症状を記録すると、中毒相談や医療機関に状況を正確に伝えられます。",
+      "say": "たばこに含まれるニコチンは、幼児では中毒の原因になります。1番は、口の中に残ったたばこを取り除くという対応でした。これ以上飲み込むのを防ぎます。2番は、口に含んでからの時間と様子を記録するという対応でした。相談を受けた専門家が、状況を判断する助けになります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -231,7 +231,7 @@
       "id": "reason_2",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。たばこを飲み込んだ場合、水や牛乳を飲ませるとニコチンが溶け出して吸収されやすくなります。無理に吐かせると誤嚥の危険もあります。何も飲ませず、中毒相談や医療機関につなぎます。",
+      "say": "3番は、牛乳を飲ませてから吐かせるという対応でした。飲み物でニコチンが溶け出しやすくなります。吐かせようとすると、吐いた物が気管に入る危険もあります。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -243,7 +243,7 @@
       "id": "reason_3",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。経口補水液はニコチンの吸収抑制や排泄に有効な処置ではなく、この場面で提案する対応ではありません。",
+      "say": "4番は経口補水液を飲ませるという対応でしたが、水分の補給はこの場面のニコチン中毒を防ぐ方法にはなりません。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -255,7 +255,7 @@
       "id": "reason_4",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。薬用炭を含む一般用医薬品は幼児の中毒の処置として薬局で自己判断により服用させるものではなく、医療機関や中毒相談の指示のもとで検討されるべきものです。",
+      "say": "5番は、薬用炭を含む市販薬を飲ませるという対応でした。薬用炭を中毒に使うかは、種類と状態を見て専門家が判断します。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -267,7 +267,7 @@
       "id": "summary_1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "たばこの誤飲では口内の残りを除去し、経過を記録して専門家への相談につなげます。",
+      "say": "幼児がたばこを口にしたら、残りを除き、時刻と変化を控えて中毒相談や医療機関につなぎます。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -287,7 +287,7 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "口に含んだ後の経過時間及び状態を記録する。",
+      "judgement_span": "経過時間及び状態を記録",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason_1"
@@ -328,6 +328,27 @@
     {
       "claim": "解説の製剤特性・制度・使用上の注意。原文に含まれる説明はsource_pathのexplanation及びchoiceExplanationsも参照。",
       "source": "https://www.j-poison-ic.jp/general-public/response-to-a-poisoning-accident/at-home/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason_1",
+      "kind": "steps",
+      "title": "たばこを口にしたときの初期対応",
+      "rows": [
+        [
+          "口の中",
+          "残りを取り除く"
+        ],
+        [
+          "記録",
+          "口にした時刻と子どもの様子"
+        ],
+        [
+          "相談",
+          "中毒相談や医療機関に状況を伝える"
+        ]
+      ]
     }
   ]
 }
