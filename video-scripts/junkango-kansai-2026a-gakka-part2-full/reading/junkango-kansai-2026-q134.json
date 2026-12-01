@@ -1,0 +1,207 @@
+{
+  "question_id": "junkango-kansai-2026-q134",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/mondai_jyunkangoshi2026.pdf",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/3/kaitou_jyunkangoshi2026.pdf"
+  },
+  "original": {
+    "prompt": "新生児マススクリーニング検査で発見されるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "メープルシロップ尿症"
+      },
+      {
+        "label_official": "2",
+        "text": "ダウン症候群"
+      },
+      {
+        "label_official": "3",
+        "text": "血友病"
+      },
+      {
+        "label_official": "4",
+        "text": "デュシェンヌ型筋ジストロフィー"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "新生児マススクリーニング検査で発見されるのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問134。新生児マススクリーニング。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新生児マススクリーニング検査で発見されるのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "一番。メープルシロップ尿症。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "二番。ダウン症候群。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "三番。血友病。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "四番。デュシェンヌ型筋ジストロフィー。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "新生児マススクリーニング検査で発見されるのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は一番。メープルシロップ尿症です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "メープルシロップ尿症は分岐鎖アミノ酸代謝異常で、新生児マススクリーニングの対象となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "メープルシロップ尿症は、新生児期に見つける代謝異常の一つです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "メープルシロップ尿症",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ダウン症候群",
+      "error_span": "ダウン症候群",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "血友病",
+      "error_span": "血友病",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "デュシェンヌ型筋ジストロフィー",
+      "error_span": "デュシェンヌ型筋ジストロフィー",
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "summary"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "一番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "二番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "三番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "四番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "メープルシロップ尿症は、新生児期に見つける代謝異常の一つです。",
+      "source": "https://www.pref.osaka.lg.jp/o100040/kenkozukuri/boshi/mass.html"
+    }
+  ]
+}
