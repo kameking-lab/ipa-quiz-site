@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。募集設立です。",
+      "say": "正解はイ。発起人のほかにも株式を引き受ける人を募る、募集設立です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "発起人だけではなく、ほかの引受人も募って設立時発行株式を引き受けてもらう方法が募集設立です。",
+      "say": "イの募集設立では、会社を作る人である発起人が、一部の株式を引き受けます。そして残りを引き受ける出資者を外から募ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、発起設立では発起人が設立時発行株式の全部を引き受ける。",
+      "say": "アの発起設立では、設立時に発行する株式を、発起人が全部引き受けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、設立登記は会社の成立に必要な登記であり、株式引受けの方法の名称ではありません。",
+      "say": "ウの設立登記は、会社が成立するために登記する手続きです。株を誰が引き受けるかを表す名前ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "発起人だけではなく、ほかの引受人も募って設立時発行株式を引き受けてもらう方法が募集設立です。",
+      "say": "設立時の株式を発起人だけで引き受けるか、ほかの人も募るかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "設立登記",
       "error_span": "設立登記",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -218,6 +218,27 @@
     {
       "claim": "発起人だけではなく、ほかの引受人も募って設立時発行株式を引き受けてもらう方法が募集設立です。",
       "source": "https://laws.e-gov.go.jp/law/417AC0000000086"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason"
+      ],
+      "kind": "compare",
+      "title": "株式会社を設立する方法",
+      "rows": [
+        [
+          "募集設立",
+          "発起人のほかにも募集"
+        ],
+        [
+          "発起設立",
+          "発起人が全部を引き受ける"
+        ]
+      ],
+      "caption": "設立時の株式を引き受ける人"
     }
   ]
 }

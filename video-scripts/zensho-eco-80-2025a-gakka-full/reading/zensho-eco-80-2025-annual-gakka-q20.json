@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。単元未満株式の株主は、議決権が認められないです。",
+      "say": "正解はア。単元に満たない株式には、原則として株主総会での議決権がありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "単元未満株式には原則として株主総会の議決権がない。一方で、株式の財産的な権利まで一律に失われるわけではない。",
+      "say": "アは、会社が一まとまりと決めた株式数に達しない場合でした。このまとまりを単元と呼び、原則として一単元ごとに一つの議決権があります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、単元未満であることだけで株式の売却が全面的に禁止されるわけではない。",
+      "say": "イは、単元に満たない株は売れないという話でした。単元未満というだけで株式の処分が禁止されるわけではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、単元未満であることを理由に剰余金配当の権利がなくなるわけではない。",
+      "say": "ウは、株主へ分ける利益も受け取れないとしました。単元に満たなくても、配当を受け取る権利はあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "一方で、株式の財産的な権利まで一律に失われるわけではない。",
+      "say": "単元未満株式では、総会で投票できるかと、株式の財産としての権利を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "単元未満株式の株主は，議決権が認められない。",
+      "judgement_span": "議決権が認められない",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -178,17 +178,17 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "単元未満株式の株主は，所有する株式を売却することができない。",
-      "error_span": "単元未満株式の株主は，所有する株式を売却することができない。",
-      "reason_mode": "brief",
+      "judgement_span": "所有する株式を売却することができない",
+      "error_span": "所有する株式を売却することができない",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "単元未満株式の株主は，配当金を受け取る権利がない。",
-      "error_span": "単元未満株式の株主は，配当金を受け取る権利がない。",
-      "reason_mode": "brief",
+      "judgement_span": "配当金を受け取る権利がない",
+      "error_span": "配当金を受け取る権利がない",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -218,6 +218,28 @@
     {
       "claim": "単元未満株式には原則として株主総会の議決権がない。一方で、株式の財産的な権利まで一律に失われるわけではない。",
       "source": "https://laws.e-gov.go.jp/law/417AC0000000086"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "単元未満株式の権利",
+      "rows": [
+        [
+          "株主総会の議決権",
+          "原則なし"
+        ],
+        [
+          "配当を受ける権利",
+          "単元未満でもある"
+        ]
+      ],
+      "caption": "議決権と財産上の権利を分ける"
     }
   ]
 }

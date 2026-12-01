@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。株式交換です。",
+      "say": "正解はウ。発行済み株式のすべてを既存の会社に取得させる、株式交換です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "発行済株式の全部を既存の会社に取得させて完全親子会社関係を作る方法が株式交換です。",
+      "say": "ウの株式交換は、片方の会社の発行済み株式を、別の既存の会社がすべて取得する仕組みです。株式を全部持つ会社が完全親会社、持たれる会社が完全子会社になります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、会社分割は事業に関する権利義務を他社に承継させる方法です。",
+      "say": "アの会社分割は、事業に関する権利や義務の全部または一部を、別の会社へ引き継ぐ仕組みです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、事業譲渡は事業を取引として他社に譲ることである。",
+      "say": "イの事業譲渡は、事業を取引で譲ることです。会社の株式全部を移す仕組みとは異なります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "発行済株式の全部を既存の会社に取得させて完全親子会社関係を作る方法が株式交換です。",
+      "say": "株式交換で移すのは会社が発行した株式で、それによって完全な親子関係を作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "事業譲渡",
       "error_span": "事業譲渡",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
@@ -208,6 +208,32 @@
     {
       "claim": "発行済株式の全部を既存の会社に取得させて完全親子会社関係を作る方法が株式交換です。",
       "source": "https://laws.e-gov.go.jp/law/417AC0000000086"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "会社を組み替える方法",
+      "rows": [
+        [
+          "株式交換",
+          "発行済み株式の全部"
+        ],
+        [
+          "会社分割",
+          "事業の権利・義務の全部または一部"
+        ],
+        [
+          "事業譲渡",
+          "取引として事業を譲る"
+        ]
+      ],
+      "caption": "何を引き継ぐか"
     }
   ]
 }

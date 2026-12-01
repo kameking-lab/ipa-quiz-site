@@ -118,7 +118,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。6万円です。",
+      "say": "正解はイ。売渡しの翌日以降に当たる家賃は、六万円です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -129,7 +129,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "11月は30日です。11月10日の売渡しの翌日、11日から30日までは20日間です。家賃9万円に、30日分の20日を掛けると6万円になります。",
+      "say": "イの六万円は、新しい権利者が受け取る分です。条件は、十一月の家賃が九万円で、売渡しは十一月十日です。十一月は三十日あるので、九万円を三十で割ると一日三千円です。十一日から三十日までは二十日あるので、三千円を二十倍して六万円になります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -140,7 +140,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、3万円は売渡し前の10日分に相当する。",
+      "say": "アの三万円は、一日三千円の十日分です。売渡しの日までの分に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、9万円は1か月分全額で、エーの受領分を分けていない。",
+      "say": "ウの九万円は月額の全額です。受け取る人が途中で変わるので、日数に応じて分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "法定果実の家賃を、収取する権利を持つ日数に応じて分けます。",
+      "say": "月額を日額に直してから、受け取る権利を持つ日数を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "verdict": "incorrect",
       "judgement_span": "３万円",
       "error_span": "３万円",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "９万円",
       "error_span": "９万円",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -226,6 +226,43 @@
     {
       "claim": "11月は30日です。11月10日の売渡しの翌日、11日から30日までは20日間です。家賃9万円に、30日分の20日を掛けると6万円になります。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "calc",
+      "title": "11月の家賃の日割り",
+      "rows": [
+        [
+          "1日分",
+          "90,000円 ÷ 30日 ＝ 3,000円"
+        ],
+        [
+          "対象期間",
+          "11月11日〜30日の20日間"
+        ],
+        [
+          "受取額",
+          "3,000円 × 20日 ＝ 60,000円"
+        ]
+      ],
+      "caption": "売渡しの翌日から数える",
+      "pinned_numbers": [
+        [
+          "月額",
+          "90,000円"
+        ],
+        [
+          "売渡し日",
+          "11月10日"
+        ],
+        [
+          "11月の日数",
+          "30日"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

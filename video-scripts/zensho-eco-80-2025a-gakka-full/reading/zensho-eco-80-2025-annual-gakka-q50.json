@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。紛争を解決するため、国家が権利を実現すべく実力行使をすることという選択肢です。",
+      "say": "正解はウ。国の執行機関が権利を実現する、強制執行です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "強制執行は、債務名義に基づき国家の執行機関が権利の実現を図る手続です。個人が独自に実力で回収する自力救済と区別する。",
+      "say": "ウは、約束した支払いが行われない場合などに、国の機関が強制して権利を実現する話でした。たとえば、支払いを命じた有効な判決などを基に、法律の手続きで財産を差し押さえます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、個人による実力行使まで強制執行に含める点が異なる。",
+      "say": "アは、国の機関と個人の実力行使の両方を強制執行としました。強制執行を行うのは、国の執行機関です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、個人の実力行使は国家機関による強制執行ではありません。",
+      "say": "イは、本人が自分で相手から取り立てる話でした。個人の実力による自力救済と、法の手続きで行う強制執行は区別します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "個人が独自に実力で回収する自力救済と区別する。",
+      "say": "強制執行では、権利のある人が自力で行うのではなく、国の機関が決められた手続きを行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,23 +170,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "紛争を解決するため，国家もしくは個人が権利を実現すべく実力行使をすること。",
-      "error_span": "紛争を解決するため，国家もしくは個人が権利を実現すべく実力行使をすること。",
-      "reason_mode": "brief",
+      "judgement_span": "国家もしくは個人",
+      "error_span": "国家もしくは個人",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "紛争を解決するため，個人が権利を実現すべく実力行使をすること。",
-      "error_span": "紛争を解決するため，個人が権利を実現すべく実力行使をすること。",
-      "reason_mode": "brief",
+      "judgement_span": "個人が権利を実現",
+      "error_span": "個人が権利を実現",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "紛争を解決するため，国家が権利を実現すべく実力行使をすること。",
+      "judgement_span": "国家が権利を実現すべく",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -207,6 +207,28 @@
       "literal": "⒞",
       "meaning": "原文の参照ラベル",
       "reading": "目印シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "steps",
+      "title": "強制執行で権利を実現する",
+      "rows": [
+        [
+          "根拠",
+          "判決など"
+        ],
+        [
+          "手続き",
+          "国の機関に申立て"
+        ],
+        [
+          "実現の方法",
+          "財産の差押えなど"
+        ]
+      ],
+      "caption": "国の機関が法律の手続きで行う"
     }
   ]
 }

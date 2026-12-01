@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。当該地方公共団体である山梨県議会です。",
+      "say": "正解はウ。県の条例を制定する議決は、山梨県議会が行います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "条例を制定・改廃する議決は地方公共団体の議会が行う。県の条例なので山梨県議会が該当する。",
+      "say": "ウの県議会は、県の条例を作ったり改めたりすることを議決します。議決とは、議会として案を決めることです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、行政委員会は県条例を制定する議決機関ではありません。",
+      "say": "アの行政委員会は、教育など担当分野の行政を行う機関です。県の条例の制定を議決する役は県議会です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、知事は規則を制定できるが、条例を制定する議決は議会が行う。",
+      "say": "イの知事は県の行政を行い、規則を作れる場合があります。条例を作る議決は議会が担当します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "県の条例なので山梨県議会が該当する。",
+      "say": "県の条例の制定を議決するのは、県知事や行政委員会ではなく県議会です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,23 +170,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "当該地方公共団体である山梨県の行政委員会",
-      "error_span": "当該地方公共団体である山梨県の行政委員会",
-      "reason_mode": "brief",
+      "judgement_span": "行政委員会",
+      "error_span": "行政委員会",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "当該地方公共団体の長である山梨県知事",
-      "error_span": "当該地方公共団体の長である山梨県知事",
-      "reason_mode": "brief",
+      "judgement_span": "山梨県知事",
+      "error_span": "山梨県知事",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "当該地方公共団体である山梨県議会",
+      "judgement_span": "山梨県議会",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -213,6 +213,32 @@
     {
       "claim": "条例を制定・改廃する議決は地方公共団体の議会が行う。県の条例なので山梨県議会が該当する。",
       "source": "https://laws.e-gov.go.jp/law/322AC0000000067"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "県の条例を決める機関",
+      "rows": [
+        [
+          "県議会",
+          "条例の制定・改廃を議決"
+        ],
+        [
+          "県知事",
+          "県の行政を担当"
+        ],
+        [
+          "行政委員会",
+          "特定分野の行政を担当"
+        ]
+      ],
+      "caption": "行政と議会の役割を分ける"
     }
   ]
 }

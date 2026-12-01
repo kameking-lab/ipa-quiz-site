@@ -116,7 +116,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。販売業者又は役務提供事業者が営業所や代理店等以外の場所で、売買契約を締結して商品、役務および特定権利の販売を有償で提供する販売方式です。",
+      "say": "正解はイ。営業所などの外で契約して商品やサービスを売る、訪問販売の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -127,7 +127,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "訪問販売は、営業所等以外の場所で契約するなど、特定商取引法が定める販売方式です。",
+      "say": "イは、販売業者が自宅などを訪ね、そこで売買契約を結ぶ場合でした。このような取引を訪問販売として、特定商取引法が扱います。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -138,7 +138,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、郵便などで申込みを受ける通信販売の説明です。",
+      "say": "アは、郵便などで申込みを受ける販売です。対面で訪ねる訪問販売とは別の、通信販売の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、分割払いの条件を述べた割賦販売の説明です。",
+      "say": "ウは、支払いを何回かに分ける販売です。契約する場所より、分割払いの条件に着目した割賦販売の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "訪問販売は、営業所等以外の場所で契約するなど、特定商取引法が定める販売方式です。",
+      "say": "訪問販売を見分ける手がかりは、営業所以外の場所などで契約することです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,15 +171,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "販売業者又は役務提供事業者が，郵便により売買契約又は役務提供契約の申込みを受けて行う商品若しくは特定権利の販売又は役務の提供を行う販売方式。",
-      "error_span": "販売業者又は役務提供事業者が，郵便により売買契約又は役務提供契約の申込みを受けて行う商品若しくは特定権利の販売又は役務の提供を行う販売方式。",
-      "reason_mode": "brief",
+      "judgement_span": "郵便により",
+      "error_span": "郵便により",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "販売業者又は役務提供事業者が営業所や代理店等以外の場所で，売買契約を締結して商品，役務および特定権利の販売を有償で提供する販売方式。",
+      "judgement_span": "営業所や代理店等以外の場所",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -187,9 +187,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "販売業者又は役務提供事業者が，販売代金を２か月以上にわたり，かつ，３回以上に分割して支払う商品若しくは特定権利の販売又は役務の提供を行う販売方式。",
-      "error_span": "販売業者又は役務提供事業者が，販売代金を２か月以上にわたり，かつ，３回以上に分割して支払う商品若しくは特定権利の販売又は役務の提供を行う販売方式。",
-      "reason_mode": "brief",
+      "judgement_span": "３回以上に分割",
+      "error_span": "３回以上に分割",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -213,6 +213,32 @@
       "literal": "⒟",
       "meaning": "原文の参照ラベル",
       "reading": "目印ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "販売方式の違い",
+      "rows": [
+        [
+          "訪問販売",
+          "自宅など営業所の外で契約"
+        ],
+        [
+          "通信販売",
+          "郵便やネットなどで申込み"
+        ],
+        [
+          "割賦販売",
+          "代金を分割して払う"
+        ]
+      ],
+      "caption": "契約の場所・方法・支払いを区別"
     }
   ]
 }

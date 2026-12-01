@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。法律は原則として、その施行後に発生したことがらにのみ適用され、過去に遡って適用されることはないです。",
+      "say": "正解はア。新しい法律は、原則として施行後に起きたことに適用されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "法律不遡及は、原則として新しい法律を施行後の事実に適用し、過去の事実に遡って適用しないという考え方です。",
+      "say": "アは、法律が効き始める前の出来事へ、原則として新法をさかのぼって当てはめないという話でした。人は行動した時点のルールを頼りに判断するからです。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、施行後の事実に古い法律を遡って適用するという説明ではありません。",
+      "say": "イは、新法の施行後の出来事に古い法律を当てはめるという話でした。一般の原則は、新法をその施行後の出来事に適用することです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、常に過去にも新法を適用するという説明は不遡及と逆になる。",
+      "say": "ウは、以前の出来事にも常に最新の法律が適用されるとしました。これは法律不遡及の原則と逆です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "法律不遡及は、原則として新しい法律を施行後の事実に適用し、過去の事実に遡って適用しないという考え方です。",
+      "say": "法律不遡及では、新しい法律がいつ効き始めたかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "法律は原則として，その施行後に発生したことがらにのみ適用され，過去に遡って適用されることはない。",
+      "judgement_span": "施行後に発生したことがらにのみ適用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -178,17 +178,17 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "法律は原則として，その施行後に発生したことがらについては，過去に遡って古い法律が適用される。",
-      "error_span": "法律は原則として，その施行後に発生したことがらについては，過去に遡って古い法律が適用される。",
-      "reason_mode": "brief",
+      "judgement_span": "過去に遡って古い法律が適用",
+      "error_span": "過去に遡って古い法律が適用",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "法律は原則として，その施行前に発生したことがらについても，常に遡って最新の法律が適用される。",
-      "error_span": "法律は原則として，その施行前に発生したことがらについても，常に遡って最新の法律が適用される。",
-      "reason_mode": "brief",
+      "judgement_span": "常に遡って最新の法律",
+      "error_span": "常に遡って最新の法律",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -207,6 +207,24 @@
       "literal": "⒞",
       "meaning": "原文の参照ラベル",
       "reading": "目印シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "timeline",
+      "title": "法律不遡及の原則",
+      "rows": [
+        [
+          "施行前の出来事",
+          "原則として新法をさかのぼって適用しない"
+        ],
+        [
+          "施行後の出来事",
+          "新法を適用"
+        ]
+      ],
+      "caption": "新法の施行日を境に考える"
     }
   ]
 }

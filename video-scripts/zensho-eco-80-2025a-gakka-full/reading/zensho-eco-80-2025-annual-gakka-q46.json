@@ -121,7 +121,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。電話勧誘販売で納得して購買契約した分割払いの200000円の学習教材です。",
+      "say": "正解はア。電話で勧誘された学習教材の契約には、クーリング・オフが適用されます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -132,7 +132,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "電話勧誘販売にはクーリング・オフの制度がある。通常の店頭購入や通信販売に同じ制度が一律に適用されるわけではない。",
+      "say": "アは、業者の電話による勧誘を受けて契約した例です。クーリング・オフは、対象の取引なら、決められた期間に申込みを取り消すなどできる制度です。その場で納得したことだけで対象から外れるわけではありません。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -143,7 +143,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、通常の店頭購入は、説得されて買ったというだけではクーリング・オフの対象にならない。",
+      "say": "イは、自分で店へ行って化粧品を買った話でした。普通の店頭購入は、店員に勧められたというだけで対象にはなりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、通信販売には特定商取引法上のクーリング・オフ制度がない。",
+      "say": "ウは、通販サイトで買った話でした。通信販売には、特定商取引法のクーリング・オフ制度はありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "通常の店頭購入や通信販売に同じ制度が一律に適用されるわけではない。",
+      "say": "クーリング・オフの対象かは、値段や気分より、どの方法で勧誘され契約したかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "電話勧誘販売で納得して購買契約した分割払いの200,000円の学習教材。",
+      "judgement_span": "電話勧誘販売",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -184,17 +184,17 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "百貨店で販売員の説得により購入した現金払いの30,000円の化粧品。",
-      "error_span": "百貨店で販売員の説得により購入した現金払いの30,000円の化粧品。",
-      "reason_mode": "brief",
+      "judgement_span": "百貨店で販売員の説得",
+      "error_span": "百貨店で販売員の説得",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "ＥＣサイトで衝動買いした電子マネー払いの2,000円のアクセサリ。",
-      "error_span": "ＥＣサイトで衝動買いした電子マネー払いの2,000円のアクセサリ。",
-      "reason_mode": "brief",
+      "judgement_span": "ＥＣサイトで衝動買い",
+      "error_span": "ＥＣサイトで衝動買い",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -218,6 +218,32 @@
       "literal": "⒟",
       "meaning": "原文の参照ラベル",
       "reading": "目印ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "クーリング・オフと取引方法",
+      "rows": [
+        [
+          "電話勧誘販売",
+          "制度の対象"
+        ],
+        [
+          "通常の店頭購入",
+          "対象外"
+        ],
+        [
+          "通信販売",
+          "クーリング・オフの制度なし"
+        ]
+      ],
+      "caption": "特定商取引法での扱い"
     }
   ]
 }

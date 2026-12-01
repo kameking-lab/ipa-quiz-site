@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。精神上の障がいにより、判断能力を欠く常況にある人です。",
+      "say": "正解はウ。成年被後見人は、判断する能力を欠く状態が続き、後見開始の審判を受けた人です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "成年被後見人は、精神上の障害により事理を弁識する能力を欠く常況にあり、後見開始の審判を受けた人です。",
+      "say": "ウの常況は、物事の意味や結果を判断する力を欠く状態が、続いているということです。家庭裁判所が後見の開始を決めると、成年被後見人になります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、判断能力が不十分な程度は、被補助人を区別するときの目安になる。",
+      "say": "アは、判断する力が不十分な段階です。三つの制度では、補助に当たる目安です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、著しく不十分な程度は、被保佐人を区別するときの目安になる。",
+      "say": "イは、判断する力が著しく不十分な段階です。三つの制度では、保佐に当たる目安です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "成年被後見人は、精神上の障害により事理を弁識する能力を欠く常況にあり、後見開始の審判を受けた人です。",
+      "say": "成年後見制度は、判断する力の程度に応じて、後見、保佐、補助を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,23 +170,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "軽度の精神上の障がいにより，判断能力が不十分な人。",
-      "error_span": "軽度の精神上の障がいにより，判断能力が不十分な人。",
-      "reason_mode": "brief",
+      "judgement_span": "判断能力が不十分",
+      "error_span": "判断能力が不十分",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "精神上の障がいにより，判断能力が著しく不十分な人。",
-      "error_span": "精神上の障がいにより，判断能力が著しく不十分な人。",
-      "reason_mode": "brief",
+      "judgement_span": "著しく不十分",
+      "error_span": "著しく不十分",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "精神上の障がいにより，判断能力を欠く常況にある人。",
+      "judgement_span": "判断能力を欠く常況",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -218,6 +218,32 @@
     {
       "claim": "成年被後見人は、精神上の障害により事理を弁識する能力を欠く常況にあり、後見開始の審判を受けた人です。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "table",
+      "title": "判断能力に応じた支援",
+      "rows": [
+        [
+          "後見",
+          "判断能力を欠く常況"
+        ],
+        [
+          "保佐",
+          "判断能力が著しく不十分"
+        ],
+        [
+          "補助",
+          "判断能力が不十分"
+        ]
+      ],
+      "caption": "家庭裁判所の審判で開始"
     }
   ]
 }

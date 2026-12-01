@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。目印シー乳牛目印ディー牛乳です。",
+      "say": "正解はア。元物は乳牛、天然果実は牛乳です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "元物からその性質に従って生じる収益が天然果実であり、物の使用の対価が法定果実です。乳牛と牛乳は元物と天然果実の関係になる。",
+      "say": "アは、乳牛から牛乳が得られる組み合わせでした。元物は、収益を生む元の物です。物の性質に従って、そこから得られる牛乳などを天然果実といいます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、貸付金の利息は天然果実ではなく法定果実です。",
+      "say": "イの利息は、お金を使う対価として受け取るので、法定果実に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、土地使用の対価である駐車場代は法定果実です。",
+      "say": "ウの駐車場代も、土地を使う対価であり、法定果実に当たります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "乳牛と牛乳は元物と天然果実の関係になる。",
+      "say": "元の物から自然に得られる収益と、使わせる対価の収益を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "⒞乳牛　　⒟牛乳",
+      "judgement_span": "乳牛　　⒟牛乳",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -178,16 +178,16 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "⒞貸付金　⒟利息",
-      "error_span": "⒞貸付金　⒟利息",
+      "judgement_span": "利息",
+      "error_span": "利息",
       "reason_mode": "brief",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "⒞土地　　⒟駐車場代",
-      "error_span": "⒞土地　　⒟駐車場代",
+      "judgement_span": "駐車場代",
+      "error_span": "駐車場代",
       "reason_mode": "brief",
       "covered_by": "11-reason"
     }
@@ -223,6 +223,28 @@
     {
       "claim": "元物からその性質に従って生じる収益が天然果実であり、物の使用の対価が法定果実です。乳牛と牛乳は元物と天然果実の関係になる。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "天然果実と法定果実",
+      "rows": [
+        [
+          "天然果実",
+          "乳牛から得る牛乳"
+        ],
+        [
+          "法定果実",
+          "貸付金の利息・土地利用の対価"
+        ]
+      ],
+      "caption": "収益がどう生じたか"
     }
   ]
 }

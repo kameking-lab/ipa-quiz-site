@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。袋地の所有者は、その袋地を囲むほかの土地を一定の制限のもとで通行できるです。",
+      "say": "正解はア。公道に出られない土地から、周囲の土地を条件付きで通る例です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "相隣関係は隣接する土地の利用を調整する制度です。公道に通じない土地から周囲の土地を通行する権利はその一例となる。",
+      "say": "アの袋地は、ほかの土地に囲まれて公道に出られない土地です。周囲の土地を必要な範囲で通れるようにするのは、土地どうしの利用を調整する相隣関係の例です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、地域住民が共同で利用する入会権に関する説明です。",
+      "say": "イは、地域の慣習で草やたき木を取る話でした。共同で資源を利用する入会権の例です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、区分所有建物の共用部分に関する説明で、設問の土地相互の調整の例ではありません。",
+      "say": "ウは、マンションの階段などを住戸の持ち主が共同で所有する話です。建物の共用部分を扱う制度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "公道に通じない土地から周囲の土地を通行する権利はその一例となる。",
+      "say": "相隣関係は、隣接する土地をそれぞれ利用できるように調整するルールです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "袋地の所有者は，その袋地を囲むほかの土地を一定の制限のもとで通行できる。",
+      "judgement_span": "袋地を囲むほかの土地",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -178,17 +178,17 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "農村で古来の慣習に基づき，他人の土地に入ってたき木や草をとることができる。",
-      "error_span": "農村で古来の慣習に基づき，他人の土地に入ってたき木や草をとることができる。",
-      "reason_mode": "brief",
+      "judgement_span": "古来の慣習",
+      "error_span": "古来の慣習",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "分譲マンションの階段やエレベーターの部分は，区分所有者の共有とすることができる。",
-      "error_span": "分譲マンションの階段やエレベーターの部分は，区分所有者の共有とすることができる。",
-      "reason_mode": "brief",
+      "judgement_span": "区分所有者の共有",
+      "error_span": "区分所有者の共有",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -213,6 +213,32 @@
     {
       "claim": "相隣関係は隣接する土地の利用を調整する制度です。公道に通じない土地から周囲の土地を通行する権利はその一例となる。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "土地や建物を利用する権利",
+      "rows": [
+        [
+          "相隣関係",
+          "袋地から公道への通行など"
+        ],
+        [
+          "入会権",
+          "地域の慣習に従う共同利用"
+        ],
+        [
+          "区分所有",
+          "マンションの共用部分など"
+        ]
+      ],
+      "caption": "利用する理由と対象を区別"
     }
   ]
 }

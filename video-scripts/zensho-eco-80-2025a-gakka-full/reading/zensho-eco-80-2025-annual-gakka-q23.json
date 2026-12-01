@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はア。電子記録債権の導入により、手形の保管・管理のコストや、紛失・盗難のリスクがなくなるです。",
+      "say": "正解はア。紙の手形の保管が要らなくなり、紛失や盗難のリスクを減らせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "電子記録債権は権利を電子記録で管理するため、紙の手形の保管や輸送、紛失などに関する負担を軽減できる。",
+      "say": "アは、紙で持っていた権利を電子記録で管理する話でした。電子記録債権では、お金を受け取る権利を電子の記録に残します。紙の保管や受け渡しが不要になり、紙をなくす心配がなくなります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、債権を電子化するだけで商品価格や売上高が直接改善するとはいえない。",
+      "say": "イは、商品の仕入れ価格が下がり売上が増えるという話でした。電子化が直接変えるのは、代金を受け取る権利の管理です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、勤怠管理や給与計算のための制度ではありません。",
+      "say": "ウは、働いた時間や給与を計算する話でした。これらは、事業者間の債権の記録とは別の仕事です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "電子記録債権は権利を電子記録で管理するため、紙の手形の保管や輸送、紛失などに関する負担を軽減できる。",
+      "say": "電子記録債権の利点は、紙の手形を運んだり保管したりする負担が減ることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
     {
       "choice_label": "ア",
       "verdict": "correct",
-      "judgement_span": "電子記録債権の導入により，手形の保管・管理のコストや，紛失・盗難のリスクがなくなる。",
+      "judgement_span": "手形の保管・管理のコスト",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -178,17 +178,17 @@
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "電子記録債権の導入により，商品の仕入価格の低減や，売上高の増加が期待できる。",
-      "error_span": "電子記録債権の導入により，商品の仕入価格の低減や，売上高の増加が期待できる。",
+      "judgement_span": "商品の仕入価格の低減",
+      "error_span": "商品の仕入価格の低減",
       "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "電子記録債権の導入により，従業員の勤怠管理や，給与計算の効率化が図られる。",
-      "error_span": "電子記録債権の導入により，従業員の勤怠管理や，給与計算の効率化が図られる。",
-      "reason_mode": "brief",
+      "judgement_span": "従業員の勤怠管理",
+      "error_span": "従業員の勤怠管理",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -202,6 +202,24 @@
       "literal": "⒝",
       "meaning": "原文の参照ラベル",
       "reading": "目印ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "紙の手形と電子記録債権",
+      "rows": [
+        [
+          "紙の手形",
+          "現物を保管・受け渡し"
+        ],
+        [
+          "電子記録債権",
+          "権利を電子記録で管理"
+        ]
+      ],
+      "caption": "代金を受け取る権利の管理"
     }
   ]
 }

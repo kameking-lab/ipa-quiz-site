@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。住民税・固定資産税です。",
+      "say": "正解はウ。住民税と固定資産税は、どちらも地方税です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "住民税と固定資産税はいずれも地方税です。所得税や相続税、消費税、印紙税は国税として区別する。",
+      "say": "ウの住民税と固定資産税は、地方公共団体の税です。住民税は都道府県や市町村など、固定資産税は主に市町村が課します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、所得税と相続税はいずれも国税です。",
+      "say": "アの所得税と相続税は、国が課す国税です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、ここでいう消費税と印紙税は国税であり、地方消費税とは区別する。",
+      "say": "イの消費税と印紙税も国税です。地方消費税は、ここでいう消費税とは別の地方税です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "所得税や相続税、消費税、印紙税は国税として区別する。",
+      "say": "税の名前だけで迷うときは、国と地方公共団体のどちらが課すかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,6 +212,28 @@
       "literal": "⒟",
       "meaning": "原文の参照ラベル",
       "reading": "目印ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "国税と地方税の例",
+      "rows": [
+        [
+          "地方税",
+          "住民税・固定資産税"
+        ],
+        [
+          "国税",
+          "所得税・相続税・消費税・印紙税"
+        ]
+      ],
+      "caption": "課税する主体で区分"
     }
   ]
 }

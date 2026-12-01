@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。建物などの工作物の築造、植林などのために、他人の土地を使用できる権利です。",
+      "say": "正解はウ。建物などや竹木を所有するために他人の土地を使える地上権です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "目印シーは地上権を指す。工作物や竹木を所有するために他人の土地を使用する物権です。",
+      "say": "ウは、他人の土地に建物などを置いたり木を植えたりするために、その土地を使う権利でした。この目的で土地を使う物権を地上権といいます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、小作料を払い耕作や牧畜をする権利は永小作権です。",
+      "say": "アは、料金を払って土地を農業や牧畜に使う権利でした。永小作権の説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、自己の土地の便益のために他人の土地を利用する権利は地役権です。",
+      "say": "イは、自分の土地の使い勝手をよくするために、他人の土地を通るなどの権利でした。これは地役権です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "工作物や竹木を所有するために他人の土地を使用する物権です。",
+      "say": "地上権を見分けるには、土地の上に工作物や木などを所有する目的に注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,23 +170,23 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "耕作や牧畜のために，小作料を支払って，他人の土地を使用できる権利。",
-      "error_span": "耕作や牧畜のために，小作料を支払って，他人の土地を使用できる権利。",
-      "reason_mode": "brief",
+      "judgement_span": "耕作や牧畜",
+      "error_span": "耕作や牧畜",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
-      "judgement_span": "通行・引水など，自己の土地の便益のために他人の土地を利用することのできる権利。",
-      "error_span": "通行・引水など，自己の土地の便益のために他人の土地を利用することのできる権利。",
-      "reason_mode": "brief",
+      "judgement_span": "自己の土地の便益",
+      "error_span": "自己の土地の便益",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     },
     {
       "choice_label": "ウ",
       "verdict": "correct",
-      "judgement_span": "建物などの工作物の築造，植林などのために，他人の土地を使用できる権利。",
+      "judgement_span": "工作物の築造，植林など",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -213,6 +213,32 @@
     {
       "claim": "目印シーは地上権を指す。工作物や竹木を所有するために他人の土地を使用する物権です。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "table",
+      "title": "他人の土地を使う3つの権利",
+      "rows": [
+        [
+          "地上権",
+          "工作物や竹木を所有"
+        ],
+        [
+          "永小作権",
+          "料金を払って耕作・牧畜"
+        ],
+        [
+          "地役権",
+          "自分の土地の便益に使う"
+        ]
+      ],
+      "caption": "土地を使う目的で分類"
     }
   ]
 }

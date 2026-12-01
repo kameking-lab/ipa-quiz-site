@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。建物の売買では、建物が売られると、建物にともなって畳も売られたことになるです。",
+      "say": "正解はイ。特別な約束がなければ、建物を売ると付属の畳も売られます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "民法87条では、従物は主物の処分に従うとされる。特約がなければ建物の処分に畳も従う。",
+      "say": "イは、建物に備え付けた畳をどう扱うかという話でした。建物が主物で、その使用を助ける畳が従物です。従物は、原則として主物と一緒に移ります。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、特約がなければ、原則として従物は主物の処分に従う。",
+      "say": "アは、約束がなければ別々に売るとしました。通常の扱いは、従物も主物の売買に従います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、一点ずつ別々に意思を確認することを原則とする説明ではありません。",
+      "say": "ウは、建物と畳の意思を個々に確かめる話でした。通常の売買で付属する畳は建物と一緒に扱われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "特約がなければ建物の処分に畳も従う。",
+      "say": "主物と従物の関係では、別の約束がない場合、付属する物も一緒に扱います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,15 +170,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "建物の売買では，特別な約束がなければ建物と畳は分けて取引しなければならない。",
-      "error_span": "建物の売買では，特別な約束がなければ建物と畳は分けて取引しなければならない。",
-      "reason_mode": "brief",
+      "judgement_span": "建物と畳は分けて取引",
+      "error_span": "建物と畳は分けて取引",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "建物の売買では，建物が売られると，建物にともなって畳も売られたことになる。",
+      "judgement_span": "建物にともなって畳も売られた",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -186,9 +186,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "建物の売買では，建物・畳など一点ずつ売却と購入の意思を確認し契約を行う。",
-      "error_span": "建物の売買では，建物・畳など一点ずつ売却と購入の意思を確認し契約を行う。",
-      "reason_mode": "brief",
+      "judgement_span": "一点ずつ売却と購入の意思を確認",
+      "error_span": "一点ずつ売却と購入の意思を確認",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -223,6 +223,28 @@
     {
       "claim": "民法87条では、従物は主物の処分に従うとされる。特約がなければ建物の処分に畳も従う。",
       "source": "https://laws.e-gov.go.jp/law/129AC0000000089"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "compare",
+      "title": "建物と畳の売買",
+      "rows": [
+        [
+          "主物",
+          "建物"
+        ],
+        [
+          "従物",
+          "専ら建物の使用を助ける畳"
+        ],
+        [
+          "売買",
+          "特別な約束がなければ一緒に移る"
+        ]
+      ],
+      "caption": "民法の主物・従物の関係"
     }
   ]
 }

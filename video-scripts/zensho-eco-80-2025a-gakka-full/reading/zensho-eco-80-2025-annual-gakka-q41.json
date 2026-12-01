@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。男女とも仕事と育児・介護を両立できるように、育児期の柔軟な働き方を実現するための措置の拡充や介護離職防止のための雇用環境整備・個別周知・意向確認が義務化されたです。",
+      "say": "正解はイ。仕事と育児や介護の両立を支える措置が、法律で義務づけられました。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢イは、仕事と育児・介護を両立するための制度を拡充する改正の内容を示しています。改正法は2025年4月と10月に段階的に施行され、育児期の柔軟な働き方を実現する措置の義務化は10月からです。",
+      "say": "イは、育児中の柔軟な働き方と、介護を理由に仕事を辞めずに済む環境を整える話でした。法律の改正では、支援制度を本人に知らせ、どうしたいかを確認することなどを義務づけました。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、仕事との両立ではなく専念とし、義務化された事項を推奨としている。",
+      "say": "アは、育児などに専念するための推奨としました。目的は仕事との両立で、設問の措置は義務になっています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、仕事だけへの専念や支援金の整備を改正の中心としている点が異なる。",
+      "say": "ウは、仕事に専念するための支援金を中心としました。ここで問われているのは、仕事を続けながら育児や介護をできるようにする措置です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "改正法の目的と、個々の措置の施行日を確認します。",
+      "say": "この改正では、仕事との両立を支えるために、働き方や職場の環境を整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,15 +170,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "男女とも育児・介護に専念できるように，育児期の柔軟な働き方を実現するための措置の拡充や介護離職者のための雇用環境整備・個別周知・意向確認が推奨された。",
-      "error_span": "男女とも育児・介護に専念できるように，育児期の柔軟な働き方を実現するための措置の拡充や介護離職者のための雇用環境整備・個別周知・意向確認が推奨された。",
-      "reason_mode": "brief",
+      "judgement_span": "育児・介護に専念できるように",
+      "error_span": "育児・介護に専念できるように",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "男女とも仕事と育児・介護を両立できるように，育児期の柔軟な働き方を実現するための措置の拡充や介護離職防止のための雇用環境整備・個別周知・意向確認が義務化された。",
+      "judgement_span": "雇用環境整備・個別周知・意向確認が義務化",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -186,9 +186,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "男女とも仕事に専念できるように，育児・介護のための支援金を整備し，雇用環境整備・個別周知・意向確認が推奨された。",
-      "error_span": "男女とも仕事に専念できるように，育児・介護のための支援金を整備し，雇用環境整備・個別周知・意向確認が推奨された。",
-      "reason_mode": "brief",
+      "judgement_span": "支援金を整備し",
+      "error_span": "支援金を整備し",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -218,6 +218,24 @@
     {
       "claim": "選択肢イは、仕事と育児・介護を両立するための制度を拡充する改正の内容を示しています。改正法は2025年4月と10月に段階的に施行され、育児期の柔軟な働き方を実現する措置の義務化は10月からです。",
       "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/0000130583.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "09-reason",
+      "kind": "table",
+      "title": "育児・介護と仕事の両立支援",
+      "rows": [
+        [
+          "育児期",
+          "柔軟な働き方の措置を拡充"
+        ],
+        [
+          "介護離職の防止",
+          "環境整備・個別周知・意向確認"
+        ]
+      ],
+      "caption": "会社が行う措置を確認"
     }
   ]
 }

@@ -115,7 +115,7 @@
       "id": "08-reveal",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。法が条文の形に書きあらわされているか、書きあらわされていないかによる分類です。",
+      "say": "正解はイ。法の内容を条文として書き表しているかで分けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "09-reason",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "成文法と不文法は、法の内容を条文として書き表しているかで分ける。",
+      "say": "イは、法が条文の形になっているかを問う分類でした。国会で作る法律のように書き表した法を成文法、慣習法のように条文で成り立つわけではない法を不文法といいます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -137,7 +137,7 @@
       "id": "10-reason",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アは、実体法と手続法の区別です。",
+      "say": "アは、権利の内容を決めるか、実現する手続きを決めるかでした。これは実体法と手続法の区別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "11-reason",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは、任意法規と強行法規の区別です。",
+      "say": "ウは、当事者が合意して法の定めと違う約束にできるかでした。これは任意法規と強行法規の区別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "12-summary",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "成文法と不文法は、法の内容を条文として書き表しているかで分ける。",
+      "say": "成文法と不文法を分ける基準は、条文として定めているかどうかです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,15 +170,15 @@
     {
       "choice_label": "ア",
       "verdict": "incorrect",
-      "judgement_span": "権利・義務の実体そのものか，権利・義務を実現する手続きかによる分類。",
-      "error_span": "権利・義務の実体そのものか，権利・義務を実現する手続きかによる分類。",
-      "reason_mode": "brief",
+      "judgement_span": "権利・義務を実現する手続き",
+      "error_span": "権利・義務を実現する手続き",
+      "reason_mode": "detailed",
       "covered_by": "10-reason"
     },
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "法が条文の形に書きあらわされているか，書きあらわされていないかによる分類。",
+      "judgement_span": "条文の形に書きあらわされているか",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "09-reason"
@@ -186,9 +186,9 @@
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
-      "judgement_span": "当事者間の合意により取り決めが変更できるか，変更できないかによる分類。",
-      "error_span": "当事者間の合意により取り決めが変更できるか，変更できないかによる分類。",
-      "reason_mode": "brief",
+      "judgement_span": "当事者間の合意により取り決めが変更",
+      "error_span": "当事者間の合意により取り決めが変更",
+      "reason_mode": "detailed",
       "covered_by": "11-reason"
     }
   ],
@@ -207,6 +207,32 @@
       "literal": "⒞",
       "meaning": "原文の参照ラベル",
       "reading": "目印シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "09-reason",
+        "10-reason",
+        "11-reason"
+      ],
+      "kind": "compare",
+      "title": "法を分ける3つの基準",
+      "rows": [
+        [
+          "成文法・不文法",
+          "条文になっているか"
+        ],
+        [
+          "実体法・手続法",
+          "権利の内容か手続きか"
+        ],
+        [
+          "任意法規・強行法規",
+          "合意で別の定めにできるか"
+        ]
+      ],
+      "caption": "どの性質に注目するか"
     }
   ]
 }
