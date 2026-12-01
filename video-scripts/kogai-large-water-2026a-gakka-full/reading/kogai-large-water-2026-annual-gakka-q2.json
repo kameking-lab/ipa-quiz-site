@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は五番。三次元的マルチレベルモデルは、エスチャリーの解析に用いられるが、湖沼の流動場解析には適用できない。",
+      "say": "正解は五番。湖沼には三次元マルチレベルモデルを適用できない、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "三次元マルチレベルモデルは水域を水平、鉛直に区分して流れを計算するもので、湖沼にも適用できる。エスチャリーで使える一方、湖沼には適用できないと断定した五番が誤り。境界条件としての気象情報や、観測した水温、塩分、潮流との比較は、モデルの設定、検証で確認する要素です。",
+      "say": "エスチャリーは、川の水と海水が混ざる河口域です。五番は「河口域では使えても、湖や沼には使えない」でした。このモデルは、水を深さごとの層に分けて流れを計算します。場所や深さによる流れの違いは、湖や沼でも扱えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。水面の熱収支や風による流動などの境界条件に気象要素を与える記述です。",
+      "say": "一番は「海面の条件に風や気温などを使う」でした。風は表面の水を動かし、日射や気温などは水面の熱の出入りに関わります。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。鉛直方向に静水圧近似を導入する流動解析の扱いを述べている。",
+      "say": "二番は「上下方向に静水圧近似を使う」でした。静水圧近似では、深いほど水圧が大きくなることを、上に乗った水の重さで表します。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。計算した水温、塩分の空間分布や時間変化を、現場観測と比較して検証する記述です。",
+      "say": "三番は「水温や塩分の分布や変化を観測と比べる」でした。場所と時間をそろえて、計算が現実の変化を再現できるか確かめます。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。潮流の向き、大きさの周期的な変化を潮流楕円で比較する検証の記述です。",
+      "say": "四番は「潮流楕円を比べる」でした。潮流楕円は、潮の流れの矢印の先が描く形です。その形を比べると、流れの向きや強さの変化を確かめられます。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三次元マルチレベルモデルは、沿岸域だけでなく湖沼の流れにも使えます。",
+      "say": "深さごとに流れを表す計算は、河口域と湖沼の両方に使えます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,15 +233,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "海面における境界条件として，日射量，風向・風速，気温，湿度，気圧などの気象要素の情報が必要である。",
+      "judgement_span": "境界条件",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "鉛直方向の運動については静水圧近似を導入している。",
+      "judgement_span": "静水圧近似",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -249,15 +249,15 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "流動解析モデルの検証では，水温や塩分の分布及びそれらの時間変化と，現場観測値との比較が必要である。",
+      "judgement_span": "現場観測値との比較",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "流動解析モデルでの潮流の検証では，潮流楕円の比較が必要である。",
+      "judgement_span": "潮流楕円の比較",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -265,10 +265,32 @@
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "三次元的マルチレベルモデルは，エスチャリーの解析に用いられるが，湖沼の流動場解析には適用できない。",
-      "error_span": "三次元的マルチレベルモデルは，エスチャリーの解析に用いられるが，湖沼の流動場解析には適用できない。",
+      "judgement_span": "湖沼の流動場解析には適用できない",
+      "error_span": "湖沼の流動場解析には適用できない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "水域の流れを計算する方法",
+      "rows": [
+        [
+          "河口域",
+          "川の水と海水が混ざる"
+        ],
+        [
+          "湖沼",
+          "湖や沼の中で水が動く"
+        ],
+        [
+          "共通点",
+          "深さの異なる層で流れを計算"
+        ]
+      ],
+      "caption": "湖沼でも深さごとに流れを扱える"
     }
   ]
 }

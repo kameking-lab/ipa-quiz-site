@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。表層での飽和酸素濃度と大気中の酸素濃度の差から、大気からの酸素供給量を計算する。",
+      "say": "正解は一番。水中の飽和濃度と大気中の酸素濃度を引き算する、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "大気と海水の間の酸素交換は、海面での水中酸素の飽和濃度と、実際の溶存酸素濃度との差に基づいて扱う。水中の飽和濃度から大気中の酸素濃度を直接差し引く一番が誤り。有機物の分解、硝化、呼吸は酸素を消費し、光合成は酸素を供給する過程として区別する。",
+      "say": "溶存酸素とは、水に溶けている酸素です。一番は「水中の飽和酸素濃度から、大気中の濃度を引く」でした。飽和酸素濃度は、大気と釣り合ったときの水中の濃度です。これと実際の海面の水中濃度を比べて、酸素の出入りを見積もります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。有機物の分解無機化は酸素を消費する過程なので、この記述は適切です。",
+      "say": "二番は「有機物の分解で酸素が減る」でした。微生物が酸素を使って有機物を分解し、無機物に変えるためです。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。植物プランクトンの光合成は酸素を生み、海水への供給項として扱う。",
+      "say": "三番は「植物プランクトンの光合成で酸素が増える」でした。光を利用して養分を作るときに、酸素が放出されます。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。アンモニア体窒素の酸化は酸素を必要とし、溶存酸素の消費項となる。",
+      "say": "四番は「アンモニアの酸化で酸素が減る」でした。硝化という、アンモニアを別の形の窒素に変える働きで、酸素が使われます。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。植物プランクトン自身の呼吸も酸素を消費するため、この記述は適切です。",
+      "say": "五番は「植物プランクトンの呼吸で酸素が減る」でした。光合成で酸素を出す生き物も、呼吸で養分からエネルギーを取り出すときは酸素を使います。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "酸素交換では、水中の飽和濃度と実際の溶存酸素濃度を比べます。",
+      "say": "大気との酸素交換を計算するときは、2つとも水中の値で比べます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,31 +233,31 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "表層での飽和酸素濃度と大気中の酸素濃度の差から，大気からの酸素供給量を計算する。",
-      "error_span": "表層での飽和酸素濃度と大気中の酸素濃度の差から，大気からの酸素供給量を計算する。",
+      "judgement_span": "大気中の酸素濃度",
+      "error_span": "大気中の酸素濃度",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "有機物の分解無機化によって酸素が消費される。",
+      "judgement_span": "有機物の分解無機化",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "植物プランクトンの光合成によって酸素が供給される。",
+      "judgement_span": "光合成によって酸素が供給",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "アンモニア体窒素の酸化によって酸素が消費される。",
+      "judgement_span": "アンモニア体窒素の酸化",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -265,10 +265,31 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "植物プランクトンの呼吸によって酸素が消費される。",
+      "judgement_span": "植物プランクトンの呼吸",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "compare",
+      "title": "水面での酸素交換",
+      "rows": [
+        [
+          "飽和濃度",
+          "大気と釣り合った水中の濃度"
+        ],
+        [
+          "実際の濃度",
+          "今の水に溶けている濃度"
+        ]
+      ],
+      "caption": "2つの水中濃度の差を使う"
     }
   ]
 }

@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は二番。高分子の油分は、難生物分解性で活性汚泥に付着することがあるので、前処理工程における砂ろ過で除去を行う。ばっきです。",
+      "say": "正解は二番。生物処理の前に、高分子の油分を砂ろ過で除去する、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "高分子の油分は、生物処理の前に適切に分離、除去する必要がある。砂ろ過で除去するとした二番が誤りで、油分を凝集させて分離する前処理と区別する。安水蒸留、生物処理、凝集沈殿は対象とする成分が異なり、後段の処理に負担をかけないように組み合わせる。",
+      "say": "コークス炉のガスを精製すると、安水と呼ぶ排水が出ます。二番は「分解されにくい油分を、前処理の砂ろ過で除く」でした。油が微生物の集まりである活性汚泥に付くと、後の処理を妨げます。前処理で油分をまとめ、分けて取り除きます。この工程を砂ろ過とした点が誤りです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。生物処理を妨げる遊離アンモニアやシアンを、前処理の安水蒸留で減らす記述です。",
+      "say": "一番は「安水を蒸留して遊離アンモニアなどを減らす」でした。生物処理を妨げる成分を、先に加熱して分離する工程です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。曝気槽でフェノールなどのビーオーディー物質や残留する窒素、シアン系成分を処理する記述です。",
+      "say": "三番は「曝気槽でフェノールなどを除去する」でした。曝気は水に空気を送ることです。酸素を受け取った微生物が、水に残った有機物などを処理します。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。生物処理後に残るエスエスや難分解成分などを凝集し、沈降分離する段階を述べている。",
+      "say": "四番は「残った浮遊物や分解しにくい成分を集めて沈める」でした。薬で小さな粒を寄せ集めると、大きくなって沈めやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。塩化鉄やポリ硫酸鉄などの無機凝集剤を用いる記述です。",
+      "say": "五番は「鉄を含む塩化鉄やポリ硫酸鉄を使う」でした。これらは汚れの粒を集めて沈めるための凝集剤です。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "前処理で除く成分を確認し、生物処理や凝集沈殿の対象と区別します。",
+      "say": "油の分離、微生物による処理、残った粒を沈める処理を、それぞれの目的で覚えましょう。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,23 +233,23 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "前処理工程では，生物処理の呼吸作用を阻害する汚濁物質である遊離アンモニア，シアンを安水蒸留により除去する。",
+      "judgement_span": "安水蒸留",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "高分子の油分は，難生物分解性で活性汚泥に付着することがあるので，前処理工程における砂ろ過で除去を行う。ばっ き",
-      "error_span": "高分子の油分は，難生物分解性で活性汚泥に付着することがあるので，前処理工程における砂ろ過で除去を行う。ばっ き",
+      "judgement_span": "砂ろ過で除去",
+      "error_span": "砂ろ過で除去",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "活性汚泥処理工程の曝 気 槽では，脱安水中のフェノールを主成分とするBOD 物質，残留したアンモニア，シアン，チオシアンなどを除去する。",
+      "judgement_span": "活性汚泥処理工程",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -257,17 +257,17 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "凝集沈殿槽では，生物処理水のSS 及び残留する難分解のCOD，色度成分，りんなどを凝集剤によって凝集し沈降分離する。",
+      "judgement_span": "凝集し沈降分離",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "凝集沈殿槽における凝集剤としては，塩化鉄，ポリ硫酸鉄などの酸性無機凝集剤が利用される。",
+      "judgement_span": "酸性無機凝集剤",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -286,6 +286,32 @@
       "literal": "SS",
       "meaning": "原文の記号・略号",
       "reading": "エスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "安水の処理工程",
+      "rows": [
+        [
+          "前処理",
+          "油分などを分離"
+        ],
+        [
+          "生物処理",
+          "微生物が有機物などを処理"
+        ],
+        [
+          "凝集沈殿",
+          "残った粒を集めて沈める"
+        ]
+      ],
+      "caption": "段階ごとに除くものが異なる"
     }
   ]
 }

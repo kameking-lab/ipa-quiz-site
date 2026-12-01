@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。プロセス排水中の硫化水素及びアンモニアは、最終的にそれぞれ硫酸及び硝酸として回収される。",
+      "say": "正解は三番。硫化水素とアンモニアを、最終的に硫酸と硝酸として回収する、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "硫化水素とアンモニアは排水から分離して処理する対象であり、最終的に硫酸、硝酸としてそれぞれ回収すると一律に述べた三番が誤り。油分の浮上分離、溶解性有機物の生物処理、エスエスの凝集処理は、それぞれ異なる状態の汚濁成分に対応する。処理対象の成分と、その後の回収、処理先を混同しない。",
+      "say": "製油所では油だけでなく、水に溶けた成分も処理します。三番は「硫化水素を硫酸にし、アンモニアを硝酸にして回収する」でした。どちらも排水から分ける対象です。分けた後にこの二つの酸として回収する、という対応が誤りです。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。浮上分離で取りにくい溶解性有機物を、後段の活性汚泥法で処理する組合せです。",
+      "say": "一番は「油を分けた後に活性汚泥で有機物を除く」でした。水に溶けていて浮かない汚れを、後の工程で微生物が分解します。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。清浄雨水にも油が混入する可能性を考慮し、放流前の保持、確認の段階を置いている。",
+      "say": "二番は「きれいな雨水もガードベースンを通す」でした。ガードベースンは、油がうっかり混じったときに、そのまま外へ流さないための池です。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。まず静置して浮上した油を分け、その後の排水処理で残る油分を除く手順です。",
+      "say": "四番は「バラスト水を静かに置き、浮かんだ油を分ける」でした。船を安定させるために積む水にも油が混じることがあります。浮いた油を除いた後、残る油も処理します。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。凝集剤の添加でエスエスをフロック化し、沈降しやすくする目的を述べている。",
+      "say": "五番は「薬を入れて浮遊物を速く沈める」でした。エスエスは、水に溶けずに浮いている小さな粒です。粒を集めて重くすると沈めやすくなります。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "製油所の排水処理は、油分、溶解した有機物、浮遊物質で処理方法が異なります。",
+      "say": "浮く油、溶けた有機物、水に浮く細かい粒は、それぞれ別の方法で取り除きます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,15 +233,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "オイルセパレータ処理の下流で活性汚泥処理を行うと，溶解性の有機物などのCOD 源が除去される。",
+      "judgement_span": "溶解性の有機物",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "清浄雨水は，万一の油汚染を考慮してガードベースンを経由して放流される。",
+      "judgement_span": "ガードベースンを経由",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -249,15 +249,15 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "プロセス排水中の硫化水素及びアンモニアは，最終的にそれぞれ硫酸及び硝酸として回収される。",
-      "error_span": "プロセス排水中の硫化水素及びアンモニアは，最終的にそれぞれ硫酸及び硝酸として回収される。",
+      "judgement_span": "それぞれ硫酸及び硝酸として回収",
+      "error_span": "それぞれ硫酸及び硝酸として回収",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "バラスト水は，静置タンクで油分を浮上分離後，排水処理設備でさらに油分除去を行う。",
+      "judgement_span": "静置タンクで油分を浮上分離",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
@@ -265,7 +265,7 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "排水からSS を処理する工程で，硫酸アルミニウムや塩化鉄（Ⅲ）などを添加するのは，SS の沈降速度を速める効果があるためである。",
+      "judgement_span": "SS の沈降速度を速める",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -286,6 +286,32 @@
       "literal": "SS",
       "meaning": "原文の記号・略号",
       "reading": "エスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "summary-1",
+        "reason-2",
+        "reason-5"
+      ],
+      "kind": "compare",
+      "title": "製油所の排水に含まれる汚れ",
+      "rows": [
+        [
+          "浮く油",
+          "静置して浮上分離"
+        ],
+        [
+          "溶けた有機物",
+          "微生物で分解"
+        ],
+        [
+          "細かい浮遊物",
+          "粒を集めて沈殿"
+        ]
+      ],
+      "caption": "水の中での状態に合わせて処理"
     }
   ]
 }

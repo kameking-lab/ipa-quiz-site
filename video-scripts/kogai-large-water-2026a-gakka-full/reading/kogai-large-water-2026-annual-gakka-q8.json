@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。クロメート排水の還元剤としては、水酸化ナトリウム又は水酸化マグネシウムが使用される。",
+      "say": "正解は四番。水酸化ナトリウムや水酸化マグネシウムを還元剤にする、という記述が不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水酸化ナトリウムや水酸化マグネシウムはピーエイチ調整などに使うアルカリであり、六価クロムを還元する薬剤ではない。したがって四番が不適切。六価クロムを還元する段階と、三価クロムを水酸化物として沈殿させる段階を分けて考える。微細な沈殿粒子は凝集剤でフロックにして沈降しやすくする。",
+      "say": "クロメート排水に含まれる六価クロムは、そのままでは沈めにくい物質です。四番は「水酸化ナトリウムなどを還元剤に使う」でした。還元とは、ここでは六価クロムを三価クロムに変えることです。水酸化ナトリウムなどは、三価クロムを沈殿させる段階で水の酸性やアルカリ性を調整する薬です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。脱脂液に含まれるアルカリが水洗排水へ移るため、工程と排水成分の関係は適切です。",
+      "say": "一番は「脱脂工程の水洗排水にアルカリが入る」でした。表面の油を落とす液が洗い流されるので、その液に含まれたアルカリが排水に移ります。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。亜鉛めっきの表面に化成被膜を作り、白錆を防ぐ目的を述べた記述です。",
+      "say": "二番は「亜鉛の表面に膜を作り、白錆を防ぐ」でした。白錆は亜鉛の表面にできる白い腐食生成物です。膜で表面を守るのがクロメート処理の目的です。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。六価クロムのままでは沈降処理しにくいため、還元とその後の沈殿処理を区別する必要がある。",
+      "say": "三番は「六価クロムのままでは沈めにくい」でした。先に還元して、沈殿にしやすい三価クロムに変えます。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。微細な金属水酸化物を凝集して大きなフロックにし、沈みやすくする記述です。",
+      "say": "五番は「細かな重金属の粒に高分子凝集剤を加える」でした。凝集剤で粒が集まると、沈めやすい大きな塊、フロックになります。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "六価クロムの還元と、その後の沈殿のためのピーエイチ調整は別の段階です。",
+      "say": "クロムの形を変える還元が先で、沈殿しやすい水質への調整が後です。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,15 +233,15 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "電解脱脂工程の水洗排水には，脱脂液のアルカリが含まれる。",
+      "judgement_span": "脱脂液のアルカリ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "クロメート処理は，亜鉛めっき後の白錆防止のために亜鉛表面に化成被膜を生成させる目的で行う。",
+      "judgement_span": "白錆防止",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-3"
@@ -249,23 +249,23 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "クロメート排水に含まれる有毒物質の六価クロムは，そのままでは沈降処理が困難である。",
+      "judgement_span": "そのままでは沈降処理が困難",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "クロメート排水の還元剤としては，水酸化ナトリウム又は水酸化マグネシウムが使用される。",
-      "error_span": "クロメート排水の還元剤としては，水酸化ナトリウム又は水酸化マグネシウムが使用される。",
+      "judgement_span": "還元剤としては，水酸化ナトリウム又は水酸化マグネシウム",
+      "error_span": "還元剤としては，水酸化ナトリウム又は水酸化マグネシウム",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ゲル状の微細粒子となっている重金属水酸化物には，高分子凝集剤を添加して，沈降しやすい粗大フロックを形成させる。",
+      "judgement_span": "粗大フロック",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -276,6 +276,27 @@
       "literal": "pH",
       "meaning": "記号、略語または単位の読み",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "summary-1"
+      ],
+      "kind": "steps",
+      "title": "クロメート排水の処理",
+      "rows": [
+        [
+          "還元",
+          "6価クロム → 3価クロム"
+        ],
+        [
+          "沈殿",
+          "水質を調整して金属を沈める"
+        ]
+      ],
+      "caption": "還元してから沈殿させる"
     }
   ]
 }

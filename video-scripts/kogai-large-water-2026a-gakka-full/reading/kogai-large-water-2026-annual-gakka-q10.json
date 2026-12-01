@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は四番。ビール工場の総合排水処理において、活性汚泥法に加えてユーエーエスビー、法を導入した場合、余剰汚泥発生量を減らせる利点はあるが、必要動力を減らすことはできない。",
+      "say": "正解は四番。ユーエーエスビー法を加えても必要動力は減らせない、という記述が誤りです。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ユーエーエスビーは嫌気性処理なので、活性汚泥法のように有機物の分解のための曝気を必要としない。前段で有機物負荷を減らすことで、後段の曝気負荷と必要動力を抑えられる。必要動力を減らすことはできないとした四番が誤り。余剰汚泥発生量の低減とともに、処理方式を組み合わせる利点となる。",
+      "say": "ユーエーエスビー法は、酸素を送り込まずに微生物で有機物を分解する方法です。四番は「汚泥を減らせても、動力は減らせない」でした。先に有機物を減らすと、後の活性汚泥槽で送る空気を減らせます。空気を送る機械に必要な動力も小さくできます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。糖質や有機酸を主な有機物として挙げており、清涼飲料工場排水の性質を述べている。",
+      "say": "一番は「清涼飲料の排水の有機物は主に糖質と有機酸」でした。飲料に使われる糖や酸味の成分が排水に入ります。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。比較的生物処理しやすい有機物を含むため、好気性、嫌気性の処理が可能な排水の説明です。",
+      "say": "二番は「酸素を使う細菌でも、使わない細菌でも処理しやすい」でした。糖など微生物が分解しやすいものが多いからです。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "三番。醸造系と容器洗浄系を分け、有機物濃度の違いを述べている記述です。",
+      "say": "三番は「容器を洗う排水より、ビールを醸造する排水のほうが有機物が濃い」でした。醸造工程では、原料やビールに由来する有機物が多く排水に入ります。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。前段の嫌気性処理で負荷を下げ、後段を活性汚泥処理とする配置を述べている。",
+      "say": "五番は「先にユーエーエスビー法、後に活性汚泥法」でした。酸素を送らない前段で汚れを減らし、残りを空気を送る後段で仕上げます。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "嫌気性処理を前段に使うと、後段の曝気に必要な動力を抑えられます。",
+      "say": "前段で汚れを減らすと、後段で空気を送る負担を軽くできます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,41 +233,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "清涼飲料工場からの排水中の有機物のほとんどは，糖質と有機酸である。",
+      "judgement_span": "糖質と有機酸",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "清涼飲料工場からの排水は，好気性細菌や嫌気性細菌による処理が容易な種類の排水である。",
+      "judgement_span": "好気性細菌や嫌気性細菌",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "ビール工場からは，醸造系排水と，タンク洗浄や洗瓶排水などの容器充塡工程の排水があり，排水の有機物濃度は醸造系排水のほうが高い。",
+      "judgement_span": "醸造系排水のほうが高い",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "ビール工場の総合排水処理において，活性汚泥法に加えてUASB 法を導入した場合，余剰汚泥発生量を減らせる利点はあるが，必要動力を減らすことはできない。",
-      "error_span": "ビール工場の総合排水処理において，活性汚泥法に加えてUASB 法を導入した場合，余剰汚泥発生量を減らせる利点はあるが，必要動力を減らすことはできない。",
+      "judgement_span": "必要動力を減らすことはできない",
+      "error_span": "必要動力を減らすことはできない",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "ビール工場の総合排水処理において，活性汚泥法に加えてUASB 法を導入する場合は，前段にUASB 法，後段に活性汚泥法を配置する。",
+      "judgement_span": "前段にUASB 法，後段に活性汚泥法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
     }
   ],
@@ -276,6 +276,27 @@
       "literal": "UASB",
       "meaning": "原文の記号・略号",
       "reading": "ユーエーエスビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-5"
+      ],
+      "kind": "steps",
+      "title": "ビール工場の排水処理",
+      "rows": [
+        [
+          "前段",
+          "UASB法で有機物を減らす"
+        ],
+        [
+          "後段",
+          "活性汚泥法で残りを処理"
+        ]
+      ],
+      "caption": "曝気に使う動力を減らせる"
     }
   ]
 }

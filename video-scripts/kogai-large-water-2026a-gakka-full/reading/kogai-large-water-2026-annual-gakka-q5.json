@@ -143,7 +143,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は三番。局部的再生利用の例として、鉄鋼業の連続鋳造や熱間圧延の工程における冷却水を処理することなく常時循環利用するケースがある。",
+      "say": "正解は三番。連続鋳造などで使う冷却水を、処理せずに回すという記述が最も不適切です。",
       "transform_codes": [
         "label",
         "format",
@@ -156,7 +156,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "局部的再生利用では、その工程で生じた水を処理してから再び利用する。処理することなく常時循環利用するとした三番は、再生に当たる処理を省いており不適切。水質に応じて別の用途へ回すカスケード利用、同じ系での循環利用、工場全体や地域単位での再生利用を区別する。",
+      "say": "水を再生するとは、処理してまた使える水質に戻すことです。三番は「連続鋳造などで出た冷却水を、処理せず常に回す」でした。局部的再生では、必要な水処理をしてから同じ工程などに戻します。三番にはその処理がありません。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -168,7 +168,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "一番。比較的清浄な間接冷却水を別の洗浄用途へ回す、カスケード利用の例です。",
+      "say": "一番は「汚れの少ない間接冷却水を洗浄に回す」でした。別の用途で使える水質なら、必要な水質に合わせて順々に使えます。これがカスケード利用です。",
       "transform_codes": [
         "label",
         "format",
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "二番。同じ排ガス洗浄の系内で水を繰り返し使う、循環利用の例です。",
+      "say": "二番は「排ガスの洗浄塔で洗浄水をもう一度使う」でした。同じ装置の中で使った水を回すので、循環利用です。",
       "transform_codes": [
         "label",
         "format",
@@ -194,7 +194,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "四番。複数工程からの排水を工場全体で処理し再利用する、工場単位の方式を述べている。",
+      "say": "四番は「工場内の各工程から出た水をまとめて処理し、再利用する」でした。処理する範囲が工場全体なので、工場単位の再生です。",
       "transform_codes": [
         "label",
         "format",
@@ -207,7 +207,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "五番。工場団地などの範囲でまとめて処理し、各工場へ戻す地域的再生利用の説明です。",
+      "say": "五番は「工業団地の工場排水をまとめて処理し、各工場に戻す」でした。工場をまたいで再利用するので、地域的再生です。",
       "transform_codes": [
         "label",
         "format",
@@ -220,7 +220,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "局部的再生利用では、使用した水をその工程で処理して再利用します。",
+      "say": "再利用の方式は、水を処理するかどうかと、どの範囲で使い直すかで見分けます。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -233,7 +233,7 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "カスケード利用の例として，汚れのほとんどない間接冷却水を洗浄用水に利用するケースがある。",
+      "judgement_span": "カスケード利用",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
@@ -241,34 +241,60 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "循環利用の例として，排ガスの洗浄塔で洗浄用水を循環利用するケースがある。",
+      "judgement_span": "洗浄用水を循環利用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "局部的再生利用の例として，鉄鋼業の連続鋳造や熱間圧延の工程における冷却水を処理することなく常時循環利用するケースがある。",
-      "error_span": "局部的再生利用の例として，鉄鋼業の連続鋳造や熱間圧延の工程における冷却水を処理することなく常時循環利用するケースがある。",
+      "judgement_span": "処理することなく",
+      "error_span": "処理することなく",
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "工場単位再生利用は，工場内の各工程から発生する水を総合し，処理水を再利用する方式であり，下水道使用料を節約するために行われることもある。",
+      "judgement_span": "工場単位再生利用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "地域的再生利用は，工場団地などにおいて各工場の排水を集中処理し，再び各工場に工業用水として供給する方式であり，めっき工業団地や内陸工業団地などでみられるが，あまり一般的ではない。",
+      "judgement_span": "地域的再生利用",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-5"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "工場での水の使い直し",
+      "rows": [
+        [
+          "局部的再生",
+          "工程の水を処理して戻す"
+        ],
+        [
+          "カスケード",
+          "別の用途に順番に回す"
+        ],
+        [
+          "循環",
+          "同じ系統で水を回す"
+        ]
+      ],
+      "caption": "行き先と再生処理の有無で区別"
     }
   ]
 }
