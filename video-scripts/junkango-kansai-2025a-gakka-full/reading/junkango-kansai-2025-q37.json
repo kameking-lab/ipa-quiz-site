@@ -1,0 +1,265 @@
+{
+  "question_id": "junkango-kansai-2025-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/mondai_jyunkangoshi2025.pdf",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/kaitou_jyunkangoshi2025.pdf"
+  },
+  "original": {
+    "prompt": "腹囲の測定について、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "衣服の上から測定する。"
+      },
+      {
+        "label_official": "2",
+        "text": "立位の場合は臍周囲を測定する。"
+      },
+      {
+        "label_official": "3",
+        "text": "仰臥位の場合は膝を曲げて測定する。"
+      },
+      {
+        "label_official": "4",
+        "text": "吸気の終わりで計測する。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "腹囲の測定について、正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。腹囲の測定。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "腹囲の測定について、正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。衣服の上から測定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。立位の場合は臍周囲を測定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。仰臥位の場合は膝を曲げて測定する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。吸気の終わりで計測する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "腹囲の測定について、正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、立位の場合は臍周囲を測定するです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「立位の場合は臍周囲を測定する」という内容でした。1、衣服による誤差を避けるため、原則として腹部を露出して測る。2、立位では臍の高さで水平に巻尺を回し、通常呼気終末に測定する。3、仰臥位の腹囲測定では通常膝を伸ばして姿勢を一定にする。4、吸気終末ではなく、軽く息を吐いた呼気終末で計測する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「衣服の上から測定する」という内容でした。衣服による誤差を避けるため、原則として腹部を露出して測る。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「仰臥位の場合は膝を曲げて測定する」という内容でした。仰臥位の腹囲測定では通常膝を伸ばして姿勢を一定にする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「吸気の終わりで計測する」という内容でした。吸気終末ではなく、軽く息を吐いた呼気終末で計測する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "立位の場合は臍周囲を測定する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "衣服の上から測定する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "仰臥位の場合は膝を曲げて測定する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "吸気の終わりで計測する。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-2",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "腹囲の測定",
+      "rows": [
+        [
+          "立位の場合は臍周囲を測定する",
+          "1：衣服による誤差を避けるため、原則として腹部を露出して測る"
+        ],
+        [
+          "衣服の上から測定する",
+          "衣服による誤差を避けるため、原則として腹部を露出して測る"
+        ],
+        [
+          "仰臥位の場合は膝を曲げて測定する",
+          "仰臥位の腹囲測定では通常膝を伸ばして姿勢を一定にする"
+        ],
+        [
+          "吸気の終わりで計測する",
+          "吸気終末ではなく、軽く息を吐いた呼気終末で計測する"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/batch3/367e9c37109109deac8c40817ca783396b86b3bea84e5674cad2c02a6f95af79.webp"
+  ]
+}
