@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。一本の横線と公差値れいてんいちミリメートルの公差枠です。",
+      "say": "正解はハ。横の直線の記号と、0.1ミリメートルの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "横線の幾何特性記号が真直度を表します。その後ろのれいてんいちが公差値です。",
+      "say": "真直度は、輪郭などの線が真っすぐかを表します。公差枠では左の記号で何を調べるか、その後ろの数字でどれだけずれてよいかを示します。ハは横の短い直線で真直度を示し、0.1ミリメートルを指定します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、円の記号は真円度を示し、真直度ではありません。",
+      "say": "イの円は真円度で、どれだけ丸いかを表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、横線と縦線が直角に交わる記号は、直角度を表します。",
+      "say": "ロの横と縦が直角に交わる記号は直角度です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、二重円の幾何特性記号は真直度ではありません。",
+      "say": "ニの二重の円は、真っすぐさを表す横の直線とは異なる記号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "真直度は一本の横線で示し、公差枠にはその横に許容する値を書きます。",
+      "say": "公差枠の横の線を見たら、真っすぐさを指定していると読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,8 +199,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "図イ",
-      "error_span": "図イ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -209,8 +209,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "図ロ",
-      "error_span": "図ロ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -229,8 +229,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "図ニ",
-      "error_span": "図ニ",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s14"
       ]
@@ -254,6 +254,27 @@
       "literal": "0.1",
       "meaning": "小数の値",
       "reading": "れいてんいち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "真直度を示す公差枠",
+      "rows": [
+        [
+          "記号",
+          "短い横の直線"
+        ],
+        [
+          "許容されるずれ",
+          "0.1 mm"
+        ],
+        [
+          "確認する形",
+          "線が真っすぐか"
+        ]
+      ]
     }
   ]
 }

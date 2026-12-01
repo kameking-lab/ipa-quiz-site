@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。シーです。",
+      "say": "正解はハ。試料の大きさが一定で、欠点を数えるなら、シー管理図です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "一定の試料中の不適合数を管理する場合はシー管理図です。",
+      "say": "管理図は、作業の状態がいつもと変わっていないかを見る図です。この問題で数えるのは不良品の個数ではなく、1個に複数ある場合も含む欠点の数です。調べる試料の大きさが毎回同じなら、数をそのまま比べられるので、シー管理図を使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、平均値と範囲を扱う管理図で、不適合数の管理とは異なります。",
+      "say": "イのエックスバーアールは、測定値の平均と範囲を使い、欠点の個数とは違います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、不適合品の個数を扱う管理図です。不適合数との違いに注意します。",
+      "say": "ロのエヌピーは、不適合だった製品を1個ずつ数えます。同じ製品に欠点が複数ある場合も1個です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、単位当たりの不適合数を管理する場合に用います。",
+      "say": "ニのユーは、単位あたりに直した不適合数を使う管理図です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "試料の大きさと、数える対象が不適合品か不適合箇所かを確認します。",
+      "say": "試料が一定かと、数えるのが欠点か不良品かを見て選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "X̄−R",
-      "error_span": "X̄−R",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s11"
@@ -201,7 +201,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "np",
-      "error_span": "np",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
@@ -221,8 +221,8 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "u",
-      "error_span": "u",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s13"
       ]
@@ -238,6 +238,27 @@
       "literal": "c",
       "meaning": "英字による略称・規格・記号",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "検査の対象による管理図の選び方",
+      "rows": [
+        [
+          "c管理図",
+          "決まった大きさの試料中の欠点数"
+        ],
+        [
+          "np管理図",
+          "不適合品の個数"
+        ],
+        [
+          "u管理図",
+          "単位あたりの欠点数"
+        ]
+      ]
     }
   ]
 }

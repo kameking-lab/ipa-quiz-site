@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。粒度は、その数値が大きいほど粗いです。",
+      "say": "正解はロ。粒度の数値が大きいほど粗いとする記述が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "粒度の数値が大きいほど細かくなります。",
+      "say": "研削といしは、小さな硬い粒を固めて作ります。粒度は、1粒ずつの大きさの区分です。細かい粒でできる仕上がりが欲しい場合は、番号が大きい粒度を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、黒色炭化けい素系と粒の用途として適切です。",
+      "say": "イの黒色炭化けい素系の粒は、設問にある非鉄金属などの研削に適しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、結合度をアルファベットで表す記述は正しいものです。",
+      "say": "ハの結合度は、砥石の粒がどれだけ強く留まるかで、アルファベットで示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、安全に使用するための周速度の上限を意味します。",
+      "say": "ニの最高使用周速度は、といしの外周が動く速さの、安全上の上限です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "粗いとする点が逆です。",
+      "say": "研削といしの粒度は、番号が上がると粒が細かくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "黒色炭化けい素系と粒は、非鉄金属の研削に適している。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s10"
       ]
@@ -181,11 +181,10 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "粒度は、その数値が大きいほど粗い。",
-      "error_span": "粒度は、その数値が大きいほど粗い。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s09",
-        "s13"
+        "s09"
       ]
     },
     {
@@ -193,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "日本産業規格(JIS)によれば、といしの結合度は、アルファベットで表す。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -203,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "最高使用周速度とは、安全に使用できる最高限度の周速度のことである。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -214,6 +213,27 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "table",
+      "title": "研削といしを選ぶ表示",
+      "rows": [
+        [
+          "粒度の番号が大きい",
+          "粒が細かい"
+        ],
+        [
+          "結合度",
+          "粒をとどめる強さをアルファベットで表示"
+        ],
+        [
+          "最高使用周速度",
+          "安全に使える速さの上限"
+        ]
+      ]
     }
   ]
 }

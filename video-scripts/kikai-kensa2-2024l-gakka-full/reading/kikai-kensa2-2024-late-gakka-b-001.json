@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。系統誤差です。",
+      "say": "正解はハ。繰り返しても一定か、変わり方を予測できるのは系統誤差です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "一定又は予測可能な変化を示す誤差成分は系統誤差です。",
+      "say": "例えば目盛りのゼロがずれた定規は、何度使っても同じずれが出ます。このように一定のずれや、温度によって決まった向きに動くようなずれは、ハの系統誤差です。何度か測って平均しても、同じ向きのずれは残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、部分誤差は、この定義に対応する用語ではありません。",
+      "say": "イの部分誤差は、一定か予測できるという今回の定義に当たりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、偶然誤差は反復測定で予測できない変動を示す成分です。",
+      "say": "ロの偶然誤差は、測るたびに値が予測しにくく変わる成分です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、合成誤差は複数の誤差成分をまとめて扱うもので、この成分の名称ではありません。",
+      "say": "ニの合成誤差は複数の誤差を合わせたものです。今回の一定のずれを指す名前ではありません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "繰り返し測っても一定だったり予測できたりするずれが、系統誤差です。",
+      "say": "毎回同じ方向に出るようなずれは、原因を見つけて補正します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,8 +185,8 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "部分誤差",
-      "error_span": "部分誤差",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -195,8 +195,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "偶然誤差",
-      "error_span": "偶然誤差",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -215,7 +215,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "合成誤差",
-      "error_span": "合成誤差",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s13"
@@ -227,6 +227,23 @@
       "literal": "( )",
       "meaning": "穴埋めの空欄",
       "reading": "空欄"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "測定のずれを分けて考える",
+      "rows": [
+        [
+          "系統誤差",
+          "繰り返しても同じか、変わり方を予測できる"
+        ],
+        [
+          "偶然誤差",
+          "測るたび予測しにくく変わる"
+        ]
+      ]
     }
   ]
 }

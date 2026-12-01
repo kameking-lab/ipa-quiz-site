@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ピッチです。",
+      "say": "正解はハ。測定用の針の太さは、ねじのピッチに合わせます。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "三針の呼び針径はねじのピッチに応じて選びます。",
+      "say": "三針法では、外側に山があるねじの溝に細い針を置き、外から挟んで測ります。ピッチは、隣り合うねじ山の間隔です。溝の大きさに合い、ねじ山の適切な高さに針が当たるように太さを選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、山の半角は接触位置を考える条件ですが、このねじで呼び針径を選ぶ基準としての正答ではありません。",
+      "say": "イの山の半角は、山の片側の傾きに関係します。このねじで呼び針径を選ぶ基準はピッチです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、ねじの外径だけでは、ねじ溝に適した針径は選べません。",
+      "say": "ロの外径は山の頂点の外側で測る大きさです。それだけでは溝の間隔は分かりません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、谷径を基準に呼び針径を決めるものではありません。",
+      "say": "ニの谷径は溝の底を基準とする直径です。隣のねじ山までの間隔とは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "三針法では、ねじのピッチに合う針を使います。",
+      "say": "山と山の間隔から、ねじ溝に合う針の太さを決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "山の半角",
-      "error_span": "山の半角",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -181,8 +181,8 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "外径",
-      "error_span": "外径",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -201,10 +201,27 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "谷径",
-      "error_span": "谷径",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "steps",
+      "title": "三針でおねじを測る",
+      "rows": [
+        [
+          "三針",
+          "ねじ溝に細い測定用の針を置く"
+        ],
+        [
+          "針径の選定",
+          "ねじ山の間隔であるピッチに合わせる"
+        ]
       ]
     }
   ]

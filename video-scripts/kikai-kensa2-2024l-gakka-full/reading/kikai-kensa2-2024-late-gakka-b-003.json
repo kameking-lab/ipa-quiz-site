@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。20です。",
+      "say": "正解はニ。副尺の目盛りは、19ミリメートルを20等分します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "19ミリメートルを20等分すると、バーニヤの1目盛りはれいてんきゅうごミリメートルです。",
+      "say": "条件は、副尺の全体が19ミリメートルで、0.05ミリメートルまで読めることです。副尺は、主な目盛りの横に付く細かな読み取り用の目盛りです。本尺の1ミリメートルとの差を0.05にすると、副尺1目盛りは0.95ミリメートルです。19を0.95で割ると20になります。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[ニ]",
-      "say": "本尺1ミリメートルから引くと、最小読み取り値はれいてんれいごミリメートルです。",
+      "say": "本尺と副尺の1目盛りの差が、読める最小の寸法です。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "5",
-      "error_span": "5",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -169,7 +169,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "10",
-      "error_span": "10",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -179,7 +179,7 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "15",
-      "error_span": "15",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s10"
@@ -211,6 +211,33 @@
       "literal": "0.05",
       "meaning": "小数の値",
       "reading": "れいてんれいご"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "0.05 mmまで読めるノギス",
+      "rows": [
+        [
+          "本尺の1目盛り",
+          "1 mm"
+        ],
+        [
+          "副尺の1目盛り",
+          "1 − 0.05 ＝ 0.95 mm"
+        ],
+        [
+          "副尺の目盛り数",
+          "19 ÷ 0.95 ＝ 20"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "本尺側 19 mm",
+        "本尺1目盛り 1 mm",
+        "最小読取り 0.05 mm"
+      ]
     }
   ]
 }

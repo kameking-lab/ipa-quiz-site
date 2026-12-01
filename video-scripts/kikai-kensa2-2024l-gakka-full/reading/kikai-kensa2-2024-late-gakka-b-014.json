@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。特性要因図です。",
+      "say": "正解はイ。結果とその原因を枝分かれで整理する、特性要因図です。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "結果となる特性と、それに関わる原因を枝分かれで整理する図です。",
+      "say": "例えば部品に傷が多いという結果があるとします。傷を特性として置き、材料や機械、作業方法などにつながる原因を枝に分けます。どの原因が結果に関わりそうかを順に考えるのが、特性要因図です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロは、項目ごとの件数などを大きい順に並べ、重点項目を調べる図です。",
+      "say": "ロのパレート図は、項目ごとの件数を大きい順に並べ、重点を決めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、数値データを区間に分けて度数分布を示す図です。",
+      "say": "ハのヒストグラムは、数値の範囲を区間に分け、どの範囲に何個あるかを示します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、工程のばらつきと規格などの関係を調べる図で、原因系を整理する図ではありません。",
+      "say": "ニの工程能力図では、作る物のばらつきと、守るべき規格の関係を調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "原因を枝分かれで整理し、結果となる特性に結び付けます。",
+      "say": "数を多い順に並べるのではなく、結果へつながる原因を整理したいときに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "パレート図",
-      "error_span": "パレート図",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s10"
@@ -191,8 +191,8 @@
       "choice_label": "ハ",
       "verdict": "incorrect",
       "judgement_span": "ヒストグラム",
-      "error_span": "ヒストグラム",
-      "reason_mode": "brief",
+      "error_span": "",
+      "reason_mode": "detailed",
       "covered_by": [
         "s11"
       ]
@@ -201,10 +201,35 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "工程能力図",
-      "error_span": "工程能力図",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s12"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "品質を調べる図の目的",
+      "rows": [
+        [
+          "特性要因図",
+          "結果と原因のつながり"
+        ],
+        [
+          "パレート図",
+          "件数の多い原因を知る"
+        ],
+        [
+          "ヒストグラム",
+          "数値の分布"
+        ],
+        [
+          "工程能力図",
+          "規格と工程のばらつき"
+        ]
       ]
     }
   ]

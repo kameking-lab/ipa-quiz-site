@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。記述は正しいです。",
+      "say": "正解はまる。器具の方が温かい場合、示す寸法は実寸法より小さくなります。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "マイクロメータ側が熱膨張すると、同じ被測定物を挟んだときの指示が小さい側にずれます。",
+      "say": "外側マイクロメータは、物の外側を挟んで測ります。問題では測る物より器具の温度が高く、器具の金属がより伸びています。寸法を決める基準が大きくなったぶん、同じ物を挟んでも目盛りでは小さい値になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "精密測定では器具と被測定物の温度をそろえることが重要です。",
+      "say": "精密に測るとき、測る物と器具の温度差が誤差になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,18 +109,17 @@
     {
       "choice_label": "○",
       "verdict": "correct",
-      "judgement_span": "外側マイクロメータの温度が被測定物の温度より高い場合、マイクロメータの読みは、被測定物の実寸法より小さくなる。",
+      "judgement_span": "被測定物の実寸法より小さくなる",
       "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     },
     {
       "choice_label": "×",
       "verdict": "incorrect",
-      "judgement_span": "外側マイクロメータの温度が被測定物の温度より高い場合、マイクロメータの読みは、被測定物の実寸法より小さくなる。",
+      "judgement_span": "被測定物の実寸法より小さくなる",
       "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
@@ -138,6 +137,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "マイクロメータが温かいときの読値",
+      "rows": [
+        [
+          "器具が温かい",
+          "寸法の基準も熱膨張"
+        ],
+        [
+          "同じ物を挟む",
+          "読値は小さい側にずれる"
+        ]
+      ]
     }
   ]
 }

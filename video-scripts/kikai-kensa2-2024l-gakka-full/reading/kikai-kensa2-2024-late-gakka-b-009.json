@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。測定面の平面度は、測定範囲によらず一定であるという記述です。",
+      "say": "正解はロ。測定面の平面度を、測定範囲によらず一定とする説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "測定面の平面度の許容値を測定範囲によらず一定とする点が誤りです。",
+      "say": "外側マイクロメータは、左右の面で物を挟んで測ります。平面度は片方の面がどのくらい平らかです。ロは許容される平面度がどの測定範囲でも同じとしています。設問の規格では範囲ごとの条件を確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イは、測定範囲に応じて平行度の許容値が異なるという記述は正しいものです。",
+      "say": "イの平行度は、挟む2面がどのくらい平行かを表し、測定範囲で許容値が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハは、スピンドルの送り誤差には、測定面の平面度と別の許容値が設けられています。",
+      "say": "ハのスピンドルは、回すと前後に動く軸です。送りの誤差は面の平らさと別に検査します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニは、測定力は、指定された範囲に入るかどうかを確認します。",
+      "say": "ニの測定力は物を挟む力です。力が定められた範囲に入るかを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[ロ]",
-      "say": "平面度と平行度は、それぞれの許容値を確認します。",
+      "say": "片方の面の平面度と、向かい合う2面の平行度を分けて読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "choice_label": "ロ",
       "verdict": "correct",
       "judgement_span": "測定面の平面度は、測定範囲によらず一定である。",
-      "error_span": "測定面の平面度は、測定範囲によらず一定である。",
+      "error_span": "",
       "reason_mode": "detailed",
       "covered_by": [
         "s09"
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "測定力は、測定範囲によらず一定である。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
         "s12"
       ]
@@ -215,6 +215,27 @@
       "literal": "JIS",
       "meaning": "日本産業規格の略称",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "マイクロメータの検査項目",
+      "rows": [
+        [
+          "測定面の平面度",
+          "範囲によらず一定とするのは誤り"
+        ],
+        [
+          "平行度",
+          "向かい合う2面の関係"
+        ],
+        [
+          "測定力",
+          "物を挟む力"
+        ]
+      ]
     }
   ]
 }

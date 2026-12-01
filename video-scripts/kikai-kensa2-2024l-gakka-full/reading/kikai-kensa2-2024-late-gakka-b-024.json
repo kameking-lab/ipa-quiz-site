@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。いちてんれいれいアンペアです。",
+      "say": "正解はハ。回路全体の電流は1.00アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "並列部分の合成抵抗は、80と120を掛け、80と120の和で割って、48オームです。直列の52オームを足すと、全体で100オームです。",
+      "say": "条件は電源が100ボルトで、80オームと120オームが並列です。分かれた経路が合流した後に、52オームが直列にあります。並列の二つは、値を掛けたものを、値の和で割ります。80掛ける120を200で割って48オームです。そこに52オームを足すと、全体が100オームです。電圧100を抵抗100で割って、電流は1アンペアです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ハ]",
-      "say": "電源の100ボルトを100オームで割ると、電流は1アンペアです。",
+      "say": "まず並列を一つの抵抗に置き換え、直列を足してから電流を出します。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "0.66A",
-      "error_span": "0.66A",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -179,7 +179,7 @@
       "choice_label": "ロ",
       "verdict": "incorrect",
       "judgement_span": "0.75A",
-      "error_span": "0.75A",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -199,7 +199,7 @@
       "choice_label": "ニ",
       "verdict": "incorrect",
       "judgement_span": "1.33A",
-      "error_span": "1.33A",
+      "error_span": "",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s11"
@@ -244,6 +244,33 @@
       "literal": "1.33",
       "meaning": "小数の値",
       "reading": "いちてんさんさん"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "並列と直列が混ざった回路",
+      "rows": [
+        [
+          "並列の合成抵抗",
+          "80 × 120 ÷ (80 + 120) ＝ 48 Ω"
+        ],
+        [
+          "全体の抵抗",
+          "48 + 52 ＝ 100 Ω"
+        ],
+        [
+          "全体の電流",
+          "100 V ÷ 100 Ω ＝ 1.00 A"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "電源 100 V",
+        "並列 80 Ωと120 Ω",
+        "直列 52 Ω"
+      ]
     }
   ]
 }

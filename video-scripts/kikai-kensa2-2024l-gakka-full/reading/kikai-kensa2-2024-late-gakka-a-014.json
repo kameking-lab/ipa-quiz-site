@@ -78,7 +78,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。記述は誤りです。",
+      "say": "正解はばつ。偶然原因は、通常の作業でも重なる小さな変動です。",
       "transform_codes": [
         "label"
       ],
@@ -88,7 +88,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "偶然原因は、工程に通常伴う多数の小さな要因によるばらつきです。",
+      "say": "問題は、必ず取り除くべき原因を偶然原因としています。例えば環境や材料の細かな違いで、同じ作業でも結果に少し差が出ます。こうした通常のばらつきと、故障など調べて除ける異常な原因を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -98,7 +98,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特定して取り除くべき異常原因とは区別します。",
+      "say": "普段生じるばらつきか、異常として原因を除くべきかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -109,8 +109,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "偶然原因とは、製品の品質がばらつく原因の中で、どうしても取り除かなければならない原因のことである。",
-      "error_span": "偶然原因とは、製品の品質がばらつく原因の中で、どうしても取り除かなければならない原因のことである。",
+      "judgement_span": "どうしても取り除かなければならない原因",
+      "error_span": "どうしても取り除かなければならない原因",
       "reason_mode": "omitted_trivial",
       "covered_by": [
         "s07"
@@ -119,12 +119,11 @@
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "偶然原因とは、製品の品質がばらつく原因の中で、どうしても取り除かなければならない原因のことである。",
+      "judgement_span": "どうしても取り除かなければならない原因",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": [
-        "s07",
-        "s08"
+        "s07"
       ]
     }
   ],
@@ -138,6 +137,23 @@
       "literal": "×",
       "meaning": "真偽法の誤った記述",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "工程のばらつきの原因",
+      "rows": [
+        [
+          "偶然原因",
+          "普段の工程に重なる多くの小さな変動"
+        ],
+        [
+          "特定できる異常",
+          "原因を探して取り除く"
+        ]
+      ]
     }
   ]
 }
