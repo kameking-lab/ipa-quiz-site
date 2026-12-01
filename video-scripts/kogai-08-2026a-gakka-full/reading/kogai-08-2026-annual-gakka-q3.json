@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。水平流形凝集沈殿装置のフロキュレーターは、通常30分から1時間程度の緩速攪拌を行い、フロックの成長に伴って攪拌強度を段階的に上げるよう設計される、という選択肢です。",
+      "say": "正解は2番。粒のかたまりが大きくなるほど、混ぜる力を強くする、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "緩速攪拌では粒子同士を接触させてフロックに育てます。大きくなったフロックは壊れやすいので、成長につれて攪拌を強めるという説明が誤りです。",
+      "say": "2番は、フロックの成長に合わせ、かき混ぜる力を上げると述べています。フロックは、水中の細かな粒が集まったかたまりです。ゆっくり混ぜると粒どうしが出会って大きくなります。大きなかたまりが壊れないよう、後の段階では混ぜる力を弱めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水平流形の一般的な構成である。",
+      "say": "1番の水平流形では、最初に薬剤をすばやく混ぜ、次に粒を育て、最後に粒を沈めます。3つの設備は、この順番で働きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。既成フロックを利用して反応、分離を促進する。",
+      "say": "3番は、でき上がったフロックを新しい粒と接触させる方法です。先にあるかたまりに粒が付きやすくなり、沈むまでの時間を短くできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。接触凝集沈殿装置の方式の説明である。",
+      "say": "4番のスラリー循環形など3種類は、粒の集まったかたまりを原水とどう接触させるかによる分類です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。水温変動による対流やスラリー流出に注意する。",
+      "say": "5番は、水温が変わると、粒を多く含む水が流出するおそれがあるという説明です。水の温度差があると、槽の中に上下に動く流れができます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "フロックを育てる段階では、接触を促しながら壊さない強さで攪拌します。",
+      "say": "粒のかたまりを育てる装置では、粒どうしを出会わせながら、できたかたまりを壊さない強さで混ぜます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般的に，水平流形凝集沈殿装置はフラッシュミキサー，フロキュレーター，沈殿池から構成される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "接触凝集沈殿装置は，既成フロック（母フロック）を懸濁させることで凝集反応速度を上げ，フロック形成時間を短縮し，高速で沈降分離を行う装置である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "接触凝集沈殿装置は，原水の水温変動があると槽内で対流が起こり，高濃度のスラリーが流出する可能性があるため注意が必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -257,6 +257,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "steps",
+      "title": "水平流形の凝集沈殿",
+      "rows": [
+        [
+          "フラッシュミキサー",
+          "薬剤をすばやく混ぜる"
+        ],
+        [
+          "フロキュレーター",
+          "穏やかに混ぜて粒を育てる"
+        ],
+        [
+          "沈殿池",
+          "大きくなった粒を沈める"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

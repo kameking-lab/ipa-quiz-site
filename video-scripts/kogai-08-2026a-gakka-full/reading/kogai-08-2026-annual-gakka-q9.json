@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。汚泥の乾燥工程では、脱水汚泥に含まれる水分が蒸発し、同時に有機物も大幅に減少する、という選択肢です。",
+      "say": "正解は2番。汚泥の乾燥で、水分と一緒に有機物も大幅に減る、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "乾燥の主な目的は水分を蒸発させることです。汚泥の重量は減りますが、有機物も同時に大幅に減らす処理だとする記述が誤りです。",
+      "say": "2番は、乾かすだけで有機物も大きく減ると述べています。乾燥は、汚泥から水を蒸発させる工程です。水が減った分だけ全体は軽くなりますが、燃やす工程のように有機物を大きく分解するものではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。乾燥汚泥には肥料、原料、燃料などの利用がある。",
+      "say": "1番は、乾かした汚泥を肥料、セメントの原料、燃料に利用できるという説明です。含まれる成分や性質に合わせて用途を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。炭化物の燃料利用や多孔質性を生かす利用がある。",
+      "say": "3番は、炭化した汚泥を燃料や土の改良に使うという説明です。炭化という加熱処理で、細かな穴がある炭のような材料になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。コンポストは好気的な微生物分解で安定化する。",
+      "say": "4番のコンポストは、酸素がある状態で微生物が有機物を分解し、利用できるように安定させる方法です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。焼却廃熱や嫌気性消化ガスからエネルギーを回収できる。",
+      "say": "5番は、汚泥を燃やした熱や、酸素が少ない状態で分解して出たガスを利用するという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "水分を除く乾燥と、有機物を変化させる焼却や炭化を区別します。",
+      "say": "乾燥で除くのは主に水で、有機物の分解やエネルギー回収には別の工程を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "炭化された有機汚泥は，燃料代替として用いられるほか，多孔質としての性質も有することから，土壌改良を目的とした農地利用も可能である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "汚泥発酵（コンポスト）は，汚泥中の易分解性有機物を好気的条件下で微生物によって分解（発酵）させ，利用可能な形態・性状にまで安定化することをいう。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "有機汚泥からエネルギーを回収する手段として，焼却廃熱の利用や嫌気性消化によるガス化などがある。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -250,6 +250,36 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "有機汚泥の処理で起きる変化",
+      "rows": [
+        [
+          "乾燥",
+          "水を蒸発させる"
+        ],
+        [
+          "炭化",
+          "加熱して炭のような材料にする"
+        ],
+        [
+          "コンポスト",
+          "微生物が分解して安定させる"
+        ],
+        [
+          "エネルギー回収",
+          "焼却の熱や消化ガスを利用"
+        ]
+      ]
     }
   ]
 }

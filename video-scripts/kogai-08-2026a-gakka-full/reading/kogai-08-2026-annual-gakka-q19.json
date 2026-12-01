@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。目詰まりを避けるため粒状活性炭充塡塔に上向流で通水する場合、活性炭層が膨張し、上下がよく混合するような通水速度とすることが好ましい、という選択肢です。",
+      "say": "正解は3番。上向きの水で、活性炭の層の上下をよく混ぜる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "固定層では活性炭の層を安定させ、流れに沿って吸着が起きる帯を使います。層を膨らませて上下をよく混ぜる速度が好ましいという説明は、固定層の運転に合いません。",
+      "say": "3番は、粒状の活性炭を詰めた塔で、上下が混ざるまで水を速く流すとしています。固定層では、活性炭を動かさず、水の通り道に沿って汚れを取ります。炭を大きく動かして混ぜると、固定層として働く状態を保てません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。浮遊物質を減らして目詰まりを防ぐ。",
+      "say": "1番は、浮いた粒が少ない水を通すという対策です。粒が多いと、炭の間にたまって詰まります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。飽和した塔を更新して後段へ回す運転方式である。",
+      "say": "2番は、先頭の塔が汚れを取り切れなくなったら、炭を交換して最後尾に回す方法です。次の塔を先頭にして、まだ使える炭を利用します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。流動層では小粒径炭を使えるなどの特徴がある。",
+      "say": "4番の流動層は、炭の粒を水で動かす方式です。固定して並べる場合より詰まりにくく、細かい炭を使えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。活性炭槽では酸欠を防ぐ換気などが必要である。",
+      "say": "5番は、新しい活性炭を入れた槽の酸欠に注意するという説明です。活性炭が空気中の酸素を取り込み、槽内の酸素が不足するおそれがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "活性炭の層を固定する運転と、粒子を動かす運転を区別します。",
+      "say": "活性炭装置では、粒を固定して水を通す方式と、水で粒を動かす方式を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "充塡塔型吸着では，直列の複数の塔に通水する多段吸着方式が採用されることが多い。これは，初段が飽和に達したら，新炭に入れ替えて最後段にし，第二段を初段にして通水するもので，メリーゴーランド方式と呼ばれる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "流動層による吸着装置では目詰まりのおそれがないので，充塡塔より小粒径の活性炭が使用でき，同量のCOD を処理する場合，活性炭の充塡量，消費量ともに少なくてすむ。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "活性炭を新たに充塡した槽の内部に作業のため入るときは，活性炭が酸素を吸収し，槽内部が酸欠になるので，十分な換気が必要である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -257,6 +257,26 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "活性炭を使う2つの方式",
+      "rows": [
+        [
+          "固定層",
+          "粒を固定して水を通す"
+        ],
+        [
+          "流動層",
+          "粒を水で動かす"
+        ]
+      ]
     }
   ]
 }

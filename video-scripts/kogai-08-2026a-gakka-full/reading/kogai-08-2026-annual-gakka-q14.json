@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。有機物の一部は細胞の合成に使用され、また発生するメタンの一部は液中に塩として吸収されるため、有機物からの実際のガス発生量は理論値より低い値を示す、という選択肢です。",
+      "say": "正解は2番。発生したメタンの一部が、塩として水に取り込まれる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "有機物の一部は微生物の細胞になるので、実際のガス量は理論値を下回り得ます。一方、メタンが塩として液に取り込まれるという説明は誤りです。",
+      "say": "2番は、実際のガス量が理論より少ない理由に、メタンが塩になることを挙げています。有機物の一部が微生物の細胞を作る材料に回る点は正しい説明です。一方、メタンはこの処理の中で塩になって水に取り込まれる成分ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。多種類の嫌気性微生物による逐次反応で進む。",
+      "say": "1番は、酸素を使わない環境で働く複数の微生物が、順々に有機物を分解するという説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。前処理で夾雑物や流入条件などを調整する。",
+      "say": "3番は、水に混ざった異物を除き、水の酸性の度合いや流量などを整える前処理です。発酵槽に入る水の状態を安定させます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。機械的攪拌とガス攪拌の方式がある。",
+      "say": "4番は、装置で直接混ぜる方法と、生成ガスの泡で液を動かす方法を挙げています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。生成ガス、処理液、消化汚泥の後処理を行う。",
+      "say": "5番の後処理では、発酵で出たガス、処理された液、残った汚泥を、別々に扱います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "ガス収量を考えるときは、細胞合成とガスの液相での挙動を分けます。",
+      "say": "メタン発酵で入れた有機物は、発生するガスだけでなく、微生物の細胞などにも分かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般的に，メタン発酵における排水・廃棄物中の有機物は，多くの嫌気性細菌が関与する逐次反応系で分解される。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -257,6 +257,33 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "steps",
+      "title": "メタン発酵の処理系統",
+      "rows": [
+        [
+          "前処理",
+          "異物を除き、原水の性質を整える"
+        ],
+        [
+          "発酵",
+          "微生物が有機物を段階的に分解"
+        ],
+        [
+          "後処理",
+          "ガス、処理液、汚泥を別々に扱う"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。30平方メートルです。",
+      "say": "正解は3番。必要な表面積は、およそ30平方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "二系統の流量は計800立方メートル毎日です。遅い粒子の毎分1点9センチメートルを一日当たりに換算すると27点36メートルです。800を27点36で割ると約29点2平方メートルで、最も近いのは30平方メートルです。",
+      "say": "3番の30平方メートルは、沈むのが遅い粒にも合わせた面積です。条件は、1日当たり500と300立方メートル、沈降速度は毎分1点9と2点2センチメートルです。水は面積が広いほどゆっくり上がります。流量を合計すると800立方メートル毎日です。遅い粒の毎分1点9センチメートルを、1日1440分と1メートル100センチメートルで直すと、1日27点36メートルです。上に流れる速さをこの値以下にするには、800を27点36で割った約29点2平方メートルが必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "沈殿池の面積は、最も沈みにくい粒子の沈降速度と流量から決まります。",
+      "say": "全ての粒を沈める条件は、最も遅く沈む粒を基準に決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,6 +213,38 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "calc",
+      "title": "遅い粒を沈めるための面積",
+      "rows": [
+        [
+          "合計流量",
+          "500 ＋ 300 ＝ 800 m³/日"
+        ],
+        [
+          "遅い粒の沈降速度",
+          "1.9 × 1,440 ÷ 100 ＝ 27.36 m/日"
+        ],
+        [
+          "必要面積",
+          "800 ÷ 27.36 ≒ 29.2 m²"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "第1系統",
+          "500 m³/日・1.9 cm/分"
+        ],
+        [
+          "第2系統",
+          "300 m³/日・2.2 cm/分"
+        ]
+      ]
     }
   ]
 }

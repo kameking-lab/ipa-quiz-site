@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番。ある酸化反応と還元反応について、両反応、両系、の標準酸化還元電位値が近いほど反応が進行しやすい、という選択肢です。",
+      "say": "正解は4番。標準酸化還元電位が近いほど反応しやすい、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "二つの系の標準酸化還元電位を比べると、電位差が大きいほど、電子が移動する向きの駆動力が大きくなります。電位が近いほど進みやすいという説明は逆です。",
+      "say": "4番は、二つの電位の差が小さい方が反応しやすいと述べています。酸化は電子を失うこと、還元は電子を受け取ることです。電位の差が大きい組合せほど、一方から他方へ電子が移動する働きが大きくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。電極間に酸化還元電位が生じる。",
+      "say": "1番は、白金電極と水素電極の間に電圧が生じるという説明です。水素電極の電位を基準にして、溶液の電位を比べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。標準状態では酸化体と還元体の活量を等しく扱う。",
+      "say": "2番は、基準となる電位では、酸化剤と還元剤の活量を等しく扱うという説明です。活量は、反応に効く濃度を表します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ネルンスト式の温度依存に対応する。",
+      "say": "3番は、標準状態との差が絶対温度に比例するという説明です。酸化する形と還元する形の活量の比が同じなら、温度がその差に効きます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。二価の鉄イオンは酸化されることで還元剤として働く。",
+      "say": "5番の二価の鉄イオンは、自分が電子を渡して三価の鉄イオンになることで、相手を還元できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "一方の電位だけでなく、組み合わせた二つの電位の差が重要です。",
+      "say": "どちらへ電子が動きやすいかを知るには、組み合わせた二つの電位の差を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化還元対を含む溶液に白金電極と水素電極とを入れると，両極間に酸化還元電位が生じる。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "酸化還元電位と標準酸化還元電位の差は，絶対温度に比例する。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "Fe2＋は還元剤として，使用可能である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -257,6 +257,27 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "compare",
+      "title": "酸化還元で起きること",
+      "rows": [
+        [
+          "酸化",
+          "電子を失う"
+        ],
+        [
+          "還元",
+          "電子を受け取る"
+        ],
+        [
+          "電位差が大きい",
+          "電子を動かす力が大きい"
+        ]
+      ]
     }
   ]
 }

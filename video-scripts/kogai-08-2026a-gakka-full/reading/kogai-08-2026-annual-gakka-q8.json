@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、3番。遠心脱水機は、回転体の中に、回転体と一定の速度差を持たせたスクリューを内蔵して、ケーキを機外に排出する、という選択肢です。",
+      "say": "正解は3番。遠心脱水機では、内側のスクリューが固形分を外へ運ぶ、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "遠心脱水機は回転で汚泥の固体分を分けます。回転体と内側のスクリューに速度差をつけることで、分かれたケーキを出口まで運びます。",
+      "say": "3番は、回転する容器と、その中のスクリューの速さを変える仕組みです。遠心脱水機では、速く回して汚泥の固形分を外側に集めます。スクリューは、容器とは少し違う速さで回って、分かれた固形分を出口へ運びます。この固まりが脱水ケーキです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ベルトプレスは重力脱水だけでなく加圧して脱水する。",
+      "say": "1番は、ベルトプレスが重力だけで水を出すという記述です。実際はベルトに挟んで押し、水をしぼり出します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。スクリュープレスの主原理は遠心力ではなく圧搾である。",
+      "say": "2番は、スクリュープレスが遠心力で水を出すという記述です。こちらはスクリューで汚泥を押して圧力を加え、水をしぼります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。圧縮性ケーキでは圧力に比例して速度が上がるとは限らない。",
+      "say": "4番は、力をかけると水が比例して速く抜けるとしています。押すと縮む汚泥ではすき間が狭まり、水が通りにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。水酸化アルミニウムを一般的な添加凝集剤とする説明は誤りである。",
+      "say": "5番は、水酸化アルミニウムを一般的な添加凝集剤に挙げています。脱水では、粒をまとめる高分子凝集剤などを使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "遠心分離に使う回転と、ケーキを排出するスクリューには別の役割があります。",
+      "say": "遠心脱水機の容器は水と固形分を分け、内側のスクリューは分けた固形分を運びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "ベルトプレスは，目の粗いベルト状のろ布の上で重力によって自然脱水して脱水ケーキを得るものである。",
       "error_span": "ベルトプレスは，目の粗いベルト状のろ布の上で重力によって自然脱水して脱水ケーキを得るものである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "スクリュープレスは，スクリューによって汚泥を回転させ，発生する遠心力によって脱水するものである。",
       "error_span": "スクリュープレスは，スクリューによって汚泥を回転させ，発生する遠心力によって脱水するものである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "ろ過脱水において，活性汚泥などのケーキは圧縮性があるので，ろ過圧力を上げればそれに比例してろ過速度も大きくなる。",
       "error_span": "ろ過脱水において，活性汚泥などのケーキは圧縮性があるので，ろ過圧力を上げればそれに比例してろ過速度も大きくなる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -250,6 +250,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "脱水機が水を分ける力",
+      "rows": [
+        [
+          "遠心脱水機",
+          "回転で固形分を外側へ集める"
+        ],
+        [
+          "ベルトプレス",
+          "ベルトに挟んで押す"
+        ],
+        [
+          "スクリュープレス",
+          "スクリューで運びながらしぼる"
+        ]
+      ]
     }
   ]
 }

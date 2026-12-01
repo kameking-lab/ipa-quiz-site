@@ -132,7 +132,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番。曝気槽と膜分離槽を分けた方式と一体式がある、という選択肢です。",
+      "say": "正解は2番。曝気槽と膜分離槽を分ける方式と、同じ槽にする方式がある、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -143,7 +143,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "膜分離活性汚泥法では、沈殿の代わりに膜で水と汚泥を分けます。膜を曝気槽と一体にする方式と、槽を分ける方式があります。",
+      "say": "2番は、空気を送り込んで汚れを分解する槽と、膜で汚泥をこす槽の配置についての説明です。膜を曝気槽に入れる一体式と、別の槽に膜を置く分離式があります。どちらも膜で水を通し、浮いた汚泥をとどめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。膜で行うのは気液分離ではなく固液分離である。",
+      "say": "1番は、膜がガスと水を分けるという記述です。この膜で分ける相手は、液体の水と固体の汚泥です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一般に精密ろ過膜や限外ろ過膜を用いる。",
+      "say": "3番は、逆浸透膜を多く使うという説明です。ここでは主に精密ろ過膜や限外ろ過膜で、細かな汚泥をこし取ります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -175,7 +175,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。通常の活性汚泥法より高い汚泥濃度で運転できる。",
+      "say": "4番は、汚泥の濃度を1500から2000ミリグラム毎リットルにするという記述です。汚泥を膜でとどめる方式は、一般的な沈殿式より高い濃度で運転できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -186,7 +186,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。膜で分離するためバルキングによる流出を避けられる。",
+      "say": "5番は、バルキングで汚泥が流れ出るという説明です。バルキングでは汚泥がふくらんで沈みにくくなります。膜でこし取る場合は、沈まなくても汚泥をとどめられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "膜で汚泥を保持するので、分離を汚泥の沈みやすさだけに頼りません。",
+      "say": "膜分離式では、汚泥を沈めずに、膜で処理水と分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "膜には逆浸透膜が多く用いられる。",
       "error_span": "膜には逆浸透膜が多く用いられる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "一般に，汚泥濃度を1500 ～2000 mg/L に制御して運転する。",
       "error_span": "一般に，汚泥濃度を1500 ～2000 mg/L に制御して運転する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "バルキングによる汚泥流失がある。",
       "error_span": "バルキングによる汚泥流失がある。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -262,6 +262,31 @@
     {
       "claim": "正答ラベルと出題上の記述の判定",
       "source": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR08.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-14"
+      ],
+      "kind": "compare",
+      "title": "膜分離活性汚泥法での汚泥の分離",
+      "rows": [
+        [
+          "一体式",
+          "曝気槽の中に膜を置く"
+        ],
+        [
+          "分離式",
+          "膜を別の槽に置く"
+        ],
+        [
+          "共通する役割",
+          "水を通し、汚泥をとどめる"
+        ]
+      ]
     }
   ]
 }
