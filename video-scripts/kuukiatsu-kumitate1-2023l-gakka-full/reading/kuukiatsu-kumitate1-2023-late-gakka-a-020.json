@@ -1,0 +1,203 @@
+{
+  "question_id": "kuukiatsu-kumitate1-2023-late-gakka-a-020",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B24-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-1%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B24-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%91%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)によれば、下図は圧力計を表す図記号である。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "「計器の図記号」の記述は正しいですか。まるか、ばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q20.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。計器の図記号。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q20.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、によれば、図は圧力計を表す図記号である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.figure_overview03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "円の中に斜めの指針があり、円の上下に各1本、接続線が出ています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.choice04",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q20.choice05",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.ask06",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "「計器の図記号」の記述は正しいですか。まるか、ばつを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q20.reveal07",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.reason08",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "『日本産業規格、ジス、によれば、下図は圧力計を表す図記号である』という記述でした。図は上下二つの接続口を持つ差圧計の記号です。一つの測定点の圧力を示す圧力計とは区別します。二つの入力の圧力差を測ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q20.summary09",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "二つの入力の圧力差を測ります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q20.reason08"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q20.reason08"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(JIS)",
+      "meaning": "、ジス、",
+      "reading": "、ジス、"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "ジス",
+      "reading": "ジス"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kuukiatsu-kumitate1/kuukiatsu-kumitate1-2023-late-020.png"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q20.reason08"
+      ],
+      "kind": "compare",
+      "title": "計器の図記号",
+      "rows": [
+        [
+          "判定の対象",
+          "計器の図記号"
+        ],
+        [
+          "判断の根拠",
+          "図は上下二つの接続口を持つ差圧計の記号です"
+        ]
+      ],
+      "progressive": false,
+      "caption": "計器の図記号"
+    }
+  ]
+}

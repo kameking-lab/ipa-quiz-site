@@ -1,0 +1,243 @@
+{
+  "question_id": "kokuzei-senmonkan-2024-annual-special-b-q7",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007526.pdf#page=4",
+    "answer_url": "https://www.jinji.go.jp/content/000007526.pdf#page=49"
+  },
+  "original": {
+    "prompt": "xを0に近づけるときの極限値、[e^(2x)−(2x＋1)]/x² はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0"
+      },
+      {
+        "label_official": "2",
+        "text": "1"
+      },
+      {
+        "label_official": "3",
+        "text": "2"
+      },
+      {
+        "label_official": "4",
+        "text": "e"
+      },
+      {
+        "label_official": "5",
+        "text": "∞"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "指数関数の極限について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q7.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問7。指数関数の極限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エックスを0に近づけるときの極限値、角括弧、イー、の指数は、括弧、2エックス、括弧終わり、マイナス、括弧、2エックス、プラス、1、括弧終わり、角括弧終わり、割る、エックスの2乗、はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q7.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q7.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。イー。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q7.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。無限大。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q7.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指数関数の極限について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q7.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "極限は、ある値に十分近づいたときの値です。分子と分母が一緒に0に近づくときは、大きさがどの速さで減るかを比べます。条件は、エックス、の次に、0。分母 エックスの2乗。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q7.reason10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『2』という内容でした。指数関数を0の近くで展開します。イーの2エックス乗は、1足す2エックス足す2エックスの2乗に、もっと小さい項を足したものです。1と2エックスを引いてからエックスの2乗で割ります。余分な項は0に近づき、2が残ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q7.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "分子と分母の比。2エックスの2乗、割る、エックスの2乗、の次に、2。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q7.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "e",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "∞",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q7.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q7.reason09",
+        "q7.reason10"
+      ],
+      "kind": "calc",
+      "title": "指数関数の極限",
+      "rows": [
+        [
+          "eの指数を展開",
+          "e^(2x)=1+2x+2x²+…"
+        ],
+        [
+          "分子と分母の比",
+          "2x²/x² → 2"
+        ]
+      ],
+      "progressive": false,
+      "caption": "指数関数の極限",
+      "pinned_numbers": [
+        "x → 0",
+        "分母 x²"
+      ]
+    }
+  ]
+}

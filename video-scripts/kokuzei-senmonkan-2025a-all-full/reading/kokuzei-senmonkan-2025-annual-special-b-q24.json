@@ -1,0 +1,371 @@
+{
+  "question_id": "kokuzei-senmonkan-2025-annual-special-b-q24",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016239.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000016239.pdf#page=55"
+  },
+  "original": {
+    "prompt": "次の条件を満たすアプリケーションプログラムについて、初年度の修正費用の期待値はいくらか。",
+    "conditions": [
+      "・プログラムの規模：3,000キロステップ",
+      "・潜在不良の割合：0.04件/キロステップ",
+      "・潜在不良の年間発見率：30％/年",
+      "・発見された不良の分類：影響度大が20％、影響度小が80％",
+      "・不良1件当たりの修正費用：影響度大が300万円、影響度小が100万円",
+      "・修正対象：影響度大の不良のみ"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "720万円"
+      },
+      {
+        "label_official": "2",
+        "text": "1,440万円"
+      },
+      {
+        "label_official": "3",
+        "text": "2,160万円"
+      },
+      {
+        "label_official": "4",
+        "text": "2,880万円"
+      },
+      {
+        "label_official": "5",
+        "text": "3,600万円"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "修正費用の期待値について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q24.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。修正費用の期待値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件を満たすアプリケーションプログラムについて、初年度の修正費用の期待値はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "かける、プログラムの規模、3000キロステップ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "かける、潜在不良の割合、0.04件、割る、キロステップ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "かける、潜在不良の年間発見率、30、パーセント、割る、年。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "かける、発見された不良の分類、影響度大が20、パーセント、影響度小が80、パーセント。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.condition06",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "かける、不良1件当たりの修正費用、影響度大が300万円、影響度小が100万円。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.condition07",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "かける、修正対象、影響度大の不良のみ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.choice08",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。720万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.choice09",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1440万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.choice10",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2160万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.choice11",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2880万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.choice12",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。3600万円。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.ask13",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "修正費用の期待値について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reveal14",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。2160万円。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.reason15",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "期待値は、確率を考えた平均の件数や費用です。見つかる不良の中から、修理費の大きいものの割合を掛けます。条件は、3000件、不良 4、パーセント。初年度に発見 30、パーセント。影響度大 20、パーセント、修正費 300万円、割る、件。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q24.reason16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『2160万円』という内容でした。潜在不良は3、000、かける、0.04、イコール、120件で、初年度に見つかる影響度大は120、かける、0.30、かける、0.20、イコール、7.2件です。これに300万円を掛けると2、160万円となる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q24.reason17",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『720万円』という内容でした。7.2は修正する不良件数の期待値です。対象はいずれも影響度大なので、1件当たりの費用は100万円ではなく300万円である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q24.reason18",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『1440万円』という内容でした。3、000、かける、0.04、イコール、120件の潜在不良のうち、初年度に発見する影響度大は平均7.2件です。7.2件を300万円で修正するため、期待額は1、440万円を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q24.reason19",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『2880万円』という内容でした。影響度小の不良に相当する期待件数は36、かける、0.80、イコール、28.8件で、100万円を掛けると2、880万円になります。しかし、影響度小は修正対象に含まれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q24.reason20",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『3600万円』という内容でした。3、600万円は発見する全36件に100万円を掛けた値です。発見した不良のうち、修正対象となる影響度大だけを抽出する必要がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q24.summary21",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "費用。7.2、かける、300、イコール、2160万円。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "720万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason17"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1,440万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason18"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "2,160万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2,880万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason19"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "3,600万円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q24.reason20"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q24.reason15",
+        "q24.reason16"
+      ],
+      "kind": "calc",
+      "title": "修正費用の期待値",
+      "rows": [
+        [
+          "潜在不良",
+          "3000 × 0.04 = 120件"
+        ],
+        [
+          "初年度の影響度大",
+          "120 × 0.30 × 0.20 = 7.2件"
+        ],
+        [
+          "費用",
+          "7.2 × 300 = 2160万円"
+        ]
+      ],
+      "progressive": true,
+      "caption": "修正費用の期待値",
+      "pinned_numbers": [
+        "3000件、不良 4%",
+        "初年度に発見 30%",
+        "影響度大 20%、修正費 300万円/件"
+      ]
+    }
+  ]
+}

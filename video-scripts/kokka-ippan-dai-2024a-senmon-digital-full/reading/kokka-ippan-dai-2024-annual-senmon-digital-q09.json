@@ -1,0 +1,322 @@
+{
+  "question_id": "kokka-ippan-dai-2024-annual-senmon-digital-q09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007500.pdf#page=6",
+    "answer_url": "https://www.jinji.go.jp/content/000007500.pdf#page=38"
+  },
+  "original": {
+    "prompt": "図Ⅰは、図Ⅱで表される2次元配列Aの状態を、図Ⅲで表される2次元配列Bの状態に変更するフローチャートである。図Ⅰの㋐に当てはまるものとして最も妥当なのはどれか。ただし、A、Bにおけるi行j列の要素をそれぞれA[i][j]、B[i][j]（0≦i≦6、0≦j≦6）とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "B[6−i][6−j]←A[i][j]"
+      },
+      {
+        "label_official": "2",
+        "text": "B[6−j][i]←A[i][j]"
+      },
+      {
+        "label_official": "3",
+        "text": "B[7−j][i]←A[i][j]"
+      },
+      {
+        "label_official": "4",
+        "text": "B[j][6−i]←A[i][j]"
+      },
+      {
+        "label_official": "5",
+        "text": "B[j][7−i]←A[i][j]"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "配列を移す処理の空欄アを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。2次元配列の変換。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図、1、は、図、2、で表される2次元配列エーの状態を、図、3、で表される2次元配列ビーの状態に変更するフローチャートである。図、1、の、空欄ア、に当てはまるものとして最も妥当なのはどれか。ただし、エー、ビーにおけるアイ行ジェイ列の要素をそれぞれエー、角括弧、アイ、角括弧終わり、角括弧、ジェイ、角括弧終わり、ビー、角括弧、アイ、角括弧終わり、角括弧、ジェイ、角括弧終わり、括弧、アイは0以上、6以下、ジェイは0以上、6以下、括弧終わり、とする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "notation"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.figure_overview03",
+      "role": "figure_overview",
+      "source_ref": "figure",
+      "say": "図1ではアイとジェイを0で始めます。アイが7未満の場合、ジェイが7未満の間、空欄アを実行してジェイを1増やします。終わったらアイを1増やし、ジェイを0に戻します。図2のエーでは上の行の列1から5に印があります。図3のビーでは同じ並びが右端の列の行1から5にあります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.choice04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーのアイ行ジェイ列の値を、ビーの6引くアイ行、6引くジェイ列に入れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.choice05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーのアイ行ジェイ列の値を、ビーの6引くジェイ行、アイ列に入れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.choice06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーのアイ行ジェイ列の値を、ビーの7引くジェイ行、アイ列に入れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.choice07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーのアイ行ジェイ列の値を、ビーのジェイ行、6引くアイ列に入れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.choice08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーのアイ行ジェイ列の値を、ビーのジェイ行、7引くアイ列に入れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "notation"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q9.ask09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "配列を移す処理の空欄アを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reveal10",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーのアイ行ジェイ列の値を、ビーのジェイ行、6引くアイ列に入れる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.reason11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "行は上下の位置、列は左右の位置です。正方形の配列を回すと、行と列の役割が入れ替わり、片方の順が反転します。この問題の条件は、行・列とも 0、から、6。配列は 7、かける、7。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q9.reason12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『エーのアイ行ジェイ列の値を、ビーのジェイ行、6引くアイ列に入れる』という内容でした。図ではエーの上辺がビーの右辺へ移る時計回り90、度、の回転が行われる。元の列ジェイが新しい行になり、元の行アイは右端から数えた列になるので、ビー、角括弧、ジェイ、角括弧終わり、角括弧、6、マイナス、アイ、角括弧終わり、に代入する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q9.reason13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エーのアイ行ジェイ列の値を、ビーの6引くアイ行、6引くジェイ列に入れる』という内容でした。これは上下と左右の両方を反転するので180、度、回転です。エーの上辺に並ぶ星印が、ビーの右辺に沿って並ぶ状態を表せない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q9.reason14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『エーのアイ行ジェイ列の値を、ビーの6引くジェイ行、アイ列に入れる』という内容でした。この添字は反時計回りの90、度、回転に当たる。その場合、エーの上辺はビーの左辺に移るが、図、3、では右辺に移っている。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.reason15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『エーのアイ行ジェイ列の値を、ビーの7引くジェイ行、アイ列に入れる』という内容でした。ジェイ、イコール、0で行番号が7になるが、有効な添字は0から6までです。添字の範囲だけでもこの代入が使えないことが分かる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q9.reason16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『エーのアイ行ジェイ列の値を、ビーのジェイ行、7引くアイ列に入れる』という内容でした。元の行を反転した列添字は6、マイナス、アイとなります。7、マイナス、アイを用いるとアイ、イコール、0のとき列番号7を指定してしまう。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q9.summary17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正方形の配列を回すと、行と列の役割が入れ替わり、片方の順が反転します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "B[6−i][6−j]←A[i][j]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "B[6−j][i]←A[i][j]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "B[7−j][i]←A[i][j]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "B[j][6−i]←A[i][j]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "B[j][7−i]←A[i][j]",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q9.reason16"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-ippan-dai/2024/senmon-digital/q09.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q9.reason11",
+        "q9.reason12"
+      ],
+      "kind": "calc",
+      "title": "2次元配列の変換",
+      "rows": [
+        [
+          "判断の軸",
+          "行は上下の位置、列は左右の位置"
+        ],
+        [
+          "結果",
+          "B[j][6−i]←A[i][j]"
+        ]
+      ],
+      "progressive": false,
+      "caption": "2次元配列の変換",
+      "pinned_numbers": [
+        "行・列とも 0～6",
+        "配列は 7 × 7"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,258 @@
+{
+  "question_id": "kokka-ippan-kou-2023-annual-tekisei-q084",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010523.pdf#page=7",
+    "answer_url": "https://www.jinji.go.jp/content/000010523.pdf#page=10"
+  },
+  "original": {
+    "prompt": "勤務表の見本と抜粋の太枠内に相当する4欄を、同じ行・列どうしで比べ、異なる欄の数を選べ。",
+    "conditions": [
+      "【見本の表】\n｜10日｜11日｜12日｜13日｜14日\nAさん｜出張｜出張｜日勤｜夜勤｜非番\nBさん｜研修｜遅番｜休暇｜遅番｜日勤\nCさん｜日勤｜日勤｜夜勤｜非番｜休暇\nDさん｜研修｜出張｜日勤｜早番｜休暇\nEさん｜早番｜夜勤｜非番｜日勤｜早番\n\n【抜粋】\n｜10日｜11日\nDさん｜夜勤｜非番\nEさん｜日勤｜早番"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "0"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "見本と抜粋で異なる欄の数を1つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q84.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問84。勤務表の照合。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q84.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "勤務表の見本と抜粋から取り出した4欄を、同じ行・列どうしで比べ、異なる欄の数を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q84.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "見本の表。列の見出し。10日、11日、12日、13日、14日。エーさん。出張、出張、日勤、夜勤、非番。ビーさん。研修、遅番、休暇、遅番、日勤。シーさん。日勤、日勤、夜勤、非番、休暇。ディーさん。研修、出張、日勤、早番、休暇。イーさん。早番、夜勤、非番、日勤、早番。抜粋。列の見出し。10日、11日。ディーさん。夜勤、非番。イーさん。日勤、早番。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q84.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q84.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q84.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q84.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q84.choice07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q84.ask08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "見本と抜粋で異なる欄の数を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q84.reveal09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。4欄。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q84.reason10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『4欄』という内容でした。同じ行の見出しと同じ列の見出しを持つ欄を比べます。ディーさんの10日は見本が研修、抜粋が夜勤です。ディーさんの11日は見本が出張、抜粋が非番です。イーさんの10日は見本が早番、抜粋が日勤です。イーさんの11日は見本が夜勤、抜粋が早番です。異なる欄は4つです。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q84.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "見本と抜粋は、行と列の名前が一致する欄どうしを対応させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q84.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q84.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q84.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q84.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q84.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q84.reason10"
+      ],
+      "kind": "compare",
+      "title": "勤務表の照合",
+      "rows": [
+        [
+          "Dさん・10日",
+          "研修 → 夜勤"
+        ],
+        [
+          "Dさん・11日",
+          "出張 → 非番"
+        ],
+        [
+          "Eさん・10日",
+          "早番 → 日勤"
+        ],
+        [
+          "Eさん・11日",
+          "夜勤 → 早番"
+        ]
+      ],
+      "progressive": true,
+      "caption": "勤務表の照合"
+    }
+  ]
+}

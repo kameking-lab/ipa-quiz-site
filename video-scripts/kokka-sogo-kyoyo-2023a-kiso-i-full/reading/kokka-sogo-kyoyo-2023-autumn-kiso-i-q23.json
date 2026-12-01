@@ -1,0 +1,324 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2023-autumn-kiso-i-q23",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010518.pdf#page=33",
+    "answer_url": "https://www.jinji.go.jp/content/000010518.pdf#page=35"
+  },
+  "original": {
+    "prompt": "図は、ある国のA～F地域を含む23地域における、2015年に対する2020年の人口増加率と世帯数増加率の関係を示したものである。また、A～F地域の（　）内は、2020年の人口（万人）である。これから確実にいえることとして最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A地域とB地域の2015年の人口を比べると、A地域の方が多い。"
+      },
+      {
+        "label_official": "2",
+        "text": "A～F地域の中で、2015年の人口が2番目に多いのは、C地域である。"
+      },
+      {
+        "label_official": "3",
+        "text": "23地域の中で、2020年において、2015年と比べて、人口、世帯数共に増加し、かつ、世帯数の増加率が人口の増加率の半分に満たない地域は、三つである。"
+      },
+      {
+        "label_official": "4",
+        "text": "23地域の中で、2020年において、2015年と比べて、人口、世帯数共に減少し、かつ、世帯数の増加率の絶対値が人口の増加率の絶対値よりも大きい地域は、四つである。"
+      },
+      {
+        "label_official": "5",
+        "text": "2020年では、2015年と比べて、D地域は1世帯当たりの人数が減少しているが、E地域は1世帯当たりの人数が増加している。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "人口と世帯数について確実にいえる、最も妥当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。人口と世帯数の増加率。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q23.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、ある国のエーからエフまで地域を含む23地域における、2015年に対する2020年の人口増加率と世帯数増加率の関係を示したものである。また、エーからエフまで地域の空欄内は、2020年の人口、万人、である。これから確実にいえることとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.figure_overview03",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は人口増加率、縦軸は世帯数増加率で、単位はパーセントです。ディーは横9、縦10パーセント付近、イーは横14、縦6パーセント付近です。点に添えた数字は2020年の人口です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.choice04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エー地域とビー地域の2015年の人口を比べると、エー地域の方が多い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.choice05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーからエフまで地域の中で、2015年の人口が2番目に多いのは、シー地域である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.choice06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。23地域の中で、2020年において、2015年と比べて、人口、世帯数共に増加し、かつ、世帯数の増加率が人口の増加率の半分に満たない地域は、三つである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.choice07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。23地域の中で、2020年において、2015年と比べて、人口、世帯数共に減少し、かつ、世帯数の増加率の絶対値が人口の増加率の絶対値よりも大きい地域は、四つである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.choice08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2020年では、2015年と比べて、ディー地域は1世帯当たりの人数が減少しているが、イー地域は1世帯当たりの人数が増加している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.ask09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "人口と世帯数について確実にいえる、最も妥当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.reveal10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。2020年では、2015年と比べて、ディー地域は1世帯当たりの人数が減少しているが、イー地域は1世帯当たりの人数が増加している。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.reason11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "平均の世帯人数は、人口を世帯数で割った値です。人口と世帯数の増加率を比べます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q23.reason12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『2020年では、2015年と比べて、ディー地域は1世帯当たりの人数が減少しているが、イー地域は1世帯当たりの人数が増加している』という内容でした。一世帯当たり人数の変化の倍率は、人口の倍率を世帯数の倍率で割って得られる。ディーでは人口の増加率が世帯数より小さく、イーでは人口の増加率が世帯数より大きいので、それぞれ減少、増加する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q23.reason13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エー地域とビー地域の2015年の人口を比べると、エー地域の方が多い』という内容でした。2015年人口は、2020年人口を増加率に応じた倍率で割って求める。エーは23割る1.03で約22.3万人、ビーは27割る1.05で約25.7万人なのでビーの方が多い。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.reason14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『エーからエフまで地域の中で、2015年の人口が2番目に多いのは、シー地域である』という内容でした。2020年の人口を増加分だけ割り戻しても、エフ、ディー、シーの順になる。ディーは52割る1.09で約47.7万人、シーは40割る1.06で約37.7万人である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.reason15",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『23地域の中で、2020年において、2015年と比べて、人口、世帯数共に増加し、かつ、世帯数の増加率が人口の増加率の半分に満たない地域は、三つである』という内容でした。グラフの第1象限で、世帯数増加率が人口増加率の半分を示す線より下にある点を数える。該当するのはイーを含む2地域である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.reason16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『23地域の中で、2020年において、2015年と比べて、人口、世帯数共に減少し、かつ、世帯数の増加率の絶対値が人口の増加率の絶対値よりも大きい地域は、四つである』という内容でした。図の左下で、世帯数の減少率の絶対値が人口の減少率より大きい点は、世帯数が約4パーセントと7パーセント減った2地域である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q23.summary17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ディーでは人口の増加率が世帯数より小さく、イーでは人口の増加率が世帯数より大きいので、それぞれ減少、増加する。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A地域とB地域の2015年の人口を比べると、A地域の方が多い。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason13"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A～F地域の中で、2015年の人口が2番目に多いのは、C地域である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason14"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "23地域の中で、2020年において、2015年と比べて、人口、世帯数共に増加し、かつ、世帯数の増加率が人口の増加率の半分に満たない地域は、三つである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason15"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "23地域の中で、2020年において、2015年と比べて、人口、世帯数共に減少し、かつ、世帯数の増加率の絶対値が人口の増加率の絶対値よりも大きい地域は、四つである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "2020年では、2015年と比べて、D地域は1世帯当たりの人数が減少しているが、E地域は1世帯当たりの人数が増加している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason12"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2023/autumn/kiso-i/q23-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q23.reason11",
+        "q23.reason12"
+      ],
+      "kind": "compare",
+      "title": "人口と世帯数の増加率",
+      "rows": [
+        [
+          "判断の手がかり",
+          "平均の世帯人数は、人口を世帯数で割った値です。人口と世帯数の増加率を比べます。"
+        ],
+        [
+          "結論",
+          "ディーでは人口の増加率が世帯数より小さく、イーでは人口の増加率が世帯数より大きいので、それぞれ減少、増加する"
+        ]
+      ],
+      "progressive": false,
+      "caption": "人口と世帯数の増加率"
+    }
+  ]
+}

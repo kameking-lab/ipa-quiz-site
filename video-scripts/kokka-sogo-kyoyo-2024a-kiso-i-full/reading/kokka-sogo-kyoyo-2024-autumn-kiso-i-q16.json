@@ -1,0 +1,433 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2024-autumn-kiso-i-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/900035940.pdf#page=27",
+    "answer_url": "https://www.jinji.go.jp/content/900035940.pdf#page=39"
+  },
+  "original": {
+    "prompt": "A～Gの七つの金庫がある。全ての金庫には一つの錠が付いており、それぞれ対応するa～gの七つの鍵を使ってのみ施錠と解錠ができる（すなわち、鍵aは金庫Aのみ、鍵bは金庫Bのみ、…、鍵gは金庫Gのみ施錠と解錠ができる。）。最初、全ての金庫が施錠されておらず、かつ、全ての鍵が手元にある状態から始めて、次の手順に従い金庫を施錠する。",
+    "conditions": [
+      "【手順】",
+      "手順1　手元にある鍵を一つ選び、その鍵を使って対応する金庫を施錠する。",
+      "手順2　手順1で施錠に使った鍵について、まだ施錠されていない金庫がある場合はそのうちいずれかの金庫の中にその鍵を置き、手順1に戻る。全ての金庫が施錠されている場合はその鍵を手元に戻し、手順を終了する。",
+      "例えば、金庫A～Cについて、上の手順を実行したときの一例は、図のようになる。",
+      "いま、金庫A～Gについて手順を実行したところ、鍵aのみが手元にある状態で手順が終了した。手順終了後の状態について次のことが分かっているとき、金庫Dと金庫Gの中に置かれている鍵の状況を示している組合せとして最も妥当なのはどれか。",
+      "○ 金庫Aの中には、鍵b、fのみが置かれている。",
+      "○ 金庫Bは3番目に施錠され、その中には鍵eのみが置かれている。",
+      "○ 金庫Cは5番目に施錠された。",
+      "○ 手順終了後の鍵aのみが手元にある状態から始めて、金庫Dを解錠するのに必要な金庫のみを一つずつ解錠していく場合、金庫Dを解錠するまでに使う鍵の最少の数は、鍵aを含めて五つである。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Dは鍵なし／Gは鍵cのみ"
+      },
+      {
+        "label_official": "2",
+        "text": "Dは鍵なし／Gは鍵dのみ"
+      },
+      {
+        "label_official": "3",
+        "text": "Dは鍵なし／Gは鍵c、dのみ"
+      },
+      {
+        "label_official": "4",
+        "text": "Dは鍵gのみ／Gは鍵なし"
+      },
+      {
+        "label_official": "5",
+        "text": "Dは鍵gのみ／Gは鍵cのみ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "金庫と鍵の連鎖について、条件に合うものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "q16.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。金庫と鍵の連鎖。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q16.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーからジーまでの七つの金庫がある。全ての金庫には一つの錠が付いており、それぞれ対応するa～gの七つの鍵を使ってのみ施錠と解錠ができる、すなわち、鍵aは金庫エーのみ、鍵bは金庫ビーのみ、、鍵gは金庫ジーのみ施錠と解錠ができる。、。最初、全ての金庫が施錠されておらず、かつ、全ての鍵が手元にある状態から始めて、次の手順に従い金庫を施錠する。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "手順。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "手順1 手元にある鍵を一つ選び、その鍵を使って対応する金庫を施錠する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "手順2 手順1で施錠に使った鍵について、まだ施錠されていない金庫がある場合はそのうちいずれかの金庫の中にその鍵を置き、手順1に戻る。全ての金庫が施錠されている場合はその鍵を手元に戻し、手順を終了する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "例えば、金庫エーからシーまでについて、上の手順を実行したときの一例は、図のようになる。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "いま、金庫エーからジーまでについて手順を実行したところ、鍵aのみが手元にある状態で手順が終了した。手順終了後の状態について次のことが分かっているとき、金庫ディーと金庫ジーの中に置かれている鍵の状況を示している組合せとして最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "条件。金庫エーの中には、鍵b、fのみが置かれている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "条件。金庫ビーは3番目に施錠され、その中には鍵eのみが置かれている。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition10",
+      "role": "condition",
+      "source_ref": "conditions[7]",
+      "say": "条件。金庫シーは5番目に施錠された。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.condition11",
+      "role": "condition",
+      "source_ref": "conditions[8]",
+      "say": "条件。手順終了後の鍵aのみが手元にある状態から始めて、金庫ディーを解錠するのに必要な金庫のみを一つずつ解錠していく場合、金庫ディーを解錠するまでに使う鍵の最少の数は、鍵aを含めて五つである。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.figure_overview12",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "例は金庫エー、ビー、シーの3つです。最初はすべて開いています。エーを閉じてその鍵をビーに、シーを閉じてその鍵もビーに入れます。最後にビーを閉じ、その鍵を手元に残します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.choice13",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ディーは鍵なし。ジーは鍵cのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.choice14",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ディーは鍵なし。ジーは鍵dのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.choice15",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーは鍵なし。ジーは鍵c、dのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.choice16",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ディーは鍵gのみ。ジーは鍵なし。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.choice17",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ディーは鍵gのみ。ジーは鍵cのみ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.ask18",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "金庫と鍵の連鎖について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q16.reveal19",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。ディーは鍵なし。ジーは鍵dのみ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.reason20",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『ディーは鍵なし。ジーは鍵dのみ』という内容でした。ディーを開けるため5本の鍵が必要という条件から、解錠の連鎖はエー、次に、エフ、次に、シー、次に、ジー、次に、ディーとなる。ジーには鍵d、シーには鍵gが入り、ディーには鍵が置かれない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q16.reason21",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『ディーは鍵なし。ジーは鍵cのみ』という内容でした。シーは5番目に施錠するため、あとから施錠するエフに鍵cが入る。エフを開ける鍵fはエーにあり、ディーへ続く連鎖の途中にあるジーには鍵dだけが入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q16.reason22",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『ディーは鍵なし。ジーは鍵c、dのみ』という内容でした。シーの鍵cをジーに置くと、ディーへ5段階でたどり着く順は成立しない。実際には鍵cはエフにあり、ジーにはdだけが入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q16.reason23",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『ディーは鍵gのみ。ジーは鍵なし』という内容でした。ジーを開けるgがディーにあると、正しいエー、次に、エフ、次に、シー、次に、ジー、次に、ディーの連鎖が成立しない。ディーを開ける鍵dはジーに入る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q16.reason24",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『ディーは鍵gのみ。ジーは鍵cのみ』という内容でした。ディーを開けるより先にジーを開ける必要があるので、鍵gはディーにない。鍵cはエフに、鍵dはジーに置かれる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q16.summary25",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ジーには鍵d、シーには鍵gが入り、ディーには鍵が置かれない。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Dは鍵なし／Gは鍵cのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason21"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "Dは鍵なし／Gは鍵dのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason20"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Dは鍵なし／Gは鍵c、dのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason22"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Dは鍵gのみ／Gは鍵なし",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason23"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Dは鍵gのみ／Gは鍵cのみ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q16.reason24"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2024/autumn/kiso-i/q16-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q16.reason20"
+      ],
+      "kind": "compare",
+      "title": "金庫と鍵の連鎖",
+      "rows": [
+        [
+          "話題",
+          "金庫と鍵の連鎖"
+        ],
+        [
+          "判断の根拠",
+          "ジーには鍵d、シーには鍵gが入り、ディーには鍵が置かれない"
+        ]
+      ],
+      "progressive": false,
+      "caption": "金庫と鍵の連鎖"
+    }
+  ]
+}

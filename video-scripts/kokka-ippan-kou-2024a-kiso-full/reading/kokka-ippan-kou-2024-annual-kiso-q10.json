@@ -1,0 +1,286 @@
+{
+  "question_id": "kokka-ippan-kou-2024-annual-kiso-q10",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000002378.pdf#page=12",
+    "answer_url": "https://www.jinji.go.jp/content/000002378.pdf#page=33"
+  },
+  "original": {
+    "prompt": "水平面上をある方向に向かって歩行中のロボットに、進行方向に対して左75度の方向に曲がる指示をし、しばらく歩行させた後、次に、その進行方向に対して右120度の方向に曲がる指示をしたところ、ロボットは南西に向かって歩行を始めた。このロボットは、最初どの方向に向かって歩行していたか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "東"
+      },
+      {
+        "label_official": "2",
+        "text": "西"
+      },
+      {
+        "label_official": "3",
+        "text": "南"
+      },
+      {
+        "label_official": "4",
+        "text": "北東"
+      },
+      {
+        "label_official": "5",
+        "text": "北西"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "方位について、条件に合うものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。方位。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水平面上をある方向に向かって歩行中のロボットに、進行方向に対して左75度の方向に曲がる指示をし、しばらく歩行させた後、次に、その進行方向に対して右120度の方向に曲がる指示をしたところ、ロボットは南西に向かって歩行を始めた。このロボットは、最初どの方向に向かって歩行していたか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。東。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。西。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。南。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。北東。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。北西。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "方位について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。南。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.reason09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『南』という内容でした。左75度と右120度を合わせると、最初の方位から右45度曲がる。南から時計回りに45度の方位が南西である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.reason10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『東』という内容でした。二つの曲がり方を合計すると右45度になる。東から右45度の方位は南東である。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.reason11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『西』という内容でした。右120度から左75度を差し引くと右45度である。西から右45度では北西に向かう。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.reason12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『北東』という内容でした。最初の方位から時計回りに45度変わる。北東からなら東に向かう。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q10.reason13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『北西』という内容でした。最初の方位から右45度に変わる。北西からなら北に向かう。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q10.summary14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "南から時計回りに45度の方位が南西である。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "東",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "西",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "南",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "北東",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "北西",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason13"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q10.reason09"
+      ],
+      "kind": "compare",
+      "title": "方位",
+      "rows": [
+        [
+          "着目点",
+          "方位"
+        ],
+        [
+          "判断の根拠",
+          "南から時計回りに45度の方位が南西である"
+        ]
+      ],
+      "progressive": false,
+      "caption": "方位"
+    }
+  ]
+}

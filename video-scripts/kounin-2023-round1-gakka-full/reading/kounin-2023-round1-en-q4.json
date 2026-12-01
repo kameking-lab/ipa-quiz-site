@@ -1,0 +1,313 @@
+{
+  "question_id": "kounin-2023-round1-en-q4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mext.go.jp/content/20240523-mxt_syogai02-mext_000031286_14eigo.pdf#page=3",
+    "answer_url": "https://www.mext.go.jp/content/20230804-mxt_syogai02-mext_000031286_14eigo.pdf"
+  },
+  "original": {
+    "prompt": "対話文の空欄［4］に入る最も適当なものを選びなさい。",
+    "conditions": [
+      "(In a movie theater)",
+      "A:Excuse me.  ［4］",
+      "B:Oh, really? I thought this was 16D.",
+      "A:This is 15D. 16D is behind this seat.",
+      "B:I'm sorry. I'll move right away."
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "I'm afraid this is my seat."
+      },
+      {
+        "label_official": "2",
+        "text": "I hope you'll enjoy the show."
+      },
+      {
+        "label_official": "3",
+        "text": "I think the movie will start soon."
+      },
+      {
+        "label_official": "4",
+        "text": "I'm sad popcorn is sold out."
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "対話文の空欄4に入る最も適当なものを、1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。映画館の座席。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "対話文の空欄4に入る最も適当なものを選びなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "In a movie theater。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.condition03",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "Aさん。Excuse me.  空欄4。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.condition04",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "Bさん。Oh, really? I thought this was 16D.",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.condition05",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "Aさん。This is 15D. 16D is behind this seat.",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.condition06",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "Bさん。I'm sorry. I'll move right away.",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.choice07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。I'm afraid this is my seat.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.choice08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。I hope you'll enjoy the show.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.choice09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。I think the movie will start soon.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.choice10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。I'm sad popcorn is sold out.",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.ask11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対話文の空欄4に入る最も適当なものを、1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reveal12",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。I'm afraid this is my seat.",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.reason13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "相手が座席番号を勘違いしたと答え、正しい席に移ろうとします。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.reason14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『ここは自分の席だと伝える』という内容でした。「ここは私の席です」と指摘すると、相手が席番号を勘違いしたことを説明し、移動する流れになります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.reason15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『上映を楽しんでほしいと伝える』という内容でした。映画を楽しむよう声をかけるだけでは、相手が席番号を答える理由がありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.reason16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『映画がまもなく始まると伝える』という内容でした。上映開始時刻の話題なので、座席の番号が違うことを伝えられません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.reason17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『ポップコーンの売り切れを残念がる』という内容でした。ポップコーンの売り切れは、座席が15Dか16Dかという会話につながりません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.summary18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "I'm afraid は、相手に言いにくいことを丁寧に伝えるときにも使えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "I'm afraid this is my seat.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "I hope you'll enjoy the show.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "I think the movie will start soon.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason16"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "I'm sad popcorn is sold out.",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q4.reason17"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.reason13",
+        "q4.reason14"
+      ],
+      "kind": "compare",
+      "title": "映画館の座席",
+      "rows": [
+        [
+          "場面",
+          "映画館の座席"
+        ],
+        [
+          "会話のつながり",
+          "相手が座席番号を勘違いしたと答え、正しい席に移ろうとします。"
+        ]
+      ],
+      "progressive": false,
+      "caption": "映画館の座席"
+    }
+  ]
+}

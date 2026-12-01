@@ -1,0 +1,258 @@
+{
+  "question_id": "kokka-ippan-kou-2023-annual-tekisei-q120",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010523.pdf#page=9",
+    "answer_url": "https://www.jinji.go.jp/content/000010523.pdf#page=10"
+  },
+  "original": {
+    "prompt": "掃除当番表の見本と抜粋の太枠内に相当する4欄を、同じ行・列どうしで比べ、異なる欄の数を選べ。",
+    "conditions": [
+      "【見本の表】\n｜A班｜B班｜C班｜D班｜E班\n4月｜教室｜校庭｜階段｜中庭｜屋上\n5月｜廊下｜教室｜食堂｜玄関｜校庭\n6月｜階段｜玄関｜屋上｜廊下｜中庭\n7月｜食堂｜廊下｜階段｜屋上｜教室\n8月｜玄関｜中庭｜校庭｜教室｜食堂\n\n【抜粋】\n｜D班｜E班\n5月｜玄関｜校庭\n6月｜廊下｜中庭"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "0"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "見本と抜粋で異なる欄の数を1つ選んでください。",
+    "direction": "correct",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "q120.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問120。掃除当番表の照合。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q120.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "掃除当番表の見本と抜粋から取り出した4欄を、同じ行・列どうしで比べ、異なる欄の数を選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q120.condition02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "見本の表。列の見出し。エー班、ビー班、シー班、ディー班、イー班。4月。教室、校庭、階段、中庭、屋上。5月。廊下、教室、食堂、玄関、校庭。6月。階段、玄関、屋上、廊下、中庭。7月。食堂、廊下、階段、屋上、教室。8月。玄関、中庭、校庭、教室、食堂。抜粋。列の見出し。ディー班、イー班。5月。玄関、校庭。6月。廊下、中庭。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q120.choice03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q120.choice04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q120.choice05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。3欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q120.choice06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。4欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q120.choice07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。0欄。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q120.ask08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "見本と抜粋で異なる欄の数を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q120.reveal09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。0欄。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q120.reason10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『0欄』という内容でした。同じ行の見出しと同じ列の見出しを持つ欄を比べます。5月のディー班は両方とも玄関です。5月のイー班は両方とも校庭です。6月のディー班は両方とも廊下です。6月のイー班は両方とも中庭です。異なる欄はありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q120.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "見本と抜粋は、行と列の名前が一致する欄どうしを対応させます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q120.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q120.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q120.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q120.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q120.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q120.reason10"
+      ],
+      "kind": "compare",
+      "title": "掃除当番表の照合",
+      "rows": [
+        [
+          "5月・D班",
+          "玄関で一致"
+        ],
+        [
+          "5月・E班",
+          "校庭で一致"
+        ],
+        [
+          "6月・D班",
+          "廊下で一致"
+        ],
+        [
+          "6月・E班",
+          "中庭で一致"
+        ]
+      ],
+      "progressive": true,
+      "caption": "掃除当番表の照合"
+    }
+  ]
+}

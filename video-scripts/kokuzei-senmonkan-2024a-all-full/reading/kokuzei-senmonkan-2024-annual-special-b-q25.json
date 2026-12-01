@@ -1,0 +1,249 @@
+{
+  "question_id": "kokuzei-senmonkan-2024-annual-special-b-q25",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007526.pdf#page=15",
+    "answer_url": "https://www.jinji.go.jp/content/000007526.pdf#page=49"
+  },
+  "original": {
+    "prompt": "ある企業では、AからZまでの大文字アルファベット 26 文字を用いて顧客コードを割り当てている。現在の顧客数は 14,000人であり、毎年 1 割ずつ顧客が増加するものとする。 3年後まで全ての顧客に独自のコードを割り当てるために必要な顧客コードの最小桁数 （顧客一人当たりに必要な文字数の最小値） はいくらか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2"
+      },
+      {
+        "label_official": "2",
+        "text": "3"
+      },
+      {
+        "label_official": "3",
+        "text": "4"
+      },
+      {
+        "label_official": "4",
+        "text": "5"
+      },
+      {
+        "label_official": "5",
+        "text": "6"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "顧客コードの桁数について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。顧客コードの桁数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある企業では、エーからゼットまでの大文字アルファベット 26 文字を用いて顧客コードを割り当てている。現在の顧客数は 14000人であり、毎年 1 割ずつ顧客が増加するものとする。 3年後まで全ての顧客に独自のコードを割り当てるために必要な顧客コードの最小桁数、括弧、顧客一人当たりに必要な文字数の最小値、括弧終わり、はいくらか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q25.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。3。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q25.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。4。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。5。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q25.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。6。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q25.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "顧客コードの桁数について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。4。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "文字を1桁増やすと、元のどのコードにも26通りの続きが付けられます。必要な顧客数を超える最初の桁数を調べます。条件は、文字は26種類。現在14000人。年10、パーセント、増。3年後。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q25.reason10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『4』という内容でした。3年後は14000に1.1を3回掛けて18634人です。3桁は26の3乗で17576通りなので不足します。4桁なら456976通りなので足ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q25.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "4桁。26の4乗、イコール、456976。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q25.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q25.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q25.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q25.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "6",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q25.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.reason09",
+        "q25.reason10"
+      ],
+      "kind": "calc",
+      "title": "顧客コードの桁数",
+      "rows": [
+        [
+          "顧客数",
+          "14000×1.1³=18634"
+        ],
+        [
+          "3桁",
+          "26³=17576"
+        ],
+        [
+          "4桁",
+          "26⁴=456976"
+        ]
+      ],
+      "progressive": true,
+      "caption": "顧客コードの桁数",
+      "pinned_numbers": [
+        "文字は26種類",
+        "現在14000人",
+        "年10%増",
+        "3年後"
+      ]
+    }
+  ]
+}

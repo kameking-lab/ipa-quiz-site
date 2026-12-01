@@ -1,0 +1,364 @@
+{
+  "question_id": "kouku-kanseikan-2024-annual-tekisei-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007533.pdf#page=10",
+    "answer_url": "https://www.jinji.go.jp/content/000007533.pdf#page=15"
+  },
+  "original": {
+    "prompt": "図の透明な立方体を、指示された最初の軸が次の軸に重なるように、点アと点イについてそれぞれ90°ずつ順に回転させる。指定方向から見たとき、2点はどう見えるか。",
+    "conditions": [
+      "点アの回転：WO → SO → EO",
+      "点イの回転：DO → EO → NO",
+      "指定方向：S ⇒ N"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "右上と右側に1点ずつある"
+      },
+      {
+        "label_official": "2",
+        "text": "左上と上側に1点ずつある"
+      },
+      {
+        "label_official": "3",
+        "text": "中央と下側に1点ずつある"
+      },
+      {
+        "label_official": "4",
+        "text": "左側と右側に1点ずつある"
+      },
+      {
+        "label_official": "5",
+        "text": "下側と右側に1点ずつある"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "点アとイを指定の順に回転し、指定方向から見た正しい配置を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。立方体の2点の回転。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の透明な立方体を、指示された最初の軸が次の軸に重なるように、点アと点イについてそれぞれ90度ずつ順に回転させる。指定方向から見たとき、2点はどう見えるか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "点アの回転、西の軸 、次に、 南の軸 、次に、 東の軸。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "点イの回転、下の軸 、次に、 東の軸 、次に、 北の軸。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "指定方向、南から北へ。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.figure_overview06",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "透明な立方体に2つの点、アとイが示されています。原点オーを中心に、東西、南北、上下を表す3本の軸が交わります。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice07",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。右上と右側に1点ずつある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.choice08",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。左上と上側に1点ずつある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.choice09",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中央と下側に1点ずつある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.choice10",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。左側と右側に1点ずつある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.choice11",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。下側と右側に1点ずつある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.ask12",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "点アとイを指定の順に回転し、指定方向から見た正しい配置を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal13",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。右上と右側に1点ずつある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.reason14",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "軸を90度ずつ重ねると、点の位置も一緒に回ります。最後に見る方角と、その方角からの左右を確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reason15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『右上と右側に1点ずつある』という内容でした。回転後の点アは元の座標の東、上、点イは東に移動する。指定方向から見ると、点アは右上、点イは右側に見える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.reason16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『左上と上側に1点ずつある』という内容でした。南側から見た回転後の点はアが右上、イが右側になる。イの左上と上側にはどちらの点も現れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.reason17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『中央と下側に1点ずつある』という内容でした。南側から見た回転後の点はアが右上、イが右側になる。ウの中央と下側にはどちらの点も現れない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.reason18",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『左側と右側に1点ずつある』という内容でした。回転後の点アを南側から見ると右上に投影される。エの左側と右側の配置には右上の点がない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q21.reason19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『下側と右側に1点ずつある』という内容でした。回転後の点アを南側から見ると右上に投影される。オの下側と右側の配置には右上の点がない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q21.summary20",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "先に点を回転させ、最後に指定の方角から見た平面の配置に直します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "右上と右側に1点ずつある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "左上と上側に1点ずつある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason16"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中央と下側に1点ずつある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason17"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "左側と右側に1点ずつある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason18"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "下側と右側に1点ずつある",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason19"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kouku-kanseikan/2024/tekisei/points-10.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q21.reason14",
+        "q21.reason15"
+      ],
+      "kind": "compare",
+      "title": "立方体の2点の回転",
+      "rows": [
+        [
+          "考え方",
+          "軸を90度ずつ重ねると、点の位置も一緒に回ります"
+        ],
+        [
+          "当てはまる位置",
+          "右上と右側に1点ずつある"
+        ]
+      ],
+      "progressive": false,
+      "caption": "立方体の2点の回転"
+    }
+  ]
+}

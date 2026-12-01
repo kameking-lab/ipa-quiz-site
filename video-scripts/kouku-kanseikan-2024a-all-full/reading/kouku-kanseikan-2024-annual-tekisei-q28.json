@@ -1,0 +1,338 @@
+{
+  "question_id": "kouku-kanseikan-2024-annual-tekisei-q28",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007533.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000007533.pdf#page=15"
+  },
+  "original": {
+    "prompt": "図の立方体を示された方向に順に転がす。最初の方角記号の後の数字は、その方向に転がす回数である。立方体を真上から見た最後の様子として正しいものを選べ。",
+    "conditions": [
+      "転がす順番：N-2 → E-2"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図の1（弓の矢が右下を向く）"
+      },
+      {
+        "label_official": "2",
+        "text": "図の2（弓の矢が左上を向く）"
+      },
+      {
+        "label_official": "3",
+        "text": "図の3（弓の矢が右を向く）"
+      },
+      {
+        "label_official": "4",
+        "text": "図の4（弓の矢が上を向く）"
+      },
+      {
+        "label_official": "5",
+        "text": "図の5（模様がない）"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "指定の順に立方体を転がし、真上から見た正しい模様を1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q28.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問28。立方体の転がり方。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の立方体を示された方向に順に転がす。最初の方角記号の後の数字は、その方向に転がす回数である。立方体を真上から見た最後の様子として正しいものを選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "転がす順番、北に2回 、次に、 東に2回。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.figure_overview04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "上面と、手前に見える2つの側面のうち右側に、弓矢の模様があります。左の側面は無地です。北、東、南、西が箱の周りに記されています。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.choice05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。弓の矢が右下を向く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.choice06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。弓の矢が左上を向く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.choice07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。弓の矢が右を向く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.choice08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。弓の矢が上を向く。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.choice09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。模様がない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.ask10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "指定の順に立方体を転がし、真上から見た正しい模様を1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q28.reveal11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。弓の矢が右を向く。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.reason12",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "立方体を1回転がすたび、進行方向を向いた面が下に移ります。模様の上下左右も面と一緒に追います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q28.reason13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『弓の矢が右を向く』という内容でした。北に2回 、次に、 東に2回の順に転がすと、開始時に上を向いていた面が上に来る。弓矢の模様をその向きのまま追うと「弓の矢が右を向く」見え方になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q28.reason14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『弓の矢が右下を向く』という内容でした。転がし終わると、開始時に上を向いていた面が上に来る。「弓の矢が右下を向く」という図の1と異なり、最後は「弓の矢が右を向く」配置になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q28.reason15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『弓の矢が左上を向く』という内容でした。転がし終わると、開始時に上を向いていた面が上に来る。「弓の矢が左上を向く」という図の2と異なり、最後は「弓の矢が右を向く」配置になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q28.reason16",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『弓の矢が上を向く』という内容でした。転がし終わると、開始時に上を向いていた面が上に来る。「弓の矢が上を向く」という図の4と異なり、最後は「弓の矢が右を向く」配置になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q28.reason17",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『模様がない』という内容でした。転がし終わると、開始時に上を向いていた面が上に来る。「模様がない」という図の5と異なり、最後は「弓の矢が右を向く」配置になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q28.summary18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "地面の方角を動かさず、面と模様の向きを転がす順に追います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図の1（弓の矢が右下を向く）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.reason14"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "図の2（弓の矢が左上を向く）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.reason15"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "図の3（弓の矢が右を向く）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.reason13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図の4（弓の矢が上を向く）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.reason16"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "図の5（模様がない）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q28.reason17"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kouku-kanseikan/2024/tekisei/roll-11.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q28.reason12",
+        "q28.reason13"
+      ],
+      "kind": "compare",
+      "title": "立方体の転がり方",
+      "rows": [
+        [
+          "考え方",
+          "立方体を1回転がすたび、進行方向を向いた面が下に移ります"
+        ],
+        [
+          "当てはまる位置",
+          "図の3（弓の矢が右を向く）"
+        ]
+      ],
+      "progressive": false,
+      "caption": "立方体の転がり方"
+    }
+  ]
+}

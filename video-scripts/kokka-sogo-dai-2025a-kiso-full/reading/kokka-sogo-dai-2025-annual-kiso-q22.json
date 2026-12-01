@@ -1,0 +1,425 @@
+{
+  "question_id": "kokka-sogo-dai-2025-annual-kiso-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000016296.pdf",
+    "answer_url": "https://www.jinji.go.jp/content/000016296.pdf#page=39"
+  },
+  "original": {
+    "prompt": "図は、ある図書館における年間利用状況などを曜日別に示したものである。これから確実にいえることとして最も妥当なのはどれか。 なお、この図書館は月曜日が休館日である。",
+    "conditions": [
+      "一般書、児童書、雑誌の貸出冊数、貸出者数、開館日数の順です。",
+      "火曜。7698、4205、817、4702、47。",
+      "水曜。6835、4939、625、3937、48。",
+      "木曜。6545、3956、705、3761、47。",
+      "金曜。4512、2680、446、2871、40。",
+      "土曜。9315、8288、960、6090、50。",
+      "日曜。9510、7999、1013、5569、49。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "火曜日から日曜日までの開館日数の平均は、47 日を上回る。"
+      },
+      {
+        "label_official": "2",
+        "text": "火曜日から日曜日までの一般書、 児童書、雑誌の合計貸出数の平均は、15000冊を上回る。"
+      },
+      {
+        "label_official": "3",
+        "text": "合計貸出数に占める一般書貸出数の割合が 50 % を下回る曜日は、一つのみである。"
+      },
+      {
+        "label_official": "4",
+        "text": "開館日1 日当たりの貸出者数が最も少ない曜日は、木曜日である。"
+      },
+      {
+        "label_official": "5",
+        "text": "貸出者 1人当たりの貸出数が 3 冊を上回る曜日は、三つある。"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "図書館の利用統計について、最も妥当なものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。図書館の利用統計。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、ある図書館における年間利用状況などを曜日別に示したものである。これから確実にいえることとして最も妥当なのはどれか。 なお、この図書館は月曜日が休館日である。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "一般書、児童書、雑誌の貸出冊数、貸出者数、開館日数の順です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "火曜。7698、4205、817、4702、47。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition05",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "水曜。6835、4939、625、3937、48。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition06",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "木曜。6545、3956、705、3761、47。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition07",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "金曜。4512、2680、446、2871、40。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition08",
+      "role": "condition",
+      "source_ref": "conditions[5]",
+      "say": "土曜。9315、8288、960、6090、50。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.condition09",
+      "role": "condition",
+      "source_ref": "conditions[6]",
+      "say": "日曜。9510、7999、1013、5569、49。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_overview10",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "曜日ごとの棒は貸出の内訳、折れ線は貸出者数と開館日数です。月曜は休館日です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.choice11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。火曜日から日曜日までの開館日数の平均は、47 日を上回る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.choice12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。火曜日から日曜日までの一般書、 児童書、雑誌の合計貸出数の平均は、15000冊を上回る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.choice13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。合計貸出数に占める一般書貸出数の割合が 50 パーセント を下回る曜日は、一つのみである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.choice14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。開館日1 日当たりの貸出者数が最も少ない曜日は、木曜日である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.choice15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。貸出者 1人当たりの貸出数が 3 冊を上回る曜日は、三つある。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.ask16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "図書館の利用統計について、最も妥当なものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reveal17",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。貸出者 1人当たりの貸出数が 3 冊を上回る曜日は、三つある。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "使う条件は、火曜から日曜、一般書、児童書、雑誌、貸出者数です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reason19",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『貸出者1人当たりの貸出数が3冊を超える曜日は三つ』という内容でした。水曜は12399割る3937、土曜は18563割る6090、日曜は18432割る5569で、いずれも3を超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.reason20",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『曜日別の開館日数の平均が47日超』という内容でした。開館日数の合計は281日で、6で割ると47日未満。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.reason21",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『曜日別の貸出数の平均が15000冊超』という内容でした。合計貸出数の6曜日平均は15000冊未満。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.reason22",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『一般書貸出数の割合が50パーセント未満の曜日は一つ』という内容でした。どの曜日も一般書の割合は50パーセントを超える。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.reason23",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『1開館日当たりの貸出者数が最も少ないのは木曜日』という内容でした。木曜は3761割る47、金曜は2871割る40で、金曜の方が少ない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.summary24",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "水曜は12399割る3937、土曜は18563割る6090、日曜は18432割る5569で、いずれも3を超える。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "火曜日から日曜日までの開館日数の平均は、47 日を上回る。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q22.reason20"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "火曜日から日曜日までの一般書、 児童書、雑誌の合計貸出数の平均は、15000冊を上回る。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q22.reason21"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "合計貸出数に占める一般書貸出数の割合が 50 % を下回る曜日は、一つのみである。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q22.reason22"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "開館日1 日当たりの貸出者数が最も少ない曜日は、木曜日である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason23"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "貸出者 1人当たりの貸出数が 3 冊を上回る曜日は、三つある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason19"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kokka-sogo-dai/2025-kiso/q22-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.reason18",
+        "q22.reason19"
+      ],
+      "kind": "calc",
+      "title": "図書館の利用統計",
+      "rows": [
+        [
+          "水曜",
+          "(6,835 ＋ 4,939 ＋ 625) ÷ 3,937"
+        ],
+        [
+          "土曜",
+          "(9,315 ＋ 8,288 ＋ 960) ÷ 6,090"
+        ],
+        [
+          "日曜",
+          "(9,510 ＋ 7,999 ＋ 1,013) ÷ 5,569"
+        ]
+      ],
+      "progressive": true,
+      "caption": "図書館の利用統計",
+      "pinned_numbers": [
+        "火曜から日曜",
+        "一般書・児童書・雑誌",
+        "貸出者数"
+      ]
+    }
+  ]
+}
