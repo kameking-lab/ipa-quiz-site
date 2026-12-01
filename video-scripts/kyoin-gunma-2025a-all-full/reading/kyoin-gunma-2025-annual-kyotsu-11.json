@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[③]",
-      "say": "正解は三番。四十八個です。",
+      "say": "正解は3番。百の位だけはゼロを置けません。そのほかの位は、それぞれ4通りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "百の位に置けるのは一、二、三の三通りです。十の位と一の位には、〇から三までの四通りをそれぞれ置けます。三掛ける四掛ける四で、四十八個です。",
+      "say": "3番の48個です。百の位は1、2、3の3通り。十の位はゼロから3の4通り。一の位も、繰り返しが許されているので4通りです。3掛ける4掛ける4で48です。1番の18個と2番の24個では十と一の位の自由な組合せを数え切れません。4番の64個は百の位がゼロの場合も数えています。5番の256個は4を4回掛けた値で、位の数も合いません。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[③]",
-      "say": "三掛ける四掛ける四で、四十八個です。",
+      "say": "ゼロで始まる並びを除き、3通り、4通り、4通りを掛けて48個です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "18個",
-      "error_span": "18個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "24個",
-      "error_span": "24個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "64個",
-      "error_span": "64個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "256個",
-      "error_span": "256個",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -231,6 +231,40 @@
       "literal": "⑤",
       "meaning": "公式選択肢のラベル",
       "reading": "五番"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "3桁の整数を数える",
+      "rows": [
+        [
+          "百の位",
+          "1・2・3の3通り"
+        ],
+        [
+          "十の位",
+          "0～3の4通り"
+        ],
+        [
+          "一の位",
+          "0～3の4通り"
+        ],
+        [
+          "合計",
+          "3 × 4 × 4 = 48個"
+        ]
+      ],
+      "caption": "同じ数字を繰り返してよい",
+      "progressive": true,
+      "after_segment": "10",
+      "pinned_numbers": [
+        "数字 0・1・2・3",
+        "3桁",
+        "3通り",
+        "4通り",
+        "48個"
+      ]
     }
   ]
 }

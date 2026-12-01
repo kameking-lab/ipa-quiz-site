@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウ。レント、次にラルゲット、次にアレグレット、次にヴィーヴォです。",
+      "say": "正解はウ。レントから始め、ラルゲット、アレグレットを経て、活発なヴィーヴォへ進む順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "レントはゆっくり、ラルゲットはやや緩やかに、アレグレットはやや速く、ヴィーヴォは活発にという指示です。この順で速さが増します。",
+      "say": "ウのレントはゆっくり、ラルゲットはやや緩やかに、アレグレットはやや速く、ヴィーヴォは活発にという指示です。アは非常に速いプレストの後でアレグレットに落ちます。イはプレストから遅いアダージョへ向かう逆順です。エはヴィヴァーチェの後に中くらいのモデラート、オは速いアレグロの後に遅めのラルゲットが来ます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "この順で速さが増します。",
+      "say": "列の途中も一つずつ比べ、遅い方へ戻る選択肢を外します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "choice_label": "ア",
       "verdict": "incorrect",
       "judgement_span": "adagio → moderato → presto → allegretto",
-      "error_span": "adagio → moderato → presto → allegretto",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "presto → allegro → moderato → adagio",
-      "error_span": "presto → allegro → moderato → adagio",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "largo → vivace → moderato → presto",
-      "error_span": "largo → vivace → moderato → presto",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "adagio → allegro → larghetto → vivace",
-      "error_span": "adagio → allegro → larghetto → vivace",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -266,6 +266,33 @@
       "literal": "largo",
       "meaning": "速度を示す楽語",
       "reading": "ラルゴ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "ウに並ぶ速さの指示",
+      "rows": [
+        [
+          "lento",
+          "ゆっくり"
+        ],
+        [
+          "larghetto",
+          "やや緩やかに"
+        ],
+        [
+          "allegretto",
+          "やや速く"
+        ],
+        [
+          "vivo",
+          "活発に"
+        ]
+      ],
+      "caption": "遅い方から速い方へ",
+      "progressive": true,
+      "after_segment": "10"
     }
   ]
 }
