@@ -1,0 +1,275 @@
+{
+  "question_id": "tekko2-2023-early-gakka-b-017",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "下図のような寸法の材料を8枚板取りする場合、最も効率の良いものはどれか。ただし、切断代は考慮しないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "イ",
+        "text": "800×900mm"
+      },
+      {
+        "label_official": "ロ",
+        "text": "800×1000mm"
+      },
+      {
+        "label_official": "ハ",
+        "text": "800×1500mm"
+      },
+      {
+        "label_official": "ニ",
+        "text": "800×1600mm"
+      }
+    ],
+    "answer_official_label": "ロ"
+  },
+  "ask": {
+    "text": "8枚の部材の板取りに当てはまるものを1つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q42.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問42。8枚の部材の板取り。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.02",
+      "role": "figure_notice",
+      "source_ref": "fig1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "これから説明する図のような寸法の材料を8枚板取りする場合、最も効率の良いものはどれか。",
+      "transform_codes": [
+        "oral_reference"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q42.04",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ただし、切断代は考慮しないものとする。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.05",
+      "role": "figure_overview",
+      "source_ref": "fig1",
+      "say": "縦横ともに400ミリメートルの四角から、右上の角を斜めに切り落とした部材です。上辺は左に50ミリメートル、右辺は下に50ミリメートル残っています。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。800かける900ミリメートル。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.07",
+      "role": "choice",
+      "source_ref": "choices[ロ]",
+      "say": "ロ。800かける1000ミリメートル。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.08",
+      "role": "choice",
+      "source_ref": "choices[ハ]",
+      "say": "ハ。800かける1500ミリメートル。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ハ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.09",
+      "role": "choice",
+      "source_ref": "choices[ニ]",
+      "say": "ニ。800かける1600ミリメートル。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ニ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q42.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "8枚の部材の板取りに当てはまるものを1つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q42.11",
+      "role": "reveal",
+      "source_ref": "choices[ロ]",
+      "say": "正解はロ。800かける1000ミリメートル。",
+      "transform_codes": [
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q42.12",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロの、800かける1000ミリメートル、についてです。条件は、400ミリメートル四方の角を落とした部材を8枚取ることです。切る三角形の辺は、400から50を引いた350ミリメートルです。その面積は、350かける350割る2で61250平方ミリメートルです。1枚の面積は、元の160000から61250を引いて98750平方ミリメートル。8枚で790000平方ミリメートルです。800かける900の板では面積が足りません。2枚を反対向きにして斜辺を合わせると、400かける500に2枚入ります。これを縦2組、横2組並べ、800かける1000ミリメートルに8枚取れます。",
+      "transform_codes": [
+        "number_unit",
+        "formula",
+        "format"
+      ],
+      "choice_label": "ロ"
+    },
+    {
+      "id": "q42.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "面積が足りる候補を絞り、部材を反対向きに組んで実際に収まることを確かめます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "800×900mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q42.12"
+    },
+    {
+      "choice_label": "ロ",
+      "verdict": "correct",
+      "judgement_span": "800×1000mm",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q42.12"
+    },
+    {
+      "choice_label": "ハ",
+      "verdict": "incorrect",
+      "judgement_span": "800×1500mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q42.12"
+    },
+    {
+      "choice_label": "ニ",
+      "verdict": "incorrect",
+      "judgement_span": "800×1600mm",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q42.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "下図の",
+      "meaning": "音声で続けて説明する対象への参照",
+      "reading": "これから説明する図の"
+    },
+    {
+      "literal": "mm",
+      "meaning": "数量に続く単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算、単位、または文中の区切り",
+      "reading": "かける"
+    }
+  ],
+  "imageUrls": [
+    "https://kakomon-ai.jp/images/questions/tekko2/2023-early-b17.webp"
+  ],
+  "figures": [
+    {
+      "id": "fig1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "imageUrls": [
+        "https://kakomon-ai.jp/images/questions/tekko2/2023-early-b17.webp"
+      ],
+      "gist_note": "判定に関係する寸法・関係を音声で伝え、その他の線や描画の細部は図に残す。"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q42.12",
+      "kind": "calc",
+      "title": "8枚の部材の板取り",
+      "rows": [
+        [
+          "切り落とす直角三角形",
+          "(400 − 50)² ÷ 2 = 61,250 mm²"
+        ],
+        [
+          "8枚の材料面積",
+          "8 × (160,000 − 61,250) = 790,000 mm²"
+        ],
+        [
+          "2枚を反対向きに配置",
+          "400 × 500 mmに2枚"
+        ],
+        [
+          "最小の候補",
+          "800 × 1,000 mmに8枚"
+        ]
+      ],
+      "pinned_numbers": [
+        "部材の外寸 400 × 400 mm",
+        "切欠き端の残り 50 mm",
+        "8枚・切断代なし"
+      ],
+      "progressive": true,
+      "caption": "8枚の部材の板取り"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出題条件と公式判定。計算がある場合は出題条件から導出。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R05-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=8"
+    },
+    {
+      "claim": "出題時点の公式判定。",
+      "source": "https://www.kentei.javada.or.jp/pdf/R05-1-B21-%E9%89%84%E5%B7%A5%EF%BC%88%E8%A3%BD%E7%BC%B6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+    }
+  ]
+}
