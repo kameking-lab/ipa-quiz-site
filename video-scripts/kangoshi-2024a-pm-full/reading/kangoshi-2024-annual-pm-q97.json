@@ -1,0 +1,256 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q97",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=40",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（57歳、男性）は、芳香族アミンを扱う化学工場に39 年勤務している。\n現病歴：ここ数か月で次第に尿の色が濃くなった。いきまないと排尿できなくなり、\n泌尿器科を受診し、採血および尿検査を受けた。\n既往歴：特記すべき点なし。\n生活歴：喫煙40 本/日を36 年間、焼酎120 mL の飲酒をほぼ毎日、20 年間続けてい\nる。\n身体所見：顔面、四肢に浮腫なし、黒色便なし、血便なし。\n検査所見：赤血球308 万/μL、Hb 9.9 g/dL、血清アルブミン4.2 g/dL、血清総ビリ\nルビン0.2 mg/dL、血糖102 mg/dL、ヘモグロビンA1c〈HbA1c〉 5.4 %。\n\nA さんの尿所見で予測されるのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "蛋白尿"
+      },
+      {
+        "label_official": "2",
+        "text": "尿糖陽性"
+      },
+      {
+        "label_official": "3",
+        "text": "肉眼的血尿"
+      },
+      {
+        "label_official": "4",
+        "text": "ビリルビン尿"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "職業歴と喫煙歴のあるエーさんで、予測される尿所見はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問97。排尿困難時の尿所見。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、57歳、男性、は、芳香族アミンを扱う化学工場に39年勤務している。現病歴、ここ数か月で次第に尿の色が濃くなった。いきまないと排尿できなくなり、泌尿器科を受診し、採血および尿検査を受けた。既往歴、特記すべき点なし。生活歴、喫煙40本割る日を36年間、焼酎120ミリリットルの飲酒をほぼ毎日、20年間続けている。身体所見、顔面、四肢に浮腫なし、黒色便なし、血便なし。検査所見、赤血球308万毎マイクロリットル、エイチビー9点9グラム毎デシリットル、血清アルブミン4点2グラム毎デシリットル、血清総ビリルビン0点2ミリグラム毎デシリットル、血糖102ミリグラム毎デシリットル、ヘモグロビンエー1シー、ヘモグロビンエーワンシー、 5点4パーセント。エーさんの尿所見で予測されるのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。蛋白尿。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。尿糖陽性。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。肉眼的血尿。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビリルビン尿。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "職業歴と喫煙歴のあるエーさんで、予測される尿所見はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、3番。肉眼的血尿です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "芳香族アミンへの長期職業曝露と大量喫煙があり、尿の濃染や排尿困難から膀胱癌が疑われる。膀胱癌で典型的な尿所見は肉眼的血尿です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。血清アルブミンは正常で浮腫もなく、ネフローゼなど蛋白尿が目立つ病態を示す所見に乏しい。予測は難しい。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。血糖102ミリグラム毎デシリットル、ヘモグロビンエーワンシー5点4パーセントで糖尿病は否定的である。尿糖陽性は予測されない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。血清総ビリルビンは0点2ミリグラム毎デシリットルと正常で、黄疸や肝胆道疾患を示す所見はない。ビリルビン尿は予測されない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "尿所見の評価には、排尿症状と職業歴や喫煙歴も役立ちます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "蛋白尿",
+      "error_span": "蛋白尿",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "尿糖陽性",
+      "error_span": "尿糖陽性",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "肉眼的血尿",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ビリルビン尿",
+      "error_span": "ビリルビン尿",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "体積",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "%",
+      "meaning": "百分率",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "Hb",
+      "meaning": "略語または識別記号",
+      "reading": "エイチビー"
+    },
+    {
+      "literal": "A1c",
+      "meaning": "略語または識別記号",
+      "reading": "エー1シー"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "/",
+      "meaning": "除算",
+      "reading": "割る"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q27",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "A君（15歳、男子）は、蒸し暑い夏の午後に行われたサッカーの試合に出ていた。\nA 君は試合中に大量の汗をかいて、気分が悪くなったので多量の水道水を飲み、\n日陰で休んでいたが、突然、意識消失して倒れた。このときのA 君の細胞外液の\nナトリウムイオン濃度と水分量の正常時に対する割合を図に示す。\nこのときのA 君の体液の状態で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "細胞内液は減少している。"
+      },
+      {
+        "label_official": "2",
+        "text": "血漿浸透圧は上昇している。"
+      },
+      {
+        "label_official": "3",
+        "text": "循環血液量は減少している。"
+      },
+      {
+        "label_official": "4",
+        "text": "ヘマトクリットは低下している。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "意識消失時のエー君の体液の状態で正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。発汗後の体液の変化。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "diagram-fluid",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エー君、15歳、男子、は、蒸し暑い夏の午後に行われたサッカーの試合に出ていた。エー君は試合中に大量の汗をかいて、気分が悪くなったので多量の水道水を飲み、日陰で休んでいたが、突然、意識消失して倒れた。このときのエー君の細胞外液のナトリウムイオン濃度と水分量の正常時に対する割合を図に示す。このときのエー君の体液の状態で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "diagram-fluid",
+      "say": "細胞外液のナトリウムイオン濃度と水分量を並べた棒グラフです。正常時を100パーセントとすると、意識消失時は両方の棒が低く、ナトリウムイオン濃度の棒の方が低くなっています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。細胞内液は減少している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。血漿浸透圧は上昇している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。循環血液量は減少している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ヘマトクリットは低下している。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "意識消失時のエー君の体液の状態で正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、3番。循環血液量は減少している、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "図では意識消失時の細胞外液の水分量が正常時より減り、ナトリウムイオン濃度はそれ以上の割合で低下しています。発汗に加えて多量の水を飲んだ状況で、低浸透圧かつ細胞外液量が少ない状態です。血漿を含む細胞外液が減るため、公式正答は循環血液量の減少です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。細胞外液のナトリウムイオン濃度が低下すると、水は相対的に細胞内へ移動します。細胞内液の減少とは反対方向です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。図では細胞外液のナトリウムイオン濃度が低下しています。浸透圧が上昇したと読むことはできません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。図はヘマトクリットを直接示していません。細胞外液の水分が減っているため、血液が希釈されてヘマトクリットが低下したという解釈は適切ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "細胞外液の濃度と量は、それぞれ別に読み取ります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "細胞内液は減少している。",
+      "error_span": "細胞内液は減少している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "血漿浸透圧は上昇している。",
+      "error_span": "血漿浸透圧は上昇している。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "循環血液量は減少している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ヘマトクリットは低下している。",
+      "error_span": "ヘマトクリットは低下している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "diagram-fluid",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "発汗後の体液の変化の解説の根拠",
+      "source": "https://www.frontiersin.org/journals/medicine/articles/10.3389/fmed.2017.00021/full"
+    }
+  ]
+}

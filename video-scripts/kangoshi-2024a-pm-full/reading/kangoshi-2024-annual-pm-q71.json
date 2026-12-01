@@ -1,0 +1,253 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q71",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "病院の看護部の組織図を示す。\n①の役割について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "他部門に命令をする。"
+      },
+      {
+        "label_official": "2",
+        "text": "組織の意思決定を行う。"
+      },
+      {
+        "label_official": "3",
+        "text": "各機能を調整する責任をもつ。"
+      },
+      {
+        "label_official": "4",
+        "text": "専門的な知識をもとに他部門に助言を行う。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "病院の看護部の組織図で、丸数字一の役割について正しいのはどれか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問71。看護部の組織図。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "diagram-organization",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "病院の看護部の組織図を示す。丸数字一の役割について正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "diagram-organization",
+      "say": "最上段から下に伸びる線が三つの系統に分かれる組織図です。丸数字一は、枝分かれする前の幹の横に接続しています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。他部門に命令をする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。組織の意思決定を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。各機能を調整する責任をもつ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。専門的な知識をもとに他部門に助言を行う。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "病院の看護部の組織図で、丸数字一の役割について正しいのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、4番。専門的な知識をもとに他部門に助言を行う、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "丸数字一の部署は、縦の指揮命令系統から横につながっています。専門知識を提供し、ライン部門に助言するスタッフ部門です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。他部門への命令は指揮命令系統のラインに属する権限で、1番のスタッフ部門の役割ではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。組織としての意思決定は上位の管理者、ラインの権限で、1番は助言する位置にあります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。各機能全体の調整責任を負うライン管理者の役割と、1番の専門的助言の役割を区別します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "組織図では、横から助言する部署と指揮命令を担う部署の役割が異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "他部門に命令をする。",
+      "error_span": "他部門に命令をする。",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "組織の意思決定を行う。",
+      "error_span": "組織の意思決定を行う。",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "各機能を調整する責任をもつ。",
+      "error_span": "各機能を調整する責任をもつ。",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "専門的な知識をもとに他部門に助言を行う。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "①",
+      "meaning": "番号",
+      "reading": "1番"
+    }
+  ],
+  "figures": [
+    {
+      "id": "diagram-organization",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ]
+}

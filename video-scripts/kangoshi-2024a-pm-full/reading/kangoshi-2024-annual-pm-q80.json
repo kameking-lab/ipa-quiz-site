@@ -1,0 +1,313 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q80",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=31",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "日本の人口動態統計の死因別死亡率の年次推移をグラフに示す。\nC の死因はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "肺\n炎\npneumonia"
+      },
+      {
+        "label_official": "2",
+        "text": "老\n衰"
+      },
+      {
+        "label_official": "3",
+        "text": "心疾患\nheart disease"
+      },
+      {
+        "label_official": "4",
+        "text": "脳血管疾患\ncerebrovascular disease"
+      },
+      {
+        "label_official": "5",
+        "text": "悪性新生物〈腫瘍〉\nmalignant neoplasm"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "死因別死亡率のグラフで、シーの死因はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問80。死因別死亡率の年次推移。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "diagram-mortality",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本の人口動態統計の死因別死亡率の年次推移をグラフに示す。シーの死因はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-4",
+      "role": "figure_overview",
+      "source_ref": "diagram-mortality",
+      "say": "2004年から2022年の、人口10万人当たりの死因別死亡率の折れ線グラフです。シーの線は約20から始まり、年が進むと上昇し、2022年には約140に達します。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。肺炎。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。老衰。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。心疾患。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。脳血管疾患。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-9",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。悪性新生物、腫瘍。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "死因別死亡率のグラフで、シーの死因はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-11",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、2番。老衰です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "シーは、人口10万人当たりおよそ20から上昇してきた線です。2022年の人口動態統計では、老衰の死亡率は147点1で、長期的に上昇しています。これがシーの推移に対応します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。肺炎の2022年死亡率は60点6で、原図のシーの約140とは合わず、イーの線の水準に近いです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。心疾患の2022年死亡率は190点8で、原図ではビーの線の水準に近く、シーではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。脳血管疾患の2022年死亡率は88点1で、原図ではディーの線の水準に近く、シーではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-16",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。悪性新生物、腫瘍、の2022年死亡率は316点1で、原図の最上位のエーに当たり、シーではありません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "summary-17",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "死因の線は、最終年の死亡率と長期の推移を合わせて判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "肺\n炎\npneumonia",
+      "error_span": "肺\n炎\npneumonia",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "老\n衰",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "心疾患\nheart disease",
+      "error_span": "心疾患\nheart disease",
+      "reason_mode": "brief",
+      "covered_by": "reason-14"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "脳血管疾患\ncerebrovascular disease",
+      "error_span": "脳血管疾患\ncerebrovascular disease",
+      "reason_mode": "brief",
+      "covered_by": "reason-15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "悪性新生物〈腫瘍〉\nmalignant neoplasm",
+      "error_span": "悪性新生物〈腫瘍〉\nmalignant neoplasm",
+      "reason_mode": "brief",
+      "covered_by": "reason-16"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "C",
+      "meaning": "略語または識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "E",
+      "meaning": "略語または識別記号",
+      "reading": "イー"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    },
+    {
+      "literal": "B",
+      "meaning": "略語または識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "D",
+      "meaning": "略語または識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "diagram-mortality",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "死因別死亡率の年次推移の解説の根拠",
+      "source": "https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/geppo/nengai22/dl/gaikyouR4.pdf#page=12"
+    }
+  ]
+}

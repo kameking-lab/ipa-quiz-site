@@ -1,0 +1,211 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q109",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=48",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（30歳、初産婦）は妊娠39週3日で陣痛発来した。その後、陣痛が増強して\n順調な分娩進行と診断され、入院後に分娩した。\nA さんの分娩経過を以下に示す。\n2 時00 分\n陣痛周期10 分\n5 時30 分\n入院\n15 時00 分\n分娩室入室\n15 時30 分\n子宮口全開大\n15 時40 分\n自然破水\n16 時20 分\n児娩出\n16 時30 分\n胎盤娩出\n18 時30 分\n帰室\n\nA さんの分娩所要時間はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "13 時間00 分"
+      },
+      {
+        "label_official": "2",
+        "text": "14 時間20 分"
+      },
+      {
+        "label_official": "3",
+        "text": "14 時間30 分"
+      },
+      {
+        "label_official": "4",
+        "text": "16 時間30 分"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エーさんの分娩所要時間はどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問109。分娩所要時間。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、30歳、初産婦、は妊娠39週3日で陣痛発来した。その後、陣痛が増強して順調な分娩進行と診断され、入院後に分娩した。分娩の経過を時刻順に示す。エーさんの分娩所要時間はどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "table-labor",
+      "say": "分娩の経過です。2時00分に陣痛周期10分。5時30分に入院。15時00分に分娩室へ入室。15時30分に子宮口全開大。15時40分に自然破水。16時20分に児娩出。16時30分に胎盤娩出。18時30分に帰室です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。13時間00分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。14時間20分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。14時間30分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。16時間30分。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんの分娩所要時間はどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、3番。14時間30分です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "分娩所要時間は規則的な陣痛、10分周期、の開始から胎盤娩出までです。2時00分から16時30分までで14時間30分となります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "summary-11",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "分娩所要時間には、児娩出から胎盤娩出までの時間も含まれます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "13 時間00 分",
+      "error_span": "13 時間00 分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "14 時間20 分",
+      "error_span": "14 時間20 分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "14 時間30 分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16 時間30 分",
+      "error_span": "16 時間30 分",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-labor",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ]
+}

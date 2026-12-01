@@ -1,0 +1,254 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q111",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=49",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（30歳、初産婦）は妊娠39週3日で陣痛発来した。その後、陣痛が増強して\n順調な分娩進行と診断され、入院後に分娩した。\nA さんの分娩経過を以下に示す。\n2 時00 分\n陣痛周期10 分\n5 時30 分\n入院\n15 時00 分\n分娩室入室\n15 時30 分\n子宮口全開大\n15 時40 分\n自然破水\n16 時20 分\n児娩出\n16 時30 分\n胎盤娩出\n18 時30 分\n帰室\n\n児は出生2時間後、寝衣を着用しコットに収容された。児のバイタルサインは、\n体温（腋窩温）36.4 ℃、呼吸数40/分、心拍数120/分であった。また末梢の冷感は\nあるが、チアノーゼは認めなかった。排尿、排便はない。児の頰を軽く突くと刺激\nの方向を向き、口を開ける動作がみられる。また、腋窩と鼠径部に胎脂が付着して\nいる。\nこのときに必要なケアはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "掛け物を温めたものに交換する。"
+      },
+      {
+        "label_official": "2",
+        "text": "口腔内吸引をする。"
+      },
+      {
+        "label_official": "3",
+        "text": "肛門刺激をする。"
+      },
+      {
+        "label_official": "4",
+        "text": "沐浴をする。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "出生後の児に、このとき必要なケアはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問111。出生後の新生児ケア。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、30歳、初産婦、は妊娠39週3日で陣痛発来した。その後、陣痛が増強して順調な分娩進行と診断され、入院後に分娩した。分娩の経過を時刻順に示す。児は出生2時間後、寝衣を着用しコットに収容された。児のバイタルサインは、体温、腋窩温、36点4度、呼吸数毎分40回、心拍数毎分120回であった。また末梢の冷感はあるが、チアノーゼは認めなかった。排尿、排便はない。児の頰を軽く突くと刺激の方向を向き、口を開ける動作がみられる。また、腋窩と鼠径部に胎脂が付着している。このときに必要なケアはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "table-labor",
+      "say": "分娩の経過です。2時00分に陣痛周期10分。5時30分に入院。15時00分に分娩室へ入室。15時30分に子宮口全開大。15時40分に自然破水。16時20分に児娩出。16時30分に胎盤娩出。18時30分に帰室です。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。掛け物を温めたものに交換する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。口腔内吸引をする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。肛門刺激をする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。沐浴をする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "出生後の児に、このとき必要なケアはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、1番。掛け物を温めたものに交換する、という選択肢です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "出生2時間後の新生児で、体温は正常下限に近く末梢冷感がある。チアノーゼはなく、哺乳準備行動、探索反射、がみられる。体温低下を防ぐため保温を優先する。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。不適切。呼吸数毎分40回でチアノーゼもなく、呼吸状態は安定している。口腔内吸引は不要で、刺激になります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。不適切。肛門刺激は排便確認や胎便排出の目的で行うものではなく、この時点で必要ない。排泄は経過観察します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。不適切。出生直後の沐浴は低体温を招く。体温が安定するまで沐浴は行わず、胎脂も保護作用があるため除去しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "出生直後は、新生児が体温を保てるように環境を整えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "掛け物を温めたものに交換する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "口腔内吸引をする。",
+      "error_span": "口腔内吸引をする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "肛門刺激をする。",
+      "error_span": "肛門刺激をする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "沐浴をする。",
+      "error_span": "沐浴をする。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "°C",
+      "meaning": "温度",
+      "reading": "度"
+    },
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": ".",
+      "meaning": "小数点",
+      "reading": "点"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-labor",
+      "kind": "table",
+      "audio_mode": "full"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "出生後の新生児ケアの解説の根拠",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=48"
+    }
+  ]
+}

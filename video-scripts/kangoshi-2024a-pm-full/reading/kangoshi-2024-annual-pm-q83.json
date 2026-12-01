@@ -1,0 +1,260 @@
+{
+  "question_id": "kangoshi-2024-annual-pm-q83",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05c_01.pdf#page=32",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "Aさん（35歳、女性）は1年前に子宮体癌のために単純子宮全摘出術と両側卵巣\n摘出術を受け、その後、ホルモン補充療法は受けずに健康に過ごしている。\nA さんの血液中で術前よりも濃度が上昇しているホルモンはどれか。2つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "テストステロン"
+      },
+      {
+        "label_official": "2",
+        "text": "プロゲステロン"
+      },
+      {
+        "label_official": "3",
+        "text": "エストラジオール"
+      },
+      {
+        "label_official": "4",
+        "text": "黄体形成ホルモン〈LH〉"
+      },
+      {
+        "label_official": "5",
+        "text": "卵胞刺激ホルモン〈FSH〉"
+      }
+    ],
+    "answer_official_label": "4,5"
+  },
+  "ask": {
+    "text": "両側卵巣摘出後に血中濃度が術前より上昇するホルモンはどれか。2つ選べ。",
+    "direction": "other",
+    "selection": "count"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問83。卵巣摘出とホルモン。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、35歳、女性、は1年前に子宮体癌のために単純子宮全摘出術と両側卵巣摘出術を受け、その後、ホルモン補充療法は受けずに健康に過ごしている。エーさんの血液中で術前よりも濃度が上昇しているホルモンはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。テストステロン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。プロゲステロン。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エストラジオール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。黄体形成ホルモン、エルエイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。卵胞刺激ホルモン、エフエスエイチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "ask-8",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "両側卵巣摘出後に血中濃度が術前より上昇するホルモンはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-9",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は、4番と5番。黄体形成ホルモン、エルエイチ。卵胞刺激ホルモン、エフエスエイチです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4,5"
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "original.answer_official_label",
+      "say": "両側卵巣摘出後はエストラジオールとプロゲステロンが低下し、ネガティブフィードバックが失われて下垂体からのエルエイチとエフエスエイチが上昇します。上昇するのはエルエイチとエフエスエイチです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。テストステロンは卵巣でも産生されますが、卵巣摘出後は低下傾向であり、上昇しません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。プロゲステロンは主に黄体から分泌され、卵巣摘出で低下します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。エストラジオールは卵巣由来が主で、摘出により低下します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary-14",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "卵巣のホルモンが減ると、下垂体にかかる抑制が弱まります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "テストステロン",
+      "error_span": "テストステロン",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "プロゲステロン",
+      "error_span": "プロゲステロン",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "エストラジオール",
+      "error_span": "エストラジオール",
+      "reason_mode": "brief",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "黄体形成ホルモン〈LH〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "卵胞刺激ホルモン〈FSH〉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "略語または識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "LH",
+      "meaning": "略語または識別記号",
+      "reading": "エルエイチ"
+    },
+    {
+      "literal": "FSH",
+      "meaning": "略語または識別記号",
+      "reading": "エフエスエイチ"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "正答ラベルと出題上の記述の判定",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp250428-05seitou.pdf#page=1"
+    }
+  ]
+}
