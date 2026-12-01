@@ -1,0 +1,207 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q20",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "「建築基準法」に関する記述のうち，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "建築主は，建築主事の確認を受けた工事を完了した場合には，建築主事の検査を申請しなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "特定行政庁は，建築主に対して，違反建築物について工事の施工の停止を命じることができるが，当該工事の請負人に対してはこれを行うことができない。"
+      },
+      {
+        "label_official": "3",
+        "text": "床面積の合計が 100 m² の建築物を除去しようとする場合，除却工事の施工者は，建築主事を経由して，その旨を都道府県知事に届け出なければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "工事の施工者は，工事の施工に伴う地盤の崩落，建築物の倒壊等による危害を防止するために必要な措置を講じなければならない。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "建築基準法、に関する記述のうち、誤っているものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問20。違反建築物への命令。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築基準法、に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。建築主は、建築主事の確認を受けた工事を完了した場合には、建築主事の検査を申請しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。特定行政庁は、建築主に対して、違反建築物について工事の施工の停止を命じることができるが、当該工事の請負人に対してはこれを行うことができない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。床面積の合計が、100、平方メートルの建築物を除去しようとする場合、除却工事の施工者は、建築主事を経由して、その旨を都道府県知事に届け出なければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。工事の施工者は、工事の施工に伴う地盤の崩落、建築物の倒壊等による危害を防止するために必要な措置を講じなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築基準法、に関する記述のうち、誤っているものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。特定行政庁は、建築主に対して、違反建築物について工事の施工の停止を命じることができるが、当該工事の請負人に対してはこれを行うことができないです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "特定行政庁は違反建築物について、建築主だけでなく工事の請負人等にも工事停止や是正措置を命じることができます。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。正しい記述です。確認を受けた建築工事が完了したとき、建築主は原則として完了検査を申請します。確認は着工前の計画に対する手続であり、完成後の検査を代替しません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。正しい記述です。建築物の除却は施工者が都道府県知事へ届け出る対象です。床面積10平方メートル以内の例外に対し、設問の100平方メートルはその範囲を超えるため、建築主事を経由する届出が必要です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。正しい記述です。工事の施工者には、工事に伴う地盤の崩落や建築物、仮設工作物の倒壊等による危害を防ぐため、必要な措置を講じる義務があります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "請負人を命令対象から除外する説明が誤っています。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "建築主は，建築主事の確認を受けた工事を完了した場合には，建築主事の検査を申請しなければならない。",
+      "error_span": "建築主は，建築主事の確認を受けた工事を完了した場合には，建築主事の検査を申請しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "特定行政庁は，建築主に対して，違反建築物について工事の施工の停止を命じることができるが，当該工事の請負人に対してはこれを行うことができない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "床面積の合計が 100 m² の建築物を除去しようとする場合，除却工事の施工者は，建築主事を経由して，その旨を都道府県知事に届け出なければならない。",
+      "error_span": "床面積の合計が 100 m² の建築物を除去しようとする場合，除却工事の施工者は，建築主事を経由して，その旨を都道府県知事に届け出なければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "工事の施工者は，工事の施工に伴う地盤の崩落，建築物の倒壊等による危害を防止するために必要な措置を講じなければならない。",
+      "error_span": "工事の施工者は，工事の施工に伴う地盤の崩落，建築物の倒壊等による危害を防止するために必要な措置を講じなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m²",
+      "meaning": "面積・体積等の単位",
+      "reading": "平方メートル"
+    }
+  ]
+}

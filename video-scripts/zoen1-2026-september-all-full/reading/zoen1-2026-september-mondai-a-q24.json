@@ -1,0 +1,268 @@
+{
+  "question_id": "zoen1-2026-september-mondai-a-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "次の条件により，合理式を用いて雨水流出量（m³/sec）を計算した場合の値として，正しいものはどれか。 〔条件〕 ・流出係数 ：0.25 ・降雨強度 ：80 mm/h ・排水面積 ：7.2 ha",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.04（m³/sec）"
+      },
+      {
+        "label_official": "2",
+        "text": "0.4 （m³/sec）"
+      },
+      {
+        "label_official": "3",
+        "text": "2.4 （m³/sec）"
+      },
+      {
+        "label_official": "4",
+        "text": "6.4 （m³/sec）"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "条件の値を合理式に入れた雨水流出量として、正しいものを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。合理式と雨水流出量。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の条件により、合理式を用いて雨水流出量、立方メートル割るエスイーシー、を計算した場合の値として、正しいものはどれか。条件、流出係数、対0.25、降雨強度、対80ミリメートル割るエイチ、排水面積、対7.2エイチエー。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.04、立方メートル割るエスイーシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.4、立方メートル割るエスイーシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2.4、立方メートル割るエスイーシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。6.4、立方メートル割るエスイーシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "条件の値を合理式に入れた雨水流出量として、正しいものを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。0.4、立方メートル割るエスイーシーです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "合理式では、流出係数0.25、降雨強度80ミリメートル毎時、排水面積7.2ヘクタールをかけて、360で割ります。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。合理式に条件を代入すると0.4、立方メートル割るエスイーシーです。0.04、立方メートル割るエスイーシーはその10分の1で、提示された流出係数、面積、降雨強度に一致しません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。2.4、立方メートル割るエスイーシーは正しい流出量0.4、立方メートル割るエスイーシーの6倍です。面積がエイチエーの場合の換算係数1割る360を用いると、この値にはなりません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。6.4、立方メートル割るエスイーシーは正しい流出量0.4、立方メートル割るエスイーシーの16倍です。0.25かける80かける7.2イコール144に、単位換算のため1割る360を掛ける必要があります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "分母の360は、ここで使った強度と面積の単位を流量に換算するための値です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.04（m³/sec）",
+      "error_span": "0.04（m³/sec）",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.4 （m³/sec）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2.4 （m³/sec）",
+      "error_span": "2.4 （m³/sec）",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "6.4 （m³/sec）",
+      "error_span": "6.4 （m³/sec）",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "面積・体積等の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "sec",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エスイーシー"
+    },
+    {
+      "literal": "h",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "ha",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エイチエー"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    },
+    {
+      "literal": ":",
+      "meaning": "記号の読み",
+      "reading": "対"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "合理式では、流出係数0.25、降雨強度80ミリメートル毎時、排水面積7.2ヘクタールをかけて、360で割ります。",
+      "source": [
+        "https://www.mlit.go.jp/common/000113728.pdf"
+      ]
+    }
+  ]
+}

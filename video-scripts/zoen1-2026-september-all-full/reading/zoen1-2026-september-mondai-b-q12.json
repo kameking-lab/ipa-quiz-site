@@ -1,0 +1,210 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q12",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "「工種」と「品質特性」及びその「試験方法」に関する組合せとして，適当なものはどれか。 （工種） （品質特性） （試験方法）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "土工 ／ 含水比 ／ 平板載荷試験"
+      },
+      {
+        "label_official": "2",
+        "text": "路盤工 ／ 支持力 ／ 現場CBR試験"
+      },
+      {
+        "label_official": "3",
+        "text": "コンクリート工 ／ 安定性 ／ スランプ試験"
+      },
+      {
+        "label_official": "4",
+        "text": "アスファルト舗装工 ／ 平坦性 ／ コア採取による測定"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "工種、と、品質特性、及びその、試験方法、に関する組合せとして、適当なものはどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。工種別の品質試験。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工種、と、品質特性、及びその、試験方法、に関する組合せとして、適当なものはどれか。工種、品質特性、試験方法。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。土工、割る、含水比、割る、平板載荷試験。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。路盤工、割る、支持力、割る、現場シービーアール試験。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コンクリート工、割る、安定性、割る、スランプ試験。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。アスファルト舗装工、割る、平坦性、割る、コア採取による測定。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工種、と、品質特性、及びその、試験方法、に関する組合せとして、適当なものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。路盤工、割る、支持力、割る、現場シービーアール試験です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "現場シービーアール試験は、現場の土、路盤の支持力を評価する試験です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。不適当です。平板載荷試験は載荷に対する変位から地盤の支持特性、変形特性を求めます。土の含水比を測定する試験ではありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。不適当です。スランプ試験で評価するのは、まだ固まらないコンクリートの変形、流動に対する抵抗性であるコンシステンシーです。安定性との組合せではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。不適当です。舗装の平坦性は路面の凹凸を測定して確認します。コア採取による測定は舗装厚などを確認する方法で、平坦性の測定方法ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "平板載荷試験は支持特性、スランプ試験はコンシステンシー、採取コアは舗装厚などの確認に用いるため、適当なのは選択肢2です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "土工 ／ 含水比 ／ 平板載荷試験",
+      "error_span": "土工 ／ 含水比 ／ 平板載荷試験",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "路盤工 ／ 支持力 ／ 現場CBR試験",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリート工 ／ 安定性 ／ スランプ試験",
+      "error_span": "コンクリート工 ／ 安定性 ／ スランプ試験",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アスファルト舗装工 ／ 平坦性 ／ コア採取による測定",
+      "error_span": "アスファルト舗装工 ／ 平坦性 ／ コア採取による測定",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    },
+    {
+      "literal": "CBR",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シービーアール"
+    }
+  ]
+}

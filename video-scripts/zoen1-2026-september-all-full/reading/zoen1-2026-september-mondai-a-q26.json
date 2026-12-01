@@ -1,0 +1,268 @@
+{
+  "question_id": "zoen1-2026-september-mondai-a-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "建築物を下図に示す（A），（B）の2方向から見た場合の「屋根の形状（模式図）」と，その「形式」を表す語句の組合せとして，適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "図（1）／陸屋根"
+      },
+      {
+        "label_official": "2",
+        "text": "図（2）／越屋根"
+      },
+      {
+        "label_official": "3",
+        "text": "図（3）／寄棟屋根"
+      },
+      {
+        "label_official": "4",
+        "text": "図（4）／切妻屋根"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "エーとビーから見た屋根の形状と形式名の適当な組合せを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。建築物の屋根形式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice-2",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview-3",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "建物の平面に、直角に交わる二つの視線を示した図です。エーとビーから見た屋根の輪郭を一組とし、各組に屋根の形式名を添えています。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物を図に示された記号エー、記号ビーの2方向から見た場合の、屋根の形状、模式図、と、その、形式、を表す語句の組合せとして、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは三角形の妻面、ビーは長方形の屋根面。名称は陸屋根。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは大きな三角形の上に小屋根、ビーは長方形の屋根の上に小さな長方形の屋根。名称は越屋根。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-7",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは上が三角形で下が台形、ビーは台形で中央に長方形の面。名称は寄棟屋根。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-8",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーは斜めの二辺が頂点で合流、ビーは上に水平な棟がある台形。名称は切妻屋根。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-9",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーとビーから見た屋根の形状と形式名の適当な組合せを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。エーは大きな三角形の上に小屋根、ビーは長方形の屋根の上に小さな長方形の屋根。名称は越屋根です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "図2番は大きな屋根の上に小さな屋根を持ち上げた越屋根で、図と名称が一致します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。不適当です。図は棟の両側に屋根面が下がり、妻側が三角形になる切妻屋根です。水平に近い屋根面を持つ陸屋根とは形が違います。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。不適当です。図は上部に切妻の三角形の妻、下部に四方へ下がる屋根面を持つ入母屋屋根です。寄棟屋根という名称は一致しません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。不適当です。図は四方に屋根面が下がる寄棟屋根です。妻側に垂直な三角形の壁がある切妻屋根とは異なります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-15",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "図1番は切妻、図3番は入母屋、図4番は寄棟であり、それぞれ付された名称と一致しません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "図（1）／陸屋根",
+      "error_span": "図（1）／陸屋根",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "図（2）／越屋根",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "図（3）／寄棟屋根",
+      "error_span": "図（3）／寄棟屋根",
+      "reason_mode": "detailed",
+      "covered_by": "reason-13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "図（4）／切妻屋根",
+      "error_span": "図（4）／切妻屋根",
+      "reason_mode": "detailed",
+      "covered_by": "reason-14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(A)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "記号エー"
+    },
+    {
+      "literal": "(B)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "記号ビー"
+    },
+    {
+      "literal": "(2)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "(1)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "(3)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "(4)",
+      "meaning": "空欄・本文中の参照ラベル",
+      "reading": "4番"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "図2番は大きな屋根の上に小さな屋根を持ち上げた越屋根で、図と名称が一致します。",
+      "source": [
+        "https://www.env.go.jp/earth/report/h26-05/full.pdf"
+      ]
+    }
+  ]
+}

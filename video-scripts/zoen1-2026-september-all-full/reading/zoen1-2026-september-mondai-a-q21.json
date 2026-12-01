@@ -1,0 +1,253 @@
+{
+  "question_id": "zoen1-2026-september-mondai-a-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "13,500 m³ の盛土の造成を行う場合，土取場より「掘削すべき地山土量」及び運搬に必要な「ダンプトラックの延べ台数」の組合せとして，適当なものはどれか。 ただし，条件は以下のとおりとする。 〔条件〕 ・土量の変化率 L ＝ 1.20 C ＝ 0.90 ・ダンプトラック1 台当たり積載量 5 m³（ほぐした土量） （掘削すべき地山土量） （ダンプトラックの延べ台数）",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15,000 m³ 3,240 台"
+      },
+      {
+        "label_official": "2",
+        "text": "15,000 m³ 3,600 台"
+      },
+      {
+        "label_official": "3",
+        "text": "16,200 m³ 3,240 台"
+      },
+      {
+        "label_official": "4",
+        "text": "16,200 m³ 3,600 台"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "盛土に必要な地山土量とダンプトラックの延べ台数の適当な組合せを一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。盛土と土の運搬。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "13500、立方メートルの盛土の造成を行う場合、土取場より、掘削すべき地山土量、及び運搬に必要な、ダンプトラックの延べ台数、の組合せとして、適当なものはどれか。ただし、条件は以下のとおりとする。条件、土量の変化率、エル、イコール、1.20クーロン、イコール、0.90、ダンプトラック1、台当たり積載量、5、立方メートル、ほぐした土量、掘削すべき地山土量、ダンプトラックの延べ台数。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "formula",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15000、立方メートル、3240、台。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。15000、立方メートル、3600、台。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。16200、立方メートル、3240、台。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。16200、立方メートル、3600、台。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "盛土に必要な地山土量とダンプトラックの延べ台数の適当な組合せを一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。15000、立方メートル、3600、台です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "締固め後の盛土量は13500立方メートルです。これを変化率シーの0.90で割ると、地山土量は15000立方メートルです。これにほぐしの変化率エルの1.20をかけると、運ぶ土量は18000立方メートルです。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。地山土量15000、立方メートルは正しいですが、3240台では16200、立方メートルしか運べません。必要なほぐし土量18000、立方メートルに不足します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。16200、立方メートルは盛土量13500、立方メートルにエルを直接掛けた値です。地山土量はシーで割った15000、立方メートルであり、運搬台数も3600台が必要です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。延べ3600台は正しいですが、掘削すべき地山土量は15000、立方メートルです。16200、立方メートルを掘ると、締固め後は14580、立方メートルとなり条件に一致しません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "地山、ほぐした土、締固め後の土を区別して、変化率を使います。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15,000 m³ 3,240 台",
+      "error_span": "15,000 m³ 3,240 台",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "15,000 m³ 3,600 台",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "16,200 m³ 3,240 台",
+      "error_span": "16,200 m³ 3,240 台",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "16,200 m³ 3,600 台",
+      "error_span": "16,200 m³ 3,600 台",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m³",
+      "meaning": "面積・体積等の単位",
+      "reading": "立方メートル"
+    },
+    {
+      "literal": "C",
+      "meaning": "単位",
+      "reading": "クーロン"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・式・略語の読み",
+      "reading": "エル"
+    },
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "×",
+      "meaning": "記号の読み",
+      "reading": "かける"
+    },
+    {
+      "literal": "÷",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・式・略語の読み",
+      "reading": "シー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "締固め後の盛土量は13500立方メートルです。これを変化率シーの0.90で割ると、地山土量は15000立方メートルです。これにほぐしの変化率エルの1.20をかけると、運ぶ土量は18000立方メートルです。",
+      "source": [
+        "https://www.rinya.maff.go.jp/j/sekou/gijutu/attach/pdf/bugakarisankou-58.pdf"
+      ]
+    }
+  ]
+}

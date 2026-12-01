@@ -1,0 +1,219 @@
+{
+  "question_id": "zoen1-2026-september-mondai-a-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "工程計画を立てる際の計算式のうち，適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "（作業可能日数）＝（暦日の日数）－（定休日）"
+      },
+      {
+        "label_official": "2",
+        "text": "（建設機械の1 日平均作業時間）＝（1 日当たり運転員の拘束時間）－（1 日当たり修理時間）"
+      },
+      {
+        "label_official": "3",
+        "text": "（運転時間率）＝（1 日当たり運転時間）／（1 日当たり運転員の拘束時間）"
+      },
+      {
+        "label_official": "4",
+        "text": "（作業員の稼働率）＝（全実作業量）／（全作業員数）"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "工程計画を立てる際の計算式のうち、適当なものはどれか。一つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。工程計画の計算式。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "工程計画を立てる際の計算式のうち、適当なものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。作業可能日数、イコール、暦日の日数、ハイフン、定休日。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建設機械の1、日平均作業時間、イコール、1、日当たり運転員の拘束時間、ハイフン、1、日当たり修理時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。運転時間率、イコール、1、日当たり運転時間、割る、1、日当たり運転員の拘束時間。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。作業員の稼働率、イコール、全実作業量、割る、全作業員数。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "工程計画を立てる際の計算式のうち、適当なものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。運転時間率、イコール、1、日当たり運転時間、割る、1、日当たり運転員の拘束時間です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "運転時間率は、1日当たりの運転員の拘束時間に対して機械が実際に運転した時間の割合です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。作業可能日数は定休日だけでなく、天候などによる作業不能日も考慮します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。1日平均作業時間は修理時間だけを拘束時間から引いて求めるものではありません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。全実作業量を人数で割る式は1人当たりの作業量であり、稼働率ではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "選択肢3の分子、分母が対応します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "（作業可能日数）＝（暦日の日数）－（定休日）",
+      "error_span": "（作業可能日数）＝（暦日の日数）－（定休日）",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "（建設機械の1 日平均作業時間）＝（1 日当たり運転員の拘束時間）－（1 日当たり修理時間）",
+      "error_span": "（建設機械の1 日平均作業時間）＝（1 日当たり運転員の拘束時間）－（1 日当たり修理時間）",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "（運転時間率）＝（1 日当たり運転時間）／（1 日当たり運転員の拘束時間）",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "（作業員の稼働率）＝（全実作業量）／（全作業員数）",
+      "error_span": "（作業員の稼働率）＝（全実作業量）／（全作業員数）",
+      "reason_mode": "brief",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "=",
+      "meaning": "記号の読み",
+      "reading": "イコール"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号の読み",
+      "reading": "ハイフン"
+    },
+    {
+      "literal": "/",
+      "meaning": "記号の読み",
+      "reading": "割る"
+    }
+  ]
+}

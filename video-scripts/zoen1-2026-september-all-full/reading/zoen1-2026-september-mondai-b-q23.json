@@ -1,0 +1,210 @@
+{
+  "question_id": "zoen1-2026-september-mondai-b-q23",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "「労働基準法」に関する記述のうち，誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "使用者は，労働者の退職に際して，権利者である労働者の請求があった場合は，60 日以内に賃金を支払わなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "使用者は，労働者が，退職の場合において，使用期間，業務の種類，退職の事由等について証明書を請求した場合においては，遅滞なくこれを交付しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "使用者は，労働者の過半数で組織する労働組合と労働基準法第 36 条に基づき書面による協定をし，行政官庁に届け出た場合においては，その協定で定めるところによって労働時間を延長し，又は休日に労働させることができる。"
+      },
+      {
+        "label_official": "4",
+        "text": "親権者は，未成年者に代わって労働契約を締結することはできない。ただし，親権者は，労働契約が未成年者に不利であると認める場合においては，将来に向かってこれを解除することができる。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "労働基準法、に関する記述のうち、誤っているものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。退職時の賃金。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "労働基準法、に関する記述のうち、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。使用者は、労働者の退職に際して、権利者である労働者の請求があった場合は,60、日以内に賃金を支払わなければならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。使用者は、労働者が、退職の場合において、使用期間、業務の種類、退職の事由等について証明書を請求した場合においては、遅滞なくこれを交付しなければならない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。使用者は、労働者の過半数で組織する労働組合と労働基準法第、36、条に基づき書面による協定をし、行政官庁に届け出た場合においては、その協定で定めるところによって労働時間を延長し、又は休日に労働させることができる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。親権者は、未成年者に代わって労働契約を締結することはできない。ただし、親権者は、労働契約が未成年者に不利であると認める場合においては、将来に向かってこれを解除することができる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "労働基準法、に関する記述のうち、誤っているものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。使用者は、労働者の退職に際して、権利者である労働者の請求があった場合は,60、日以内に賃金を支払わなければならないです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "労働者の退職に際して権利者から請求があった場合、賃金は7日以内に支払います。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。正しい記述です。退職した労働者が使用期間、業務の種類、退職事由等の証明を請求した場合、使用者は遅滞なく交付します。証明書には労働者が請求しない事項を記載してはいけません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。正しい記述です。過半数労働組合との書面による36協定を行政官庁へ届け出れば、法定の限度、要件の範囲で協定に従った時間外、休日労働が可能です。協定の締結だけでは足りず、届出も必要です。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。正しい記述です。親権者は未成年者に代わって労働契約を結べませんが、未成年者に不利な契約は将来に向かって解除できます。本人の契約意思と、不利な契約から保護する権限を区別します。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[1]",
+      "say": "60日という期間ではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "使用者は，労働者の退職に際して，権利者である労働者の請求があった場合は，60 日以内に賃金を支払わなければならない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "使用者は，労働者が，退職の場合において，使用期間，業務の種類，退職の事由等について証明書を請求した場合においては，遅滞なくこれを交付しなければならない。",
+      "error_span": "使用者は，労働者が，退職の場合において，使用期間，業務の種類，退職の事由等について証明書を請求した場合においては，遅滞なくこれを交付しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "使用者は，労働者の過半数で組織する労働組合と労働基準法第 36 条に基づき書面による協定をし，行政官庁に届け出た場合においては，その協定で定めるところによって労働時間を延長し，又は休日に労働させることができる。",
+      "error_span": "使用者は，労働者の過半数で組織する労働組合と労働基準法第 36 条に基づき書面による協定をし，行政官庁に届け出た場合においては，その協定で定めるところによって労働時間を延長し，又は休日に労働させることができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "親権者は，未成年者に代わって労働契約を締結することはできない。ただし，親権者は，労働契約が未成年者に不利であると認める場合においては，将来に向かってこれを解除することができる。",
+      "error_span": "親権者は，未成年者に代わって労働契約を締結することはできない。ただし，親権者は，労働契約が未成年者に不利であると認める場合においては，将来に向かってこれを解除することができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "労働者の退職に際して権利者から請求があった場合、賃金は7日以内に支払います。",
+      "source": [
+        "https://laws.e-gov.go.jp/law/322AC0000000049?occasion_date=20260906"
+      ]
+    }
+  ]
+}

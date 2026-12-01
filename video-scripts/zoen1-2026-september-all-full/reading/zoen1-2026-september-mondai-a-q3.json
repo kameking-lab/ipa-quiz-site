@@ -1,0 +1,205 @@
+{
+  "question_id": "zoen1-2026-september-mondai-a-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907z_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土壌に関する記述のうち，適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "土壌の三相分布は，固相，液相及び気相の三相を容積割合で表したものであり，土壌の保水性や通気性，植物の根の伸長などに関係する。"
+      },
+      {
+        "label_official": "2",
+        "text": "土壌水のうち，植物が吸収可能な有効水には，土壌中の孔隙を移動する重力水と， 土壌粒子表面に吸着している吸湿水がある。"
+      },
+      {
+        "label_official": "3",
+        "text": "土壌が酸性化すると，可溶化したアルミニウムなどがリン酸と結合して難溶性の化合物となるため，植物はリン酸欠乏を起こしやすくなる。"
+      },
+      {
+        "label_official": "4",
+        "text": "土壌の pH は，土壌の化学性を特徴づける基本的な項目であり，一般に中性ないし微酸性であれば植物の生育に適している。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "土壌に関する記述のうち、適当でないものはどれか。一つ選びます。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title-1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。植物が利用する土壌水。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土壌に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。土壌の三相分布は、固相、液相及び気相の三相を容積割合で表したものであり、土壌の保水性や通気性、植物の根の伸長などに関係する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。土壌水のうち、植物が吸収可能な有効水には、土壌中の孔隙を移動する重力水と、土壌粒子表面に吸着している吸湿水がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-5",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。土壌が酸性化すると、可溶化したアルミニウムなどがリン酸と結合して難溶性の化合物となるため、植物はリン酸欠乏を起こしやすくなる。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-6",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。土壌の、ピーエイチ、は、土壌の化学性を特徴づける基本的な項目であり、一般に中性ないし微酸性であれば植物の生育に適している。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask-7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土壌に関する記述のうち、適当でないものはどれか。一つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-8",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。土壌水のうち、植物が吸収可能な有効水には、土壌中の孔隙を移動する重力水と、土壌粒子表面に吸着している吸湿水があるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-9",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "植物が利用しやすい土壌水は主に毛管水です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。三相分布は固相、液相、気相の容積割合で、保水、通気と根の生育に関係します。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。酸性土壌ではアルミニウムによるリン酸の固定が起こり、リン酸を利用しにくくなります。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。土壌ピーエイチは化学性の基本項目で、多くの植物は中性から微酸性の土壌で生育しやすくなります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary-13",
+      "role": "summary",
+      "source_ref": "choices[2]",
+      "say": "重力水は排水されやすく、吸湿水は土壌粒子に強く保持されるため、両者を有効水とする選択肢2が不適当です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "土壌の三相分布は，固相，液相及び気相の三相を容積割合で表したものであり，土壌の保水性や通気性，植物の根の伸長などに関係する。",
+      "error_span": "土壌の三相分布は，固相，液相及び気相の三相を容積割合で表したものであり，土壌の保水性や通気性，植物の根の伸長などに関係する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "土壌水のうち，植物が吸収可能な有効水には，土壌中の孔隙を移動する重力水と， 土壌粒子表面に吸着している吸湿水がある。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-9"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "土壌が酸性化すると，可溶化したアルミニウムなどがリン酸と結合して難溶性の化合物となるため，植物はリン酸欠乏を起こしやすくなる。",
+      "error_span": "土壌が酸性化すると，可溶化したアルミニウムなどがリン酸と結合して難溶性の化合物となるため，植物はリン酸欠乏を起こしやすくなる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "土壌の pH は，土壌の化学性を特徴づける基本的な項目であり，一般に中性ないし微酸性であれば植物の生育に適している。",
+      "error_span": "土壌の pH は，土壌の化学性を特徴づける基本的な項目であり，一般に中性ないし微酸性であれば植物の生育に適している。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "pH",
+      "meaning": "英字・式・略語の読み",
+      "reading": "ピーエイチ"
+    }
+  ]
+}
