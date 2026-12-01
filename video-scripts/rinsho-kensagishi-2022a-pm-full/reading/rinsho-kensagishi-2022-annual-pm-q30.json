@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問30。尿を検体として測定する。",
   "original": {
     "prompt": "尿を検体として測定するのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "Ⅰ型プロコラーゲンN プロペプチド〈PINP〉"
       }
     ],
-    "answer_official_label": "3"
+    "answer_official_label": "3",
+    "question_official_label": "30"
   },
   "ask": {
-    "text": "尿を検体として測定するのを1つ選んでください。",
+    "text": "尿を検体として測定するについて、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q30.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問30。骨代謝マーカー。",
+      "source_ref": "prompt",
+      "say": "問30。尿を検体として測定する。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q30.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "尿を検体として測定するのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q30.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。オステオカルシン、OC。",
+      "say": "1番。オステオカルシン、オー、シー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q30.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。骨型アルカリホスファターゼ、BAP。",
+      "say": "2番。骨型アルカリホスファターゼ、ビー、エー、ピー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q30.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。Ⅰ型コラーゲン架橋C テロペプチド、CTX。",
+      "say": "3番。1型コラーゲン架橋シー テロペプチド、シー、ティー、エックス。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q30.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。Ⅰ型プロコラーゲンC プロペプチド、PICP。",
+      "say": "4番。1型プロコラーゲンシー プロペプチド、ピー、アイ、シー、ピー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q30.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。Ⅰ型プロコラーゲンN プロペプチド、PINP。",
+      "say": "5番。1型プロコラーゲンエヌプロペプチド、ピー、アイ、エヌ、ピー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q30.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "尿を検体として測定するのを1つ選んでください。",
+      "say": "尿を検体として測定するについて、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q30.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。I型コラーゲン架橋C テロペプチド、CTX。",
+      "say": "正解は、3番、1型コラーゲン架橋シー テロペプチド、シー、ティー、エックス。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s10",
+      "id": "q30.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「I型コラーゲン架橋C テロペプチド、CTX、」という内容でした。骨代謝マーカーは骨形成・骨吸収のどちらを反映するかに加え、血液と尿のどちらを検体とするかを対応させる。この設問は尿を用いる項目を選ぶ。。問題原本・公式正答。",
+      "say": "3番は、1型コラーゲン架橋シー テロペプチド、シー、ティー、エックスという内容でした。公式正答は1型コラーゲン架橋シーテロペプチド、シー、ティー、エックス、です。骨代謝マーカーは骨形成、骨吸収のどちらを反映するかに加え、血液と尿のどちらを検体とするかを対応させる。この設問は尿を用いる項目を選びます。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s11",
+      "id": "q30.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "この設問は尿を用いる項目を選びます。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "オステオカルシン〈OC〉",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q30.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "骨型アルカリホスファターゼ〈BAP〉",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q30.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "Ⅰ型コラーゲン架橋C テロペプチド〈CTX〉",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q30.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "Ⅰ型プロコラーゲンC プロペプチド〈PICP〉",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q30.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,24 +208,81 @@
       "judgement_span": "Ⅰ型プロコラーゲンN プロペプチド〈PINP〉",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q30.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "骨代謝マーカー",
+      "after_segment": [
+        "q30.reason1",
+        "q30.summary1"
+      ],
+      "kind": "compare",
+      "title": "尿を検体として測定する",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "I型コラーゲン架橋C テロペプチド〈CTX〉"
         ],
         [
-          "判断の根拠",
-          "骨代謝マーカーは骨形成・骨吸収のどちらを反映するかに加え"
+          "根拠",
+          "公式正答はI型コラーゲン架橋Cテロペプチド〈CTX〉である"
+        ],
+        [
+          "補足",
+          "骨代謝マーカーは骨形成・骨吸収のどちらを反映するかに加え、血液と尿のどちらを検体とするかを対応させる"
+        ],
+        [
+          "補足",
+          "この設問は尿を用いる項目を選ぶ"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "OC",
+      "meaning": "英字・識別記号",
+      "reading": "オー、シー"
+    },
+    {
+      "literal": "BAP",
+      "meaning": "英字・識別記号",
+      "reading": "ビー、エー、ピー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "CTX",
+      "meaning": "英字・識別記号",
+      "reading": "シー、ティー、エックス"
+    },
+    {
+      "literal": "PICP",
+      "meaning": "英字・識別記号",
+      "reading": "ピー、アイ、シー、ピー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・識別記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "PINP",
+      "meaning": "英字・識別記号",
+      "reading": "ピー、アイ、エヌ、ピー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・約物・記号の読み",
+      "reading": "、"
     }
   ]
 }

@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問48。H-E 染色標本(別冊No. 10)。",
   "original": {
     "prompt": "H-E 染色標本（別冊No. 10）を別に示す。\nこの臓器はどれか。",
     "conditions": [],
@@ -30,28 +31,29 @@
         "text": "副 腎"
       }
     ],
-    "answer_official_label": "5"
+    "answer_official_label": "5",
+    "question_official_label": "48"
   },
   "ask": {
-    "text": "この臓器を1つ選んでください。",
+    "text": "エイチ、イー 染色標本、別冊エヌオー。 10について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q48.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問48。組織像。",
+      "source_ref": "prompt",
+      "say": "問48。エイチ、イー 染色標本、別冊エヌオー。 10。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q48.figure_notice1",
       "role": "figure_notice",
-      "source_ref": "figure1",
+      "source_ref": "figure-1",
       "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
       "transform_codes": [
         "figure"
@@ -59,130 +61,122 @@
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q48.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "H-E 染色標本、別冊No. 10、を別に示す。。この臓器はどれか。",
+      "say": "エイチ、イー 染色標本、別冊エヌオー。 10、を別に示す。この臓器はどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s04",
+      "id": "q48.figure_overview1",
       "role": "figure_overview",
-      "source_ref": "figure1",
-      "say": "午後問48の別冊図、PDF 14ページ。",
+      "source_ref": "figure-1",
+      "say": "午後問48の別冊図、ピー、ディー、エフ 14ページ。",
       "transform_codes": [
-        "figure",
-        "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": null
     },
     {
-      "id": "s05",
+      "id": "q48.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。視床下部。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s06",
+      "id": "q48.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。下垂体。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s07",
+      "id": "q48.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。副甲状腺。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s08",
+      "id": "q48.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。膵 臓。",
+      "say": "4番。膵臓。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s09",
+      "id": "q48.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。副 腎。",
+      "say": "5番。副腎。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s10",
+      "id": "q48.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "この臓器を1つ選んでください。",
+      "say": "エイチ、イー 染色標本、別冊エヌオー。 10について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s11",
+      "id": "q48.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。副 腎。",
+      "say": "正解は、5番、副腎。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s12",
+      "id": "q48.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「副 腎」という内容でした。提示されたH-E染色標本の臓器は副腎です。組織像の同定では、全体の構築や細胞配列を確認してから内分泌臓器同士を比較する。原本写真を使い、副腎の構造と下垂体、副甲状腺、膵臓の違いを確認する。。問題原本・公式正答・別冊図。",
+      "say": "5番は、副腎という内容でした。提示されたエイチ、イー染色標本の臓器は副腎です。組織像の同定では、全体の構築や細胞配列を確認してから内分泌臓器同士を比較します。原本写真を使い、副腎の構造と下垂体、副甲状腺、膵臓の違いを確認します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s13",
+      "id": "q48.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答・別冊図。",
+      "say": "原本写真を使い、副腎の構造と下垂体、副甲状腺、膵臓の違いを確認します。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -194,7 +188,9 @@
       "judgement_span": "視床下部",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q48.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -202,7 +198,9 @@
       "judgement_span": "下垂体",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q48.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -210,7 +208,9 @@
       "judgement_span": "副甲状腺",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q48.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -218,7 +218,9 @@
       "judgement_span": "膵 臓",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q48.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -226,37 +228,78 @@
       "judgement_span": "副 腎",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": [
+        "q48.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q48.reason1",
+        "q48.summary1"
+      ],
+      "kind": "compare",
+      "title": "H-E 染色標本(別冊No. 10)",
+      "rows": [
+        [
+          "結論",
+          "副 腎"
+        ],
+        [
+          "根拠",
+          "提示されたH-E染色標本の臓器は副腎である"
+        ],
+        [
+          "補足",
+          "組織像の同定では、全体の構築や細胞配列を確認してから内分泌臓器同士を比較する"
+        ],
+        [
+          "補足",
+          "原本写真を使い、副腎の構造と下垂体、副甲状腺、膵臓の違いを確認する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "H",
+      "meaning": "英字・識別記号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・識別記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・識別記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "PDF",
+      "meaning": "英字・識別記号",
+      "reading": "ピー、ディー、エフ"
     }
   ],
   "figures": [
     {
-      "id": "figure1",
+      "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrl": "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-22.webp",
       "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-22.webp",
         "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/appendix-14.webp"
       ]
     }
   ],
   "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-22.webp",
     "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/appendix-14.webp"
-  ],
-  "visuals": [
-    {
-      "after_segment": "s12",
-      "kind": "table",
-      "title": "組織像",
-      "rows": [
-        [
-          "正答の論点",
-          "副 腎"
-        ],
-        [
-          "判断の根拠",
-          "提示されたH-E染色標本の臓器は副腎である"
-        ]
-      ]
-    }
   ]
 }

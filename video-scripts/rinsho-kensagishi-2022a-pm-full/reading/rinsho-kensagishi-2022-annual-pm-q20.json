@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問20。動脈血ガス分析。",
   "original": {
     "prompt": "動脈血ガス分析の所見を示す。\npH 7.36\nPaO₂ 58 Torr\nPaCO₂ 56 Torr\nHCO₃⁻ 31 mEq/L\n誤っているのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "呼吸性アシドーシスである。"
       }
     ],
-    "answer_official_label": "3"
+    "answer_official_label": "3",
+    "question_official_label": "20"
   },
   "ask": {
-    "text": "誤っているものを1つ選んでください。",
+    "text": "動脈血ガス分析について、誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q20.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問20。血液ガス。",
+      "source_ref": "prompt",
+      "say": "問20。動脈血ガス分析。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q20.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "動脈血ガス分析の所見を示す。。ピーエイチ 7.36。PaO添字2 58 Torr。Pa二酸化炭素 56 Torr。炭酸水素イオン 31 mEq、次に、L。誤っているのはどれか。",
+      "say": "動脈血ガス分析の所見を示す。ピーエイチ 7.36。ピーエーオー、添え字2、 58 ティーorr。ピーエーシー、オー、添え字2、 56 ティーorr。エイチ、シー、オー、添え字3、のマイナス乗 31 エムイーキュースラッシュエル。誤っているのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q20.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。呼吸不全である。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q20.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。腎性代償である。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q20.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。アシデミアである。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q20.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。肺胞低換気である。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q20.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。呼吸性アシドーシスである。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q20.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "誤っているものを1つ選んでください。",
+      "say": "動脈血ガス分析について、誤っているものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q20.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。アシデミアである。",
+      "say": "正解は、3番、アシデミアである。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s10",
+      "id": "q20.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「アシデミアである」という内容でした。誤っているのは『アシデミアである』です。ピーエイチは7.36で、Pa二酸化炭素上昇に対して炭酸水素イオンも増加している。呼吸性アシドーシスという病態があっても、代償によってピーエイチが酸性側へ外れていなければアシデミアとは呼ばない。。問題原本・公式正答。",
+      "say": "3番は、アシデミアであるという内容でした。誤っているのはアシデミアであるです。ピーエイチは7.36で、ピーエーシー、オー、添え字2、上昇に対してエイチ、シー、オー、添え字3、のマイナス乗も増加している。呼吸性アシドーシスという病態があっても、代償によってピーエイチが酸性側へ外れていなければアシデミアとは呼ばない。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s11",
+      "id": "q20.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "呼吸性アシドーシスという病態があっても、代償によってピーエイチが酸性側へ外れていなければアシデミアとは呼ばない。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "呼吸不全である。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q20.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "腎性代償である。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q20.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "アシデミアである。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q20.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "肺胞低換気である。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q20.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,51 +208,101 @@
       "judgement_span": "呼吸性アシドーシスである。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q20.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "血液ガス",
+      "after_segment": [
+        "q20.reason1",
+        "q20.summary1"
+      ],
+      "kind": "compare",
+      "title": "動脈血ガス分析",
       "rows": [
         [
-          "正答の論点",
-          "アシデミアである"
+          "結論",
+          "アシデミアである。"
         ],
         [
-          "判断の根拠",
+          "根拠",
           "誤っているのは『アシデミアである』である"
+        ],
+        [
+          "補足",
+          "pHは7.36で、PaCO2上昇に対してHCO3−も増加している"
+        ],
+        [
+          "補足",
+          "呼吸性アシドーシスという病態があっても、代償によってpHが酸性側へ外れていなければアシデミアとは呼ばない"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
     }
   ],
   "symbols": [
     {
-      "literal": "HCO₃⁻",
-      "meaning": "略号・名称の読み",
-      "reading": "炭酸水素イオン"
-    },
-    {
-      "literal": "CO₂",
-      "meaning": "略号・名称の読み",
-      "reading": "二酸化炭素"
-    },
-    {
-      "literal": "pH",
-      "meaning": "略号・名称の読み",
-      "reading": "ピーエイチ"
-    },
-    {
-      "literal": "/",
-      "meaning": "行や式の区切り",
-      "reading": "、次に、"
+      "literal": "⁻",
+      "meaning": "指数",
+      "reading": "のマイナス乗"
     },
     {
       "literal": "₂",
-      "meaning": "下付き文字",
-      "reading": "添字2"
+      "meaning": "添え字",
+      "reading": "、添え字2、"
+    },
+    {
+      "literal": "₃",
+      "meaning": "添え字",
+      "reading": "、添え字3、"
+    },
+    {
+      "literal": "H",
+      "meaning": "英字・識別記号",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "P",
+      "meaning": "英字・識別記号",
+      "reading": "ピー"
+    },
+    {
+      "literal": "O",
+      "meaning": "英字・識別記号",
+      "reading": "オー"
+    },
+    {
+      "literal": "T",
+      "meaning": "英字・識別記号",
+      "reading": "ティー"
+    },
+    {
+      "literal": "CO",
+      "meaning": "英字・識別記号",
+      "reading": "シー、オー"
+    },
+    {
+      "literal": "HCO",
+      "meaning": "英字・識別記号",
+      "reading": "エイチ、シー、オー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・識別記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・識別記号",
+      "reading": "エル"
+    },
+    {
+      "literal": "/",
+      "meaning": "式・約物・記号の読み",
+      "reading": "スラッシュ"
     }
   ]
 }

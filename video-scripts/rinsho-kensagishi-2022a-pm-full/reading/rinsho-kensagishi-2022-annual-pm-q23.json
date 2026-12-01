@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問23。針筋電図検査。",
   "original": {
     "prompt": "針筋電図検査において急性脱神経でみられるのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "ミオトニー放電"
       }
     ],
-    "answer_official_label": "2"
+    "answer_official_label": "2",
+    "question_official_label": "23"
   },
   "ask": {
-    "text": "針筋電図検査において急性脱神経でみられるのを1つ選んでください。",
+    "text": "針筋電図検査について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q23.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問23。筋電図。",
+      "source_ref": "prompt",
+      "say": "問23。針筋電図検査。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q23.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "針筋電図検査において急性脱神経でみられるのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q23.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。急速動員。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q23.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。陽性鋭波。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q23.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。高振幅電位。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q23.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。多相性電位。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q23.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。ミオトニー放電。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q23.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "針筋電図検査において急性脱神経でみられるのを1つ選んでください。",
+      "say": "針筋電図検査について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q23.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。陽性鋭波。",
+      "say": "正解は、2番、陽性鋭波。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s10",
+      "id": "q23.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「陽性鋭波」という内容でした。急性脱神経でみられる自発電位の一つが陽性鋭波です。針筋電図では安静時の異常活動と、随意収縮時の運動単位電位や動員の変化を分けて評価する。急性脱神経という条件から陽性鋭波を選択する。。問題原本・公式正答。",
+      "say": "2番は、陽性鋭波という内容でした。急性脱神経でみられる自発電位の一つが陽性鋭波です。針筋電図では安静時の異常活動と、随意収縮時の運動単位電位や動員の変化を分けて評価します。急性脱神経という条件から陽性鋭波を選択します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s11",
+      "id": "q23.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "急性脱神経という条件から陽性鋭波を選択します。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "急速動員",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q23.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "陽性鋭波",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q23.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "高振幅電位",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q23.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "多相性電位",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q23.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,24 +208,39 @@
       "judgement_span": "ミオトニー放電",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q23.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "筋電図",
+      "after_segment": [
+        "q23.reason1",
+        "q23.summary1"
+      ],
+      "kind": "compare",
+      "title": "針筋電図検査",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "陽性鋭波"
         ],
         [
-          "判断の根拠",
+          "根拠",
           "急性脱神経でみられる自発電位の1つが陽性鋭波である"
+        ],
+        [
+          "補足",
+          "針筋電図では安静時の異常活動と、随意収縮時の運動単位電位や動員の変化を分けて評価する"
+        ],
+        [
+          "補足",
+          "急性脱神経という条件から陽性鋭波を選択する"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
     }
   ]
 }

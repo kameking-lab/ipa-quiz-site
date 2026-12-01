@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問15。分子標的薬投与。",
   "original": {
     "prompt": "分子標的薬投与の決定にERBB2（HER2）増幅の検索を行うのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "前立腺癌"
       }
     ],
-    "answer_official_label": "1"
+    "answer_official_label": "1",
+    "question_official_label": "15"
   },
   "ask": {
-    "text": "分子標的薬投与の決定にERBB2(HER2)増幅の検索を行うのを1つ選んでください。",
+    "text": "分子標的薬投与について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q15.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問15。分子標的治療。",
+      "source_ref": "prompt",
+      "say": "問15。分子標的薬投与。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q15.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "分子標的薬投与の決定にERBB2、HER2、増幅の検索を行うのはどれか。",
+      "say": "分子標的薬投与の決定にイー、アール、ビー、ビー2、かっこ、\\1、かっこ閉じ、増幅の検索を行うのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q15.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。乳 癌。",
+      "say": "1番。乳癌。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q15.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。卵巣癌。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q15.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。子宮頸癌。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q15.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。子宮体癌。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q15.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。前立腺癌。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q15.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "分子標的薬投与の決定にERBB2、HER2、増幅の検索を行うのを1つ選んでください。",
+      "say": "分子標的薬投与について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q15.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。乳 癌。",
+      "say": "正解は、1番、乳癌。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s10",
+      "id": "q15.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「乳 癌」という内容でした。乳癌では、HER2を標的とする治療の選択にHER2の評価が関係する。ERBB2はHER2をコードする遺伝子であり、その増幅を調べることが分子標的薬投与の判断に用いられる。遺伝子名とタンパク質名の対応を確認する。。問題原本・公式正答。",
+      "say": "1番は、乳癌という内容でした。乳癌では、エイチ、イー、アール2を標的とする治療の選択にエイチ、イー、アール2の評価が関係します。イー、アール、ビー、ビー2はエイチ、イー、アール2をコードする遺伝子であり、その増幅を調べることが分子標的薬投与の判断に用いられます。遺伝子名とタンパク質名の対応を確認します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s11",
+      "id": "q15.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "遺伝子名とタンパク質名の対応を確認します。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "乳 癌",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q15.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "卵巣癌",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q15.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "子宮頸癌",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q15.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "子宮体癌",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q15.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,24 +208,56 @@
       "judgement_span": "前立腺癌",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q15.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "分子標的治療",
+      "after_segment": [
+        "q15.reason1",
+        "q15.summary1"
+      ],
+      "kind": "compare",
+      "title": "分子標的薬投与",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "乳 癌"
         ],
         [
-          "判断の根拠",
-          "HER2を標的とする治療の選択にHER2の評価が関係する"
+          "根拠",
+          "乳癌では、HER2を標的とする治療の選択にHER2の評価が関係する"
+        ],
+        [
+          "補足",
+          "ERBB2はHER2をコードする遺伝子であり、その増幅を調べることが分子標的薬投与の判断に用いられる"
+        ],
+        [
+          "補足",
+          "遺伝子名とタンパク質名の対応を確認する"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(HER2)",
+      "meaning": "演算の括弧",
+      "reading": "、かっこ、\\1、かっこ閉じ、"
+    },
+    {
+      "literal": "ERBB",
+      "meaning": "英字・識別記号",
+      "reading": "イー、アール、ビー、ビー"
+    },
+    {
+      "literal": "HER",
+      "meaning": "英字・識別記号",
+      "reading": "エイチ、イー、アール"
     }
   ]
 }

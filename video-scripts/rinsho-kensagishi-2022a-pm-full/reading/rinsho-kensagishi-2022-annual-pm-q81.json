@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問81。検査まで検体。",
   "original": {
     "prompt": "検査まで検体を全血のまま冷蔵保存してもよいのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "Donath-Landsteiner 試験"
       }
     ],
-    "answer_official_label": "1"
+    "answer_official_label": "1",
+    "question_official_label": "81"
   },
   "ask": {
-    "text": "検査まで検体を全血のまま冷蔵保存してもよいのを1つ選んでください。",
+    "text": "検査まで検体について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q81.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問81。検体保存。",
+      "source_ref": "prompt",
+      "say": "問81。検査まで検体。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q81.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "検査まで検体を全血のまま冷蔵保存してもよいのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q81.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。抗核抗体。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q81.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。寒冷凝集素測定。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q81.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。クリオグロブリン。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q81.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。直接抗グロブリン試験。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q81.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。Donath-Landsteiner 試験。",
+      "say": "5番。ディーonath、エルandsteiner 試験。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q81.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "検査まで検体を全血のまま冷蔵保存してもよいのを1つ選んでください。",
+      "say": "検査まで検体について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q81.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。抗核抗体。",
+      "say": "正解は、1番、抗核抗体。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s10",
+      "id": "q81.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「抗核抗体」という内容でした。抗体とは、抗原に結びつくよう体内で作られるたんぱく質です。この設問で全血のまま冷蔵保存してもよい検査は抗核抗体です。寒冷凝集素やクリオグロブリンなどでは温度の影響が重要となる。検査項目ごとに、分離までの温度管理と保存条件を区別する。。問題原本・公式正答。",
+      "say": "1番は、抗核抗体という内容でした。この設問で全血のまま冷蔵保存してもよい検査は抗核抗体です。寒冷凝集素やクリオグロブリンなどでは温度の影響が重要となります。検査項目ごとに、分離までの温度管理と保存条件を区別します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s11",
+      "id": "q81.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "検査項目ごとに、分離までの温度管理と保存条件を区別します。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "抗核抗体",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q81.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "寒冷凝集素測定",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q81.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "クリオグロブリン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q81.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "直接抗グロブリン試験",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q81.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,24 +208,51 @@
       "judgement_span": "Donath-Landsteiner 試験",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q81.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "検体保存",
+      "after_segment": [
+        "q81.reason1",
+        "q81.summary1"
+      ],
+      "kind": "compare",
+      "title": "検査まで検体",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "抗核抗体"
         ],
         [
-          "判断の根拠",
+          "根拠",
           "この設問で全血のまま冷蔵保存してもよい検査は抗核抗体である"
+        ],
+        [
+          "補足",
+          "寒冷凝集素やクリオグロブリンなどでは温度の影響が重要となる"
+        ],
+        [
+          "補足",
+          "検査項目ごとに、分離までの温度管理と保存条件を区別する"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "D",
+      "meaning": "英字・識別記号",
+      "reading": "ディー"
+    },
+    {
+      "literal": "L",
+      "meaning": "英字・識別記号",
+      "reading": "エル"
     }
   ]
 }

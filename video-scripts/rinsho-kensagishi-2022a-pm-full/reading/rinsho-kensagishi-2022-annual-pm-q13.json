@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問13。ROC 曲線。",
   "original": {
     "prompt": "ROC 曲線の縦軸と横軸の組合せで正しいのはどれか。\n縦 軸 横 軸",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "偽陽性率 特異度"
       }
     ],
-    "answer_official_label": "3"
+    "answer_official_label": "3",
+    "question_official_label": "13"
   },
   "ask": {
-    "text": "ROC 曲線の縦軸と横軸の組合せで正しいのを1つ選んでください。",
+    "text": "アール、オー、シー 曲線について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q13.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問13。ROC曲線。",
+      "source_ref": "prompt",
+      "say": "問13。アール、オー、シー 曲線。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q13.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "ROC 曲線の縦軸と横軸の組合せで正しいのはどれか。。縦 軸 横 軸。",
+      "say": "アール、オー、シー 曲線の縦軸と横軸の組合せで正しいのはどれか。縦軸横軸。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q13.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。感 度 特異度。",
+      "say": "1番。感度特異度。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q13.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。特異度 感 度。",
+      "say": "2番。特異度感度。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q13.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。感 度 偽陽性率。",
+      "say": "3番。感度偽陽性率。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q13.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。偽陽性率 感 度。",
+      "say": "4番。偽陽性率感度。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q13.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。偽陽性率 特異度。",
+      "say": "5番。偽陽性率特異度。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q13.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "ROC 曲線の縦軸と横軸の組合せで正しいのを1つ選んでください。",
+      "say": "アール、オー、シー 曲線について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q13.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。感 度 偽陽性率。",
+      "say": "正解は、3番、感度偽陽性率。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s10",
+      "id": "q13.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「感 度 偽陽性率」という内容でした。ROC曲線は、縦軸に感度、横軸に偽陽性率を取る。偽陽性率は1マイナス特異度であり、横軸を特異度そのものと取り違えないことが大切です。検査の判定閾値を変化させたときの両者の関係を表す。。問題原本・公式正答。",
+      "say": "3番は、感度偽陽性率という内容でした。感度は、病気のある人を陽性と判定できる割合です。アール、オー、シー曲線は、縦軸に感度、横軸に偽陽性率を取る。偽陽性率は1引く特異度であり、横軸を特異度そのものと取り違えないことが大切です。検査の判定閾値を変化させたときの両者の関係を表す。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s11",
+      "id": "q13.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "検査の判定閾値を変化させたときの両者の関係を表す。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "感 度 特異度",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q13.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "特異度 感 度",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q13.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "感 度 偽陽性率",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q13.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "偽陽性率 感 度",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q13.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,31 +208,51 @@
       "judgement_span": "偽陽性率 特異度",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q13.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "ROC曲線",
+      "after_segment": [
+        "q13.reason1",
+        "q13.summary1"
+      ],
+      "kind": "compare",
+      "title": "ROC 曲線",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "感 度 偽陽性率"
         ],
         [
-          "判断の根拠",
-          "横軸に偽陽性率を取る"
+          "根拠",
+          "ROC曲線は、縦軸に感度、横軸に偽陽性率を取る"
+        ],
+        [
+          "補足",
+          "偽陽性率は1−特異度であり、横軸を特異度そのものと取り違えないことが大切である"
+        ],
+        [
+          "補足",
+          "検査の判定閾値を変化させたときの両者の関係を表す"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
     }
   ],
   "symbols": [
     {
+      "literal": "ROC",
+      "meaning": "英字・識別記号",
+      "reading": "アール、オー、シー"
+    },
+    {
       "literal": "−",
-      "meaning": "数式・関係を表す記号",
-      "reading": "マイナス"
+      "meaning": "式・約物・記号の読み",
+      "reading": "引く"
     }
   ]
 }

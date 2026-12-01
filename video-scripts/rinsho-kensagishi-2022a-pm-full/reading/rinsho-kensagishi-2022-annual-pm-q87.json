@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問87。貯血式自己血輸血。",
   "original": {
     "prompt": "貯血式自己血輸血について正しいのはどれか。2つ選べ。",
     "conditions": [],
@@ -33,159 +34,147 @@
     "answer_official_label": [
       "2",
       "5"
-    ]
+    ],
+    "question_official_label": "87"
   },
   "ask": {
-    "text": "貯血式自己血輸血について正しいのを2つ選んでください。",
+    "text": "貯血式自己血輸血について、当てはまるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q87.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問87。自己血輸血。",
+      "source_ref": "prompt",
+      "say": "問87。貯血式自己血輸血。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q87.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "貯血式自己血輸血について正しいのはどれか。2つ選べ。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q87.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。手術前日に貯血する。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q87.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。待機手術患者が適応となる。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q87.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。80歳以上の高齢者は禁忌である。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q87.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。体重50キログラム 未満の患者は禁忌である。",
+      "say": "4番。体重50キログラム未満の患者は禁忌である。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q87.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。肝炎ウイルス感染症のリスクを回避できる。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q87.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "貯血式自己血輸血について正しいのを2つ選んでください。",
+      "say": "貯血式自己血輸血について、当てはまるものを2つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q87.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。待機手術患者が適応となる。",
+      "say": "正解は、2番、待機手術患者が適応となる。5番、肝炎ウイルス感染症のリスクを回避できる。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
-      "choice_label": "2"
+      "choice_label": [
+        "2",
+        "5"
+      ]
     },
     {
-      "id": "s10",
-      "role": "reveal",
-      "source_ref": "choices[5]",
-      "say": "正解は5番。肝炎ウイルス感染症のリスクを回避できる。",
-      "transform_codes": [
-        "label",
-        "format"
-      ],
-      "choice_label": "5"
-    },
-    {
-      "id": "s11",
+      "id": "q87.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「待機手術患者が適応となる」という内容でした。貯血式自己血輸血は予定を立てられる待機手術患者が対象となり、他人の血液を介した肝炎ウイルス感染症のリスクを回避できる。年齢や体重の値だけで一律に禁忌とする記述や、手術前日に貯血する記述は適切ではありません。。問題原本・公式正答。",
+      "say": "2番は、待機手術患者が適応となるという内容でした。貯血式自己血輸血は予定を立てられる待機手術患者が対象となり、他人の血液を介した肝炎ウイルス感染症のリスクを回避できます。年齢や体重の値だけで一律に禁忌とする記述や、手術前日に貯血する記述は適切ではありません。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s12",
+      "id": "q87.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「肝炎ウイルス感染症のリスクを回避できる」という内容でした。貯血式自己血輸血は予定を立てられる待機手術患者が対象となり、他人の血液を介した肝炎ウイルス感染症のリスクを回避できる。年齢や体重の値だけで一律に禁忌とする記述や、手術前日に貯血する記述は適切ではありません。。問題原本・公式正答。",
+      "say": "5番は、肝炎ウイルス感染症のリスクを回避できるという内容でした。貯血式自己血輸血は予定を立てられる待機手術患者が対象となり、他人の血液を介した肝炎ウイルス感染症のリスクを回避できます。年齢や体重の値だけで一律に禁忌とする記述や、手術前日に貯血する記述は適切ではありません。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s13",
+      "id": "q87.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "年齢や体重の値だけで一律に禁忌とする記述や、手術前日に貯血する記述は適切ではありません。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -197,7 +186,10 @@
       "judgement_span": "手術前日に貯血する。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s11"
+      "covered_by": [
+        "q87.reason1",
+        "q87.reason2"
+      ]
     },
     {
       "choice_label": "2",
@@ -205,7 +197,9 @@
       "judgement_span": "待機手術患者が適応となる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s11"
+      "covered_by": [
+        "q87.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -213,7 +207,10 @@
       "judgement_span": "80 歳以上の高齢者は禁忌である。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s11"
+      "covered_by": [
+        "q87.reason1",
+        "q87.reason2"
+      ]
     },
     {
       "choice_label": "4",
@@ -221,7 +218,10 @@
       "judgement_span": "体重50 kg 未満の患者は禁忌である。",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s11"
+      "covered_by": [
+        "q87.reason1",
+        "q87.reason2"
+      ]
     },
     {
       "choice_label": "5",
@@ -229,29 +229,37 @@
       "judgement_span": "肝炎ウイルス感染症のリスクを回避できる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": [
+        "q87.reason2"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s11",
-      "kind": "table",
-      "title": "自己血輸血",
+      "after_segment": [
+        "q87.reason1",
+        "q87.reason2",
+        "q87.summary1"
+      ],
+      "kind": "compare",
+      "title": "貯血式自己血輸血",
       "rows": [
         [
-          "正答の論点",
-          "待機手術患者が適応となる"
+          "2番",
+          "貯血式自己血輸血は予定を立てられる待機手術患者が対象となり、他人の血液を介した肝炎ウイルス感染症のリスクを回避できる"
         ],
         [
-          "判断の根拠",
-          "貯血式自己血輸血は予定を立てられる待機手術患者が対象となり"
+          "5番",
+          "貯血式自己血輸血は予定を立てられる待機手術患者が対象となり、他人の血液を介した肝炎ウイルス感染症のリスクを回避できる"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
     }
   ],
   "symbols": [
     {
-      "literal": "kg",
+      "literal": " kg",
       "meaning": "数値の単位",
       "reading": "キログラム"
     }

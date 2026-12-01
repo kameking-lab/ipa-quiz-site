@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問40。血中薬物濃度モニタリング。",
   "original": {
     "prompt": "血中薬物濃度モニタリングの対象にならないのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "バンコマイシン"
       }
     ],
-    "answer_official_label": "4"
+    "answer_official_label": "4",
+    "question_official_label": "40"
   },
   "ask": {
-    "text": "血中薬物濃度モニタリングの対象にならないのを1つ選んでください。",
-    "direction": "correct",
+    "text": "血中薬物濃度モニタリングについて、ならないものを1つ選んでください。",
+    "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q40.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問40。薬物モニタリング。",
+      "source_ref": "prompt",
+      "say": "問40。血中薬物濃度モニタリング。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q40.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "血中薬物濃度モニタリングの対象にならないのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q40.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。ジゴキシン。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q40.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。バルプロ酸。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q40.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。テオフィリン。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q40.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。ワルファリン。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q40.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。バンコマイシン。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q40.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "血中薬物濃度モニタリングの対象にならないのを1つ選んでください。",
+      "say": "血中薬物濃度モニタリングについて、ならないものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q40.reveal1",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ワルファリン。",
+      "say": "正解は、4番、ワルファリン。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s10",
+      "id": "q40.reason1",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は「ワルファリン」という内容でした。この設問ではワルファリンが血中薬物濃度モニタリングの対象にならない。ワルファリンの作用の評価には凝固検査を用いる。血中濃度を測定して投与を評価する薬剤と、薬理作用を反映する検査で管理する薬剤を分ける。。問題原本・公式正答。",
+      "say": "4番は、ワルファリンという内容でした。この設問ではワルファリンが血中薬物濃度モニタリングの対象にならない。ワルファリンの作用の評価には凝固検査を用いる。血中濃度を測定して投与を評価する薬剤と、薬理作用を反映する検査で管理する薬剤を分ける。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s11",
+      "id": "q40.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "血中濃度を測定して投与を評価する薬剤と、薬理作用を反映する検査で管理する薬剤を分ける。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "ジゴキシン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q40.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "バルプロ酸",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q40.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "テオフィリン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q40.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "ワルファリン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q40.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,24 +208,39 @@
       "judgement_span": "バンコマイシン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q40.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "薬物モニタリング",
+      "after_segment": [
+        "q40.reason1",
+        "q40.summary1"
+      ],
+      "kind": "compare",
+      "title": "血中薬物濃度モニタリング",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "ワルファリン"
         ],
         [
-          "判断の根拠",
+          "根拠",
           "この設問ではワルファリンが血中薬物濃度モニタリングの対象にならない"
+        ],
+        [
+          "補足",
+          "ワルファリンの作用の評価には凝固検査を用いる"
+        ],
+        [
+          "補足",
+          "血中濃度を測定して投与を評価する薬剤と、薬理作用を反映する検査で管理する薬剤を分ける"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
     }
   ]
 }

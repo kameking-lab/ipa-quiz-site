@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問64。末梢血。",
   "original": {
     "prompt": "末梢血のMay-Giemsa 染色標本（別冊No. 13）を別に示す。\n認められるのはどれか。",
     "conditions": [],
@@ -30,28 +31,29 @@
         "text": "涙滴赤血球"
       }
     ],
-    "answer_official_label": "5"
+    "answer_official_label": "5",
+    "question_official_label": "64"
   },
   "ask": {
-    "text": "認められるのを1つ選んでください。",
+    "text": "末梢血について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q64.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問64。赤血球形態。",
+      "source_ref": "prompt",
+      "say": "問64。末梢血。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q64.figure_notice1",
       "role": "figure_notice",
-      "source_ref": "figure1",
+      "source_ref": "figure-1",
       "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
       "transform_codes": [
         "figure"
@@ -59,130 +61,122 @@
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q64.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "末梢血のMay-Giemsa 染色標本、別冊No. 13、を別に示す。。認められるのはどれか。",
+      "say": "末梢血のエムay、ジーiemsa 染色標本、別冊エヌオー。 13、を別に示す。認められるのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s04",
+      "id": "q64.figure_overview1",
       "role": "figure_overview",
-      "source_ref": "figure1",
-      "say": "午後問64の別冊図、PDF 17ページ。",
+      "source_ref": "figure-1",
+      "say": "午後問64の別冊図、ピー、ディー、エフ 17ページ。",
       "transform_codes": [
-        "figure",
-        "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": null
     },
     {
-      "id": "s05",
+      "id": "q64.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。鎌状赤血球。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s06",
+      "id": "q64.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。菲薄赤血球。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s07",
+      "id": "q64.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。標的赤血球。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s08",
+      "id": "q64.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。有核赤血球。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s09",
+      "id": "q64.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。涙滴赤血球。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s10",
+      "id": "q64.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "認められるのを1つ選んでください。",
+      "say": "末梢血について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s11",
+      "id": "q64.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。涙滴赤血球。",
+      "say": "正解は、5番、涙滴赤血球。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s12",
+      "id": "q64.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「涙滴赤血球」という内容でした。提示標本で認められるのは涙滴赤血球です。涙滴状に一端が細くなる形態を、鎌状、標的状、菲薄な赤血球と区別する。原本のMay-Giemsa染色像を使い、細胞の輪郭と内部の染色性を確認する。。問題原本・公式正答・別冊図。",
+      "say": "5番は、涙滴赤血球という内容でした。提示標本で認められるのは涙滴赤血球です。涙滴状に一端が細くなる形態を、鎌状、標的状、菲薄な赤血球と区別します。原本のエムay、ジーiemsa染色像を使い、細胞の輪郭と内部の染色性を確認します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s13",
+      "id": "q64.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答・別冊図。",
+      "say": "原本のエムay、ジーiemsa染色像を使い、細胞の輪郭と内部の染色性を確認します。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -194,7 +188,9 @@
       "judgement_span": "鎌状赤血球",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q64.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -202,7 +198,9 @@
       "judgement_span": "菲薄赤血球",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q64.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -210,7 +208,9 @@
       "judgement_span": "標的赤血球",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q64.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -218,7 +218,9 @@
       "judgement_span": "有核赤血球",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q64.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -226,37 +228,78 @@
       "judgement_span": "涙滴赤血球",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": [
+        "q64.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q64.reason1",
+        "q64.summary1"
+      ],
+      "kind": "compare",
+      "title": "末梢血",
+      "rows": [
+        [
+          "結論",
+          "涙滴赤血球"
+        ],
+        [
+          "根拠",
+          "提示標本で認められるのは涙滴赤血球である"
+        ],
+        [
+          "補足",
+          "涙滴状に一端が細くなる形態を、鎌状、標的状、菲薄な赤血球と区別する"
+        ],
+        [
+          "補足",
+          "原本のMay-Giemsa染色像を使い、細胞の輪郭と内部の染色性を確認する"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "M",
+      "meaning": "英字・識別記号",
+      "reading": "エム"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字・識別記号",
+      "reading": "ジー"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・識別記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "PDF",
+      "meaning": "英字・識別記号",
+      "reading": "ピー、ディー、エフ"
     }
   ],
   "figures": [
     {
-      "id": "figure1",
+      "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrl": "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-28.webp",
       "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-28.webp",
         "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/appendix-17.webp"
       ]
     }
   ],
   "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-28.webp",
     "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/appendix-17.webp"
-  ],
-  "visuals": [
-    {
-      "after_segment": "s12",
-      "kind": "table",
-      "title": "赤血球形態",
-      "rows": [
-        [
-          "正答の論点",
-          "涙滴赤血球"
-        ],
-        [
-          "判断の根拠",
-          "提示標本で認められるのは涙滴赤血球である"
-        ]
-      ]
-    }
   ]
 }

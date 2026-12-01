@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問6。中間宿主。",
   "original": {
     "prompt": "中間宿主を有するのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "糸状虫"
       }
     ],
-    "answer_official_label": "5"
+    "answer_official_label": "5",
+    "question_official_label": "6"
   },
   "ask": {
-    "text": "中間宿主を有するのを1つ選んでください。",
+    "text": "中間宿主について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q6.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問6。寄生虫。",
+      "source_ref": "prompt",
+      "say": "問6。中間宿主。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q6.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "中間宿主を有するのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q6.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。回 虫。",
+      "say": "1番。回虫。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q6.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。蟯 虫。",
+      "say": "2番。蟯虫。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q6.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。鉤 虫。",
+      "say": "3番。鉤虫。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q6.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。鞭 虫。",
+      "say": "4番。鞭虫。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q6.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。糸状虫。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q6.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "中間宿主を有するのを1つ選んでください。",
+      "say": "中間宿主について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q6.reveal1",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。糸状虫。",
+      "say": "正解は、5番、糸状虫。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s10",
+      "id": "q6.reason1",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「糸状虫」という内容でした。糸状虫は媒介昆虫を中間宿主とする生活環を持つ。ヒト体内の成虫、血液中のミクロフィラリア、昆虫体内での発育をつなげて整理するとよい。回虫、蟯虫、鉤虫、鞭虫との生活環の違いを問う問題です。。問題原本・公式正答。",
+      "say": "5番は、糸状虫という内容でした。糸状虫は媒介昆虫を中間宿主とする生活環を持つ。ヒト体内の成虫、血液中のミクロフィラリア、昆虫体内での発育をつなげて整理するとよい。回虫、蟯虫、鉤虫、鞭虫との生活環の違いを問う問題です。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s11",
+      "id": "q6.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "回虫、蟯虫、鉤虫、鞭虫との生活環の違いを問う問題です。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "回 虫",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q6.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "蟯 虫",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q6.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "鉤 虫",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q6.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "鞭 虫",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q6.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,24 +208,39 @@
       "judgement_span": "糸状虫",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q6.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "寄生虫",
+      "after_segment": [
+        "q6.reason1",
+        "q6.summary1"
+      ],
+      "kind": "compare",
+      "title": "中間宿主",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "糸状虫"
         ],
         [
-          "判断の根拠",
+          "根拠",
           "糸状虫は媒介昆虫を中間宿主とする生活環を持つ"
+        ],
+        [
+          "補足",
+          "ヒト体内の成虫、血液中のミクロフィラリア、昆虫体内での発育をつなげて整理するとよい"
+        ],
+        [
+          "補足",
+          "回虫、蟯虫、鉤虫、鞭虫との生活環の違いを問う問題である"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
     }
   ]
 }

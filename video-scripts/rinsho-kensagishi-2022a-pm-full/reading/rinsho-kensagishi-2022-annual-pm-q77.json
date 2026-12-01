@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問77。TSI 培地に腸内細菌科細菌。",
   "original": {
     "prompt": "TSI 培地に腸内細菌科細菌を接種して1日後の写真（別冊No. 18）を別に示す。\n判定として誤っているのはどれか。",
     "conditions": [],
@@ -30,28 +31,29 @@
         "text": "ブドウ糖からのガス産生"
       }
     ],
-    "answer_official_label": "1"
+    "answer_official_label": "1",
+    "question_official_label": "77"
   },
   "ask": {
-    "text": "判定として誤っているのを1つ選んでください。",
+    "text": "ティー、エス、アイ培地に腸内細菌科細菌について、誤っているものを1つ選んでください。",
     "direction": "incorrect",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q77.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問77。TSI培地。",
+      "source_ref": "prompt",
+      "say": "問77。ティー、エス、アイ培地に腸内細菌科細菌。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q77.figure_notice1",
       "role": "figure_notice",
-      "source_ref": "figure1",
+      "source_ref": "figure-1",
       "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
       "transform_codes": [
         "figure"
@@ -59,130 +61,122 @@
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q77.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
-      "say": "TSI 培地に腸内細菌科細菌を接種して1日後の写真、別冊No. 18、を別に示す。。判定として誤っているのはどれか。",
+      "say": "ティー、エス、アイ培地に腸内細菌科細菌を接種して1日後の写真、別冊エヌオー。 18、を別に示す。判定として誤っているのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s04",
+      "id": "q77.figure_overview1",
       "role": "figure_overview",
-      "source_ref": "figure1",
-      "say": "午後問77の別冊図、PDF 22ページ。",
+      "source_ref": "figure-1",
+      "say": "午後問77の別冊図、ピー、ディー、エフ 22ページ。",
       "transform_codes": [
-        "figure",
-        "label",
-        "number_unit"
+        "figure"
       ],
       "choice_label": null
     },
     {
-      "id": "s05",
+      "id": "q77.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
       "say": "1番。白糖分解。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s06",
+      "id": "q77.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
       "say": "2番。乳糖非分解。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s07",
+      "id": "q77.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
       "say": "3番。ブドウ糖発酵。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s08",
+      "id": "q77.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
       "say": "4番。硫化水素産生。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s09",
+      "id": "q77.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
       "say": "5番。ブドウ糖からのガス産生。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s10",
+      "id": "q77.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "判定として誤っているのを1つ選んでください。",
+      "say": "ティー、エス、アイ培地に腸内細菌科細菌について、誤っているものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s11",
+      "id": "q77.reveal1",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。白糖分解。",
+      "say": "正解は、1番、白糖分解。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s12",
+      "id": "q77.reason1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は「白糖分解」という内容でした。誤った判定は白糖分解です。TSI培地は斜面・高層の色調、黒変、ガス産生を組み合わせて読む。提示像を原本で確認し、ブドウ糖の発酵と、乳糖・白糖に関する判定を分けて考える。。問題原本・公式正答・別冊図。",
+      "say": "1番は、白糖分解という内容でした。誤った判定は白糖分解です。ティー、エス、アイ培地は斜面、高層の色調、黒変、ガス産生を組み合わせて読む。提示像を原本で確認し、ブドウ糖の発酵と、乳糖、白糖に関する判定を分けて考える。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s13",
+      "id": "q77.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答・別冊図。",
+      "say": "提示像を原本で確認し、ブドウ糖の発酵と、乳糖、白糖に関する判定を分けて考える。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -194,7 +188,9 @@
       "judgement_span": "白糖分解",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": [
+        "q77.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -202,7 +198,9 @@
       "judgement_span": "乳糖非分解",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q77.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -210,7 +208,9 @@
       "judgement_span": "ブドウ糖発酵",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q77.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -218,7 +218,9 @@
       "judgement_span": "硫化水素産生",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q77.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -226,37 +228,78 @@
       "judgement_span": "ブドウ糖からのガス産生",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s12"
+      "covered_by": [
+        "q77.reason1"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q77.reason1",
+        "q77.summary1"
+      ],
+      "kind": "compare",
+      "title": "TSI 培地に腸内細菌科細菌",
+      "rows": [
+        [
+          "結論",
+          "白糖分解"
+        ],
+        [
+          "根拠",
+          "誤った判定は白糖分解である"
+        ],
+        [
+          "補足",
+          "TSI培地は斜面・高層の色調、黒変、ガス産生を組み合わせて読む"
+        ],
+        [
+          "補足",
+          "提示像を原本で確認し、ブドウ糖の発酵と、乳糖・白糖に関する判定を分けて考える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "TSI",
+      "meaning": "英字・識別記号",
+      "reading": "ティー、エス、アイ"
+    },
+    {
+      "literal": "N",
+      "meaning": "英字・識別記号",
+      "reading": "エヌ"
+    },
+    {
+      "literal": "PDF",
+      "meaning": "英字・識別記号",
+      "reading": "ピー、ディー、エフ"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・約物・記号の読み",
+      "reading": "、"
     }
   ],
   "figures": [
     {
-      "id": "figure1",
+      "id": "figure-1",
       "kind": "diagram",
       "audio_mode": "overview",
+      "gist_note": "",
+      "imageUrl": "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-33.webp",
       "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-33.webp",
         "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/appendix-22.webp"
       ]
     }
   ],
   "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/page-33.webp",
     "https://www.kakomon-ai.jp/questions/rinsho-kensagishi/68-pm/appendix-22.webp"
-  ],
-  "visuals": [
-    {
-      "after_segment": "s12",
-      "kind": "table",
-      "title": "TSI培地",
-      "rows": [
-        [
-          "正答の論点",
-          "白糖分解"
-        ],
-        [
-          "判断の根拠",
-          "誤った判定は白糖分解である"
-        ]
-      ]
-    }
   ]
 }

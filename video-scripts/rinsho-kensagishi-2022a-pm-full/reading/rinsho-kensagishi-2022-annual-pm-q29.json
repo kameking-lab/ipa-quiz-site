@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問29。水溶性ビタミン。",
   "original": {
     "prompt": "水溶性ビタミンはどれか。2つ選べ。",
     "conditions": [],
@@ -33,159 +34,147 @@
     "answer_official_label": [
       "2",
       "5"
-    ]
+    ],
+    "question_official_label": "29"
   },
   "ask": {
-    "text": "水溶性ビタミンを2つ選んでください。",
+    "text": "水溶性ビタミンについて、当てはまるものを2つ選んでください。",
     "direction": "correct",
     "selection": "all"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q29.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問29。ビタミン。",
+      "source_ref": "prompt",
+      "say": "問29。水溶性ビタミン。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q29.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "水溶性ビタミンはどれか。2つ選べ。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q29.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。ビタミンA。",
+      "say": "1番。ビタミンエー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q29.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。ビタミンC。",
+      "say": "2番。ビタミンシー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q29.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。ビタミンE。",
+      "say": "3番。ビタミンイー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q29.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。ビタミンK。",
+      "say": "4番。ビタミンケー。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q29.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。葉 酸。",
+      "say": "5番。葉酸。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q29.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "水溶性ビタミンを2つ選んでください。",
+      "say": "水溶性ビタミンについて、当てはまるものを2つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q29.reveal1",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ビタミンC。",
+      "say": "正解は、2番、ビタミンシー。5番、葉酸。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
-      "choice_label": "2"
+      "choice_label": [
+        "2",
+        "5"
+      ]
     },
     {
-      "id": "s10",
-      "role": "reveal",
-      "source_ref": "choices[5]",
-      "say": "正解は5番。葉 酸。",
-      "transform_codes": [
-        "label",
-        "format"
-      ],
-      "choice_label": "5"
-    },
-    {
-      "id": "s11",
+      "id": "q29.reason1",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は「ビタミンC」という内容でした。ビタミンCと葉酸は水溶性ビタミンです。一方、ビタミンA・E・Kは脂溶性に分類される。水溶性にはビタミンB群とビタミンCが含まれ、葉酸もB群の一つとして位置付けると分類を整理できる。。問題原本・公式正答。",
+      "say": "2番は、ビタミンシーという内容でした。ビタミンシーと葉酸は水溶性ビタミンです。一方、ビタミンエー、イー、ケーは脂溶性に分類されます。水溶性にはビタミンビー群とビタミンシーが含まれ、葉酸もビー群の一つとして位置付けると分類を整理できます。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s12",
+      "id": "q29.reason2",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は「葉 酸」という内容でした。ビタミンCと葉酸は水溶性ビタミンです。一方、ビタミンA・E・Kは脂溶性に分類される。水溶性にはビタミンB群とビタミンCが含まれ、葉酸もB群の一つとして位置付けると分類を整理できる。。問題原本・公式正答。",
+      "say": "5番は、葉酸という内容でした。ビタミンシーと葉酸は水溶性ビタミンです。一方、ビタミンエー、イー、ケーは脂溶性に分類されます。水溶性にはビタミンビー群とビタミンシーが含まれ、葉酸もビー群の一つとして位置付けると分類を整理できます。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s13",
+      "id": "q29.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "水溶性にはビタミンビー群とビタミンシーが含まれ、葉酸もビー群の一つとして位置付けると分類を整理できます。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -197,7 +186,10 @@
       "judgement_span": "ビタミンA",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s11"
+      "covered_by": [
+        "q29.reason1",
+        "q29.reason2"
+      ]
     },
     {
       "choice_label": "2",
@@ -205,7 +197,9 @@
       "judgement_span": "ビタミンC",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s11"
+      "covered_by": [
+        "q29.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -213,7 +207,10 @@
       "judgement_span": "ビタミンE",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s11"
+      "covered_by": [
+        "q29.reason1",
+        "q29.reason2"
+      ]
     },
     {
       "choice_label": "4",
@@ -221,7 +218,10 @@
       "judgement_span": "ビタミンK",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s11"
+      "covered_by": [
+        "q29.reason1",
+        "q29.reason2"
+      ]
     },
     {
       "choice_label": "5",
@@ -229,24 +229,64 @@
       "judgement_span": "葉 酸",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": [
+        "q29.reason2"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s11",
-      "kind": "table",
-      "title": "ビタミン",
+      "after_segment": [
+        "q29.reason1",
+        "q29.reason2",
+        "q29.summary1"
+      ],
+      "kind": "compare",
+      "title": "水溶性ビタミン",
       "rows": [
         [
-          "正答の論点",
-          "ビタミンC"
+          "2番",
+          "ビタミンCと葉酸は水溶性ビタミンである"
         ],
         [
-          "判断の根拠",
+          "5番",
           "ビタミンCと葉酸は水溶性ビタミンである"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "英字・識別記号",
+      "reading": "エー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字・識別記号",
+      "reading": "シー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字・識別記号",
+      "reading": "イー"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字・識別記号",
+      "reading": "ケー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字・識別記号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "・",
+      "meaning": "式・約物・記号の読み",
+      "reading": "、"
     }
   ]
 }

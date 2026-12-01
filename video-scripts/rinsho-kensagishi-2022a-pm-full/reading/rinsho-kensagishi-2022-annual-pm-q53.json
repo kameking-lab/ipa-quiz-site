@@ -5,6 +5,7 @@
     "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07b_01.pdf",
     "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-07seitou.pdf"
   },
+  "title": "問53。電子顕微鏡標本作製時。",
   "original": {
     "prompt": "電子顕微鏡標本作製時の工程と用いる試薬との組合せで正しいのはどれか。",
     "conditions": [],
@@ -30,137 +31,132 @@
         "text": "包 埋 カーボワックス"
       }
     ],
-    "answer_official_label": "3"
+    "answer_official_label": "3",
+    "question_official_label": "53"
   },
   "ask": {
-    "text": "電子顕微鏡標本作製時の工程と用いる試薬との組合せで正しいのを1つ選んでください。",
+    "text": "電子顕微鏡標本作製時について、当てはまるものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
   "segments": [
     {
-      "id": "s01",
+      "id": "q53.title1",
       "role": "title",
-      "source_ref": null,
-      "say": "問53。電子顕微鏡。",
+      "source_ref": "prompt",
+      "say": "問53。電子顕微鏡標本作製時。",
       "transform_codes": [
         "label"
       ],
       "choice_label": null
     },
     {
-      "id": "s02",
+      "id": "q53.prompt1",
       "role": "prompt",
       "source_ref": "prompt",
       "say": "電子顕微鏡標本作製時の工程と用いる試薬との組合せで正しいのはどれか。",
       "transform_codes": [
         "format",
+        "oral_reference",
         "number_unit"
       ],
       "choice_label": null
     },
     {
-      "id": "s03",
+      "id": "q53.choice1",
       "role": "choice",
       "source_ref": "choices[1]",
-      "say": "1番。前固定 オスミウム酸液。",
+      "say": "1番。前固定オスミウム酸液。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "1"
     },
     {
-      "id": "s04",
+      "id": "q53.choice2",
       "role": "choice",
       "source_ref": "choices[2]",
-      "say": "2番。後固定 グルタルアルデヒド液。",
+      "say": "2番。後固定グルタルアルデヒド液。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "2"
     },
     {
-      "id": "s05",
+      "id": "q53.choice3",
       "role": "choice",
       "source_ref": "choices[3]",
-      "say": "3番。脱 水 エタノール。",
+      "say": "3番。脱水エタノール。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s06",
+      "id": "q53.choice4",
       "role": "choice",
       "source_ref": "choices[4]",
-      "say": "4番。置 換 キシレン。",
+      "say": "4番。置換キシレン。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "4"
     },
     {
-      "id": "s07",
+      "id": "q53.choice5",
       "role": "choice",
       "source_ref": "choices[5]",
-      "say": "5番。包 埋 カーボワックス。",
+      "say": "5番。包埋カーボワックス。",
       "transform_codes": [
         "label",
-        "format",
         "number_unit"
       ],
       "choice_label": "5"
     },
     {
-      "id": "s08",
+      "id": "q53.ask1",
       "role": "ask",
       "source_ref": "prompt",
-      "say": "電子顕微鏡標本作製時の工程と用いる試薬との組合せで正しいのを1つ選んでください。",
+      "say": "電子顕微鏡標本作製時について、当てはまるものを1つ選んでください。",
       "transform_codes": [
-        "oral_reference",
-        "oral_syntax",
-        "number_unit"
+        "oral_reference"
       ],
       "choice_label": null
     },
     {
-      "id": "s09",
+      "id": "q53.reveal1",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。脱 水 エタノール。",
+      "say": "正解は、3番、脱水エタノール。",
       "transform_codes": [
         "label",
-        "format"
+        "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s10",
+      "id": "q53.reason1",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は「脱 水 エタノール」という内容でした。電子顕微鏡標本作製では脱水にエタノールを用いるため、選択肢3が正しい。前固定と後固定の試薬を入れ替えた記述や、光学顕微鏡標本の工程と混同した選択肢に注意し、工程と試薬を一組で整理する。。問題原本・公式正答。",
+      "say": "3番は、脱水エタノールという内容でした。電子顕微鏡標本作製では脱水にエタノールを用いるため、選択肢3が正しい。前固定と後固定の試薬を入れ替えた記述や、光学顕微鏡標本の工程と混同した選択肢に注意し、工程と試薬を一組で整理します。",
       "transform_codes": [
+        "label",
         "oral_syntax",
         "number_unit"
       ],
       "choice_label": "3"
     },
     {
-      "id": "s11",
+      "id": "q53.summary1",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "問題原本・公式正答。",
+      "say": "前固定と後固定の試薬を入れ替えた記述や、光学顕微鏡標本の工程と混同した選択肢に注意し、工程と試薬を一組で整理します。",
       "transform_codes": [
-        "oral_syntax",
-        "number_unit"
+        "oral_syntax"
       ],
       "choice_label": null
     }
@@ -172,7 +168,9 @@
       "judgement_span": "前固定 オスミウム酸液",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q53.reason1"
+      ]
     },
     {
       "choice_label": "2",
@@ -180,7 +178,9 @@
       "judgement_span": "後固定 グルタルアルデヒド液",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q53.reason1"
+      ]
     },
     {
       "choice_label": "3",
@@ -188,7 +188,9 @@
       "judgement_span": "脱 水 エタノール",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": [
+        "q53.reason1"
+      ]
     },
     {
       "choice_label": "4",
@@ -196,7 +198,9 @@
       "judgement_span": "置 換 キシレン",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q53.reason1"
+      ]
     },
     {
       "choice_label": "5",
@@ -204,24 +208,35 @@
       "judgement_span": "包 埋 カーボワックス",
       "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "s10"
+      "covered_by": [
+        "q53.reason1"
+      ]
     }
   ],
   "visuals": [
     {
-      "after_segment": "s10",
-      "kind": "table",
-      "title": "電子顕微鏡",
+      "after_segment": [
+        "q53.reason1",
+        "q53.summary1"
+      ],
+      "kind": "compare",
+      "title": "電子顕微鏡標本作製時",
       "rows": [
         [
-          "正答の論点",
+          "結論",
           "脱 水 エタノール"
         ],
         [
-          "判断の根拠",
-          "電子顕微鏡標本作製では脱水にエタノールを用いるため"
+          "根拠",
+          "電子顕微鏡標本作製では脱水にエタノールを用いるため、選択肢3が正しい"
+        ],
+        [
+          "補足",
+          "前固定と後固定の試薬を入れ替えた記述や、光学顕微鏡標本の工程と混同した選択肢に注意し、工程と試薬を一組で整理する"
         ]
-      ]
+      ],
+      "progressive": true,
+      "caption": "答えを判断する手がかり"
     }
   ]
 }
