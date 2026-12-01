@@ -1,0 +1,291 @@
+{
+  "question_id": "kokuzei-senmonkan-2024-annual-special-b-q3",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007526.pdf#page=3",
+    "answer_url": "https://www.jinji.go.jp/content/000007526.pdf#page=49"
+  },
+  "original": {
+    "prompt": "実数の部分集合である A、B をそれぞれ A＝{x∣x²−2x≦0}、B＝{x∣x²−6x≦−8} とする。集合 A、B を使った等式のうち、正しいのはどれか。ここで、∩は積集合、∪は和集合、上に横線を付けたA、Bはそれぞれ集合A、Bの補集合を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "A∩Bの補集合側＝{x∣0≦x≦2}（Bだけに上線）"
+      },
+      {
+        "label_official": "2",
+        "text": "A∪Bの補集合側＝{x∣x＜2またはx＞4}（Bだけに上線）"
+      },
+      {
+        "label_official": "3",
+        "text": "Aの補集合とBの積集合＝{x∣2≦x≦4}"
+      },
+      {
+        "label_official": "4",
+        "text": "Aの補集合とBの補集合の積集合＝{x∣x＜0またはx＞4}"
+      },
+      {
+        "label_official": "5",
+        "text": "Aの補集合とBの和集合＝{x∣0＜x≦4}"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "集合の共通部分と補集合について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q3.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。集合の共通部分と補集合。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "実数の部分集合である エー、ビー をそれぞれ エー、イコール、波括弧、エックスを満たすエックスの2乗、マイナス、2エックス、は次の値以下、その値は、0、波括弧終わり、ビー、イコール、波括弧、エックスを満たすエックスの2乗、マイナス、6エックス、は次の値以下、その値は、マイナス、8、波括弧終わり、とする。集合 エー、ビー を使った等式のうち、正しいのはどれか。ここで、共通部分、は積集合、和集合、は和集合、上に横線を付けたエー、ビーはそれぞれ集合エー、集合ビーの補集合を表す。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーとビーの補集合の積集合は、0以上2以下。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーとビーの補集合の和集合は、2未満または4を超える。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーの補集合とビーの積集合は、2以上4以下。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。エーの補集合とビーの補集合の積集合は、0未満または4を超える。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。エーの補集合とビーの和集合は、0を超え4以下。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "集合の共通部分と補集合について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。エーの補集合とビーの補集合の積集合は、0未満または4を超える。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "積集合は共通する範囲です。和集合は少なくとも片方に入る範囲、補集合は元の集合に入らない範囲です。条件は、エーの条件 エックスの2乗、マイナス、2エックス、は次の値以下、その値は、0。ビーの条件 エックスの2乗、マイナス、6エックス、は次の値以下、その値は、マイナス、8。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q3.reason10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『エーの補集合とビーの補集合の積集合は、0未満または4を超える』という内容でした。最初の不等式を因数分解すると、エーには0から2が入ります。ビーには2から4が入ります。どちらにも入らないのは、0未満と4より大きい部分です。端の0、4は少なくとも片方に入るので除きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q3.reason11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エーとビーの補集合の積集合は、0以上2以下』という内容でした。エーとビーは2で重なります。エーとビーの補集合に共通する部分は、0以上2未満です。2は含みません。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q3.reason12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『エーとビーの補集合の和集合は、2未満または4を超える』という内容でした。ビーの補集合には2が入りませんが、エーには2が入るので、和集合には2が入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q3.reason13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『エーの補集合とビーの積集合は、2以上4以下』という内容でした。エーの補集合は2を含みません。ビーと共通するのは2より大きく4以下です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q3.reason14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『エーの補集合とビーの和集合は、0を超え4以下』という内容でした。エーの補集合は0未満と2より大きい数です。ビーと合わせると4より大きい数も入ります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q3.summary15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "両方の範囲外。エックス、より小さい、右辺は、0 または エックス、より大きい、右辺は、4。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "A∩Bの補集合側＝{x∣0≦x≦2}（Bだけに上線）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason11"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "A∪Bの補集合側＝{x∣x＜2またはx＞4}（Bだけに上線）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "Aの補集合とBの積集合＝{x∣2≦x≦4}",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason13"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "Aの補集合とBの補集合の積集合＝{x∣x＜0またはx＞4}",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Aの補集合とBの和集合＝{x∣0＜x≦4}",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q3.reason14"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q3.reason09",
+        "q3.reason10"
+      ],
+      "kind": "calc",
+      "title": "集合の共通部分と補集合",
+      "rows": [
+        [
+          "A",
+          "0≦x≦2"
+        ],
+        [
+          "B",
+          "2≦x≦4"
+        ],
+        [
+          "両方の範囲外",
+          "x＜0 または x＞4"
+        ]
+      ],
+      "progressive": true,
+      "caption": "集合の共通部分と補集合",
+      "pinned_numbers": [
+        "Aの条件 x²−2x≦0",
+        "Bの条件 x²−6x≦−8"
+      ]
+    }
+  ]
+}

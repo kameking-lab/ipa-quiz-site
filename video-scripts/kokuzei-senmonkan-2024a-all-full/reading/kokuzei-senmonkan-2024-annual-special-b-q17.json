@@ -1,0 +1,243 @@
+{
+  "question_id": "kokuzei-senmonkan-2024-annual-special-b-q17",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007526.pdf#page=11",
+    "answer_url": "https://www.jinji.go.jp/content/000007526.pdf#page=49"
+  },
+  "original": {
+    "prompt": "16進数の小数0.148を10進数の分数で表したものとして正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "9/512"
+      },
+      {
+        "label_official": "2",
+        "text": "41/512"
+      },
+      {
+        "label_official": "3",
+        "text": "73/512"
+      },
+      {
+        "label_official": "4",
+        "text": "37/250"
+      },
+      {
+        "label_official": "5",
+        "text": "13/64"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "16進小数と10進分数について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。16進小数と10進分数。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "16進数の小数0.148を10進数の分数で表したものとして正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.choice02",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。512分の9。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q17.choice03",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。512分の41。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.choice04",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。512分の73。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q17.choice05",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。250分の37。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q17.choice06",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。64分の13。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q17.ask07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "16進小数と10進分数について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reveal08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。512分の41。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.reason09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "小数点より右の桁は、左から底の逆数、逆数の2乗、逆数の3乗の位になります。条件は、16進表記 0.148。底16。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reason10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『512分の41』という内容でした。16進の0.148は、16分の1足す256分の4足す4096分の8です。分母を512にそろえると、32足す8足す1で、512分の41です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q17.summary11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "通分。括弧、32、プラス、8、プラス、1、括弧終わり、割る、512、イコール、512分の41。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "9/512",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.reason10"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "41/512",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q17.reason10"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "73/512",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.reason10"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "37/250",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.reason10"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "13/64",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q17.reason10"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q17.reason09",
+        "q17.reason10"
+      ],
+      "kind": "calc",
+      "title": "16進小数と10進分数",
+      "rows": [
+        [
+          "位で分ける",
+          "1/16+4/256+8/4096"
+        ],
+        [
+          "通分",
+          "(32+8+1)/512=41/512"
+        ]
+      ],
+      "progressive": false,
+      "caption": "16進小数と10進分数",
+      "pinned_numbers": [
+        "16進表記 0.148",
+        "底16"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "question_id": "kokuzei-senmonkan-2024-annual-special-b-q22",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007526.pdf#page=13",
+    "answer_url": "https://www.jinji.go.jp/content/000007526.pdf#page=49"
+  },
+  "original": {
+    "prompt": "次の表のCPI（Cycles Per Instruction）と構成比率で、3種類の演算命令A、B、Cが合計1,000,000命令実行されるプログラムがある。クロック周波数が4 GHzのプロセッサで実行するとき、プログラムの実行に必要な時間として最も妥当なのはどれか。ただし、対象となる演算以外の時間は無視できるものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.1ミリ秒"
+      },
+      {
+        "label_official": "2",
+        "text": "0.7ミリ秒"
+      },
+      {
+        "label_official": "3",
+        "text": "1.0ミリ秒"
+      },
+      {
+        "label_official": "4",
+        "text": "1.4ミリ秒"
+      },
+      {
+        "label_official": "5",
+        "text": "7.0ミリ秒"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "プロセッサの実行時間について、最も妥当なものを1つ選びなさい。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q22.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問22。プロセッサの実行時間。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表のシーピーアイ、括弧、シー、ワイ、シー、エル、イー、エス ピー、イー、アール アイ、エヌ、エス、ティー、アール、ユー、シー、ティー、アイ、オー、エヌ、括弧終わり、と構成比率で、3種類の演算命令エー、ビー、シーが合計1000000命令実行されるプログラムがある。クロック周波数が4 ジーエイチゼットのプロセッサで実行するとき、プログラムの実行に必要な時間として最も妥当なのはどれか。ただし、対象となる演算以外の時間は無視できるものとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.figure_overview03",
+      "role": "figure_overview",
+      "source_ref": "figure",
+      "say": "表では、演算命令エーは、シーピーアイ3、構成比30パーセントです。ビーは7と10パーセントです。シーは2と60パーセントです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.choice04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.1ミリ秒。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q22.choice05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.7ミリ秒。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.choice06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1.0ミリ秒。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q22.choice07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.4ミリ秒。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q22.choice08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。7.0ミリ秒。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q22.ask09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロセッサの実行時間について、最も妥当なものを1つ選びなさい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reveal10",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。0.7ミリ秒。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.reason11",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "CPIは1命令を処理するのに必要な時計の刻みの数です。命令の種類ごとに割合を掛け、全体の平均を求めます。条件は、合計100万命令。4 ジーエイチゼット。シーピーアイ 3、かける、7、かける、2。構成比 30、パーセント、かける、10、パーセント、かける、60、パーセント。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q22.reason12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『0.7ミリ秒』という内容でした。CPIはエーが3、ビーが7、シーが2です。割合は順に30パーセント、10パーセント、60パーセントです。平均は0.9足す0.7足す1.2で2.8です。100万命令で280万刻み。毎秒40億刻みで割ると、0.7ミリ秒です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q22.summary13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実行時間。2.8、かける、10の6乗、割る、括弧、4、かける、10の9乗、括弧終わり、イコール、0.7ミリ秒。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.1ミリ秒",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q22.reason12"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "0.7ミリ秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q22.reason12"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1.0ミリ秒",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q22.reason12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.4ミリ秒",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q22.reason12"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "7.0ミリ秒",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q22.reason12"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure",
+      "kind": "table",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokuzei-senmonkan/2024-annual-special-b/q22.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q22.reason11",
+        "q22.reason12"
+      ],
+      "kind": "calc",
+      "title": "プロセッサの実行時間",
+      "rows": [
+        [
+          "平均CPI",
+          "3×0.30+7×0.10+2×0.60=2.8"
+        ],
+        [
+          "実行時間",
+          "2.8×10⁶/(4×10⁹)=0.7 ms"
+        ]
+      ],
+      "progressive": false,
+      "caption": "プロセッサの実行時間",
+      "pinned_numbers": [
+        "合計100万命令",
+        "4 GHz",
+        "CPI 3・7・2",
+        "構成比 30%・10%・60%"
+      ]
+    }
+  ]
+}
