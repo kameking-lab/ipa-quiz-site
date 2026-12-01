@@ -1,0 +1,199 @@
+{
+  "question_id": "josanshi-2025-annual-am-q24",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04seitou.pdf"
+  },
+  "original": {
+    "prompt": "産科医療補償制度について正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "早産児は補償対象ではない。"
+      },
+      {
+        "label_official": "2",
+        "text": "分娩に関連した母親の後遺症も補償される。"
+      },
+      {
+        "label_official": "3",
+        "text": "脳性麻痺発症の再発防止への取り組みを行っている。"
+      },
+      {
+        "label_official": "4",
+        "text": "補償金は分娩機関を通して妊産婦（子ども）に支払われる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "産科医療補償制度について正しいのはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問24。産科医療補償制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "産科医療補償制度について正しいのはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。早産児は補償対象ではない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。分娩に関連した母親の後遺症も補償される。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。脳性麻痺発症の再発防止への取り組みを行っている。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。補償金は分娩機関を通して妊産婦、子ども、に支払われる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "産科医療補償制度について正しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。脳性麻痺発症の再発防止への取り組みを行っている。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "個別事例の原因分析を集積し、同様の脳性麻痺の再発を防ぐ取組が制度の柱です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。早産児というだけで一律に補償対象から外れるわけではなく、在胎週数・出生体重等の制度上の要件で判断します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。制度は分娩に関連して重度脳性麻痺となった児を補償するもので、母親の後遺症一般を対象としません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。補償金は制度の仕組みに従って対象児・保護者に支払われ、分娩機関が妊産婦に交付するという説明は誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "制度には、家族への補償に加えて原因を分析し再発を防ぐ役割があります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "早産児は補償対象ではない。",
+      "error_span": "早産児は補償対象ではない。",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "分娩に関連した母親の後遺症も補償される。",
+      "error_span": "分娩に関連した母親の後遺症も補償される。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "脳性麻痺発症の再発防止への取り組みを行っている。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "補償金は分娩機関を通して妊産婦（子ども）に支払われる。",
+      "error_span": "補償金は分娩機関を通して妊産婦（子ども）に支払われる。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "個別事例の原因分析を集積し、同様の脳性麻痺の再発を防ぐ取組が制度の柱です。",
+      "source": "https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/kenkou_iryou/iryou/i-anzen/sanka-iryou/index.html"
+    }
+  ]
+}

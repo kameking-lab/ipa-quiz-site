@@ -1,0 +1,225 @@
+{
+  "question_id": "josanshi-2025-annual-am-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04seitou.pdf"
+  },
+  "original": {
+    "prompt": "A さん（30 歳、販売員）は月経不順を主訴に産婦人科を受診した。検査の結果、\n多囊胞性卵巣症候群〈PCOS〉と診断された。BMI 26.5、血圧126/78　mmHg、既往\n歴に特記事項はない。下肢浮腫はないが「夕方に足がむくんでいることがあります」\nと話す。\n　妊娠を希望するA さんに最初に必要な指導はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "安　静"
+      },
+      {
+        "label_official": "2",
+        "text": "減　塩"
+      },
+      {
+        "label_official": "3",
+        "text": "減　量"
+      },
+      {
+        "label_official": "4",
+        "text": "水分制限"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "妊娠を希望するエーさんに最初に必要な指導はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。月経不順と妊娠希望。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさん、30歳、販売員、は月経不順を主訴に産婦人科を受診した。検査の結果、多囊胞性卵巣症候群、ピー・シー・オー・エス、と診断された。ビー・エム・アイ26.5、血圧126対78ミリメートル水銀柱、既往歴に特記事項はない。下肢浮腫はないが、夕方に足がむくんでいることがあります、と話す。妊娠を希望するエーさんに最初に必要な指導はどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。安静。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。減塩。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。減量。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。水分制限。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "妊娠を希望するエーさんに最初に必要な指導はどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。減量。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "ビー・エム・アイ26.5のピー・シー・オー・エスでは、適切な食事と運動による減量が代謝状態と排卵機能の改善に役立つため優先します。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。安静は排卵障害や体重過多の改善に結び付かず、特別な安静適応も示されていない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。高血圧や明らかな体液貯留はなく、減塩を最初の妊娠支援策とする根拠は乏しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。脱水を招く水分制限はピー・シー・オー・エスの排卵障害への対策になりません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "妊娠前の支援では、排卵に関わる背景から優先する指導を考えます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "安　静",
+      "error_span": "安　静",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "減　塩",
+      "error_span": "減　塩",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "減　量",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "水分制限",
+      "error_span": "水分制限",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mmHg",
+      "meaning": "単位",
+      "reading": "ミリメートル水銀柱"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "PCOS",
+      "meaning": "ピー・シー・オー・エス",
+      "reading": "ピー・シー・オー・エス"
+    },
+    {
+      "literal": "BMI",
+      "meaning": "ビー・エム・アイ",
+      "reading": "ビー・エム・アイ"
+    }
+  ]
+}

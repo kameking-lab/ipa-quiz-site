@@ -1,0 +1,221 @@
+{
+  "question_id": "josanshi-2025-annual-pm-q47",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04seitou.pdf"
+  },
+  "original": {
+    "prompt": "次の文を読み47～49 の問いに答えよ。\n　A さん（30 歳、初妊婦）は妊娠12 週である。仕事は物流センターで商品の仕分けラ\nインを管理している。本日、妊婦健康診査で産婦人科クリニックを受診した。妊娠経\n過は順調だが、退職を検討している。A さんは「職場では冷凍食品が担当で、マイナ\nス15 ℃の倉庫で作業するときもあります。職場は男性が多く、これまで妊娠した社\n員はいません。妊娠したことをそろそろ上司に話すので、退職のこともまとめて伝え\nた方がよいかなと思っています。出産後も仕事を続けたい気持ちはありますが」と話\nす。\n\nA さんの現在の就労環境の改善に関係する法律はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "雇用保険法"
+      },
+      {
+        "label_official": "2",
+        "text": "母体保護法"
+      },
+      {
+        "label_official": "3",
+        "text": "労働基準法"
+      },
+      {
+        "label_official": "4",
+        "text": "児童虐待の防止等に関する法律〈児童虐待防止法〉"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "エーさんの現在の就労環境の改善に関係する法律はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問47。妊娠中の就労環境。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "問47から問49までの共通事例です。エーさん、30歳、初妊婦、は妊娠12週である。仕事は物流センターで商品の仕分けラインを管理している。本日、妊婦健康診査で産婦人科クリニックを受診した。妊娠経過は順調だが、退職を検討している。エーさんは、職場では冷凍食品が担当で、マイナス15度の倉庫で作業するときもあります。職場は男性が多く、これまで妊娠した社員はいません。妊娠したことをそろそろ上司に話すので、退職のこともまとめて伝えた方がよいかなと思っています。出産後も仕事を続けたい気持ちはありますが、と話す。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エーさんの現在の就労環境の改善に関係する法律はどれか。",
+      "transform_codes": [
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。雇用保険法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。母体保護法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。労働基準法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。児童虐待の防止等に関する法律、児童虐待防止法。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エーさんの現在の就労環境の改善に関係する法律はどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。労働基準法。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "妊産婦の危険有害業務や著しい寒冷な場所での就業に関する規定は労働基準法にある。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。雇用保険法は失業等給付や育児休業給付に関わるが、寒冷環境での就業制限の根拠ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。母体保護法は人工妊娠中絶等を規定し、就業環境の改善に直接対応しません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番について。児童虐待防止法は児童虐待の予防・通告等に関する法律です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "妊産婦が従事する作業の環境や負担には、労働上の保護規定があります。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "雇用保険法",
+      "error_span": "雇用保険法",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "母体保護法",
+      "error_span": "母体保護法",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "労働基準法",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "児童虐待の防止等に関する法律〈児童虐待防止法〉",
+      "error_span": "児童虐待の防止等に関する法律〈児童虐待防止法〉",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "℃",
+      "meaning": "単位",
+      "reading": "度、摂氏"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+{
+  "question_id": "josanshi-2025-annual-am-q5",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-04seitou.pdf"
+  },
+  "original": {
+    "prompt": "妊婦健康診査の未受診者が搬送されて2 時間後に正常分娩で出産した。新生児の\nApgar〈アプガー〉スコアは1 分後9 点、5 分後10 点。身長47 cm、体重2,780 g\nであった。\n　在胎週数を推定するためにDubowitz 法を用いて神経学的所見の評価を行うのに\n適切な時期はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "出生30 分後"
+      },
+      {
+        "label_official": "2",
+        "text": "出生2 時間後"
+      },
+      {
+        "label_official": "3",
+        "text": "出生12 時間後"
+      },
+      {
+        "label_official": "4",
+        "text": "出生36 時間後"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "在胎週数を推定するためにデュボウィッツ法を用いて神経学的所見の評価を行うのに適切な時期はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。新生児の在胎週数評価。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "妊婦健康診査の未受診者が搬送されて2時間後に正常分娩で出産した。新生児のアプガー、アプガー、スコアは1分後9点、5分後10点。身長47センチメートル、体重2780グラムであった。在胎週数を推定するためにデュボウィッツ法を用いて神経学的所見の評価を行うのに適切な時期はどれか。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。出生30分後。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。出生2時間後。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。出生12時間後。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。出生36時間後。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "在胎週数を推定するためにデュボウィッツ法を用いて神経学的所見の評価を行うのに適切な時期はどれか。一つ選んでください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。出生36時間後。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "デュボウィッツ法では新生児の身体・神経学的所見から在胎週数を推定します。出生直後の移行期を避け、この設問では36時間後を選びます。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について。出生直後30分は子宮外環境への移行期で、神経学的所見による在胎週数評価には早い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について。出生2時間後も移行期の影響が残り得て、評価時期としては早い。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について。出生12時間後は出生後の神経学的適応が安定する前で、選択肢中の適切な時期ではありません。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "在胎週数の評価では、出生後の身体所見と神経学的所見を組み合わせます。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "出生30 分後",
+      "error_span": "出生30 分後",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "出生2 時間後",
+      "error_span": "出生2 時間後",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "出生12 時間後",
+      "error_span": "出生12 時間後",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "出生36 時間後",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "Dubowitz",
+      "meaning": "デュボウィッツ",
+      "reading": "デュボウィッツ"
+    },
+    {
+      "literal": "Apgar",
+      "meaning": "アプガー",
+      "reading": "アプガー"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "Dubowitz法では新生児の身体・神経学的所見から在胎週数を推定します。出生直後の移行期を避け、この設問では36時間後を選びます。",
+      "source": "https://pubmed.ncbi.nlm.nih.gov/5430794/"
+    }
+  ]
+}
