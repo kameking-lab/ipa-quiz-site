@@ -1,0 +1,306 @@
+{
+  "question_id": "rigaku-ryohoshi-2022-annual-pm-q38",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-08b_01.pdf#page=28",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp220421-08seitou.pdf#page=1"
+  },
+  "original": {
+    "prompt": "新型コロナウイルス（COVID-19）による肺炎後の患者に呼吸機能検査を行ったところ、努力性肺活量は5.00 Lで、1秒率は80％であった。\n年齢、性別、体格をもとに計算した1秒量の予測値が3.46 Lであるとき、％一秒量（％FEV₁）で正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "76 %"
+      },
+      {
+        "label_official": "2",
+        "text": "86 %"
+      },
+      {
+        "label_official": "3",
+        "text": "96 %"
+      },
+      {
+        "label_official": "4",
+        "text": "106 %"
+      },
+      {
+        "label_official": "5",
+        "text": "116 %"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": null,
+      "say": "問38。理学療法士。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新型コロナウイルス、COVID-19、による肺炎後の患者に呼吸機能検査を行ったところ、努力性肺活量は5.00リットルで、1秒率は80パーセントであった。。年齢、性別、体格をもとに計算した1秒量の予測値が3.46リットルであるとき、％一秒量、％FEV添字1、で正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。76パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。86パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。96パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。106パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。116パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。116パーセント。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "条件は、5.00リットル、1秒、80パーセント、3.46リットルです。5番は「116パーセント」という内容でした。4.00リットルを3.46リットルで割り、百分率に直すと約116パーセントになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「76パーセント」という内容でした。76パーセントなら予測値を下回るが、算出した実測値4.00リットルは予測値3.46リットルを上回る。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「86パーセント」という内容でした。86パーセントは予測値を実測値で割ったときの数値に近い。％一秒量では実測値が分子になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「96パーセント」という内容でした。96パーセントも予測値未満の値であり、実測値と予測値の大小に合わない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「106パーセント」という内容でした。実測値は予測値より約16パーセント大きく、約6パーセントではありません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "4.00リットルを3.46リットルで割り、百分率に直すと約116パーセントになる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "76 %",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "86 %",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "96 %",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "106 %",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "116 %",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "理学療法士",
+      "progressive": true,
+      "rows": [
+        [
+          "手順1",
+          "実測1秒量は5.00 L×0.80=4.00 L"
+        ],
+        [
+          "手順2",
+          "%一秒量は実測値を予測値で割った百分率なので、4.00÷3.46×100≒116%となる"
+        ]
+      ],
+      "pinned_numbers": [
+        "5.00 L",
+        "1秒",
+        "80%",
+        "3.46 L"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "L",
+      "meaning": "数値の単位",
+      "reading": "リットル"
+    },
+    {
+      "literal": "％",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "₁",
+      "meaning": "下付き文字",
+      "reading": "添字1"
+    },
+    {
+      "literal": "%",
+      "meaning": "数値の単位",
+      "reading": "パーセント"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "実測1秒量は5.00 L×0.80＝4.00 L。",
+      "source": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/tp220421-08_09.html"
+    }
+  ]
+}
