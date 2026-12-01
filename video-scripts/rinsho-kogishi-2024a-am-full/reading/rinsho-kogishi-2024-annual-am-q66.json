@@ -1,0 +1,292 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-am-q66",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38am.pdf#page=26",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "成人男性（体重50 kg）に対する人工呼吸器装着の初期設定として適切でないのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "換気回数を12 回/分とした。"
+      },
+      {
+        "label_official": "2",
+        "text": "1 回換気量を500 mL とした。"
+      },
+      {
+        "label_official": "3",
+        "text": "吸気時間と呼気時間の比（I：E 比）を2 ：1 とした。"
+      },
+      {
+        "label_official": "4",
+        "text": "呼気終末陽圧（PEEP）を3 cmH2O とした。"
+      },
+      {
+        "label_official": "5",
+        "text": "トリガ感度を-1 ～-2 cmH2O とした。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "成人男性、体重50キログラム、に対する人工呼吸器装着の初期設定として適切でないのはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問66。人工呼吸器の初期設定。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "成人男性、体重50キログラム、に対する人工呼吸器装着の初期設定として適切でないのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。換気回数を1分に12回とした。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1回換気量を500ミリリットルとした。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。吸気時間と呼気時間の比、アイ対イー比を2対1とした。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。呼気終末陽圧、ピープを3センチメートル水柱とした。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。トリガ感度をマイナス1からマイナス2センチメートル水柱とした。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "成人男性、体重50キログラム、に対する人工呼吸器装着の初期設定として適切でないのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。吸気時間と呼気時間の比、アイ対イー比を2対1としたです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「吸気時間と呼気時間の比、アイ対イー比を2対1とした」という内容でした。吸気は空気を吸う時間、呼気は吐く時間です。2対1では、吸う時間が吐く時間の2倍です。これは吐く時間を長めに取る通常の初期設定とは異なり、逆比換気と呼びます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「換気回数を1分に12回とした」という内容でした。換気回数は、1分当たりの呼吸の回数です。この問いでは回数12が選ぶ条件ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「1回換気量を500ミリリットルとした」という内容でした。1回換気量は、1回の呼吸で入れる空気の量です。ここでは他の項目と比べ、吸気が呼気より長い設定を選びます。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「呼気終末陽圧、ピープを3センチメートル水柱とした」という内容でした。ピープは息を吐き終えたときに残す圧です。吸気と呼気の時間の比とは異なる調整です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「トリガ感度をマイナス1からマイナス2センチメートル水柱とした」という内容でした。トリガ感度は、患者が吸おうとしたことを検出する強さを表します。吸気を長く設定する内容には当たりません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "吸気は空気を吸う時間、呼気は吐く時間です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "換気回数を12 回/分とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1 回換気量を500 mL とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "吸気時間と呼気時間の比（I：E 比）を2 ：1 とした。",
+      "error_span": "吸気時間と呼気時間の比（I：E 比）を2 ：1 とした。",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "呼気終末陽圧（PEEP）を3 cmH2O とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "トリガ感度を-1 ～-2 cmH2O とした。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "kg",
+      "meaning": "単位",
+      "reading": "キログラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "単位",
+      "reading": "毎"
+    },
+    {
+      "literal": "mL",
+      "meaning": "単位",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    },
+    {
+      "literal": "cmH2O",
+      "meaning": "単位",
+      "reading": "センチメートル水柱"
+    },
+    {
+      "literal": "-",
+      "meaning": "負の符号",
+      "reading": "マイナス"
+    }
+  ]
+}

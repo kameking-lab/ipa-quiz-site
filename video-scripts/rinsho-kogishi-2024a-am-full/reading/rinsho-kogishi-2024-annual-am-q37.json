@@ -1,0 +1,297 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-am-q37",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38am.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "ロボット支援下腹腔鏡手術について正しいのはどれか。\nａ．全身麻酔下で実施する。\nｂ．手術器具を腹腔に入れて手術する。\nｃ．開腹手術の準備は不要である。\nｄ．プログラムに基づいたロボットによる自律的手術である。\nｅ．操作用コンソールは患者と異なる部屋に設置できる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ、ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｄ、ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｂ、ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｃ、ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ロボット支援下腹腔鏡手術について正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問37。ロボット支援下腹腔鏡手術。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ロボット支援下腹腔鏡手術について正しいのはどれか。aの記述、全身麻酔下で実施する。bの記述、手術器具を腹腔に入れて手術する。cの記述、開腹手術の準備は不要である。dの記述、プログラムに基づいたロボットによる自律的手術である。eの記述、操作用コンソールは患者と異なる部屋に設置できる。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。a、b、c。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。a、b、e。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。a、d、e。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。b、c、d。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。c、d、e。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ロボット支援下腹腔鏡手術について正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。a、b、eです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「a、b、e」という内容でした。a、b、eはいずれも正しい。全身麻酔下で行い、器具を腹腔内へ挿入し、コンソールは患者から離して設置できます。正解。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「a、b、c」という内容でした。a、bは正しいが、cが誤り。出血や操作困難の際は開腹手術へ移行するため、その準備は必要です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「a、d、e」という内容でした。a、eは正しいが、dが誤り。ロボットは術者の操作に従って動くマスタ、スレーブ式で、プログラムによる自律手術ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「b、c、d」という内容でした。c、dがともに誤り。開腹手術の準備は必要で、自律的手術でもない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「c、d、e」という内容でした。c、dが誤り。eだけが正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "要点は、a、b、eはいずれも正しい。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｃ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ、ｄ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ、ｅ",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "a.",
+      "meaning": "記述ラベル",
+      "reading": "aの記述、"
+    },
+    {
+      "literal": "b.",
+      "meaning": "記述ラベル",
+      "reading": "bの記述、"
+    },
+    {
+      "literal": "c.",
+      "meaning": "記述ラベル",
+      "reading": "cの記述、"
+    },
+    {
+      "literal": "d.",
+      "meaning": "記述ラベル",
+      "reading": "dの記述、"
+    },
+    {
+      "literal": "e.",
+      "meaning": "記述ラベル",
+      "reading": "eの記述、"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "ロボット支援下腹腔鏡手術",
+      "rows": [
+        [
+          "選ぶ記述",
+          "a、b、e"
+        ],
+        [
+          "判断の理由",
+          "a、b、eはいずれも正しい"
+        ]
+      ]
+    }
+  ]
+}

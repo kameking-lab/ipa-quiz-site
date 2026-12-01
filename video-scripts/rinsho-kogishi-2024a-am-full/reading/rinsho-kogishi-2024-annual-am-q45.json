@@ -1,0 +1,276 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-am-q45",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38am.pdf#page=17",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "誤っている組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "FMEA ― 故障モード影響解析"
+      },
+      {
+        "label_official": "2",
+        "text": "FTA ― 故障の木解析"
+      },
+      {
+        "label_official": "3",
+        "text": "MTBF ― 平均動作不能時間"
+      },
+      {
+        "label_official": "4",
+        "text": "MTTR ― 平均修復時間"
+      },
+      {
+        "label_official": "5",
+        "text": "アベイラビリティ ― 機器の利用可能な確率"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "誤っている組合せはどれですか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問45。臨床工学技士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "誤っている組合せはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。FMEA ―故障モード影響解析。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。FTA ―故障の木解析。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。MTBF ―平均動作不能時間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。MTTR ―平均修復時間。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。アベイラビリティ―機器の利用可能な確率。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "誤っている組合せはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。MTBF ―平均動作不能時間です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「MTBF ―平均動作不能時間」という内容でした。誤りの組合せです。MTBFは平均故障間隔で、平均動作不能時間ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「FMEA ―故障モード影響解析」という内容でした。FMEAはFailure Mode and Effects Analysis、故障モード影響解析、で、部品の故障モードがシステムに与える影響を下から上へ解析する手法です。正しい組合せです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「FTA ―故障の木解析」という内容でした。FTAはFault Tree Analysis、故障の木解析、で、望ましくない事象から原因を上から下へ展開する手法です。正しい組合せです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「MTTR ―平均修復時間」という内容でした。MTTRはMean Time To Repair、平均修復時間、で、故障から修復完了までの平均時間です。正しい組合せです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「アベイラビリティ―機器の利用可能な確率」という内容でした。アベイラビリティ、可用性、は、機器が必要なときに使用できる確率です。MTBF割る、MTBFプラスMTTR、で表されます。正しい組合せです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "誤りの組合せです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "FMEA ― 故障モード影響解析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "FTA ― 故障の木解析",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "MTBF ― 平均動作不能時間",
+      "error_span": "MTBF ― 平均動作不能時間",
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "MTTR ― 平均修復時間",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "アベイラビリティ ― 機器の利用可能な確率",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "臨床工学技士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "MTBF ― 平均動作不能時間"
+        ],
+        [
+          "判断の理由",
+          "誤りの組合せです"
+        ]
+      ]
+    }
+  ]
+}

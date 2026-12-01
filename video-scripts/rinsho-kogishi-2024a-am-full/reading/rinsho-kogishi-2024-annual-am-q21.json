@@ -1,0 +1,272 @@
+{
+  "question_id": "rinsho-kogishi-2024-annual-am-q21",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/38am.pdf",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/38ans.pdf"
+  },
+  "original": {
+    "prompt": "正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "男性は乳癌を発症しない。"
+      },
+      {
+        "label_official": "2",
+        "text": "子宮頸癌の発症にはEB ウイルスが関与する。"
+      },
+      {
+        "label_official": "3",
+        "text": "子宮体癌の危険因子に経産婦がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "子宮筋腫は閉経にて退縮する。"
+      },
+      {
+        "label_official": "5",
+        "text": "卵巣腫瘍は精巣腫瘍よりも発生数が少ない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "正しいのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。臨床工学技士。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。男性は乳癌を発症しない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。子宮頸癌の発症にはEBウイルスが関与する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。子宮体癌の危険因子に経産婦がある。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。子宮筋腫は閉経にて退縮する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。卵巣腫瘍は精巣腫瘍よりも発生数が少ない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "正しいのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。子宮筋腫は閉経にて退縮するです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「子宮筋腫は閉経にて退縮する」という内容でした。子宮筋腫はエストロゲン依存性で、閉経後に退縮します。正答です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「男性は乳癌を発症しない」という内容でした。頻度は低いものの、男性にも乳癌は発症します。「発症しない」は誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「子宮頸癌の発症にはEBウイルスが関与する」という内容でした。子宮頸癌の発症に関与するのはヒトパピローマウイルス、HPV、とくに16型、18型など、です。EBウイルスは、Burkittリンパ腫や上咽頭癌などとの関連が知られています。誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「子宮体癌の危険因子に経産婦がある」という内容でした。子宮体癌の危険因子は、未産、肥満、エストロゲン過剰状態、無排卵などです。経産婦は危険因子ではなく、むしろ未産が危険因子とされます。誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「卵巣腫瘍は精巣腫瘍よりも発生数が少ない」という内容でした。卵巣腫瘍は精巣腫瘍より発生数が多く、「少ない」は逆です。精巣腫瘍は比較的まれな腫瘍です。誤りです。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "子宮筋腫はエストロゲン依存性で、閉経後に退縮します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "男性は乳癌を発症しない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "子宮頸癌の発症にはEB ウイルスが関与する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "子宮体癌の危険因子に経産婦がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "子宮筋腫は閉経にて退縮する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "卵巣腫瘍は精巣腫瘍よりも発生数が少ない。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "臨床工学技士",
+      "rows": [
+        [
+          "選ぶ記述",
+          "子宮筋腫は閉経にて退縮する"
+        ],
+        [
+          "判断の理由",
+          "子宮筋腫はエストロゲン依存性で、閉経後に退縮します"
+        ]
+      ]
+    }
+  ]
+}
