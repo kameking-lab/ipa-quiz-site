@@ -1,0 +1,273 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q85",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問85（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "85 健康リテラシーが高い状態はどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "受動喫煙の回避"
+      },
+      {
+        "label_official": "B",
+        "text": "多数の医療機関の受診"
+      },
+      {
+        "label_official": "C",
+        "text": "休養不足での就労の継続"
+      },
+      {
+        "label_official": "D",
+        "text": "罹患した疾病の情報収集"
+      },
+      {
+        "label_official": "E",
+        "text": "重篤な医薬品副作用の受容"
+      }
+    ],
+    "answer_official_label": "AD"
+  },
+  "ask": {
+    "text": "健康リテラシーが高い状態はどれか。2 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "q85-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問85。口腔衛生。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q85-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "健康リテラシーが高い状態はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "85 健康リテラシーが高い状態はどれか。"
+    },
+    {
+      "id": "q85-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "2 つ選べ。"
+    },
+    {
+      "id": "q85-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。受動喫煙の回避",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "受動喫煙の回避"
+    },
+    {
+      "id": "q85-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。多数の医療機関の受診",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "多数の医療機関の受診"
+    },
+    {
+      "id": "q85-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。休養不足での就労の継続",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "休養不足での就労の継続"
+    },
+    {
+      "id": "q85-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。罹患した疾病の情報収集",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "罹患した疾病の情報収集"
+    },
+    {
+      "id": "q85-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。重篤な医薬品副作用の受容",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "重篤な医薬品副作用の受容"
+    },
+    {
+      "id": "q85-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "健康リテラシーが高い状態はどれか。2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q85-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエーとディー。受動喫煙の回避、罹患した疾病の情報収集です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "AD"
+    },
+    {
+      "id": "q85-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "健康リテラシーは健康情報を入手・理解・評価し行動に生かす力です。受動喫煙の回避と罹患疾病の情報収集がこれに当たる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q85-12-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "健康情報を集め、理解し、行動に生かす力が健康リテラシーです。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "受動喫煙の回避",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q85-11-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "多数の医療機関の受診",
+      "error_span": "多数の医療機関の受診",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q85-11-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "休養不足での就労の継続",
+      "error_span": "休養不足での就労の継続",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q85-11-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "correct",
+      "judgement_span": "罹患した疾病の情報収集",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q85-11-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "incorrect",
+      "judgement_span": "重篤な医薬品副作用の受容",
+      "error_span": "重篤な医薬品副作用の受容",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q85-11-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q85（explanation, choiceExplanations）"
+    }
+  ]
+}

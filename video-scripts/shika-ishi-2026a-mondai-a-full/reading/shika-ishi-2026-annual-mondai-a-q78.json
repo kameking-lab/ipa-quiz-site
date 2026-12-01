@@ -1,0 +1,314 @@
+{
+  "question_id": "shika-ishi-2026-annual-mondai-a-q78",
+  "source_revision": "02b047f06887d840ee47e56d4c822be15fb926d2",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02a_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02seitou.pdf",
+    "attribution": "出典：厚生労働省『第119回歯科医師国家試験』問題A 問78（問題・正答）。解説は独自作成です。",
+    "data_path": "data/questions/shika-ishi/latest-two.json"
+  },
+  "original": {
+    "prompt": "78 骨粗鬆症の誘因はどれか。2 つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "A",
+        "text": "閉　経"
+      },
+      {
+        "label_official": "B",
+        "text": "甲状腺機能低下症"
+      },
+      {
+        "label_official": "C",
+        "text": "ビタミンA の不足"
+      },
+      {
+        "label_official": "D",
+        "text": "抗RANKL 抗体製剤の投与"
+      },
+      {
+        "label_official": "E",
+        "text": "副腎皮質ステロイド薬の長期投与"
+      }
+    ],
+    "answer_official_label": "AE"
+  },
+  "ask": {
+    "text": "骨粗鬆症の誘因はどれか。2 つ選べ。",
+    "direction": "correct",
+    "selection": "count",
+    "required_count": 2
+  },
+  "segments": [
+    {
+      "id": "q78-01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問78。基礎歯学。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q78-02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "骨粗鬆症の誘因はどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "78 骨粗鬆症の誘因はどれか。"
+    },
+    {
+      "id": "q78-03-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "source_text": "2 つ選べ。"
+    },
+    {
+      "id": "q78-04-choice",
+      "role": "choice",
+      "source_ref": "choices[A]",
+      "say": "エー。閉経",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "A",
+      "source_text": "閉　経"
+    },
+    {
+      "id": "q78-05-choice",
+      "role": "choice",
+      "source_ref": "choices[B]",
+      "say": "ビー。甲状腺機能低下症",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "B",
+      "source_text": "甲状腺機能低下症"
+    },
+    {
+      "id": "q78-06-choice",
+      "role": "choice",
+      "source_ref": "choices[C]",
+      "say": "シー。ビタミンエー の不足",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "C",
+      "source_text": "ビタミンA の不足"
+    },
+    {
+      "id": "q78-07-choice",
+      "role": "choice",
+      "source_ref": "choices[D]",
+      "say": "ディー。抗ランクル 抗体製剤の投与",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "D",
+      "source_text": "抗RANKL 抗体製剤の投与"
+    },
+    {
+      "id": "q78-08-choice",
+      "role": "choice",
+      "source_ref": "choices[E]",
+      "say": "イー。副腎皮質ステロイド薬の長期投与",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "E",
+      "source_text": "副腎皮質ステロイド薬の長期投与"
+    },
+    {
+      "id": "q78-09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "骨粗鬆症の誘因はどれか。2 つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "q78-10-reveal",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解はエーとイー。閉経、副腎皮質ステロイド薬の長期投与です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "AE"
+    },
+    {
+      "id": "q78-11-reason",
+      "role": "reason",
+      "source_ref": "data.explanation",
+      "say": "閉経に伴うエストロゲン低下と副腎皮質ステロイドの長期投与は骨吸収・骨形成の均衡を崩し骨粗鬆症のリスクとなる。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ]
+    },
+    {
+      "id": "q78-12-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[イ]",
+      "say": "ビーについて。甲状腺機能低下症そのものは典型的な続発性骨粗鬆症の誘因ではなく、甲状腺機能亢進とは区別する。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "B"
+    },
+    {
+      "id": "q78-13-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[ウ]",
+      "say": "シーについて。ビタミンエー不足は骨粗鬆症の典型的誘因ではありません。過剰摂取との区別が必要です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "C"
+    },
+    {
+      "id": "q78-14-reason",
+      "role": "reason",
+      "source_ref": "data.choiceExplanations[エ]",
+      "say": "ディーについて。抗ランクル抗体製剤は破骨細胞形成・働きを抑制する骨粗鬆症治療薬です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "D"
+    },
+    {
+      "id": "q78-15-summary",
+      "role": "summary",
+      "source_ref": "summary",
+      "say": "閉経と長期ステロイド投与は骨粗鬆症の誘因です。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "A",
+      "verdict": "correct",
+      "judgement_span": "閉　経",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q78-11-reason"
+    },
+    {
+      "choice_label": "B",
+      "verdict": "incorrect",
+      "judgement_span": "甲状腺機能低下症",
+      "error_span": "甲状腺機能低下症",
+      "reason_mode": "detailed",
+      "covered_by": "q78-12-reason"
+    },
+    {
+      "choice_label": "C",
+      "verdict": "incorrect",
+      "judgement_span": "ビタミンA の不足",
+      "error_span": "ビタミンA の不足",
+      "reason_mode": "detailed",
+      "covered_by": "q78-13-reason"
+    },
+    {
+      "choice_label": "D",
+      "verdict": "incorrect",
+      "judgement_span": "抗RANKL 抗体製剤の投与",
+      "error_span": "抗RANKL 抗体製剤の投与",
+      "reason_mode": "detailed",
+      "covered_by": "q78-14-reason"
+    },
+    {
+      "choice_label": "E",
+      "verdict": "correct",
+      "judgement_span": "副腎皮質ステロイド薬の長期投与",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q78-11-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "RANKL",
+      "meaning": "原文の専門用語・略語または単位",
+      "reading": "ランクル"
+    },
+    {
+      "literal": "A",
+      "meaning": "公式の選択肢ラベル。データ上のアに対応",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "公式の選択肢ラベル。データ上のイに対応",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "公式の選択肢ラベル。データ上のウに対応",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "公式の選択肢ラベル。データ上のエに対応",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "公式の選択肢ラベル。データ上のオに対応",
+      "reading": "イー"
+    },
+    {
+      "literal": "数字",
+      "meaning": "年齢・期間・回数・測定値・問番号は元の値と境界を保持",
+      "reading": "各数値は記載された値のまま読む"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "解説および肢別判定の原データ",
+      "source": "git:02b047f06887d840ee47e56d4c822be15fb926d2:data/questions/shika-ishi/latest-two.json#shika-ishi-2026-annual-mondai-a-q78（explanation, choiceExplanations）"
+    }
+  ]
+}
