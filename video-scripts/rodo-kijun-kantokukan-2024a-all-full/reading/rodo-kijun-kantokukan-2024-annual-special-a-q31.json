@@ -1,0 +1,320 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2024-annual-special-a-q31",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007529.pdf#page=32",
+    "answer_url": "https://www.jinji.go.jp/content/000007529.pdf#page=50"
+  },
+  "original": {
+    "prompt": "ある企業は労働と資本を用いて生産を行っている。この企業の生産関数が、\nx＝f(L, K)＝L^(1/3)K^(1/3)\n（x：生産量、L：労働投入量、K：資本投入量）であるとする。また、生産物価格を p（＞0）、名目賃金率（労働の価格）を w（＞0）、資本価格を r（＞0）とする。この企業が長期において、労働と資本を調整して利潤を最大化するとき、企業の労働需要 Lᵈ(p, w, r) として最も妥当なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "pwr"
+      },
+      {
+        "label_official": "2",
+        "text": "p³/(wr)"
+      },
+      {
+        "label_official": "3",
+        "text": "p³/(wr²)"
+      },
+      {
+        "label_official": "4",
+        "text": "p³/(27w²r)"
+      },
+      {
+        "label_official": "5",
+        "text": "p³/(w²r)"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "この企業が長期で労働と資本を調整して利潤を最大化するとき、労働需要として最も妥当なのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問31。長期の利潤と労働需要。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ある企業は労働と資本を用いて生産する。生産関数では、生産量xは労働投入量Lの3分の1乗と、資本投入量Kの3分の1乗の積である。また、生産物価格p、労働の価格である名目賃金率w、資本価格rは、どれも0より大きい。この企業が長期で労働と資本を調整して利潤を最大化するとき、労働需要として最も妥当なのはどれか。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。pとwとrの積。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。pの三乗をwとrの積で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。pの三乗をwとrの二乗の積で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。pの三乗を、27とwの二乗とrの積で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。pの三乗をwの二乗とrの積で割る。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この企業が長期で労働と資本を調整して利潤を最大化するとき、労働需要として最も妥当なのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。pの三乗を、27とwの二乗とrの積で割るです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「pの三乗を、27とwの二乗とrの積で割る」という内容でした。利潤は、売上から労働と資本の費用を引いた額です。労働を少し増やした売上が賃金率に等しく、資本を少し増やした売上が資本価格に等しい点を求めます。2つの条件を割ると、資本量は労働量にwをかけてrで割った量です。これを労働の条件に戻して解くと、pの三乗を、27とwの二乗とrの積で割った量です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「pとwとrの積」という内容でした。最適点では労働と資本の限界生産物価値を、それぞれ賃金率と資本価格に等置します。要素価格が上がるほど労働需要が増えるこの積の式は、その条件と合わない。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「pの三乗をwとrの積で割る」という内容でした。二つの一階条件からK割るLイコールw割るrを得る。代入後の労働需要では、賃金率wは分母で2乗になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「pの三乗をwとrの二乗の積で割る」という内容でした。資本投入を労働投入で表すとKイコールwL割るrです。この関係を労働の限界生産物価値に代入すると、資本価格rは分母で1乗になる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「pの三乗をwの二乗とrの積で割る」という内容でした。労働の限界生産物を求めると係数3分の1が付く。労働需要を求める際に条件式を3乗するため、分母には27が残る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "利潤は、売上から労働と資本の費用を引いた額です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "pwr",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "p³/(wr)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "p³/(wr²)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "p³/(27w²r)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "p³/(w²r)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1/3",
+      "meaning": "分数",
+      "reading": "3分の1"
+    },
+    {
+      "literal": "^(3分の1)",
+      "meaning": "括弧内全体を指数とする累乗",
+      "reading": "を、括弧の中の3分の1乗"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ":",
+      "meaning": "区切り記号",
+      "reading": "、"
+    },
+    {
+      "literal": "³",
+      "meaning": "上付き数字は指数",
+      "reading": "の3乗"
+    },
+    {
+      "literal": "²",
+      "meaning": "上付き数字は指数",
+      "reading": "の2乗"
+    },
+    {
+      "literal": "/",
+      "meaning": "分子を分母で割る",
+      "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "長期の利潤と労働需要",
+      "rows": [
+        [
+          "選ぶ記述",
+          "p3/(27w2r)"
+        ],
+        [
+          "判断の理由",
+          "利潤は、売上から労働と資本の費用を引いた額です"
+        ]
+      ]
+    }
+  ]
+}

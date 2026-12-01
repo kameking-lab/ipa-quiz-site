@@ -1,0 +1,262 @@
+{
+  "question_id": "rodo-kijun-kantokukan-2024-senmon-b-q29",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000007531.pdf#page=26",
+    "answer_url": "https://www.jinji.go.jp/content/000007531.pdf#page=35",
+    "law_reference_date": "2024-04-01"
+  },
+  "original": {
+    "prompt": "質量 100 g のステンレスの容器に 300 g の水を入れて温度を測ると、20 ℃ であった。\nこの中に 100 ℃ に熱した 200 g の銅塊を入れてよくかき混ぜたところ全体が同じ温度になった。\n\nこのときの温度として最も妥当なのはどれか。\nただし、容器、水、銅塊以外との熱の出入りはないものとし、ステンレス、銅、水の比熱をそれぞれ 0.46 J/g・K，0.39 J/g・K，4.2 J/g・K とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "15 ℃"
+      },
+      {
+        "label_official": "2",
+        "text": "20 ℃"
+      },
+      {
+        "label_official": "3",
+        "text": "25 ℃"
+      },
+      {
+        "label_official": "4",
+        "text": "30 ℃"
+      },
+      {
+        "label_official": "5",
+        "text": "35 ℃"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "このときの温度として最も妥当なのはどれですか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。熱が移動した後の温度。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "質量100グラムのステンレスの容器に300グラムの水を入れて温度を測ると、20度であった。この中に100度に熱した200グラムの銅塊を入れ、よくかき混ぜたところ全体が同じ温度になった。このときの温度として最も妥当なのはどれか。ただし、容器、水、銅塊以外との熱の出入りはない。比熱は、ステンレス0.46、銅0.39、水4.2、単位はいずれもジュール毎グラム毎ケルビンとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。15度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。25度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。30度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。35度。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "このときの温度として最も妥当なのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。25度です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「25度」という内容でした。条件は、100グラム、20度、容器、300グラム、20度、水、200グラム、100度、銅、0.46、0.39、4.2ジュール毎グラム毎ケルビン、比熱です。比熱は、1グラムの温度を1度上げるのに必要な熱です。容器と水を合わせると、1度上げるのに1306ジュール必要です。銅が1度下がると78ジュールの熱を出します。最終温度をTとすると、78かける100ひくTと、1306かけるTひく20が等しくなります。Tは約24.5度で、最も近いのは25度です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "比熱は、1グラムの温度を1度上げるのに必要な熱です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "15 ℃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20 ℃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "25 ℃",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "30 ℃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "35 ℃",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "g",
+      "meaning": "単位",
+      "reading": "グラム"
+    },
+    {
+      "literal": "°C",
+      "meaning": "単位",
+      "reading": "度"
+    },
+    {
+      "literal": "J",
+      "meaning": "単位",
+      "reading": "ジュール"
+    },
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "計算の条件と答え",
+      "rows": [
+        [
+          "条件",
+          "100 g・20°C(容器)、300 g・20°C(水)、200 g・100°C(銅)、0.46、0.39、4.2ジュール毎グラム毎ケルビン(比熱)"
+        ],
+        [
+          "途中式",
+          "1,306(T−20)=78(100−T)よりT≒24.5 °Cとなり、25 °Cが最も近い"
+        ],
+        [
+          "答え",
+          "25 °C"
+        ]
+      ],
+      "pinned_numbers": [
+        "100 g・20℃（容器）",
+        "300 g・20℃（水）",
+        "200 g・100℃（銅）",
+        "0.46、0.39、4.2ジュール毎グラム毎ケルビン（比熱）"
+      ],
+      "progressive": true
+    }
+  ]
+}
