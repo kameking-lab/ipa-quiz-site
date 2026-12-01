@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。5回以上の肢です。",
+      "say": "正解は4番。検出下限を求める繰り返し測定を、五回以上とした四番です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -138,7 +138,7 @@
       "id": "reason-correct",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "5回以上が誤り。",
+      "say": "四番は、検出できる最低の量を調べるための、測定の回数を五回以上とします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-correct-2",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "指定マニュアルは7回以上とし、標準偏差とティー値からエム ディー エルを求める。",
+      "say": "出題のマニュアルでは七回以上です。何度も測った結果から、ばらつきの大きさなどを使って検出下限を出します。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -159,7 +159,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "1番。直前添加なので、添加前の採取損失まで補正できるわけではない。",
+      "say": "一番の直前添加は、測る直前に基準の物質を入れます。それより前に失った量は補正できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -170,7 +170,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "2番。添加時点以降の前処理、測定を含む回収挙動を追う。",
+      "say": "二番は、加えた地点から後の処理や測定を経て、どれだけ回収されたかを調べます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "3番。既知量の回収により、試料の共存成分や処理の影響を調べる。",
+      "say": "三番は、量が分かる物質を加え、ほかの成分や処理のために測定値がどう変わるかを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -192,7 +192,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "5番。装置への繰返し注入だけと異なり、採取、前処理を含むばらつきを確認する。",
+      "say": "五番は、機械に何度も入れるだけでなく、採水や前処理も含めてばらつきを確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -203,7 +203,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "添加時点と補正範囲を区別し、エム ディー エルの回数は指定マニュアルに従う。",
+      "say": "同じデータが取れるかを確かめるときは、何から繰り返し、何回行うかを明確にします。",
       "transform_codes": [
         "oral_syntax",
         "label"
@@ -242,7 +242,7 @@
       "judgement_span": "5回以上",
       "error_span": "5回以上",
       "reason_mode": "detailed",
-      "covered_by": "reason-correct"
+      "covered_by": "reason-correct-2"
     },
     {
       "choice_label": "⑤",
@@ -263,6 +263,26 @@
       "literal": "t",
       "meaning": "英字・略語",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-correct",
+        "reason-correct-2"
+      ],
+      "kind": "compare",
+      "title": "環境調査の精度",
+      "rows": [
+        [
+          "検出下限",
+          "指定マニュアルでは7回以上"
+        ],
+        [
+          "回収試験",
+          "既知量を加えどれほど残るかを見る"
+        ]
+      ]
     }
   ]
 }
