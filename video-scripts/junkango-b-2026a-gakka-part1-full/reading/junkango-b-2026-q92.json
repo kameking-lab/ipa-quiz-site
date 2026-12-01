@@ -1,0 +1,224 @@
+{
+  "question_id": "junkango-b-2026-q92",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/59325/r7_exam.pdf",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/59325/r7_answer.pdf"
+  },
+  "original": {
+    "prompt": "痛風の患者への説明について、適切なのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "「水分はできるだけ控えてください。」"
+      },
+      {
+        "label_official": "2",
+        "text": "「ビールは飲んでも構いません。」"
+      },
+      {
+        "label_official": "3",
+        "text": "「痛みが強いときは温めてください。」"
+      },
+      {
+        "label_official": "4",
+        "text": "「プリン体が多く含まれている食事は控えてください。」"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "痛風の患者への説明について、適切なのはどれか。1つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問92。痛風の患者への説明。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "痛風の患者への説明について、適切なのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。水分はできるだけ控えてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ビールは飲んでも構いません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。痛みが強いときは温めてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。プリン体が多く含まれている食事は控えてください。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "痛風の患者への説明について、適切なのはどれか。1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。プリン体が多く含まれている食事は控えてくださいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "09",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "プリン体の摂り過ぎは尿酸値に影響するため、多く含む食品の過剰摂取を控える。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。水分制限がなければ十分な飲水を勧め、尿酸の排泄を促すとともに尿路結石を予防します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ビールなどの飲酒は血清尿酸値や痛風発作に影響するため、量を控える。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。急性発作時は患部を安静にして冷やすことがあり、加温は痛みを強めることがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "プリン体の摂り過ぎは尿酸値に影響するため、多く含む食品の過剰摂取を控える。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "「水分はできるだけ控えてください。」",
+      "error_span": "「水分はできるだけ控えてください。」",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "「ビールは飲んでも構いません。」",
+      "error_span": "「ビールは飲んでも構いません。」",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "「痛みが強いときは温めてください。」",
+      "error_span": "「痛みが強いときは温めてください。」",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "「プリン体が多く含まれている食事は控えてください。」",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ]
+}

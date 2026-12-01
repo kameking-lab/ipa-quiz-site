@@ -1,0 +1,231 @@
+{
+  "question_id": "junkango-b-2026-q21",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.kanagawa.jp/documents/59325/r7_exam.pdf",
+    "answer_url": "https://www.pref.kanagawa.jp/documents/59325/r7_answer.pdf"
+  },
+  "original": {
+    "prompt": "大腸がんについて、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ポリープから発生することはない。"
+      },
+      {
+        "label_official": "2",
+        "text": "進行度の評価にはボールマン分類が用いられる。"
+      },
+      {
+        "label_official": "3",
+        "text": "好発部位は直腸とS 状結腸である。"
+      },
+      {
+        "label_official": "4",
+        "text": "早期大腸がんは開腹手術が第一選択である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "大腸がんについて、正しいのはどれか。1つ選びます。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。大腸がん。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大腸がんについて、正しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ポリープから発生することはない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。進行度の評価にはボールマン分類が用いられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。好発部位は直腸とエス状結腸である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。早期大腸がんは開腹手術が第一選択である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "大腸がんについて、正しいのはどれか。1つ選びます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。好発部位は直腸とエス状結腸である。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "直腸とエス状結腸はいずれも大腸がんの好発部位です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。腺腫性ポリープなどの一部は、大腸がんへ進展することがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。ボールマン分類は進行胃がんの肉眼分類に使われ、大腸がんの進行度は壁深達度や転移などで判定します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ごく早期でリンパ節転移リスクが低く一括切除が可能な病変は、内視鏡切除の対象になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "13",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "直腸とエス状結腸はいずれも大腸がんの好発部位です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ポリープから発生することはない。",
+      "error_span": "ポリープから発生することはない。",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "進行度の評価にはボールマン分類が用いられる。",
+      "error_span": "進行度の評価にはボールマン分類が用いられる。",
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "好発部位は直腸とS 状結腸である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "早期大腸がんは開腹手術が第一選択である。",
+      "error_span": "早期大腸がんは開腹手術が第一選択である。",
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S",
+      "meaning": "アルファベットの表記",
+      "reading": "エス"
+    }
+  ]
+}
