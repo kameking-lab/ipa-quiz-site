@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。心理治療の目的は陽性転移の出現である。",
+      "say": "正解は3番。陽性転移を起こすこと自体を心理治療の目的とする説明です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "誤りは3。",
+      "say": "3番は、好意を治療者へ向ける陽性転移を起こすのが目的としました。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "転移とは、過去の重要な対人関係で生じた感情や期待を、現在の治療者との関係で再現することをいう。",
+      "say": "転移は昔の人間関係で抱いた気持ちなどを現在の関係で繰り返すことです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "心理療法ではその現れ方を理解・解釈し、患者が葛藤や対人関係の反復に気づくことを目指す。",
+      "say": "治療ではその意味を考えることに価値があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。患者が治療者へ向ける転移感情は、治療者側の感情的反応である逆転移を引き起こし得る。",
+      "say": "1番は転移が逆転移を起こすことがあるという説明でした。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "治療者はその反応を自覚して治療関係を検討する。",
+      "say": "逆転移は、治療者側に生じる気持ちや反応です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。転移に伴う感情や葛藤が言葉で扱われず行為として表れると、治療場面などでの行動化につながり得る。",
+      "say": "2番は、転移が行動化の原因になるという説明でした。行動化とは、気持ちや葛藤が行動として出ることです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -176,7 +176,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。治療者に向けた反応と過去の関係のつながりを解釈することは、患者が自身の葛藤を理解し、対人関係の反復を見直す手段となる。",
+      "say": "4番は、転移の意味を考えることが、患者の葛藤を解く手段になるという説明でした。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -184,7 +184,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。患者が過去の重要人物に向けていた好意を治療者に向ける場合、陽性転移と呼ぶ。",
+      "say": "5番は好意を治療者に向ける陽性転移でした。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -192,7 +192,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "陰性転移は敵意や不信などの否定的感情です。",
+      "say": "以前の関係での気持ちが、治療者との関係で現れます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -200,7 +200,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "治療者への好意である陽性転移の出現自体を治療の目的とはしない。",
+      "say": "治療では、相談者の気持ちが誰にどう向けられるかを理解し、葛藤に気づけるようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -228,14 +228,14 @@
       "judgement_span": "心理治療の目的は陽性転移の出現である。",
       "error_span": "心理治療の目的は陽性転移の出現である。",
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "転移の解釈は患者の葛藤を解消する手段となる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -245,6 +245,31 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s17"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "心理療法での関係",
+      "rows": [
+        [
+          "転移",
+          "昔の関係での気持ちが治療者に向く"
+        ],
+        [
+          "逆転移",
+          "治療者の側に生じる反応"
+        ],
+        [
+          "治療のねらい",
+          "葛藤や関係の繰り返しを理解"
+        ]
+      ]
     }
   ]
 }

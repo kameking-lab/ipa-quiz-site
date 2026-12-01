@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。3点0メートルです。",
+      "say": "正解は5番。選択肢では3メートルのスロープです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "勾配を12分の1とすると、段差の高さ25センチメートルに12をかけて、水平距離は300センチメートルです。",
+      "say": "5番の3メートルを計算します。段差は25センチで、勾配は12分の1を目安にします。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "選択肢では3点0メートルが当てはまります。",
+      "say": "1上がるのに横に12進むので、25に12を掛け、300センチです。100センチで1メートルなので、300センチは3メートルです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "傾斜の判断では、段差の高さと水平距離を同じ単位にそろえます。",
+      "say": "勾配が12分の1なら、高さの12倍が必要な水平距離になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -205,7 +205,7 @@
       "judgement_span": "3.0 m",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": "s11"
     }
   ],
   "evidence": [
@@ -229,6 +229,35 @@
       "literal": " m",
       "meaning": "計量単位",
       "reading": "メートル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "calc",
+      "title": "段差を越えるスロープ",
+      "rows": [
+        [
+          "勾配",
+          "高さ1に対して水平距離12"
+        ],
+        [
+          "水平距離",
+          "25 × 12 ＝ 300 cm"
+        ],
+        [
+          "単位を換算",
+          "300 cm ＝ 3 m"
+        ]
+      ],
+      "pinned_numbers": [
+        "段差25 cm",
+        "勾配1/12"
+      ],
+      "progressive": true
     }
   ]
 }

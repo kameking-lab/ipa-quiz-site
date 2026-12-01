@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。トロンビンです。",
+      "say": "正解は3番。フィブリノゲンをフィブリンに変えるのはトロンビンです。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "血液凝固の共通経路で生じたトロンビンが、可溶性のフィブリノゲンを不溶性のフィブリンへ変える。",
+      "say": "3番のトロンビンは、血液に溶けたフィブリノゲンをフィブリンに変えます。フィブリンの糸が網になり、血のかたまりを支えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。血小板は損傷部で粘着・凝集して一次止血に関わるが、フィブリノゲンをフィブリンに変える酵素ではありません。",
+      "say": "1番の血小板は傷口に集まり、最初のふたを作ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。露出したコラーゲンは血小板の付着に関わる。",
+      "say": "2番のコラーゲンは組織を支えるタンパク質です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "フィブリノゲンからフィブリンへの直接の変換を担うものではありません。",
+      "say": "血管が傷ついて露出すると血小板が付く手がかりになります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。プラスミンは形成されたフィブリンを分解する線溶側の酵素であり、この変換を担わない。",
+      "say": "4番のプラスミンは、できたフィブリンを分解する方に働きます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。プロテインシー系は凝固反応を抑える側に働き、フィブリノゲンをフィブリンへ変換しない。",
+      "say": "5番のプロテインシーは、血液が過剰に固まらないよう抑える働きがあります。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "血液凝固では、フィブリンが血栓を安定させます。",
+      "say": "止血では、血小板が集まることと、フィブリンが網を作って固めることを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "血小板",
       "error_span": "血小板",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -206,14 +206,14 @@
       "judgement_span": "トロンビン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "プラスミン",
       "error_span": "プラスミン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "プロテインC",
       "error_span": "プロテインC",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -230,6 +230,27 @@
       "literal": "C",
       "meaning": "略号または識別ラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "steps",
+      "title": "血が固まる流れ",
+      "rows": [
+        [
+          "材料",
+          "フィブリノゲン"
+        ],
+        [
+          "変える酵素",
+          "トロンビン"
+        ],
+        [
+          "できるもの",
+          "網を作るフィブリン"
+        ]
+      ]
     }
   ]
 }

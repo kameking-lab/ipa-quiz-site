@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。右腸腰筋の短縮が疑われる。",
+      "say": "正解は5番。右の腸腰筋が短くなっている可能性があります。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "左股関節を曲げると右大腿が台から浮いている。",
+      "say": "5番は右腸腰筋の短縮でした。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "骨盤が動いたとき、反対側の股関節を伸展位に保ちにくい所見は、右腸腰筋の短縮を疑う手掛かりになる。",
+      "say": "腸腰筋は股関節を曲げる筋です。左脚を曲げると右の太ももが台から浮き、右の股関節を伸ばしたまま保ちにくくなっています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腸骨大腿靱帯は股関節伸展時に緊張する。",
+      "say": "4番は腸骨大腿靱帯が曲げにくさの原因という説明でした。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "右大腿の浮き上がりは反対側股関節の伸展制限を示唆する。",
+      "say": "この靱帯は主に股関節を伸ばすと張ります。反対側の太ももが浮く所見からは、右の股関節が伸びにくいことを考えます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -194,7 +194,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。骨盤の後傾は股関節屈曲に見える代償なので、測定値に含めない。",
+      "say": "1番は骨盤を後ろへ傾けて測る方法でした。骨盤の動きが加わると、股関節だけの角度は測れません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -202,7 +202,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。この測定では体幹と平行な線を基本軸とし、大腿骨を移動軸とする。",
+      "say": "2番は大転子を通る水平線でした。この基準の基本軸は体幹と平行な線です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -210,7 +210,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。設問が指定する基準の股関節屈曲の参考可動域は125度です。",
+      "say": "3番は参考値を150度としました。設問が指定する基準では125度です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -218,7 +218,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "左右の股関節を分けて、測定中に反対側の大腿が動くかを確かめます。",
+      "say": "股関節を測るときは、曲げた側の角度と、骨盤や反対側の脚の動きを分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "骨盤を後傾させて測定する。",
       "error_span": "骨盤を後傾させて測定する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "基本軸は大転子を通る水平線である。",
       "error_span": "基本軸は大転子を通る水平線である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s18"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "屈曲の参考可動域は150 度である。",
       "error_span": "屈曲の参考可動域は150 度である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s19"
     },
     {
@@ -262,7 +262,7 @@
       "judgement_span": "右腸腰筋の短縮が疑われる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s12"
+      "covered_by": "s13"
     }
   ],
   "figures": [
@@ -277,6 +277,30 @@
     {
       "claim": "左股関節を曲げると右大腿が台から浮いている。骨盤が動いたとき、反対側の股関節を伸展位に保ちにくい所見は、右腸腰筋の短縮を疑う手掛かりになる。",
       "source": "https://www.jstage.jst.go.jp/article/rika/32/6/32_855/_pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "股関節屈曲で見る点",
+      "rows": [
+        [
+          "基本軸",
+          "体幹と平行"
+        ],
+        [
+          "移動軸",
+          "大腿骨"
+        ],
+        [
+          "右の太もも",
+          "浮くなら右の伸展しにくさを考える"
+        ]
+      ]
     }
   ]
 }

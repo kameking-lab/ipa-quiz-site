@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。急性灰白髄炎、ポリオ、細菌です。",
+      "say": "正解は5番。ポリオの原因を細菌とした組み合わせが誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "急性灰白髄炎、ポリオ、の病原体はポリオウイルスであり、細菌ではありません。",
+      "say": "5番は急性灰白髄炎、つまりポリオを細菌に組み合わせました。原因はポリオウイルスです。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。クロイツフェルト・ヤコブ病は異常プリオンタンパクが関与するプリオン病で、この組合せは正しい。",
+      "say": "1番のクロイツフェルト・ヤコブ病には、異常なタンパク質であるプリオンが関係します。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。進行麻痺は神経梅毒の病型で、梅毒の原因であるトレポネーマ・パリダムはスピロヘータです。",
+      "say": "3番の進行麻痺は梅毒によるもので、病原体はらせん状の細菌の仲間です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エイズ脳症はエイチ・アイ・ブイ感染に伴う中枢神経障害で、エイチ・アイ・ブイはウイルスです。",
+      "say": "2番のエイズ脳症は、原因となるエイチアイブイがウイルスです。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。日本脳炎の病原体は日本脳炎ウイルスで、この組合せは正しい。",
+      "say": "4番の日本脳炎は、日本脳炎ウイルスが原因です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "他の組合せはそれぞれの疾患の病因に合う。",
+      "say": "病原体には細菌、ウイルス、異常なタンパク質などがあり、病名と組にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "Creutzfeldt-Jakob 病  \n プリオン",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "進行麻痺  \n スピロヘータ",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -226,7 +226,7 @@
       "judgement_span": "急性灰白髄炎〈ポリオ〉  \n 細　菌",
       "error_span": "急性灰白髄炎〈ポリオ〉  \n 細　菌",
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     }
   ],
   "symbols": [
@@ -244,6 +244,27 @@
       "literal": "HIV",
       "meaning": "略号または識別ラベル",
       "reading": "エイチ・アイ・ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "脳や神経に関わる病原体",
+      "rows": [
+        [
+          "ポリオ・日本脳炎",
+          "ウイルス"
+        ],
+        [
+          "進行麻痺",
+          "梅毒のスピロヘータ"
+        ],
+        [
+          "クロイツフェルト・ヤコブ病",
+          "プリオン"
+        ]
+      ]
     }
   ]
 }

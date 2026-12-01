@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。ビー・ディー・アイの2です。",
+      "say": "正解は1番。本人が記入する質問紙は、ビーディーアイ2です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ビー・ディー・アイの2は、回答者本人が抑うつ症状について選択肢に回答する自己記入式の質問紙です。",
+      "say": "1番のビーディーアイ2は、気分の落ち込みなどについて、本人が選択肢を読んで答える質問紙です。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビー・ピー・アール・エスは精神症状の程度を評価者が面接や観察を踏まえて評定する尺度であり、本人が自記する質問紙ではありません。",
+      "say": "2番のビーピーアールエスは、精神症状の程度を評価者が見て点を付けます。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エイチ・エー・エムのディー、エイチ・アール・エスのディー、は抑うつ症状を面接に基づき臨床家が評定する尺度で、自己記入式のビー・ディー・アイの2とは実施・採点方法が異なる。",
+      "say": "3番のハミルトンうつ病評価尺度は、面接などをもとに評価者が点を付けます。",
       "transform_codes": [
         "format",
         "label",
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エイチ・ディー・エスのアールは見当識、記憶、計算などの課題を口頭で提示し回答を評価する認知機能スクリーニングであり、自己記入式の症状質問紙ではありません。",
+      "say": "4番の改訂長谷川式は、質問したり課題を出したりして認知機能を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ピー・エー・エヌ・エス・エスは統合失調症の陽性症状・陰性症状などを面接・観察に基づいて評価者が評定する尺度で、本人が回答を記入する質問紙ではありません。",
+      "say": "5番のパンスは、統合失調症の症状の程度などを面接者が評価します。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "ほかの4尺度は、評価者が面接・観察や課題への反応を基に採点する他者評価または認知機能検査です。",
+      "say": "心理検査では、自分で答えを記入するか、面接者や評価者が点を付けるかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -196,14 +196,14 @@
       "judgement_span": "BDI-Ⅱ",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "BPRS",
       "error_span": "BPRS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "HAM-D〈HRS-D〉",
       "error_span": "HAM-D〈HRS-D〉",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "HDS-R",
       "error_span": "HDS-R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "PANSS",
       "error_span": "PANSS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -281,6 +281,27 @@
       "literal": "PANSS",
       "meaning": "略号または識別ラベル",
       "reading": "ピー・エー・エヌ・エス・エス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "評価する人の違い",
+      "rows": [
+        [
+          "BDI-Ⅱ",
+          "本人が質問紙に記入"
+        ],
+        [
+          "BPRS・HAM-D・PANSS",
+          "評価者が採点"
+        ],
+        [
+          "HDS-R",
+          "質問や課題で認知機能を評価"
+        ]
+      ]
     }
   ]
 }

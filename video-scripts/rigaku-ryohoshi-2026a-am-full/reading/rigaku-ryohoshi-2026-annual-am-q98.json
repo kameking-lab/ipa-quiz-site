@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番のシー・エム・アイ、または、3番のエス・ティー・エー・アイです。いずれか一つを選べば正答です。",
+      "say": "正解は1番のシーエムアイか、3番のエスティーエーアイです。どちらか1つで正答になります。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "公式の採点では、シー・エム・アイとエス・ティー・エー・アイのいずれか一つが正答です。",
+      "say": "1番のシーエムアイは、本人が感じる心身の症状を尋ねる質問紙です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "前者は心身の自覚症状、後者は状態不安と特性不安をみる質問紙です。",
+      "say": "3番のエスティーエーアイは、今感じる不安と、普段不安を感じやすいかを尋ねます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エム・エム・エス・イーは見当識、記銘、計算、言語などをみる認知機能スクリーニングであり、人格特性を評価する検査ではありません。",
+      "say": "2番のエムエムエスイーは、記憶や日時の把握などの認知機能を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ウェイスは成人の知的能力を評価するウェクスラー式知能検査であり、人格検査ではありません。",
+      "say": "4番のウェイスは、大人の知能を調べる検査です。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。ダブリュー・エム・エス・アールは記憶機能を評価するウェクスラー記憶検査改訂版であり、人格検査ではありません。",
+      "say": "5番のダブリューエムエスアールは、物事を覚えて思い出す記憶を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "採点上、1番と3番はどちらか一つを選べば正答です。",
+      "say": "この問は公式の複数正答で、心身の自覚症状を尋ねる検査と、不安を尋ねる検査のどちらでも正答です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,14 +194,14 @@
       "judgement_span": "CMI",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "MMSE",
       "error_span": "MMSE",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -210,14 +210,14 @@
       "judgement_span": "STAI",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "WAIS",
       "error_span": "WAIS",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "WMS-R",
       "error_span": "WMS-R",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -260,6 +260,34 @@
       "literal": "WMS-R",
       "meaning": "用語の読み",
       "reading": "ダブリュー・エム・エス・アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "検査で尋ねるもの",
+      "rows": [
+        [
+          "CMI",
+          "心身の自覚症状"
+        ],
+        [
+          "STAI",
+          "そのときの不安・不安を感じやすい傾向"
+        ],
+        [
+          "MMSE",
+          "認知機能"
+        ],
+        [
+          "WAIS・WMS-R",
+          "知能・記憶"
+        ]
+      ]
     }
   ]
 }

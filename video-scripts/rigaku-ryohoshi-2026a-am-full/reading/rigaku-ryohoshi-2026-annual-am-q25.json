@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。エイチ・ディー・エルコレステロールです。",
+      "say": "正解は3番。長く有酸素運動を続けると、エイチディーエルコレステロールの増加が期待されます。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "長期の有酸素運動は脂質代謝の改善に伴いエイチ・ディー・エルコレステロールの増加が期待される。",
+      "say": "3番のエイチディーエルは、余分なコレステロールを回収する働きがあります。長期の有酸素運動では、その増加が期待されます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エル・ディー・エルコレステロールの増加は運動療法の期待される脂質変化ではありません。",
+      "say": "4番のエルディーエルコレステロールの増加は、運動の期待される効果ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。中性脂肪が増えることを有酸素運動の望ましい長期適応とはしない。",
+      "say": "1番の中性脂肪は、エネルギーを蓄える脂質です。増えることを望ましい効果とはしません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。内臓脂肪の増加は運動療法で期待する変化と逆です。",
+      "say": "2番の内臓脂肪は、おなかの内側にたまる脂肪です。増加は運動の目的と逆です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。頸動脈内膜中膜複合体厚の増大を運動療法の適応効果とはしない。",
+      "say": "5番の内膜中膜複合体厚は血管の壁の厚みです。厚くなることを運動の効果とはしません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "中性脂肪や内臓脂肪の増加を運動適応として選ばない。",
+      "say": "有酸素運動による脂質の変化は、脂肪の蓄積と、血液で脂質を運ぶものを分けて考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "中性脂肪",
       "error_span": "中性脂肪",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "内臓脂肪",
       "error_span": "内臓脂肪",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -204,14 +204,14 @@
       "judgement_span": "HDL コレステロール",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "LDL コレステロール",
       "error_span": "LDL コレステロール",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "内膜中膜複合体厚〈Intima Media Thickness：IMT〉",
       "error_span": "内膜中膜複合体厚〈Intima Media Thickness：IMT〉",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -243,6 +243,23 @@
       "literal": "IMT",
       "meaning": "略号または識別ラベル",
       "reading": "アイ・エム・ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "有酸素運動で見る脂質の変化",
+      "rows": [
+        [
+          "増加を期待",
+          "HDLコレステロール"
+        ],
+        [
+          "増加を期待しない",
+          "中性脂肪・内臓脂肪など"
+        ]
+      ]
     }
   ]
 }

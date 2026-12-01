@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。意識です。",
+      "say": "正解は1番。周囲が安全と分かったあと、この選択肢では最初に意識や反応を確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "接近前に周囲の安全を確かめたうえで、傷病者の反応を確認します。",
+      "say": "1番は意識を確認することでした。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "この設問が列挙する身体所見の中では、意識・反応が最初です。",
+      "say": "倒れている人に声を掛け、反応があるかを最初に見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。呼吸は反応の確認に続いて評価する所見であり、この5肢中の最初ではありません。",
+      "say": "3番の呼吸は大切ですが、反応を確認したあとに確認します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。脈拍はこの5肢中の最初の確認所見ではありません。",
+      "say": "4番は脈拍でした。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "一般市民向け手順の適用を前提にしなくても否定できる。",
+      "say": "少なくとも設問で最初に尋ねているのは、反応の有無です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。血圧測定は最初の反応確認に先立つ項目ではありません。",
+      "say": "2番の血圧測定は、最初に反応を確認する手順とは異なります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。対光反射は最初の反応確認事項ではありません。",
+      "say": "5番の対光反射は、光を当てたときに瞳が小さくなるかを見る検査です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -189,7 +189,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "以後の通報・呼吸評価などは適用する蘇生指針の手順に従います。",
+      "say": "救命処置では、周囲の安全のあとに反応を見て、次の手順につなげます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "judgement_span": "意　識",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "呼　吸",
       "error_span": "呼　吸",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -240,6 +240,30 @@
     {
       "claim": "接近前に周囲の安全を確かめたうえで、傷病者の反応を確認します。この設問が列挙する身体所見の中では、意識・反応が最初です。",
       "source": "https://www.resus.org.uk/professional-library/2025-resuscitation-guidelines/adult-basic-life-support-guidelines"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "steps",
+      "title": "一次救命処置の最初の流れ",
+      "rows": [
+        [
+          "接近前",
+          "周囲の安全"
+        ],
+        [
+          "接近後",
+          "意識・反応を確認"
+        ],
+        [
+          "次の確認",
+          "呼吸などを確認"
+        ]
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。一元配置分散分析です。",
+      "say": "正解は1番。3群以上の平均を比較する一元配置分散分析です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "独立した3群以上の連続量について、群間の平均値の差を調べる代表的な方法は一元配置分散分析です。",
+      "say": "1番の一元配置分散分析は、例えば3つの練習群の歩行速度の平均を比べます。一元配置は、群を分ける要因が1つという意味です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。重回帰分析は複数の説明変数と目的変数の関係をモデル化する方法で、設問の基本的な群間平均比較の名称ではありません。",
+      "say": "3番の重回帰分析は、複数の要因から結果をどの程度説明できるかを調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。マン・ホイットニーのユー検定は通常、独立した2群の順位に基づく比較に用いる。",
+      "say": "5番のマンホイットニーのユー検定は、独立した2群の値を順位で比較します。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。カイ二乗検定は主にカテゴリーデータの度数や関連を調べる。",
+      "say": "2番のカイ二乗検定は、分類ごとの人数など、数えた値の関連を調べる場合に使います。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ログランク検定は主に生存時間曲線の群間比較に用いる。",
+      "say": "4番のログランク検定は、いつ出来事が起きるかを追った2群以上の曲線などを比べます。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "適用には独立性や分布・分散の前提の検討も要る。",
+      "say": "検定法は、比較するデータが数値か分類か、そして比較する群や条件の数を見て選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "judgement_span": "一元配置分散分析",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "重回帰分析",
       "error_span": "重回帰分析",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "Mann-Whitney のU 検定",
       "error_span": "Mann-Whitney のU 検定",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -245,6 +245,31 @@
       "literal": "U",
       "meaning": "略号または識別ラベル",
       "reading": "ユー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "検定などの選び方",
+      "rows": [
+        [
+          "3群以上の平均",
+          "一元配置分散分析"
+        ],
+        [
+          "分類別の人数",
+          "カイ二乗検定"
+        ],
+        [
+          "時間と事象",
+          "ログランク検定"
+        ],
+        [
+          "独立2群の順位",
+          "マンホイットニーのU検定"
+        ]
+      ]
     }
   ]
 }

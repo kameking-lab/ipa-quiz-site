@@ -155,7 +155,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。排尿・排便状況を確認する。",
+      "say": "正解は4番。排尿と排便の状況を確認します。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "第6頸髄損傷で頭痛、顔面紅潮、発汗、急激な血圧上昇を認めるため、自律神経過反射を疑う。",
+      "say": "4番は、尿や便の状況を確認する対応でした。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "損傷レベル以下の侵害刺激、膀胱の過伸展、便秘・宿便、褥瘡、きつい衣類など、が誘因となる。",
+      "say": "頸髄損傷後に頭痛、発汗、高血圧が出ています。",
       "transform_codes": [
         "format"
       ],
@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "したがって、まず排尿・排便状況、導尿カテーテルの閉塞や膀胱充満、便秘、を確認して原因を除去することが適切です。",
+      "say": "自律神経過反射は体が刺激に過剰に反応する状態です。膀胱に尿がたまることや便秘がきっかけになり得ます。",
       "transform_codes": [
         "format"
       ],
@@ -193,7 +193,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。自律神経過反射では血圧上昇に対する圧受容器反射により、迷走神経を介して徐脈を示すのが典型です。",
+      "say": "1番は脈が速くなるという説明でした。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -201,7 +201,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "頻脈ではありません。",
+      "say": "血圧が急に上がるのに反応し、脈が遅くなるのが典型です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -209,7 +209,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。臥位にすると血圧がさらに上昇し得る。",
+      "say": "2番は横に寝かせる方法でした。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -217,7 +217,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "座位や頭部挙上位にして起立性に血圧を下げ、衣類を緩める対応をとる。",
+      "say": "座るか上体を上げる姿勢と比べ、血圧の上昇を抑えにくくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -225,7 +225,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。放置すると脳出血、痙攣、網膜出血、意識障害などの重篤な合併症を生じ得る緊急対応を要する病態です。",
+      "say": "3番は重い合併症は起きないとしました。急激な高血圧のため、放置すれば脳出血などが起こり得ます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -233,7 +233,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。損傷レベルが第6胸髄、ティー6、以上で生じやすく、腰髄損傷では通常生じない。",
+      "say": "5番は腰髄でも起きやすいとしました。起きやすいのは第6胸髄以上の高い損傷です。",
       "transform_codes": [
         "format",
         "label"
@@ -244,7 +244,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "第6頸髄損傷で頭痛、顔面紅潮、発汗、急激な血圧上昇を認めるため、自律神経過反射を疑う。",
+      "say": "高い位置の脊髄損傷後に急な高血圧と頭痛が出れば、緊急性と刺激の原因を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -280,7 +280,7 @@
       "judgement_span": "排尿・排便状況を確認する。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s13"
+      "covered_by": "s14"
     },
     {
       "choice_label": "5",
@@ -311,6 +311,31 @@
       "literal": "T6",
       "meaning": "脊髄分節または関連部位の番号",
       "reading": "ティー6"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "自律神経過反射を疑う手がかり",
+      "rows": [
+        [
+          "損傷",
+          "第6胸髄以上で起きやすい"
+        ],
+        [
+          "所見",
+          "急激な高血圧、頭痛、発汗"
+        ],
+        [
+          "きっかけ",
+          "尿の貯留や便秘など"
+        ]
+      ]
     }
   ]
 }

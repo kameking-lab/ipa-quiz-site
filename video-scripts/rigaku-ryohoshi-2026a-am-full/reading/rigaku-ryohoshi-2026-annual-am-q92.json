@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。蛋白尿です。",
+      "say": "正解は1番。慢性腎臓病の所見には蛋白尿があります。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "慢性腎臓病、シー・ケー・ディー、は、蛋白尿などの腎障害の存在や、糸球体濾過量の低下が持続する状態です。",
+      "say": "1番の蛋白尿は、尿にタンパク質が出る所見です。",
       "transform_codes": [
         "format",
         "label"
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "そのため蛋白尿は代表的な所見です。",
+      "say": "腎臓の血をこす部分の障害で起こることがあり、慢性腎臓病を判断する手がかりです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。活性型ビタミンディー産生低下や高リン血症により低カルシウム血症となるため誤りです。",
+      "say": "4番は高カルシウム血症でした。腎臓の働きが悪いと、カルシウムは低下することがあります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。体液貯留などにより高血圧をきたしやすいため誤りです。",
+      "say": "2番は低血圧でした。慢性腎臓病では、水分の調整などの異常から高血圧が問題になり得ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。酸の排泄が低下して代謝性アシドーシスとなるため誤りです。",
+      "say": "3番はアルカローシスでした。酸を十分に排出できないと、体液が酸性に傾く場合があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。腎臓でのエリスロポエチン産生は低下し、腎性貧血をきたすため誤りです。",
+      "say": "5番はエリスロポエチンの産生が増えるという説明でした。赤血球を作る刺激を出す働きが弱まり、貧血につながることがあります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "腎機能が低下すると、水・ナトリウム貯留による高血圧、代謝性アシドーシス、低カルシウム血症、腎性貧血、エリスロポエチン産生低下、をきたします。",
+      "say": "慢性腎臓病では、尿の成分の変化や、血をろ過する力が落ちていないかを見ます。",
       "transform_codes": [
         "format",
         "label"
@@ -196,14 +196,14 @@
       "judgement_span": "蛋白尿",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "低血圧",
       "error_span": "低血圧",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "アルカローシス",
       "error_span": "アルカローシス",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "エリスロポエチンの産生亢進",
       "error_span": "エリスロポエチンの産生亢進",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -246,6 +246,30 @@
       "literal": "Na",
       "meaning": "用語の読み",
       "reading": "ナトリウム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "腎臓の働きが低下すると",
+      "rows": [
+        [
+          "尿",
+          "タンパク質が出ることがある"
+        ],
+        [
+          "酸の調整",
+          "酸がたまりやすい"
+        ],
+        [
+          "赤血球",
+          "産生を助けるホルモンが減る"
+        ]
+      ]
     }
   ]
 }

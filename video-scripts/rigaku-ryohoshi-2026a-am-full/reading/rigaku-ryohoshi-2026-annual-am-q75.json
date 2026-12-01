@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は2番。骨髄です。",
+      "say": "正解は2番。選択肢の中で再生能力が高いのは骨髄です。",
       "transform_codes": [
         "format",
         "label"
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "骨髄では造血幹細胞が自己複製しながら、失われた血球を補い続ける。",
+      "say": "2番の骨髄では、造血幹細胞が血の細胞を作ります。赤血球などが失われても、新しい細胞を補い続けます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。角膜上皮は再生するが、角膜のすべての層が同程度に再生するわけではありません。",
+      "say": "1番の角膜の表面も修復しますが、角膜のすべての層で再生が盛んなわけではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。末梢神経の軸索は条件によって再伸長できるが、中枢神経を含めて組織全体の再生に制約がある。",
+      "say": "4番の神経は、場所や損傷の程度で再生のしやすさが異なります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。骨格筋は衛星細胞を介して線維を修復できるが、骨髄のように多系統の細胞を恒常的に補充する組織ではありません。",
+      "say": "5番の横紋筋にも修復する働きはありますが、骨髄のように血球を作り続ける組織とは違います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。成人の心筋細胞の更新は限られ、大きな損傷の後は瘢痕が形成される。",
+      "say": "3番の心筋は、心臓の筋です。傷つくと同じ筋で作り直せる力は限られます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "選択肢を組織全体の再生能力として比べると骨髄が最も高い。",
+      "say": "細胞を補う力は、もとになる細胞が残り、新しい細胞を作り続けられるかで考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "角 膜",
       "error_span": "角 膜",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -193,14 +193,14 @@
       "judgement_span": "骨 髄",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "心 筋",
       "error_span": "心 筋",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "神 経",
       "error_span": "神 経",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "横紋筋",
       "error_span": "横紋筋",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -224,6 +224,23 @@
     {
       "claim": "骨髄では造血幹細胞が自己複製しながら、失われた血球を補い続ける。",
       "source": "https://www.ncbi.nlm.nih.gov/books/NBK608248/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "細胞を補う力",
+      "rows": [
+        [
+          "骨髄",
+          "幹細胞が血球を作り続ける"
+        ],
+        [
+          "心筋など",
+          "同じ組織を作り直す力が限られる"
+        ]
+      ]
     }
   ]
 }

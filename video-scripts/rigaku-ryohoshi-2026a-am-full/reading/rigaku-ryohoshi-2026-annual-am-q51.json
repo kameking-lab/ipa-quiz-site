@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。月状骨です。",
+      "say": "正解は1番。三角骨に接するのは月状骨です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "三角骨は近位手根骨列の尺側にあり、橈側に隣接する月状骨と関節する。",
+      "say": "1番の月状骨は、手首の前腕に近い列にあります。小指側の三角骨のすぐ親指側に並び、関節を作ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。有頭骨は遠位手根骨列の中央部にあり、三角骨の直接の関節相手ではありません。",
+      "say": "5番の有頭骨は指に近い列の中央で、中指側に続きます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -144,7 +144,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。舟状骨は月状骨のさらに橈側にあり、三角骨と直接接しない。",
+      "say": "2番の舟状骨は同じ列ですが、さらに親指側です。月状骨を挟むので三角骨とは隣り合いません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。小菱形骨は遠位手根骨列にあり、三角骨の隣接骨ではありません。",
+      "say": "3番の小菱形骨は指に近い列にあり、人差し指側です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。大菱形骨は遠位手根骨列の橈側にあり、三角骨に接しない。",
+      "say": "4番の大菱形骨は指に近い列の親指側で、親指の付け根と関節を作ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "豆状骨・有鉤骨とも接するが、この五肢には含まれない。",
+      "say": "手首の小さな骨は、前腕に近い列と指に近い列に分けて位置を覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,14 +180,14 @@
       "judgement_span": "月状骨",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "舟状骨",
       "error_span": "舟状骨",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -211,8 +211,25 @@
       "verdict": "incorrect",
       "judgement_span": "有頭骨",
       "error_span": "有頭骨",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "手根骨の並びの例",
+      "rows": [
+        [
+          "前腕に近い列",
+          "舟状骨 → 月状骨 → 三角骨"
+        ],
+        [
+          "指に近い列",
+          "大菱形骨・小菱形骨・有頭骨など"
+        ]
+      ]
     }
   ]
 }

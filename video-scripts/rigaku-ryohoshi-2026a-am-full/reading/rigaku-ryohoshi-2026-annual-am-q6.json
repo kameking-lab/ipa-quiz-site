@@ -190,7 +190,7 @@
       "id": "s17",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。65点です。",
+      "say": "正解は3番。バーセルインデックスは65点です。",
       "transform_codes": [
         "label"
       ],
@@ -200,7 +200,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "バーセルインデックスでは、安全確認や監視を要する場合も完全自立とはしない。",
+      "say": "3番の65点を確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -210,7 +210,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ブレーキを忘れる移乗は10点と評価する。",
+      "say": "ブレーキの確認が必要な移乗は10点です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -218,7 +218,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "下衣を上げる介助の記載から、本問ではトイレ動作5点、更衣は部分介助5点と読む。",
+      "say": "食事は10点、整容は5点、排便と排尿は各10点です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -226,7 +226,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "食事10点、整容5点、排便・排尿各10点、入浴0点、階段5点、移動は30メートルの介助歩行が所定の歩行距離に届かないため車椅子移動5点として、計65点となる。",
+      "say": "トイレ、更衣、階段はそれぞれ部分的に介助がいるので5点ずつ、入浴は0点です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -236,7 +236,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "更衣の半分以上を自分で行うことや車椅子の所定距離を安全に移動することは実評価で確認する。",
+      "say": "歩行は介助で30メートルであり、必要な距離に届かないので、この問では車椅子での移動を5点と読みます。すべて足すと65点です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -244,7 +244,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "本問ではケース記載に基づく試験文脈上の評価であり、記載のない項目を自動的に0点にする規則ではありません。",
+      "say": "動作を始められるだけで満点にせず、安全の確認や手助けが要るかも見て点を足します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -272,7 +272,7 @@
       "judgement_span": "65点",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s17"
+      "covered_by": "s18"
     },
     {
       "choice_label": "4",
@@ -311,6 +311,43 @@
       "literal": "Barthel Index",
       "meaning": "用語の読み",
       "reading": "バーセルインデックス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s18",
+        "s19",
+        "s20",
+        "s21",
+        "s22"
+      ],
+      "kind": "calc",
+      "title": "バーセルインデックスの合計",
+      "rows": [
+        [
+          "食事・整容・排泄",
+          "10 ＋ 5 ＋ 10 ＋ 10 ＝ 35点"
+        ],
+        [
+          "移乗・トイレ・更衣",
+          "10 ＋ 5 ＋ 5 ＝ 20点"
+        ],
+        [
+          "入浴・階段・移動",
+          "0 ＋ 5 ＋ 5 ＝ 10点"
+        ],
+        [
+          "合計",
+          "35 ＋ 20 ＋ 10 ＝ 65点"
+        ]
+      ],
+      "pinned_numbers": [
+        "介助歩行30 m",
+        "移乗は見守りが必要",
+        "トイレ・更衣・階段は部分介助"
+      ],
+      "progressive": true
     }
   ]
 }

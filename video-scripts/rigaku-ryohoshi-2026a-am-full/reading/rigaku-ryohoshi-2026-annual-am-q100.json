@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、2番のどのような副作用が心配か、教えてくださいと、5番の主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます、この二つです。",
+      "say": "正解は2番の心配な副作用を尋ねることと、5番の主治医への相談を手伝うことです。",
       "transform_codes": [
         "format",
         "label"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "理学療法士は処方や中止の判断はできません。",
+      "say": "2番はどんな副作用が心配かを尋ねる声掛けです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "患者の不安を傾聴して具体的な懸念を把握し、主治医へ相談できるよう支援して多職種で情報共有するのが適切です。",
+      "say": "5番は、本人が話しづらければ主治医への連絡を手伝う声掛けです。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ベンゾジアゼピン系睡眠薬を自己判断で中止したり、勝手に服用方法を変えたりすると、反跳性不眠や離脱症状の危険があります。",
+      "say": "理学療法士だけで、薬をやめたり変えたりする判断はしません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。服薬方法の変更は医師の指示によるものです。",
+      "say": "1番は、眠れない日に限って飲むよう勧めました。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "理学療法士が独断で頓用への変更を勧めることはできません。",
+      "say": "処方と違う飲み方へ勝手に変えないよう、医師につなぎます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。患者の訴えを軽視して我慢を強いる対応で、傾聴や共感を欠いています。",
+      "say": "3番は、副作用を我慢するよう求めました。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "服薬アドヒアランスや信頼関係を損ないます。",
+      "say": "心配を聞かず我慢させても、何に困っているか分かりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,7 +214,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。急な中止は反跳性不眠や離脱症状、不安、振戦、けいれんなど、を起こすおそれがあります。",
+      "say": "4番は直ちに薬をやめるよう勧めました。",
       "transform_codes": [
         "format"
       ],
@@ -224,7 +224,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "中止の判断は理学療法士ではなく主治医が行います。",
+      "say": "急にやめると眠れなくなるなどの症状が出ることがあるため、主治医に確認します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -232,7 +232,7 @@
       "id": "s21",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "そのため、減量や中止は主治医が計画的に行う必要があります。",
+      "say": "薬をやめたいという相談では、まず心配を聞き、処方した医師と相談できるようにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -252,7 +252,7 @@
       "judgement_span": "「どのような副作用が心配か、教えてください」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s11"
+      "covered_by": "s12"
     },
     {
       "choice_label": "3",
@@ -276,7 +276,32 @@
       "judgement_span": "「主治医に直接相談するのが難しければ、私から主治医にお伝えすることもできます」",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s11"
+      "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "服薬への不安を相談されたら",
+      "rows": [
+        [
+          "聞く",
+          "どんな副作用が心配か"
+        ],
+        [
+          "つなぐ",
+          "本人が主治医に相談できるよう支援"
+        ],
+        [
+          "扱い",
+          "中止や変更は処方した医師と相談"
+        ]
+      ]
     }
   ]
 }

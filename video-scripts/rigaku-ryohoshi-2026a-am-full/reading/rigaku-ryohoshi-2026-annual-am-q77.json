@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。壊疽です。",
+      "say": "正解は1番。壊疽は、急性炎症の初期に見られる典型的な徴候ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "急性炎症の初期には血管拡張と透過性亢進に伴う発赤・熱感・腫脹、炎症性刺激に伴う疼痛がみられる。",
+      "say": "1番の壊疽は、組織が死んで傷んだ状態です。炎症が始まったばかりの典型的な徴候ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。腫脹は炎症初期の血管透過性亢進で液体が組織へ移動して生じる基本徴候。",
+      "say": "2番の腫脹は腫れのことです。血管の外へ水分が出ることで起こります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。疼痛は炎症性メディエーターによる知覚神経刺激などで生じる基本徴候。",
+      "say": "3番の疼痛は痛みのことです。炎症で生じる物質などが神経を刺激します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。熱感は局所血管の拡張と血流増加によって生じる基本徴候。",
+      "say": "4番の熱感は触れた場所が熱く感じられることです。血の流れが増えることで起こります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。発赤は局所の血管拡張と血流増加によって生じる基本徴候。",
+      "say": "5番の発赤は赤く見えることです。血管が広がり、その部分を流れる血が増えます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -174,7 +174,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "壊疽は組織の壊死であり初期炎症の基本徴候ではありません。",
+      "say": "炎症の初期は、血流や血管から出る水分が増えて見える変化を考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,14 +186,14 @@
       "judgement_span": "壊　疽",
       "error_span": "壊　疽",
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "腫　脹",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "疼　痛",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱　感",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -217,8 +217,29 @@
       "verdict": "incorrect",
       "judgement_span": "発　赤",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "急性炎症の初期徴候",
+      "rows": [
+        [
+          "発赤・熱感",
+          "血管が広がり血流が増える"
+        ],
+        [
+          "腫脹",
+          "血管から水分が出る"
+        ],
+        [
+          "疼痛",
+          "炎症で神経が刺激される"
+        ]
+      ]
     }
   ]
 }

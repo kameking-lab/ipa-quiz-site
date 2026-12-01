@@ -237,7 +237,7 @@
       "id": "s20",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は3番。骨肉腫です。",
+      "say": "正解は3番。症例の年齢、場所、画像から骨肉腫が最も疑われます。",
       "transform_codes": [
         "label"
       ],
@@ -247,7 +247,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "成長期の膝周辺で、痛みと腫脹が進み、別冊画像では脛骨近位の骨病変が目立つ。",
+      "say": "3番の骨肉腫は骨にできる悪性の腫瘍です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -255,7 +255,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "発症部位と画像所見を合わせると骨肉腫を最も疑う。",
+      "say": "成長期の膝の近くで痛みと腫れが進み、すねの骨の上部に画像の異常があります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -263,7 +263,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "エー・エル・ピーの上昇は補助所見です。",
+      "say": "血液検査のエーエルピー上昇は判断を支える所見です。",
       "transform_codes": [
         "label"
       ],
@@ -273,7 +273,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。骨挫傷ではエム・アール・アイで骨髄浮腫が見られることがある。",
+      "say": "1番の骨挫傷では、骨の中にむくみが見えることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -283,7 +283,7 @@
       "id": "s25",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "設問では明らかな外傷歴がなく、エックス線の骨病変と増悪する腫脹を合わせて考える。",
+      "say": "この例では強い外傷歴がなく、安静時痛や腫れもあります。",
       "transform_codes": [
         "label"
       ],
@@ -293,7 +293,7 @@
       "id": "s26",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。骨髄炎も骨痛や腫れを起こすが、設問では発熱や炎症反応上昇がなく、成長期の膝周囲の腫瘍性病変がより合う。",
+      "say": "2番の骨髄炎は、骨の感染で痛みや腫れが出ます。この例では発熱や炎症反応の上昇がありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -301,7 +301,7 @@
       "id": "s27",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。軟骨肉腫でも骨痛は起こるが、好発年齢と膝周囲の病変像を合わせると骨肉腫が優先される。",
+      "say": "4番の軟骨肉腫も腫瘍ですが、成長期の膝近くの所見では骨肉腫を優先します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -309,7 +309,7 @@
       "id": "s28",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。疲労骨折は運動による反復負荷で起こる。",
+      "say": "5番の疲労骨折は繰り返す負荷による骨折です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -317,7 +317,7 @@
       "id": "s29",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "陸上部という情報だけで選ばず、安静時痛や腫脹と骨の画像を重視する。",
+      "say": "陸上部であることだけで決めず、画像と腫れを合わせます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -325,7 +325,7 @@
       "id": "s30",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "発症年齢、痛みや腫脹の経過、骨病変の部位を組み合わせて判断します。",
+      "say": "成長期の膝付近の痛みでは、運動歴だけで決めず、安静時痛、腫れ、骨の画像も見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -353,14 +353,14 @@
       "judgement_span": "骨肉腫",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s20"
+      "covered_by": "s21"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "軟骨肉腫",
       "error_span": "軟骨肉腫",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s27"
     },
     {
@@ -410,6 +410,35 @@
       "literal": "ALP",
       "meaning": "略号または識別ラベル",
       "reading": "エー・エル・ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s21",
+        "s22",
+        "s23"
+      ],
+      "kind": "table",
+      "title": "骨の病変を判断する材料",
+      "rows": [
+        [
+          "年齢",
+          "12歳の成長期"
+        ],
+        [
+          "場所",
+          "膝の近く、すねの骨の上部"
+        ],
+        [
+          "経過",
+          "腫れ・安静時痛"
+        ],
+        [
+          "画像",
+          "骨の病変"
+        ]
+      ]
     }
   ]
 }

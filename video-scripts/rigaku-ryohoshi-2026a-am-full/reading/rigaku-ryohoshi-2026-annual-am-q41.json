@@ -130,7 +130,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は1番。ラス。マイナス1です。",
+      "say": "正解は1番。ラスがマイナス1なら、指定された開始基準の範囲内です。",
       "transform_codes": [
         "format",
         "label",
@@ -142,7 +142,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "指定された2020年改訂版ガイドラインの表62では、覚醒状態の開始基準はラスがマイナス2以上、1以下であり、マイナス1は範囲内です。",
+      "say": "1番はラスがマイナス1でした。",
       "transform_codes": [
         "number_unit",
         "formula"
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "他の四つの選択肢は同表の呼吸または発熱の開始基準から外れる。",
+      "say": "ラスは、どのくらい目が覚めているかを見る尺度です。指定の基準ではマイナス2以上、1以下が範囲です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。開始基準には38点5度以上の発熱がないことが含まれる。",
+      "say": "2番は体温38点8度でした。",
       "transform_codes": [
         "number_unit"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "38点8度は基準範囲外です。",
+      "say": "これは指定された体温の開始基準から外れます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。呼吸回数は毎分35回未満が一定時間持続することを求める。",
+      "say": "3番は毎分38回の呼吸でした。",
       "transform_codes": [
         "number_unit"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "毎分38回は基準範囲外です。",
+      "say": "この呼吸の速さは基準の範囲外です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。酸素飽和度エスエーオーツーは90パーセント以上が一定時間持続することを求める。",
+      "say": "4番は酸素飽和度が85パーセントでした。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -212,7 +212,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "85パーセントは基準範囲外です。",
+      "say": "血液中で酸素がどれほど運ばれているかの指標で、この値は基準を下回ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -222,7 +222,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。吸入酸素濃度エフアイオーツーの開始基準は0点6未満です。",
+      "say": "5番は吸う酸素の濃度が0点7でした。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -233,7 +233,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "0点7は基準範囲外です。",
+      "say": "吸入酸素濃度の開始基準から外れます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -243,7 +243,7 @@
       "id": "s20",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "開始基準は、項目ごとに指定された範囲と測定値を照合します。",
+      "say": "この設問の開始基準は、覚醒の状態と、発熱や呼吸の状態を別々に見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -255,7 +255,7 @@
       "judgement_span": "RASS  \n -1",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s09"
+      "covered_by": "s10"
     },
     {
       "choice_label": "2",
@@ -361,6 +361,26 @@
       "literal": "％",
       "meaning": "割合の単位",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11"
+      ],
+      "kind": "table",
+      "title": "ガイドラインの覚醒基準",
+      "rows": [
+        [
+          "RASSの範囲",
+          "−2以上、1以下"
+        ],
+        [
+          "選択肢のRASS",
+          "−1で範囲内"
+        ]
+      ]
     }
   ]
 }

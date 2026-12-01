@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、4番の副腎皮質ホルモンと、5番のリン、この二つです。",
+      "say": "正解は4番の副腎皮質ホルモンと、5番のリンです。",
       "transform_codes": [
         "format",
         "label"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "糖質コルチコイドは腸管のカルシウム吸収を抑える。",
+      "say": "4番は副腎皮質ホルモンです。その中の糖質コルチコイドは腸からのカルシウム吸収を抑えます。5番のリンも、この設問では吸収を下げる側に入ります。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エストロゲンは腸管のカルシウム吸収を維持・促進する側に働き、吸収を低下させる因子として選ばない。",
+      "say": "1番のエストロゲンは性ホルモンで、この設問の吸収を下げる組み合わせに入りません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。蛋白質摂取は腸管カルシウム吸収を一律に低下させるわけではなく、摂取量や食事全体の条件によって吸収が高まる報告もある。",
+      "say": "2番のタンパク質は、この設問ではカルシウム吸収を低下させる答えではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。活性型ビタミンディーは腸上皮でのカルシウム輸送を促進するため、低下因子ではありません。",
+      "say": "3番のビタミンディーは、腸でカルシウムを体に取り込む働きを助けます。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "リンについては、ラットの高リン食で吸収が低下した報告がある一方、ヒトの日常食でリン摂取量と吸収効率の関連が認められなかった報告もある。",
+      "say": "カルシウムを取り込む働きを助けるものと、この設問で吸収を抑えるものを分けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "エストロゲン",
       "error_span": "エストロゲン",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "蛋白質",
       "error_span": "蛋白質",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "ビタミンD",
       "error_span": "ビタミンD",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -215,7 +215,7 @@
       "judgement_span": "副腎皮質ホルモン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": "s11"
     },
     {
       "choice_label": "5",
@@ -223,7 +223,7 @@
       "judgement_span": "リ　ン",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": "s11"
     }
   ],
   "evidence": [
@@ -245,6 +245,23 @@
       "literal": "D",
       "meaning": "略号または識別ラベル",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "腸でのカルシウム吸収",
+      "rows": [
+        [
+          "吸収を助ける",
+          "ビタミンD"
+        ],
+        [
+          "この設問の低下要因",
+          "副腎皮質ホルモン・リン"
+        ]
+      ]
     }
   ]
 }

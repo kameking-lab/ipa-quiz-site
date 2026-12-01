@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は5番。ソケットの初期屈曲角が大きすぎる。",
+      "say": "正解は5番。ソケットの初期屈曲角が大きすぎます。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "立脚後期の膝折れでは、荷重を受ける膝に屈曲方向のモーメントが強く作用する配置を考える。",
+      "say": "5番はソケットの初期屈曲角が大きすぎるという設定でした。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "選択肢ではソケットの初期屈曲が過大な設定が当てはまる。",
+      "say": "ソケットは切断した脚を受ける部分です。曲げる方向の設定が大きいと、体重が掛かるとき膝を曲げる力が強くなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -207,7 +207,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。前足部を硬くすると、前足部を使った踏み返しが進みにくくなる。",
+      "say": "1番は前足部が硬すぎるという設定でした。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -215,7 +215,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "初期屈曲角の過大とは異なる調整です。",
+      "say": "前足部はつま先側です。硬いと踏み返しがしにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -223,7 +223,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。踵が低い靴では義足が後傾しやすく、設問の膝を屈曲させる配置とは逆方向に作用する。",
+      "say": "2番の低すぎる靴のかかとでは、義足が後ろへ傾きやすくなります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -231,7 +231,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ソケットが足部に対して後方にあると、膝に対し足部の支持点が前方に寄り、膝の伸展側に働きやすい。",
+      "say": "4番はソケットが後ろすぎる配置でした。足の支えが膝より前に寄り、膝を伸ばす方向に働きやすくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -239,7 +239,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。足部を底屈させすぎると、荷重時に下腿の前傾を抑える方向に作用する。",
+      "say": "3番は足先が下がりすぎる設定でした。体重を掛けたとき、すねが前へ傾くのを抑えます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -247,7 +247,7 @@
       "id": "s23",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "立脚後期の膝折れは、荷重が膝を曲げる方向に作用するかで考えます。",
+      "say": "膝折れの原因を見るときは、荷重が膝を曲げる方向と伸ばす方向のどちらに働くかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -266,7 +266,7 @@
       "verdict": "incorrect",
       "judgement_span": "靴の踵が低すぎる。",
       "error_span": "靴の踵が低すぎる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -274,7 +274,7 @@
       "verdict": "incorrect",
       "judgement_span": "足部が底屈しすぎる。",
       "error_span": "足部が底屈しすぎる。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s22"
     },
     {
@@ -291,7 +291,7 @@
       "judgement_span": "ソケットの初期屈曲角が大きすぎる。",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s15"
+      "covered_by": "s16"
     }
   ],
   "figures": [
@@ -306,6 +306,26 @@
     {
       "claim": "立脚後期の膝折れでは、荷重を受ける膝に屈曲方向のモーメントが強く作用する配置を考える。選択肢ではソケットの初期屈曲が過大な設定が当てはまる。",
       "source": "https://pubmed.ncbi.nlm.nih.gov/23499228/"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "義足の配置と膝",
+      "rows": [
+        [
+          "ソケットの初期屈曲が大きい",
+          "膝を曲げる方向に作用しやすい"
+        ],
+        [
+          "ソケットが後ろにある",
+          "膝を伸ばす方向に作用しやすい"
+        ]
+      ]
     }
   ]
 }

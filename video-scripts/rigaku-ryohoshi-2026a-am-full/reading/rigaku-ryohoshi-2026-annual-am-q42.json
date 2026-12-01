@@ -146,7 +146,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は、1番の棘下筋、2番の三角筋後部、3番の前鋸筋から二つです。",
+      "say": "正解は、1番の棘下筋、2番の三角筋後部、3番の前鋸筋のうち、どの2つでも正答です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "ダニエルズらの徒手筋力テストの段階2では、棘下筋、三角筋後部、前鋸筋を座位で検査します。",
+      "say": "1番の棘下筋、2番の三角筋後部、3番の前鋸筋は、いずれも座って検査できます。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -164,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "棘下筋と三角筋後部は前腕を支え、前鋸筋は上肢を支えて行います。",
+      "say": "棘下筋と三角筋後部は前腕を支えます。前鋸筋では腕を支え、重力の影響を減らします。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。大腰筋は側臥位で検査します。",
+      "say": "4番の大腰筋は股関節を曲げる筋です。この段階2を座って調べる筋には入りません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。縫工筋は背臥位で検査します。",
+      "say": "5番の縫工筋は太ももの前を斜めに走る筋です。この段階2は座位の組み合わせには入りません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "この問は、該当する三つの筋から任意の二つを選ぶと正答になります。",
+      "say": "筋力テストの段階2では、重力の影響を少なくして動ける位置を選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -200,7 +200,7 @@
       "judgement_span": "棘下筋",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": "s11"
     },
     {
       "choice_label": "2",
@@ -208,7 +208,7 @@
       "judgement_span": "三角筋後部",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": "s11"
     },
     {
       "choice_label": "3",
@@ -216,14 +216,14 @@
       "judgement_span": "前鋸筋",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s10"
+      "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "大腰筋",
       "error_span": "大腰筋",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "縫工筋",
       "error_span": "縫工筋",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -246,6 +246,30 @@
       "literal": "Daniels",
       "meaning": "用語の読み",
       "reading": "ダニエルズ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "座位で調べる段階2",
+      "rows": [
+        [
+          "棘下筋・三角筋後部",
+          "前腕を支える"
+        ],
+        [
+          "前鋸筋",
+          "上肢を支える"
+        ],
+        [
+          "採点",
+          "3つからどの2つでも正答"
+        ]
+      ]
     }
   ]
 }

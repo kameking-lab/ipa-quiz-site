@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "reveal",
       "source_ref": "original.answer_official_label",
-      "say": "正解は4番。洞性徐脈です。",
+      "say": "正解は4番。規則的な洞調律で心拍が遅い、洞性徐脈です。",
       "transform_codes": [
         "label"
       ],
@@ -197,7 +197,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "別冊の波形ではアールアール間隔が長く、ほぼ一定で、各キュー・アール・エス波に先行するピー波が見える。",
+      "say": "4番は洞性徐脈です。",
       "transform_codes": [
         "label"
       ],
@@ -207,7 +207,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "original.answer_official_label",
-      "say": "洞調律のまま心拍が遅いので洞性徐脈に当たる。",
+      "say": "心房が動くピー波が、心室が動くキューアールエス波の前に毎回あります。とがった波の間隔はほぼ一定で長く、正常な順序のまま遅いと分かります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -215,7 +215,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。心室期外収縮では予定より早く幅の広いキュー・アール・エス波が出現する。",
+      "say": "1番の心室期外収縮では、予定より早く幅の広い波が出ます。",
       "transform_codes": [
         "label"
       ],
@@ -225,7 +225,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "心電図ではキュー・アール・エス波はほぼ等間隔です。",
+      "say": "この心電図では波の間隔がほぼ等しくなっています。",
       "transform_codes": [
         "label"
       ],
@@ -235,7 +235,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。心房粗動では心房の鋸歯状の粗動波が特徴になる。",
+      "say": "3番の心房粗動では、のこぎりの歯に似た波が続きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -243,7 +243,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "心電図ではキュー・アール・エス波ごとにピー波をたどれる。",
+      "say": "ここではとがった波ごとに先行するピー波をたどれます。",
       "transform_codes": [
         "label"
       ],
@@ -253,7 +253,7 @@
       "id": "s22",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。完全房室ブロックではピー波とキュー・アール・エス波が独立する。",
+      "say": "5番の完全房室ブロックでは、心房と心室の波が別々に出ます。",
       "transform_codes": [
         "label"
       ],
@@ -263,7 +263,7 @@
       "id": "s23",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "心電図ではピー波が観察され、とがった波に先行しています。",
+      "say": "設問ではピー波がとがった波の前に対応しています。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -271,7 +271,7 @@
       "id": "s24",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。心房細動では一定のピー波が消失し、アールアール間隔は不規則になる。",
+      "say": "2番の心房細動では、決まったピー波がなく、心室の波の間隔も不規則になります。",
       "transform_codes": [
         "label"
       ],
@@ -281,7 +281,7 @@
       "id": "s25",
       "role": "summary",
       "source_ref": "original.answer_official_label",
-      "say": "心拍の速さだけでなく、小さな波ととがった波の対応を確かめます。",
+      "say": "心電図では、波の出る順、間隔がそろうか、その間隔が長いかを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -317,7 +317,7 @@
       "judgement_span": "洞性徐脈",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": "s15"
+      "covered_by": "s16"
     },
     {
       "choice_label": "5",
@@ -376,6 +376,30 @@
       "literal": "P",
       "meaning": "略号または識別ラベル",
       "reading": "ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s16",
+        "s17"
+      ],
+      "kind": "table",
+      "title": "洞性徐脈の心電図",
+      "rows": [
+        [
+          "順序",
+          "P波の後にQRS波"
+        ],
+        [
+          "間隔",
+          "ほぼ規則的"
+        ],
+        [
+          "心拍",
+          "間隔が長く遅い"
+        ]
+      ]
     }
   ]
 }
