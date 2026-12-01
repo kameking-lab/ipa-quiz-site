@@ -1,0 +1,248 @@
+{
+  "question_id": "es-2024a-am2-q6",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "プロセスの切替えに関する記述のうち、ディスパッチャの説明として、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "主記憶に保存されている選択したプロセスの情報を、CPUにロードしてプロセスを起動する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "次に起動すべきプロセスを、優先順位に従ってプロセス群の中から選択する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "プロセスに与えられたタイムクウォンタムが経過したことを、OSに通知する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "プロセスの実行を中断した後、CPUの情報を主記憶に保存して、あらかじめ定義された処理に制御を移す。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "プロセスの切替えに関する記述のうち、ディスパッチャの説明として、適切なものはどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問6。プロセスの切替え。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "プロセスの切替えに関する記述のうち、ディスパッチャの説明として、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、主記憶に保存されている選択したプロセスの情報を、シーピーユーにロードしてプロセスを起動する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、次に起動すべきプロセスを、優先順位に従ってプロセス群の中から選択する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、プロセスに与えられたタイムクウォンタムが経過したことを、オーエスに通知する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、プロセスの実行を中断した後、シーピーユーの情報を主記憶に保存して、あらかじめ定義された処理に制御を移す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "プロセスの切替えに関する記述のうち、ディスパッチャの説明として、適切なものはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。主記憶に保存されている選択したプロセスの情報を、シーピーユーにロードしてプロセスを起動するです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「主記憶に保存されている選択したプロセスの情報を、シーピーユーにロードしてプロセスを起動する」という内容でした。スケジューラが選んだプロセスのレジスタなどを復元し、シーピーユーの実行権を渡します。次のプロセスを実際に走らせるディスパッチャの役割です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「次に起動すべきプロセスを、優先順位に従ってプロセス群の中から選択する」という内容でした。優先度などに従って次の実行対象を選ぶのはスケジューラです。選ばれた対象の情報を復元して実行へ移すディスパッチャとは担当が異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「プロセスに与えられたタイムクウォンタムが経過したことを、オーエスに通知する」という内容でした。割当て時間の経過を知らせるのはタイマ割込みなどの機能です。ディスパッチャはその通知自体を出すのではなく、選ばれたプロセスへ実行権を渡します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「プロセスの実行を中断した後、シーピーユーの情報を主記憶に保存して、あらかじめ定義された処理に制御を移す」という内容でした。割込みなどの発生に伴って状態を保存し、対応する処理へ移る説明です。保存済みのプロセス情報を復元して走らせるディスパッチャの役割とは異なります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "オーエスのスケジューラによって次に実行されるべきプロセスが選択された後、そのプロセスにシーピーユーの制御を渡す役割を担います。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "主記憶に保存されている選択したプロセスの情報を、CPUにロードしてプロセスを起動する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "次に起動すべきプロセスを、優先順位に従ってプロセス群の中から選択する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "プロセスに与えられたタイムクウォンタムが経過したことを、OSに通知する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "プロセスの実行を中断した後、CPUの情報を主記憶に保存して、あらかじめ定義された処理に制御を移す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "CPU",
+      "meaning": "シーピーユー",
+      "reading": "シーピーユー"
+    },
+    {
+      "literal": "OS",
+      "meaning": "オーエス",
+      "reading": "オーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "プロセスの切替え",
+      "rows": [
+        [
+          "判断のポイント",
+          "スケジューラが選んだプロセスのレジスタなどを復元し、ＣＰＵの実行権を渡します"
+        ]
+      ],
+      "caption": "スケジューラが選んだプロセスのレジスタなどを復元し、ＣＰＵの実行権を渡します"
+    }
+  ]
+}

@@ -1,0 +1,248 @@
+{
+  "question_id": "es-2024a-am1-q9",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "800×600ピクセル、24ビットカラーで30フレーム/秒の動画像の配信に最小限必要な帯域幅はおよそ幾らか。ここで、通信時にデータ圧縮は行わないものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "350kビット/秒"
+      },
+      {
+        "label_official": "イ",
+        "text": "3.5Mビット/秒"
+      },
+      {
+        "label_official": "ウ",
+        "text": "35Mビット/秒"
+      },
+      {
+        "label_official": "エ",
+        "text": "350Mビット/秒"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "当てはまるものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。ネットワーク。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "800かける600ピクセル、24ビットカラーで30フレーム割る秒の動画像の配信に最小限必要な帯域幅はおよそ幾らか。ここで、通信時にデータ圧縮は行わないものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、350ケービット割る秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、3.5エムビット割る秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、35エムビット割る秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、350エムビット割る秒。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。350エムビット割る秒です。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "計算の条件を確認します。24ビットです。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「350エムビット割る秒」という内容でした。必要な帯域幅は「1フレームあたりのデータ量 かける フレームレート」で計算されます。1フレームあたりのデータ量は「水平ピクセル数 かける 垂直ピクセル数 かける 1ピクセルあたりのビット数」なので、800 かける 600 かける 24ビット割るピクセル イコール 11,520,000ビットです。これに30フレーム割る秒を掛けると、11,520,000ビット かける 30フレーム割る秒 イコール 345,600,000ビット割る秒となり、これをエムビット割る秒に換算すると約345.6エムビット割る秒となり、最も近いのは350エムビット割る秒です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "必要な帯域幅は「1フレームあたりのデータ量 かける フレームレート」で計算されます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "350Mビット/秒",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "350kビット/秒",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "3.5Mビット/秒",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "35Mビット/秒",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "/",
+      "meaning": "割る",
+      "reading": "割る"
+    },
+    {
+      "literal": "k",
+      "meaning": "ケー",
+      "reading": "ケー"
+    },
+    {
+      "literal": "M",
+      "meaning": "エム",
+      "reading": "エム"
+    },
+    {
+      "literal": "=",
+      "meaning": "イコール",
+      "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "ネットワーク",
+      "rows": [
+        [
+          "条件1",
+          "24ビット"
+        ],
+        [
+          "計算結果",
+          "350Mビット/秒"
+        ]
+      ],
+      "pinned_numbers": [
+        "24ビット"
+      ],
+      "caption": "条件から答えを求める"
+    }
+  ]
+}

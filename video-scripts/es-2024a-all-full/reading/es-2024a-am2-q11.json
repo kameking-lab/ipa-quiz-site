@@ -1,0 +1,329 @@
+{
+  "question_id": "es-2024a-am2-q11",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "図の全加算器において、Xに当てはまる論理ゲートとして、適切なものはどれか。ここで、HAは半加算器,入力のCOは、下位の桁からの桁上がり信号を表す。\n\n図: 全加算器の回路図。入力AとBは一つ目の半加算器HAに接続され、S(和)とC(桁上がり)を出力する。一つ目のHAのS出力とCO(下位からの桁上がり)は二つ目の半加算器HAに接続され、最終的なS(和)とC(桁上がり)を出力する。一つ目のHAのC出力と二つ目のHAのC出力は論理ゲートXに接続され、最終的なC1(桁上がり)を出力する。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "AND"
+      },
+      {
+        "label_official": "イ",
+        "text": "NAND"
+      },
+      {
+        "label_official": "ウ",
+        "text": "NOR"
+      },
+      {
+        "label_official": "エ",
+        "text": "OR"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問11。ハードウェア設計。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図の全加算器において、エックスに当てはまる論理ゲートとして、適切なものはどれか。ここで、エイチエーは半加算器、入力のシーオーは、下位の桁からの桁上がり信号を表す。 図: 全加算器の回路図。入力エーとビーは一つ目の半加算器エイチエーに接続され、エス、和、とシー、桁上がり、を出力する。一つ目のエイチエーのエス出力とシーオー、下位からの桁上がり、は二つ目の半加算器エイチエーに接続され、最終的なエス、和、とシー、桁上がり、を出力する。一つ目のエイチエーのシー出力と二つ目のエイチエーのシー出力は論理ゲートエックスに接続され、最終的なシー1、桁上がり、を出力する。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure1",
+      "say": "2つの半加算器が出す桁上がりの信号を、求める論理ゲート、エックスに入力します。",
+      "transform_codes": [
+        "figure",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、と論理積を取る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エヌエーエヌディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、エヌオーアール。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、と論理和を取る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。と論理和を取るです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「と論理和を取る」という内容でした。二つの半加算器のいずれかで桁上がりが生じれば、全体の桁上がりを出します。どちらか一方が1なら1となるオーアールでまとめる構成が適切です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「と論理積を取る」という内容でした。二つの桁上がりが両方とも1の場合だけ出力するエーエヌディーでは不足します。どちらかの半加算器で桁上がりが起きれば、全体の桁上がりを1にする必要があります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エヌエーエヌディー」という内容でした。エヌエーエヌディーでは両方の桁上がりが0でも出力が1になります。加算結果に桁上がりがない場合は0であるべきなので、必要な出力の条件を満たしません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「エヌオーアール」という内容でした。エヌオーアールはどちらの桁上がりもないときに1となり、少なくとも一方に桁上がりがあると0です。求める桁上がり出力の条件とは逆になります。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最初の半加算器はエーとビーを加え、和エーと排他的論理和を取るビーと桁上がりエー、ビーを出力します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "OR",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "AND",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "NAND",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "NOR",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "X",
+      "meaning": "エックス",
+      "reading": "エックス"
+    },
+    {
+      "literal": "HA",
+      "meaning": "エイチエー",
+      "reading": "エイチエー"
+    },
+    {
+      "literal": "CO",
+      "meaning": "シーオー",
+      "reading": "シーオー"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "S",
+      "meaning": "エス",
+      "reading": "エス"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "NAND",
+      "meaning": "エヌエーエヌディー",
+      "reading": "エヌエーエヌディー"
+    },
+    {
+      "literal": "NOR",
+      "meaning": "エヌオーアール",
+      "reading": "エヌオーアール"
+    },
+    {
+      "literal": "OR",
+      "meaning": "オーアール",
+      "reading": "オーアール"
+    },
+    {
+      "literal": "AND",
+      "meaning": "エーエヌディー",
+      "reading": "エーエヌディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "compare",
+      "title": "ハードウェア設計",
+      "rows": [
+        [
+          "判断のポイント",
+          "二つの半加算器のいずれかで桁上がりが生じれば、全体の桁上がりを出します"
+        ]
+      ],
+      "caption": "二つの半加算器のいずれかで桁上がりが生じれば、全体の桁上がりを出します"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/es-2024a-am2-q11.png"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "2つの半加算器が出す桁上がりの信号を、求める論理ゲート、エックスに入力します。"
+    }
+  ]
+}

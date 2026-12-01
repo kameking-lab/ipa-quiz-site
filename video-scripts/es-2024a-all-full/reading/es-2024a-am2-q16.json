@@ -1,0 +1,248 @@
+{
+  "question_id": "es-2024a-am2-q16",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/m42obm000000afqx-att/2024r06a_es_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "NTP を使った増幅型のDDoS 攻撃に対して、NTP サーバが踏み台にされることを防止する対策の一つとして、適切なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "NTP サーバの設定変更によって、NTP サーバの状態確認機能(monlist) を無効にする。"
+      },
+      {
+        "label_official": "イ",
+        "text": "NTP サーバの設定変更によって,自ネットワーク外の NTP サーバへの時刻問合せができないようにする。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイアウォールの設定変更によって、NTP サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ファイアウォールの設定変更によって,自ネットワーク外からのUDP サービスへのアクセスは NTP サーバへのアクセスだけを許す。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問16。IoT。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "エヌティーピー を使った増幅型のDDoS 攻撃に対して、エヌティーピー サーバが踏み台にされることを防止する対策の一つとして、適切なものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア、エヌティーピー サーバの設定変更によって、エヌティーピー サーバの状態確認機能、monlist、 を無効にする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ、エヌティーピー サーバの設定変更によって、自ネットワーク外の エヌティーピー サーバへの時刻問合せができないようにする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ、ファイアウォールの設定変更によって、エヌティーピー サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ、ファイアウォールの設定変更によって、自ネットワーク外からのユーディーピー サービスへのアクセスは エヌティーピー サーバへのアクセスだけを許す。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。エヌティーピー サーバの設定変更によって、エヌティーピー サーバの状態確認機能、monlist、 を無効にするです。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「エヌティーピー サーバの設定変更によって、エヌティーピー サーバの状態確認機能、monlist、 を無効にする」という内容でした。monlistは小さい要求に対して大きい応答を返し、送信元を偽装した反射攻撃へ悪用されます。不要な状態確認機能を無効にして増幅の原因を取り除きます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「エヌティーピー サーバの設定変更によって、自ネットワーク外の エヌティーピー サーバへの時刻問合せができないようにする」という内容でした。外部への時刻問合せを止めても、外部から届く増幅要求への応答は止まりません。踏み台化を防ぐには、大量の応答を返す機能や受信の条件を制限します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「ファイアウォールの設定変更によって、エヌティーピー サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する」という内容でした。この攻撃は必ずしもブロードキャスト宛ての要求を使いません。被害者のアドレスを送信元に偽装してエヌティーピーサーバへ要求するため、この制限だけでは防げません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「ファイアウォールの設定変更によって、自ネットワーク外からのユーディーピー サービスへのアクセスは エヌティーピー サーバへのアクセスだけを許す」という内容でした。エヌティーピーへのアクセスを外部から許したままでは、問題の機能への要求も通る可能性があります。他のユーディーピーを閉じるだけではエヌティーピーの増幅応答を防げません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エヌティーピーサーバのmonlist機能が悪用され、少量のクエリに対して大量の応答を生成させ、これを攻撃対象に送りつけることで行われます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "NTP サーバの設定変更によって、NTP サーバの状態確認機能(monlist) を無効にする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s09"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "NTP サーバの設定変更によって,自ネットワーク外の NTP サーバへの時刻問合せができないようにする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイアウォールの設定変更によって、NTP サーバが存在するネットワークのブロードキャストアドレス宛てのパケットを拒否する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイアウォールの設定変更によって,自ネットワーク外からのUDP サービスへのアクセスは NTP サーバへのアクセスだけを許す。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "NTP",
+      "meaning": "エヌティーピー",
+      "reading": "エヌティーピー"
+    },
+    {
+      "literal": "UDP",
+      "meaning": "ユーディーピー",
+      "reading": "ユーディーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s09",
+      "kind": "compare",
+      "title": "IoT",
+      "rows": [
+        [
+          "判断のポイント",
+          "ｍｏｎｌｉｓｔは小さい要求に対して大きい応答を返し、送信元を偽装した反射攻撃へ悪用されます"
+        ]
+      ],
+      "caption": "ｍｏｎｌｉｓｔは小さい要求に対して大きい応答を返し、送信元を偽装した反射攻撃へ悪用されます"
+    }
+  ]
+}
