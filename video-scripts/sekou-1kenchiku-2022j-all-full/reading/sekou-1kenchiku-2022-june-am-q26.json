@@ -1,0 +1,264 @@
+{
+  "question_id": "sekou-1kenchiku-2022-june-am-q26",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r04_1kg_mondai.pdf#page=12",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r04_1kg_mondai.pdf#page=36"
+  },
+  "original": {
+    "prompt": "コンクリートの調合に関する記述として、最も不適当なものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "普通コンクリートに再生骨材Hを用いる場合の水セメント比の最大値は、60％とする。"
+      },
+      {
+        "label_official": "2",
+        "text": "コンクリートの調合強度を定める際に使用するコンクリートの圧縮強度の標準偏差は、コンクリート工場に実績がない場合、1.5N/mm²とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "単位水量は、185kg/m³以下とし、コンクリートの品質が得られる範囲内で、できるだけ小さくする。"
+      },
+      {
+        "label_official": "4",
+        "text": "高強度コンクリートに含まれる塩化物量は、塩化物イオン量として0.30kg/m³以下とする。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "コンクリートの調合に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q26.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問26。コンクリートの調合。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "コンクリートの調合に関する記述として、最も不適当なものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q26.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。普通コンクリートに再生骨材Hを用いる場合の水セメント比の最大値は、60パーセントとする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。コンクリートの調合強度を定める際に使用するコンクリートの圧縮強度の標準偏差は、コンクリート工場に実績がない場合、1.5ニュートンスラッシュmmの二乗とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。単位水量は、185キログラム毎mの三乗以下とし、コンクリートの品質が得られる範囲内で、できるだけ小さくする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。高強度コンクリートに含まれる塩化物量は、塩化物イオン量として0.30キログラム毎mの三乗以下とする。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q26.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "コンクリートの調合に関する記述として、最も不適当なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。コンクリートの調合強度を定める際に使用するコンクリートの圧縮強度の標準偏差は、コンクリート工場に実績がない場合、1.5ニュートンスラッシュmmの二乗とする。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.09",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "標準偏差とは、値が平均からどれくらい散らばるかの目安です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q26.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、コンクリートの調合強度を定める際に使用するコンクリートの圧縮強度の標準偏差は、コンクリート工場に実績がない場合、1.5ニュートンスラッシュmmの二乗とするという内容でした。製造実績がない場合にばらつきを1.5ニュートンスラッシュmmの二乗と小さく見積もると、調合強度の余裕が不足します。実績の有無に応じて標準偏差を設定します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q26.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、普通コンクリートに再生骨材Hを用いる場合の水セメント比の最大値は、60パーセントとするという内容でした。再生骨材Hを使う普通コンクリートでも、水セメント比の上限を設けて品質を確保します。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q26.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、単位水量は、185キログラム毎mの三乗以下とし、コンクリートの品質が得られる範囲内で、できるだけ小さくするという内容でした。単位水量は所要の施工性が得られる範囲で抑え、乾燥収縮などを小さくします。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q26.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、高強度コンクリートに含まれる塩化物量は、塩化物イオン量として0.30キログラム毎mの三乗以下とするという内容でした。塩化物量を制限して、高強度コンクリート中の鉄筋腐食を抑えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q26.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "実績の有無に応じて標準偏差を設定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "普通コンクリートに再生骨材Hを用いる場合の水セメント比の最大値は、60％とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "コンクリートの調合強度を定める際に使用するコンクリートの圧縮強度の標準偏差は、コンクリート工場に実績がない場合、1.5N/mm²とする",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q26.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "単位水量は、185kg/m³以下とし、コンクリートの品質が得られる範囲内で、できるだけ小さくする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "高強度コンクリートに含まれる塩化物量は、塩化物イオン量として0.30kg/m³以下とする",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q26.13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q26.10",
+        "q26.11",
+        "q26.12",
+        "q26.13"
+      ],
+      "kind": "compare",
+      "title": "コンクリートの調合",
+      "rows": [
+        [
+          "2番",
+          "製造実績がない場合にばらつきを1.5ニュートンスラッシュmmの二乗と小さく見積もると、調合強度の余裕が不足します"
+        ],
+        [
+          "1番",
+          "再生骨材Hを使う普通コンクリートでも、水セメント比の上限を設けて品質を確保します"
+        ],
+        [
+          "3番",
+          "単位水量は所要の施工性が得られる範囲で抑え、乾燥収縮などを小さくします"
+        ],
+        [
+          "4番",
+          "塩化物量を制限して、高強度コンクリート中の鉄筋腐食を抑えます"
+        ]
+      ],
+      "active": {
+        "q26.10": 0,
+        "q26.11": 1,
+        "q26.12": 2,
+        "q26.13": 3
+      }
+    }
+  ]
+}

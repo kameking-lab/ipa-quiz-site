@@ -1,0 +1,257 @@
+{
+  "question_id": "sekou-1kenchiku-2022-june-pm-q72",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r04_1kg_mondai.pdf#page=34",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r04_1kg_mondai.pdf#page=36"
+  },
+  "original": {
+    "prompt": "貨物自動車を使用して分割できない資材を運搬する際に、「道路交通法」上、当該車両の出発地を管轄する警察署長の許可を必要とするものはどれか。ただし、貨物自動車は、軽自動車を除くものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "長さ11mの自動車に、車体の前後に0.5mずつはみ出す長さ12mの資材を積載して運搬する場合"
+      },
+      {
+        "label_official": "2",
+        "text": "荷台の高さが1mの自動車に、高さ3mの資材を積載して運転する場合"
+      },
+      {
+        "label_official": "3",
+        "text": "積載する自動車の最大積載重量で資材を運搬する場合"
+      },
+      {
+        "label_official": "4",
+        "text": "資材を看守するため必要な最小限度の人員を、自動車の荷台に乗せて運搬する場合"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "道路交通法について、当てはまるものはどれか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q72.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問72。道路交通法。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "貨物自動車を使用して分割できない資材を運搬する際に、道路交通法、上、当該車両の出発地を管轄する警察署長の許可を必要とするものはどれか。ただし、貨物自動車は、軽自動車を除くものとする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。長さ11メートルの自動車に、車体の前後に0.5メートルずつはみ出す長さ12メートルの資材を積載して運搬する場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q72.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。荷台の高さが1メートルの自動車に、高さ3メートルの資材を積載して運転する場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q72.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。積載する自動車の最大積載重量で資材を運搬する場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q72.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。資材を看守するため必要な最小限度の人員を、自動車の荷台に乗せて運搬する場合。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q72.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "道路交通法について、当てはまるものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q72.08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は、2番。荷台の高さが1メートルの自動車に、高さ3メートルの資材を積載して運転する場合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q72.09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、荷台の高さが1メートルの自動車に、高さ3メートルの資材を積載して運転する場合という内容でした。積載時の高さは1 たす 3 イコール 4メートルです。一般道路の上限3.8メートルを超えるため、設問の条件では制限外積載の許可が必要です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q72.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、長さ11メートルの自動車に、車体の前後に0.5メートルずつはみ出す長さ12メートルの資材を積載して運搬する場合という内容でした。荷の長さは12メートルで車長の1.2倍以内です。前後への各0.5メートルの突出も、11メートルの車両では出題時の制限内です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q72.11",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、積載する自動車の最大積載重量で資材を運搬する場合という内容でした。その車両の最大積載重量までなら重量の制限内です。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q72.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、資材を看守するため必要な最小限度の人員を、自動車の荷台に乗せて運搬する場合という内容でした。積載貨物を看守するための必要最小限度の人員は、荷台への乗車が認められます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q72.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一般道路の上限3.8メートルを超えるため、設問の条件では制限外積載の許可が必要です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "長さ11mの自動車に、車体の前後に0.5mずつはみ出す長さ12mの資材を積載して運搬する場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q72.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "荷台の高さが1mの自動車に、高さ3mの資材を積載して運転する場合",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q72.09"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "積載する自動車の最大積載重量で資材を運搬する場合",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q72.11"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "資材を看守するため必要な最小限度の人員を、自動車の荷台に乗せて運搬する場合",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q72.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q72.09",
+        "q72.10",
+        "q72.11",
+        "q72.12"
+      ],
+      "kind": "compare",
+      "title": "道路交通法",
+      "rows": [
+        [
+          "2番",
+          "積載時の高さは1 たす 3 イコール 4メートルです"
+        ],
+        [
+          "1番",
+          "荷の長さは12メートルで車長の1.2倍以内です"
+        ],
+        [
+          "3番",
+          "その車両の最大積載重量までなら重量の制限内です"
+        ],
+        [
+          "4番",
+          "積載貨物を看守するための必要最小限度の人員は、荷台への乗車が認められます"
+        ]
+      ],
+      "active": {
+        "q72.09": 0,
+        "q72.10": 1,
+        "q72.11": 2,
+        "q72.12": 3
+      }
+    }
+  ]
+}
