@@ -137,7 +137,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[①]",
-      "say": "正解は1番。1乗です。",
+      "say": "正解は1番、ビーの濃度の1乗です。全体の反応式で分子が何個消費されるかと、反応の速さがどの量に比例するかは別です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -148,7 +148,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "中間体収支0イコールケー2空欄エー空欄ビーマイナスケー3空欄ビーの2乗大かっこ、シーダッシュ、大かっこ閉じより、生成速度2ケー3空欄ビーの2乗大かっこ、シーダッシュ、大かっこ閉じイコール2ケー2空欄エー空欄ビー。ビーについて一次となります。",
+      "say": "1乗になるのは、中間体シーダッシュができる速さと消費される速さが等しいからです。遅い段階で中間体を作る速度は、エーとビーそれぞれの濃度を1回ずつ掛けます。次の段階では中間体1個からシーが2個出るので、生成速度はその2倍です。ビーの濃度の掛け算は1回です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "速い素反応の空欄ビーの2乗だけを見た誤り。中間体濃度が空欄ビーの逆数に比例するため、一つの次数が相殺される。",
+      "say": "2乗は、速い段階だけにあるビーの2乗を読んだ値です。中間体の量もビーに応じて変わるので、定常時にはビーへの依存が1乗に戻ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[①]",
-      "say": "中間体の濃度が定常なら、中間体の生成速度と消費速度は等しくなります。",
+      "say": "中間体が増えも減りもしないとき、最終生成物の速さは中間体を作る遅い段階で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,15 +185,15 @@
       "judgement_span": "1乗",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "1.5乗",
-      "error_span": "1.5乗",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "③",
@@ -201,23 +201,23 @@
       "judgement_span": "2乗",
       "error_span": "2乗",
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
       "verdict": "incorrect",
       "judgement_span": "2.5乗",
-      "error_span": "2.5乗",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "3乗",
-      "error_span": "3乗",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
-      "covered_by": "reveal"
+      "covered_by": "reason-1"
     }
   ],
   "symbols": [
@@ -310,6 +310,31 @@
     {
       "claim": "日本技術士会 公式正答",
       "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=7"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "process",
+      "title": "中間体を経る定常反応",
+      "rows": [
+        [
+          "中間体を作る",
+          "k₂[A][B]"
+        ],
+        [
+          "中間体を使う",
+          "k₃[B]²[C′] = k₂[A][B]"
+        ],
+        [
+          "Cを作る",
+          "2k₂[A][B] → Bに1次"
+        ]
+      ],
+      "caption": "中間体C′の生成と消費が等しい"
     }
   ]
 }

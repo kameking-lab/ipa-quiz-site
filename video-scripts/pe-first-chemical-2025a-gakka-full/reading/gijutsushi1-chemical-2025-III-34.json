@@ -161,7 +161,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[④]",
-      "say": "正解は4番。35点5度です。",
+      "say": "正解は4番、35点5度が最も近い値です。皮膚に内側から届いた熱は、定常状態では同じ速さで空気に出ていきます。",
       "transform_codes": [
         "label",
         "oral_syntax",
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[④]",
-      "say": "ティー1イコールかっこ、52点5かける36点5プラス8点8かける29点0、かっこ閉じ割るかっこ、52点5プラス8点8、かっこ閉じおよそ等しい35点42度で、最寄りは35点5度。",
+      "say": "35点5度に近くなります。厚さを0点004メートルに直すと、伝導率を厚さで割って52点5です。これに体内から表面までの温度差を掛けた値が、8点8に表面から空気までの温度差を掛けた値と等しくなります。表面温度を解くと約35点42度です。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -185,7 +185,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[①]",
-      "say": "この温度では伝導熱流と対流熱流が一致しない。温度降下の大きさは熱抵抗に比例する。",
+      "say": "31点5度では体内との温度差が5度になり、皮膚に入る熱が空気へ逃げる熱を上回ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[②]",
-      "say": "体内外の温度を単純に平均しても、伝導と対流の熱抵抗が等しくないため成立しない。",
+      "say": "33度は体内と空気のほぼ中間ですが、皮膚と空気への熱の移りやすさが等しくないので、単純な平均とは合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[③]",
-      "say": "定常熱収支52点5かっこ、36点5マイナスティー1、かっこ閉じイコール8点8かっこ、ティー1マイナス29点0、かっこ閉じを満たす温度より低い。",
+      "say": "34度では皮膚を通る熱が空気側へ逃げる分より多くなります。等しくするには表面温度を上げます。",
       "transform_codes": [
         "oral_syntax",
         "formula",
@@ -217,7 +217,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[⑤]",
-      "say": "表面を体内温度と同じにすると伝導熱流はゼロだが、外気への対流は非ゼロとなり定常収支に反する。",
+      "say": "36点5度では体内と表面の差がなくなり、皮膚に熱が届かなくなります。空気への熱の流れとは釣り合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,7 +227,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "choices[④]",
-      "say": "皮膚を通る伝導と表面での対流は、直列の熱抵抗として扱えます。",
+      "say": "内側の伝導と外気側の対流の熱量を等しくすると、表面の温度が求まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -239,25 +239,25 @@
       "choice_label": "①",
       "verdict": "incorrect",
       "judgement_span": "31.5℃",
-      "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": "31.5℃",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
     },
     {
       "choice_label": "②",
       "verdict": "incorrect",
       "judgement_span": "33.0℃",
-      "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": "33.0℃",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
     },
     {
       "choice_label": "③",
       "verdict": "incorrect",
       "judgement_span": "34.0℃",
-      "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": "34.0℃",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
     },
     {
       "choice_label": "④",
@@ -265,15 +265,15 @@
       "judgement_span": "35.5℃",
       "error_span": null,
       "reason_mode": "detailed",
-      "covered_by": null
+      "covered_by": "reason-4"
     },
     {
       "choice_label": "⑤",
       "verdict": "incorrect",
       "judgement_span": "36.5℃",
-      "error_span": null,
-      "reason_mode": "brief",
-      "covered_by": null
+      "error_span": "36.5℃",
+      "reason_mode": "detailed",
+      "covered_by": "reason-5"
     }
   ],
   "symbols": [
@@ -380,5 +380,38 @@
       "claim": "日本技術士会 公式正答",
       "source": "https://www.engineer.or.jp/c_topics/004/attached/attach_4106_4.pdf#page=7"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-4",
+      "kind": "calc",
+      "title": "皮膚表面を通る熱のつり合い",
+      "rows": [
+        [
+          "伝導の係数",
+          "0.21 ÷ 0.004 = 52.5 W/(m²·K)"
+        ],
+        [
+          "熱流のつり合い",
+          "52.5(36.5 − T₁) = 8.8(T₁ − 29.0)"
+        ],
+        [
+          "表面温度",
+          "約35.42 ℃ → 35.5 ℃が最も近い"
+        ]
+      ],
+      "caption": "同じ面積で定常状態",
+      "pinned_numbers": [
+        "T₀ = 36.5 ℃",
+        "T₂ = 29.0 ℃",
+        "厚さ4.00 mm",
+        "λ = 0.21 W/(m·K)",
+        "h = 8.8 W/(m²·K)"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/exam-library/pe-first-chemical-2025/5c8d5189041b3cebb71a.png"
   ]
 }
