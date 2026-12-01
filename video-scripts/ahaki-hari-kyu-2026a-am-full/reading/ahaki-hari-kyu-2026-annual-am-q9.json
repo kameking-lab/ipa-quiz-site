@@ -39,7 +39,7 @@
       "verdict": "incorrect",
       "judgement_span": "学 校",
       "error_span": "学 校",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。市町村教育委員会です。",
+      "say": "正解は四番。入学予定の子の健康診断を行うのは市町村教育委員会です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "学校保健安全法では、市町村の教育委員会が、翌学年から小学校に就学する予定の人に就学時健康診断を行います。",
+      "say": "四番は市町村教育委員会でした。就学時健康診断は、小学校へ入る前に子どもの健康を確かめます。学校保健安全法では、住む市町村の教育委員会が行うことになっています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、学校が実施するのは在学中の児童生徒の定期健康診断などです。就学時健康診断の実施主体ではありません。",
+      "say": "一番は学校でした。学校は入学した後の児童の定期健康診断などを行います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、保健所は地域保健を担う機関ですが、就学時健康診断の実施主体ではありません。",
+      "say": "二番は保健所でした。地域の健康を支える機関で、この健診の実施主体には当たりません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、都道府県医師会は、就学時健康診断を実施する主体ではありません。",
+      "say": "三番は都道府県医師会でした。健診に医師が協力しても、制度上の実施主体は市町村教育委員会です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "就学前の健診の実施主体は市町村の教育委員会です。",
+      "say": "入学前の就学時健診と、在学中の学校の定期健診を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,6 +198,28 @@
     {
       "claim": "学校保健安全法では、市町村の教育委員会が、翌学年から小学校に就学する予定の人に就学時健康診断を行います。",
       "source": "https://laws.e-gov.go.jp/law/333AC0000000056"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "健診を行う主体",
+      "rows": [
+        [
+          "入学前の就学時健診",
+          "市町村教育委員会"
+        ],
+        [
+          "在学中の定期健康診断",
+          "学校"
+        ]
+      ]
     }
   ]
 }

@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "ワルテンベルグ反射陽性",
       "error_span": "ワルテンベルグ反射陽性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -50,7 +50,7 @@
       "verdict": "incorrect",
       "judgement_span": "指鼻試験陽性",
       "error_span": "指鼻試験陽性",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。腕橈骨筋腱反射減弱です。",
+      "say": "正解は四番。親指側のしびれと同じ神経が関わる腕橈骨筋腱反射が弱まります。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "右前腕の親指側から母指と示指にかけてのしびれは、第六頸神経根の分布に合います。腕橈骨筋腱反射はこの神経根が関与するため、反射の減弱が考えられます。",
+      "say": "四番は腕橈骨筋腱反射の減弱でした。前腕の親指側から親指と人さし指のしびれは、首から出る第六頸神経根の範囲に合います。腕橈骨筋を動かす反射にもこの神経が関わるので、反射が弱くなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -190,7 +190,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ワルテンベルグ反射、母指の屈曲反射、は、錐体路障害など上位運動ニューロン障害で出る病的反射の一つです。症例は下肢症状がなく、巧緻動作にも異常がないので、錐体路障害を示す所見は条件にない。",
+      "say": "一番はワルテンベルグ反射でした。上から筋の動きを調整する神経の障害で現れる病的な反射です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、指鼻試験が陽性なら小脳性などの協調運動障害を示唆する。症例にはそのような条件がなく、しびれと痛みの分布は神経根症状として説明できるので誤り。",
+      "say": "二番は指鼻試験でした。指を鼻へ動かすときの滑らかさなどを見ます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -206,7 +206,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、バレー徴候は上肢の回内、下垂などで錐体路障害、軽い麻痺、をみる検査です。症例は挙上障害がなく、運動麻痺を示す条件もないので誤り。",
+      "say": "三番はバレー徴候でした。腕を挙げたときに下がるなどの麻痺を見ますが、この人には腕を挙げにくい所見がありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -214,9 +214,31 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "しびれの分布から神経根を考え、対応する腱反射を確認します。",
+      "say": "しびれる範囲と、同じ神経が関わる反射を結び付けます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "第6頸神経根に合う所見",
+      "rows": [
+        [
+          "感覚",
+          "前腕の親指側、親指、人さし指"
+        ],
+        [
+          "反射",
+          "腕橈骨筋腱反射が弱まる"
+        ]
+      ]
     }
   ]
 }

@@ -39,7 +39,7 @@
       "verdict": "incorrect",
       "judgement_span": "耳神経節",
       "error_span": "耳神経節",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -47,7 +47,7 @@
       "verdict": "incorrect",
       "judgement_span": "顎下神経節",
       "error_span": "顎下神経節",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "毛様体神経節",
       "error_span": "毛様体神経節",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。翼口蓋神経節です。",
+      "say": "正解は四番。涙腺へ信号を送る細胞体は翼口蓋神経節にあります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "涙腺への副交感神経は、顔面神経の大錐体神経から翼口蓋神経節でニューロンを替え、節後線維が涙腺に分布します。節後線維の細胞体があるのは翼口蓋神経節なので、4が正解です。",
+      "say": "四番は翼口蓋神経節でした。神経節は、神経の信号を別の細胞へ渡す中継所です。涙を出す信号は顔面神経からこの節へ入り、その先の神経が涙腺へ向かいます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。耳神経節は舌咽神経の副交感線維が関わり、耳下腺に分布する節後線維の細胞体があります。",
+      "say": "一番は耳神経節でした。この中継所の先は唾液を出す耳下腺につながります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。顎下神経節は顔面神経、鼓索神経、の線維が関わり、顎下腺、舌下腺に分布します。",
+      "say": "二番は顎下神経節でした。顎の下などで唾液を作る腺につながります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。毛様体神経節は動眼神経の副交感線維が関わり、瞳孔括約筋と毛様体筋に分布します。",
+      "say": "三番は毛様体神経節でした。瞳孔を縮めたり、ピントを合わせたりする筋へ信号を送ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,9 +189,39 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "節後線維の細胞体があるのは翼口蓋神経節なので、4が正解です。",
+      "say": "神経節の名前は、信号を受け取る器官と組み合わせて覚えます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "神経節の先にある器官",
+      "rows": [
+        [
+          "翼口蓋神経節",
+          "涙腺"
+        ],
+        [
+          "耳神経節",
+          "耳下腺"
+        ],
+        [
+          "顎下神経節",
+          "顎下腺など"
+        ],
+        [
+          "毛様体神経節",
+          "瞳孔やピントを動かす筋"
+        ]
+      ]
     }
   ]
 }

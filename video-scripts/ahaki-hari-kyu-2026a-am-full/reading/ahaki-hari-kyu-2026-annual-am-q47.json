@@ -47,7 +47,7 @@
       "verdict": "incorrect",
       "judgement_span": "肝硬変 蝶形紅斑",
       "error_span": "肝硬変 蝶形紅斑",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。麻疹と、コプリック斑です。",
+      "say": "正解は三番。麻疹では頬の内側にコプリック斑が見られます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "コプリック斑は、麻疹の初期に頬の内側の粘膜に見られる白い小斑点です。麻疹に特徴的な所見なので。",
+      "say": "三番は麻疹とコプリック斑でした。コプリック斑は頬の内側の粘膜にできる小さな白い点です。麻疹の初期の代表的な所見です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ヘリオトロープ疹は上眼瞼の紫紅色の紅斑で、皮膚筋炎の特徴です。全身性エリテマトーデスの所見ではありません。",
+      "say": "一番は全身性エリテマトーデスとヘリオトロープ疹でした。この紫がかったまぶたの発疹は皮膚筋炎で見られます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、蝶形紅斑は全身性エリテマトーデスに特徴的な顔面の紅斑です。肝硬変の所見ではありません。",
+      "say": "二番は肝硬変と蝶形紅斑でした。両頬に広がる蝶形の赤みは、全身性エリテマトーデスの所見です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、バラ疹は腸チフスなどで見られる淡紅色の発疹です。皮膚筋炎の所見ではありません。",
+      "say": "四番は皮膚筋炎とバラ疹でした。淡い赤色のバラ疹は、腸チフスなどで見られます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,9 +189,35 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "麻疹に特徴的な所見なので。",
+      "say": "頬の内側の白い点、まぶたの紫色、両頬の赤みを区別します。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "病気と目印になる発疹",
+      "rows": [
+        [
+          "麻疹",
+          "頬の内側にコプリック斑"
+        ],
+        [
+          "皮膚筋炎",
+          "まぶたにヘリオトロープ疹"
+        ],
+        [
+          "全身性エリテマトーデス",
+          "頬に蝶形紅斑"
+        ]
+      ]
     }
   ]
 }

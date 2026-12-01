@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "尺骨神経は上腕骨外側上顆後面を通る。",
       "error_span": "尺骨神経は上腕骨外側上顆後面を通る。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。橈骨神経は上腕骨体後面を通るという記述です。",
+      "say": "正解は四番。橈骨神経は上腕の骨の後ろを通ります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "橈骨神経は上腕骨体の後面にある橈骨神経溝を、らせん状に回って走行します。",
+      "say": "四番は橈骨神経が上腕骨の後ろを通る、という内容でした。上腕骨体は上腕の骨の長い部分です。この骨の後ろには神経が通る溝があり、橈骨神経がそこを回ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。筋皮神経は烏口腕筋を貫いて上腕の前面を下行します。上腕骨解剖頸に沿って走行することはありません。",
+      "say": "一番は筋皮神経が上腕骨の解剖頸を通る、という内容でした。筋皮神経は肩に近い筋を貫き、腕の前側を下ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。結節間溝を通るのは上腕二頭筋長頭腱です。正中神経は通りません。",
+      "say": "二番は正中神経が結節間溝を通る、という内容でした。その溝は上腕二頭筋の腱が通る所です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。尺骨神経は上腕骨内側上顆の後面、尺骨神経溝、を通ります。外側上顆ではありません。",
+      "say": "三番は尺骨神経が肘の外側を通る、という内容でした。尺骨神経は肘の内側で骨の出っ張りの後ろを通ります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,9 +189,35 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "橈骨神経は上腕骨体の後面にある橈骨神経溝を、らせん状に回って走行します。",
+      "say": "上腕骨の後ろを回るのは橈骨神経、肘の内側を通るのは尺骨神経です。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "上腕の神経の通り道",
+      "rows": [
+        [
+          "橈骨神経",
+          "上腕骨の長い部分の後ろ"
+        ],
+        [
+          "筋皮神経",
+          "上腕の前側"
+        ],
+        [
+          "尺骨神経",
+          "肘の内側の骨の後ろ"
+        ]
+      ]
     }
   ]
 }

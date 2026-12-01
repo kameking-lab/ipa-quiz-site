@@ -63,7 +63,7 @@
       "verdict": "incorrect",
       "judgement_span": "参 加",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。疾病です。",
+      "say": "正解は一番。疾病は健康状態に当たり、生活機能の三要素とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アイシーエフの生活機能は、心身機能と身体構造、活動、参加の三つで構成されます。疾病は健康状態に当たり、生活機能と相互に関係します。",
+      "say": "一番は疾病でした。アイシーエフは、人の暮らしや健康を整理する国際的な分類です。病気は健康状態の欄に置き、その病気が生活のどこに影響するかを別に見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、誤りです。心身機能、身体構造は生活機能の構成要素の一つで、含まれます。",
+      "say": "二番は心身機能と身体構造でした。体や心の働きと体のつくりで、生活機能に含まれます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。活動は課題や行為の遂行を指し、生活機能の構成要素として含まれます。",
+      "say": "三番は活動でした。食事や移動など、行動ができることを指します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。参加は生活、人生場面への関わりを指し、生活機能の構成要素として含まれます。",
+      "say": "四番は参加でした。家庭や学校、地域などの生活場面に関わることです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生活機能の要素と、その人の健康状態を分けて整理します。",
+      "say": "生活機能は、体と心の働き、行動、生活場面への関わりの三つです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -205,6 +205,32 @@
     {
       "claim": "アイシーエフの生活機能は、心身機能と身体構造、活動、参加の三つで構成されます。疾病は健康状態に当たり、生活機能と相互に関係します。",
       "source": "https://www.mhlw.go.jp/houdou/2002/08/h0805-1.html"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "ICFの生活機能",
+      "rows": [
+        [
+          "心身機能・身体構造",
+          "心身の働きと体のつくり"
+        ],
+        [
+          "活動",
+          "行動を行う"
+        ],
+        [
+          "参加",
+          "生活場面に関わる"
+        ]
+      ]
     }
   ]
 }

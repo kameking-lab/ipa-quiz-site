@@ -63,7 +63,7 @@
       "verdict": "incorrect",
       "judgement_span": "筋紡錘の感度を調節する。",
       "error_span": "筋紡錘の感度を調節する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。運動単位を構成するという記述です。",
+      "say": "正解は三番。運動単位はアルファ運動神経と、その神経が動かす筋線維でできています。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "アルファ運動ニューロンは脊髄前角などにある下位運動ニューロンです。錘外筋線維を支配し、1本のアルファ運動ニューロンとそれが支配する筋線維群が運動単位を構成します。したがって3が正しい選択肢です。",
+      "say": "三番はアルファ運動ニューロンが運動単位を作る、という内容でした。筋肉の中には細い筋線維がたくさんあります。一つの神経細胞から枝分かれした信号で、いくつかの筋線維が一緒に縮みます。その組が運動単位です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、大脳皮質運動野に細胞体があるのは上位運動ニューロンです。アルファ運動ニューロンの細胞体は脊髄前角や脳幹の運動核にあります。",
+      "say": "一番は細胞体が大脳の運動野、という内容でした。アルファ運動ニューロンの細胞体は、脊髄の前側などにあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、アルファ運動ニューロンが支配するのは錘外筋線維です。錘内筋線維を支配するのはガンマ運動ニューロンです。",
+      "say": "二番は錘内筋線維を支配する、という内容でした。伸びを感じる筋紡錘の中の筋線維には、ガンマ運動ニューロンが働きます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、筋紡錘の感度を調節するのはガンマ運動ニューロンで、錘内筋線維の収縮を介して行います。",
+      "say": "四番は筋紡錘の感度を調節する、という内容でした。その調節は筋紡錘の中を動かすガンマ運動ニューロンが行います。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "したがって3が正しい選択肢です。",
+      "say": "アルファは力を出す筋線維を、ガンマは筋肉の伸びを感じる装置を調節します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -204,6 +204,28 @@
       "literal": "γ",
       "meaning": "原文の演算、範囲または記号",
       "reading": "ガンマ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "2つの運動ニューロン",
+      "rows": [
+        [
+          "α",
+          "筋線維を縮めて力を出す"
+        ],
+        [
+          "γ",
+          "筋紡錘の感度を調節"
+        ]
+      ]
     }
   ]
 }

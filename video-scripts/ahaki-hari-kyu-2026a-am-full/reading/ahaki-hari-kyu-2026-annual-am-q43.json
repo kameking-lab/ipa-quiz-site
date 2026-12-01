@@ -47,7 +47,7 @@
       "verdict": "incorrect",
       "judgement_span": "低比重 脱 水",
       "error_span": "低比重 脱 水",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "糖陽性 甲状腺機能低下",
       "error_span": "糖陽性 甲状腺機能低下",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ケトン体陽性と、飢餓です。",
+      "say": "正解は四番。飢餓では脂肪を使うため、尿のケトン体が陽性になります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "飢餓では糖質が利用できず脂肪の分解が進みます。その結果ケトン体が生成され、尿中に排泄されてケトン体陽性になります。",
+      "say": "四番はケトン体陽性と飢餓でした。食べ物から取れる糖が不足すると、体は脂肪をエネルギーに回します。その過程でケトン体が増え、尿に出ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、前立腺肥大では尿道が圧迫されて排尿困難や頻尿、残尿が生じます。尿量が増える多尿の原因にはなりません。",
+      "say": "一番は多尿と前立腺肥大でした。前立腺が尿道を押すと、尿の回数は増えることがありますが、尿の総量が増えるという意味ではありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、脱水では体の水分を保つため尿が濃縮されます。尿比重は低比重ではなく高比重になります。",
+      "say": "二番は低比重と脱水でした。脱水のときは水を保つので、出る尿は濃くなり、比重が上がります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、尿糖陽性は糖尿病などの高血糖で見られます。甲状腺機能低下症に特徴的な所見ではありません。",
+      "say": "三番は尿糖陽性と甲状腺機能の低下でした。尿に糖が出るのは、血糖が高い場合などに見られます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,9 +189,35 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "その結果ケトン体が生成され、尿中に排泄されてケトン体陽性になります。",
+      "say": "糖が不足して脂肪を使うと、作られたケトン体が尿にも出ます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "飢餓と尿の変化",
+      "rows": [
+        [
+          "糖が不足",
+          "脂肪をエネルギーに使う"
+        ],
+        [
+          "脂肪の利用",
+          "ケトン体が増える"
+        ],
+        [
+          "尿の所見",
+          "ケトン体陽性"
+        ]
+      ]
     }
   ]
 }

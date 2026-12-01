@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "半側空間無視",
       "error_span": "半側空間無視",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -58,7 +58,7 @@
       "verdict": "incorrect",
       "judgement_span": "身体失認",
       "error_span": "身体失認",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。遂行機能障害です。",
+      "say": "正解は二番。トイレへ行く行動を始めにくい遂行機能障害です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "排泄動作は自立していますが、必要なときにトイレへ行く行動を自分で始めることが難しくなっています。前頭葉に関連する、計画を立てて行動に移す働きの障害と考えます。",
+      "say": "二番は遂行機能障害でした。遂行機能は、やることを思い出し、計画して始める働きです。この人は排泄の動作そのものはできますが、トイレへ行くことを忘れます。前頭葉の障害で、自分から行動に移す働きが損なわれたと考えます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -190,7 +190,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、半側空間無視は、空間の一側、多くは左側、に注意が向かなくなる症状です。症例の訴えはトイレに行くこと自体を忘れるというもので、空間の一側を見落とす内容ではありません。したがって最も考えられるとはいえない。",
+      "say": "一番は半側空間無視でした。片側の空間に気付かない症状です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、身体失認は、自分の身体や身体部位の認識が障害される症状です。症例にそのような記載はなく、排泄動作も自立しているので該当しない。",
+      "say": "三番は身体失認でした。自分の体やその一部と認識できない症状です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、観念失行は、物品の使用手順や意図に基づく一連の動作ができなくなる症状です。症例は排泄動作が自立していて、動作の遂行自体には問題がありません。したがって該当しない。",
+      "say": "四番は観念失行でした。物の使い方を順序立てて行えない症状で、排泄の動作が自立している今回とは異なります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,9 +214,31 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動作そのものができるかと、必要な行動を始められるかを分けて見ます。",
+      "say": "動作ができるかと、必要な場面で自分から始められるかを分けて見ます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "遂行機能障害の手掛かり",
+      "rows": [
+        [
+          "できる",
+          "排泄の動作"
+        ],
+        [
+          "難しい",
+          "必要な時にトイレへ行く行動を始める"
+        ]
+      ]
     }
   ]
 }

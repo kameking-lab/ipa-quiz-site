@@ -50,7 +50,7 @@
       "verdict": "incorrect",
       "judgement_span": "CT 検査",
       "error_span": "CT 検査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -58,7 +58,7 @@
       "verdict": "incorrect",
       "judgement_span": "PET 検査",
       "error_span": "PET 検査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -66,7 +66,7 @@
       "verdict": "incorrect",
       "judgement_span": "MRI 検査",
       "error_span": "MRI 検査",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。病理組織検査です。",
+      "say": "正解は一番。組織を採って顕微鏡で確かめる病理組織検査です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "しこりを確定診断するためには、採取した組織を顕微鏡で調べる病理組織検査を行います。シーティーなどの画像検査は、広がりや性状の評価に役立ちます。",
+      "say": "一番は病理組織検査でした。画像でしこりが分かっても、中の細胞がどんなものかは画像だけで決まりません。組織を採り、顕微鏡で細胞やその並びを見て診断を確定します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -190,7 +190,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、シー ティー検査は、病変の広がりや転移の有無などを画像で評価するための検査です。画像のみでは確定診断にはならない。",
+      "say": "二番はシーティーでした。エックス線で断面を撮り、広がりなどを調べます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -198,7 +198,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、ピー イー ティー検査は、代謝の状態を画像で調べる検査です。病期の評価などには用いるが、確定診断の検査ではありません。",
+      "say": "三番はピーイーティーでした。細胞が物質を使う働きなどを画像にして調べます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、エム アール アイ検査は、病変の広がりや性状を詳しく評価する画像検査です。画像のみでは確定診断にはならない。",
+      "say": "四番はエムアールアイでした。磁気を利用し、しこりの位置や広がりを画像で詳しく調べます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,7 +214,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "組織の性質の確定と、画像による広がりの評価は目的が異なります。",
+      "say": "画像で位置や広がりを調べ、確定には組織を見て判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -234,6 +234,28 @@
       "literal": "MRI",
       "meaning": "原文の記号または英字",
       "reading": "エム アール アイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "乳房のしこりの検査",
+      "rows": [
+        [
+          "画像検査",
+          "位置、形、広がりを調べる"
+        ],
+        [
+          "病理組織検査",
+          "組織や細胞を確認して診断を確定"
+        ]
+      ]
     }
   ]
 }

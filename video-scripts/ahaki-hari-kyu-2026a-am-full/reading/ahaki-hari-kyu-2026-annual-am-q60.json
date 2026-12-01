@@ -39,7 +39,7 @@
       "verdict": "incorrect",
       "judgement_span": "脳梗塞",
       "error_span": "脳梗塞",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。慢性腎臓病です。",
+      "say": "正解は三番。腎臓の細い血管が傷むことによる慢性腎臓病です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "糖尿病の細小血管障害は、網膜症、腎症、神経障害です。選択肢のうち、腎症に由来する慢性腎臓病が該当します。そのため正答は3です。脳梗塞、心筋梗塞、下肢閉塞性動脈疾患は大血管障害です。",
+      "say": "三番は慢性腎臓病でした。糖尿病で腎臓の小さな血管が傷むと、血液をろ過する働きが低下します。これは細い血管に起こる合併症です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。脳梗塞は脳の動脈の動脈硬化によるもので、大血管障害にあたります。",
+      "say": "一番は脳梗塞でした。二番の心筋梗塞、四番の下肢閉塞性動脈疾患と同じく、この分類では太い血管の障害に入ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,9 +173,29 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "脳梗塞、心筋梗塞、下肢閉塞性動脈疾患は大血管障害です。",
+      "say": "細い血管の合併症は、腎臓、網膜、神経で考えます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1"
+      ],
+      "kind": "compare",
+      "title": "糖尿病の血管合併症",
+      "rows": [
+        [
+          "細い血管",
+          "腎症・網膜症・神経障害"
+        ],
+        [
+          "太い血管",
+          "脳・心臓・脚の動脈の病気"
+        ]
+      ]
     }
   ]
 }

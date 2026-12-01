@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "血液凝固第Ⅶ因子の欠乏に起因する。",
       "error_span": "血液凝固第Ⅶ因子の欠乏に起因する。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -63,7 +63,7 @@
       "verdict": "incorrect",
       "judgement_span": "皮膚表面の紫斑が主症状である。",
       "error_span": "皮膚表面の紫斑が主症状である。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。エックス 連鎖性潜性遺伝するという記述です。",
+      "say": "正解は二番。エックス染色体にある遺伝子が関わる潜性遺伝です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "血友病は血液凝固因子の先天的な欠乏によって出血しやすくなる疾患です。エックス染色体上の遺伝子の異常で起こり、エックス連鎖性潜性、劣性、遺伝の形式をとります。",
+      "say": "二番はエックス連鎖性潜性遺伝でした。血友病では、血を固めるたんぱく質を作る遺伝子の異常で、出血が止まりにくくなります。その遺伝子がエックス染色体にあるため、この形式で伝わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。エックス連鎖性潜性遺伝のため、エックス染色体を1本しかもたない男児に発症が多くなります。女児は通常保因者になり、発症はまれです。",
+      "say": "一番は女児に多い、という記述でした。エックス染色体が通常一本の男児では、異常があると発症しやすくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。血友病エーは第八因子、血友病ビーは第九因子の欠乏が原因です。第七因子ではありません。",
+      "say": "三番は第七因子の不足、という記述でした。血友病エーでは第八因子、ビーでは第九因子が不足します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。血友病の主症状は関節内出血や筋肉内出血などの深部出血です。皮膚表面の紫斑が主症状となる疾患とは出血のしかたが異なります。",
+      "say": "四番は皮膚の紫斑が主、という記述でした。血友病では関節の中や筋肉の中など、体の深い所の出血が特徴です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エックス染色体上の遺伝子の異常で起こり、エックス連鎖性潜性、劣性、遺伝の形式をとります。",
+      "say": "血友病はエックス連鎖性の遺伝と、関節などの深い出血を結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -224,6 +224,32 @@
       "literal": "IX",
       "meaning": "原文の記号または英字",
       "reading": "九"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "血友病の型と不足する因子",
+      "rows": [
+        [
+          "A型",
+          "第8因子"
+        ],
+        [
+          "B型",
+          "第9因子"
+        ],
+        [
+          "代表的な出血",
+          "関節や筋肉の中"
+        ]
+      ]
     }
   ]
 }

@@ -47,7 +47,7 @@
       "verdict": "incorrect",
       "judgement_span": "重症筋無力症",
       "error_span": "重症筋無力症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "中心性脊髄損傷",
       "error_span": "中心性脊髄損傷",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -63,7 +63,7 @@
       "verdict": "incorrect",
       "judgement_span": "脳性麻痺",
       "error_span": "脳性麻痺",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。デュシェンヌ型筋ジストロフィーです。",
+      "say": "正解は一番。手で自分の脚を支えながら立つデュシェンヌ型筋ジストロフィーです。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "登はん性起立、ガワーズ徴候、は、骨盤帯や大腿の近位筋が弱いときに見られます。床から立ち上がる際、自分の体や膝に手をついて、よじ登るように立ち上がります。デュシェンヌ型筋ジストロフィーの特徴的な所見です。",
+      "say": "一番はデュシェンヌ型筋ジストロフィーでした。腰や太ももの付け根の筋が弱いと、脚の力だけでは床から立ちにくくなります。膝や太ももに手をついて、よじ登るように体を起こします。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -165,7 +165,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、重症筋無力症の特徴は易疲労性と日内変動です。眼瞼下垂や複視が代表で、登はん性起立は特徴的な所見ではありません。",
+      "say": "二番は重症筋無力症でした。筋が疲れやすく、まぶたの下がりなどが時間で変わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、中心性脊髄損傷は上肢に強い麻痺が出るのが特徴です。登はん性起立を特徴とする病態ではありません。",
+      "say": "三番は中心性脊髄損傷でした。腕に強い麻痺が出やすい損傷です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、脳性麻痺は痙性や不随意運動などが主体です。登はん性起立を特徴とする病態ではありません。",
+      "say": "四番は脳性麻痺でした。脳の早い時期の障害で、筋のこわばりなどが見られます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "デュシェンヌ型筋ジストロフィーの特徴的な所見です。",
+      "say": "手で脚を押してよじ登る動きは、腰や太ももの筋が弱い手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,6 +199,28 @@
       "literal": "Gowers",
       "meaning": "原文の英語表記",
       "reading": "ガワーズ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "steps",
+      "title": "登はん性起立で補う力",
+      "rows": [
+        [
+          "立ち上がり",
+          "腰や太ももの筋が弱い"
+        ],
+        [
+          "補い方",
+          "手を膝や太ももについて体を起こす"
+        ]
+      ]
     }
   ]
 }

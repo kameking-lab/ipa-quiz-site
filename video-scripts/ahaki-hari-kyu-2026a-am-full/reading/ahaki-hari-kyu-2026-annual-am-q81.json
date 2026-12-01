@@ -39,7 +39,7 @@
       "verdict": "incorrect",
       "judgement_span": "高度肥満症",
       "error_span": "高度肥満症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "間質性肺炎",
       "error_span": "間質性肺炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -63,7 +63,7 @@
       "verdict": "incorrect",
       "judgement_span": "重症筋無力症",
       "error_span": "重症筋無力症",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。気管支喘息です。",
+      "say": "正解は二番。気道が狭くなって息を吐き出しにくい気管支喘息です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "閉塞性換気障害は、気道が狭くなって呼気の流れが妨げられる障害です。1秒率、エフ イー ブイ 1パーエフ ブイ シー、が70パーセント未満に低下するのが特徴です。気管支喘息、慢性閉塞性肺疾患、シー オー ピー ディー、などが該当します。",
+      "say": "二番は気管支喘息でした。閉塞性換気障害は、空気の道が狭く、息をすばやく吐けない状態です。喘息では発作で気道が狭くなるため、この型になります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。高度肥満症では胸郭や腹部の脂肪による制限で肺が広がりにくくなり、拘束性換気障害を呈します。",
+      "say": "一番は高度肥満症でした。胸や腹の重みで肺が広がりにくくなる型です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。間質性肺炎は肺が硬くなって広がりにくくなる疾患で、拘束性換気障害を呈します。",
+      "say": "三番は間質性肺炎でした。肺が硬くなり、大きく膨らみにくくなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。重症筋無力症は呼吸筋の筋力低下によって肺が十分に膨らまなくなり、拘束性の障害を呈します。",
+      "say": "四番は重症筋無力症でした。呼吸を助ける筋が弱くなって、肺を膨らませにくくなります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "気管支喘息、慢性閉塞性肺疾患、シー オー ピー ディー、などが該当します。",
+      "say": "吐く空気が通りにくい閉塞性と、肺を膨らませにくい拘束性を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -219,6 +219,28 @@
       "literal": "/",
       "meaning": "原文の演算、範囲または記号",
       "reading": "パー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "空気を動かしにくくなる理由",
+      "rows": [
+        [
+          "閉塞性",
+          "通り道が狭い。例は気管支喘息"
+        ],
+        [
+          "拘束性",
+          "肺や胸が広がりにくい"
+        ]
+      ]
     }
   ]
 }

@@ -47,7 +47,7 @@
       "verdict": "incorrect",
       "judgement_span": "ジャンパー膝 脛骨遠位端",
       "error_span": "ジャンパー膝 脛骨遠位端",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "マレット指 中節骨近位端",
       "error_span": "マレット指 中節骨近位端",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。野球肘、外側型、と、上腕骨小頭です。",
+      "say": "正解は四番。投球で肘の外側に負担がかかる野球肘では、上腕骨小頭を傷めます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "野球肘の外側型は、投球の繰り返しによる圧迫力で上腕骨小頭に離断性骨軟骨炎が生じるもので、組合せは正しい。",
+      "say": "四番は外側型の野球肘と上腕骨小頭でした。上腕骨小頭は、腕の上の骨の肘側で、外側にある丸い部分です。何度も投げて押す力が繰り返しかかると、ここが傷みます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、オスグッド病は脛骨粗面の骨端症で、大腿骨外側顆ではありません。誤り。",
+      "say": "一番はオスグッド病と大腿骨の外側でした。痛む場所は膝の下、すねの骨の前の出っ張りです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ジャンパー膝は膝蓋腱、膝蓋骨下端付近、などの膝伸展機構の障害で、脛骨遠位端ではありません。誤り。",
+      "say": "二番はジャンパー膝とすねの骨の下端でした。よく傷むのは膝のお皿のすぐ下などです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、マレット指は伸筋腱の断裂、または末節骨付着部の裂離骨折で起こり、罹患部位は末節骨、遠位指節間関節、です。中節骨近位端ではないので誤り。",
+      "say": "三番はマレット指と指の真ん中の骨でした。傷むのは指先側の骨や、そこに付く腱です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,9 +189,39 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "野球肘の外側型は、投球の繰り返しによる圧迫力で上腕骨小頭に離断性骨軟骨炎が生じるもので、組合せは正しい。",
+      "say": "病名のスポーツや動作から、力が繰り返しかかる骨や腱の場所を考えます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-2",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "スポーツ障害と場所",
+      "rows": [
+        [
+          "外側型の野球肘",
+          "肘側の上腕骨小頭"
+        ],
+        [
+          "オスグッド病",
+          "膝下の脛骨粗面"
+        ],
+        [
+          "ジャンパー膝",
+          "膝のお皿のすぐ下など"
+        ],
+        [
+          "マレット指",
+          "指先側の骨や腱"
+        ]
+      ]
     }
   ]
 }

@@ -39,7 +39,7 @@
       "verdict": "incorrect",
       "judgement_span": "非アトピー型喘息が多い。",
       "error_span": "非アトピー型喘息が多い。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -63,7 +63,7 @@
       "verdict": "incorrect",
       "judgement_span": "思春期までに寛解するのはまれである。",
       "error_span": "思春期までに寛解するのはまれである。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。発作時には呼気の延長がみられるです。",
+      "say": "正解は二番。発作で空気の通り道が狭くなり、息を吐く時間が長くなります。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "喘息発作では気道が狭くなり、特に呼出が困難になります。そのため呼気延長や喘鳴がみられます。",
+      "say": "二番は発作時の呼気延長でした。呼気は吐く息です。喘息の発作では気道が狭くなり、とくに吐く息が通りにくくなります。肺から空気を出すのに時間がかかります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。小児喘息ではダニなどに対するアトピー型、アイ ジー イー関与、が大部分を占めます。",
+      "say": "一番は非アトピー型が多い、という記述でした。小児ではアレルギーが関係する型が多くあります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。脱水は痰の粘稠度を高めて悪化させるため、水分摂取は制限せず、むしろ十分にとらせます。",
+      "say": "三番は発作時に水分を制限する、という記述でした。水分を一律に制限するというのは、この病気の特徴に合いません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,7 +181,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。小児喘息は成長に伴い、思春期までに寛解または軽快する例が少なくありません。",
+      "say": "四番は思春期までに軽くなるのはまれ、という記述でした。成長とともに症状が軽くなる例があります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "そのため呼気延長や喘鳴がみられます。",
+      "say": "気道が狭くなると、喘息ではとくに息を吐き切りにくくなります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -199,6 +199,28 @@
       "literal": "IgE",
       "meaning": "原文の記号または英字",
       "reading": "アイ ジー イー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "喘息の発作の流れ",
+      "rows": [
+        [
+          "気道",
+          "空気の通り道が狭くなる"
+        ],
+        [
+          "呼気",
+          "吐き出しにくく、長くなる"
+        ]
+      ]
     }
   ]
 }

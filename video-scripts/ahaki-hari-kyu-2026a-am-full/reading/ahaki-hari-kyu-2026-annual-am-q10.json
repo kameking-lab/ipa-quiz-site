@@ -39,7 +39,7 @@
       "verdict": "incorrect",
       "judgement_span": "罹患率",
       "error_span": "罹患率",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -55,7 +55,7 @@
       "verdict": "incorrect",
       "judgement_span": "偽陽性率",
       "error_span": "偽陽性率",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -147,7 +147,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。有病率です。",
+      "say": "正解は二番。その時点に病気を持つ人の割合は有病率です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ある一時点で集団のうち特定の病気をもっている人の割合を示す指標は有病率です。",
+      "say": "二番は有病率でした。集団のある時点を写真のように切り取って、病気の人が何人いるかを数えます。その人数を集団全体の人数で割った割合です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、罹患率は一定期間に新たに発病した人の発生頻度を示す指標です。一時点で病気をもつ者の割合ではありません。",
+      "say": "一番は罹患率でした。一定期間に新しく病気になった人がどれくらい発生したかを表します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -173,7 +173,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、偽陽性率は、病気がない人のうち検査で誤って陽性と判定される割合です。",
+      "say": "三番は偽陽性率でした。病気がない人のうち、検査が病気ありと間違えた割合です。四番の偽陰性率は逆に、病気がある人をなしと間違える割合です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -181,9 +181,30 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ある一時点で集団のうち特定の病気をもっている人の割合を示す指標は有病率です。",
+      "say": "今いる患者の割合が有病率で、新しく発病する頻度が罹患率です。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3"
+      ],
+      "kind": "compare",
+      "title": "病気を数える指標",
+      "rows": [
+        [
+          "有病率",
+          "ある時点で病気を持つ人の割合"
+        ],
+        [
+          "罹患率",
+          "一定期間に新たに発病する頻度"
+        ]
+      ]
     }
   ]
 }

@@ -63,7 +63,7 @@
       "verdict": "incorrect",
       "judgement_span": "1 回換気量＋残気量",
       "error_span": "1 回換気量＋残気量",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -151,7 +151,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1 回換気量足す予備吸気量足す予備呼気量です。",
+      "say": "正解は一番。普段の一呼吸と、追加で吸える量、吐ける量を足します。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "最大限に吸い込んだところから最大限に吐き出すまでに動く空気の量が肺活量です。一回換気量に予備吸気量と予備呼気量を足します。最大限に吐いても肺に残る残気量は含めません。",
+      "say": "一番は一回換気量、予備吸気量、予備呼気量の合計でした。条件は、普段の一呼吸の量と、そこからさらに吸える量と、さらに吐ける量です。限界まで吸ってから吐くと、この三つを合わせた空気が動きます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -169,7 +169,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、残気量は肺活量に含まれない。また予備吸気量が欠けている。",
+      "say": "二番は残気量を足していました。残気量は限界まで吐いても残るため、外へ動かせません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -177,7 +177,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、これは最大吸気量にあたり、予備呼気量が含まれていない。",
+      "say": "三番は普段の量とさらに吸える量だけでした。さらに吐ける分が足りません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -185,7 +185,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、残気量は呼出できない空気量なので肺活量に含まれない。1回換気量と残気量を足した値は肺活量ではありません。",
+      "say": "四番は普段の量と残気量でした。残った空気は吐けず、さらに吸ったり吐いたりできる分も入っていません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -193,9 +193,50 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "肺活量は、吸い込んだ位置から吐き切った位置までの体積差です。",
+      "say": "肺活量は動かせる空気の合計で、吐いても残る空気は数えません。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-2",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "calc",
+      "title": "肺活量の内訳",
+      "rows": [
+        [
+          "普通の呼吸",
+          "1回換気量"
+        ],
+        [
+          "限界まで追加",
+          "予備吸気量 + 予備呼気量"
+        ],
+        [
+          "肺活量",
+          "上の3つの合計"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "普通の1回分",
+          "1回換気量（L）"
+        ],
+        [
+          "追加で吸える分",
+          "予備吸気量（L）"
+        ],
+        [
+          "追加で吐ける分",
+          "予備呼気量（L）"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

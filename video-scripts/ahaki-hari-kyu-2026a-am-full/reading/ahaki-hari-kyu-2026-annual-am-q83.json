@@ -42,7 +42,7 @@
       "verdict": "incorrect",
       "judgement_span": "類骨骨腫",
       "error_span": "類骨骨腫",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -58,7 +58,7 @@
       "verdict": "incorrect",
       "judgement_span": "化膿性骨髄炎",
       "error_span": "化膿性骨髄炎",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -66,7 +66,7 @@
       "verdict": "incorrect",
       "judgement_span": "シンスプリント",
       "error_span": "シンスプリント",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
     }
   ],
@@ -172,7 +172,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。疲労骨折です。",
+      "say": "正解は二番。繰り返しの負荷で骨を傷める疲労骨折です。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "スパイク練習の増加で脛骨に負荷が繰り返しかかり、すねの中央の限局した圧痛と骨皮質の肥厚が出ています。この組合せは疲労骨折に合います。類骨骨腫でみられる夜間痛や、感染を疑わせる発熱はありません。",
+      "say": "二番は疲労骨折でした。スパイクの練習が増え、すねの骨の中央の一点を押すと強く痛みます。エックス線で骨の外側が厚くなっています。一度に大きな力を受けた場合より、練習の負荷が積み重なって骨を傷めたと考えられます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -190,7 +190,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、誤りです。類骨骨腫は夜間痛が強いのが特徴ですが、この症例には夜間の痛みがありません。",
+      "say": "一番は類骨骨腫でした。夜に強く痛むことが多い骨の腫瘍ですが、この例に夜間の痛みはありません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -198,7 +198,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、誤りです。化膿性骨髄炎では発熱などの炎症所見や安静時痛が想定されますが、この症例の体温は正常で、安静時痛もありません。",
+      "say": "三番は化膿性骨髄炎でした。細菌が骨などで炎症を起こす病気で、この例では発熱や安静時の痛みがありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -206,7 +206,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誤りです。シンスプリントは脛骨内側の広い範囲の痛みが主体で、骨皮質の肥厚が見られることは典型的ではありません。この症例は脛骨中央に著明な圧痛があり、骨皮質が肥厚しています。",
+      "say": "四番はシンスプリントでした。すねの内側に沿って、より広い範囲に痛みが出ます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -214,9 +214,35 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反復負荷と、脛骨の限局した圧痛や骨の変化を結び付けます。",
+      "say": "繰り返しの負荷に、一点の強い圧痛と骨の変化が重なる場合は疲労骨折を考えます。",
       "transform_codes": [],
       "choice_label": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason",
+        "reason-1",
+        "reason-3",
+        "reason-4"
+      ],
+      "kind": "compare",
+      "title": "疲労骨折を考える手掛かり",
+      "rows": [
+        [
+          "経過",
+          "スパイク練習が増えた"
+        ],
+        [
+          "圧痛",
+          "すねの骨の中央の狭い範囲"
+        ],
+        [
+          "画像",
+          "骨の外側が厚くなっている"
+        ]
+      ]
     }
   ]
 }
