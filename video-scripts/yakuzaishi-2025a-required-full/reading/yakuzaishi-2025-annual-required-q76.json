@@ -1,0 +1,294 @@
+{
+  "question_id": "yakuzaishi-2025-annual-required-q76",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001455149.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001458551.pdf"
+  },
+  "original": {
+    "prompt": "評価療養の対象となるのはどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "出産に係る診療"
+      },
+      {
+        "label_official": "2",
+        "text": "医薬品の治験に係る診療"
+      },
+      {
+        "label_official": "3",
+        "text": "特別の療養環境(差額ベッド)"
+      },
+      {
+        "label_official": "4",
+        "text": "予約診療"
+      },
+      {
+        "label_official": "5",
+        "text": "紹介状なしでの特定機能病院の初診"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q76.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問76。薬学の基礎事項。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q76.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "評価療養の対象となるのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q76.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。出産に係る診療。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q76.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。医薬品の治験に係る診療。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q76.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。特別の療養環境、差額ベッド。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q76.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。予約診療。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q76.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。紹介状なしでの特定機能病院の初診。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q76.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q76.c09",
+      "role": "reveal",
+      "source_ref": "answer_official_label",
+      "say": "正解は2番です。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q76.c10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、医薬品の治験に係る診療、という内容です。正しい選択肢です。医薬品の治験に係る診療は評価療養の対象です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q76.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、出産に係る診療、という内容です。出産は病気やけがの療養ではなく、評価療養の対象ではありません。そのため誤りです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q76.c12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、特別の療養環境、差額ベッド、という内容です。特別の療養環境、差額ベッド、は選定療養であり、評価療養ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q76.c13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、予約診療、という内容です。予約診療は選定療養であり、評価療養ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q76.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、紹介状なしでの特定機能病院の初診、という内容です。紹介状なしでの特定機能病院の初診は選定療養であり、評価療養ではありません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "2",
+      "verdict": "selected",
+      "judgement_span": "医薬品の治験に係る診療",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q76.c10"
+      ]
+    },
+    {
+      "choice_label": "1",
+      "verdict": "not_selected",
+      "judgement_span": "出産に係る診療",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q76.c11"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "not_selected",
+      "judgement_span": "特別の療養環境(差額ベッド)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q76.c12"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "not_selected",
+      "judgement_span": "予約診療",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q76.c13"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "not_selected",
+      "judgement_span": "紹介状なしでの特定機能病院の初診",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "q76.c14"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "設問の条件と公表正答",
+      "source": "https://www.mhlw.go.jp/content/001458551.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q76.c10"
+      ],
+      "kind": "term_list",
+      "title": "判断の根拠",
+      "rows": [
+        [
+          "医薬品の治験に係る診療",
+          "正しい選択肢です"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
