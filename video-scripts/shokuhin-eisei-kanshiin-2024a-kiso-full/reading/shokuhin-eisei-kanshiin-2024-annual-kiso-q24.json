@@ -186,7 +186,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。エックス市の30キロメートル圏、エックス市役所から30キロメートルの圏内、の人口は、全国人口の20パーセントより少ないという選択肢です。",
+      "say": "正解は5番。エックス市の30キロメートル圏の人口は、全国の20パーセントより少なくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -197,7 +197,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エックス市の30キロメートル圏は、50キロメートル圏の9点7、27点6、24点3パーセントを足した61点6パーセントです。エックス市の50キロメートル圏は全国の26点2パーセントなので、両方を掛けて全国の約16点14パーセントになります。",
+      "say": "5番を求めるには、2つの割合を掛けます。エックス市の50キロメートル圏が全国の26点2パーセントです。その中の30キロメートル圏は、10キロメートルずつの9点7、27点6、24点3パーセントを足し、61点6パーセントです。26点2パーセントのうちの61点6パーセントなので、全国の約16点1パーセントです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。全国人口に対する割合は、約2点54パーセント、2点97パーセント、1点78パーセントです。合計は約7点29パーセントで10パーセントより小さい。",
+      "say": "1番は3市の10キロメートル圏を足します。全国に対する各市の割合はおよそ2点54、2点97、1点78パーセントなので、合わせても約7点29パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ゼット市の50キロメートル圏内に占める30キロメートル圏の割合は、24点4足す25点2足す19点7イコール69点3パーセントとなり、65パーセントを上回ります。",
+      "say": "2番は3市の30キロメートル圏について同じ制限を述べますが、ゼット市では50キロメートル圏の69点3パーセントです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -229,7 +229,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。同じ半径の圏域のため人口で比較できます。全国人口の約2点54パーセントを占めるエックス市の10キロメートル圏は、約2点97パーセントを占めるワイ市の10キロメートル圏より人口が少ない。",
+      "say": "3番はエックス市の10キロメートル圏の密度が高いとしています。同じ半径なので、全国の2点54パーセントのエックス市より2点97パーセントのワイ市の方が高くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エックス市20キロメートル圏は全国の26点2パーセント掛ける37点3パーセントで約9点77パーセント、ゼット市30キロメートル圏は7点3パーセント掛ける69点3パーセントで約5点06パーセントです。比は約1点93倍です。",
+      "say": "4番で全国に対する割合にそろえると、エックス市の20キロメートル圏は約9点77パーセント、ゼット市の30キロメートル圏は約5点06パーセントです。比は約1点93倍で、3倍には届きません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -251,7 +251,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "全国に占める人口割合を求めるには、市の圏内での割合と全国での割合を掛けます。",
+      "say": "市の圏内の割合と全国に対する割合を混同せず、同じ全体にそろえて比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -263,32 +263,32 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "X市、Y市、Z市の10 km圏（各市役所から10 kmの圏内）の人口の合計は、全国人口の10％より多い。",
-      "error_span": "X市、Y市、Z市の10 km圏（各市役所から10 kmの圏内）の人口の合計は、全国人口の10％より多い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "X市、Y市、Z市のいずれにおいても、50 km圏の人口のうち、30 km圏（各市役所から30 kmの圏内）の人口が占める割合は65％を下回っている。",
-      "error_span": "X市、Y市、Z市のいずれにおいても、50 km圏の人口のうち、30 km圏（各市役所から30 kmの圏内）の人口が占める割合は65％を下回っている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "X市の10 km圏（X市役所から10 kmの圏内）の人口密度は、Y市の10 km圏（Y市役所から10 kmの圏内）の人口密度より高い。",
-      "error_span": "X市の10 km圏（X市役所から10 kmの圏内）の人口密度は、Y市の10 km圏（Y市役所から10 kmの圏内）の人口密度より高い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "X市の20 km圏（X市役所から20 kmの圏内）の人口は、Z市の30 km圏（Z市役所から30 kmの圏内）の人口の3倍より多い。",
-      "error_span": "X市の20 km圏（X市役所から20 kmの圏内）の人口は、Z市の30 km圏（Z市役所から30 kmの圏内）の人口の3倍より多い。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
@@ -296,7 +296,7 @@
       "verdict": "correct",
       "judgement_span": "X市の30 km圏（X市役所から30 kmの圏内）の人口は、全国人口の20％より少ない。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -327,6 +327,36 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shokuhin-eisei-kanshiin/2024/q24.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s14",
+      "kind": "calc",
+      "title": "X市の30 km圏を全国と比べる",
+      "rows": [
+        [
+          "50 km圏内での割合",
+          "9.7% + 27.6% + 24.3% = 61.6%"
+        ],
+        [
+          "全国に占める50 km圏",
+          "26.2%"
+        ],
+        [
+          "全国に占める30 km圏",
+          "26.2% × 61.6% ≈ 16.14%"
+        ]
+      ],
+      "caption": "どの人口を100%とした割合か確認",
+      "pinned_numbers": [
+        "X市50 km圏 = 全国の26.2%",
+        "距離帯の割合 9.7%・27.6%・24.3%"
+      ],
+      "progressive": true
     }
   ]
 }

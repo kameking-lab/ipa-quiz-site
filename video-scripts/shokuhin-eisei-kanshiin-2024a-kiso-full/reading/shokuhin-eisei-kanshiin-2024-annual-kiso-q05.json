@@ -221,7 +221,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。ディー、次に、シー、次に、ビー、次に、エー、次に、イーです。",
+      "say": "正解は3番。ディー、シー、ビー、エー、イーの順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -232,7 +232,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ディーからシーで国家の教育と良心形成をつなぎ、ビーで思想にも広げる。エーとイーは、形成の過程にあるのは子どもだけではないと説明して、枠内の結論に続く。",
+      "say": "3番は、国家が良心を決めるという冒頭から、教育の話をするディーへ続きます。シーのつまりは、ディーを受けて、子どもが良心を自由に作ることの大切さを示します。ビーで思想にも話を広げます。エーとイーは、大人の判断基準も作られる途中だと説明し、最後の文につなぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -242,7 +242,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。シーのつまりは、国家による教育の押し付けを述べるディーを受け、発達期に自由に良心を形成できることの重要性をまとめる。",
+      "say": "1番はシーが先なので、つまりが何を言い直すのか分かりません。ディーが先です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -253,7 +253,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ディーは冒頭の国家が正しい良心内容の判定を独占を直接受ける。なおイーは末尾のそう考えればに結び付く。",
+      "say": "2番もシーが冒頭に来ます。さらに、結論につながるイーが途中に置かれています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -264,7 +264,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。ビーのこれはは、発達期に良心を自由に形成できることが重要だというシーの内容を指すため、シーが先に来る。",
+      "say": "4番はディーで始まりますが、ビーのこれはが指すシーを末尾に置いています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -275,7 +275,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。イーの判断基準は常に未完成だという記述が、最後の枠内にあるそう考えればの根拠になる。",
+      "say": "5番は、判断基準は常に未完成というイーが先に来ます。これは最後のそう考えればにつながる説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -286,7 +286,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーとイーは、形成の過程にあるのは子どもだけではないと説明して、枠内の結論に続く。",
+      "say": "つまり、これは、そう考えれば、といったつなぎの言葉が、どの文を受けるかをたどります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -298,16 +298,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "C → A → D → B → E",
-      "error_span": "C → A → D → B → E",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "C → D → E → B → A",
-      "error_span": "C → D → E → B → A",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
@@ -315,23 +315,23 @@
       "verdict": "correct",
       "judgement_span": "D → C → B → A → E",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "D → E → B → A → C",
-      "error_span": "D → E → B → A → C",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "E → C → B → D → A",
-      "error_span": "E → C → B → D → A",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -345,6 +345,31 @@
       "literal": "→",
       "meaning": "文を続ける順序",
       "reading": "次に"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shokuhin-eisei-kanshiin/2024/q05.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "steps",
+      "title": "文をつなぐ言葉",
+      "rows": [
+        [
+          "冒頭 → D → C",
+          "国家・教育の話を受け「つまり」でまとめる"
+        ],
+        [
+          "B",
+          "「これは」でCを受け、思想へ広げる"
+        ],
+        [
+          "A → E → 結び",
+          "大人の判断も形成途中と述べ、結論へ"
+        ]
+      ],
+      "caption": "先にある説明を受ける言葉を探す"
     }
   ]
 }

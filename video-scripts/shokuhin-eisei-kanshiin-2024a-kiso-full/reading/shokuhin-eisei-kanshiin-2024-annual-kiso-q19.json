@@ -163,7 +163,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。分速40メートルです。",
+      "say": "正解は5番。川の流れは分速40メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "流速をブイとすると、予定は30、120足すブイ、実際は25、120足すブイ、足す20ブイです。両者を等しいとすると15ブイイコール600なので、ブイイコール40となります。",
+      "say": "5番の40は、流れに乗っている間の速さです。条件は、流れがないときに船が分速120メートル、止まった時間が20分です。止まっている間も流れでは進みます。失ったのはエンジンが生む分速120メートルの進みで、20分なら2400メートルです。到着が30分から45分になったので、追加の15分でその距離を進みました。分速は2400を15で割って160メートルです。ここから船だけの120を引くと、流れは分速40メートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "両者を等しいとすると15ブイイコール600なので、ブイイコール40となります。",
+      "say": "エンジンが止まっても流れの分は進むので、故障で失うのはエンジンによる距離だけです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "分速20 m",
-      "error_span": "分速20 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -204,7 +204,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "分速25 m",
-      "error_span": "分速25 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -212,7 +212,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "分速30 m",
-      "error_span": "分速30 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -220,7 +220,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "分速35 m",
-      "error_span": "分速35 m",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "verdict": "correct",
       "judgement_span": "分速40 m",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     }
   ],
@@ -243,6 +243,38 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "川の流れの速さ",
+      "rows": [
+        [
+          "故障で失った距離",
+          "120 m/分 × 20分 = 2,400 m"
+        ],
+        [
+          "遅れた時間",
+          "45 − 30 = 15分"
+        ],
+        [
+          "エンジンと流れで進む速さ",
+          "2,400 ÷ 15 = 160 m/分"
+        ],
+        [
+          "流れだけの速さ",
+          "160 − 120 = 40 m/分"
+        ]
+      ],
+      "caption": "川を下る速さは船の速さと流れの和",
+      "pinned_numbers": [
+        "静水時 120 m/分",
+        "故障20分",
+        "予定30分・実際45分"
+      ],
+      "progressive": true
     }
   ]
 }

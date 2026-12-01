@@ -199,7 +199,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。35点です。",
+      "say": "正解は5番。エーからイーを引くと35点です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -210,7 +210,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "エーは5と8の公倍数で100以下なので40点か80点で、40点ではイーが整数にならない。80点ならビー・シー・ディーが16・30・100点、イーは45点なので差は35点です。",
+      "say": "5番を求めるため、正の整数という条件で候補を絞ります。全員が最大100点です。ビーはエーの5分の1、シーは8分の3なので、エーは5と8の両方で割り切れる必要があります。候補は40点と80点です。40点だとビー、シー、ディーの合計は73点で、11を引いた62は3で割り切れません。80点なら、それぞれ16点、30点、100点です。合計146点から11を引き、3で割ると、イーは45点です。80点との差は35点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "80点ならビー・シー・ディーが16・30・100点、イーは45点なので差は35点です。",
+      "say": "全員が整数という条件を使うと、比から選べるエーの得点を少なくできます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -232,7 +232,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "15点",
-      "error_span": "15点",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -240,7 +240,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "20点",
-      "error_span": "20点",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -248,7 +248,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "25点",
-      "error_span": "25点",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -256,7 +256,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "30点",
-      "error_span": "30点",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -265,7 +265,7 @@
       "verdict": "correct",
       "judgement_span": "35点",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -274,6 +274,38 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s15",
+      "kind": "calc",
+      "title": "整数の条件で得点を絞る",
+      "rows": [
+        [
+          "Aの候補",
+          "5と8の公倍数 → 40点・80点"
+        ],
+        [
+          "Aが40点",
+          "E = (8 + 15 + 50 − 11) / 3。整数にならない"
+        ],
+        [
+          "Aが80点",
+          "E = (16 + 30 + 100 − 11) / 3 = 45点"
+        ],
+        [
+          "AとEの差",
+          "80 − 45 = 35点"
+        ]
+      ],
+      "caption": "B・C・DだけでなくEも整数",
+      "pinned_numbers": [
+        "各人 最大100点",
+        "B = A/5、C = 3A/8、D = 5A/4",
+        "E = (B + C + D − 11) / 3"
+      ],
+      "progressive": true
     }
   ]
 }

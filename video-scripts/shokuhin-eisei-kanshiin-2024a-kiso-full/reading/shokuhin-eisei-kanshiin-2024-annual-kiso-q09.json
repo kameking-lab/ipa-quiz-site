@@ -224,7 +224,7 @@
       "id": "s16",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エ、次に、ア、次に、ウ、次に、イ、次に、オです。",
+      "say": "正解は4番。エ、ア、ウ、イ、オの順です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エとアでつながりを具体化し、ウとイでサービスを説明する。アマチュアの制作を示すオが三つ目の特徴になる。",
+      "say": "4番は、最初に示された、つながりから話を始めます。エで共有の例を出し、アの、これは、がその仕組みを受けます。次にウが2つ目の特徴としてサービスを挙げ、イで音楽サービスを説明します。オは、作ることに関わる3つ目の特徴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -245,7 +245,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。イの音楽サービスの説明は、第二の特徴を提示するウを受け、第三の特徴を示すオより前に置く。",
+      "say": "1番は3つ目の特徴のオの後に、2つ目のサービスを説明するイを置いています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -256,7 +256,7 @@
       "id": "s19",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。枠内は第一の特徴としてつながりを述べている。イのサービスへの支払は、第二の特徴であるウの説明に続く。",
+      "say": "2番は、サービスの具体例であるイが先です。最初の文のつながりはエとアで説明します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -267,7 +267,7 @@
       "id": "s20",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エとアは、第一の特徴であるつながりの具体化と結論であり、Secondで始まるウより先に来る。",
+      "say": "3番は2つ目の特徴のウが最初です。つながりの説明を終えてからウに進みます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -278,7 +278,7 @@
       "id": "s21",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。アのThisはエが示す共有の仕組みを受けており、ウより前に置く。ウとイはサービスを扱う一組です。",
+      "say": "5番はエを受けるアとの間に、別の話であるウを入れています。アはエに続けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -289,7 +289,7 @@
       "id": "s22",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アマチュアの制作を示すオが三つ目の特徴になる。",
+      "say": "番号を示す言葉で大きな順序を決め、これは、といった指し示す語で隣の文を合わせます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -301,24 +301,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア → ウ → オ → イ → エ",
-      "error_span": "ア → ウ → オ → イ → エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s18"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "イ → エ → ウ → オ → ア",
-      "error_span": "イ → エ → ウ → オ → ア",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s19"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ウ → エ → オ → ア → イ",
-      "error_span": "ウ → エ → オ → ア → イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s20"
     },
     {
@@ -326,15 +326,15 @@
       "verdict": "correct",
       "judgement_span": "エ → ア → ウ → イ → オ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s17"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エ → ウ → ア → オ → イ",
-      "error_span": "エ → ウ → ア → オ → イ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s21"
     }
   ],
@@ -354,6 +354,31 @@
     {
       "claim": "本文と語注は公式問題冊子の英文に基づく。",
       "source": "https://www.jinji.go.jp/content/000007518.pdf#page=14"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shokuhin-eisei-kanshiin/2024/q09.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s17",
+      "kind": "steps",
+      "title": "英文の3つの話題",
+      "rows": [
+        [
+          "1つ目・つながり",
+          "エの例 → アが受ける"
+        ],
+        [
+          "2つ目・サービス",
+          "ウの提示 → イの具体例"
+        ],
+        [
+          "3つ目・制作",
+          "オでアマチュアの制作に触れる"
+        ]
+      ],
+      "caption": "順序を示す語と前の文を受ける語を確認"
     }
   ]
 }

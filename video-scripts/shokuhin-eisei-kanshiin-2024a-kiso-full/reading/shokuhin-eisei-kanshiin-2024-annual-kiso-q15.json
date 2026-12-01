@@ -153,7 +153,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エーは問5が正解だったという選択肢です。",
+      "say": "正解は1番。エーは問5に正解しました。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -164,7 +164,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーとイーは各3点で、問4でエーはまるなのでイーは掛けるです。ビーは問1だけを誤り、イーは問1をまると答えているため、イーが3点になるには問2・5がともに掛けるとなり、エーの問5はまるで正解する。",
+      "say": "1番の問5を調べるには、まずイーの点数を出します。エーとイーの答えは毎回反対なので、2人の点数を足すと6点です。同点だから3点ずつです。問1は、ビーがばつで正解するとイーもばつにして2人正解になってしまいます。そこでビーの唯一の誤答は問1です。イーは問3、4、6がばつで正解となり、これだけで3点です。だからイーは、まるが正解の問5をばつと答えました。反対を答えたエーは正解です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。ビーが問1に正解するとイーも問1に正解し、問1の正解者が一人という条件に反する。ビーの唯一の誤答は問1で、問6は正解です。",
+      "say": "2番はビーが問6を間違えたとします。誤答は問1だけなので、問6には正解しています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーとイーは各3点、ビーは5点、エーより高くビーより低いディーは4点なので、シーは0点です。シーは問2を掛ける、エーは問2をまると答えている。",
+      "say": "3番がいうようにシーがばつと答えた問をエーも全部ばつとしたわけではありません。合計15点から他の4人を引くとシーは0点です。問2でシーはばつですが、エーはまるです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -196,7 +196,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番について。エーとイーの答えは全問異なり得点が等しいので、両者とも3点になる。ディーはエーより高くビーの5点より低いため4点です。",
+      "say": "4番はディーを3点としています。エーの3点より高く、ビーの5点より低いので4点です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -207,7 +207,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。イーは問1をまる、問3・4・6を掛けると答えて3点を得る。問2・5は正解がまるなので、追加の得点がないことからこの2問も掛けるとなり、掛けるは計5題になる。",
+      "say": "5番はイーがばつと答えた問が3題とします。問3、4、6で既に3点なので、まるが正解の問2と5にもばつを答えています。合計5題です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーは問1だけを誤り、イーは問1をまると答えているため、イーが3点になるには問2・5がともに掛けるとなり、エーの問5はまるで正解する。",
+      "say": "まるかばつのどちらかなら、答えが反対の2人のうち、毎回どちらか1人が正解します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -231,39 +231,39 @@
       "verdict": "correct",
       "judgement_span": "Aは問5が正解だった。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "Bは問6が不正解だった。",
-      "error_span": "Bは問6が不正解だった。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "Cが×と答えた問題に、Aも全て×と答えた。",
-      "error_span": "Cが×と答えた問題に、Aも全て×と答えた。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Dの点数は3点であった。",
-      "error_span": "Dの点数は3点であった。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "Eが×と答えた問題は3題であった。",
-      "error_span": "Eが×と答えた問題は3題であった。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -289,6 +289,38 @@
       "literal": "○",
       "meaning": "正しい",
       "reading": "まる"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "table",
+      "title": "AとEの得点から問5を求める",
+      "rows": [
+        [
+          "全6題でAとEの答えが逆",
+          "合計6点。同点なので3点ずつ"
+        ],
+        [
+          "Eが正解した問",
+          "問3・4・6だけで3点"
+        ],
+        [
+          "問5でEは不正解",
+          "正答は○、Eは×"
+        ],
+        [
+          "問5のA",
+          "Eと逆なので○。正解"
+        ]
+      ],
+      "caption": "全問で答えが違う条件から2人の点数が分かる",
+      "pinned_numbers": [
+        "6題×各1点",
+        "AとEは全題で逆の解答",
+        "Bは5点",
+        "合計15点"
+      ]
     }
   ]
 }

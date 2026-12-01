@@ -170,7 +170,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。2017年に参加した者のうち、2021年にも参加した者は150人を超えているという選択肢です。",
+      "say": "正解は4番。2017年にも2021年にも参加したのは162人で、150人を超えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -181,7 +181,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2021年に参加した390人の枝から、2017年も参加した人の人数を拾います。該当する八つの末端は47、23、9、24、13、15、8、23人です。すべて足すと162人なので、150人を超えています。",
+      "say": "4番では、両方の年に参加した人を数えます。条件は、引っ越しがなく、全員が回答したことです。2021年に参加した390人の枝だけに注目し、その中で2017年も参加した末端を拾います。47、23、9、24、13、15、8、23人です。全てを足すと162人です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番について。各年のまるを足すと2017年は517人、2018年は353人です。2018年にも参加者が減少した。",
+      "say": "1番は前年より参加者が減ったのは2021年だけとしています。2017年は517人、2018年は353人なので、2018年も減っています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -202,7 +202,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。全体1370人から一度も参加しなかった388人を引くと982人となり、半数の685人を上回ります。",
+      "say": "2番は1回でも参加した人が半数を下回るとしています。全体1370人から一度も参加しない388人を引くと982人で、半数の685人より多いです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -213,7 +213,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。2017年から2019年は47足す13足す46足す2イコール108人です。2019年から2021年は図の連続するまるの枝から112人で、後者が多いです。",
+      "say": "3番は3年連続の人数を比べています。2017年からは108人、2019年からは112人で、後の3年間のほうが多くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -224,7 +224,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番について。2019年がまる、2017年と2018年がともに▲の枝は35、27、19、43人です。合計124人で300人以下です。",
+      "say": "5番の2019年に初めて参加した人は、前の2年がともに不参加の枝を足します。35、27、19、43人で124人です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -235,7 +235,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二つの年に参加した人を数えるときは、両方の年で参加した枝の末端を合計します。",
+      "say": "複数の年の条件があるときは、その全てに当てはまる枝の末端だけを足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -247,24 +247,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "2018～2021年のうち、前年よりも参加した者が減少したのは、2021年のみである。",
-      "error_span": "2018～2021年のうち、前年よりも参加した者が減少したのは、2021年のみである。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "2017～2021年のうち、少なくとも1回参加したことのある者の数は、調査に回答した者の合計の半数を下回っている。",
-      "error_span": "2017～2021年のうち、少なくとも1回参加したことのある者の数は、調査に回答した者の合計の半数を下回っている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "2017年から3年間連続して参加した者の数は、2019年から3年間連続して参加した者の数を超えている。",
-      "error_span": "2017年から3年間連続して参加した者の数は、2019年から3年間連続して参加した者の数を超えている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -272,15 +272,15 @@
       "verdict": "correct",
       "judgement_span": "2017年に参加した者のうち、2021年にも参加した者は150人を超えている。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "2017年以降で、2019年に初めて参加した者は300人を超えている。",
-      "error_span": "2017年以降で、2019年に初めて参加した者は300人を超えている。",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -311,6 +311,37 @@
       "literal": "○",
       "meaning": "正しい",
       "reading": "まる"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shokuhin-eisei-kanshiin/2024/q23.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "2017年・2021年の両方に参加",
+      "rows": [
+        [
+          "2021年の参加者",
+          "390人の枝を見る"
+        ],
+        [
+          "2017年も参加した末端",
+          "47・23・9・24・13・15・8・23人"
+        ],
+        [
+          "合計",
+          "162人 → 150人を超える"
+        ]
+      ],
+      "caption": "2018〜2020年の参加の有無は問わない",
+      "pinned_numbers": [
+        "回答者1,370人",
+        "2021年参加390人",
+        "比較する基準150人"
+      ],
+      "progressive": true
     }
   ]
 }

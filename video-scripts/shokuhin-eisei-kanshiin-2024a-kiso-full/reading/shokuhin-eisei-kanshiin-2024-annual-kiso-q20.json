@@ -173,7 +173,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。6引く8分の9パイ平方センチメートルです。",
+      "say": "正解は2番。6から8分の9かける円周率を引いた平方センチメートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -184,7 +184,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "直角三角形は3掛ける4割る2で、面積は6平方センチメートルです。エーとシーの扇形は長さ3の辺の中央で接するので、半径は2分の3センチメートルです。三角形の内角を合計すると180度なので、三つの扇形を合わせた面積は半円一つ分の8分の9パイ平方センチメートルです。6からその面積を引きます。",
+      "say": "2番は、三角形の面積から3つの扇形を除いた面積です。条件は、直角をはさむ辺が3センチメートルと4センチメートルで、扇形の半径は同じです。三角形の面積は3かける4を2で割って6です。長さ3の辺で2つの扇形が触れるので、半径は半分の1点5です。3つの開き角を足すと三角形の内角の和で180度です。扇形の面積は、合わせて半径1点5の半円の面積になります。円周率かける1点5の2乗を2で割った値を、6から引きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三つの頂点の角を合わせると180度なので、三つの等しい半径の扇形は半円一つ分です。",
+      "say": "扇形の半径が同じなら、開き角を足してまとめて面積を計算できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "6－3π/2 cm²",
-      "error_span": "6－3π/2 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -215,14 +215,14 @@
       "verdict": "correct",
       "judgement_span": "6－9π/8 cm²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6－4π/9 cm²",
-      "error_span": "6－4π/9 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -230,7 +230,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "4π/9 cm²",
-      "error_span": "4π/9 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -238,7 +238,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "9π/4 cm²",
-      "error_span": "9π/4 cm²",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -265,6 +265,40 @@
       "literal": "=",
       "meaning": "等式",
       "reading": "イコール"
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shokuhin-eisei-kanshiin/2024/q20.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "calc",
+      "title": "直角三角形から扇形を除く",
+      "rows": [
+        [
+          "三角形の面積",
+          "3 × 4 ÷ 2 = 6 cm²"
+        ],
+        [
+          "扇形の半径",
+          "3 ÷ 2 = 1.5 cm"
+        ],
+        [
+          "扇形3つの合計",
+          "半円 → π × 1.5² ÷ 2 = 9π/8 cm²"
+        ],
+        [
+          "残る部分",
+          "6 − 9π/8 cm²"
+        ]
+      ],
+      "caption": "3つの扇形の角度を足すと180°",
+      "pinned_numbers": [
+        "直角を挟む辺 3 cm・4 cm",
+        "扇形の半径は3つとも同じ"
+      ],
+      "progressive": true
     }
   ]
 }
