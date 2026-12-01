@@ -1,0 +1,236 @@
+{
+  "question_id": "junkango-kansai-2022-q44",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkanmondai.pdf#page=12",
+    "answer_url": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkankaitou.pdf"
+  },
+  "original": {
+    "prompt": "20 滴で1mL の輸液セットを使用し、輸液 500 mL を6時間で投与するときの滴下数で、正しいのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "24〜25 滴/分"
+      },
+      {
+        "label_official": "2",
+        "text": "27〜28 滴/分"
+      },
+      {
+        "label_official": "3",
+        "text": "30〜31 滴/分"
+      },
+      {
+        "label_official": "4",
+        "text": "33〜34 滴/分"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "この条件で1分間に落とす滴の数として、正しいものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q44.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問44。輸液の滴下数。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q44.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "20滴で1ミリリットルの輸液セットを使用し、輸液500ミリリットルを6時間で投与するときの滴下数で、正しいのはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q44.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。24から25滴毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q44.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。27から28滴毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q44.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30から31滴毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q44.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。33から34滴毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q44.c07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この条件で1分間に落とす滴の数として、正しいものを一つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q44.c08",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。27から28滴毎分。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q44.c09",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、「27から28滴毎分」という内容でした。条件は一ミリリットルが二十滴、輸液は五百ミリリットル、時間は六時間です。五百に二十を掛け、全体は一万滴です。六時間を分にすると三百六十分です。一万を三百六十で割ると、毎分約二十七点八滴です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q44.c10",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "一万を三百六十で割ると、毎分約二十七点八滴です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "24〜25 滴/分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q44.c09"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "27〜28 滴/分",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q44.c09"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30〜31 滴/分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q44.c09"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "33〜34 滴/分",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q44.c09"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mL",
+      "meaning": "ミリリットル",
+      "reading": "ミリリットル"
+    },
+    {
+      "literal": "滴/分",
+      "meaning": "滴毎分",
+      "reading": "滴毎分"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q44.c09",
+        "q44.c10"
+      ],
+      "kind": "calc",
+      "title": "輸液の滴下数",
+      "rows": [
+        [
+          "全体の滴数",
+          "500 × 20 = 10,000滴"
+        ],
+        [
+          "時間の換算",
+          "6 × 60 = 360分"
+        ],
+        [
+          "1分当たり",
+          "10,000 ÷ 360 ≈ 27.8滴/分"
+        ]
+      ],
+      "pinned_numbers": [
+        [
+          "輸液セット",
+          "20滴/mL"
+        ],
+        [
+          "輸液量",
+          "500 mL"
+        ],
+        [
+          "投与時間",
+          "6時間"
+        ]
+      ],
+      "progressive": true
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "公式問題に記載された条件と途中式",
+      "source": "https://www.kouiki-kansai.jp/material/files/group/12/R03jyunkanmondai.pdf#page=12"
+    }
+  ]
+}
