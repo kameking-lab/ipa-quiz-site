@@ -1,0 +1,218 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土地区画整理法における清算金及び賦課金に関する次の記述のうち、誤っているものは\nどれか。",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "賦課金の額は、組合員が施行地区内に有する宅地又は借地の位置、地積等を考慮して公平に定\nめなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "賦課金を徴収する権利は、これを行使することができる時から5 年間行使しない場合において\nは時効により消滅するが、督促は、時効の更新の効力を有する。"
+      },
+      {
+        "label_official": "3",
+        "text": "土地区画整理組合は、清算金の滞納があった場合、総会の議決によって督促手数料及び延滞金\nを決定しなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "土地区画整理組合は、利子を付して、清算金を分割徴収することができる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "土地区画整理法の清算金及び賦課金について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。清算金と賦課金。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土地区画整理法における清算金及び賦課金に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。賦課金の額は、組合員が施行地区内に有する宅地又は借地の位置、地積等を考慮して公平に定めなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。賦課金を徴収する権利は、これを行使することができる時から5年間行使しない場合においては時効により消滅するが、督促は、時効の更新の効力を有する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。土地区画整理組合は、清算金の滞納があった場合、総会の議決によって督促手数料及び延滞金を決定しなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。土地区画整理組合は、利子を付して、清算金を分割徴収することができる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土地区画整理法の清算金及び賦課金について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。土地区画整理組合は、清算金の滞納があった場合、総会の議決によって督促手数料及び延滞金を決定しなければならない、という記述です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "清算金滞納時の督促手数料、延滞金は、組合では定款で定めるところにより徴収する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。組合の賦課金は事業経費を負担するものであり、各組合員の宅地、借地の位置や地積等を考慮して公平に額を定める。全員一律の額でなければならないわけではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。賦課金徴収権は行使可能時から5年で消滅時効にかかり、法定の督促には時効更新の効力が認められる。単なる任意の連絡と法定督促は区別する。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。確定した清算金は、政令で定めるところにより利子を付けて分割徴収できる。分割徴収が地方公共団体施行だけに限定されているわけではありません。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[3]",
+      "say": "個々の滞納のたびに総会の議決で決定するという法定手続ではありません。",
+      "transform_codes": [],
+      "choice_label": "3"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "賦課金の額は、組合員が施行地区内に有する宅地又は借地の位置、地積等を考慮して公平に定めなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "賦課金を徴収する権利は、これを行使することができる時から5 年間行使しない場合においては時効により消滅するが、督促は、時効の更新の効力を有する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "土地区画整理組合は、清算金の滞納があった場合、総会の議決によって督促手数料及び延滞金を決定しなければならない。",
+      "error_span": "土地区画整理組合は、清算金の滞納があった場合、総会の議決によって督促手数料及び延滞金を決定しなければならない。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "土地区画整理組合は、利子を付して、清算金を分割徴収することができる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "清算金滞納時の督促手数料・延滞金は、組合では定款で定めるところにより徴収する。個々の滞納のたびに総会の議決で決定するという法定手続ではありません。",
+      "source": "https://laws.e-gov.go.jp/law/329AC0000000119"
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "question_id": "kukaku-seiri-2026-annual-gakka-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907t_seitou.pdf"
+  },
+  "original": {
+    "prompt": "土地区画整理事業に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [
+      "※本試験問題（学科）においては、以下の特例は考慮しないものとする。\n・土地区画整理法第136条の3（大都市等の特例）及び条例で定める事務処理の特例\n・構造改革特別区域法第32条（都市計画法の特例）で定める特例"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "組合を設立しようとする者は、事業計画を定める際に、宅地以外の土地を施行地区に編入する\n場合は、当該土地を管理する者の承認を得なければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "組合施行の土地区画整理事業においては、「宅地及び宅地について存する権利の価額の評価の\n方法に関する事項」は定款で定める。"
+      },
+      {
+        "label_official": "3",
+        "text": "地方公共団体施行の場合、施行規程は条例で定めなければならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "組合設立の認可申請は、施行地区となるべき区域内の宅地の所有者及び借地権者のそれぞれの\n3 分の2 以上の同意があれば行うことができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "土地区画整理事業について、誤っているものを一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。土地区画整理事業の制度。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "学科全体の共通条件です。以下の特例は考慮しないものとする。土地区画整理法第136条の3の大都市等の特例、条例による事務処理の特例、構造改革特別区域法第32条による都市計画法の特例です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "土地区画整理事業に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。組合を設立しようとする者は、事業計画を定める際に、宅地以外の土地を施行地区に編入する場合は、当該土地を管理する者の承認を得なければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。組合施行の土地区画整理事業においては、宅地及び宅地について存する権利の価額の評価の方法に関する事項、は定款で定める。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。地方公共団体施行の場合、施行規程は条例で定めなければならない。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。組合設立の認可申請は、施行地区となるべき区域内の宅地の所有者及び借地権者のそれぞれの3分の2以上の同意があれば行うことができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "土地区画整理事業について、誤っているものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。組合設立の認可申請は、施行地区となるべき区域内の宅地の所有者及び借地権者のそれぞれの3分の2以上の同意があれば行うことができる、という記述です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-correct",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "所有者及び借地権者それぞれの人数の3分の2以上という条件に加え、同意者の所有地積と借地地積の合計についても所定の3分の2以上という地積要件があります。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。宅地以外の土地を施行地区に含めるときは、その土地の管理者との調整が必要であり、事業計画を定める際に管理者の承認を得る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。組合の定款には土地及び土地上の権利の価額を評価する方法を定める。事業計画に定める地区、設計の概要、期間、資金計画とは役割が異なる。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。地方公共団体施行の施行規程は条例で定める。内部の任意の規程だけで条例に代えることはできない。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "choices[4]",
+      "say": "同意者の所有地積と借地地積の合計についても所定の3分の2以上という地積要件があります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "組合を設立しようとする者は、事業計画を定める際に、宅地以外の土地を施行地区に編入する場合は、当該土地を管理する者の承認を得なければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "組合施行の土地区画整理事業においては、「宅地及び宅地について存する権利の価額の評価の方法に関する事項」は定款で定める。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "地方公共団体施行の場合、施行規程は条例で定めなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "組合設立の認可申請は、施行地区となるべき区域内の宅地の所有者及び借地権者のそれぞれの3 分の2 以上の同意があれば行うことができる。",
+      "error_span": "組合設立の認可申請は、施行地区となるべき区域内の宅地の所有者及び借地権者のそれぞれの3 分の2 以上の同意があれば行うことができる。",
+      "reason_mode": "detailed",
+      "covered_by": "reason-correct"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    },
+    {
+      "literal": "」",
+      "meaning": "区切りの表記",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "所有者及び借地権者それぞれの人数の3分の2以上という条件に加え、同意者の所有地積と借地地積の合計についても所定の3分の2以上という地積要件があります。",
+      "source": "https://laws.e-gov.go.jp/law/329AC0000000119"
+    },
+    {
+      "claim": "所有者及び借地権者それぞれの人数の3分の2以上という条件に加え、同意者の所有地積と借地地積の合計についても所定の3分の2以上という地積要件があります。",
+      "source": "https://laws.e-gov.go.jp/law/330CO0000000047"
+    }
+  ]
+}
