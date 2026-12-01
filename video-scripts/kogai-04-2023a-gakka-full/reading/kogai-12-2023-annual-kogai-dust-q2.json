@@ -1,0 +1,578 @@
+{
+  "question_id": "kogai-12-2023-annual-kogai-dust-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R05_04.pdf#page=4",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR05_20231019.pdf",
+    "law_reference_date": "2023-04-01",
+    "paper_archive_url": "https://web.archive.org/web/20240724192222/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R05_04.pdf#page=4",
+    "answer_archive_url": "https://web.archive.org/web/20240724173311/https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR05_20231019.pdf"
+  },
+  "original": {
+    "prompt": "図に示す部分集じん率をもつ集じん装置で、4 種類の粒子径の粒子を表に示す割合で混合したダストを含む排ガスを処理した。全集じん率（％）が最も高くなるダストはどれか。\n\n| ダスト | 2.5 μm | 5.0 μm | 10 μm | 20 μm |\n| --- | ---: | ---: | ---: | ---: |\n| A | 40 | 30 | 20 | 10 |\n| B | 10 | 80 | 10 | 0 |\n| C | 25 | 25 | 25 | 25 |\n| D | 0 | 0 | 80 | 20 |\n| E | 0 | 30 | 30 | 40 |\n\n数値は粒子の質量割合（％）。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ダストA"
+      },
+      {
+        "label_official": "2",
+        "text": "ダストB"
+      },
+      {
+        "label_official": "3",
+        "text": "ダストC"
+      },
+      {
+        "label_official": "4",
+        "text": "ダストD"
+      },
+      {
+        "label_official": "5",
+        "text": "ダストE"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "全集じん率（％）が最も高くなるダストはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。粒子径別集じん率の加重平均。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図に示す部分集じん率をもつ集じん装置で、4種類の粒子径の粒子を表に示す割合で混合したダストを含む排ガスを処理した。全集じん率、パーセント、が最も高くなるダストはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.04",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "ダストはエー。2.5マイクロメートルは40。5.0マイクロメートルは30。10マイクロメートルは20。20マイクロメートルは10。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.05",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "ダストはビー。2.5マイクロメートルは10。5.0マイクロメートルは80。10マイクロメートルは10。20マイクロメートルは0。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.06",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "ダストはシー。2.5マイクロメートルは25。5.0マイクロメートルは25。10マイクロメートルは25。20マイクロメートルは25。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.07",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "ダストはディー。2.5マイクロメートルは0。5.0マイクロメートルは0。10マイクロメートルは80。20マイクロメートルは20。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.08",
+      "role": "condition",
+      "source_ref": "table-1",
+      "say": "ダストはイー。2.5マイクロメートルは0。5.0マイクロメートルは30。10マイクロメートルは30。20マイクロメートルは40。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "数値は粒子の質量割合、パーセント。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.10",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "横軸は粒子径、縦軸はその大きさの粒子の集じん率です。2.5マイクロメートルで60.2パーセント、5.0で76.4パーセント、10で92.6パーセント、20で98.4パーセントです。",
+      "transform_codes": [
+        "figure",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.11",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ダストエー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.12",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ダストビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.13",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。ダストシー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.14",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ダストディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.15",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ダストイー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.16",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "全集じん率、パーセント、が最も高くなるダストはどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.17",
+      "role": "reveal",
+      "source_ref": "original.answer_official_label",
+      "say": "正解は4番。ダストディー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.18",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "集じん率は、入ってきた粉のうち、装置で取り除いた割合です。粒子径は、粒1個の大きさです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.19",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件は、2.5マイクロメートルの捕集率は60.2パーセント。5.0マイクロメートルの捕集率は76.4パーセント。10マイクロメートルの捕集率は92.6パーセント。20マイクロメートルの捕集率は98.4パーセント。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.20",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、ダストディー、という内容でした。粒径ごとに、ダストに占める質量の割合に捕集率をかけ、その結果を足します。ダストディーには10マイクロメートルの粒が80パーセント、20マイクロメートルの粒が20パーセントあります。0.8かける92.6と、0.2かける98.4を足すと、93.76パーセントです。ほかは捕集率の低い小さな粒が混じるため、この値を下回ります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q2.21",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ダストエー、という内容でした。5マイクロメートル以下の割合が70パーセントと大きく、粒径別集じん率の質量加重平均は約75.4パーセントになる。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q2.22",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ダストビー、という内容でした。5マイクロメートルの粒子が80パーセントを占め、この径での捕集率は76.4パーセントです。全体を加重平均しても約76.4パーセントです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q2.23",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、ダストシー、という内容でした。各粒径の質量割合が25パーセントなので、図の四つの集じん率の単純平均で約81.9パーセントとなります。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q2.24",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、ダストイー、という内容でした。20マイクロメートルの粒子が40パーセントあるが、捕集率の低い5マイクロメートル粒子も30パーセントあるため、ディーより全体の集じん率が低い。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.25",
+      "role": "summary",
+      "source_ref": "original.answer_official_label",
+      "say": "加重平均は約93.8パーセントで最も高い。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ダストA",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.21"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "ダストB",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.22"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ダストC",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.23"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "ダストD",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.20"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ダストE",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.24"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "パーセント",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "A",
+      "meaning": "エー",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "ビー",
+      "reading": "ビー"
+    },
+    {
+      "literal": "C",
+      "meaning": "シー",
+      "reading": "シー"
+    },
+    {
+      "literal": "D",
+      "meaning": "ディー",
+      "reading": "ディー"
+    },
+    {
+      "literal": "E",
+      "meaning": "イー",
+      "reading": "イー"
+    },
+    {
+      "literal": "2.5 μm",
+      "meaning": "2.5マイクロメートル",
+      "reading": "2.5マイクロメートル"
+    },
+    {
+      "literal": "60.2 %",
+      "meaning": "60.2パーセント",
+      "reading": "60.2パーセント"
+    },
+    {
+      "literal": "5.0 μm",
+      "meaning": "5.0マイクロメートル",
+      "reading": "5.0マイクロメートル"
+    },
+    {
+      "literal": "76.4 %",
+      "meaning": "76.4パーセント",
+      "reading": "76.4パーセント"
+    },
+    {
+      "literal": "10 μm",
+      "meaning": "10マイクロメートル",
+      "reading": "10マイクロメートル"
+    },
+    {
+      "literal": "92.6 %",
+      "meaning": "92.6パーセント",
+      "reading": "92.6パーセント"
+    },
+    {
+      "literal": "20 μm",
+      "meaning": "20マイクロメートル",
+      "reading": "20マイクロメートル"
+    },
+    {
+      "literal": "98.4 %",
+      "meaning": "98.4パーセント",
+      "reading": "98.4パーセント"
+    },
+    {
+      "literal": "5 μm",
+      "meaning": "5マイクロメートル",
+      "reading": "5マイクロメートル"
+    },
+    {
+      "literal": "70%",
+      "meaning": "70パーセント",
+      "reading": "70パーセント"
+    },
+    {
+      "literal": "75.4%",
+      "meaning": "75.4パーセント",
+      "reading": "75.4パーセント"
+    },
+    {
+      "literal": "80%",
+      "meaning": "80パーセント",
+      "reading": "80パーセント"
+    },
+    {
+      "literal": "76.4%",
+      "meaning": "76.4パーセント",
+      "reading": "76.4パーセント"
+    },
+    {
+      "literal": "25%",
+      "meaning": "25パーセント",
+      "reading": "25パーセント"
+    },
+    {
+      "literal": "81.9%",
+      "meaning": "81.9パーセント",
+      "reading": "81.9パーセント"
+    },
+    {
+      "literal": "40%",
+      "meaning": "40パーセント",
+      "reading": "40パーセント"
+    },
+    {
+      "literal": "30%",
+      "meaning": "30パーセント",
+      "reading": "30パーセント"
+    },
+    {
+      "literal": "93.8%",
+      "meaning": "93.8パーセント",
+      "reading": "93.8パーセント"
+    }
+  ],
+  "figures": [
+    {
+      "id": "table-1",
+      "kind": "table",
+      "audio_mode": "full"
+    },
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/images/questions/kogai-12/2023-dust-q2.png"
+  ],
+  "pinned_numbers": [
+    [
+      "2.5 μmの捕集率",
+      "60.2 %"
+    ],
+    [
+      "5.0 μmの捕集率",
+      "76.4 %"
+    ],
+    [
+      "10 μmの捕集率",
+      "92.6 %"
+    ],
+    [
+      "20 μmの捕集率",
+      "98.4 %"
+    ]
+  ],
+  "visuals": [
+    {
+      "after_segment": "q2.20",
+      "kind": "calc",
+      "title": "粒子径別集じん率の加重平均",
+      "rows": [
+        [
+          "条件",
+          "60.2 % / 76.4 % / 92.6 % / 98.4 %"
+        ],
+        [
+          "計算 1",
+          "Dは集じん率92.6パーセントの10 μm粒子が80パーセント、98.4パーセントの20 μm粒子が20パーセントである"
+        ],
+        [
+          "計算 2",
+          "加重平均は約93.8パーセントで最も高い"
+        ]
+      ],
+      "progressive": true,
+      "caption": "加重平均は約93.8パーセントで最も高い",
+      "pinned_numbers": [
+        [
+          "2.5 μmの捕集率",
+          "60.2 %"
+        ],
+        [
+          "5.0 μmの捕集率",
+          "76.4 %"
+        ],
+        [
+          "10 μmの捕集率",
+          "92.6 %"
+        ],
+        [
+          "20 μmの捕集率",
+          "98.4 %"
+        ]
+      ]
+    }
+  ]
+}
