@@ -164,7 +164,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。8マイナスジェー4アンペア。",
+      "say": "正解は5番。アール2の電流は、8マイナスジェー4アンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "まず抵抗アール2とコンデンサの並列部分を求めます。その複素インピーダンスは5マイナス、ジェー5オームです。アール1と合わせた全体は15マイナス、ジェー5オーム。電源200ボルトを分圧して並列部分の電圧を求め、それをアール2の10オームで割ると、8マイナス、ジェー4アンペアになります。",
+      "say": "条件は、電源が200ボルト、二つの抵抗が各10オーム、コンデンサのリアクタンスも10オームです。アール2とコンデンサを並列にすると、抵抗に相当する部分が5、位相の違う部分がマイナス5です。直列のアール1を足し、全体は15マイナスジェー5です。分圧で並列部の電圧を求めると、80マイナスジェー40ボルトです。10で割り、5番の電流になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "枝電流は、その枝にかかる電圧と枝の抵抗から求めます。",
+      "say": "並列部分の電圧を分圧で求め、アール2だけの抵抗で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "4＋j5〔A〕",
       "error_span": "4＋j5〔A〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "4－j2〔A〕",
       "error_span": "4－j2〔A〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "5＋j4〔A〕",
       "error_span": "5＋j4〔A〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "8＋j4〔A〕",
       "error_span": "8＋j4〔A〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -320,5 +320,41 @@
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "交流の並列部分で分圧する",
+      "rows": [
+        [
+          "並列の合成",
+          "10と−j10の並列 → 5−j5 Ω"
+        ],
+        [
+          "全体の合成",
+          "10＋(5−j5)＝15−j5 Ω"
+        ],
+        [
+          "並列部の電圧",
+          "200 × (5−j5)/(15−j5)＝80−j40 V"
+        ],
+        [
+          "R₂の電流",
+          "(80−j40) ÷ 10＝8−j4 A"
+        ]
+      ],
+      "caption": "交流では大きさだけでなく位相の成分も残して計算",
+      "pinned_numbers": [
+        "電源200 V",
+        "R₁＝R₂＝10 Ω、コンデンサのリアクタンス10 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q4.png"
   ]
 }

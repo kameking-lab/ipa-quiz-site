@@ -164,7 +164,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。280ボルト。",
+      "say": "正解は4番。ダイオードに掛かる逆電圧は最大で約283ボルトなので、約280ボルトが近い値です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "中点タップの各半巻線の最大電圧は、100かけるルート2ボルトです。無負荷では、コンデンサの充電電圧と非導通側の巻線電圧が逆方向に重なります。したがって最大逆電圧はその2倍の約283ボルトとなり、280ボルトが最も近い値です。",
+      "say": "条件は、中点から見た二次側の電圧が各100ボルトの実効値で、単一正弦波です。無負荷でダイオードの特性は同じです。実効値にルート2を掛けると最大は約141ボルトです。片方が流れてコンデンサが正の最大値に充電される間、もう片方の巻線は負の最大値になります。流れていないダイオードには最大値二つ分の約283ボルトが逆向きに掛かります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "中点タップと平滑コンデンサがあると、逆電圧は半巻線の最大電圧の約2倍です。",
+      "say": "二次巻線の最大値と、無負荷のコンデンサに残る電圧が重なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "100〔V〕",
       "error_span": "100〔V〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "140〔V〕",
       "error_span": "140〔V〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "200〔V〕",
       "error_span": "200〔V〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "300〔V〕",
       "error_span": "300〔V〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -285,5 +285,37 @@
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "全波整流のダイオードに掛かる逆電圧",
+      "rows": [
+        [
+          "各半巻線の最大値",
+          "100 × √2 ≒ 141 V"
+        ],
+        [
+          "コンデンサ",
+          "無負荷では正の最大値付近を保持"
+        ],
+        [
+          "流れない側の逆電圧",
+          "約141 ＋ 約141 ≒ 283 V"
+        ]
+      ],
+      "caption": "近い選択肢は280 V",
+      "pinned_numbers": [
+        "単一正弦波、二次側の実効値は各100 V",
+        "無負荷、ダイオードの特性は同一"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q16.png"
   ]
 }

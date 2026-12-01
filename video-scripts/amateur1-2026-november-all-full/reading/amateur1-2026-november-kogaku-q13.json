@@ -164,7 +164,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。18730.0キロヘルツ。",
+      "say": "正解は4番。第2局部発振器の周波数は、1万8730キロヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "下側波帯から上側波帯へ向きを反転させるには、局部発振周波数から入力周波数を引いた成分を使います。局部発振周波数から4500を引いて14230となるので、局部発振周波数は18730キロヘルツです。",
+      "say": "条件は、1段目の中心が4500キロヘルツの下側波帯、2段目が1万4230キロヘルツの上側波帯です。中心の下にあった成分を上に移すには、局部発振器の周波数から入力を引きます。入力の4500を引いた結果が1万4230なので、両方を足して4番の1万8730キロヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "差を使う周波数変換では側波帯の向きが反転します。",
+      "say": "側波帯をひっくり返すときは、発振器の周波数から入力の周波数を引く成分を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "4,498.5〔kHz〕",
       "error_span": "4,498.5〔kHz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "9,730.0〔kHz〕",
       "error_span": "9,730.0〔kHz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "14,228.5〔kHz〕",
       "error_span": "14,228.5〔kHz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "23,960.0〔kHz〕",
       "error_span": "23,960.0〔kHz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -290,5 +290,37 @@
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "下側波帯から上側波帯へ変換",
+      "rows": [
+        [
+          "1段目",
+          "中心4,500 kHz、下側波帯"
+        ],
+        [
+          "2段目",
+          "局部発振周波数 − 4,500 ＝ 14,230 kHz"
+        ],
+        [
+          "局部発振器",
+          "14,230 ＋ 4,500＝18,730 kHz"
+        ]
+      ],
+      "caption": "引き算で変換すると、中心の上下が入れ替わる",
+      "pinned_numbers": [
+        "入力中心4,500 kHz",
+        "出力中心14,230 kHz、側波帯が反転"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q13.png"
   ]
 }

@@ -178,7 +178,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は1番。空欄エーがエヌアイエル、ビーがケー、シーが連続符号エスケーです。",
+      "say": "正解は1番。残りの通報がないのはエヌ、アイ、エル。送信終了はケー、通信終了は連続したエス、ケーです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "送信する通報が残っていなければエヌ、アイ、エルを続け、送信終了を示すケーを送る。通信の終了は連続符号のエス、ケーである。選択肢1はエーがエヌ、アイ、エル、ビーがケー、シーがエス、ケーの組合せ。",
+      "say": "1番は、エヌ、アイ、エル、次にケー、最後に連続したエス、ケー、という組合せです。送る通報がもうないことをエヌ、アイ、エルで伝え、送信の終了をケーで示します。通信自体を終えるときは、エスとケーの符号を間を置かずに続けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。エヌ、アイ、エルは合うが、ビーをティー、ユー、シーをシー、エルとしており、送信終了、通信終了の符号と一致しない。",
+      "say": "2番は、残りがないことをエヌ、アイ、エルとしていますが、次をティー、ユー、最後をシー、エルにしています。設問で求める二つの終了符号と合いません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -208,7 +208,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番について。エーは連続符号エー、アール、ビーはティー、ユーであり、エヌ、アイ、エルとケーの組合せではない。",
+      "say": "3番は、初めが連続したエー、アールで、次がティー、ユーでした。残りがない合図のエヌ、アイ、エルと、送信終了のケーとは別の符号です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,7 +218,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "通報が残っていない通知と、通信全体の終了を分けます。",
+      "say": "通報を送り終えた合図と、通信全体を終える合図を区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "・－・－・          －・－       －・－・ ・－・・",
       "error_span": "・－・－・          －・－       －・－・ ・－・・",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -323,5 +323,34 @@
       "claim": "設問に対応する法令・国際規則",
       "source": "https://laws.e-gov.go.jp/law/325M50080000017"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "通報と通信の終わりを示す符号",
+      "rows": [
+        [
+          "NIL",
+          "他に送る通報がない"
+        ],
+        [
+          "K",
+          "通報の送信終了"
+        ],
+        [
+          "SK",
+          "通信全体の終了。SとKを連続して送る"
+        ]
+      ],
+      "caption": "送るものがないこと、送信終了、通信終了で符号が異なる"
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-houki-q13.png"
   ]
 }

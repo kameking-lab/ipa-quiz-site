@@ -143,7 +143,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は3番。37.1キロメートル。",
+      "say": "正解は3番。電波の見通し距離は約37.1キロメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "標準大気での電波見通し距離は、高さをメートルで表したとき、送受信の高さの平方根の和に4.12をかけてキロメートルで求めます。25の平方根は5、16の平方根は4。4.12かける9で、約37.1キロメートルです。",
+      "say": "条件は、標準大気で、送信アンテナの高さが25メートル、受信側が16メートルです。各アンテナからの見通し距離は、高さの平方根に4.12を掛けたキロメートルです。25の平方根が5、16は4なので、合わせた9に4.12を掛けます。3番の約37.1キロメートルです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "summary-11",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "標準大気の電波見通し距離には、送受信両方のアンテナ高を使います。",
+      "say": "送信側と受信側それぞれから見通せる距離を足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "verdict": "incorrect",
       "judgement_span": "27.8〔km〕",
       "error_span": "27.8〔km〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "32.2〔km〕",
       "error_span": "32.2〔km〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "40.4〔km〕",
       "error_span": "40.4〔km〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "49.5〔km〕",
       "error_span": "49.5〔km〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -247,6 +247,35 @@
     {
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10"
+      ],
+      "kind": "calc",
+      "title": "送受信の見通し距離を足す",
+      "rows": [
+        [
+          "送信側",
+          "√25＝5"
+        ],
+        [
+          "受信側",
+          "√16＝4"
+        ],
+        [
+          "合計の見通し距離",
+          "4.12 × (5 ＋ 4) ≒ 37.1 km"
+        ]
+      ],
+      "caption": "高さはメートル、見通し距離はキロメートルで使う",
+      "pinned_numbers": [
+        "標準大気、送信高25 m・受信高16 m",
+        "係数4.12"
+      ],
+      "progressive": true
     }
   ]
 }

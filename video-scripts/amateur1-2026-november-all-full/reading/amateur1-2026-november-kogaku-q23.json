@@ -147,7 +147,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は4番。エーは、80マイクロ秒。ビーは、12.5キロヘルツ。シーは、小さい。",
+      "say": "正解は4番。繰り返しは80マイクロ秒ごと、周波数は12.5キロヘルツで、平均は0.6ボルトより小さいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "横1目盛は20マイクロ秒で、周期は4目盛なので80マイクロ秒。逆数をとると12.5キロヘルツです。高さは3目盛で1.5ボルト、パルス幅は1.5目盛なので、平均電圧は1.5かける1.5割る4の0.5625ボルト。0.6ボルトより小さい値です。",
+      "say": "条件は、横1目盛が20マイクロ秒、周期が4目盛、パルスは1.5目盛分続くことです。縦3目盛で高さ1.5ボルト、残りは0ボルトです。周期は20掛ける4で80マイクロ秒です。逆数は12.5キロヘルツです。平均は1.5ボルトに、時間の割合1.5割る4を掛けて0.5625ボルトです。0.6より小さいので4番の組合せです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "周期は横軸、平均電圧は高さと時間の割合から求めます。",
+      "say": "周期は同じ波形に戻るまでの幅です。平均電圧は、パルスが出る時間の割合を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：50〔μs〕／B：10.0〔kHz〕／C：小さい",
       "error_span": "A：50〔μs〕／B：10.0〔kHz〕／C：小さい",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：50〔μs〕／B：12.5〔kHz〕／C：大きい",
       "error_span": "A：50〔μs〕／B：12.5〔kHz〕／C：大きい",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：80〔μs〕／B：10.0〔kHz〕／C：大きい",
       "error_span": "A：80〔μs〕／B：10.0〔kHz〕／C：大きい",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -298,5 +298,41 @@
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11"
+      ],
+      "kind": "calc",
+      "title": "パルスの周期・周波数・平均値",
+      "rows": [
+        [
+          "周期",
+          "20 μs × 4＝80 μs"
+        ],
+        [
+          "周波数",
+          "1 ÷ 80 μs＝12.5 kHz"
+        ],
+        [
+          "パルスが出る割合",
+          "1.5目盛 ÷ 4目盛"
+        ],
+        [
+          "平均電圧",
+          "1.5 × 1.5 ÷ 4＝0.5625 V"
+        ]
+      ],
+      "caption": "平均は0.6 Vより小さい",
+      "pinned_numbers": [
+        "横20 μs/目盛、周期4目盛",
+        "パルスの高さ1.5 V・幅1.5目盛、基準0 V"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q23.png"
   ]
 }

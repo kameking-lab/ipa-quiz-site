@@ -164,7 +164,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は2番。ブイエーは、40ボルト。ブイイーは、45ボルト。エフは、200ヘルツ。",
+      "say": "正解は2番。正の半周期の平均は約40ボルト、実効値は約45ボルト、周波数は200ヘルツです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "正の半周期の平均は最大値の2倍をパイで割り、約40ボルトです。実効値は最大値をルート2で割り、約45ボルトです。波形は15ミリ秒に3周期あるので1周期5ミリ秒。1秒を0.005秒で割り、周波数は200ヘルツです。",
+      "say": "条件は最大値63ボルトで、15ミリ秒に3周期あります。正の半周期の平均値は63を2倍してパイで割り、約40ボルトです。実効値は、同じ熱を出す直流に相当する値です。63をルート2で割り、約45ボルトです。1周期は5ミリ秒なので、1秒に200回繰り返します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "正弦波では平均値と実効値を分け、周期から周波数を求めます。",
+      "say": "同じ波形でも、平均値、実効値、繰り返しの速さは別々に求めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "Vₐ：40〔V〕／Vₑ：45〔V〕／f：150〔Hz〕",
       "error_span": "Vₐ：40〔V〕／Vₑ：45〔V〕／f：150〔Hz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "Vₐ：40〔V〕／Vₑ：48〔V〕／f：200〔Hz〕",
       "error_span": "Vₐ：40〔V〕／Vₑ：48〔V〕／f：200〔Hz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "Vₐ：45〔V〕／Vₑ：48〔V〕／f：150〔Hz〕",
       "error_span": "Vₐ：45〔V〕／Vₑ：48〔V〕／f：150〔Hz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "Vₐ：45〔V〕／Vₑ：50〔V〕／f：200〔Hz〕",
       "error_span": "Vₐ：45〔V〕／Vₑ：50〔V〕／f：200〔Hz〕",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -305,5 +305,41 @@
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12"
+      ],
+      "kind": "calc",
+      "title": "正弦波の平均値・実効値・周波数",
+      "rows": [
+        [
+          "正の半周期の平均",
+          "2 × 63 ÷ π ≒ 40 V"
+        ],
+        [
+          "実効値",
+          "63 ÷ √2 ≒ 45 V"
+        ],
+        [
+          "1周期",
+          "15 ms ÷ 3 ＝ 5 ms"
+        ],
+        [
+          "周波数",
+          "1 ÷ 0.005 s ＝ 200 Hz"
+        ]
+      ],
+      "caption": "1周期は同じ形に戻るまでの時間",
+      "pinned_numbers": [
+        "最大値63 V",
+        "15 msに3周期"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q6.png"
   ]
 }

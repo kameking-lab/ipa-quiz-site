@@ -179,7 +179,7 @@
       "id": "reveal-11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解は5番。エーは、パイ分の2ラムダ。ビーは、絶対利得。シーは、4.0。",
+      "say": "正解は5番。実効長はパイ分の2ラムダ、利得は絶対利得、定在波比は約4です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "explanation",
-      "say": "等しい太さの二線式折返しアンテナの実効長は、パイ分の2ラムダです。約2.15デシベルは等方性アンテナを基準にした絶対利得を表します。給電点の抵抗は約300オームなので、75オームの給電線との定在波比は約4です。",
+      "say": "条件は、太さが同じ2本の素子を使う折返し半波長アンテナで、給電線が75オームです。5番は、パイ分の2ラムダ、絶対利得、4の組合せです。実効長は受信の働きを長さで表した値です。等方性アンテナを基準とした利得が約2.15デシベルです。このアンテナの給電点は約300オームです。300を75で割ると、定在波比は約4です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番について。相対利得は半波長ダイポールを基準にします。このアンテナは約0デシベルであり、等方性アンテナ基準の絶対利得と区別します。",
+      "say": "2番は、定在波比が4でも、利得を相対利得としています。相対利得の基準は半波長ダイポールなので、この設問の約2.15デシベルの基準とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "explanation",
-      "say": "実効長、利得の基準、給電点の整合を別々に押さえます。",
+      "say": "利得は何を基準にしたかを確認し、定在波比はアンテナと給電線の抵抗の比から出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：λ/π／B：相対利得／C：2.0",
       "error_span": "A：λ/π／B：相対利得／C：2.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：2λ/π／B：相対利得／C：3.0",
       "error_span": "A：2λ/π／B：相対利得／C：3.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "A：2λ/π／B：絶対利得／C：3.0",
       "error_span": "A：2λ/π／B：絶対利得／C：3.0",
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -360,5 +360,38 @@
       "claim": "原文・正答・図の接続・選択肢の符号",
       "source": "https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku.pdf および https://www.kakomon-ai.jp/exam-library/nichimu/amateur1/2026-11/ama-1-kogaku-kaito.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-12",
+        "reason-13"
+      ],
+      "kind": "calc",
+      "title": "折返し半波長アンテナの量を読む",
+      "rows": [
+        [
+          "実効長",
+          "2λ/π"
+        ],
+        [
+          "利得",
+          "等方性アンテナを基準に約2.15 dB"
+        ],
+        [
+          "定在波比",
+          "約300 Ω ÷ 75 Ω＝4"
+        ]
+      ],
+      "caption": "相対利得では半波長ダイポールを基準にする",
+      "pinned_numbers": [
+        "同じ太さの2線・波長λ",
+        "給電線75 Ω"
+      ],
+      "progressive": true
+    }
+  ],
+  "imageUrls": [
+    "/questions/amateur1/2026-november-kogaku-q19.png"
   ]
 }
