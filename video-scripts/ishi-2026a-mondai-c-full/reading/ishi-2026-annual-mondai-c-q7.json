@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。エムアールワクチンは接種対象者に接種を受ける努力義務がある、という選択肢です。",
+      "say": "正解はディー。麻疹と風疹の混合ワクチンには、対象者が接種を受けるよう努める規定があります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "麻疹風疹混合ワクチンは予防接種法のエー類疾病の定期接種に含まれます。接種対象者には、接種を受けるよう努める規定が適用されます。",
+      "say": "ディーはエムアールワクチンの努力義務です。これは麻疹と風疹を予防する混合ワクチンです。指定された疾病の定期接種で、対象者には受けるよう努める規定があります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、定期接種の実施主体は市町村長です。",
+      "say": "エーは都道府県が実施するとしています。定期接種の実施主体は市町村長です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、ヒトパピローマウイルス感染症も、定期接種の対象です。",
+      "say": "ビーは子宮頸癌を予防するワクチンが対象外という記述です。原因となるヒトパピローマウイルスの予防接種も対象です。シーのように費用がすべて全額公費というわけではなく、接種の区分によって扱いが異なります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、予防接種後の副反応疑いの報告義務は、該当する症状を診断した医師などに課されます。",
+      "say": "イーは接種を受けた人が副反応を報告する義務を負うとしています。この規定は、該当する症状を診断した医師などが報告するものです。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エー類疾病の定期接種では、接種を受ける努力義務が定められています。",
+      "say": "定期接種を考えるときは、実施する主体、対象者の努力義務、報告する人を分けます。",
       "transform_codes": [
         "format"
       ]
@@ -184,24 +184,24 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "実施主体は都道府県である。",
-      "error_span": "実施主体は都道府県である。",
+      "judgement_span": "都道府県",
+      "error_span": "都道府県",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "子宮頸癌ワクチンは対象外である。",
-      "error_span": "子宮頸癌ワクチンは対象外である。",
+      "judgement_span": "対象外",
+      "error_span": "対象外",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "全ての定期接種の費用は全額公費で負担される。",
-      "error_span": "全ての定期接種の費用は全額公費で負担される。",
+      "judgement_span": "全額公費",
+      "error_span": "全額公費",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -216,8 +216,8 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "接種対象者は副反応を疑う症状が発生した時に報告する義務がある。",
-      "error_span": "接種対象者は副反応を疑う症状が発生した時に報告する義務がある。",
+      "judgement_span": "接種対象者は副反応を疑う症状が発生した時に報告する義務",
+      "error_span": "接種対象者は副反応を疑う症状が発生した時に報告する義務",
       "reason_mode": "detailed",
       "covered_by": "s13"
     }
@@ -233,6 +233,32 @@
     {
       "claim": "エー類疾病の定期接種、実施主体、努力義務、副反応疑いの報告",
       "source": "https://laws.e-gov.go.jp/law/323AC0000000068"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "table",
+      "title": "予防接種法の定期接種",
+      "rows": [
+        [
+          "実施",
+          "市町村長"
+        ],
+        [
+          "MRワクチン",
+          "麻疹・風疹。対象者に努力義務"
+        ],
+        [
+          "副反応疑い",
+          "該当する症状を診断した医師などが報告"
+        ]
+      ]
     }
   ]
 }

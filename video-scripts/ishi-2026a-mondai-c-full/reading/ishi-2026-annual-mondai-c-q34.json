@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。グルカゴン類似ペプチド、ジーエルピー、1です。",
+      "say": "正解の1つはディー。食後に働くジーエルピーワンです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。糖依存性インスリン放出ペプチド、ジーアイピーです。",
+      "say": "もう1つはイー。糖依存性インスリン放出ペプチド、ジーアイピーです。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ジーエルピー、1とジーアイピーはインクレチンであり、食後のインスリン分泌を促進する。",
+      "say": "ディーのジーエルピーワンとイーのジーアイピーは、食後に腸から出るホルモンです。インスリンは血の中の糖を減らすホルモンです。この2つがその分泌を助けます。エーのグルカゴンは、血糖を上げる方向に働きます。",
       "transform_codes": [
         "format",
         "label"
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ジーエルピー、1とジーアイピーはインクレチンであり、食後のインスリン分泌を促進する。",
+      "say": "食後は腸から出るホルモンが、すい臓へ血糖を下げる指示を送ります。",
       "transform_codes": [
         "format",
         "label"
@@ -167,7 +167,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "グルカゴン",
-      "error_span": "グルカゴン",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -175,7 +175,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "アドレナリン",
-      "error_span": "アドレナリン",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -183,7 +183,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "ソマトスタチン",
-      "error_span": "ソマトスタチン",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -229,6 +229,29 @@
       "literal": "GIP",
       "meaning": "文字、略号または型番",
       "reading": "ジーアイピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "steps",
+      "title": "食後に血糖を調節する",
+      "rows": [
+        [
+          "食後",
+          "腸からGLP-1とGIPが出る"
+        ],
+        [
+          "すい臓",
+          "インスリンが出やすくなる"
+        ],
+        [
+          "結果",
+          "血糖が下がる方向に働く"
+        ]
+      ]
     }
   ]
 }

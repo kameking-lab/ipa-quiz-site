@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。浸透圧性下剤投与です。",
+      "say": "正解の1つはディー。便をやわらかくする浸透圧性下剤です。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。食物繊維摂取の推奨です。",
+      "say": "もう1つはイー。食物繊維を摂るよう勧めます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "硬便と排便時の強いいきみを踏まえ、浸透圧性下剤と食物繊維の摂取を選ぶ。",
+      "say": "ディーの浸透圧性下剤は、腸の中に水を保ち、便をやわらかくする薬です。イーの食物繊維は、便の量や水分を保つ助けになります。画像などに別の原因がなく、硬い便が続く場合に、この2つを選びます。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硬便と排便時の強いいきみを踏まえ、浸透圧性下剤と食物繊維の摂取を選ぶ。",
+      "say": "便が硬く排便が少ないときには、便の水分と排便時の負担を考えます。",
       "transform_codes": []
     }
   ],
@@ -161,7 +161,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "安静指示",
-      "error_span": "安静指示",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -169,7 +169,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "抗菌薬投与",
-      "error_span": "抗菌薬投与",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -177,7 +177,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "定期的な浣腸",
-      "error_span": "定期的な浣腸",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -196,6 +196,25 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "table",
+      "title": "硬い便が続く場合の対応",
+      "rows": [
+        [
+          "浸透圧性下剤",
+          "腸に水分を保ち、便をやわらかくする"
+        ],
+        [
+          "食物繊維",
+          "便の量や水分を保つ助けになる"
+        ]
+      ]
     }
   ]
 }

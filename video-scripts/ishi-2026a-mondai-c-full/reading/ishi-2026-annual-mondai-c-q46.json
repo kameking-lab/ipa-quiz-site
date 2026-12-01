@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。7日間連続して貯血します、という選択肢です。",
+      "say": "誤っているのはエー。自己血を7日間連続で採るという説明です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "自己血貯血は採血後の回復や保存期間を踏まえて日程を組み、7日間連続で採血する方法は適切でない。",
+      "say": "エーは7日間連続で採血するとしています。自己血輸血は、手術で出血したときなどに備え、事前に本人の血を取っておく方法です。連続で取ると失った血の回復が追いつきにくく、手術の日と保存できる期間を考えて間隔を取ります。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "自己血貯血は採血後の回復や保存期間を踏まえて日程を組み、7日間連続で採血する方法は適切でない。",
+      "say": "手術で自分の血を使う準備では、採血後に回復する時間と、血液の保存期間の両方を考えます。",
       "transform_codes": []
     }
   ],
@@ -152,8 +152,8 @@
     {
       "choice_label": "a",
       "verdict": "correct",
-      "judgement_span": "「7 日間連続して貯血します」",
-      "error_span": null,
+      "judgement_span": "7 日間連続",
+      "error_span": "7 日間連続",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -200,6 +200,25 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "自己血輸血の準備",
+      "rows": [
+        [
+          "採る間隔",
+          "採血後の回復に配慮"
+        ],
+        [
+          "採る時期",
+          "手術日と血液の保存期間を考える"
+        ]
+      ]
     }
   ]
 }

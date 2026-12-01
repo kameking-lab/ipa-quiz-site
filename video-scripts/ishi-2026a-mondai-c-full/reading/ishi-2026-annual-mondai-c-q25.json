@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。病状が進行すると出現するかもしれない症状を説明する、という選択肢です。",
+      "say": "正解はイー。病状が進んだ場合に出るかもしれない症状を説明します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "本人が今後の療養を考えられるよう、病状が進行したときに想定される症状を共有する。",
+      "say": "イーは、今後出るかもしれない症状を伝えるという記述です。アドバンス・ケア・プランニングは、将来受けたい医療や支援を本人と考える取組です。終末期を待たず、状況が変われば希望を聞き直します。本人が意思を伝えにくいときも、分かる方法で伝えたり、家族などから希望を知ったりします。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本人が今後の療養を考えられるよう、病状が進行したときに想定される症状を共有する。",
+      "say": "今後の治療や暮らしの希望は、病状の見通しを共有し、本人と繰り返し話し合います。",
       "transform_codes": []
     }
   ],
@@ -153,32 +153,32 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "医療チームの方針を優先する。",
-      "error_span": "医療チームの方針を優先する。",
+      "judgement_span": "医療チームの方針を優先",
+      "error_span": "医療チームの方針を優先",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "終末期に入ってから実施する。",
-      "error_span": "終末期に入ってから実施する。",
+      "judgement_span": "終末期に入ってから",
+      "error_span": "終末期に入ってから",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "安易に希望を変更しないように説明する。",
-      "error_span": "安易に希望を変更しないように説明する。",
+      "judgement_span": "希望を変更しない",
+      "error_span": "希望を変更しない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "患者の意思決定能力が不十分な場合は実施しない。",
-      "error_span": "患者の意思決定能力が不十分な場合は実施しない。",
+      "judgement_span": "実施しない",
+      "error_span": "実施しない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -206,6 +206,29 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "これからの医療やケアを話し合う",
+      "rows": [
+        [
+          "共有",
+          "今後起こり得る症状を説明"
+        ],
+        [
+          "確認",
+          "本人が大事にしたいことを聞く"
+        ],
+        [
+          "見直し",
+          "状況や希望が変われば話し合う"
+        ]
+      ]
     }
   ]
 }

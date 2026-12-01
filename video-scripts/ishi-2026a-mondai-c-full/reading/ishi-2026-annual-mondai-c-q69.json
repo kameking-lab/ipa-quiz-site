@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。生理的な範囲内ですです。",
+      "say": "正解はビー。この赤ちゃんの体重減少は、生まれた直後の生理的な範囲です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "生後24時間の体重、排尿、バイタルサインを症例の経過に照らすと、生理的な範囲です。",
+      "say": "ビーは生理的な範囲だという説明です。最初の体重は2400グラムで、生後24時間には2300グラムです。差の100グラムを元の体重で割ると、およそ4.2パーセントです。尿が8回出ていて元気もあるので、生まれた直後に起きる範囲の体重減少と考えます。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "生後24時間の体重、排尿、バイタルサインを症例の経過に照らすと、生理的な範囲です。",
+      "say": "赤ちゃんが生まれてから体重が減ることがあるので、減り方と排尿、元気さを一緒に見ます。",
       "transform_codes": [
         "format"
       ]
@@ -170,7 +170,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "「人工乳を開始します」",
-      "error_span": "「人工乳を開始します」",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -186,7 +186,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "「母乳が不足しています」",
-      "error_span": "「母乳が不足しています」",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -194,7 +194,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "「中心静脈栄養を開始します」",
-      "error_span": "「中心静脈栄養を開始します」",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -202,7 +202,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "「点滴の水分量が不足しています」",
-      "error_span": "「点滴の水分量が不足しています」",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -517,6 +517,33 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "出生後24時間の体重の変化",
+      "rows": [
+        [
+          "減った量",
+          "2,400 − 2,300 ＝ 100 g"
+        ],
+        [
+          "元の体重に対する割合",
+          "100 ÷ 2,400 ≈ 4.2%"
+        ],
+        [
+          "一緒に見る所見",
+          "排尿があり活気良好"
+        ]
+      ],
+      "pinned_numbers": [
+        "初めの体重 2,400 g",
+        "24時間後 2,300 g"
+      ]
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。妊娠しても現在の治療を継続しましょうです。",
+      "say": "正解はシー。妊娠しても、現在の高血圧の治療を継続するという説明です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "妊娠を希望しているだけで降圧治療を中断する必要はない。",
+      "say": "シーは現在の治療を続けるという説明です。カルシウム拮抗薬は血管を広げて血圧を下げます。この人は内服で血圧が安定しています。妊娠希望だけで中止や変更を決める根拠はなく、イーのエース阻害薬は妊娠中の変更先には選びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この症例では現行の治療を継続する。",
+      "say": "妊娠を希望する高血圧の人では、血圧を保ちながら、妊娠中に使える薬を確認します。",
       "transform_codes": []
     }
   ],
@@ -154,16 +154,16 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「今から降圧薬は中止しましょう」",
-      "error_span": "「今から降圧薬は中止しましょう」",
+      "judgement_span": "降圧薬は中止",
+      "error_span": "降圧薬は中止",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "「今から降圧薬をメチルドパに変更しましょう」",
-      "error_span": "「今から降圧薬をメチルドパに変更しましょう」",
+      "judgement_span": "メチルドパに変更",
+      "error_span": "メチルドパに変更",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -178,16 +178,16 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「妊娠したら降圧薬を中止しましょう」",
-      "error_span": "「妊娠したら降圧薬を中止しましょう」",
+      "judgement_span": "降圧薬を中止",
+      "error_span": "降圧薬を中止",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "「妊娠したらアンジオテンシン変換酵素〈ACE〉阻害薬に変更しましょう」",
-      "error_span": "「妊娠したらアンジオテンシン変換酵素〈ACE〉阻害薬に変更しましょう」",
+      "judgement_span": "阻害薬に変更",
+      "error_span": "阻害薬に変更",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -232,6 +232,29 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "妊娠前の高血圧の相談",
+      "rows": [
+        [
+          "現在",
+          "カルシウム拮抗薬で血圧が安定"
+        ],
+        [
+          "説明",
+          "この症例では現在の治療を継続"
+        ],
+        [
+          "変更の検討",
+          "妊娠中に使える薬か確認する"
+        ]
+      ]
     }
   ]
 }

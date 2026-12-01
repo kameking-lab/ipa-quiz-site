@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。下線4、心臓ペースメーカ植え込み術を受けている、という選択肢です。",
+      "say": "正解の1つはディー。4番の心臓ペースメーカーです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。下線5、絶えず右半身を動かしており、じっとしていられない、という選択肢です。",
+      "say": "もう1つはイー。5番の撮影中に体が動くことです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ペースメーカによる金属アーチファクトと、撮影中の体動によるアーチファクトを区別する。",
+      "say": "ディーのペースメーカーには金属があり、その周辺の画像に筋のような乱れが出ることがあります。イーは撮影中に体が動くことです。位置が途中で変わると像がぶれて見えます。アーチファクトは、病変の形ではなく、撮り方などで生じる像の乱れです。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ペースメーカによる金属アーチファクトと、撮影中の体動によるアーチファクトを区別する。",
+      "say": "シーティー画像の乱れは、体の中の金属と、撮っている間の動きにも注意します。",
       "transform_codes": []
     }
   ],
@@ -162,7 +162,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "①",
-      "error_span": "①",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -170,7 +170,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "②",
-      "error_span": "②",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -178,7 +178,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "③",
-      "error_span": "③",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -234,6 +234,25 @@
       "literal": "CT",
       "meaning": "文字、略号または型番",
       "reading": "シーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "CT画像が乱れる理由",
+      "rows": [
+        [
+          "ペースメーカー",
+          "金属の近くに筋のような像"
+        ],
+        [
+          "体動",
+          "撮影の途中で位置が変わり、像がぶれる"
+        ]
+      ]
     }
   ]
 }

@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。脊髄、右半側です。",
+      "say": "正解はイー。病変は脊髄の右半分にあります。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "右下肢の運動、深部感覚障害と左下肢の温痛覚障害の組合せから、右半側の脊髄病変を考える。",
+      "say": "イーは脊髄の右半分です。右脚は動かしにくく、関節の位置などを感じる深部感覚も悪くなっています。一方、痛みや温度を感じにくいのは左脚です。脊髄では痛みや温度の信号が早く反対側へ渡るため、この組み合わせで右半分の病変を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "右下肢の運動、深部感覚障害と左下肢の温痛覚障害の組合せから、右半側の脊髄病変を考える。",
+      "say": "脊髄では、感覚や運動の信号が左右を交差する場所が異なります。",
       "transform_codes": [
         "format"
       ]
@@ -168,7 +168,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "小脳虫部",
-      "error_span": "小脳虫部",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -176,7 +176,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "延髄（左外側）",
-      "error_span": "延髄（左外側）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -184,7 +184,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "延髄（右外側）",
-      "error_span": "延髄（右外側）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -192,7 +192,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "脊髄（左半側）",
-      "error_span": "脊髄（左半側）",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -475,6 +475,25 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "脊髄右半側の病変でみられる障害",
+      "rows": [
+        [
+          "右脚",
+          "運動と深部感覚"
+        ],
+        [
+          "左脚",
+          "痛みと温度の感覚"
+        ]
+      ]
     }
   ]
 }

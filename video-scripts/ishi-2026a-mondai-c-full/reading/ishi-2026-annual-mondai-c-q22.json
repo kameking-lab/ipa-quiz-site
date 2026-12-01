@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。グルココルチコイドの長期使用による骨粗鬆症です。",
+      "say": "正解はディー。薬の長期使用が原因で骨粗鬆症になった場合は医原病です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "薬物治療が原因で生じた骨粗鬆症は、治療に伴う医原病に該当する。",
+      "say": "ディーのグルココルチコイドは炎症などを抑える薬です。長く使うと骨がもろくなり、骨粗鬆症を起こす場合があります。治療に使った薬が原因なので医原病です。手当てを受けた後に悪化したという順番だけで、手当てが原因とは判断しません。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "薬物治療が原因で生じた骨粗鬆症は、治療に伴う医原病に該当する。",
+      "say": "医原病は、治療と同じ時期に起きたというだけでなく、医療行為が原因になった病気です。",
       "transform_codes": []
     }
   ],
@@ -149,7 +149,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "癌の化学療法中に発生した遠隔転移",
-      "error_span": "癌の化学療法中に発生した遠隔転移",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -157,7 +157,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "妊娠中の風疹感染による子どもの難聴",
-      "error_span": "妊娠中の風疹感染による子どもの難聴",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -165,7 +165,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "通信販売で購入した健康食品による肝障害",
-      "error_span": "通信販売で購入した健康食品による肝障害",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -181,7 +181,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "市民によるAED〈自動体外式除細動器〉の使用後の死亡",
-      "error_span": "市民によるAED〈自動体外式除細動器〉の使用後の死亡",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -201,6 +201,25 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "医原病を判断する",
+      "rows": [
+        [
+          "該当",
+          "治療の薬が原因で骨粗鬆症が起こる"
+        ],
+        [
+          "時期だけでは判断できない",
+          "医療の後に病気が進んだ"
+        ]
+      ]
     }
   ]
 }

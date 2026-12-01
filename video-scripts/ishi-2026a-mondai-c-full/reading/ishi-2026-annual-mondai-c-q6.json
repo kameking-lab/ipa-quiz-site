@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。健康上の問題で日常生活が制限されることなく生活できる期間、という選択肢です。",
+      "say": "正解はイー。健康上の問題で日常生活が制限されずに暮らせる期間です。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "健康寿命の定義では、健康上の問題による日常生活の制限の有無に着目する。",
+      "say": "イーは日常生活が制限されない期間です。健康日本21は、国の健康づくりの取組です。仕事をしていなかったり、薬をもらうため定期的に通院したりしても、健康上の問題で日々の生活が制限されていなければ、この考え方に当てはまります。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康寿命の定義では、健康上の問題による日常生活の制限の有無に着目する。",
+      "say": "健康寿命では、治療を受けているかより、健康上の理由で生活が制限されているかを見ます。",
       "transform_codes": []
     }
   ],
@@ -148,7 +148,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "自立歩行ができる期間",
-      "error_span": "自立歩行ができる期間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "働くことができる期間",
-      "error_span": "働くことができる期間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "医療を受けていない期間",
-      "error_span": "医療を受けていない期間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "定期的な通院をせずに生活できる期間",
-      "error_span": "定期的な通院をせずに生活できる期間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -195,6 +195,25 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "健康寿命を判断する",
+      "rows": [
+        [
+          "見ること",
+          "健康上の問題で日常生活が制限されるか"
+        ],
+        [
+          "それだけで決まらない",
+          "就労や通院の有無"
+        ]
+      ]
     }
   ]
 }

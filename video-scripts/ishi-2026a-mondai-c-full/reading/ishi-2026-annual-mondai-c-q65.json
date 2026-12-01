@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。平熱時に消退する、という選択肢です。",
+      "say": "正解の1つはシー。体温が平熱に戻ると発疹が消えます。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。色調はサーモンピンクである、という選択肢です。",
+      "say": "もう1つはイー。発疹はサーモンピンクです。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "典型的な皮疹はサーモンピンクで、発熱に伴って出現し、平熱時には消退する。",
+      "say": "イーのサーモンピンクは、薄い赤みのある色です。成人スチル病では、熱が上がるのに合わせて発疹が現れます。シーのように平熱に戻ると消えることが特徴です。水ぶくれができたり、皮膚がこすれてはがれたりする変化とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "典型的な皮疹はサーモンピンクで、発熱に伴って出現し、平熱時には消退する。",
+      "say": "成人スチル病の皮疹は、色と、熱があるときに出て平熱で消える経過が手がかりです。",
       "transform_codes": []
     }
   ],
@@ -179,7 +179,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "魚鱗癬を呈する。",
-      "error_span": "魚鱗癬を呈する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -187,7 +187,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "水疱を形成する。",
-      "error_span": "水疱を形成する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -203,7 +203,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "Nikolsky 現象が陽性となる。",
-      "error_span": "Nikolsky 現象が陽性となる。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -601,6 +601,25 @@
       "literal": "Nikolsky",
       "meaning": "文字、略号または型番",
       "reading": "エヌアイケーオーエルエスケーワイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12"
+      ],
+      "kind": "timeline",
+      "title": "成人スチル病の皮疹の変化",
+      "rows": [
+        [
+          "発熱時",
+          "サーモンピンクの皮疹が現れる"
+        ],
+        [
+          "平熱時",
+          "皮疹が消える"
+        ]
+      ]
     }
   ]
 }

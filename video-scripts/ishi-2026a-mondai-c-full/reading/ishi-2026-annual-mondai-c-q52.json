@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。この患者のデータは割り付けられた群のまま取り扱うです。",
+      "say": "正解はイー。薬を休んでも、データは最初に割り付けた群のまま扱います。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "割付後に有害事象が生じても、解析では当初割り付けられた群に含める。",
+      "say": "イーは最初に決まった群のままデータを扱うという答えです。この研究では公平に比べるため、くじのように参加者を群へ分けました。途中で薬を止めた人だけを外すと、その群で起きた副作用や治療後の経過が反映されにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "割付後に有害事象が生じても、解析では当初割り付けられた群に含める。",
+      "say": "ランダムに分けた研究で比較するには、途中の結果で人を別の群へ動かさずに解析します。",
       "transform_codes": []
     }
   ],
@@ -155,7 +155,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "臨床試験を中止する。",
-      "error_span": "臨床試験を中止する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -163,7 +163,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "新たな対象者を補完する。",
-      "error_span": "新たな対象者を補完する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -171,7 +171,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "この患者から得られたデータは処分する。",
-      "error_span": "この患者から得られたデータは処分する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -179,7 +179,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "試験終了後も使用された薬は患者に非開示とする。",
-      "error_span": "試験終了後も使用された薬は患者に非開示とする。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -222,6 +222,29 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "割付後に薬を休んだ人のデータ",
+      "rows": [
+        [
+          "最初",
+          "参加者をランダムに群へ割り付け"
+        ],
+        [
+          "途中",
+          "症状に対応し、薬を休む"
+        ],
+        [
+          "解析",
+          "最初の群のまま扱う"
+        ]
+      ]
     }
   ]
 }

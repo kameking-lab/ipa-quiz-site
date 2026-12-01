@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。ナトリウム130、カリウム4、塩化物109、エル乳酸28、輸液量7400ミリリットルです。",
+      "say": "正解はシー。ナトリウム130、カリウム4、塩化物109、乳酸イオン28ミリ当量毎リットルで、24時間に7400ミリリットルです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "成人の9の法則では、左右の下肢が各18パーセント、会陰部が1パーセントで、合わせて37パーセントです。体重50キログラムなので、4かける50かける37で、24時間量は7400ミリリットルになります。",
+      "say": "シーは乳酸を含む輸液で、24時間量は7400ミリリットルです。体重は50キログラムです。大人では両脚が18パーセントずつ、会陰部が1パーセントなので、熱傷面積は37パーセントです。公式の4に体重50をかけ、さらに面積の37をかけて、7400になります。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "初期輸液として用いる乳酸リンゲル液の組成と、計算した24時間量の両方に合うのはシーです。",
+      "say": "熱傷の初期輸液では、面積と体重から求める液量と、液の成分を別々に確かめます。",
       "transform_codes": [
         "format"
       ]
@@ -191,16 +191,16 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "Na⁺ 220、K⁺ 0、Cl⁻ 220、L-lactate⁻ 0、24時間の輸液量 7,400 mL",
-      "error_span": "Na⁺ 220、K⁺ 0、Cl⁻ 220、L-lactate⁻ 0、24時間の輸液量 7,400 mL",
+      "judgement_span": "Na⁺ 220",
+      "error_span": "Na⁺ 220",
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "Na⁺ 220、K⁺ 0、Cl⁻ 220、L-lactate⁻ 0、24時間の輸液量 10,000 mL",
-      "error_span": "Na⁺ 220、K⁺ 0、Cl⁻ 220、L-lactate⁻ 0、24時間の輸液量 10,000 mL",
+      "judgement_span": "10,000 mL",
+      "error_span": "10,000 mL",
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -215,16 +215,16 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "Na⁺ 130、K⁺ 4、Cl⁻ 109、L-lactate⁻ 28、24時間の輸液量 10,000 mL",
-      "error_span": "Na⁺ 130、K⁺ 4、Cl⁻ 109、L-lactate⁻ 28、24時間の輸液量 10,000 mL",
+      "judgement_span": "10,000 mL",
+      "error_span": "10,000 mL",
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "Na⁺ 40、K⁺ 35、Cl⁻ 40、L-lactate⁻ 0、24時間の輸液量 10,000 mL",
-      "error_span": "Na⁺ 40、K⁺ 35、Cl⁻ 40、L-lactate⁻ 0、24時間の輸液量 10,000 mL",
+      "judgement_span": "10,000 mL",
+      "error_span": "10,000 mL",
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -568,5 +568,36 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-c-appendix-6-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13"
+      ],
+      "kind": "calc",
+      "title": "Baxterの公式で24時間量を求める",
+      "rows": [
+        [
+          "面積",
+          "両下肢18%ずつ ＋ 会陰部1% ＝ 37%"
+        ],
+        [
+          "計算",
+          "4 × 50 × 37 ＝ 7,400 mL"
+        ],
+        [
+          "輸液",
+          "設問の乳酸を含む電解質液"
+        ]
+      ],
+      "pinned_numbers": [
+        "体重 50 kg",
+        "熱傷面積 37%",
+        "最初の24時間"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-c-appendix-6-1.png"
   ]
 }

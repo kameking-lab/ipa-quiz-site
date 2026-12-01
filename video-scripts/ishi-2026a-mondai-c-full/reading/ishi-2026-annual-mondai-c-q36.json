@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。直ちに届け出る必要があります、という選択肢です。",
+      "say": "正解はビー。麻疹と診断した場合は、直ちに保健所に届け出ます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "発熱、咳嗽、鼻汁、眼症状に続く皮疹から麻疹を考え、公式正答は直ちに届け出る対応です。",
+      "say": "ビーは直ちに届け出る、という答えです。発熱、せき、鼻水、目の症状の後に発疹が出る経過から麻疹を考えます。麻疹は、診断した医師が保健所を通じて直ちに届け出る病気です。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "発熱、咳嗽、鼻汁、眼症状に続く皮疹から麻疹を考え、公式正答は直ちに届け出る対応です。",
+      "say": "感染症の届出は、症状がよくなるのを待つかどうかではなく、病気ごとの法令で判断します。",
       "transform_codes": [
         "format"
       ]
@@ -156,8 +156,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「届け出る必要はありません」",
-      "error_span": "「届け出る必要はありません」",
+      "judgement_span": "必要はありません",
+      "error_span": "必要はありません",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -172,24 +172,24 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「3 日以内に届け出る必要があります」",
-      "error_span": "「3 日以内に届け出る必要があります」",
+      "judgement_span": "3 日以内",
+      "error_span": "3 日以内",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「7 日以内に届け出る必要があります」",
-      "error_span": "「7 日以内に届け出る必要があります」",
+      "judgement_span": "7 日以内",
+      "error_span": "7 日以内",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "「症状の改善後に届け出る必要があります」",
-      "error_span": "「症状の改善後に届け出る必要があります」",
+      "judgement_span": "症状の改善後",
+      "error_span": "症状の改善後",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -229,6 +229,25 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "麻疹と届出",
+      "rows": [
+        [
+          "疑う所見",
+          "発熱・せき・鼻水・目の症状に続く発疹"
+        ],
+        [
+          "診断後",
+          "医師が直ちに保健所へ届出"
+        ]
+      ]
     }
   ]
 }

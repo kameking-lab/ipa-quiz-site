@@ -119,7 +119,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。加入者の所得水準です。",
+      "say": "正解はディー。年齢と、加入者の所得水準で自己負担の限度額が決まります。",
       "transform_codes": [
         "label"
       ],
@@ -129,7 +129,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "高額療養費制度の自己負担限度額を決める条件として、年齢と加入者の所得水準を確認する。",
+      "say": "ディーの所得水準は、収入などに応じて分けた区分です。高額療養費制度では、同じ月にかかった保険診療の自己負担が上限を超えると、超えた分が支給されます。その上限の区分に、年齢と所得水準を使います。",
       "transform_codes": [
         "format"
       ],
@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高額療養費制度の自己負担限度額を決める条件として、年齢と加入者の所得水準を確認する。",
+      "say": "高額療養費の負担上限は、何の病気かではなく、年齢や所得の区分で決まります。",
       "transform_codes": []
     }
   ],
@@ -148,7 +148,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "疾患の種類",
-      "error_span": "疾患の種類",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -156,7 +156,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "治療の種類",
-      "error_span": "治療の種類",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "疾患の罹病期間",
-      "error_span": "疾患の罹病期間",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -180,9 +180,28 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "受診医療機関の規模",
-      "error_span": "受診医療機関の規模",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "高額療養費の月の負担上限",
+      "rows": [
+        [
+          "基準",
+          "患者の年齢と加入者の所得水準"
+        ],
+        [
+          "対象",
+          "保険診療で自己負担が上限を超えた分"
+        ]
+      ]
     }
   ]
 }

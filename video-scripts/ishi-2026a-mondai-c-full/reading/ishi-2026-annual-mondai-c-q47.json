@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。室内の気温が28度を超えないようにエアコンで調整しましょう、という選択肢です。",
+      "say": "正解はイー。冷房で部屋の気温が28度を超えないように調整します。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "この症例では冷房を使って室温の上昇を防ぐことが、同じ環境での熱中症の再発予防につながる。",
+      "say": "イーはエアコンを使うように勧めています。この人は気温35度の日に冷房を使わず、自宅で熱中症になりました。扇風機の風だけに頼らず、冷房で部屋そのものを冷やすことが再発を防ぐ対策です。",
       "transform_codes": [
         "format"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この症例では冷房を使って室温の上昇を防ぐことが、同じ環境での熱中症の再発予防につながる。",
+      "say": "室内でも暑さで体調を崩すので、部屋の温度を下げて同じ状況を避けます。",
       "transform_codes": []
     }
   ],
@@ -156,32 +156,32 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「お風呂のお湯は42 ℃以上にしましょう」",
-      "error_span": "「お風呂のお湯は42 ℃以上にしましょう」",
+      "judgement_span": "42 ℃以上",
+      "error_span": "42 ℃以上",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "「1 日5 リットルを目標に水分を摂りましょう」",
-      "error_span": "「1 日5 リットルを目標に水分を摂りましょう」",
+      "judgement_span": "1 日5 リットル",
+      "error_span": "1 日5 リットル",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「息が上がる程度の速さのジョギングを始めましょう」",
-      "error_span": "「息が上がる程度の速さのジョギングを始めましょう」",
+      "judgement_span": "ジョギング",
+      "error_span": "ジョギング",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「身体に扇風機の風が直接あたるようにして就寝しましょう」",
-      "error_span": "「身体に扇風機の風が直接あたるようにして就寝しましょう」",
+      "judgement_span": "扇風機の風が直接あたる",
+      "error_span": "扇風機の風が直接あたる",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -254,6 +254,25 @@
       "literal": "28  °C",
       "meaning": "数値と単位",
       "reading": "28度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "自宅で熱中症を繰り返さない",
+      "rows": [
+        [
+          "原因",
+          "高温の部屋で冷房を使用していなかった"
+        ],
+        [
+          "対策",
+          "エアコンで室温を28 ℃以下に調整"
+        ]
+      ]
     }
   ]
 }

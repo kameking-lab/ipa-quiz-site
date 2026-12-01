@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。複数の研究の結果を統合するための方法である、という選択肢です。",
+      "say": "正解はイー。メタ分析は、複数の研究結果を数字でまとめる方法です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "メタ分析は、複数の研究の結果を統計的に統合する方法です。",
+      "say": "イーは複数の研究を統合するという記述です。同じ問いを調べた研究の数値をまとめ、全体の効果を見積もります。観察研究を含むこともあり、規模が小さいというだけで外すわけではありません。ファンネルプロットは、研究結果が偏って公表されていないかを考える図です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "メタ分析は、複数の研究の結果を統計的に統合する方法です。",
+      "say": "研究をまとめる方法と、研究結果の偏りを調べる図は役割が違います。",
       "transform_codes": [
         "format"
       ]
@@ -154,32 +154,32 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "観察研究は対象とならない。",
-      "error_span": "観察研究は対象とならない。",
+      "judgement_span": "対象とならない",
+      "error_span": "対象とならない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "小規模な研究の結果は反映されない。",
-      "error_span": "小規模な研究の結果は反映されない。",
+      "judgement_span": "反映されない",
+      "error_span": "反映されない",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "結果はファンネルプロットで提示される。",
-      "error_span": "結果はファンネルプロットで提示される。",
+      "judgement_span": "ファンネルプロット",
+      "error_span": "ファンネルプロット",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "出版バイアスを制御するための方法である。",
-      "error_span": "出版バイアスを制御するための方法である。",
+      "judgement_span": "出版バイアスを制御",
+      "error_span": "出版バイアスを制御",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -202,6 +202,25 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "研究結果をまとめるとき",
+      "rows": [
+        [
+          "メタ分析",
+          "複数の研究結果を統合"
+        ],
+        [
+          "ファンネルプロット",
+          "研究の偏りを考える手がかり"
+        ]
+      ]
     }
   ]
 }

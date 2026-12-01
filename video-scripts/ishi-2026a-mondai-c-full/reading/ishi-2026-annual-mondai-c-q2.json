@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。胸が濡れている場合は拭いてからパッドを貼るです。",
+      "say": "正解はビー。胸が濡れていたら拭き、素肌にパッドを貼ります。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "胸が濡れている場合は水分を拭き、その後でパッドを素肌に貼ります。濡れたままでは密着しにくく、電流が胸の表面を伝わるおそれがあります。",
+      "say": "ビーは胸が濡れていれば先に拭く、という記述です。濡れたままだとパッドが密着しにくく、電流が胸の表面に流れるおそれがあります。シーのように衣服の上から貼ると、素肌に電気が届きにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、死戦期呼吸は正常な呼吸に含めず、心停止を疑って対応します。",
+      "say": "エーは死戦期呼吸があれば使わないとしています。死戦期呼吸は、心臓が止まったときなどに見られる、しゃくり上げるような動きです。正常な呼吸と捉えず、心停止を疑います。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、ショック不要の指示が出ても、パッドは付けたまま音声指示に従います。",
+      "say": "ディーはショック不要なら外すとしています。イーは意識が戻れば電源を切るという記述です。どちらも自己判断で機器を止めず、パッドを貼ったまま音声や救急隊の指示に従います。",
       "transform_codes": [
         "format"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パッドは水分を拭き取った胸の皮膚に直接貼ります。",
+      "say": "エーイーディーのパッドは胸にしっかり貼り、外さずに機器の音声に従います。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -175,8 +175,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "死戦期呼吸を認める場合は使用しない。",
-      "error_span": "死戦期呼吸を認める場合は使用しない。",
+      "judgement_span": "使用しない",
+      "error_span": "使用しない",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -191,24 +191,24 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "衣服の上からパッドを貼る。",
-      "error_span": "衣服の上からパッドを貼る。",
+      "judgement_span": "衣服の上から",
+      "error_span": "衣服の上から",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "ショックは不要との音声が流れたらパッドを外す。",
-      "error_span": "ショックは不要との音声が流れたらパッドを外す。",
+      "judgement_span": "パッドを外す",
+      "error_span": "パッドを外す",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "意識が回復したら電源を切る。",
-      "error_span": "意識が回復したら電源を切る。",
+      "judgement_span": "電源を切る",
+      "error_span": "電源を切る",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -228,6 +228,31 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "AEDのパッドを貼る",
+      "rows": [
+        [
+          "準備",
+          "胸の水分を拭く"
+        ],
+        [
+          "貼る",
+          "衣服をよけて素肌に付ける"
+        ],
+        [
+          "その後",
+          "音声の指示に従う"
+        ]
+      ]
     }
   ]
 }

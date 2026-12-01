@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。薬物相互作用です。",
+      "say": "正解はシー。サプリメントと甲状腺の薬の相互作用を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "ティーエスエイチ高値と遊離サイロキシン低値は甲状腺ホルモンの作用不足を示します。",
+      "say": "シーの相互作用は、一緒に摂る物が薬の効き方を変えることです。この人は甲状腺ホルモンを補うレボチロキシンと、炭酸カルシウムを朝食後に飲みます。カルシウムで薬の吸収が減り、ホルモンが不足したと考えます。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、発熱がなくシーアールピーも低値で、感染症を示す所見に乏しいです。",
+      "say": "エーの感染症を示す発熱や、炎症を示すシーアールピーの上昇はありません。",
       "transform_codes": [
         "format",
         "label"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、甲状腺は左右対称に腫大しています。結節や頸部リンパ節の腫大を認めず、甲状腺癌を積極的に疑う所見は示されていません。",
+      "say": "ビーの甲状腺癌では、しこりなどが手がかりになります。この甲状腺は左右で同じように腫れ、結節が見つかっていません。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、亜急性甲状腺炎では甲状腺の痛みや炎症所見が診断の手がかりになります。本例では頸部痛の記載がなく、シーアールピーも低値です。",
+      "say": "ディーの亜急性甲状腺炎なら、首の痛みや炎症の反応が手がかりになります。この症例にはそれがありません。",
       "transform_codes": [
         "format",
         "label"
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、免疫関連有害事象を生じ得る免疫チェックポイント阻害薬の使用歴がありません。提示されている薬剤とサプリメントの服用状況が手がかりです。",
+      "say": "イーの免疫関連有害事象は、例えば一部のがんの免疫治療で起こる副作用です。この症例にはその薬の使用歴がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "朝食後に併用するようになった炭酸カルシウムがレボチロキシンの吸収を妨げ、甲状腺機能低下症が悪化したと考えられます。",
+      "say": "薬を飲んでいても、別の薬やサプリメントが吸収を妨げて効きにくくなることがあります。",
       "transform_codes": []
     }
   ],
@@ -192,7 +192,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "感染症",
-      "error_span": "感染症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "甲状腺癌",
-      "error_span": "甲状腺癌",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "亜急性甲状腺炎",
-      "error_span": "亜急性甲状腺炎",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "免疫関連有害事象",
-      "error_span": "免疫関連有害事象",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -430,6 +430,33 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.info.pmda.go.jp/juutoku/file/jfm2203020.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "薬とサプリメントが重なる",
+      "rows": [
+        [
+          "朝食後",
+          "レボチロキシンと炭酸カルシウムを飲む"
+        ],
+        [
+          "影響",
+          "薬の吸収が妨げられる"
+        ],
+        [
+          "検査",
+          "甲状腺ホルモン不足を示す"
+        ]
+      ]
     }
   ]
 }

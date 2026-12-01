@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。バイタルサインを確認する、という選択肢です。",
+      "say": "正解はディー。息苦しさと皮膚の症状が出たため、まずバイタルサインを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "咽頭麻酔の直後に呼吸困難と紅斑、膨疹が出ている。",
+      "say": "ディーのバイタルサインは呼吸、脈、血圧などです。のどの麻酔の直後に息苦しさが出て、腕に赤く盛り上がる発疹が見られます。全身のアレルギー反応を疑い、自然に治るのを待ったり、麻酔を加えたりせず、状態を急いで確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず呼吸と循環の状態を確認する。",
+      "say": "薬を使った直後の息苦しさとじんましんでは、検査を続ける前に呼吸や循環を確かめます。",
       "transform_codes": []
     }
   ],
@@ -155,7 +155,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "自然軽快を待つ。",
-      "error_span": "自然軽快を待つ。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -163,7 +163,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "咽頭麻酔を追加する。",
-      "error_span": "咽頭麻酔を追加する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -171,7 +171,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "経鼻内視鏡検査に変更する。",
-      "error_span": "経鼻内視鏡検査に変更する。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -187,7 +187,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "水道水によるうがいを勧める。",
-      "error_span": "水道水によるうがいを勧める。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -262,6 +262,29 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "steps",
+      "title": "麻酔直後に息苦しさが出たとき",
+      "rows": [
+        [
+          "経過",
+          "薬を使った直後"
+        ],
+        [
+          "症状",
+          "呼吸の苦しさと皮膚の赤み・膨疹"
+        ],
+        [
+          "優先",
+          "呼吸や脈、血圧を確認"
+        ]
+      ]
     }
   ]
 }

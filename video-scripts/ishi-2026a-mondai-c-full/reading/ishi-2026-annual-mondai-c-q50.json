@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。小児用肺炎球菌ワクチン4回目です。",
+      "say": "正解はディー。当日に受けられる定期接種は、小児用肺炎球菌ワクチンの4回目です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "母子健康手帳の接種歴と月齢を照合すると、次の接種は小児用肺炎球菌ワクチンの4回目です。",
+      "say": "ディーの小児用肺炎球菌ワクチンは、この月齢の追加接種に当たります。10日前に受けたエムアールと水痘は注射の生ワクチンです。別の注射の生ワクチンを追加できるかは間隔を確認しますが、小児用肺炎球菌は不活化ワクチンで、この条件では当日にも接種できます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "母子健康手帳の接種歴と月齢を照合すると、次の接種は小児用肺炎球菌ワクチンの4回目です。",
+      "say": "母子健康手帳で年齢と接種歴を確認し、定期接種か、前回からの日数が足りるかを見ます。",
       "transform_codes": [
         "format"
       ]
@@ -156,7 +156,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "水痘ワクチン2 回目",
-      "error_span": "水痘ワクチン2 回目",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -164,7 +164,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "おたふくかぜワクチン1 回目",
-      "error_span": "おたふくかぜワクチン1 回目",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -172,7 +172,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "インフルエンザワクチン1 回目",
-      "error_span": "インフルエンザワクチン1 回目",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -188,7 +188,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "ヒトパピローマウイルス〈HPV〉ワクチン1 回目",
-      "error_span": "ヒトパピローマウイルス〈HPV〉ワクチン1 回目",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -213,6 +213,29 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "接種歴を見て当日の接種を判断",
+      "rows": [
+        [
+          "10日前",
+          "MR・水痘の初回"
+        ],
+        [
+          "判断の条件",
+          "月齢・定期接種の区分・接種間隔"
+        ],
+        [
+          "当日の正答",
+          "小児用肺炎球菌ワクチン4回目"
+        ]
+      ]
     }
   ]
 }

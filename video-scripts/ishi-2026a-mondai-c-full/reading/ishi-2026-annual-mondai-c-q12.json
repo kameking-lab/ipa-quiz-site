@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。精神疾患を有する入院患者数は、年々減少している、という選択肢です。",
+      "say": "正解はシー。精神疾患で入院している人は、長期的に減少する傾向です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "この設問では精神疾患を有する入院患者数の推移が問われています。厚生労働省の患者調査で入院の推計患者数の長期的な傾向を追うと、減少傾向にあります。",
+      "say": "シーは精神疾患がある入院患者の減少についてです。患者調査の推計では、長い期間で見ると入院患者数は減る傾向です。ディーの外来患者を病名で比べる場合は別の集計で、統合失調症を最多とする記述は合いません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "入院患者数の長期推移と、外来患者で多い疾患の内訳は、別の指標です。",
+      "say": "医療の調査を読むときは、入院と外来を分け、長い期間の推移を見ます。",
       "transform_codes": [
         "format"
       ]
@@ -154,16 +154,16 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "自殺による死亡数は、男性より女性の方が多い。",
-      "error_span": "自殺による死亡数は、男性より女性の方が多い。",
+      "judgement_span": "女性の方が多い",
+      "error_span": "女性の方が多い",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "自殺の原因・動機で最も多いのは、家庭問題である。",
-      "error_span": "自殺の原因・動機で最も多いのは、家庭問題である。",
+      "judgement_span": "家庭問題",
+      "error_span": "家庭問題",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -178,18 +178,41 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "精神疾患を有する外来患者の疾患別内訳は、統合失調症が最も多い。",
-      "error_span": "精神疾患を有する外来患者の疾患別内訳は、統合失調症が最も多い。",
+      "judgement_span": "統合失調症が最も多い",
+      "error_span": "統合失調症が最も多い",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "精神科病棟に入院している患者の疾患別内訳で、認知症の割合は、年々減少している。",
-      "error_span": "精神科病棟に入院している患者の疾患別内訳で、認知症の割合は、年々減少している。",
+      "judgement_span": "年々減少している",
+      "error_span": "年々減少している",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "患者調査の読み方",
+      "rows": [
+        [
+          "設問の対象",
+          "精神疾患がある入院患者"
+        ],
+        [
+          "長期傾向",
+          "減少"
+        ],
+        [
+          "別の集計",
+          "外来で受診する患者の病名別内訳"
+        ]
+      ]
     }
   ]
 }

@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。放射線肺炎です。",
+      "say": "正解はシー。放射線を当てた範囲に肺の炎症が出る、放射線肺炎です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "治療歴と、線量分布図および胸部シーティーの異常所見の位置関係を照合すると、放射線肺炎が考えられる。",
+      "say": "シーは放射線肺炎です。肺に放射線を当てた後に、せきと動いたときの息切れが出ました。胸部シーティーで肺に変化がある場所と、放射線が当たった場所が重なるため、治療に伴う炎症を考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "治療歴と、線量分布図および胸部シーティーの異常所見の位置関係を照合すると、放射線肺炎が考えられる。",
+      "say": "放射線治療の後にせきや息切れが出たら、肺の異常が照射範囲と重なるかを見ます。",
       "transform_codes": [
         "format",
         "label"
@@ -179,7 +179,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "肺水腫",
-      "error_span": "肺水腫",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -187,7 +187,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "細菌性肺炎",
-      "error_span": "細菌性肺炎",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -203,7 +203,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "好酸球性肺炎",
-      "error_span": "好酸球性肺炎",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -211,7 +211,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "ニューモシスチス肺炎",
-      "error_span": "ニューモシスチス肺炎",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     }
@@ -416,5 +416,32 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-c-appendix-1-2.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "放射線肺炎を考える手がかり",
+      "rows": [
+        [
+          "治療歴",
+          "肺癌への放射線治療"
+        ],
+        [
+          "症状",
+          "せきと動いたときの息切れ"
+        ],
+        [
+          "画像",
+          "肺の変化が放射線を当てた場所と対応"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-c-appendix-1-1.png",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-c-appendix-1-2.png"
   ]
 }

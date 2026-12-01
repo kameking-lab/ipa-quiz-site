@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。スタフィロコッカス・アウレウスです。",
+      "say": "正解はディー。発熱と腰痛があり、染色像で丸い菌が集まる所見は、黄色ブドウ球菌に合います。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "腰椎の画像では隣接する椎体とその間の椎間板に異常があり、感染を考えます。血液培養の染色像では、濃い紫色の丸い菌が集まっています。この形と染まり方はブドウ球菌に合います。",
+      "say": "ディーの黄色ブドウ球菌は、丸い菌がぶどうの房のように集まる形です。背骨と、その間の椎間板に感染を疑う変化があります。血液の検査で紫に染まる丸い菌が集まっているので、ブドウ球菌に合います。",
       "transform_codes": [
         "format"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、髄膜炎菌は、二つずつ対になるグラム陰性球菌です。",
+      "say": "ビーの髄膜炎菌は丸い菌ですが、2つが対になって見える種類です。設問の紫色の丸い菌がまとまった形とは異なります。",
       "transform_codes": [
         "format"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、緑膿菌は、棒状のグラム陰性桿菌です。",
+      "say": "シーの緑膿菌とエーの肺炎桿菌は、どちらも棒状です。この症例の丸い菌とは形が違います。",
       "transform_codes": [
         "format"
       ],
@@ -202,7 +202,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、ビー群連鎖球菌は、数個が鎖のように並ぶ形が特徴です。",
+      "say": "イーのビー群連鎖球菌も丸い菌です。ただしぶどうの房のように集まるより、鎖のように並ぶことが特徴です。",
       "transform_codes": [
         "format"
       ],
@@ -212,7 +212,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢のスタフィロコッカス、アウレウスは黄色ブドウ球菌です。",
+      "say": "症例で疑う感染と、検査で見える菌の色や形を組み合わせます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -223,7 +223,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "Klebsiella pneumoniae",
-      "error_span": "Klebsiella pneumoniae",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s14"
     },
@@ -231,7 +231,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "Neisseria meningitidis",
-      "error_span": "Neisseria meningitidis",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -239,7 +239,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "Pseudomonas aeruginosa",
-      "error_span": "Pseudomonas aeruginosa",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -255,7 +255,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "Streptococcus agalactiae",
-      "error_span": "Streptococcus agalactiae",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     }
@@ -595,5 +595,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-c-appendix-7-2.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "compare",
+      "title": "染色像で菌の形を見る",
+      "rows": [
+        [
+          "黄色ブドウ球菌",
+          "紫に染まる丸い菌が集まる"
+        ],
+        [
+          "連鎖球菌",
+          "丸い菌が鎖状に並ぶ"
+        ],
+        [
+          "緑膿菌・肺炎桿菌",
+          "棒状"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-c-appendix-7-1.png",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-c-appendix-7-2.png"
   ]
 }

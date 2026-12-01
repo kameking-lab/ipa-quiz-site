@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。人工乳を追加しましょうです。",
+      "say": "正解はシー。授乳は十分に試みていても体重が増えていないので、人工乳を追加します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "授乳の頻度や長さに加えて体重の推移を確認する。",
+      "say": "シーは人工乳を追加する対応です。この赤ちゃんは生まれたとき3300グラムで、1か月で3400グラムです。回数は多く、1回の授乳時間も長いのに増え方が少ないため、人工乳で栄養を補います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この症例では人工乳を追加する。",
+      "say": "赤ちゃんが飲めた量を考えるときは、授乳時間や回数だけでなく、体重の変化も見ます。",
       "transform_codes": []
     }
   ],
@@ -154,16 +154,16 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「糖水を与えましょう」",
-      "error_span": "「糖水を与えましょう」",
+      "judgement_span": "糖水",
+      "error_span": "糖水",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "「お母さんの愛情不足です」",
-      "error_span": "「お母さんの愛情不足です」",
+      "judgement_span": "愛情不足",
+      "error_span": "愛情不足",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -178,16 +178,16 @@
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「授乳回数を増やしましょう」",
-      "error_span": "「授乳回数を増やしましょう」",
+      "judgement_span": "授乳回数を増やし",
+      "error_span": "授乳回数を増やし",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "「授乳時間を延ばしましょう」",
-      "error_span": "「授乳時間を延ばしましょう」",
+      "judgement_span": "授乳時間を延ばし",
+      "error_span": "授乳時間を延ばし",
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -242,6 +242,29 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "table",
+      "title": "1か月健診の体重と授乳",
+      "rows": [
+        [
+          "体重",
+          "3,300 gから3,400 gへ"
+        ],
+        [
+          "授乳",
+          "頻度は高く、1回の時間も長い"
+        ],
+        [
+          "対応",
+          "人工乳を追加して栄養を補う"
+        ]
+      ]
     }
   ]
 }

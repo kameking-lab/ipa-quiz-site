@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。脳脊髄液検査、オリゴクローナルバンドです。",
+      "say": "正解はイー。脳脊髄液でオリゴクローナルバンドを調べます。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "時間と部位の異なる中枢神経症状を踏まえ、髄液のオリゴクローナルバンドを確認する。",
+      "say": "イーは脳脊髄液の検査です。脳脊髄液は脳と脊髄の周りにある液です。オリゴクローナルバンドは、その液の中で免疫反応が起きている手がかりになります。いくつかの場所で症状が出る多発性硬化症を疑い、診断に使います。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "時間と部位の異なる中枢神経症状を踏まえ、髄液のオリゴクローナルバンドを確認する。",
+      "say": "脳や脊髄に時間と場所を変えて症状が出たら、画像に加えて、その周りの液に炎症の手がかりがないかを見ます。",
       "transform_codes": []
     }
   ],
@@ -180,7 +180,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "FDG-PET",
-      "error_span": "FDG-PET",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -188,7 +188,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "脳波検査",
-      "error_span": "脳波検査",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -196,7 +196,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "脳血管造影検査",
-      "error_span": "脳血管造影検査",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -204,7 +204,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "ドパミントランスポーターSPECT",
-      "error_span": "ドパミントランスポーターSPECT",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s13"
     },
@@ -526,5 +526,27 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-c-appendix-4-1.png"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "多発性硬化症を疑うとき",
+      "rows": [
+        [
+          "経過",
+          "時間・場所が異なる中枢神経症状"
+        ],
+        [
+          "追加検査",
+          "脳脊髄液のオリゴクローナルバンドを確認"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-c-appendix-4-1.png"
   ]
 }
