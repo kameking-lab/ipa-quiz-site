@@ -1,0 +1,257 @@
+{
+  "question_id": "sekou-kenchiku2-2023-late-gakka-q43",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.fcip-shiken.jp/pdf/r05_2kg_mondai.pdf",
+    "answer_url": "https://www.fcip-shiken.jp/pdf/r05_2kg_mondai.pdf#page=21"
+  },
+  "original": {
+    "prompt": "用語の定義に関する記述として、「建築基準法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "基礎は、構造耐力上主要な部分であるが、主要構造部ではない。"
+      },
+      {
+        "label_official": "2",
+        "text": "電波塔に設けた展望室は、建築物である。"
+      },
+      {
+        "label_official": "3",
+        "text": "コンビニエンスストアは、特殊建築物ではない。"
+      },
+      {
+        "label_official": "4",
+        "text": "コンクリートや石は、耐水材料である。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "用語の定義に関する記述として、建築基準法、上、誤っているものはどれか。1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q43.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問43。建築基準法の用語。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "用語の定義に関する記述として、建築基準法、上、誤っているものはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。基礎は、構造耐力上主要な部分であるが、主要構造部ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。電波塔に設けた展望室は、建築物である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。コンビニエンスストアは、特殊建築物ではない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。コンクリートや石は、耐水材料である。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q43.07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "用語の定義に関する記述として、建築基準法、上、誤っているものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q43.08",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は、3番。コンビニエンスストアは、特殊建築物ではない。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.09",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、コンビニエンスストアは、特殊建築物ではないという内容でした。コンビニエンスストアを物品販売業を営む店舗として考えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q43.10",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、基礎は、構造耐力上主要な部分であるが、主要構造部ではないという内容でした。基礎は構造耐力上主要な部分ですが、法第2条が列挙する主要構造部には含まれません。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q43.11",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、電波塔に設けた展望室は、建築物であるという内容でした。塔の附属設備として設けられた展望室は、法の建築物の定義に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q43.12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、コンクリートや石は、耐水材料であるという内容でした。コンクリート及び石は、水に対して耐久性を持つ耐水材料に含まれます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q43.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "コンビニエンスストアを物品販売業を営む店舗として考えます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "基礎は、構造耐力上主要な部分であるが、主要構造部ではない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "電波塔に設けた展望室は、建築物である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.11"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "コンビニエンスストアは、特殊建築物ではない",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.09"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "コンクリートや石は、耐水材料である",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q43.12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q43.09",
+        "q43.10",
+        "q43.11",
+        "q43.12"
+      ],
+      "kind": "compare",
+      "title": "建築基準法の用語",
+      "rows": [
+        [
+          "3番",
+          "コンビニエンスストアを物品販売業を営む店舗として考えます"
+        ],
+        [
+          "1番",
+          "基礎は構造耐力上主要な部分ですが、法第2条が列挙する主要構造部には含まれません"
+        ],
+        [
+          "2番",
+          "塔の附属設備として設けられた展望室は、法の建築物の定義に含まれます"
+        ],
+        [
+          "4番",
+          "コンクリート及び石は、水に対して耐久性を持つ耐水材料に含まれます"
+        ]
+      ],
+      "active": {
+        "q43.09": 0,
+        "q43.10": 1,
+        "q43.11": 2,
+        "q43.12": 3
+      }
+    }
+  ]
+}
