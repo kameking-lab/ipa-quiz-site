@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。股関節単独脱臼です。",
+      "say": "正解は1番。この姿勢で受ける強い衝撃では、骨折を伴わない股関節単独脱臼が起こりにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "股関節屈曲80度、外転外旋では関節窩後縁や骨頭、頸部にも力が及び、単独脱臼より骨折合併が想定される。",
+      "say": "1番の単独脱臼は、股関節が外れても骨折がないものです。股関節を80度曲げ、軽く外へ開いてひねる姿勢では、周囲の骨にも力が伝わり、骨折を伴う型を考えます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。大腿骨頸部には大腿軸方向の衝撃が伝わり骨折し得る。",
+      "say": "2番の大腿骨頸部は、骨頭と大腿骨の胴を結ぶ細い部分です。膝から縦に伝わる衝撃で折れることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。股関節後方の衝突で骨頭と臼蓋縁がぶつかり骨頭骨折を起こし得る。",
+      "say": "3番の大腿骨頭は、股関節の丸い部分です。骨盤の受け皿の縁などとぶつかり、かけたり折れたりすることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。関節窩後縁は後方への骨頭衝突で骨折し得る。",
+      "say": "4番の関節窩の後ろの縁には、骨頭が後ろへ押されたときに力が集中し、骨折する場合があります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "股関節屈曲80度、外転外旋では関節窩後縁や骨頭、頸部にも力が及び、単独脱臼より骨折合併が想定される。",
+      "say": "膝に衝撃が加わると、大腿骨に沿って股関節へ力が伝わります。股関節の角度で、骨に力が集まる場所が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "大腿骨頸部骨折",
-      "error_span": "大腿骨頸部骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "大腿骨頭骨折",
-      "error_span": "大腿骨頭骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "関節窩後縁の骨折",
-      "error_span": "関節窩後縁の骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "膝に加わった衝撃が股関節に伝わる",
+      "caption": "股関節屈曲80°、軽度外転・外旋の設問",
+      "rows": [
+        [
+          "膝への衝撃",
+          "大腿骨に沿って股関節へ伝わる"
+        ],
+        [
+          "影響を受ける骨",
+          "大腿骨頸部、骨頭、関節窩の後縁"
+        ],
+        [
+          "本問で起こりにくい",
+          "骨折を伴わない股関節単独脱臼"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

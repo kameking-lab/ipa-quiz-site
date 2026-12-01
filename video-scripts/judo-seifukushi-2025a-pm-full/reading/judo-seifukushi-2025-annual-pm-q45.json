@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。反復運動での症状の増悪です。",
+      "say": "正解は2番。筋を繰り返し使うと症状が悪化し、休むと回復しやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "神経筋接合部伝達の障害により反復運動で筋力が低下し、休息で改善する。",
+      "say": "2番の反復運動による増悪は、重症筋無力症で特徴的です。神経から筋へ信号を渡す場所で伝わりにくく、動きを続けるほど力が落ちます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。重症筋無力症の主徴は易疲労性であり、振戦は典型ではない。",
+      "say": "1番の振戦はリズムを持つ震えです。ここで示されるのは、同じ動作を続けると力が出にくくなる症状です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ロンベルグ徴候は深部感覚障害などに伴う立位の不安定性をみる。",
+      "say": "3番のロンベルグ徴候は、立って目を閉じるとふらつきが増す所見です。体の位置を感じる働きなどを調べます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。バビンスキー反射は錐体路障害の徴候で、重症筋無力症では通常出ない。",
+      "say": "4番のバビンスキー反射は、脳から脊髄へ運動の指令を送る道が傷んだときなどにみられる病的反射です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "神経筋接合部伝達の障害により反復運動で筋力が低下し、休息で改善する。",
+      "say": "まぶた、目を動かす筋、かむ筋が使ううちに疲れるときは、神経から筋への信号の伝わり方を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "振戦",
-      "error_span": "振戦",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ロンベルグ徴候",
-      "error_span": "ロンベルグ徴候",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "バビンスキー反射",
-      "error_span": "バビンスキー反射",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "筋を使い続けたときの症状の変化",
+      "caption": "神経と筋のつなぎ目の障害を考える",
+      "rows": [
+        [
+          "まぶたや眼の筋",
+          "夕方にまぶたが下がる、物が二重に見える"
+        ],
+        [
+          "かむ筋",
+          "続けて使うとあごが動きにくくなる"
+        ],
+        [
+          "休む",
+          "いったん力が回復しやすい"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

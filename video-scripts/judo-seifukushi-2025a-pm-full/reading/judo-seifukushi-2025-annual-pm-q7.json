@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。65歳以上です。",
+      "say": "正解は2番。市町村に住所がある65歳以上の人が、第1号被保険者です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "市町村に住所を有する65歳以上の者は介護保険の第一号被保険者である。",
+      "say": "2番は65歳以上です。市町村に住所がある人は65歳になると第1号被保険者の区分に入ります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。70歳からではなく65歳に達すると第一号被保険者になる。",
+      "say": "1番の70歳以上の人も第1号に入りますが、区分が始まる年齢は65歳です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。60歳以上という区分は介護保険の被保険者区分にない。",
+      "say": "3番の60歳では、まだ第1号の年齢に達していません。医療保険の加入があれば第2号に当たります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。40から64歳の医療保険加入者は第二号被保険者に当たる。",
+      "say": "4番の40歳以上という答えには、40歳から64歳までの人が含まれます。この年齢で医療保険に入る人は第2号です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "市町村に住所を有する65歳以上の者は介護保険の第一号被保険者である。",
+      "say": "介護保険では、65歳になる前と後で、加入の区分や介護給付を受ける条件が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,8 +182,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "70歳以上",
-      "error_span": "70歳以上",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -202,7 +202,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "60歳以上",
-      "error_span": "60歳以上",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "40歳以上",
-      "error_span": "40歳以上",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -224,6 +224,24 @@
       "literal": "～",
       "meaning": "数値の範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "介護保険の被保険者の年齢区分",
+      "caption": "市町村に住所がある人の区分",
+      "rows": [
+        [
+          "第1号",
+          "65歳以上"
+        ],
+        [
+          "第2号",
+          "40〜64歳の医療保険加入者"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

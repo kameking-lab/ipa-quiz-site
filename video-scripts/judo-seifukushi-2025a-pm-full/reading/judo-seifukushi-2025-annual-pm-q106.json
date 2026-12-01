@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。脛、腓両骨骨幹部骨折です。",
+      "say": "正解は3番。膝より下で脛骨と腓骨の両方が折れ、足部だけが外を向いたと考えます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "膝蓋骨が正面のまま足部だけ外旋する所見は膝より遠位の脛、腓両骨骨幹部骨折を示唆する。",
+      "say": "3番の脛骨と腓骨の両方が折れると、膝の向きは正面でも、すねより先が外へ回って見えます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。大腿骨骨幹部骨折なら大腿骨より遠位全体が回旋し、膝蓋骨も外旋しやすい。",
+      "say": "1番の大腿骨の骨幹部は膝より上です。ここで回転するようにずれると、膝蓋骨の向きも変わりやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脛骨単独骨折では腓骨が下腿の回旋を制限し得る。",
+      "say": "2番は太い方の脛骨だけの骨折です。細い腓骨がつながっていれば、脚の先が大きく回るのを抑える力が残ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腓骨単独骨折では脛骨が足部の大きな回旋転位を抑える。",
+      "say": "4番の腓骨だけの骨折では、主に体重を支える脛骨がつながっています。足部の大きな外旋は説明しにくい所見です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "膝蓋骨が正面のまま足部だけ外旋する所見は膝より遠位の脛、腓両骨骨幹部骨折を示唆する。",
+      "say": "膝のお皿と足先が違う向きなら、どこから先がひねられているかを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "大腿骨骨幹部骨折",
-      "error_span": "大腿骨骨幹部骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "脛骨骨幹部骨折",
-      "error_span": "脛骨骨幹部骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "腓骨骨幹部骨折",
-      "error_span": "腓骨骨幹部骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "膝と足の向きで骨折の高さを考える",
+      "caption": "膝のお皿は正面、足部は外旋",
+      "rows": [
+        [
+          "膝より上の大腿骨",
+          "膝のお皿の向きも変わりやすい"
+        ],
+        [
+          "膝より下の両骨の骨折",
+          "足部だけが外へ回ることがある"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。痛み刺激に対し、払いのけるような動作をする。",
+      "say": "正解は3番。痛みの刺激を手で払いのける反応が、JCSの100です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "痛み刺激を払いのける運動はジェーシーエス100に相当する。",
+      "say": "3番は痛みがあっても目を開けず、手などで払いのけます。刺激で起きない区分のうち、JCSの100に当たります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。意識がほぼ清明だが不鮮明なのはジェーシーエス1に相当する。",
+      "say": "1番の意識はおおむねはっきりしているという内容は、刺激なしで起きている1桁の区分です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。普通の呼びかけで開眼するのはジェーシーエス10に相当する。",
+      "say": "2番の普通の呼びかけで目を開けるのは、刺激で起きる区分で、JCSの10に相当します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。痛み刺激にも反応しないのはジェーシーエス300に相当する。",
+      "say": "4番は痛みを加えても反応がありません。同じ3桁でも、JCSの300に当たります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "痛み刺激を払いのける運動はジェーシーエス100に相当する。",
+      "say": "JCSでは、起きているか、刺激で目を開けるか、刺激しても開けないかを順に見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "だいたい意識清明だが、もうひとつはっきりしない。",
-      "error_span": "だいたい意識清明だが、もうひとつはっきりしない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "普通の呼びかけで容易に開眼する。",
-      "error_span": "普通の呼びかけで容易に開眼する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,7 +210,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "痛み刺激に全く反応しない。",
-      "error_span": "痛み刺激に全く反応しない。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -222,6 +222,28 @@
       "literal": "JCS",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ジェーシーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "JCSで刺激にどう反応するか",
+      "caption": "数字が大きいほど意識障害が重い",
+      "rows": [
+        [
+          "10",
+          "普通の呼びかけで開眼"
+        ],
+        [
+          "100",
+          "開眼せず、痛みの刺激を払いのける"
+        ],
+        [
+          "300",
+          "痛みの刺激に反応しない"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。下肢の血圧が上昇する。",
+      "say": "正解は2番。脚の動脈が狭いと、その先の血圧は上がらず、低下します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "狭窄の遠位側では血圧、足関節上腕血圧比が低下する。",
+      "say": "2番は下肢の血圧が高くなるとします。狭い場所より先では圧力が低下し、腕の血圧に対する足首の血圧の比も小さくなります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。動脈硬化により下肢動脈が狭窄、閉塞し末梢血流が低下する。",
+      "say": "1番の下肢の動脈の狭窄は、動脈硬化で血管の内側が狭くなった状態です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。運動時の酸素需要を満たせず間欠性跛行を生じる。",
+      "say": "3番の歩行時の脚の痛みは、筋肉に必要な血液を送れないために出ます。休むと軽くなる間欠性跛行が特徴です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。フォンテイン分類は症状による末梢動脈疾患の重症度分類である。",
+      "say": "4番のフォンテイン分類は、脚の冷えや歩くときの痛み、安静時の痛みなどから重症度を分けます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "狭窄の遠位側では血圧、足関節上腕血圧比が低下する。",
+      "say": "血管が細くなると、先に血液が十分届きにくく、歩くときほど血液の不足が目立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,8 +189,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "下肢の血圧が上昇する。",
-      "error_span": "下肢の血圧が上昇する。",
+      "judgement_span": "血圧が上昇",
+      "error_span": "血圧が上昇",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-9"
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "脚の血管が狭くなったときの変化",
+      "caption": "狭窄より先の圧力と症状を見る",
+      "rows": [
+        [
+          "動脈硬化",
+          "血液が通れる幅が狭くなる"
+        ],
+        [
+          "足首の血圧",
+          "腕との比が低下する"
+        ],
+        [
+          "歩行時",
+          "筋に必要な血液が足りず痛むことがある"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

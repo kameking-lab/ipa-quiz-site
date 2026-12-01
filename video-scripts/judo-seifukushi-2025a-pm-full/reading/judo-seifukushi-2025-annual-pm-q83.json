@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。腓骨頭単独骨折、外反動揺性です。",
+      "say": "正解は2番。腓骨頭は膝の外側です。外反の動揺では、膝の内側を支える靱帯の損傷を疑います。",
       "transform_codes": [
         "label"
       ],
@@ -123,7 +123,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "腓骨頭単独骨折は外側側副靱帯、腓骨神経の評価が必要で、外反動揺性は内側側副靱帯損傷を示す。",
+      "say": "2番は腓骨頭の単独骨折と外反動揺性を結び付けます。腓骨頭は膝の外側で、外側側副靱帯などが付きます。外反で開くのは内側です。1番の脛骨顆間隆起の骨折では、関節の中に血がたまることがあります。3番の脛骨粗面を折ると膝を伸ばす力が落ちます。4番の脛骨外顆がつぶれると、膝の外反変形につながります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -134,7 +134,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "腓骨頭単独骨折は外側側副靱帯、腓骨神経の評価が必要で、外反動揺性は内側側副靱帯損傷を示す。",
+      "say": "膝を左右に揺らして調べるときは、関節のどちら側が開くかと、その側の靱帯を対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "verdict": "incorrect",
       "judgement_span": "脛骨顆間隆起骨折 ― 関節血症",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -155,8 +155,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "腓骨頭単独骨折 ― 外反動揺性",
-      "error_span": "腓骨頭単独骨折 ― 外反動揺性",
+      "judgement_span": "外反動揺性",
+      "error_span": "外反動揺性",
       "reason_mode": "detailed",
       "covered_by": [
         "reason-9"
@@ -167,7 +167,7 @@
       "verdict": "incorrect",
       "judgement_span": "脛骨粗面骨折 ― 伸展力低下",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "脛骨外顆骨折 ― 外反変形",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -188,6 +188,24 @@
       "literal": "-",
       "meaning": "項目・型番の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "膝が横に開くときに働く靱帯",
+      "caption": "腓骨頭は膝の外側にある",
+      "rows": [
+        [
+          "外反動揺性",
+          "内側が開く。内側側副靱帯の損傷を疑う"
+        ],
+        [
+          "腓骨頭の骨折",
+          "外側側副靱帯や近くの腓骨神経を確認"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。児童相談所です。",
+      "say": "正解は2番。児童虐待が疑われる場合は、児童相談所に通告できます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "虐待を受けたと思われる児童を発見した場合、児童相談所に速やかに通告する。",
+      "say": "2番の児童相談所は、虐待を受けたと疑われる子どもの通告を受け、子どもの安全の確認などを行います。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。教育委員会は学校教育の行政機関であり、児童虐待通告の主たる窓口ではない。",
+      "say": "1番の教育委員会は学校などの教育を担当します。この選択肢で法が定める通告先は児童相談所です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。地域包括支援センターは主に高齢者の相談支援を担う。",
+      "say": "3番の地域包括支援センターは、主に高齢者の生活や介護に関する相談などを受けます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。女性相談支援センターは困難な問題を抱える女性の支援機関である。",
+      "say": "4番の女性相談支援センターは、困りごとを抱える女性からの相談や支援を扱います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "虐待を受けたと思われる児童を発見した場合、児童相談所に速やかに通告する。",
+      "say": "虐待の通告は、事実が確定するまで待つ手続ではありません。虐待を受けたと思われるときに行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "教育委員会",
-      "error_span": "教育委員会",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "地域包括支援センター",
-      "error_span": "地域包括支援センター",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "女性相談支援センター",
-      "error_span": "女性相談支援センター",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "虐待が疑われる子どもの通告先",
+      "caption": "虐待が確定する前でも、疑いがあれば速やかに通告",
+      "rows": [
+        [
+          "この設問の窓口",
+          "児童相談所"
+        ],
+        [
+          "他の法定の通告先の例",
+          "市町村、福祉事務所"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

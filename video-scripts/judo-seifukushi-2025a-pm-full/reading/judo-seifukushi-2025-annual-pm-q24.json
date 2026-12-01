@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。生命徴候観察です。",
+      "say": "正解は4番。まず呼吸や脈などの生命徴候を確認します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "意識障害では気道、呼吸、循環を含む生命徴候を直ちに観察する。",
+      "say": "4番の生命徴候の観察では、呼吸、脈、血圧などを確認します。空気の通り道が開いているかも確かめます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。触診より先に呼吸、循環など生命の危険を確認する。",
+      "say": "1番の触診は、体に触れて痛みやしこりなどを調べます。意識障害の初期は、生きるための働きを先に確認します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。打診より先に呼吸、循環など生命の危険を確認する。",
+      "say": "2番の打診は、体の表面をたたいた音などで中の状態を調べます。最初に行う細かい診察ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。腱反射検査は神経学的精査であり、初期の生命評価に優先しない。",
+      "say": "3番の腱反射の検査は神経の障害を見つける手がかりですが、まずは呼吸や循環を保つことが優先です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "意識障害では気道、呼吸、循環を含む生命徴候を直ちに観察する。",
+      "say": "意識が急に悪くなったら、細かな原因を調べる前に、呼吸と血液の循環が保たれているかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "触診",
-      "error_span": "触診",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "打診",
-      "error_span": "打診",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "腱反射",
-      "error_span": "腱反射",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "急な意識障害で最初に見ること",
+      "caption": "詳しい身体診察より先に生命を支える機能を確認",
+      "rows": [
+        [
+          "気道・呼吸",
+          "空気の通り道と呼吸を確認"
+        ],
+        [
+          "循環",
+          "脈や血圧などを確認"
+        ],
+        [
+          "その後",
+          "原因を調べる診察へ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

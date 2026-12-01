@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。介護サービス計画の作成です。",
+      "say": "正解は4番。本人に必要な介護サービスを組み立てる計画を作成します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "介護支援専門員はアセスメントを基にケアプランを作成する。",
+      "say": "4番の介護サービス計画は、本人の希望や生活で必要な支援を確認し、どんなサービスをどの程度使うかをまとめます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。家事援助は訪問介護員などが提供するサービスである。",
+      "say": "1番の家事援助は、訪問介護の職員などが直接行うサービスです。介護支援専門員は必要な援助を計画に入れます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。経済的問題は相談支援、福祉制度との連携を要し、介護支援専門員が直接解決する役割ではない。",
+      "say": "2番の経済的問題の解決では、必要に応じて相談先につなげます。中心となる役割は介護の計画と調整です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。訪問入浴は事業所の介護職員や看護職員が提供する。",
+      "say": "3番の訪問入浴は、訪問入浴介護の事業所が実施します。介護支援専門員は利用に必要な調整をします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "介護支援専門員はアセスメントを基にケアプランを作成する。",
+      "say": "介護支援専門員はケアマネジャーとも呼ばれ、本人や家族に合うサービスを調整します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "家事援助",
-      "error_span": "家事援助",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,8 +190,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "経済的問題の解決",
-      "error_span": "経済的問題の解決",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "訪問入浴サービス",
-      "error_span": "訪問入浴サービス",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "介護支援専門員がサービスを調整する手順",
+      "caption": "本人の生活と希望を出発点にする",
+      "rows": [
+        [
+          "状況を確認",
+          "本人や家族が何に困っているかを聞く"
+        ],
+        [
+          "計画を作る",
+          "必要な介護サービスを組み合わせる"
+        ],
+        [
+          "利用へ",
+          "サービス事業所などと調整する"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

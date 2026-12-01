@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。過酢酸です。",
+      "say": "正解は1番。過酢酸は、細菌が作る抵抗性の高い芽胞にも作用する薬剤です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "過酢酸は高水準消毒薬で、細菌芽胞にも殺芽胞作用を示す。",
+      "say": "1番の過酢酸は、適切に管理して用いると、細菌の芽胞にも作用します。医療器具などの処理で使われます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エタノールは芽胞には十分な殺菌効果を示さない。",
+      "say": "2番の消毒用エタノールは多くの通常の細菌などに作用しますが、芽胞には十分に効きません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ポビドンヨードは一般の細菌には有効でも芽胞への効果は不確実である。",
+      "say": "3番のポビドンヨードは皮膚などの消毒に使います。通常の使い方で芽胞への確実な効果を期待する薬剤ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。クロルヘキシジンは芽胞には無効である。",
+      "say": "4番のクロルヘキシジンも、皮膚などの消毒に使う薬剤です。細菌の芽胞は残りやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "過酢酸は高水準消毒薬で、細菌芽胞にも殺芽胞作用を示す。",
+      "say": "芽胞は一部の細菌が作る丈夫な形です。普段使う消毒薬では効きにくいことがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "消毒用エタノール",
-      "error_span": "消毒用エタノール",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ポビドンヨード",
-      "error_span": "ポビドンヨード",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,29 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "クロルヘキシジン",
-      "error_span": "クロルヘキシジン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "通常の細菌と芽胞では抵抗性が違う",
+      "caption": "芽胞にも作用する薬剤を選ぶ問題",
+      "rows": [
+        [
+          "過酢酸",
+          "所定の器具処理で芽胞にも作用する"
+        ],
+        [
+          "消毒用エタノールなど",
+          "一般的な消毒に使うが、芽胞には効きにくい"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

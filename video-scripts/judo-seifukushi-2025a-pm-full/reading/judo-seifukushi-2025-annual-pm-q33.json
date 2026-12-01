@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。肝硬変です。",
+      "say": "正解は1番。肝硬変で門脈の圧力が高まると、食道の静脈が太くなることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "肝硬変による門脈圧亢進で側副血行路が発達し食道静脈瘤を生じる。",
+      "say": "1番の肝硬変では、肝臓の組織が硬くなって血が通りにくくなります。消化管から血を集める門脈の圧が上がり、逃げ道となる食道の静脈がふくらみます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。食道炎は粘膜の炎症で、門脈圧亢進の原因ではない。",
+      "say": "2番の食道炎は、胃酸の逆流などで食道の粘膜が炎症を起こす状態です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食道癌は悪性上皮腫瘍で、食道静脈瘤の典型的原因ではない。",
+      "say": "3番の食道癌は食道の粘膜などから発生するがんです。食道静脈瘤の代表的な原因は、肝硬変などによる門脈圧の上昇です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。胃、十二指腸潰瘍は局所粘膜の欠損で、門脈圧亢進を起こさない。",
+      "say": "4番の胃や十二指腸の潰瘍は、粘膜の傷が深くなったものです。出血することはありますが、食道の静脈がふくらむ仕組みとは別です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "肝硬変による門脈圧亢進で側副血行路が発達し食道静脈瘤を生じる。",
+      "say": "肝臓を通りにくい血液が別の経路を使うと、普段は細い食道の静脈に流れが集中します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "食道炎",
-      "error_span": "食道炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "食道癌",
-      "error_span": "食道癌",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "胃・十二指腸潰瘍",
-      "error_span": "胃・十二指腸潰瘍",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "肝硬変から食道静脈瘤ができる流れ",
+      "caption": "肝臓を通りにくい血液が別の経路へ流れる",
+      "rows": [
+        [
+          "肝硬変",
+          "肝臓の中を血が通りにくい"
+        ],
+        [
+          "門脈圧の上昇",
+          "血液が逃げ道へ流れる"
+        ],
+        [
+          "食道",
+          "血液が静脈に集まり、ふくらむ"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

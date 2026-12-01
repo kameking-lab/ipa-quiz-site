@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。脳梗塞です。",
+      "say": "正解は1番。左の大脳半球はMRIの拡散強調画像で明るく、脳梗塞を示す所見です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "拡散強調画像で左大脳半球に目立つ高信号域があり、急性期の脳梗塞を考える所見です。高信号の位置と、同じ部分に対応するシーティーやティー2強調像も見比べます。",
+      "say": "1番の脳梗塞を選びます。図の左半球は、拡散強調画像で白い部分が目立ちます。急性期に水の動きが制限された脳組織でみられる像です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脳出血なら急性期シーティーで高吸収の血腫が期待される。",
+      "say": "2番の急性の脳出血では、脳の中にたまった血がCTで白く映ることが多くなります。図ではそれが主な所見ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。外傷性脳損傷を示す外傷歴や挫傷像を画像からは読まない。",
+      "say": "3番の外傷性脳損傷では、外傷後に、脳の表面付近などに打撲で生じた変化を考えます。この画像では左側の拡散強調像の変化が目立ちます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -182,7 +182,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。くも膜下出血なら脳槽、脳溝に高吸収域が現れる。",
+      "say": "4番のくも膜下出血では、脳の表面の溝などに出た血が、CTで白い線のように見えることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -194,7 +194,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "この問の判断点は、拡散強調像に写る左大脳半球の高信号です。",
+      "say": "脳梗塞では血が行き届かず、早い時期から細胞の中の水が動きにくくなります。それを捉えるMRI画像があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "脳出血",
-      "error_span": "脳出血",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -226,7 +226,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "外傷性脳損傷",
-      "error_span": "外傷性脳損傷",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-13"
@@ -236,7 +236,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "くも膜下出血",
-      "error_span": "くも膜下出血",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-14"
@@ -267,6 +267,24 @@
     {
       "claim": "拡散強調画像で左大脳半球に目立つ高信号域があり、急性期の脳梗塞を考える所見です。高信号の位置と、同じ部分に対応するシーティーやティー2強調像も見比べます。",
       "source": "https://www.zaijusei.com/doc/2026_34_gogo_bessatsu.pdf#page=2"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "頭部画像でどこに変化があるか",
+      "caption": "左右の表示と撮影方法を確認",
+      "rows": [
+        [
+          "拡散強調MRI",
+          "左大脳半球に目立つ高信号域"
+        ],
+        [
+          "今回の診断",
+          "急性期の脳梗塞を示す所見"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

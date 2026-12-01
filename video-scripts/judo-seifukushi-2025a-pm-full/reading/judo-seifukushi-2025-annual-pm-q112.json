@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。肋間筋損傷です。",
+      "say": "正解は2番。第7肋骨と第8肋骨の間の筋肉を傷めたと考えます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "側屈、回旋、深呼吸、咳で増悪する肋間局所痛は肋間筋損傷を示す。",
+      "say": "2番の肋間筋は肋骨と肋骨の間にあります。素振りで胸がねじれ、深呼吸やせきで痛み、その肋間だけを押すと痛む所見に合います。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。広背筋は背部から上腕へ走り、第7、8肋間局所の圧痛だけには合いにくい。",
+      "say": "1番の広背筋は背中から上腕へつながる筋です。腕を引くなどで痛むことがあり、肋骨の間だけの痛みとは合いにくくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。肋骨骨折なら明確な直達外力や骨上の限局圧痛を考える。",
+      "say": "3番の肋骨骨折も深呼吸で痛みます。この症例では肋骨そのものより、第7と第8の間に圧痛が限られています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。腰椎横突起骨折なら腰背部圧痛が主で、側胸部の肋間痛とは部位が異なる。",
+      "say": "4番の腰椎横突起骨折では、主に腰の背骨の横が痛みます。胸の横の肋骨の間に痛みが限られる説明にはなりにくいです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "側屈、回旋、深呼吸、咳で増悪する肋間局所痛は肋間筋損傷を示す。",
+      "say": "肋骨の間の筋肉は胸を動かすときに働きます。息を吸う、せきをする、体をひねると痛みが出ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "広背筋損傷",
-      "error_span": "広背筋損傷",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "肋骨骨折",
-      "error_span": "肋骨骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "腰椎横突起骨折",
-      "error_span": "腰椎横突起骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "素振り後の側胸部痛で確認する点",
+      "caption": "痛みが肋骨そのものか、肋骨の間かを区別",
+      "rows": [
+        [
+          "圧痛",
+          "右の第7・第8肋骨の間に限局"
+        ],
+        [
+          "悪化する動き",
+          "体幹の回旋、側屈、深呼吸、咳"
+        ],
+        [
+          "考える損傷",
+          "肋間筋損傷"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

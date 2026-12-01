@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。表面が不整である。",
+      "say": "正解は4番。しこりの表面が不ぞろいな場合は、悪性の可能性を考える所見です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "表面不整は腫瘤の不均一な増殖を示し悪性を疑う所見となる。",
+      "say": "4番の表面が不ぞろいなしこりは、広がり方にばらつきがある可能性があり、悪性を疑って詳しく調べる手がかりです。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。柔らかい腫瘤は脂肪腫など良性腫瘤にもみられる。",
+      "say": "1番の柔らかさは、脂肪のかたまりなどの良性のしこりでもよくみられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。圧痛は炎症性病変などで生じ、単独では悪性所見ではない。",
+      "say": "2番の押したときの痛みは炎症などでも出るので、悪性を疑う決め手にはなりません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。可動性がある腫瘤は周囲への浸潤が乏しい場合にみられる。",
+      "say": "3番の可動性があるとは、触ると周りから離れて動くことです。周りに入り込んで動かないようなしこりの方が、悪性を疑う所見になります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "表面不整は腫瘤の不均一な増殖を示し悪性を疑う所見となる。",
+      "say": "しこりの硬さ、動き、表面の形などを合わせて判断します。一つの所見だけで確定はできません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "柔らかい。",
-      "error_span": "柔らかい。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "圧痛がある。",
-      "error_span": "圧痛がある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "可動性がある。",
-      "error_span": "可動性がある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "しこりを触ったときの確認点",
+      "caption": "悪性かどうかは所見を合わせて評価",
+      "rows": [
+        [
+          "表面",
+          "不整な形は悪性を疑う手がかり"
+        ],
+        [
+          "周りとの関係",
+          "自由に動くか、固定されているか"
+        ],
+        [
+          "痛み",
+          "炎症などでもみられる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

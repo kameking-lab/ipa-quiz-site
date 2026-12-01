@@ -139,7 +139,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。肩甲上神経絞扼障害です。",
+      "say": "正解は1番。肩甲上神経が、棘上筋への枝を出した後で圧迫されたと考えます。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "棘下筋のみ萎縮し棘上筋が保たれるのは肩甲切痕より遠位の棘窩部で肩甲上神経が絞扼された所見である。",
+      "say": "1番の肩甲上神経は、先に棘上筋へ枝を出し、その後で棘下筋へ向かいます。写真は肩の後ろのしこりの場所を示しています。棘下筋だけがやせ、外旋が弱いので、神経が先の方で圧迫されたと考えます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。腱板断裂なら腱の断裂部位に応じた筋力低下が起こるが、神経支配領域に限局する萎縮を説明しにくい。",
+      "say": "2番の腱板断裂では、筋と骨をつなぐ腱が切れます。今回の棘下筋だけの萎縮と、神経が通る場所に近いしこりは、神経の圧迫を考える手がかりです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -172,7 +172,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エスエルエーピー損傷は上方関節唇病変であり棘下筋単独萎縮が主徴ではない。",
+      "say": "3番のSLAP損傷は、肩の受け皿の上側の関節唇が傷むものです。関節唇の損傷単体より、この症例では神経を圧迫している所見を選びます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -184,7 +184,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ベネット損傷は投球肩の後方骨棘で、棘下筋単独萎縮の第一候補ではない。",
+      "say": "4番のベネット損傷では、肩の受け皿の後ろ下に骨の出っ張りができます。棘下筋だけがやせている所見は、肩甲上神経の圧迫に合います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -196,7 +196,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "棘下筋のみ萎縮し棘上筋が保たれるのは肩甲切痕より遠位の棘窩部で肩甲上神経が絞扼された所見である。",
+      "say": "同じ神経で動く筋でも、分かれた枝のうち一方だけが傷む場所では、他方の筋力が保たれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -218,8 +218,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "腱板断裂",
-      "error_span": "腱板断裂",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -228,7 +228,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "SLAP損傷",
-      "error_span": "SLAP損傷",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-13"
@@ -238,7 +238,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ベネット（Bennett）損傷",
-      "error_span": "ベネット（Bennett）損傷",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-14"
@@ -274,6 +274,28 @@
     {
       "claim": "棘下筋のみ萎縮し棘上筋が保たれるのは肩甲切痕より遠位の棘窩部で肩甲上神経が絞扼された所見である。",
       "source": "https://www.zaijusei.com/doc/2026_34_gogo_bessatsu.pdf#page=4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "棘下筋だけが弱くなる神経の位置",
+      "caption": "棘上筋が保たれていることが手がかり",
+      "rows": [
+        [
+          "肩甲上神経の手前の枝",
+          "棘上筋へ"
+        ],
+        [
+          "その先で神経が圧迫",
+          "棘下筋へ信号が届きにくい"
+        ],
+        [
+          "所見",
+          "棘下筋の萎縮と外旋の筋力低下"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

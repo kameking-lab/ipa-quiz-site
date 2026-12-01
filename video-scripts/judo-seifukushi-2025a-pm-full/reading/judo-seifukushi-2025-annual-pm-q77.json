@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。頸部骨折です。",
+      "say": "正解は3番。肩甲骨の頸部が折れると、腕と肩の外側が下がり、前方脱臼に似て見えることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "肩甲骨頸部骨折では肩峰、上肢が下垂し、肩関節前方脱臼に似た外観となる。",
+      "say": "3番の頸部骨折では、関節の受け皿を含む部分が腕の重さに引かれます。肩の形が崩れて、前方脱臼に似た外見になることがあります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。肩甲骨体部骨折は肩甲背部痛が主で、前方脱臼の外観を模倣しにくい。",
+      "say": "1番の骨体部は、肩甲骨の広く平たい部分です。受け皿の付け根が離れる頸部骨折とは位置が違います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。上角骨折は肩甲骨上内側の圧痛が主となる。",
+      "say": "2番の上角は、肩甲骨の上で背骨に近い角です。腕の骨がはまる受け皿から離れています。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。肩峰骨折は肩峰局所の圧痛、変形を主とする。",
+      "say": "4番の肩峰骨折は、肩の上の出っ張りが折れます。肩甲骨の頸部で受け皿ごと位置が変わる骨折とは異なります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "肩甲骨頸部骨折では肩峰、上肢が下垂し、肩関節前方脱臼に似た外観となる。",
+      "say": "肩甲骨の頸部は、腕の骨がはまる受け皿の付け根です。そこで折れると受け皿ごと位置が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "骨体部骨折",
-      "error_span": "骨体部骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "上角骨折",
-      "error_span": "上角骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "肩峰骨折",
-      "error_span": "肩峰骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "肩甲骨のどこが折れたか",
+      "caption": "腕の骨を受ける部分に近いかを見る",
+      "rows": [
+        [
+          "肩甲骨頸部",
+          "関節の受け皿の付け根。腕とともに下がり得る"
+        ],
+        [
+          "肩峰",
+          "肩の一番上の出っ張り"
+        ],
+        [
+          "骨体・上角",
+          "肩甲骨の広い部分や背骨寄りの角"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。年齢調整死亡率です。",
+      "say": "正解は4番。人口の年齢構成をそろえて死亡率を比較する、年齢調整死亡率です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "年齢別死亡率を基準人口の年齢構成で重み付けして年齢調整死亡率を求める。",
+      "say": "4番では、地域や年ごとの年齢別死亡率を、共通の基準人口の割合で重み付けします。年齢構成の違いの影響を減らして比較できます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。平均寿命は生命表の死亡率から算出し、基準人口による補正を要しない。",
+      "say": "1番の平均寿命は、年齢ごとの死亡の状況から、出生した人の平均の余命を求めた値です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。有訴者率は調査人口中で自覚症状がある者の割合である。",
+      "say": "2番の有訴者率は、体の不調などを自覚している人の割合です。標準の年齢構成で死亡率を重み付けする指標ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。総再生産率は女性が一生に産む女児数の期待値を示す。",
+      "say": "3番の総再生産率は、女性が生涯に産む女児の平均人数に相当する指標です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "年齢別死亡率を基準人口の年齢構成で重み付けして年齢調整死亡率を求める。",
+      "say": "高齢者が多い地域は全体の死亡率が高く出やすいので、同じ年齢構成を使って比べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "平均寿命",
-      "error_span": "平均寿命",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "有訴者率",
-      "error_span": "有訴者率",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "総再生産率",
-      "error_span": "総再生産率",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "年齢構成をそろえて死亡率を比べる",
+      "caption": "年齢調整死亡率の考え方",
+      "rows": [
+        [
+          "元の率",
+          "地域ごとに年齢別死亡率を求める"
+        ],
+        [
+          "共通の重み",
+          "同じ基準人口の年齢構成を使う"
+        ],
+        [
+          "比較",
+          "人数の年齢構成の違いの影響を減らす"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

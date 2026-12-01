@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。医療従事者が感染した場合も含まれる。",
+      "say": "正解は4番。医療施設で業務に伴い医療従事者が感染した場合も含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "医療環境で医療従事者が感染する場合も院内感染の対象となる。",
+      "say": "4番では医療従事者も含めます。患者に医療を行う人も、その仕事で病原体に触れて感染することがあります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。術後呼吸器感染は口腔、気道細菌なども関与し、大腸菌が最多とはいえない。",
+      "say": "1番は手術後の呼吸器感染で、大腸菌が多いとします。原因は治療や患者の状況によって異なり、大腸菌だけが代表という説明は適切ではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。手術中に獲得した感染も医療関連感染に含む。",
+      "say": "2番は手術中の感染を除きます。手術を受けた場所や処置が原因で感染した場合も含まれます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。患者自身の常在菌による感染は内因性感染である。",
+      "say": "3番は患者自身の皮膚の菌による感染を外因性感染とします。本人がもともと持つ菌が原因なら内因性感染です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "医療環境で医療従事者が感染する場合も院内感染の対象となる。",
+      "say": "院内感染は、入院患者だけでなく、医療が行われる環境で誰にどう生じたかで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,8 +189,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "手術中の感染は含まない。",
-      "error_span": "手術中の感染は含まない。",
+      "judgement_span": "含まない",
+      "error_span": "含まない",
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "患者の皮膚に常在する菌による感染は外因性感染と呼ぶ。",
-      "error_span": "患者の皮膚に常在する菌による感染は外因性感染と呼ぶ。",
+      "judgement_span": "外因性感染",
+      "error_span": "外因性感染",
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
@@ -215,6 +215,24 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "感染のもとがどこにあったか",
+      "caption": "院内感染は患者にも医療従事者にも起こり得る",
+      "rows": [
+        [
+          "内因性感染",
+          "本人の皮膚などにいる菌が原因"
+        ],
+        [
+          "外因性感染",
+          "別の人や器具など外から来る病原体が原因"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

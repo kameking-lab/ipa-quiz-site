@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。内側側副靱帯の肥厚です。",
+      "say": "正解は2番。けがをした側で、膝の内側側副靱帯が厚く見えます。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "患側と健側の同じ位置で内側側副靱帯を比べると、患側の方が厚く見えます。膝の外側から力を受けた直後に内側が痛んだ、という経過にも合います。",
+      "say": "2番の内側側副靱帯の肥厚は、けがをした側の同じ部分を、反対側と比べると分かります。靱帯が太く見え、内側が痛む経過に合います。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。本問の正答ではありません。骨皮質の不整像は骨表面の連続性や形状の乱れに注目する所見ですが、本提示像で問われている中心所見は内側側副靱帯の肥厚です。",
+      "say": "1番の骨皮質の不整は、超音波で骨の表面の白い線がなめらかではない所見です。図では靱帯の厚みの違いに注目します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。本問の正答ではありません。関節内遊離体を示す独立した構造を中心に読む画像ではなく、健側との比較で靱帯の厚みの違いを捉える設問です。",
+      "say": "3番の関節内遊離体は、骨や軟骨のかけらが関節の中にある所見です。図で主な変化は関節の内側を支える靱帯にあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。本問の正答ではありません。半月板の石灰化を積極的に示す所見ではなく、提示像では内側側副靱帯の肥厚に着目します。",
+      "say": "4番の半月板の石灰化では、半月板の中に石灰などがたまり、白く明るい部分が見えます。左右の靱帯の厚さの差とは別です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -192,7 +192,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "患側と健側を同じ断面で比較したときの、靱帯の厚みが判断点です。",
+      "say": "膝の外からタックルを受けると、内側が開く方向に力がかかり、内側の靱帯が引き伸ばされます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "骨皮質の不整像",
-      "error_span": "骨皮質の不整像",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -224,8 +224,8 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "関節内遊離体",
-      "error_span": "関節内遊離体",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-13"
       ]
@@ -234,8 +234,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "半月板の石灰化",
-      "error_span": "半月板の石灰化",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-14"
       ]
@@ -260,6 +260,28 @@
     {
       "claim": "患側と健側の同じ位置で内側側副靱帯を比べると、患側の方が厚く見えます。膝の外側から力を受けた直後に内側が痛んだ、という経過にも合います。",
       "source": "https://www.zaijusei.com/doc/2026_34_gogo_bessatsu.pdf#page=5"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "膝の超音波画像で患側と健側を比べる",
+      "caption": "左右の同じ場所にある内側側副靱帯を見る",
+      "rows": [
+        [
+          "患側",
+          "靱帯が厚く見える"
+        ],
+        [
+          "健側",
+          "同じ位置の靱帯が患側より薄い"
+        ],
+        [
+          "けがの方向",
+          "外側からの力で膝の内側が開いた"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

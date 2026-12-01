@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は2番と3番です。2番は、固定肢位は外反位とする。3番は、免荷歩行を指導する。",
+      "say": "正解は2番と3番。この設問では足首を外反位で保ち、体重をかけない歩行を指導します。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "足関節を外反位にして外側靱帯の緊張を減らす。急性期は免荷歩行で損傷靱帯への負荷を抑える。",
+      "say": "2番は外反位で固定するという内容です。足を少し外向きに返すと、足首の外側の靱帯にかかる張りが減ります。3番は免荷歩行で、松葉づえなどで傷めた脚に体重をかけず、急性期の負担を減らします。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。前距腓靱帯を中心とする足関節捻挫では通常膝まで固定しない。",
+      "say": "1番は膝もまとめて固定します。今回の所見は足首の外側が中心で、膝まで固定する必要は示されていません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。捻挫後は腫脹、循環、固定具合を早期に再評価し、初回再診を2週後に延ばさない。",
+      "say": "4番は次に来るのを2週間後とします。急性期には腫れや痛み、固定の具合が変わるので、もっと早めに状態を確認します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "足関節を外反位にして外側靱帯の緊張を減らす。",
+      "say": "外くるぶしの前が腫れ、足を前へ引くと動き過ぎる所見は、前距腓靱帯の損傷を示唆します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,8 +172,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "固定範囲に膝関節を含める。",
-      "error_span": "固定範囲に膝関節を含める。",
+      "judgement_span": "膝関節を含める",
+      "error_span": "膝関節を含める",
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -202,12 +202,34 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "次回の来所は2週後と指導する。",
-      "error_span": "次回の来所は2週後と指導する。",
+      "judgement_span": "2週後",
+      "error_span": "2週後",
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "足首の外側の靱帯を保護する",
+      "caption": "外果前方の腫れ、前方動揺性テスト陽性",
+      "rows": [
+        [
+          "固定の向き",
+          "外反位で外側靱帯の張りを減らす"
+        ],
+        [
+          "歩行",
+          "初期は免荷し、荷重による負担を抑える"
+        ],
+        [
+          "再確認",
+          "腫れや痛み、固定の状態を早めに確認する"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

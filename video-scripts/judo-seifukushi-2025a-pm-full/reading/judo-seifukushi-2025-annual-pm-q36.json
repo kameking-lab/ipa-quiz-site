@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。突然の胸痛で発症する。",
+      "say": "正解は1番。自然気胸では突然、片側の胸が痛み、息苦しくなることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "自然気胸は胸膜腔への空気流入により突然の胸痛、呼吸困難を起こす。",
+      "say": "1番の突然の胸痛は、自然気胸の典型的な発症です。肺の表面などから空気が漏れ、肺が急にしぼみます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。喘鳴は気道狭窄の音で、気胸側では呼吸音減弱をみる。",
+      "say": "2番の喘鳴は、空気の通り道が狭いときなどにヒューヒューと聞こえる音です。自然気胸の典型とは異なります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。患側肺の換気が減るため呼吸音は減弱する。",
+      "say": "3番は呼吸音が強くなるとします。肺がしぼみ空気が入りにくい側では、呼吸音が弱くなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。気胸は胸膜腔に空気がたまる状態で、胸水貯留とは異なる。",
+      "say": "4番は胸水がたまるとします。気胸の中心となる変化は、肺の外側に液体ではなく空気がたまることです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "自然気胸は胸膜腔への空気流入により突然の胸痛、呼吸困難を起こす。",
+      "say": "肺の外側のすき間に空気が入ると、肺がしぼみ、空気を取り込みにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "呼吸音が増強する。",
-      "error_span": "呼吸音が増強する。",
+      "judgement_span": "増強",
+      "error_span": "増強",
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "自然気胸で肺がしぼむ仕組み",
+      "caption": "空気がたまるのは肺の外側",
+      "rows": [
+        [
+          "胸膜の間へ",
+          "空気が漏れる"
+        ],
+        [
+          "肺",
+          "しぼんでふくらみにくくなる"
+        ],
+        [
+          "所見",
+          "突然の胸痛、息苦しさ、患側の呼吸音低下"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

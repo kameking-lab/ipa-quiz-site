@@ -116,7 +116,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は3番と4番です。3番は、足関節に不安定性がみられる。4番は、足関節前面に腫脹がみられる。",
+      "say": "正解は3番と4番。繰り返す捻挫で足首が不安定になり、前側が腫れることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "反復捻挫や前方インピンジメントに伴い足関節不安定性がみられる。前方の骨棘と炎症により足関節前面の腫脹を生じる。",
+      "say": "3番の足首の不安定さは、足首を繰り返しひねったときに残ることがあります。4番の前側の腫れは、前方の骨の突起や、その周囲の炎症に伴って起こります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。衝突性外骨腫は足関節の反復背屈、捻挫に関連し、水泳選手に特有ではない。",
+      "say": "1番は水泳の選手に多いとします。前方に繰り返し強い力がかかる、サッカーなどの競技でみられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。脛骨と腓骨の骨間衝突ではなく、距骨と脛骨前縁などの衝突による。",
+      "say": "2番は脛骨と腓骨の衝突とします。足首の前では、すねの脛骨と、その下の距骨がぶつかることが関係します。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -161,7 +161,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "反復捻挫や前方インピンジメントに伴い足関節不安定性がみられる。",
+      "say": "足首の前で骨が繰り返しぶつかると骨の突起ができ、動くときに周囲を刺激します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,9 +182,9 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "脛骨と腓骨の衝突で起こる。",
-      "error_span": "脛骨と腓骨の衝突で起こる。",
-      "reason_mode": "detailed",
+      "judgement_span": "脛骨と腓骨",
+      "error_span": "脛骨と腓骨",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -208,6 +208,28 @@
       "covered_by": [
         "reason-9"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "衝突性外骨腫で足首の前が痛む理由",
+      "caption": "繰り返す外力や捻挫が関わる",
+      "rows": [
+        [
+          "骨同士の衝突",
+          "足関節の前で脛骨と距骨がぶつかる"
+        ],
+        [
+          "骨の変化",
+          "前側に骨の出っ張りができる"
+        ],
+        [
+          "周囲の変化",
+          "前側の腫れや足首の不安定性がみられることがある"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

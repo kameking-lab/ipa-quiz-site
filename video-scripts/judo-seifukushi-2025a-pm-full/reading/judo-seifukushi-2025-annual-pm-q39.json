@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。遺伝子異常です。",
+      "say": "正解は3番。血液の細胞の遺伝子に異常が起きて発症します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ビーシーアール、エービーエル1融合遺伝子によるチロシンキナーゼ活性がシーエムエルを起こす。",
+      "say": "3番の遺伝子異常では、血液のもとになる細胞で染色体の一部が入れ替わります。BCRとABL1がつながり、細胞が増える信号が続きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。シーエムエルの本態は代謝経路の一般的異常ではなく、造血細胞の遺伝子変化である。",
+      "say": "1番の代謝異常は、栄養を分解したりエネルギーに変えたりする過程の異常です。この白血病の原因は別にあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。自己免疫が主因の白血病ではない。",
+      "say": "2番の免疫異常は、異物から体を守る働きなどが乱れることです。この病気の直接の原因として選ぶのは遺伝子の変化です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -159,7 +159,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ウイルス関連白血病の代表はエイチティーエルブイ、1による成人ティー細胞白血病である。",
+      "say": "4番のウイルス感染が関係する白血病もありますが、慢性骨髄性白血病の代表的な原因はこの融合遺伝子です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -173,7 +173,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "ビーシーアール、エービーエル1融合遺伝子によるチロシンキナーゼ活性がシーエムエルを起こす。",
+      "say": "慢性骨髄性白血病では、細胞を増やす信号が止まりにくくなり、白血球の仲間が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,8 +185,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "代謝異常",
-      "error_span": "代謝異常",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -195,7 +195,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "免疫異常",
-      "error_span": "免疫異常",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -215,8 +215,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ウイルス感染",
-      "error_span": "ウイルス感染",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
@@ -252,6 +252,28 @@
       "literal": "T",
       "meaning": "略語・変数・ラベルの読み",
       "reading": "ティー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "慢性骨髄性白血病で細胞が増える理由",
+      "caption": "遺伝子の変化で増殖の信号が続く",
+      "rows": [
+        [
+          "染色体の一部が入れ替わる",
+          "BCRとABL1がつながる"
+        ],
+        [
+          "細胞の信号",
+          "増殖する働きが過剰になる"
+        ],
+        [
+          "結果",
+          "骨髄で白血球の仲間が増える"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

@@ -118,7 +118,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "prompt",
-      "say": "正解は1番と3番です。1番は、腰椎穿刺後の頭痛は体動で増悪する。3番は、胃液の誤嚥による肺炎をメンデルソン症候群という。",
+      "say": "正解は1番と3番。腰椎穿刺後の頭痛は動くと悪くなり、胃液の誤嚥による肺の炎症はメンデルソン症候群です。",
       "transform_codes": [
         "label"
       ],
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "硬膜穿刺後頭痛は起立、体動で増悪し臥位で軽快しやすい。胃内容物の誤嚥による化学性肺炎をメンデルソン症候群という。",
+      "say": "1番は腰椎穿刺後の頭痛が体を動かすと強まるという内容です。脳と脊髄を包む液が漏れ、起き上がると頭痛が増し、横になると楽になりやすくなります。3番のメンデルソン症候群では、胃液が肺へ入って、酸により肺に炎症が起きます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -139,7 +139,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。悪性高熱症では筋代謝亢進とシーオーツー増加でアシドーシスが生じる。",
+      "say": "2番は悪性高熱症で血液がアルカリ側へ傾くとします。筋の代謝が急に高まって二酸化炭素などが増え、酸性側に傾きます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -153,7 +153,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。ラリンジアルマスクは気管を密閉しないため誤嚥を完全に防げない。",
+      "say": "4番はラリンジアルマスクで誤嚥性肺炎を予防できるとします。声が出る位置の上を覆う器具で、胃の中身の逆流や誤嚥を確実には防げません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -165,7 +165,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "硬膜穿刺後頭痛は起立、体動で増悪し臥位で軽快しやすい。",
+      "say": "背骨の中の膜を通る処置の後の頭痛と、胃液が気道に入って起こる肺の炎症は、仕組みが異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "悪性高熱症ではアルカローシスを起こす。",
-      "error_span": "悪性高熱症ではアルカローシスを起こす。",
+      "judgement_span": "アルカローシス",
+      "error_span": "アルカローシス",
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -224,6 +224,24 @@
       "literal": "CO2",
       "meaning": "略語・用語の読み",
       "reading": "シーオーツー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "麻酔などに伴う2つの合併症",
+      "caption": "原因と症状の関係を確認",
+      "rows": [
+        [
+          "腰椎穿刺後の頭痛",
+          "液が漏れ、起きたり動いたりすると痛みが強まる"
+        ],
+        [
+          "メンデルソン症候群",
+          "胃液を誤嚥し、酸で肺に炎症が起きる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

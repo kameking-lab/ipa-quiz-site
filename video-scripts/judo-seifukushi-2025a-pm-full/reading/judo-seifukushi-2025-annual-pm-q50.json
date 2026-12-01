@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。皮膚切開はランゲル皮膚割線と平行して行うです。",
+      "say": "正解は1番。皮膚の張りの向きを示すランゲル皮膚割線に沿って切ると、傷口が引っ張られにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "皮膚割線に沿う切開は創の緊張を減らし瘢痕を目立ちにくくする。",
+      "say": "1番のランゲル皮膚割線は、皮膚の張りなどの向きを示します。これと平行に切ると、傷が広がりにくく、治った跡を抑えやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。開腹手術は侵襲や術後管理を要し、原則として日帰りとは限らない。",
+      "say": "2番は開腹手術を日帰りで行うとします。おなかを切り開く手術では、一般に術後に入院して経過を見ます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。姑息的手術は症状緩和を目指し、根治を目指す手術と区別する。",
+      "say": "3番は姑息的手術を完全に治す目的とします。主な目的は病気を取り切ることより、症状を和らげることです。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。感染創の即時閉鎖は感染を閉じ込め得るため、洗浄、デブリードマンなどを優先する。",
+      "say": "4番の感染創をすぐ縫い閉じる一次縫合では、膿などを中に残すおそれがあります。まず感染への対処を行います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "皮膚割線に沿う切開は創の緊張を減らし瘢痕を目立ちにくくする。",
+      "say": "皮膚の切り方や傷の閉じ方には、傷の引っ張られ方や感染が残っていないかが関係します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,9 +199,9 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "姑息的手術は完全治癒を目指す手術である。",
-      "error_span": "姑息的手術は完全治癒を目指す手術である。",
-      "reason_mode": "detailed",
+      "judgement_span": "完全治癒",
+      "error_span": "完全治癒",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-11"
       ]
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "切開や手術の目的を判断",
+      "caption": "傷の張りと感染の有無を見る",
+      "rows": [
+        [
+          "ランゲル皮膚割線と平行に切開",
+          "傷が両側から引かれて開きにくい"
+        ],
+        [
+          "姑息的手術",
+          "症状を軽くすることが主な目的"
+        ],
+        [
+          "感染のある創",
+          "感染の処置を優先"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

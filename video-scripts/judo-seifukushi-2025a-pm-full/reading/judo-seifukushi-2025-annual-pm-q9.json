@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。マラリアです。",
+      "say": "正解は1番。マラリアは、マラリア原虫によって起こる病気です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "マラリアの病原体は単細胞真核生物であるマラリア原虫である。",
+      "say": "1番のマラリアという病名の原因は、マラリア原虫です。細菌とは異なり、細胞の中に核を持ちます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。カンジダは真菌であり原虫ではない。",
+      "say": "2番のカンジダは、酵母の仲間の真菌です。カビやキノコと同じ真菌に入ります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。リケッチアは細菌であり原虫ではない。",
+      "say": "3番のリケッチアは、ほかの生物の細胞の中で増える細菌の仲間です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。クラミジアは偏性細胞内寄生性の細菌である。",
+      "say": "4番のクラミジアも、ほかの生物の細胞の中で増える細菌の仲間です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "マラリアの病原体は単細胞真核生物であるマラリア原虫である。",
+      "say": "原虫は、核を持つ小さな単細胞生物です。真菌や細菌とは区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "カンジダ",
-      "error_span": "カンジダ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -200,7 +200,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "リケッチア",
-      "error_span": "リケッチア",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "クラミジア",
-      "error_span": "クラミジア",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "病原体の仲間を区別",
+      "caption": "マラリアは病名で、原因はマラリア原虫",
+      "rows": [
+        [
+          "原虫",
+          "マラリア原虫"
+        ],
+        [
+          "真菌",
+          "カンジダ"
+        ],
+        [
+          "細菌",
+          "リケッチア、クラミジア"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

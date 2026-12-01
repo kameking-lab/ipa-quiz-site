@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。患者の自主選択権を尊重する。",
+      "say": "正解は1番。患者が説明を理解したうえで自分で決める権利を尊重します。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "患者が説明を理解し、自ら施術を選ぶ権利を尊重する。",
+      "say": "1番の自主選択権を尊重することが基本です。必要な情報を伝え、質問できるようにし、施術を受けるかを本人が決めます。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。患者は同意後でも意向を変えたり同意を撤回したりできる。",
+      "say": "2番は一度同意すると変更できないとします。同意した後も、患者は気持ちを見直し、同意を取り消せます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。認知症があっても本人に理解可能な形で説明し、意思を確認する。",
+      "say": "3番は認知症の人には説明しないとします。分かりやすく伝え、意思を確認できるよう必要な支援をします。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。施術の内容と見込まれる利益、不利益は説明が必要である。",
+      "say": "4番は観血療法の説明は不要とします。手術など、施術以外の方法が関係する場合も、本人の選択に必要な情報です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "患者が説明を理解し、自ら施術を選ぶ権利を尊重する。",
+      "say": "インフォームド・コンセントでは、施術の目的、期待できること、危険や別の選択肢を理解してもらいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,8 +189,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "患者の同意後の変更は認めない。",
-      "error_span": "患者の同意後の変更は認めない。",
+      "judgement_span": "変更は認めない",
+      "error_span": "変更は認めない",
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "認知症高齢者には説明は不要である。",
-      "error_span": "認知症高齢者には説明は不要である。",
+      "judgement_span": "説明は不要",
+      "error_span": "説明は不要",
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -215,6 +215,28 @@
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "説明から同意まで",
+      "caption": "患者の自主選択を支える",
+      "rows": [
+        [
+          "説明",
+          "方法、目的、危険、ほかの選択肢を伝える"
+        ],
+        [
+          "理解",
+          "分かりやすい形で説明し、質問できるようにする"
+        ],
+        [
+          "選択",
+          "本人が決め、同意後も意思を見直せる"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

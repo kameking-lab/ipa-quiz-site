@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。卵巣転移、シュニッツラー転移です。",
+      "say": "正解は3番。胃がんなどが卵巣に転移する型は、クルッケンベルグ転移です。",
       "transform_codes": [
         "label"
       ],
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "卵巣への胃癌転移はクルッケンベルグ転移で、シュニッツラー転移はダグラス窩への播種である。",
+      "say": "3番は卵巣転移をシュニッツラー転移とします。胃がんなどが卵巣へ広がるものはクルッケンベルグ転移です。シュニッツラー転移は、骨盤の奥のダグラス窩への広がりです。1番の扁平上皮癌は皮膚にもできます。2番の未分化癌は元の組織と形が大きく異なり、一般に悪性度が高くなります。4番の褐色細胞腫は、ホルモンを分泌する機能性腫瘍の例です。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -136,7 +136,7 @@
       "id": "summary-10",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "卵巣への胃癌転移はクルッケンベルグ転移で、シュニッツラー転移はダグラス窩への播種である。",
+      "say": "がんが広がった先が卵巣なのか、骨盤の奥のくぼみなのかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -149,7 +149,7 @@
       "verdict": "incorrect",
       "judgement_span": "扁平上皮癌 ― 皮膚癌",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -159,7 +159,7 @@
       "verdict": "incorrect",
       "judgement_span": "未分化癌 ― 悪性度が高い",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -179,7 +179,7 @@
       "verdict": "incorrect",
       "judgement_span": "機能性腫瘍 ― 褐色細胞腫",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-9"
       ]
@@ -195,6 +195,24 @@
       "literal": "シュニッツラー(Schnitzler)",
       "meaning": "同じ用語の併記",
       "reading": "シュニッツラー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "がんが広がった場所で区別する転移",
+      "caption": "胃がんなどで問われる名前",
+      "rows": [
+        [
+          "クルッケンベルグ転移",
+          "卵巣への転移"
+        ],
+        [
+          "シュニッツラー転移",
+          "骨盤の奥のダグラス窩への播種"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

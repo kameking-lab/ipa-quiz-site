@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。外反母趾を合併しやすい。",
+      "say": "正解は1番。足の土踏まずが低くなった扁平足では、外反母趾が一緒にみられることがあります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "扁平足では足部の回内、内側縦アーチ低下とともに外反母趾を伴いやすい。",
+      "say": "1番の外反母趾は、足の親指が他の指の方へ曲がる変形です。内側のアーチが低い扁平足で合併しやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。扁平足では踵骨は通常外反方向に傾く。",
+      "say": "2番はかかとの骨が内反するとします。典型的な扁平足では、かかとは外へ傾く外反を伴います。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。後脛骨筋機能不全が成人後天性扁平足の主な原因で、前脛骨筋ではない。",
+      "say": "3番は前脛骨筋の機能不全を挙げます。大人になってアーチが崩れる原因の一つは、内側を支える後脛骨筋の腱の機能不全です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。足底板などを用いるが、治療用矯正靴を一律に用いるとはいえない。",
+      "say": "4番の治療用矯正靴は、症状や変形の程度によって検討されます。足底板などもあり、例を問わず同じ靴を使うわけではありません。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "扁平足では足部の回内、内側縦アーチ低下とともに外反母趾を伴いやすい。",
+      "say": "足の内側の縦のアーチが下がると、かかとの傾きや前足部の向きも変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,8 +189,8 @@
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "踵骨は内反する。",
-      "error_span": "踵骨は内反する。",
+      "judgement_span": "内反",
+      "error_span": "内反",
       "reason_mode": "brief",
       "covered_by": [
         "reason-10"
@@ -199,8 +199,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "前脛骨筋の機能不全がある。",
-      "error_span": "前脛骨筋の機能不全がある。",
+      "judgement_span": "前脛骨筋",
+      "error_span": "前脛骨筋",
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -211,10 +211,32 @@
       "verdict": "incorrect",
       "judgement_span": "治療用矯正靴を用いる。",
       "error_span": "治療用矯正靴を用いる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "扁平足で変わりやすい部位",
+      "caption": "足の内側の縦アーチを確認",
+      "rows": [
+        [
+          "土踏まず",
+          "低くなる"
+        ],
+        [
+          "かかと",
+          "外に傾く傾向"
+        ],
+        [
+          "前足部",
+          "外反母趾を伴うことがある"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }

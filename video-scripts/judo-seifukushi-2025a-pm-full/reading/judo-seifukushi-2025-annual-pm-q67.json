@@ -135,7 +135,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。スナッフボックスに圧痛がある。",
+      "say": "正解は2番。親指の付け根のくぼみを押すと痛む、舟状骨骨折の所見です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "親指側で見えている骨折は舟状骨の骨折です。舟状骨の位置に重なる解剖学的嗅ぎタバコ入れに、圧痛が生じるのが特徴です。",
+      "say": "2番のスナッフボックスは、親指を伸ばすと手の甲側にできるくぼみです。下に舟状骨があり、図の骨折では押すと痛みやすくなります。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。受傷半年後の疼痛は舟状骨偽関節、骨壊死を疑い、徒手整復だけでは対処できない。",
+      "say": "1番は徒手で骨を元に戻す方法です。半年たっても痛みがあるので、急性期の整復より、骨がついているかを調べる場面です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。8週固定後も痛むなら画像で癒合状態を評価し、単純な再固定だけで済ませない。",
+      "say": "3番はもう一度ギプスを巻きます。8週間の治療後も長く痛むため、まず骨折の治り具合や偽関節などを調べます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。舟状骨の主な血流は遠位から近位に向かい、近位骨片は虚血になりやすい。",
+      "say": "4番は舟状骨の血流が前腕に近い方から入るとします。血管の多くは指に近い遠位から入り、骨折で近位の骨片に届きにくくなります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -192,7 +192,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "親指側の手関節外傷では、解剖学的嗅ぎタバコ入れの圧痛が判断材料になります。",
+      "say": "手をついて転倒したときは、手首の親指側にある舟状骨を傷めることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -233,8 +233,8 @@
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "この骨の血流は近位から入る。",
-      "error_span": "この骨の血流は近位から入る。",
+      "judgement_span": "近位から入る",
+      "error_span": "近位から入る",
       "reason_mode": "brief",
       "covered_by": [
         "reason-14"
@@ -260,6 +260,28 @@
     {
       "claim": "親指側で見えている骨折は舟状骨の骨折です。舟状骨の位置に重なる解剖学的嗅ぎタバコ入れに、圧痛が生じるのが特徴です。",
       "source": "https://www.zaijusei.com/doc/2026_34_gogo_bessatsu.pdf#page=3"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "舟状骨骨折で見る位置と回復",
+      "caption": "半年後も痛みが続く症例",
+      "rows": [
+        [
+          "骨折の場所",
+          "手首の親指側の舟状骨"
+        ],
+        [
+          "圧痛",
+          "親指の付け根のくぼみ"
+        ],
+        [
+          "血流",
+          "主に指に近い側から入り、前腕に近い骨片で不足しやすい"
+        ]
+      ],
+      "after_segment": "reason-11"
     }
   ]
 }

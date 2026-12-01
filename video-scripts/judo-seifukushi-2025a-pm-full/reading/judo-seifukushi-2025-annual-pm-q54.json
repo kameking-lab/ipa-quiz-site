@@ -111,7 +111,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。慢性硬膜下血腫です。",
+      "say": "正解は3番。飲酒量が多い人では、慢性硬膜下血腫が起こりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "飲酒による転倒や脳萎縮に伴う架橋静脈損傷から慢性硬膜下血腫が生じやすい。",
+      "say": "3番の慢性硬膜下血腫は、硬膜の下で血がゆっくりたまります。飲酒に伴う転倒や、脳の萎縮で静脈が引かれやすくなることが関係します。",
       "transform_codes": [
         "format",
         "oral_reference"
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。急性硬膜下血腫は強い頭部外傷で急性に発症し、慢性型ほど飲酒との関連が典型ではない。",
+      "say": "1番の急性硬膜下血腫は、硬膜の下に短時間で血がたまります。強い外傷などでみられます。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。急性硬膜外血腫は中硬膜動脈損傷などに伴う急性出血である。",
+      "say": "2番の急性硬膜外血腫は、頭蓋骨と硬膜の間に血がたまります。頭蓋骨骨折などで起きることがあります。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。外傷性脳内出血は脳実質の挫傷に伴う急性出血である。",
+      "say": "4番の外傷性脳内出血は、強い打撃などで脳の組織そのものの中に出血する状態です。",
       "transform_codes": [
         "format",
         "oral_reference",
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "飲酒による転倒や脳萎縮に伴う架橋静脈損傷から慢性硬膜下血腫が生じやすい。",
+      "say": "軽く頭を打った後でも、脳を覆う膜の下にゆっくり血のかたまりができることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "急性硬膜下血腫",
-      "error_span": "急性硬膜下血腫",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": [
         "reason-10"
       ]
@@ -190,7 +190,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "急性硬膜外血腫",
-      "error_span": "急性硬膜外血腫",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-11"
@@ -210,11 +210,33 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "外傷性脳内出血",
-      "error_span": "外傷性脳内出血",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": [
         "reason-12"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "頭蓋内でどこに血がたまるか",
+      "caption": "慢性硬膜下血腫は軽い頭部外傷の後にも起こる",
+      "rows": [
+        [
+          "硬膜下",
+          "脳を覆う硬膜の内側"
+        ],
+        [
+          "硬膜外",
+          "頭蓋骨と硬膜の間"
+        ],
+        [
+          "脳内",
+          "脳の組織そのものの中"
+        ]
+      ],
+      "after_segment": "reason-9"
     }
   ]
 }
