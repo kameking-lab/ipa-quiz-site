@@ -154,7 +154,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。記述アと記述イ。",
+      "say": "正解はエー。記述アと記述イの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "契約責任者を定める団体・グループ契約の規定は、募集型にも受注型にもあります。旅行者が契約内容の理解に努める規定も両方にあります。よって、片方だけにあるとした記述アと記述イは誤りです。記述ウの電話等による予約の規定は、募集型にあります。",
+      "say": "エーは、記述アとイだけを誤りとする組合せです。アは、募集型には団体の契約責任者を決める規定がないとしています。この規定は両方にあります。イは、受注型には契約を理解する努力の規定がないとしています。これも両方にあります。ウが挙げた電話などによる予約は、募集型の規定です。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -172,7 +172,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "契約責任者と旅行者の理解努力の規定は、募集型と受注型の両方にあります。",
+      "say": "団体の代表者と契約を理解する努力は共通で、電話などによる予約の規定は募集型にあります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,9 +180,9 @@
   "explanations": [
     {
       "choice_label": "a",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "(ア) (イ)",
-      "error_span": "(ア) (イ)",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": [
         "reason"
@@ -190,7 +190,7 @@
     },
     {
       "choice_label": "b",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "(ア) (ウ)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -200,7 +200,7 @@
     },
     {
       "choice_label": "c",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "(イ) (ウ)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -210,7 +210,7 @@
     },
     {
       "choice_label": "d",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "(ア) (イ) (ウ)",
       "error_span": null,
       "reason_mode": "omitted_trivial",
@@ -223,6 +223,28 @@
     {
       "claim": "標準旅行業約款における募集型と受注型の契約の相違の判定根拠",
       "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/ryokogyoho/yakkan.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "募集型と受注型の規定",
+      "rows": [
+        [
+          "契約責任者",
+          "募集型・受注型の両方"
+        ],
+        [
+          "契約の理解に努める",
+          "募集型・受注型の両方"
+        ],
+        [
+          "電話などによる予約",
+          "募集型"
+        ]
+      ],
+      "caption": "共通の規定と予約の違い",
+      "after_segment": "reason"
     }
   ]
 }

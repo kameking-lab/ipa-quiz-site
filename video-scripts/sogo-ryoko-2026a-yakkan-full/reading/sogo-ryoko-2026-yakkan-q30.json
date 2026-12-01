@@ -87,7 +87,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。誤っているです。",
+      "say": "正解はビー。誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -97,7 +97,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "宿泊客は氏名、住所及び連絡先を登録し、日本国内に住所を有しない外国人は、これに加えて国籍と旅券番号を登録する。",
+      "say": "問題は、日本に住所のない外国人は国籍を登録するが、旅券番号は登録不要という話でした。宿泊者が登録するのは氏名、住所、連絡先です。日本国内に住所のない外国人は、これに国籍と旅券番号の両方を追加します。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -105,7 +105,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "日本国内に住所のない外国人には、通常の宿泊者情報に加えて国籍と旅券番号の登録が必要です。",
+      "say": "追加の登録が必要かは、日本国内に住所があるかを確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -136,6 +136,24 @@
     {
       "claim": "モデル宿泊約款の宿泊者の登録事項に関する規定",
       "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/kihonkeikaku/jukankyo/kankochi/shukuhaku.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "宿泊当日の登録項目",
+      "rows": [
+        [
+          "宿泊者",
+          "氏名・住所・連絡先"
+        ],
+        [
+          "日本国内に住所がない外国人",
+          "通常の項目に国籍・旅券番号を追加"
+        ]
+      ],
+      "caption": "国籍と旅券番号の両方が必要",
+      "after_segment": "reason"
     }
   ]
 }

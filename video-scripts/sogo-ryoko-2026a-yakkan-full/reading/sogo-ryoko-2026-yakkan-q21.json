@@ -85,7 +85,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。誤っているです。",
+      "say": "正解はビー。誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "航空券の搭乗用片の使用順序に関する規定。最初の国際線区間の搭乗用片を使わず、途中の予定寄港地から旅行を始める場合、その航空券は有効とされず会社に受け付けられない。",
+      "say": "問題は、国際線の最初の区間に乗らず、途中の予定寄港地から航空券を使えるという話でした。搭乗用片とは、航空券のうち、旅程の1区間を使う権利を示す部分です。日本航空の国際運送約款では、最初の国際線区間を使わず途中から始める航空券は受け付けません。",
       "transform_codes": [],
       "choice_label": null
     },
@@ -103,7 +103,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "航空券の搭乗用片は、航空券に記載された順序で使う必要があります。",
+      "say": "航空券の搭乗用片は、航空券に記された順で使うのが原則です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -134,6 +134,24 @@
     {
       "claim": "日本航空の国際運送約款の国際線航空券の搭乗用片に関する規定",
       "source": "https://www.jal.co.jp/jp/ja/inter/carriage/"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "timeline",
+      "title": "搭乗用片を使う順序",
+      "rows": [
+        [
+          "最初の国際線区間",
+          "旅程の最初の搭乗用片を使う"
+        ],
+        [
+          "予定寄港地以降",
+          "その後の搭乗用片を順に使う"
+        ]
+      ],
+      "caption": "最初を飛ばして途中からは利用できない",
+      "after_segment": "reason"
     }
   ]
 }

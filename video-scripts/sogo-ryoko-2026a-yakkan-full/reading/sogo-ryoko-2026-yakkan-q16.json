@@ -137,7 +137,7 @@
       "id": "reveal-a",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解は3つです。エー。最初の運送・宿泊機関等が宿泊機関以外の施設であるときは、当該施設への入場時です。",
+      "say": "正解は3つです。エー。宿泊以外の施設に入った時点とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reveal-b",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "続いてビー。最初の運送・宿泊機関等が船舶であるときは、当該船舶への乗船時です。",
+      "say": "続いてビー。船に乗った時点とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reveal-c",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "続いてシー。最初の運送・宿泊機関等が宿泊機関であるときは、当該施設の宿泊手続終了時です。",
+      "say": "続いてシー。宿の手続が終わった時点とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason",
       "role": "reason",
       "source_ref": null,
-      "say": "添乗員等による受付がない場合、航空機は手荷物検査等の完了時、船舶は乗船手続の完了時、鉄道は改札終了時、改札がなければ乗車時、車両は乗車時、宿泊機関は施設への入場時、宿泊機関以外の施設は利用手続終了時となります。",
+      "say": "特別補償では、旅行への参加がいつ始まったかを決めます。添乗員などの受付がないときは、最初に使う施設や乗り物によって開始の合図が違います。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "reason-a",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。宿泊機関以外の施設の場合は、施設の利用手続終了時です。入場時、は宿泊機関の場合の基準です。",
+      "say": "エー。宿泊以外の施設は入場した時点とする記述です。宿以外の施設では、利用手続が終わった時点です。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "reason-b",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。船舶の場合は乗船手続の完了時であり、乗船時ではありません。",
+      "say": "ビー。船に乗った時点とする記述です。船では、実際に乗る前の乗船手続が終わった時点です。",
       "transform_codes": [],
       "choice_label": "b"
     },
@@ -195,7 +195,7 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。宿泊機関の場合は施設への入場時であり、宿泊手続終了時ではありません。アと基準が入れ替わっている。",
+      "say": "シー。宿の手続が済んだ時点とする記述です。宿泊機関では、施設へ入場した時点です。",
       "transform_codes": [],
       "choice_label": "c"
     },
@@ -203,7 +203,7 @@
       "id": "reason-d",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。正しい記述。鉄道の場合は改札の終了時、改札のないときは列車乗車時です。",
+      "say": "ディー。鉄道は改札が済んだ時点とする記述です。改札がなければ、列車に乗った時点からです。",
       "transform_codes": [],
       "choice_label": "d"
     },
@@ -211,7 +211,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": null,
-      "say": "宿泊機関以外の施設の場合は、施設の利用手続終了時です。",
+      "say": "宿とそれ以外の施設では入場と手続を、船では乗船と乗船手続を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -262,6 +262,32 @@
     {
       "claim": "標準旅行業約款における企画旅行でのサービス提供開始時の判定根拠",
       "source": "https://www.mlit.go.jp/kankocho/seisaku_seido/ryokogyoho/yakkan.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "添乗員などの受付がない場合の開始時",
+      "rows": [
+        [
+          "宿泊機関",
+          "施設へ入場"
+        ],
+        [
+          "宿泊以外の施設",
+          "利用手続終了"
+        ],
+        [
+          "船舶",
+          "乗船手続完了"
+        ],
+        [
+          "鉄道",
+          "改札終了／改札がなければ乗車"
+        ]
+      ],
+      "caption": "施設や乗り物ごとに開始時が違う",
+      "after_segment": "reason"
     }
   ]
 }
