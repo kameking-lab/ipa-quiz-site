@@ -1,0 +1,345 @@
+{
+  "question_id": "yakuzaishi-2022-annual-theory-q169",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915527.pdf#page=14",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "線形薬物動態を示す薬物Ａ10 mgを静脈内投与あるいは経口投与した後の血中濃度時間曲線下面積（AUC）は、それぞれ500 ng・h/mL、150 ng・h/mLであった。経口投与後の薬物Ａの消化管上皮細胞への移行率と肝抽出率を算出したところ、それぞれ90％と45％であった。また、胆汁中及び尿中に未変化体薬物は検出されなかった。薬物Ａが消化管上皮細胞での代謝を免れる率として、最も近いのはどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "10％"
+      },
+      {
+        "label_official": "2",
+        "text": "20％"
+      },
+      {
+        "label_official": "3",
+        "text": "30％"
+      },
+      {
+        "label_official": "4",
+        "text": "60％"
+      },
+      {
+        "label_official": "5",
+        "text": "75％"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "薬物Aが消化管上皮細胞での代謝を免れる率として、最も近いのはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q169.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問169。線形薬物動態。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q169.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "線形薬物動態を示す薬物エー10 ミリグラムを静脈内投与あるいは経口投与した後の血中濃度時間曲線下面積、エー ユー シー、は、それぞれ500 ng・エイチ、スラッシュ、mL、150 ng・エイチ、スラッシュ、mLであった。経口投与後の薬物エーの消化管上皮細胞への移行率と肝抽出率を算出したところ、それぞれ90、パーセント、と45、パーセント、であった。また、胆汁中及び尿中に未変化体薬物は検出されなかった。薬物エーが消化管上皮細胞での代謝を免れる率として、最も近いのはどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q169.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。10、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q169.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。20、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q169.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。30、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q169.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。60、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q169.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。75、パーセント。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q169.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬物エーが消化管上皮細胞での代謝を免れる率として、最も近いのはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q169.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、60、パーセントです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q169.c10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、60、パーセント。同じ投与量なのでエフ、イコール、500分の150、イコール、0.30。消化管上皮への移行率0.90、肝初回通過を免れる率0.55の積に、求める上皮での代謝回避率を掛けるとエフになる。0.30、割る、丸括弧開き、0.90、かける、0.55、丸括弧閉じ、ほぼ等しい、0.606。上皮での代謝を免れる率は約60.6、パーセント、なので最も近い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q169.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、10、パーセント。10、パーセント、ならエフは0.90、かける、0.10、かける、0.55で、約5、パーセント、にしかならない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q169.c12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、20、パーセント。20、パーセント、ならエフは約10、パーセント、で、観測された30、パーセント、に届かない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q169.c13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、30、パーセント。30、パーセント、は全体のバイオアベイラビリティです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q169.c14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、75、パーセント。75、パーセント、ならエフは約37、パーセント、となり、観測された30、パーセント、と合いません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q169.c15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "消化管上皮への移行率0.90、肝初回通過を免れる率0.55の積に、求める上皮での代謝回避率を掛けるとエフになる。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "10％",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "20％",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "30％",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "60％",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "75％",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q169.c10",
+        "q169.c11",
+        "q169.c12"
+      ],
+      "kind": "compare",
+      "title": "線形薬物動態",
+      "rows": [
+        [
+          "4番 60%",
+          "同じ投与量なのでF=150/500=0.30"
+        ],
+        [
+          "1番 10%",
+          "10%ならFは0.90×0.10×0.55で、約5%にしかならない"
+        ],
+        [
+          "2番 20%",
+          "20%ならFは約10%で、観測された30%に届かない"
+        ]
+      ],
+      "active": {
+        "q169.c10": 0,
+        "q169.c11": 1,
+        "q169.c12": 2
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "mg",
+      "meaning": "単位",
+      "reading": "ミリグラム"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "%",
+      "meaning": "演算・表記の記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "150/500",
+      "meaning": "分数",
+      "reading": "500分の150"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "×",
+      "meaning": "演算・表記の記号",
+      "reading": "かける"
+    },
+    {
+      "literal": "≒",
+      "meaning": "演算・表記の記号",
+      "reading": "ほぼ等しい"
+    }
+  ]
+}

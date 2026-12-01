@@ -1,0 +1,311 @@
+{
+  "question_id": "yakuzaishi-2022-annual-theory-q165",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915527.pdf#page=12",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=2"
+  },
+  "original": {
+    "prompt": "この患者に関する記述のうち、適切なのはどれか。2つ選べ。",
+    "conditions": [
+      "60歳男性。仕事が忙しく睡眠不足が続いていた。ある日、右側胸部にかゆみを伴った皮疹が現れ、強い痛みも生じたため受診し、帯状疱疹と診断された。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "疲労やストレスが発症の要因となった可能性が高い。"
+      },
+      {
+        "label_official": "2",
+        "text": "皮疹は血管に沿って全身に拡がっていく。"
+      },
+      {
+        "label_official": "3",
+        "text": "病原体は麻しんと同じである。"
+      },
+      {
+        "label_official": "4",
+        "text": "皮疹出現の約2週間前に感染したと考えられる。"
+      },
+      {
+        "label_official": "5",
+        "text": "副腎皮質ステロイド薬を用いる場合、抗ウイルス薬を併用する。"
+      }
+    ],
+    "answer_official_label": [
+      "1",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "病態について、適切なものを2つ選んでください。",
+    "direction": "correct",
+    "selection": "all",
+    "selection_count": 2
+  },
+  "segments": [
+    {
+      "id": "q165.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問165。病態。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q165.c02",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "60歳男性。仕事が忙しく睡眠不足が続いていた。ある日、右側胸部にかゆみを伴った皮疹が現れ、強い痛みも生じたため受診し、帯状疱疹と診断された。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q165.c03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "この患者に関する記述のうち、適切なのはどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q165.c04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。疲労やストレスが発症の要因となった可能性が高い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q165.c05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。皮疹は血管に沿って全身に拡がっていく。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q165.c06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。病原体は麻しんと同じである。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q165.c07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。皮疹出現の約2週間前に感染したと考えられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q165.c08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。副腎皮質ステロイド薬を用いる場合、抗ウイルス薬を併用する。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q165.c09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "病態について、適切なものを2つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q165.c10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番、疲労やストレスが発症の要因となった可能性が高い。5番、副腎皮質ステロイド薬を用いる場合、抗ウイルス薬を併用するです。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q165.c11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、疲労やストレスが発症の要因となった可能性が高い。帯状疱疹は潜伏していた水痘・帯状疱疹ウイルスの再活性化によって起こる。疲労などが誘因となり得る。設問ではステロイドを使用する場合の抗ウイルス薬併用を問う。疲労やストレスは再活性化の誘因となることがあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q165.c12",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、副腎皮質ステロイド薬を用いる場合、抗ウイルス薬を併用する。ステロイドを併用する場合でも抗ウイルス薬による治療を行います。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q165.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、皮疹は血管に沿って全身に拡がっていく。典型的な皮疹は感覚神経の支配領域に沿って現れる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q165.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、病原体は麻しんと同じである。麻しんウイルスと水痘・帯状疱疹ウイルスは別のウイルスです。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q165.c15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、皮疹出現の約2週間前に感染したと考えられる。帯状疱疹は通常、過去の感染に由来するウイルスの再活性化で起こる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q165.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "疲労などが誘因となり得る。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "疲労やストレスが発症の要因となった可能性が高い",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "皮疹は血管に沿って全身に拡がっていく",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "病原体は麻しんと同じである",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "皮疹出現の約2週間前に感染したと考えられる",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "副腎皮質ステロイド薬を用いる場合、抗ウイルス薬を併用する",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q165.c11",
+        "q165.c12"
+      ],
+      "kind": "table",
+      "title": "病態",
+      "rows": [
+        [
+          "1番",
+          "帯状疱疹は潜伏していた水痘・帯状疱疹ウイルスの再活性化によって起こる"
+        ],
+        [
+          "5番",
+          "ステロイドを併用する場合でも抗ウイルス薬による治療を行う"
+        ]
+      ]
+    }
+  ]
+}

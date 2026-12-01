@@ -1,0 +1,349 @@
+{
+  "question_id": "yakuzaishi-2022-annual-theory-q150",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/000915526.pdf#page=42",
+    "answer_url": "https://www.mhlw.go.jp/content/000917940.pdf#page=1"
+  },
+  "original": {
+    "prompt": "新規感染症予防のために新しいワクチンが開発された。臨床試験ではワクチン接種群では2 万人のうち10 人が発症、プラセボ接種群では2 万人のうち200 人が発症し、ワクチンの有効率は95％であった。この新しいワクチンの接種費用は1人当たり1 万円で、その他の費用は考慮しない場合、このワクチンの増分費用効果比（1 人の発症を防ぐための費用）として、最も近い値はどれか。1つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 万円/人"
+      },
+      {
+        "label_official": "2",
+        "text": "10 万円/人"
+      },
+      {
+        "label_official": "3",
+        "text": "20 万円/人"
+      },
+      {
+        "label_official": "4",
+        "text": "100 万円/人"
+      },
+      {
+        "label_official": "5",
+        "text": "200 万円/人"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "新規感染症予防について、当てはまるものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q150.c01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問150。新規感染症予防。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q150.c02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "新規感染症予防のために新しいワクチンが開発された。臨床試験ではワクチン接種群では2 万人のうち10 人が発症、プラセボ接種群では2 万人のうち200 人が発症し、ワクチンの有効率は95、パーセント、であった。この新しいワクチンの接種費用は1人当たり1 万円で、その他の費用は考慮しない場合、このワクチンの増分費用効果比、1 人の発症を防ぐための費用、として、最も近い値はどれか。1つ選べ。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q150.c03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1 万円、スラッシュ、人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q150.c04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。10 万円、スラッシュ、人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q150.c05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。20 万円、スラッシュ、人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q150.c06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。100 万円、スラッシュ、人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q150.c07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。200 万円、スラッシュ、人。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q150.c08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "新規感染症予防について、当てはまるものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q150.c09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、100 万円、スラッシュ、人です。",
+      "transform_codes": [
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q150.c10",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "条件として使う値を整理します。10 人、200 人、95、パーセント、1人、1 人です。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q150.c11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、100 万円、スラッシュ、人。両群で人数が同じなので、予防できた発症は200、マイナス、10、イコール、190人と読める。2万人を接種する費用は2億円で、190人で割ると1人の発症予防あたり約105万円となります。2億円、割る、190人、ほぼ等しい、105万円、スラッシュ、人で、最も近い。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q150.c12",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、1 万円、スラッシュ、人。1万円は接種1人の費用であり、発症1人を防ぐための費用とは異なります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q150.c13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、10 万円、スラッシュ、人。両群の発症率の差は0.95ポイントなので、10万円では届かない。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q150.c14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、20 万円、スラッシュ、人。20万円より大きく、約105万円となります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q150.c15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、200 万円、スラッシュ、人。200万円は算出した約105万円を大きく上回る。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q150.c16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2万人を接種する費用は2億円で、190人で割ると1人の発症予防あたり約105万円となります。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1 万円/人",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "10 万円/人",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "20 万円/人",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "100 万円/人",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "200 万円/人",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q150.c11",
+      "kind": "calc",
+      "title": "新規感染症予防",
+      "rows": [
+        [
+          "条件",
+          "10 人、200 人、95%、1人"
+        ],
+        [
+          "途中1",
+          "両群で人数が同じなので、予防できた発症は200−10=190人と読める"
+        ],
+        [
+          "途中2",
+          "2万人を接種する費用は2億円で、190人で割ると1人の発症予防あたり約105万円となる"
+        ],
+        [
+          "結果",
+          "100 万円/人"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "10 人",
+        "200 人",
+        "95%",
+        "1人",
+        "1 人"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "%",
+      "meaning": "演算・表記の記号",
+      "reading": "パーセント"
+    },
+    {
+      "literal": "/",
+      "meaning": "演算・表記の記号",
+      "reading": "スラッシュ"
+    },
+    {
+      "literal": "−",
+      "meaning": "演算・表記の記号",
+      "reading": "マイナス"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・表記の記号",
+      "reading": "イコール"
+    },
+    {
+      "literal": "÷",
+      "meaning": "演算・表記の記号",
+      "reading": "割る"
+    },
+    {
+      "literal": "≒",
+      "meaning": "演算・表記の記号",
+      "reading": "ほぼ等しい"
+    }
+  ]
+}
