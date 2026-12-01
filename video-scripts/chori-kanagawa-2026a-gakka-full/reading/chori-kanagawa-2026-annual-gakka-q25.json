@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。食品添加物は、ジブチルヒドロキシトルエン、ビー、エイチ、ティー。用途は、発色剤。",
+      "say": "正解は2番。ビーエイチティーと発色剤の組合せです。",
       "transform_codes": [
         "format",
         "label"
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ビー、エイチ、ティーは油脂などの酸化を防止する添加物で、発色剤ではありません。",
+      "say": "2番は、ジブチルヒドロキシトルエンを発色剤としています。ビーエイチティーは略称です。油脂などが酸化して品質が落ちるのを防ぐ、酸化防止剤に分類されます。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。亜硫酸ナトリウムは、対象食品や使用量の基準に従って漂白などに用いられる。",
+      "say": "1番。亜硫酸ナトリウムと漂白剤の組合せです。定められた食品や量などの基準に沿って使います。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。サッカリンナトリウムは強い甘味を付ける甘味料です。",
+      "say": "3番。サッカリンナトリウムと甘味料の組合せです。少しの量で甘みを付けます。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。オルトフェニルフェノールは、かんきつ類などの防かび用途に用いられる。",
+      "say": "4番。オルトフェニルフェノールと防かび剤の組合せです。かんきつ類などで、かびを防ぐ目的で使われます。",
       "transform_codes": [
         "label"
       ],
@@ -159,7 +159,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビー、エイチ、ティーは油脂などの酸化を防止する添加物で、発色剤ではありません。",
+      "say": "ビーエイチティーの用途は、油脂などの酸化を防ぐことです。",
       "transform_codes": [
         "format",
         "label"
@@ -170,7 +170,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "亜硫酸ナトリウム ― 漂白剤",
       "error_span": null,
       "reason_mode": "detailed",
@@ -178,7 +178,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ジブチルヒドロキシトルエン（BHT） ― 発色剤",
       "error_span": "ジブチルヒドロキシトルエン（BHT） ― 発色剤",
       "reason_mode": "detailed",
@@ -186,7 +186,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "サッカリンナトリウム ― 甘味料",
       "error_span": null,
       "reason_mode": "detailed",
@@ -194,7 +194,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "オルトフェニルフェノール（OPP） ― 防かび（防ばい）剤",
       "error_span": null,
       "reason_mode": "detailed",
@@ -211,6 +211,32 @@
       "literal": "OPP",
       "meaning": "英字・略号",
       "reading": "オー、ピー、ピー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "食品添加物の用途",
+      "rows": [
+        [
+          "亜硫酸ナトリウム",
+          "漂白剤"
+        ],
+        [
+          "BHT",
+          "酸化防止剤"
+        ],
+        [
+          "サッカリンナトリウム",
+          "甘味料"
+        ],
+        [
+          "OPP",
+          "防かび剤"
+        ]
+      ],
+      "caption": "発色と酸化防止を区別",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。記述イと記述エです。",
+      "say": "正解は2番。イとエの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "食品衛生基準行政は2024年4月に消費者庁に移管された。食品表示制度も消費者庁が運用する。",
+      "say": "2番はイとエです。イは、食品などの衛生規格基準を作る役割です。この基準を担当する業務は2024年4月に消費者庁へ移りました。エは食品表示制度の運用で、これも消費者庁の役割です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -126,7 +126,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。食品等の衛生規格基準の策定は消費者庁の役割だが、食生活指導はここで問う役割には当たらない。",
+      "say": "1番。アとイです。衛生規格基準を作るイは当てはまります。食生活の指導を挙げるアは、この組合せには入りません。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。輸入食品の監視は、厚生労働省の検疫所などが担う。",
+      "say": "3番。アとウです。ウの輸入食品の監視は厚生労働省の検疫所などが行います。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。食品表示制度の運用は合うが、輸入食品の監視は厚生労働省などの役割です。",
+      "say": "4番。ウとエです。エの表示制度は消費者庁ですが、ウの輸入食品監視は別の機関です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品衛生基準行政は2024年4月に消費者庁に移管された。",
+      "say": "消費者庁が担当する衛生基準や表示と、輸入時の検査を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,6 +215,28 @@
       "literal": "エ",
       "meaning": "記述のラベル",
       "reading": "記述エ。"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "食品行政の担当",
+      "rows": [
+        [
+          "食品の衛生規格基準を策定",
+          "消費者庁"
+        ],
+        [
+          "食品表示制度を運用",
+          "消費者庁"
+        ],
+        [
+          "輸入食品を監視",
+          "厚生労働省の検疫所など"
+        ]
+      ],
+      "caption": "基準を作る役割と監視を分ける",
+      "after_segment": "reason-main"
     }
   ]
 }

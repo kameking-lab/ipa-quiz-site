@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。香の物とは、香り高い吸い物である。",
+      "say": "正解は4番。香の物を香り高い吸い物とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "香の物は漬物を指し、香りを添えた吸い物とは異なる。",
+      "say": "4番は、香の物を香りの強い吸い物としています。懐石でいう香の物は漬物です。汁物の呼び名ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。懐石料理は茶事に先立って供される、空腹をしのぐ程度の食事として発達した。",
+      "say": "1番。お茶をおいしく飲むため空腹をしのぐ食事という記述です。懐石は茶事で茶を飲む前に出される食事です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。向付には刺身や酢の物などが用いられる。",
+      "say": "2番。向付に刺身やなます、昆布締めなどが使われるという記述です。刺身や酢で調えた料理などを盛ります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。八寸には、山の幸や海の幸などの酒肴を盛り付ける。",
+      "say": "3番。八寸に山や海の珍味を盛るという記述です。山の幸や海の幸を酒の肴として出します。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "香の物は漬物を指し、香りを添えた吸い物とは異なる。",
+      "say": "香の物は漬物、八寸は山や海の食材を用いた酒の肴です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "お茶を美味しく飲むための空腹しのぎ程度の食事である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -169,15 +169,15 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "向付には、刺身やなます、昆布締めなどが用いられることが多い。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "八寸は、山海の珍味を盛りつけたものである。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,11 +185,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "香の物とは、香り高い吸い物である。",
       "error_span": "香の物とは、香り高い吸い物である。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "懐石料理の名前と内容",
+      "rows": [
+        [
+          "向付",
+          "刺身、なます、昆布締めなど"
+        ],
+        [
+          "八寸",
+          "山と海の酒の肴"
+        ],
+        [
+          "香の物",
+          "漬物"
+        ]
+      ],
+      "caption": "献立の呼び名を対応",
+      "after_segment": "reason-main"
     }
   ]
 }

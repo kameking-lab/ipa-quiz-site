@@ -116,7 +116,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "細菌性赤痢は三類感染症で、飲食物に直接接触する業務が就業制限の対象になる。",
+      "say": "3番の細菌性赤痢は、感染症法の三類感染症です。患者などが飲食物に直接触れる仕事を通じて感染を広げるおそれがあるため、法律により仕事の一部が制限されることがあります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -124,7 +124,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。麻しんは五類感染症であり、設問の法令上の就業制限の対象には当たらない。",
+      "say": "1番。麻しんは五類感染症で、設問が尋ねる就業制限の対象に入りません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。狂犬病は四類感染症で、設問が問う就業制限の対象には当たらない。",
+      "say": "2番。狂犬病は四類感染症です。この就業制限の対象には入りません。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エー型肝炎は四類感染症で、ここで問う就業制限の対象には当たらない。",
+      "say": "4番。エー型肝炎は四類感染症です。同じく設問の就業制限の対象ではありません。",
       "transform_codes": [
         "format",
         "label"
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細菌性赤痢は三類感染症で、飲食物に直接接触する業務が就業制限の対象になる。",
+      "say": "食品を直接扱う業務の就業制限と、三類感染症を結び付けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "麻しん",
       "error_span": "麻しん",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -199,6 +199,28 @@
       "literal": "A",
       "meaning": "英字・略号",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "感染症法の分類",
+      "rows": [
+        [
+          "細菌性赤痢",
+          "3類、食品を直接扱う業務に就業制限"
+        ],
+        [
+          "狂犬病・A型肝炎",
+          "4類"
+        ],
+        [
+          "麻しん",
+          "5類"
+        ]
+      ],
+      "caption": "制限がかかる業務も確認",
+      "after_segment": "reason-main"
     }
   ]
 }

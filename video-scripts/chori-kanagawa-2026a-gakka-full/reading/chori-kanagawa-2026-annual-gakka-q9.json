@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。乳児又は幼児に対しての健康診査に関する事項です。",
+      "say": "正解は3番。乳児や幼児に対する健康診査です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "乳幼児の健康診査は主に母子保健法に基づく市町村の事業であり、この形では地域保健法第6条に列挙されていない。",
+      "say": "3番は、乳児や幼児への健康診査です。乳幼児健診は、主に母子保健法に基づき市町村が行います。設問は地域保健法に列挙された保健所の事業を聞いています。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。衛生上の試験と検査は、地域保健法第6条の保健所の事業です。",
+      "say": "1番。衛生上の試験や検査は、地域保健法第6条にある保健所の事業です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。栄養の改善と食品衛生はいずれも同条に列挙されている。",
+      "say": "2番。栄養の改善と食品衛生も、地域保健法にある保健所の事業に入ります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。感染症その他の疾病の予防は保健所の事業に含まれる。",
+      "say": "4番。感染症などの疾病の予防は、保健所が担う事業です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "乳幼児の健康診査は主に母子保健法に基づく市町村の事業であり、この形では地域保健法第6条に列挙されていない。",
+      "say": "健診を行う機関と、事業の根拠になる法律を合わせて見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,23 +161,23 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "衛生上の試験及び検査に関する事項",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "栄養の改善及び食品衛生に関する事項",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "乳児又は幼児に対しての健康診査に関する事項",
       "error_span": "乳児又は幼児に対しての健康診査に関する事項",
       "reason_mode": "detailed",
@@ -185,11 +185,29 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "感染症その他の疾病の予防に関する事項",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "地域保健と乳幼児健診",
+      "rows": [
+        [
+          "地域保健法 第6条",
+          "保健所の衛生検査や食品衛生、疾病予防など"
+        ],
+        [
+          "母子保健法",
+          "市町村による乳幼児の健康診査"
+        ]
+      ],
+      "caption": "法令と実施機関に注目",
+      "after_segment": "reason-main"
     }
   ]
 }

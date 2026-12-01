@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。動植物は、トリカブト。有毒成分は、リナマリン。",
+      "say": "正解は4番。トリカブトとリナマリンの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "トリカブトにはアコニチン類が含まれる。リナマリンはキャッサバなどに含まれる青酸配糖体です。",
+      "say": "4番は、トリカブトの成分をリナマリンとしています。トリカブトにはアコニチン類が含まれます。食用の野草と区別できないときは食べないことが中毒予防になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。バラハタなどの魚によるシガテラ食中毒には、シガトキシンなどが関わる。",
+      "say": "1番。バラハタとシガトキシンの組合せです。バラハタなどが原因のシガテラ食中毒に関わる成分です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。イヌサフランを誤食するとコルヒチンによる中毒が起こる。",
+      "say": "2番。イヌサフランとコルヒチンの組合せです。食用植物と見誤って食べると、中毒を起こすことがあります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ふぐ毒の代表的成分はテトロドトキシンです。",
+      "say": "3番。フグとテトロドトキシンの組合せです。フグ毒の代表的な成分です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "トリカブトにはアコニチン類が含まれる。",
+      "say": "トリカブトの有毒成分はアコニチン類です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "バラハタ ― シガトキシン",
       "error_span": null,
       "reason_mode": "detailed",
@@ -169,7 +169,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "イヌサフラン ― コルヒチン",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,19 +177,45 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "フグ ― テトロドトキシン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "トリカブト ― リナマリン",
       "error_span": "トリカブト ― リナマリン",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "自然毒の代表例",
+      "rows": [
+        [
+          "バラハタ",
+          "シガトキシン"
+        ],
+        [
+          "イヌサフラン",
+          "コルヒチン"
+        ],
+        [
+          "フグ",
+          "テトロドトキシン"
+        ],
+        [
+          "トリカブト",
+          "アコニチン類"
+        ]
+      ],
+      "caption": "植物や魚の名前と成分を照合",
+      "after_segment": "reason-main"
     }
   ]
 }

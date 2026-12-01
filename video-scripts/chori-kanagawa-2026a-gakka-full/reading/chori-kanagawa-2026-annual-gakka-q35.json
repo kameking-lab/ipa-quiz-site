@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。植物性異物には、木片、毛髪がある。",
+      "say": "正解は2番。木片と毛髪を植物性異物とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "木片は植物性異物だが、毛髪は動物性異物に分類される。",
+      "say": "2番は、木片と毛髪の両方を植物性異物としています。木は植物なので木片は植物性です。一方、毛髪は人などに由来するので、動物性異物です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。金属片やガラス片は、無機物に由来する鉱物性異物です。",
+      "say": "1番。金属やガラスを鉱物性異物とする記述です。これらは動物や植物に由来しない無機物です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。窓を網戸などで覆うことは、外部からの害虫などの侵入を防ぐのに役立つ。",
+      "say": "3番。ねずみや昆虫を防ぐため網戸を付けるという記述です。開口部を通って外から入るのを防ぐ対策です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。帽子を使用して髪を覆うことで、作業中の毛髪の落下、混入を防ぎやすくなる。",
+      "say": "4番。帽子をかぶって毛髪の混入を防ぐという記述です。髪を覆って食材への落下を防ぎます。",
       "transform_codes": [
         "format",
         "label"
@@ -154,7 +154,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "木片は植物性異物だが、毛髪は動物性異物に分類される。",
+      "say": "食品の異物は、入った物の由来で分類します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "鉱物性異物には、金属、ガラスがある。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -170,7 +170,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "植物性異物には、木片、毛髪がある。",
       "error_span": "植物性異物には、木片、毛髪がある。",
       "reason_mode": "detailed",
@@ -178,7 +178,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ねずみや昆虫の調理場への侵入防止策として、調理場の窓に網戸を設置する対策がある。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -186,11 +186,33 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "毛髪の混入防止策として、作業中に帽子を着用する対策がある。",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "異物の由来",
+      "rows": [
+        [
+          "動物性",
+          "毛髪など"
+        ],
+        [
+          "植物性",
+          "木片など"
+        ],
+        [
+          "鉱物性",
+          "金属片やガラス片など"
+        ]
+      ],
+      "caption": "対策は混入経路に合わせる",
+      "after_segment": "reason-main"
     }
   ]
 }

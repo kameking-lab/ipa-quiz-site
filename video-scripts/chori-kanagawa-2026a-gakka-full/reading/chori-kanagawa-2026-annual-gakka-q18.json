@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。食物繊維は、植物性食品のみに含まれる。",
+      "say": "正解は4番。食物繊維が植物性食品だけに含まれるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "きのこなど植物以外の食品にも、ヒトの消化酵素では消化されにくい食物繊維が含まれる。",
+      "say": "4番は、食物繊維が植物性食品だけに含まれるとしています。食物繊維は、人の消化酵素で分解されにくい成分です。例えば、植物とは別の仲間であるきのこにも含まれます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ガラクトースは、乳糖を構成する単糖の一つです。",
+      "say": "1番。ガラクトースは単糖です。乳糖を作る糖の一つです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。グルコースはブドウ糖とも呼ばれる単糖で、糖類に該当します。",
+      "say": "2番。グルコースを糖類に入れるという記述です。ブドウ糖とも呼ばれる単糖です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。でん粉はブドウ糖がつながった多糖で、炭水化物です。",
+      "say": "3番。穀類やいも類のでん粉は炭水化物という記述です。ブドウ糖が多くつながったものです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "きのこなど植物以外の食品にも、ヒトの消化酵素では消化されにくい食物繊維が含まれる。",
+      "say": "食物繊維は、植物のほか、きのこなどにも含まれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,15 +161,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ガラクトースは、単糖類である。",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "グルコースは、炭水化物のうち、糖類に分類される。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "穀類やいも類に含まれるでん粉は、炭水化物の一種である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,11 +185,12 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "食物繊維は、植物性食品のみに含まれる。",
       "error_span": "食物繊維は、植物性食品のみに含まれる。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
-  ]
+  ],
+  "visuals": []
 }

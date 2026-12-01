@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "発色剤には、物質名とともに用途名の表示が原則として必要です。",
+      "say": "1番の発色剤は、食品の色を保つなどの目的で使われます。食品表示では物質名と、発色剤という用途名を両方示すのが原則です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。膨張剤は、条件を満たすと一括名で表示できる区分です。",
+      "say": "2番。膨張剤は、生地をふくらませる用途です。条件を満たせば、個別の物質名をまとめた一括名で表示できます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。香料は、用途名と物質名の併記ではなく一括名表示が認められる。",
+      "say": "3番。香料は、香りを付ける用途です。一括名として香料と表示できます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。乳化剤は、条件を満たせば一括名で表示できます。",
+      "say": "4番。乳化剤は、水と油などを混ざった状態に保つ用途です。条件を満たせば一括名で表示できます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "食品添加物の表示では、添加物の物質名と、使用目的を示す用途名を区別します。",
+      "say": "発色剤は、物質名だけでなく用途名も示します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,8 +188,26 @@
       "verdict": "incorrect",
       "judgement_span": "乳化剤",
       "error_span": "乳化剤",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "添加物の表示方法",
+      "rows": [
+        [
+          "発色剤",
+          "物質名と用途名を併記"
+        ],
+        [
+          "膨張剤・香料・乳化剤",
+          "条件により一括名で表示可"
+        ]
+      ],
+      "caption": "用途によって表示方法が異なる",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ろ過とは、食品を砕いたり、すりつぶしたりして粉状にする操作である。",
+      "say": "正解は4番。砕いたりすりつぶしたりする操作をろ過とする記述です。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "砕いたりすりつぶしたりするのは粉砕である。ろ過は液体と固体などをろ材で分ける操作です。",
+      "say": "4番は、食材を砕いたりすりつぶしたりすることをろ過としています。これは粉砕や磨砕です。ろ過は、茶こしのような道具で液体を通し、固形物と分ける操作です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。洗浄は食品の表面の汚れなどを水などで取り除く操作です。",
+      "say": "1番。食品表面の汚れを水で落とすのが洗浄です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。浸漬は食材を水や調味液などに漬ける操作です。",
+      "say": "2番。固形の食品を水や調味液などに漬けるのが浸漬です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。混合は複数の材料を混ぜ、全体を均一にする操作です。",
+      "say": "3番。2種類以上の食材を混ぜ、全体を均一にするのが混合です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "砕いたりすりつぶしたりするのは粉砕です。",
+      "say": "ろ過はこして分ける操作、粉砕は砕いて細かくする操作です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,15 +161,15 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "洗浄とは、食品表面に付着した汚れを水で除去する操作である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "浸漬とは、固形の食品を水やその他の液体に漬ける操作である。",
       "error_span": null,
       "reason_mode": "brief",
@@ -177,19 +177,45 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "混合とは、2種類以上の食品を均一にする操作である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ろ過とは、食品を砕いたり、すりつぶしたりして粉状にする操作である。",
       "error_span": "ろ過とは、食品を砕いたり、すりつぶしたりして粉状にする操作である。",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "非加熱の調理操作",
+      "rows": [
+        [
+          "洗浄",
+          "汚れを除く"
+        ],
+        [
+          "浸漬",
+          "液体に漬ける"
+        ],
+        [
+          "混合",
+          "材料を均一に混ぜる"
+        ],
+        [
+          "ろ過",
+          "液体と固形物などを分ける"
+        ]
+      ],
+      "caption": "砕いて細かくするのは粉砕・磨砕",
+      "after_segment": "reason-main"
     }
   ]
 }

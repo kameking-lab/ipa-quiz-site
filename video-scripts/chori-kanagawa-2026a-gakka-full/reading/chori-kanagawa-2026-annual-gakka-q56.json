@@ -108,7 +108,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。牛乳中で煮ると、やわらかくなる。",
+      "say": "正解は1番。牛乳で煮ると野菜や果物がやわらかくなるという記述です。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "牛乳のカルシウムがペクチンと結びつくと、組織が硬くなり、軟化しにくい。",
+      "say": "1番は、牛乳で煮るとやわらかくなるとしています。牛乳のカルシウムが、野菜や果物の細胞をつなぐペクチンと結び付くと、組織が崩れにくくなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -126,7 +126,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。80度以上でのゆで加熱ではペクチンの分解や可溶化が進み、軟らかくなる。",
+      "say": "2番。80度以上の湯でゆでるとやわらかくなるという記述です。熱でペクチンが分解されたり溶け出したりして、組織が崩れやすくなります。",
       "transform_codes": [
         "format",
         "label",
@@ -138,7 +138,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。食塩のナトリウムがペクチンの結合に影響し、野菜が軟らかくなりやすい。",
+      "say": "3番。塩水でゆでるとやわらかくなるという記述です。条件によって食塩のナトリウムがペクチンの結び付きに影響し、軟化しやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。弱酸性ではペクチンの分解が抑えられ、野菜や果物の組織は軟化しにくい。",
+      "say": "4番。ピーエイチ4付近でゆでるとかたくなるという記述です。弱い酸性ではペクチンの分解が抑えられ、組織のかたさが残りやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "牛乳のカルシウムがペクチンと結びつくと、組織が硬くなり、軟化しにくい。",
+      "say": "ペクチンの状態によって、煮た野菜や果物のかたさが変わります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,7 +166,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "牛乳中で煮ると、やわらかくなる。",
       "error_span": "牛乳中で煮ると、やわらかくなる。",
       "reason_mode": "detailed",
@@ -174,7 +174,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "80 ℃以上のゆで水でゆでると、やわらかくなる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -182,7 +182,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "塩水でゆでると、やわらかくなる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -190,7 +190,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "pH 4付近でゆでると、固くなる。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -207,6 +207,32 @@
       "literal": "pH",
       "meaning": "略号",
       "reading": "ピーエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "ペクチンと加熱後のかたさ",
+      "rows": [
+        [
+          "牛乳",
+          "カルシウムと結び付き軟化しにくい"
+        ],
+        [
+          "80 ℃以上でゆでる",
+          "分解や溶け出しで軟化"
+        ],
+        [
+          "塩水",
+          "ナトリウムの影響で軟化しやすい"
+        ],
+        [
+          "pH 4付近",
+          "分解が抑えられかたさが残りやすい"
+        ]
+      ],
+      "caption": "ゆで水の条件で変わる",
+      "after_segment": "reason-main"
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。記述アと記述イです。",
+      "say": "正解は1番。アのアスパルテームとイのグリチルリチンです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "アスパルテームは高甘味度甘味料で、グリチルリチンは甘草の甘味成分です。",
+      "say": "1番はアのアスパルテームとイのグリチルリチンです。アスパルテームは少量で強い甘みを示し、グリチルリチンは甘草に含まれる甘み成分です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -125,7 +125,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ナリンギンはかんきつ類の苦味、フムロンはホップに由来する苦味に関わる。",
+      "say": "2番。ナリンギンとフムロンです。ナリンギンは柑橘の苦み、フムロンはホップの苦みに関わります。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。アスパルテームは甘味を持つが、フムロンはホップの苦味に関わる。",
+      "say": "3番。アスパルテームとフムロンです。アスパルテームは甘味ですが、フムロンはホップの苦みに関係します。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。グリチルリチンは甘味を持つが、ナリンギンはグレープフルーツなどの苦味成分です。",
+      "say": "4番。グリチルリチンとナリンギンです。グリチルリチンは甘味で、ナリンギンはグレープフルーツなどの苦味です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アスパルテームは高甘味度甘味料で、グリチルリチンは甘草の甘味成分です。",
+      "say": "この4つは、甘味の2つと苦味に関わる2つに分けられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,6 +192,24 @@
       "error_span": "イ、ウ",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "甘味と苦味の成分",
+      "rows": [
+        [
+          "甘味",
+          "アスパルテーム、グリチルリチン"
+        ],
+        [
+          "苦味に関係",
+          "ナリンギン、フムロン"
+        ]
+      ],
+      "caption": "成分がどの味に関わるかを確認",
+      "after_segment": "reason-main"
     }
   ]
 }

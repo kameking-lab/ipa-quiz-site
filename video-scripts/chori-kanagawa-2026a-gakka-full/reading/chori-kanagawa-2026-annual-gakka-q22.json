@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。消化器は、小腸。主な働きは、糞便の形成。",
+      "say": "正解は4番。小腸と便の形成の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "糞便が形成されるのは主に大腸で、小腸は消化と栄養素の吸収を担う。",
+      "say": "4番は、便を作る働きを小腸と組み合わせています。小腸では消化が進み、栄養素が吸収されます。残った中身から水分などを吸収し、便を作るのは主に大腸です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胃酸による強い酸性は、食物とともに入った微生物の多くを死滅させる。",
+      "say": "1番。胃で食物を殺菌するという記述です。胃酸が強い酸性を示し、一緒に入った多くの微生物を減らします。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。膵臓はアミラーゼやリパーゼなどを含む膵液を分泌する。",
+      "say": "2番。膵臓が消化酵素を含む膵液を出すという記述です。膵液にはアミラーゼやリパーゼなどが含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。口腔では歯で食べ物をかみ砕く物理的消化が行われる。",
+      "say": "3番。口の中で物理的消化が起こるという記述です。歯で食べ物をかみ砕きます。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "糞便が形成されるのは主に大腸で、小腸は消化と栄養素の吸収を担う。",
+      "say": "小腸で栄養素を吸収し、大腸で便が作られます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -161,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "胃 ― 食物の殺菌作用",
       "error_span": null,
       "reason_mode": "detailed",
@@ -169,7 +169,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "膵臓 ― 消化酵素を含む膵液の分泌",
       "error_span": null,
       "reason_mode": "detailed",
@@ -177,7 +177,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "口腔 ― 物理的消化",
       "error_span": null,
       "reason_mode": "detailed",
@@ -185,11 +185,37 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "小腸 ― 糞便の形成",
       "error_span": "小腸 ― 糞便の形成",
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "steps",
+      "title": "消化管での役割",
+      "rows": [
+        [
+          "口",
+          "かみ砕く"
+        ],
+        [
+          "胃",
+          "胃酸で多くの微生物を減らす"
+        ],
+        [
+          "小腸",
+          "消化と栄養素の吸収"
+        ],
+        [
+          "大腸",
+          "水分を吸収し便を作る"
+        ]
+      ],
+      "caption": "膵臓は消化酵素を含む膵液を出す",
+      "after_segment": "reason-main"
     }
   ]
 }

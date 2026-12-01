@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。国名は、ベトナム。代表的な麺料理は、フォー。",
+      "say": "正解は1番。ベトナムとフォーの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "フォーは米粉から作る麺を使う、ベトナムの代表的な麺料理です。",
+      "say": "1番は、ベトナムのフォーです。米粉から作る平たい麺を用いる、ベトナムの代表的な麺料理です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -123,7 +123,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。サテはインドネシアなどの串焼き料理で、麺料理ではありません。",
+      "say": "2番。サテをトルコの麺料理としています。インドネシアなどで親しまれる串焼きです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。タンドリーチキンはインドなどに由来する鶏肉の焼き料理です。",
+      "say": "3番。タンドリーチキンをインドネシアの麺料理としています。インドなどに由来する鶏肉の焼き料理です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。シシカバブはトルコなどで知られる串焼き料理です。",
+      "say": "4番。シシカバブをインドの麺料理としています。トルコなどで知られる串焼きです。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "フォーは米粉から作る麺を使う、ベトナムの代表的な麺料理です。",
+      "say": "国名だけでなく、料理が麺料理に当てはまるかも確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,6 +190,32 @@
       "error_span": "インド ― シシカバブ",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "世界の料理と特徴",
+      "rows": [
+        [
+          "フォー",
+          "ベトナムの米粉の麺料理"
+        ],
+        [
+          "サテ",
+          "インドネシアなどの串焼き"
+        ],
+        [
+          "タンドリーチキン",
+          "インドなどの鶏肉料理"
+        ],
+        [
+          "シシカバブ",
+          "トルコなどの串焼き"
+        ]
+      ],
+      "caption": "麺を使うのはフォー",
+      "after_segment": "reason-main"
     }
   ]
 }

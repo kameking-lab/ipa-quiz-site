@@ -109,7 +109,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。有機フッ素化合物、ピーフォス、ピーフォア、を含まないこと。",
+      "say": "正解は4番。ピーフォスとピーフォアを含まないことです。",
       "transform_codes": [
         "format",
         "label"
@@ -120,7 +120,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピーフォスとピーフォアの水質基準は、出題時点では合算で1リットル当たり50ナノグラム以下です。含まないこと、とは定められていません。",
+      "say": "4番は、水道水がピーフォスとピーフォアを全く含まないことを求める記述です。出題時点では、2種類の濃度を足して、水1リットル当たり50ナノグラム以下とする基準です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -128,7 +128,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水道法が定める要件には、消毒に由来するものを除き、異常な臭味がないことが含まれる。",
+      "say": "1番。消毒によるものを除いて、異常なにおいや味がないことは水道水の要件です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水の外観はほとんど無色透明であることが求められる。",
+      "say": "2番。ほとんど無色透明であることは、水道水の外観の要件です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水道の水質要件には、異常な酸性やアルカリ性を呈しないことが含まれる。",
+      "say": "3番。異常な酸性やアルカリ性を示さないことは、水道水の性質に関する要件です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "水質基準では、物質によって不検出を求めるものと、濃度の上限を定めるものがあります。",
+      "say": "ピーフォスとピーフォアは、不検出を求めるのではなく、合計の濃度に上限があります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -166,31 +166,31 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "異常な臭味がないこと。ただし、消毒による臭味を除く。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "外観は、ほとんど無色透明であること。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "異常な酸性又はアルカリ性を呈しないこと。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "有機フッ素化合物（PFOS、PFOA）を含まないこと。",
       "error_span": "有機フッ素化合物（PFOS、PFOA）を含まないこと。",
       "reason_mode": "detailed",
@@ -213,6 +213,32 @@
     {
       "claim": "PFOS及びPFOAの合算の水質基準値",
       "source": "https://www.env.go.jp/water/pfas.html"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "飲料水の水質基準",
+      "rows": [
+        [
+          "PFOSとPFOAの合算",
+          "50 ng/L以下"
+        ],
+        [
+          "においと味",
+          "消毒由来を除き異常がない"
+        ],
+        [
+          "外観",
+          "ほとんど無色透明"
+        ],
+        [
+          "酸性・アルカリ性",
+          "異常を呈しない"
+        ]
+      ],
+      "caption": "有機フッ素化合物は濃度の上限を確認",
+      "after_segment": "reason-main"
     }
   ]
 }

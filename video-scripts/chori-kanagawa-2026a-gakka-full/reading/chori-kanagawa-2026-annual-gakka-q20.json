@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ビタミンシーは、ヒトの体内で合成できる。",
+      "say": "正解は4番。ヒトは体内でビタミンシーを合成できるという記述です。",
       "transform_codes": [
         "format",
         "label"
@@ -118,7 +118,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ヒトはビタミンシーを体内で合成できないので、食事から摂る必要があります。",
+      "say": "4番は、ヒトが体内でビタミンシーを作れるとしています。ヒトはビタミンシーを体内で合成できないので、食事からとる必要があります。",
       "transform_codes": [
         "format",
         "label"
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビタミンエー、ディー、イー、ケーの4種類が脂溶性ビタミンです。",
+      "say": "1番。脂溶性ビタミンは4種類という記述です。エー、ディー、イー、ケーが該当します。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ビタミンビー群など、水溶性ビタミンには補酵素の構成に関わるものがあります。",
+      "say": "2番。水溶性ビタミンには補酵素として働くものがあるという記述です。ビタミンビー群などが酵素の働きを助けます。",
       "transform_codes": [
         "format",
         "label"
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ビタミンイーは、生体膜の脂質などが酸化するのを抑える。",
+      "say": "3番。ビタミンイーには抗酸化作用があるという記述です。体内の脂質などが酸化するのを抑えます。",
       "transform_codes": [
         "format",
         "label"
@@ -162,7 +162,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ヒトはビタミンシーを体内で合成できないので、食事から摂る必要があります。",
+      "say": "ビタミンシーは水に溶けるビタミンで、食事からとります。",
       "transform_codes": [
         "format",
         "label"
@@ -173,7 +173,7 @@
   "explanations": [
     {
       "choice_label": "1",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "脂溶性ビタミンは、4種類である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -181,7 +181,7 @@
     },
     {
       "choice_label": "2",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "水溶性ビタミンは、補酵素として機能するものがある。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -189,7 +189,7 @@
     },
     {
       "choice_label": "3",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ビタミンEは、抗酸化作用をもつ。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -197,7 +197,7 @@
     },
     {
       "choice_label": "4",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ビタミンCは、ヒトの体内で合成できる。",
       "error_span": "ビタミンCは、ヒトの体内で合成できる。",
       "reason_mode": "detailed",
@@ -234,6 +234,28 @@
       "literal": "B",
       "meaning": "英字・略号",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ビタミンの分類と働き",
+      "rows": [
+        [
+          "脂溶性",
+          "A・D・E・Kの4種類"
+        ],
+        [
+          "ビタミンE",
+          "酸化を防ぐ"
+        ],
+        [
+          "ビタミンC",
+          "水溶性、食事からとる"
+        ]
+      ],
+      "caption": "溶けやすさと働きは別に整理",
+      "after_segment": "reason-main"
     }
   ]
 }

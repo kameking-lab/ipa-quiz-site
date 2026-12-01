@@ -107,7 +107,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄エーは体重、単位はキログラム。空欄ビーは身長、単位はメートル。",
+      "say": "正解は3番。体重を身長の二乗で割る組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "ビーエムアイは体重、キログラム、を身長、エム、の二乗で割って求める。",
+      "say": "3番は、キログラムで表した体重を、メートルで表した身長の二乗で割るという組合せです。例えば体重64キログラム、身長1.6メートルなら、まず1.6メートルに1.6メートルを掛けて2.56平方メートル。64キログラムをこの値で割ると、ビーエムアイは25です。",
       "transform_codes": [
         "format",
         "label",
@@ -129,7 +129,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。腹囲はビーエムアイの計算に使わない。分子には体重を用います。",
+      "say": "1番。腹囲を身長の二乗で割る組合せです。分子に入れるのは腹囲ではなく体重です。",
       "transform_codes": [
         "format",
         "label"
@@ -140,7 +140,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。身長はメートルで測って分母に置き、腹囲は計算に使わない。",
+      "say": "2番。身長を腹囲の二乗で割る組合せです。腹囲は使わず、二乗するのは身長です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。体重と身長の位置が逆で、二乗するのは身長です。",
+      "say": "4番。身長を体重の二乗で割る組合せです。体重が分子で、身長の二乗が分母です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーエムアイを計算するときには体重をキログラム、身長をメートルで表します。",
+      "say": "ビーエムアイは、体重を身長で2回割っても同じ値になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "身長（m） ― 体重（kg）",
       "error_span": "身長（m） ― 体重（kg）",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     }
   ],
@@ -214,6 +214,35 @@
       "literal": "m",
       "meaning": "英字・略号",
       "reading": "エム"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "体格指数BMIの求め方",
+      "rows": [
+        [
+          "条件の例",
+          "体重64 kg、身長1.6 m"
+        ],
+        [
+          "身長の二乗",
+          "1.6 m × 1.6 m = 2.56 m²"
+        ],
+        [
+          "体重を割る",
+          "64 kg ÷ 2.56 m² = 25 kg/m²"
+        ]
+      ],
+      "caption": "身長をメートルで表してから二乗",
+      "progressive": true,
+      "pinned_numbers": [
+        "64 kg",
+        "1.6 m",
+        "2.56 m²",
+        "25 kg/m²"
+      ],
+      "after_segment": "reason-main"
     }
   ]
 }

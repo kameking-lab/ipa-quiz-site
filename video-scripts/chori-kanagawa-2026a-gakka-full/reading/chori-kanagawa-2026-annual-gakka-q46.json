@@ -117,7 +117,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "熱伝導率は、一般的な鍋材では銅、アルミニウム、鉄の順に高い。",
+      "say": "3番のアルミニウムは、熱の伝わりやすさで銅と鉄の間に入ります。一般的な鍋の材料を熱伝導率の高い順に並べると、銅、アルミニウム、鉄です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -125,7 +125,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ステンレスの熱伝導率は一般に鉄より低い。",
+      "say": "1番。ステンレスは一般に鉄より熱を伝えにくく、銅と鉄の間には入りません。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。陶器は金属に比べて熱を伝えにくい。",
+      "say": "2番。陶器は金属と比べて熱を伝えにくい材料です。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。耐熱ガラスは熱衝撃に強い性質を持つが、鉄より熱を伝えやすいわけではありません。",
+      "say": "4番。耐熱ガラスは急な温度変化に耐えやすい材料です。鉄より熱を伝えやすいという意味ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "熱伝導率が高いほど、鍋の中で熱が伝わりやすくなります。",
+      "say": "熱伝導率は、材料の中を熱がどれくらい伝わりやすいかを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,6 +192,28 @@
       "error_span": "耐熱ガラス",
       "reason_mode": "detailed",
       "covered_by": "reason-4"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "table",
+      "title": "鍋材の熱伝導率が高い順",
+      "rows": [
+        [
+          "1",
+          "銅"
+        ],
+        [
+          "2",
+          "アルミニウム"
+        ],
+        [
+          "3",
+          "鉄"
+        ]
+      ],
+      "caption": "一般的な鍋の材料で比較",
+      "after_segment": "reason-main"
     }
   ]
 }

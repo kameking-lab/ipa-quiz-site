@@ -105,7 +105,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。かつおだしと昆布だしを合わせる。",
+      "say": "正解は4番。かつおだしと昆布だしを合わせることです。",
       "transform_codes": [
         "label"
       ],
@@ -115,7 +115,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "かつおだしのイノシン酸と昆布だしのグルタミン酸を合わせると、うま味が相乗的に強くなる。",
+      "say": "4番は、かつおだしと昆布だしを合わせるという例です。かつおだしのイノシン酸と、昆布だしのグルタミン酸を合わせると、片方だけの場合よりうま味が強くなります。これがうま味の相乗効果です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -123,7 +123,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。塩を少量加えてだしの味を際立たせる場合は、主に対比効果として扱う。",
+      "say": "1番。だし汁に少量の塩を入れるのは、異なる味でだしの味を引き立てる対比効果です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。砂糖を加えてコーヒーの苦味を弱める例は抑制効果です。",
+      "say": "2番。コーヒーに砂糖を加えて苦みを和らげるのは、抑制効果です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。少量の塩でおしるこの甘味を引き立てる例は対比効果です。",
+      "say": "3番。おしるこに少量の塩を入れて甘みを引き立てるのは、対比効果の例です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "かつおだしのイノシン酸と昆布だしのグルタミン酸を合わせると、うま味が相乗的に強くなる。",
+      "say": "2種類のうま味成分を合わせると、うま味が強く感じられます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -164,7 +164,7 @@
       "verdict": "incorrect",
       "judgement_span": "だし汁に少量の塩を入れる。",
       "error_span": "だし汁に少量の塩を入れる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-1"
     },
     {
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "コーヒーに砂糖を入れる。",
       "error_span": "コーヒーに砂糖を入れる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-2"
     },
     {
@@ -180,7 +180,7 @@
       "verdict": "incorrect",
       "judgement_span": "おしるこに少量の塩を入れる。",
       "error_span": "おしるこに少量の塩を入れる。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-3"
     },
     {
@@ -190,6 +190,28 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "味の効果",
+      "rows": [
+        [
+          "相乗",
+          "かつおだしと昆布だしを合わせてうま味を強める"
+        ],
+        [
+          "対比",
+          "塩少量でおしるこの甘みを引き立てる"
+        ],
+        [
+          "抑制",
+          "砂糖でコーヒーの苦みを和らげる"
+        ]
+      ],
+      "caption": "味を強める・引き立てる・抑えるを区別",
+      "after_segment": "reason-main"
     }
   ]
 }
