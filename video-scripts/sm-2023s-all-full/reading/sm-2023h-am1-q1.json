@@ -1,0 +1,289 @@
+{
+  "question_id": "sm-2023h-am1-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "0以上255以下の整数nに対して、next(n) = {n+1 (0 ≤ n < 255) ; 0 (n = 255) と定義する。next(n) と等しい式はどれか。ここで、x AND y 及び x OR y は、それぞれxとyを2進数表現にして、桁ごとの論理積及び論理和をとったものとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "(n+1) AND 255"
+      },
+      {
+        "label_official": "イ",
+        "text": "(n+1) AND 256"
+      },
+      {
+        "label_official": "ウ",
+        "text": "(n+1) OR 255"
+      },
+      {
+        "label_official": "エ",
+        "text": "(n+1) OR 256"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ネクストnと等しい式はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。整数の繰り上がり。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "0以上255以下の整数nに対して、ネクストnを定義します。nが0以上255未満なら、値はnに1を足したものです。nが255なら、値は0です。ネクストnと等しい式はどれか。ここで、xとyのアンド、及びxとyのオアは、それぞれxとyを2進数で表し、桁ごとの論理積、及び論理和を取ったものとする。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。nに1を足した値と255のアンド。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。nに1を足した値と256のアンド。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。nに1を足した値と255のオア。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。nに1を足した値と256のオア。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネクストnと等しい式はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。nに1を足した値と255のアンドです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「nに1を足した値と255のアンド」という内容でした。条件は、0、最初の値、255、最後の値、1、足す数です。255との論理積は下位8ビットだけを残します。nが255未満ならnプラス1が保たれ、255なら256の上位ビットが消えて0になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「nに1を足した値と256のアンド」という内容でした。256との論理積は9桁目のビットだけを残します。nが255未満なら結果は0、255なら256となり、求める循環の動作とは逆です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「nに1を足した値と255のオア」という内容でした。255との論理和は下位8ビットをすべて1にします。例えばnイコール0では1ではなく255となるため、nプラス1を保つという条件を満たしません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「nに1を足した値と256のオア」という内容でした。256との論理和は9桁目を必ず1にします。例えばnイコール0でも257となり、結果が0から255までに収まるnextの定義に反します。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "255との論理積は下位8ビットだけを残します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "(n+1) AND 255",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "(n+1) AND 256",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "(n+1) OR 255",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "(n+1) OR 256",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "(n)",
+      "meaning": "記号で指定された項目",
+      "reading": "、n、"
+    },
+    {
+      "literal": " < ",
+      "meaning": "不等号",
+      "reading": "は次の値より小さい。"
+    },
+    {
+      "literal": "≤",
+      "meaning": "以下",
+      "reading": "以下"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算または正の符号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "等号",
+      "reading": "イコール"
+    },
+    {
+      "literal": ";",
+      "meaning": "節の区切り",
+      "reading": "。"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "calc",
+      "title": "8ビットで整数を循環させる",
+      "rows": [
+        [
+          "0〜254",
+          "1を足した値は下位8ビットに収まる"
+        ],
+        [
+          "255",
+          "1を足すと256で、下位8ビットがすべて0"
+        ],
+        [
+          "下位8ビットを残す",
+          "(n + 1) AND 255"
+        ]
+      ],
+      "pinned_numbers": [
+        "0",
+        "255",
+        "1"
+      ],
+      "progressive": true,
+      "after_segment": "s09"
+    }
+  ]
+}

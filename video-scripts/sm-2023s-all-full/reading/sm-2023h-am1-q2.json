@@ -1,0 +1,281 @@
+{
+  "question_id": "sm-2023h-am1-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "平均が60,標準偏差が10の正規分布を表すグラフはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "グラフ (平均60,標準偏差10の正規分布、60にピーク)"
+      },
+      {
+        "label_official": "イ",
+        "text": "グラフ (平均60,標準偏差10の正規分布、60にピーク)"
+      },
+      {
+        "label_official": "ウ",
+        "text": "グラフ (二つのピークを持つ分布)"
+      },
+      {
+        "label_official": "エ",
+        "text": "グラフ (平均60,標準偏差10の正規分布、60にピーク)"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "平均が60、標準偏差が10の正規分布を表すグラフはどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。正規分布の中心と広がり。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure[0]",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "平均が60、標準偏差が10の正規分布を表すグラフはどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure[0]",
+      "say": "4つのグラフは横軸に値を取り、線の高さで分布の形を表しています。中心の位置、左右の形、目盛りの間隔が選ぶ手掛かりです。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。60が頂点の左右対称の釣鐘型で、60から右側の70までの幅が10です。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。60が頂点の細い釣鐘型で、左の55から右の65までの幅が10です。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。10と60の付近に山が2つあります。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。頂点は60で、左に50の目盛りがあります。山の左右の形が違い、左側へ長く広がります。",
+      "transform_codes": [
+        "label",
+        "formula",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "平均が60、標準偏差が10の正規分布を表すグラフはどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。60が頂点の左右対称の釣鐘型で、60から右側の70までの幅が10ですです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「60が頂点の左右対称の釣鐘型で、60から右側の70までの幅が10です」という内容でした。条件は、平均60、標準偏差10です。正規分布は、平均を中心に左右対称な釣鐘の形です。図の10は中心の60から片側へ測った幅です。平均60、標準偏差10の条件を満たします。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「60が頂点の細い釣鐘型で、左の55から右の65までの幅が10です」という内容でした。図の10は、中心の右側と左側を合わせた幅です。片側の幅は5です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「10と60の付近に山が2つあります」という内容でした。正規分布には平均の位置に山が1つあります。ここには山が2つあります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「頂点は60で、左に50の目盛りがあります。山の左右の形が違い、左側へ長く広がります」という内容でした。60の左と右の形が違います。正規分布は平均の位置で折り返すと左右が重なります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "正規分布は、平均を中心に左右対称な釣鐘の形です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "グラフ (平均60,標準偏差10の正規分布、60にピーク)",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ (平均60,標準偏差10の正規分布、60にピーク)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ (二つのピークを持つ分布)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "グラフ (平均60,標準偏差10の正規分布、60にピーク)",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": null
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure[0]",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "path": "figures/sa-2023h-am1-q2.png",
+      "page": 3
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "中心と片側の間隔",
+      "rows": [
+        [
+          "平均",
+          "中心60"
+        ],
+        [
+          "標準偏差",
+          "60から70まで、片側の間隔10"
+        ],
+        [
+          "曲線",
+          "中心を挟んで左右対称"
+        ]
+      ],
+      "after_segment": "s11"
+    }
+  ]
+}

@@ -1,0 +1,220 @@
+{
+  "question_id": "sm-2023h-am1-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/ps6vr70000010d6y-att/2023r05h_koudo_am1_ans.pdf"
+  },
+  "original": {
+    "prompt": "ボットネットにおいて C&C サーバが担う役割はどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "遠隔操作が可能なマルウェアに、情報収集及び攻撃活動を指示する。"
+      },
+      {
+        "label_official": "イ",
+        "text": "攻撃の踏み台となった複数のサーバからの通信を制御して遮断する。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "電子商取引事業者などへの偽のデジタル証明書の発行を命令する。"
+      },
+      {
+        "label_official": "エ",
+        "text": "不正な Web コンテンツのテキスト、画像及びレイアウト情報を一元的に管理する。"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "ボットネットにおいてC&Cサーバが担う役割はどれですか。1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。ボットネット。",
+      "transform_codes": [
+        "label",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ボットネットにおいてC&Cサーバが担う役割はどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。遠隔操作が可能なマルウェアに、情報収集及び攻撃活動を指示する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。攻撃の踏み台となった複数のサーバからの通信を制御して遮断する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。電子商取引事業者などへの偽のデジタル証明書の発行を命令する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。不正なWebコンテンツのテキスト、画像及びレイアウト情報を一元的に管理する。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s07",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ボットネットにおいてC&Cサーバが担う役割はどれですか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。遠隔操作が可能なマルウェアに、情報収集及び攻撃活動を指示するです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s09",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは「遠隔操作が可能なマルウェアに、情報収集及び攻撃活動を指示する」という内容でした。C&Cは感染した端末などに指令を送り、情報収集や攻撃を遠隔で実行させる役割です。複数のボットをまとめて操作する指揮、制御の中心になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは「攻撃の踏み台となった複数のサーバからの通信を制御して遮断する」という内容でした。踏み台からの通信を検知して遮断するのは防御側の対策です。C&Cサーバは一般に攻撃側がボットを制御するために使い、通信を止めて守る役割ではありません。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは「電子商取引事業者などへの偽のデジタル証明書の発行を命令する」という内容でした。偽の証明書の発行を命令することがC&Cサーバの基本的役割ではありません。主に感染したボットへ指令を出し、収集した情報などを受け取ります。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは「不正なWebコンテンツのテキスト、画像及びレイアウト情報を一元的に管理する」という内容でした。テキストや画像、レイアウトの管理はCMSに関する説明です。C&Cサーバの中心的な機能はコンテンツ編集ではなく、感染端末への指示と制御です。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "C&Cは感染した端末などに指令を送り、情報収集や攻撃を遠隔で実行させる役割です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "遠隔操作が可能なマルウェアに、情報収集及び攻撃活動を指示する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "攻撃の踏み台となった複数のサーバからの通信を制御して遮断する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "電子商取引事業者などへの偽のデジタル証明書の発行を命令する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "不正な Web コンテンツのテキスト、画像及びレイアウト情報を一元的に管理する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": null
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語句の区切り",
+      "reading": "、"
+    }
+  ]
+}
