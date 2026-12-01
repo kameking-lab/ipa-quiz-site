@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。気体の状態変化は、等温変化、断熱変化、ポリトロープ変化及び等圧変化の四つに限られる。",
+      "say": "正解はニ。気体の状態変化が4種類に限られる、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "等容変化などもあり、挙げられた四つだけには限定されません。",
+      "say": "ニは、等温、断熱、ポリトロープ、等圧の4種類しかないとしています。気体の状態は、温度、圧力、体積で表せます。ふたの閉まった硬い容器で体積を変えずに温める、等容変化もあります。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。温度一定なら圧力と体積の積が一定になるボイルの法則です。",
+      "say": "イの定温で圧力と体積が反比例する関係は、温度を変えないボイルの法則です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。圧力一定では体積は絶対温度に比例します。",
+      "say": "ロの定圧では、体積は絶対温度に比例します。絶対温度は、ケルビンで測る温度です。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。理想気体は状態方程式に従う気体のモデルです。",
+      "say": "ハの完全気体は、ボイルとシャールの法則を満たすように考えた、理想の気体です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "状態変化には、体積が一定の等容変化もあります。",
+      "say": "何を一定にした変化なのかを確かめると、状態変化を整理できます。",
       "transform_codes": [
         "format"
       ],
@@ -171,15 +171,15 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "一定量の気体を定温下で圧力を変えると、その体積は圧力に反比例する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "一定量の気体を定圧のもとで温度変化させると、その体積は絶対温度に比例する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -187,17 +187,17 @@
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ボイル・シャールの法則に従う気体を、完全気体(理想気体)という。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "四つに限られる",
-      "error_span": "四つに限られる",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -222,6 +222,38 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "table",
+      "title": "気体の状態変化の例",
+      "rows": [
+        [
+          "等温",
+          "温度が一定"
+        ],
+        [
+          "等圧",
+          "圧力が一定"
+        ],
+        [
+          "等容",
+          "体積が一定"
+        ],
+        [
+          "断熱",
+          "周囲と熱をやり取りしない"
+        ]
+      ],
+      "caption": "等容変化もある"
     }
   ]
 }

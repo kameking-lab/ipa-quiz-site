@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。制御対象の現象を予測し、あらかじめ操作量を調整する制御のことである。",
+      "say": "正解はニ。変化を予測して先回りする、という記述がフィードバック制御に当たりません。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "予測した変化を先回りして補償する説明はフィードフォワード制御です。",
+      "say": "ニの予測して先に操作量を調整する方法は、フィードフォワード制御です。フィードバック制御では、実際の結果を測ります。目標との違いに応じて操作を直します。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。出力の実測値を使って目標値へ近づけます。",
+      "say": "イは、測った現象を目標に近づけるという説明です。実際に出た結果を修正に使います。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。出力を戻す経路がある閉ループ制御です。",
+      "say": "ロの閉ループとは、出力の情報が入力側へ戻る、輪のような信号の流れです。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。変化を検出してから修正するため、応答には遅れが生じます。",
+      "say": "ハの反応遅れは、変化を測って目標と比べ、それから操作を直すために生じます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "フィードバック制御では、実際の出力を戻して目標との差を減らします。",
+      "say": "実際の結果を測ってから直すか、予測して先に手を打つかで区別します。",
       "transform_codes": [
         "format"
       ],
@@ -171,7 +171,7 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "制御対象の現象を用いて、目標値に一致させようとする制御のことである。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,25 +179,25 @@
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "出力側の信号を入力側に戻す信号経路が存在し、閉ループを形成する。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "制御対象の現象に対して比較・演算を行うので、反応遅れが出てしまう。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "制御対象の現象を予測し、あらかじめ操作量を調整する制御のことである。",
-      "error_span": "制御対象の現象を予測し、あらかじめ操作量を調整する制御のことである。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -222,6 +222,30 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "compare",
+      "title": "結果で直す制御と予測で動く制御",
+      "rows": [
+        [
+          "フィードバック",
+          "実際の結果を目標と比べて修正"
+        ],
+        [
+          "フィードフォワード",
+          "変化を予測して先に調整"
+        ]
+      ],
+      "caption": "操作を見直すために使う情報が違う"
     }
   ]
 }

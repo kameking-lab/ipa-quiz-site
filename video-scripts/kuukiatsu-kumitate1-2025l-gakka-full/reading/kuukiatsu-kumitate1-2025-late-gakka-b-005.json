@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。出力は、無負荷時の回転数のときに最大となる。",
+      "say": "正解はニ。無負荷の回転数で出力が最大になる、という記述が誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "出力はトルクと角速度の積で、無負荷回転数では外部に与えるトルクがほぼなく、最大出力にはなりません。",
+      "say": "ニは、負荷をつながないときの回転数で最大の出力になるとしています。出力は、回そうとする力であるトルクと回転の速さを掛けた値です。無負荷では速く回っても、外へ伝えるトルクがほとんどないため、最大出力にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。負荷が増えて低速になるほど発生トルクは大きくなる特性です。",
+      "say": "イの低速ほどトルクが高いというのは、負荷が増えて回転数が落ちるときの特性です。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。負荷の増加に伴って回転速度が下がります。",
+      "say": "ロの負荷が高いほど回転数が下がるという記述は、重い仕事ほど回転が遅くなることを示します。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。回転が速くなるほど単位時間当たりの空気消費量が増えます。",
+      "say": "ハは、回転が速いほど空気消費量が増えるという記述です。1秒当たりに使う空気が増える傾向があります。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "空気圧モータの出力は、回転速度とトルクの積で決まります。",
+      "say": "モータの出力は回転の速さと回す力の両方で決まります。",
       "transform_codes": [
         "format"
       ],
@@ -171,23 +171,23 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "トルクは、回転数が低いほど高い。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "回転数は、負荷が高くなるほど低くなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "空気消費量は、回転数が高くなるほど増加する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,9 +195,9 @@
     },
     {
       "choice_label": "ニ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "出力は、無負荷時の回転数のときに最大となる。",
-      "error_span": "出力は、無負荷時の回転数のときに最大となる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     }
@@ -222,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "compare",
+      "title": "空気圧モータの回転と出力",
+      "rows": [
+        [
+          "無負荷",
+          "回転は速いがトルクが小さい"
+        ],
+        [
+          "負荷が増える",
+          "回転数は低下"
+        ],
+        [
+          "出力",
+          "トルク × 回転の速さ"
+        ]
+      ],
+      "caption": "たくさん回るだけでは出力は大きくならない"
     }
   ]
 }

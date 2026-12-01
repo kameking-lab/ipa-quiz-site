@@ -111,7 +111,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、ハ。直流電源のプラス側が、茶色の線に結線されている。",
+      "say": "正解はハ。3線式スイッチの茶色は、直流電源のプラス側です。",
       "transform_codes": [
         "format",
         "label"
@@ -122,7 +122,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "3線式センサの一般的な配線では茶色が電源プラスです。",
+      "say": "ハは、茶色を直流電源のプラスに結ぶとしています。3線式では、電源を送る2本と、検出の結果を出す1本を使います。茶は電源のプラス、青はマイナス、黒は出力です。",
       "transform_codes": [
         "format"
       ],
@@ -132,17 +132,27 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。青色は電源のマイナス側で、出力線ではありません。",
+      "say": "イは、青を出力としています。青は直流電源のマイナスです。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "イ"
     },
     {
+      "id": "reveal-08.r2",
+      "role": "reason",
+      "source_ref": "choices[ロ]",
+      "say": "ロは、茶を出力としています。茶は直流電源のプラスに使います。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ロ"
+    },
+    {
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。黒色は出力線であり、電源マイナスは青色です。",
+      "say": "ニは、黒を電源のマイナスとしています。黒は検出結果を伝える出力線です。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +162,7 @@
       "id": "summary-12",
       "role": "summary",
       "source_ref": null,
-      "say": "この3線式の配線では、茶が電源プラス、青が電源マイナス、黒が出力です。",
+      "say": "磁気近接スイッチの茶と青が電源、黒が出力です。",
       "transform_codes": [
         "format"
       ],
@@ -173,8 +183,8 @@
       "verdict": "incorrect",
       "judgement_span": "出力側が、茶色の線に結線されている。",
       "error_span": "出力側が、茶色の線に結線されている。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "detailed",
+      "covered_by": "reveal-08.r2"
     },
     {
       "choice_label": "ハ",
@@ -218,6 +228,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reveal-08.r2",
+        "reason-11",
+        "summary-12"
+      ],
+      "kind": "table",
+      "title": "3線式NPNスイッチの線色",
+      "rows": [
+        [
+          "茶",
+          "直流電源のプラス"
+        ],
+        [
+          "青",
+          "直流電源のマイナス"
+        ],
+        [
+          "黒",
+          "出力"
+        ]
+      ],
+      "caption": "電源の2本と信号の1本を区別する"
     }
   ]
 }

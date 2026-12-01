@@ -125,7 +125,7 @@
       "id": "reveal-09",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解は、ハ。パイロットチェック弁です。",
+      "say": "正解はハ。油を閉じ込めて停止位置を保つには、パイロットチェック弁を併用します。",
       "transform_codes": [
         "format",
         "label"
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "逆流を止めて油を閉じ込め、パイロット圧力が加わると開くため、位置保持に用います。",
+      "say": "ハのパイロットチェック弁は、動きを止めたとき、油が逆に流れるのを防ぎます。シリンダの油が出なければ、多少漏れる切換弁があっても位置を保ちやすくなります。別の制御用の圧力を加えれば、弁が開いて機器を動かせます。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "選択肢、イ。負荷の暴走防止などに用いますが、設問の漏れを止めて保持する用途の答えではありません。",
+      "say": "イのカウンタバランス弁は、荷の重さで機器が勝手に速く動くのを抑えます。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。一方向の流量制御に用いる弁で、設問の位置保持に必要な閉止機能とは異なります。",
+      "say": "ロのスロットルチェック弁は、片方向の流れの量を調整します。停止中に油を閉じ込める用途とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。回路の最高圧力を制限する弁で、停止位置を保持する弁ではありません。",
+      "say": "ニのリリーフ弁は、圧力が上限に達したら油を逃がします。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": null,
-      "say": "停止位置を保つには、作動油が戻る経路を閉じて油を閉じ込めます。",
+      "say": "パイロットチェック弁で油の戻りを止め、動かすときだけ開きます。",
       "transform_codes": [
         "format"
       ],
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "カウンタバランス弁",
       "error_span": "カウンタバランス弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "リリーフ弁",
       "error_span": "リリーフ弁",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     }
   ],
@@ -242,6 +242,30 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "summary-14"
+      ],
+      "kind": "steps",
+      "title": "油圧シリンダの位置保持",
+      "rows": [
+        [
+          "停止中",
+          "油を閉じ込めて位置を保つ"
+        ],
+        [
+          "動かすとき",
+          "パイロット圧力で弁を開く"
+        ]
+      ],
+      "caption": "制御用の圧力を加えたときだけ逆流させる"
     }
   ]
 }

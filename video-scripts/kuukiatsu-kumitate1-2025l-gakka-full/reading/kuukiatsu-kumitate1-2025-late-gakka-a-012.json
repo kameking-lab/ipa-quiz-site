@@ -81,7 +81,7 @@
       "id": "reveal-06",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる。正しいです。",
+      "say": "正解はまる。工場の主配管は、下流に向けて100分の1程度の下り勾配を付けます。",
       "transform_codes": [
         "format",
         "label"
@@ -92,7 +92,7 @@
       "id": "reason-07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "主配管を下流へ緩やかに傾けると、内部に生じたドレンを排出点へ集めやすくなります。設問ではその勾配を100分の1程度としています。",
+      "say": "問題の下り勾配は100分の1程度です。圧縮空気が冷えると、含まれる水分の一部が水滴になり、管にたまります。この水などをドレンと呼びます。下流へ向けて低くすると、水を排出点に集めやすくなります。",
       "transform_codes": [
         "format",
         "formula"
@@ -103,7 +103,7 @@
       "id": "summary-08",
       "role": "summary",
       "source_ref": null,
-      "say": "主配管の勾配は、ドレンを下流の排出点へ導くために設けます。",
+      "say": "配管にたまる水は、傾きを設けると排出する場所に集めやすくなります。",
       "transform_codes": [
         "format"
       ],
@@ -123,7 +123,7 @@
       "choice_label": "×",
       "verdict": "incorrect",
       "judgement_span": "工場内の主配管は、ドレンの排出を容易にするため、下流に向かって1/100程度の下り勾配を付けておく。",
-      "error_span": "工場内の主配管は、ドレンの排出を容易にするため、下流に向かって1/100程度の下り勾配を付けておく。",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-07"
     }
@@ -143,6 +143,27 @@
       "literal": "×",
       "meaning": "真偽の選択肢。誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-07",
+        "summary-08"
+      ],
+      "kind": "table",
+      "title": "主配管の傾きとドレン",
+      "rows": [
+        [
+          "勾配",
+          "下流へ 1/100 程度"
+        ],
+        [
+          "ドレン",
+          "圧縮空気から分かれた水など"
+        ]
+      ],
+      "caption": "たまった水を排出する場所へ集める"
     }
   ]
 }

@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解は、ニ。設定圧力が変化していないか確認する。",
+      "say": "正解はニ。中間停止でロッドが出ていくなら、設定圧力の変化を確認します。",
       "transform_codes": [
         "format",
         "label"
@@ -121,27 +121,47 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "片ロッド形は両側の受圧面積が異なります。設定圧力が変わると伸長方向の差推力も変わるので、その変化を確認します。",
+      "say": "ニは、シリンダに供給する設定圧力が変わっていないかを調べる方法です。ロッドは、押し出される棒です。片側だけに棒があるので、空気を受ける面積は左右で違います。中立で両側を加圧する方式では、設定圧力が変わると押す力の差も変わります。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "ニ"
     },
     {
+      "id": "reveal-08.r1",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イの石けん水を使う確認は、外へ空気が漏れる場所を調べる方法です。今回、優先して確認するのは設定圧力です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。プレッシャセンタでは中立時に両室が加圧されます。内部漏れの確認だけでは設問の原因を捉えられません。",
+      "say": "ロの内部漏れの確認は、シリンダの左右の部屋の間を空気が抜けるかを見る方法です。中立時の力の差をもたらす設定圧力とは別です。",
       "transform_codes": [
         "format"
       ],
       "choice_label": "ロ"
     },
     {
+      "id": "reveal-08.r3",
+      "role": "reason",
+      "source_ref": "choices[ハ]",
+      "say": "ハの弁の漏れの確認も調査方法の一つです。この症状では面積の違いに作用する供給圧力の変化を先に調べます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "ハ"
+    },
+    {
       "id": "summary-11",
       "role": "summary",
       "source_ref": null,
-      "say": "片ロッドのシリンダでは、両室が同じ圧力でも受圧面積の差で推力が生じます。",
+      "say": "片ロッドのシリンダでは、圧力だけでなく、圧力を受ける面積の左右差も効きます。",
       "transform_codes": [
         "format"
       ],
@@ -154,8 +174,8 @@
       "verdict": "incorrect",
       "judgement_span": "シリンダに外部漏れがないか石鹸水を使用して確認する。",
       "error_span": "シリンダに外部漏れがないか石鹸水を使用して確認する。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "detailed",
+      "covered_by": "reveal-08.r1"
     },
     {
       "choice_label": "ロ",
@@ -170,8 +190,8 @@
       "verdict": "incorrect",
       "judgement_span": "バルブに漏れがないか確認する。",
       "error_span": "バルブに漏れがないか確認する。",
-      "reason_mode": "omitted_trivial",
-      "covered_by": "reason-09"
+      "reason_mode": "detailed",
+      "covered_by": "reveal-08.r3"
     },
     {
       "choice_label": "ニ",
@@ -202,6 +222,34 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reveal-08.r1",
+        "reason-10",
+        "reveal-08.r3",
+        "summary-11"
+      ],
+      "kind": "steps",
+      "title": "中間停止で台車が動く要因",
+      "rows": [
+        [
+          "中立位置",
+          "シリンダの両室に圧力が加わる"
+        ],
+        [
+          "片側にロッド",
+          "圧力を受ける面積に差がある"
+        ],
+        [
+          "確認すること",
+          "設定圧力が変化していないか"
+        ]
+      ],
+      "caption": "圧力が同じでも左右の力は等しいとは限らない"
     }
   ]
 }

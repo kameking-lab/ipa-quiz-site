@@ -110,7 +110,7 @@
       "id": "reveal-08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解は、イ。ダンボールなどの通気性があるワークの場合は、吸込流量が多いタイプよりも、真空圧力が高いタイプを使用する。",
+      "say": "正解はイ。空気を通す段ボールに、吸込流量より高い真空度を優先するという記述が誤りです。",
       "transform_codes": [
         "format",
         "label"
@@ -121,7 +121,7 @@
       "id": "reason-09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "通気性のあるワークでは漏れ込む空気を排出する必要があり、吸込流量が重要です。",
+      "say": "イは、空気が通る段ボールに、吸い込む量より高い真空度を優先するとしています。吸着は、物をパッドに吸い付けることです。空気が漏れ込む物では、流れ込む空気を取り除ける吸込流量が重要です。",
       "transform_codes": [
         "format"
       ],
@@ -131,7 +131,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "選択肢、ロ。大気圧との差が大きいほど、同じ吸着面積で得られる力は大きくなります。",
+      "say": "ロの真空度を上げて吸着力を高める関係は、パッドの面積が同じとき、大気との圧力差が力に効くことを表します。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "選択肢、ハ。正圧を与えて真空を破壊すると、ワークを離しやすくなります。",
+      "say": "ハでは、物を離すために正圧を送ります。正圧は大気より高い圧力で、パッド内の真空を解除します。",
       "transform_codes": [
         "format"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "選択肢、ニ。圧縮空気の噴流を利用して吸引を起こします。",
+      "say": "ニの真空エジェクタは、噴き出す空気の勢いで周りの空気を引き込みます。ノズルとディフューザは、その流れを作る部分です。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": null,
-      "say": "通気性のある材料では、吸着面から漏れ込む空気を見込みます。",
+      "say": "空気が漏れ込む物は、その空気を吸い続けられる量を重視します。",
       "transform_codes": [
         "format"
       ],
@@ -171,23 +171,23 @@
   "explanations": [
     {
       "choice_label": "イ",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "ダンボールなどの通気性があるワークの場合は、吸込流量が多いタイプよりも、真空圧力が高いタイプを使用する。",
-      "error_span": "ダンボールなどの通気性があるワークの場合は、吸込流量が多いタイプよりも、真空圧力が高いタイプを使用する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-09"
     },
     {
       "choice_label": "ロ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "真空圧力(大気圧基準)を上げると、真空吸着パッドの吸着力は高くなる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
       "choice_label": "ハ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "ワークをパッドから離脱させるため、真空用切換弁を閉じ、正圧をパッドへ供給する。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -195,7 +195,7 @@
     },
     {
       "choice_label": "ニ",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "真空エジェクタ(真空発生器)は、一対のノズルとディフューザから構成され真空を発生させる機器である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -222,6 +222,30 @@
       "literal": "ニ",
       "meaning": "公式の択一肢ラベル",
       "reading": "ニ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-09",
+        "reason-10",
+        "reason-11",
+        "reason-12",
+        "summary-13"
+      ],
+      "kind": "compare",
+      "title": "真空で物を吸い付ける条件",
+      "rows": [
+        [
+          "真空度",
+          "大気との圧力差の大きさ"
+        ],
+        [
+          "吸込流量",
+          "一定時間に吸い出せる空気の量"
+        ]
+      ],
+      "caption": "漏れ込む空気に見合う吸込流量を選ぶ"
     }
   ]
 }
