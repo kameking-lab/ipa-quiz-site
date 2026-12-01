@@ -1,0 +1,260 @@
+{
+  "question_id": "shinryo-hoshasengishi-2024-annual-pm-q2",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "水相と有機相との分配比が50 の放射性標識化合物があり、その放射性標識化合物を含む水溶液の放射能は100 MBq である。 水相と等容積の有機相で溶媒抽出したときに水相に残る放射能［MBq］に最も近いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "0.1"
+      },
+      {
+        "label_official": "2",
+        "text": "0.2"
+      },
+      {
+        "label_official": "3",
+        "text": "0.5"
+      },
+      {
+        "label_official": "4",
+        "text": "1.0"
+      },
+      {
+        "label_official": "5",
+        "text": "2.0"
+      }
+    ],
+    "answer_official_label": "5"
+  },
+  "ask": {
+    "text": "溶媒抽出後の放射能について、最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q2.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。溶媒抽出後の放射能。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "水相と有機相との分配比が50 の放射性標識化合物があり、その放射性標識化合物を含む水溶液の放射能は100 メガベクレル である。水相と等容積の有機相で溶媒抽出したときに水相に残る放射能、メガベクレル、に最も近いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。0.1。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。0.2。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。0.5。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2.0。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q2.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "溶媒抽出後の放射能について、最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q2.09",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。2.0です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.10",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「2.0」という内容でした。放射能は、一定時間あたりに原子核が壊変する数で表します。条件は分配比50で、水の側と有機溶媒の側の容積は同じです。放射能の合計は100メガベクレルです。濃度が水の側の50倍なので、量の比も有機溶媒側50、水側1です。水側に全体の51分の1が残ります。100を51で割ると約1.96メガベクレルです。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q2.11",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "2つの液体が同じ容積なら、濃度の比を放射能の量の比として使えます。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "0.1",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "0.2",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "0.5",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "1.0",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q2.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "2.0",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q2.10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q2.10",
+        "q2.11"
+      ],
+      "kind": "calc",
+      "title": "溶媒抽出後の放射能",
+      "rows": [
+        [
+          "有機相と水相の比",
+          "50 : 1"
+        ],
+        [
+          "水相に残る割合",
+          "1/(50 + 1) = 1/51"
+        ],
+        [
+          "水相の放射能",
+          "100 MBq ÷ 51 ≈ 1.96 MBq"
+        ]
+      ],
+      "pinned_numbers": [
+        "分配比 50",
+        "全放射能 100 MBq",
+        "水相と有機相は等容積"
+      ],
+      "progressive": true
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MBq",
+      "meaning": "メガベクレル",
+      "reading": "メガベクレル"
+    }
+  ]
+}

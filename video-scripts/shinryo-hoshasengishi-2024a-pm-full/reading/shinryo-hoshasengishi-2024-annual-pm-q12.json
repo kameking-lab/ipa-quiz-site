@@ -1,0 +1,343 @@
+{
+  "question_id": "shinryo-hoshasengishi-2024-annual-pm-q12",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06b_01.pdf",
+    "answer_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp240424-06seitou.pdf"
+  },
+  "original": {
+    "prompt": "3T MRI で脳白質のT1 緩和時間［s］に最も近いのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1 × 10⁻³"
+      },
+      {
+        "label_official": "2",
+        "text": "1 × 10⁻²"
+      },
+      {
+        "label_official": "3",
+        "text": "1 × 10⁻¹"
+      },
+      {
+        "label_official": "4",
+        "text": "1 × 10⁰"
+      },
+      {
+        "label_official": "5",
+        "text": "1 × 10"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "MRIについて、最も近いのはどれか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q12.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問12。エムアールアイ。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "3テスラ エムアールアイ で脳白質のティーワン 緩和時間、秒、に最も近いのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "oral_reference",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。1 かける 10のマイナス3乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。1 かける 10のマイナス2乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。1 かける 10のマイナス1乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。1 かける 10の0乗。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。1 かける 10。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q12.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "エムアールアイについて、最も近いのはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q12.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。1 かける 10の0乗です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は「1 かける 10の0乗」という内容でした。白質は、脳などの中で神経の線維が多い部分です。10の0乗 エスは1 秒で、候補の中で白質のティーワンに近い。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q12.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は「1 かける 10のマイナス3乗」という内容でした。10のマイナス3乗 エスは1 ミリ秒で、白質のティーワンよりかなり短い。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q12.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は「1 かける 10のマイナス2乗」という内容でした。10のマイナス2乗 エスは10 ミリ秒で、白質のティーワンより短い。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q12.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は「1 かける 10のマイナス1乗」という内容でした。10のマイナス1乗 エスは0.1 秒で、3 テスラの白質のティーワンより短い。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q12.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は「1 かける 10」という内容でした。10 秒は白質のティーワンの代表的な値より長い。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q12.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "3 テスラにおける脳白質のティーワンは秒の桁にある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1 × 10⁻³",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "1 × 10⁻²",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "1 × 10⁻¹",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "1 × 10⁰",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q12.10"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "1 × 10",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q12.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q12.10",
+        "q12.11",
+        "q12.12",
+        "q12.13"
+      ],
+      "kind": "term_list",
+      "title": "MRI",
+      "rows": [
+        [
+          "1 × 10⁰",
+          "10⁰ sは1 sで、候補の中で白質のT1に近い"
+        ],
+        [
+          "1 × 10⁻³",
+          "10⁻³ sは1 msで、白質のT1よりかなり短い"
+        ],
+        [
+          "1 × 10⁻²",
+          "10⁻² sは10 msで、白質のT1より短い"
+        ],
+        [
+          "1 × 10⁻¹",
+          "10⁻¹ sは0.1 sで、3 Tの白質のT1より短い"
+        ]
+      ],
+      "active": {
+        "q12.10": 0,
+        "q12.11": 1,
+        "q12.12": 2,
+        "q12.13": 3
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "MRI",
+      "meaning": "エムアールアイ",
+      "reading": "エムアールアイ"
+    },
+    {
+      "literal": "T",
+      "meaning": "テスラ",
+      "reading": "テスラ"
+    },
+    {
+      "literal": "s",
+      "meaning": "秒",
+      "reading": "秒"
+    },
+    {
+      "literal": "T1",
+      "meaning": "ティーワン",
+      "reading": "ティーワン"
+    },
+    {
+      "literal": "×",
+      "meaning": "かける",
+      "reading": "かける"
+    },
+    {
+      "literal": "ms",
+      "meaning": "ミリ秒",
+      "reading": "ミリ秒"
+    }
+  ]
+}
