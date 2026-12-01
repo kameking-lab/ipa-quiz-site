@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢。イーティーエルは、データを抽出し、変換し、データウェアハウスに格納する処理だという記述です。",
+      "say": "正解はア。イーティーエルは、データを取り出し、形式をそろえて、分析用の倉庫に入れる処理です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -137,7 +137,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "イーティーエルは抽出・変換・格納を行う。",
+      "say": "アは、いろいろな所から来たデータを、扱いやすくしてデータウェアハウスに集めるという説明です。売上などを比べるとき、日付や単位がばらばらでは計算しにくくなります。書き方をそろえてから分析用の倉庫に入れるのが、イーティーエルです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、多次元分析はオーエルエーピー、オーエルティーピーはトランザクション処理。",
+      "say": "イは、オーエルティーピーで、売上などをいろいろな角度から分析するとしています。これは日々の取引を処理する仕組みです。多角的な分析にはオーエルエーピーを使います。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、ディーダブリューエイチは主題指向・統合・時系列・非更新が代表的特性。",
+      "say": "ウは、集めたデータを主題ごとに整理することを、オブジェクト指向と呼んでいます。倉庫の特性を表す言葉は、売上などのテーマごとに整理する主題指向です。",
       "transform_codes": [
         "label"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、部門別に必要データを切り出すのはデータマート。",
+      "say": "エは、特定の用途に必要な情報を抜き出した倉庫を、データスワンプとしています。これはデータマートです。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -175,7 +175,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢は、生データをそのまま蓄積するのはデータレイク。",
+      "say": "オは、形の異なるデータを元のまま保存する場所を、データマートとしています。この説明はデータレイクに当たります。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -183,7 +183,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "分析用のデータを扱う前に、抽出し、形式をそろえ、格納します。",
+      "say": "分析用の倉庫を作るには、データを取り出し、形式を変え、使う場所へ入れる順に処理します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "OLTP は、データウェアハウスに蓄積されたデータをスライシング、ドリルダウンなどの操作により多次元分析するために用いられる分析ツールである。",
       "error_span": "OLTP は、データウェアハウスに蓄積されたデータをスライシング、ドリルダウンなどの操作により多次元分析するために用いられる分析ツールである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -210,7 +210,7 @@
       "verdict": "incorrect",
       "judgement_span": "データウェアハウスは、データを主題ごとに分解・整理するオブジェクト指向という特性を持つデータベースである。",
       "error_span": "データウェアハウスは、データを主題ごとに分解・整理するオブジェクト指向という特性を持つデータベースである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "データスワンプとは、データウェアハウスから必要なデータを抽出し、利用しやすい形式で格納したデータベースのことである。",
       "error_span": "データスワンプとは、データウェアハウスから必要なデータを抽出し、利用しやすい形式で格納したデータベースのことである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "データマートとは、データウェアハウスに蓄積する構造化されたデータや、IoT 機器やSNS などからの構造化されていないデータを、そのままの形式で格納するデータベースのことである。",
       "error_span": "データマートとは、データウェアハウスに蓄積する構造化されたデータや、IoT 機器やSNS などからの構造化されていないデータを、そのままの形式で格納するデータベースのことである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -255,6 +255,28 @@
       "literal": "DWH",
       "meaning": "略語または識別子",
       "reading": "ディーダブリューエイチ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "データを分析用に用意するETL",
+      "rows": [
+        [
+          "Extract",
+          "必要なデータを取り出す"
+        ],
+        [
+          "Transform",
+          "日付や単位などをそろえる"
+        ],
+        [
+          "Load",
+          "分析用の倉庫へ入れる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

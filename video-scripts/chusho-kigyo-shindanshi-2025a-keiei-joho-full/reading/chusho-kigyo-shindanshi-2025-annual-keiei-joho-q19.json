@@ -126,7 +126,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオの選択肢。ランサムウェアの主要な侵入経路は、ブイピーエヌ機器、リモートデスクトップ、不審メールやその添付ファイルであるという記述です。",
+      "say": "正解はオ。主な侵入経路は、リモート接続の機器やサービス、メールや添付ファイルです。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "ブイピーエヌ機器、リモートデスクトップ、メールが主な侵入経路。",
+      "say": "オは、ブイピーエヌ機器、リモートデスクトップ、不審メールを侵入経路として挙げています。遠隔接続は外部から組織の機器へつなぐ仕組みです。防御するときはその入口を管理し、不審な添付ファイルなどにも備えます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、イーディーアールは侵入後の検知・対応に重点があります。",
+      "say": "アは、イーディーアールを侵入前の防止策としています。イーディーアールは、端末の異常を見つけ、感染の疑いがあるときの調査や対応を助けます。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、イーピーピーは侵入前の防御に重点があります。",
+      "say": "イは、イーピーピーを侵入後の対処としています。イーピーピーは、端末に入ろうとする悪意あるプログラムを防ぐことに重点があります。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、常時接続のバックアップは感染・暗号化される危険があります。",
+      "say": "ウは、バックアップをいつもネットワークにつなぐという提案です。感染が広がると、復旧に使う予備のデータまで使えなくなるおそれがあります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -174,7 +174,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、電源断は証拠保全や復旧を妨げ得る。隔離して担当者に連絡する。",
+      "say": "エは、感染した端末の電源をすぐ切るとしています。電源を落とすと調査に必要な情報が失われる場合があります。感染を広げないようネットワークから切り離し、組織の担当者に連絡します。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -182,7 +182,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ランサムウェア対策では、ネットワーク機器、リモート接続、メールなど複数の侵入経路を想定します。",
+      "say": "ランサムウェア対策では、侵入を防ぐ仕組み、感染を見つける仕組み、復旧に必要な予備のデータを用意します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "EDR（Endpoint Detection and Response）は、マルウェア感染防止や外部からの攻撃通信ブロックなど、ランサムウェア攻撃による侵入の事前防止を担う。",
       "error_span": "EDR（Endpoint Detection and Response）は、マルウェア感染防止や外部からの攻撃通信ブロックなど、ランサムウェア攻撃による侵入の事前防止を担う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "EPP（Endpoint Protection Platform）は、PC やサーバに侵入してしまったランサムウェアを検知し、異常や不審な挙動があればシステム担当者に通知するなど侵入後の事後対処を担う。",
       "error_span": "EPP（Endpoint Protection Platform）は、PC やサーバに侵入してしまったランサムウェアを検知し、異常や不審な挙動があればシステム担当者に通知するなど侵入後の事後対処を担う。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランサムウェアに感染した際に早期復旧できるように、バックアップデータを保存した機器は、常にネットワークに接続しておく。",
       "error_span": "ランサムウェアに感染した際に早期復旧できるように、バックアップデータを保存した機器は、常にネットワークに接続しておく。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "ランサムウェアに感染した場合は、速やかに感染した端末の電源を切り、システム担当者やセキュリティベンダに報告する。",
       "error_span": "ランサムウェアに感染した場合は、速やかに感染した端末の電源を切り、システム担当者やセキュリティベンダに報告する。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -249,6 +249,36 @@
       "literal": "VPN",
       "meaning": "略語または識別子",
       "reading": "ブイピーエヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "侵入前から復旧までの備え",
+      "rows": [
+        [
+          "EPP",
+          "端末への侵入を防ぐ"
+        ],
+        [
+          "EDR",
+          "端末で異常を見つけ、対応を支援"
+        ],
+        [
+          "バックアップ",
+          "感染から分離した予備のデータ"
+        ],
+        [
+          "感染が疑われる端末",
+          "ネットワークから切り離し、担当者へ連絡"
+        ]
+      ]
     }
   ]
 }

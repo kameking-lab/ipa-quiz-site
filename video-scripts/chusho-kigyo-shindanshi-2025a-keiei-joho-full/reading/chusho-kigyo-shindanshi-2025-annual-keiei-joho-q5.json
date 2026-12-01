@@ -137,7 +137,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエの選択肢。記述エーはユーディーピー。記述ビーはディーエイチシーピー。記述シーはアイピーです。",
+      "say": "正解はエ。ユーディーピー、ディーエイチシーピー、アイピーの組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エーのように再送制御をしないリアルタイム性重視のプロトコルはユーディーピーです。ビーの設定情報を自動的に割り当てるのはディーエイチシーピー。シーの宛先の指定とパケット配送に用いるのはアイピーです。",
+      "say": "エは、すぐ届くことを重視するエーにユーディーピーを当てています。通信そのものに、届かなかったときの再送などを組み込みません。ビーのディーエイチシーピーは、機器がつながったときに、住所に当たるアイピーアドレスなどを渡します。シーのアイピーは、宛先を指定し、データの小さなまとまりをそこへ届けるための約束です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -155,7 +155,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、ティーシーピーは、相手にデータが届かなかった場合の再送制御を行います。",
+      "say": "アは、再送をしない通信にティーシーピーを当てています。ティーシーピーは、データが届いたかを確認し、必要に応じて再送します。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、エーアールピーは、アイピーアドレスに対応する同一リンク上のマックアドレスを調べるために使います。",
+      "say": "ウは、宛先まで届ける役割にエーアールピーを当てています。エーアールピーは、同じネットワークの中で、アイピーアドレスに対応する機器のアドレスを調べます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -171,7 +171,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢は、エスエヌエムピーは、ネットワーク機器を監視・管理するプロトコルです。",
+      "say": "オは、設定情報を自動で渡す仕組みにエスエヌエムピーを当てています。これはネットワーク機器の状態を監視・管理するための約束です。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -179,7 +179,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "通信プロトコルは、パケットの配送、機器の設定、転送制御など役割ごとに分かれています。",
+      "say": "通信の規格を問われたら、速さや確認の仕組み、住所の設定、宛先への配送のどの役割かを見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ：TCPｂ：SNMPｃ：ARP",
       "error_span": "ａ：TCPｂ：SNMPｃ：ARP",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "ａ：UDPｂ：SNMPｃ：ARP",
       "error_span": "ａ：UDPｂ：SNMPｃ：ARP",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     }
   ],
@@ -271,6 +271,27 @@
       "literal": "DHCP",
       "meaning": "略語または識別子",
       "reading": "ディーエイチシーピー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "table",
+      "title": "通信プロトコルの役割",
+      "rows": [
+        [
+          "UDP",
+          "通信自体に再送制御を持たない"
+        ],
+        [
+          "DHCP",
+          "機器へ通信設定を渡す"
+        ],
+        [
+          "IP",
+          "宛先を指定してデータを届ける"
+        ]
+      ]
     }
   ]
 }

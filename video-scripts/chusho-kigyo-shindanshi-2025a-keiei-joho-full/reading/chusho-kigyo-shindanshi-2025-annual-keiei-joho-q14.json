@@ -129,7 +129,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエの選択肢。同じ意見を持つ集団内で情報が共有され、偏った情報が強まるという記述です。",
+      "say": "正解はエ。同じ意見の集団の中で偏った情報が強まる、という記述です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "同質集団内で意見が反響し偏りが強まるエコーチェンバー。",
+      "say": "エは、似た意見の人の間で同じ情報が繰り返され、違う見方が入りにくくなるという説明です。エコーチェンバーという名前には、声が室内で何度も反響する意味があります。同じ意見ばかり聞くと、それが社会全体の考えのように見えやすくなります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -148,7 +148,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、偽映像・音声はディープフェイク。",
+      "say": "アは、実物のような偽の映像や音声の問題です。ディープフェイクなどによる情報の真偽が問題になっています。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、履歴追跡と広告表示はトラッキング等の問題。",
+      "say": "イは、サイトをまたいで閲覧履歴を集め、広告などに使うという説明です。これは行動の追跡に関する問題です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -164,7 +164,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、監視による萎縮は監視社会の問題。",
+      "say": "ウは、人の行動や発言が記録されるため、自由な発言がしづらくなる問題です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -172,7 +172,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢は、認知の隙を突く設計はダークパターン。",
+      "say": "オは、利用者が不利な条件を見落とすよう誘導する設計です。この種の設計はダークパターンと呼ばれます。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -180,7 +180,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エコーチェンバーでは、似た意見に繰り返し接することで、その意見が強まりやすくなります。",
+      "say": "エコーチェンバーでは、同じ意見が繰り返され、異なる意見に触れる機会が減ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -191,7 +191,7 @@
       "verdict": "incorrect",
       "judgement_span": "AI 技術を利用して本物そっくりの偽の映像や音声を作成することで、人々が虚偽の情報を真実と信じ込むリスクが高まることが懸念されている。",
       "error_span": "AI 技術を利用して本物そっくりの偽の映像や音声を作成することで、人々が虚偽の情報を真実と信じ込むリスクが高まることが懸念されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "Web サイト間で個人の閲覧履歴が共有、追跡される仕組みにより、意図しない形で広告や情報が提示されることが懸念されている。",
       "error_span": "Web サイト間で個人の閲覧履歴が共有、追跡される仕組みにより、意図しない形で広告や情報が提示されることが懸念されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "人の認知の隙を突き、熟考を妨げることで、不利な条件を見落とさせるリスクが懸念されている。",
       "error_span": "人の認知の隙を突き、熟考を妨げることで、不利な条件を見落とさせるリスクが懸念されている。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     }
   ],
@@ -242,6 +242,24 @@
       "literal": "Web",
       "meaning": "用語",
       "reading": "ウェブ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-10",
+      "kind": "steps",
+      "title": "エコーチェンバーが起きる流れ",
+      "rows": [
+        [
+          "似た意見の人が集まる",
+          "同じ見方の情報が共有される"
+        ],
+        [
+          "反対の見方に触れにくい",
+          "共有された偏りが強まる"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

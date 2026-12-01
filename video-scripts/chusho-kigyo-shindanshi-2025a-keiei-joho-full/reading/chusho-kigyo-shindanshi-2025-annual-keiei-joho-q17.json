@@ -130,7 +130,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオの選択肢。エスエフエー、とは、営業支援システムのことであり、営業担当者の行動管理や商談の進捗状況管理などの機能を有するという記述です。",
+      "say": "正解はオ。エスエフエーは、商談などの営業活動を支援します。",
       "transform_codes": [
         "label"
       ],
@@ -140,7 +140,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "エスエフエーは営業活動や商談進捗を支援するシステム。",
+      "say": "オは、営業担当者の活動や商談の進み方を管理するという説明です。エスエフエーには、例えば誰がいつ客先と話し、次にどんな作業をするかをチームで共有する機能があります。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、現実を完全に置き換えるのはブイアール。エーアールは現実に情報を重ねる。",
+      "say": "アは、現実を仮想空間で置き換える説明です。これは仮想現実です。エーアールは、現実にデジタルの情報を重ねます。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、シーティーアイは電話とコンピュータの統合。",
+      "say": "イは、シーティーアイをクラウド会計の仕組みとしています。シーティーアイは、電話とコンピューターの機能を組み合わせる仕組みです。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、アールピーエーはソフトウェアロボットによる定型業務自動化。",
+      "say": "ウは、アールピーエーを物を運ぶ自律走行ロボットとしています。この用語が指すのは、パソコン上の繰り返し作業などをソフトで自動化することです。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢は、エスイーオーは検索エンジン最適化。",
+      "say": "エは、エスイーオーを、客のデータから商品を提案するシステムとしています。エスイーオーは、検索結果でサイトを見つけやすくするための工夫です。",
       "transform_codes": [
         "label"
       ],
@@ -190,7 +190,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "業務システムは、どの部門や業務の活動を支援するかで区別します。",
+      "say": "業務のシステムを見分けるには、営業、電話、繰り返し作業、検索のどれを助けるかを考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "AR とは、現実世界をコンピュータによって創り出された仮想空間に完全に置き換えることで、あたかも現実であるかのように疑似体験できる技術のことである。",
       "error_span": "AR とは、現実世界をコンピュータによって創り出された仮想空間に完全に置き換えることで、あたかも現実であるかのように疑似体験できる技術のことである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "CTI とは、クラウドコンピューティングを利用した財務会計専用システムのことである。",
       "error_span": "CTI とは、クラウドコンピューティングを利用した財務会計専用システムのことである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "RPA とは、自律走行ロボットを使った工場・倉庫用の自動搬送システムのことである。",
       "error_span": "RPA とは、自律走行ロボットを使った工場・倉庫用の自動搬送システムのことである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "SEO とは、顧客データを一元管理することで、顧客に合った商品やサービスを提案するOne to One マーケティングシステムのことである。",
       "error_span": "SEO とは、顧客データを一元管理することで、顧客に合った商品やサービスを提案するOne to One マーケティングシステムのことである。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-14"
     },
     {
@@ -267,6 +267,36 @@
       "literal": "VR",
       "meaning": "略語または識別子",
       "reading": "ブイアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-12",
+        "reason-13",
+        "reason-14"
+      ],
+      "kind": "table",
+      "title": "業務や情報発信を支援する仕組み",
+      "rows": [
+        [
+          "SFA",
+          "営業活動と商談を管理"
+        ],
+        [
+          "CTI",
+          "電話とコンピューターの機能を連携"
+        ],
+        [
+          "RPA",
+          "パソコン上の繰り返し作業を自動化"
+        ],
+        [
+          "SEO",
+          "検索結果で情報を見つけやすくする"
+        ]
+      ]
     }
   ]
 }

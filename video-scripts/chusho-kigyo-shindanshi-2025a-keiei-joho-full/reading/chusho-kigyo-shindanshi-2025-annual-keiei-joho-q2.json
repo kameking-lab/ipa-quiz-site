@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエの選択肢。ハイパーバイザは、単一の物理マシン上に1 つ以上の仮想マシンを稼働させる技術であるという記述です。",
+      "say": "正解はエ。1台の物理マシンで複数の仮想マシンを動かせる、という記述です。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "ハイパーバイザが単一物理機上で仮想マシンを稼働させる。",
+      "say": "エは、ハイパーバイザで1台の実機に仮想マシンを用意するという話です。ハイパーバイザは、実機の計算能力やメモリーを、複数の仮想マシンに割り当てます。それぞれは、別のコンピューターのように、自分の基本ソフトを動かせます。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -132,7 +132,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢は、ゲストオーエスを稼働させるのは仮想マシン方式。",
+      "say": "アは、機械の上で直接、仮想化ソフトを動かして利用側の基本ソフトを起動する構成です。この構成は、実機の上で直接動くハイパーバイザです。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢は、ホストオーエス上に仮想化ソフトを置くホスト型仮想マシンの説明。",
+      "say": "イは、実機の基本ソフトの上に仮想化ソフトを置き、その中で別の基本ソフトを動かす構成です。こちらはホスト型の仮想マシンです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢は、共通オーエスカーネルを使うのはコンテナ。",
+      "say": "ウは、アプリと必要な部品をまとめ、実機側の基本ソフトの中核を共有するという説明です。これはコンテナの構成です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "仮想化によって、同じ物理機で複数の仮想マシンを独立して運用できます。",
+      "say": "別々の基本ソフトを動かす仮想マシンと、実機側の基本ソフトの中核を共有するコンテナを区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンテナは、物理マシン上に直接、仮想化ソフトウェアを動作させ、その上で1 つ以上のゲストOS を稼働させる技術である。",
       "error_span": "コンテナは、物理マシン上に直接、仮想化ソフトウェアを動作させ、その上で1 つ以上のゲストOS を稼働させる技術である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-10"
     },
     {
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "コンテナは、ホストOS 上に仮想化ソフトウェアを動作させ、その上で1 つ以上のゲストOS を稼働させる技術である。",
       "error_span": "コンテナは、ホストOS 上に仮想化ソフトウェアを動作させ、その上で1 つ以上のゲストOS を稼働させる技術である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-11"
     },
     {
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "ハイパーバイザは、アプリケーションやライブラリなどをパッケージ化し、ホストOS のカーネルを直接利用することで、ゲストOS なしでアプリケーションを稼働させる技術である。",
       "error_span": "ハイパーバイザは、アプリケーションやライブラリなどをパッケージ化し、ホストOS のカーネルを直接利用することで、ゲストOS なしでアプリケーションを稼働させる技術である。",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-12"
     },
     {
@@ -211,6 +211,28 @@
       "literal": "OS",
       "meaning": "略語または識別子",
       "reading": "オーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "仮想マシンとコンテナ",
+      "rows": [
+        [
+          "仮想マシン",
+          "各マシンが自分のOSを動かす"
+        ],
+        [
+          "コンテナ",
+          "ホストのOSの中核を共有する"
+        ]
+      ]
     }
   ]
 }
