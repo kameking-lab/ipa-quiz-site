@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。2.5アンペアです。",
+      "say": "正解はイ。分岐先の10オームに流れる電流は2.5アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "並列部分の合成抵抗は、5かける10を、5たす10で割り、3分の10オームです。直列の10オームを足すと、全体は3分の40オームです。100ボルトをこの抵抗で割ると全電流は7.5アンペア。枝電流の比は抵抗の逆比なので、10オームの枝には全体の3分の1、2.5アンペアが流れます。",
+      "say": "イの「2.5アンペア」が当てはまります。条件は電源100ボルト、直列が10オーム、分岐が5オームと10オームです。分岐の合成抵抗は、5と10の積を足し算の15で割り、3分の10オームです。直列の10を足すと3分の40オームです。100をこの値で割ると、全体に7.5アンペア流れます。分岐の電流は抵抗に反比例するので、10オームの枝には全体の3分の1、2.5アンペアが流れます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -164,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。5.0アンペアは並列部の5オーム側に流れる電流です。",
+      "say": "ロは「5.0アンペア」でした。これは抵抗の小さい、5オームの枝に流れる方の電流です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -175,7 +175,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。7.5アンペアは、分岐する前に電源から流れる全電流です。",
+      "say": "ニは「7.5アンペア」でした。これは枝に分かれる前の全電流です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -186,7 +186,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "並列部分では各枝に同じ電圧が掛かり、抵抗の値に応じて電流が分かれます。",
+      "say": "まず全体の抵抗を求め、次にどの枝の電流を問われているかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "5.0A",
       "error_span": "5.0A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "7.5A",
       "error_span": "7.5A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -247,6 +247,41 @@
       "literal": "A",
       "meaning": "数値に付く単位",
       "reading": "アンペア"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "calc",
+      "title": "10 Ωの枝の電流を求める",
+      "rows": [
+        [
+          "並列部分",
+          "5 × 10 ÷ (5 ＋ 10) ＝ 10/3 Ω"
+        ],
+        [
+          "合計",
+          "10 ＋ 10/3 ＝ 40/3 Ω"
+        ],
+        [
+          "全電流",
+          "100 ÷ (40/3) ＝ 7.5 A"
+        ],
+        [
+          "10 Ωの枝",
+          "7.5 A ÷ 3 ＝ 2.5 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "100 V",
+        "直列10 Ω",
+        "並列5 Ωと10 Ω"
+      ],
+      "progressive": true
     }
   ]
 }

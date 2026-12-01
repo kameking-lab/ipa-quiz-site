@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。ピラニ真空計、マクラウド真空計、連成計は、高真空度を測定できるという選択肢です。",
+      "say": "正解はイ。連成計まで含めて、高真空を測れるとする点が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "連成計まで含めて高真空度を測定できるとする点が誤りです。測定する圧力範囲に合う計器を選びます。",
+      "say": "イは「ピラニ、マクラウド、連成計のどれでも高真空を測れる」でした。高真空では、残った気体の圧力が非常に小さくなります。連成計は大気圧を基準に負圧から正圧までを見る計器で、高真空の測定には向きません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。気体の熱伝導の変化を利用して圧力を連続的に把握します。",
+      "say": "ロは「ピラニ真空計は連続で測れる」でした。気体が熱をどれだけ伝えるかが圧力で変わるので、その変化を続けて読みます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。気体を圧縮し、水銀柱の差などから圧力を求めます。",
+      "say": "ハは「マクラウド真空計は水銀の液面の差を使う」でした。閉じ込めた気体を縮め、液柱の高さの差で圧力を調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。気体の圧縮と体積、圧力の関係から測定する絶対真空計に分類されます。",
+      "say": "ニは「マクラウドは絶対真空計」でした。測った体積や液柱の差から、圧力を求める種類です。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "真空計は、測定原理と測定できる圧力範囲で選びます。",
+      "say": "真空計を選ぶときは、測りたい圧力の範囲と、何を使って測るかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,8 +168,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "ピラニ真空計、マクラウド真空計、連成計は、高真空度を測定できる。",
-      "error_span": "ピラニ真空計、マクラウド真空計、連成計は、高真空度を測定できる。",
+      "judgement_span": "連成計は、高真空度を測定できる",
+      "error_span": "連成計は、高真空度を測定できる",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "ピラニ真空計は、真空度の連続測定が可能である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "マクラウド真空計は、絶対真空計である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -203,6 +203,32 @@
       "literal": "・",
       "meaning": "並列する語の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "真空計が圧力を測る方法",
+      "rows": [
+        [
+          "連成計",
+          "大気圧を基準に負圧から正圧"
+        ],
+        [
+          "ピラニ",
+          "気体の熱の伝わり方"
+        ],
+        [
+          "マクラウド",
+          "気体の圧縮と水銀柱の差"
+        ]
+      ]
     }
   ]
 }

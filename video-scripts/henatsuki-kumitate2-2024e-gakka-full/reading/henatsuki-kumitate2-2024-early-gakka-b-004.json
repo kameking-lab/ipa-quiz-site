@@ -112,7 +112,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。毎分1800回転です。",
+      "say": "正解はロ。60ヘルツで4極の同期電動機は、毎分1800回転します。",
       "transform_codes": [
         "label"
       ],
@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "同期速度は、120に周波数を掛けて極数で割ります。120かける60を4で割ると、毎分1800回転です。",
+      "say": "ロの「毎分1800回転」が当てはまります。条件は、周波数60ヘルツで、磁石の極が4つです。磁界が1周するには、極が2つで1組なので交流が2周期必要です。1秒の60を2で割ると30回転です。60秒分にして、毎分1800回転です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。60ヘルツで8極の場合の同期速度に相当します。",
+      "say": "イは「毎分900回転」でした。これは同じ周波数で、極が8つの場合に当たります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。60ヘルツで2極の場合の同期速度です。",
+      "say": "ニは「毎分3600回転」でした。極が2つ、つまり1組だけの場合の速さです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "同期速度は、電源周波数が高いほど大きく、極数が多いほど小さくなります。",
+      "say": "周波数から回転数を求めるときは、極の組数と、秒から分への換算を入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -227,6 +227,36 @@
       "literal": "3600min⁻¹",
       "meaning": "一分当たりの回転数",
       "reading": "毎分3600回転"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "4極の同期電動機の回転速度",
+      "rows": [
+        [
+          "極の組数",
+          "4 ÷ 2 ＝ 2組"
+        ],
+        [
+          "1秒の回転数",
+          "60 ÷ 2 ＝ 30回転"
+        ],
+        [
+          "1分の回転数",
+          "30 × 60 ＝ 1,800 min⁻¹"
+        ]
+      ],
+      "pinned_numbers": [
+        "60 Hz",
+        "4極"
+      ],
+      "progressive": true
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。ニュートンメートルです。",
+      "say": "正解はニ。締付トルクの単位はニュートンメートルです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "トルクは力と回転軸からの距離の積なので、ニュートンメートルで表します。",
+      "say": "ニは「ニュートンメートル」でした。トルクは、回そうとする力の働きです。軸から離れた所を押すほど回しやすくなるので、力の単位ニュートンに、距離のメートルを掛けます。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。パスカルは圧力を表す単位です。",
+      "say": "イは「パスカル」でした。面積当たりの力である圧力の単位です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。平方メートル当たりニュートンも圧力の単位で、パスカルと同じ次元です。",
+      "say": "ロは「1平方メートル当たりニュートン」でした。力を面積で割った単位なので、パスカルに相当します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -159,7 +159,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。ダブリューは仕事率、電力を表す単位です。",
+      "say": "ハは「ワット」でした。仕事をする速さや電力の単位です。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "トルクは力と腕の長さの積なので、単位はニュートンメートルです。",
+      "say": "トルクでは、力に、回転軸から力の作用線までの距離を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "N/m²",
       "error_span": "N/m²",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -237,6 +237,32 @@
       "literal": "W",
       "meaning": "原文の記号、型番、または略号",
       "reading": "ダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "物理量の単位を見分ける",
+      "rows": [
+        [
+          "トルク",
+          "N・m"
+        ],
+        [
+          "圧力",
+          "Pa ＝ N/m²"
+        ],
+        [
+          "仕事率・電力",
+          "W"
+        ]
+      ]
     }
   ]
 }

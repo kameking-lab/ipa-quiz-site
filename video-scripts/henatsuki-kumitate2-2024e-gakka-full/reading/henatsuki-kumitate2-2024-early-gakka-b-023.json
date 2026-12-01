@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。同心配置、通常は高圧コイルが内側、低圧コイルが外側の同心配置構造が採用されているという選択肢です。",
+      "say": "正解はニ。普通は鉄心側に低圧コイル、その外に高圧コイルを置きます。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "通常は鉄心に近い内側に低圧巻線、外側に高圧巻線を置きます。配置が逆です。",
+      "say": "ニは「高圧コイルを内側、低圧コイルを外側」でした。内鉄形では、磁気を通す鉄心に低圧側を近づけます。より高い電圧を受けるコイルをその外に置けば、鉄心と高圧側を隔てやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。円筒状に導体を巻く構造の説明です。",
+      "say": "イは「円筒コイルは絶縁筒に沿って巻く」でした。筒に導体を巻き付け、全体が円筒になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。大電流に対応する導体構成を持つ巻線として利用されます。",
+      "say": "ロは「らせんコイルは低電圧、大電流用」でした。大きな電流を流す用途の巻線に使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。連続した導体を円板状に巻いて構成する方法です。",
+      "say": "ハは「連続巻コイルは継ぎ目なく円板状に巻く」でした。連続した導体を使って、平たい巻線の部分を作ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内鉄形の同心配置では、通常は鉄心に近い側に低圧コイルを置きます。",
+      "say": "同心配置の内外を確認するときは、鉄心に近いのが低圧側と覚えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "verdict": "incorrect",
       "judgement_span": "螺旋コイル：低電圧、大電流の場合に適用される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,8 +195,8 @@
     {
       "choice_label": "ニ",
       "verdict": "correct",
-      "judgement_span": "同心配置：通常は高圧コイルが内側、低圧コイルが外側の同心配置構造が採用されている。",
-      "error_span": "同心配置：通常は高圧コイルが内側、低圧コイルが外側の同心配置構造が採用されている。",
+      "judgement_span": "高圧コイルが内側、低圧コイルが外側",
+      "error_span": "高圧コイルが内側、低圧コイルが外側",
       "reason_mode": "detailed",
       "covered_by": "s09"
     }
@@ -206,6 +206,36 @@
       "literal": "：",
       "meaning": "見出しと説明の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "内鉄形変圧器のコイルの配置と形",
+      "rows": [
+        [
+          "同心配置",
+          "鉄心側が低圧、外側が高圧"
+        ],
+        [
+          "円筒コイル",
+          "絶縁筒に巻く"
+        ],
+        [
+          "らせんコイル",
+          "低電圧・大電流向け"
+        ],
+        [
+          "連続巻コイル",
+          "継ぎ目なく円板状に巻く"
+        ]
+      ]
     }
   ]
 }

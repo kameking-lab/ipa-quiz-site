@@ -114,7 +114,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。ルート3分の50アンペアです。",
+      "say": "正解はハ。定格二次電流は、ルート3分の50アンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "三相の容量は、ルート3かける線間電圧かける線電流です。3万ボルトアンペアを、ルート3かける600ボルトで割ると、ルート3分の50アンペアです。",
+      "say": "ハの「ルート3分の50アンペア」が当てはまります。条件は、容量30キロボルトアンペア、一次3000ボルト、二次600ボルトです。力率と効率は100パーセントです。三相の容量は、ルート3と線間電圧と線電流を掛けた値です。二次の電流なので、容量の3万を、ルート3かける600で割ります。",
       "transform_codes": [
         "oral_syntax",
         "format",
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。三相の線電流では容量を電圧だけでなくルート3でも割ります。",
+      "say": "イは「50アンペア」でした。容量を600だけで割ると50になりますが、三相の線電流にはルート3も含めます。",
       "transform_codes": [
         "oral_syntax",
         "formula"
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ルート3分の10アンペアは、二次電圧の代わりに一次電圧の3000ボルトを使ったときの一次電流です。",
+      "say": "ニは「ルート3分の10アンペア」でした。これは二次の600ではなく、一次の3000を使った電流です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "三相変圧器の二次線電流は、容量をルート3と二次線間電圧の積で割ります。",
+      "say": "三相の式を使い、電流を求める側の電圧で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "verdict": "incorrect",
       "judgement_span": "50A",
       "error_span": "50A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "10/√3 A",
       "error_span": "10/√3 A",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -226,6 +226,38 @@
       "literal": "V",
       "meaning": "数値に付く単位",
       "reading": "ボルト"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "calc",
+      "title": "三相変圧器の定格二次電流",
+      "rows": [
+        [
+          "定格容量",
+          "30 kVA ＝ 30,000 VA"
+        ],
+        [
+          "二次の式",
+          "I ＝ 30,000 ÷ (√3 × 600)"
+        ],
+        [
+          "計算結果",
+          "50/√3 A"
+        ]
+      ],
+      "pinned_numbers": [
+        "30 kVA",
+        "一次3,000 V",
+        "二次600 V",
+        "力率・効率100%"
+      ],
+      "progressive": true
     }
   ]
 }

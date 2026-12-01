@@ -82,7 +82,7 @@
       "id": "s06",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。ガス流指示器は、強制循環させるガスの流れを確認するために使います。",
       "transform_codes": [
         "label"
       ],
@@ -92,7 +92,7 @@
       "id": "s07",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "ガス流指示器は強制循環するガスの流れを確認する用途に対応します。自然循環方式の冷却配管に取り付けるという説明が不適切です。",
+      "say": "自然循環方式の冷却配管に付く、という記述でした。自然循環では温度の差などでガスが動きます。強制循環では機械でガスを回します。流れが起きていることを確認する指示器は、強制循環の説明に当てはまります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ガス流指示器は、強制循環させたガスの流れを確かめます。",
+      "say": "循環の方式を、自然に流れるか、機械で流すかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -113,15 +113,15 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "ガス流指示器は、自然循環方式のSF₆ガス絶縁変圧器の冷却配管に取り付けられる。",
-      "error_span": "ガス流指示器は、自然循環方式のSF₆ガス絶縁変圧器の冷却配管に取り付けられる。",
+      "judgement_span": "自然循環方式",
+      "error_span": "自然循環方式",
       "reason_mode": "omitted_trivial",
       "covered_by": "s07"
     },
     {
       "choice_label": "×",
       "verdict": "correct",
-      "judgement_span": "ガス流指示器は、自然循環方式のSF₆ガス絶縁変圧器の冷却配管に取り付けられる。",
+      "judgement_span": "自然循環方式",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s07"
@@ -142,6 +142,23 @@
       "literal": "×",
       "meaning": "誤り",
       "reading": "ばつ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s07",
+      "kind": "compare",
+      "title": "冷却ガスを循環させる方式",
+      "rows": [
+        [
+          "自然循環",
+          "温度差などで流れる"
+        ],
+        [
+          "強制循環",
+          "機械で回し、流れを指示器で確認"
+        ]
+      ]
     }
   ]
 }

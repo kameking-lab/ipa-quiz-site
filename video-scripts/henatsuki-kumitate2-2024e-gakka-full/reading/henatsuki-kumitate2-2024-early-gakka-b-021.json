@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。リード線の端は斜めに切るという選択肢です。",
+      "say": "正解はハ。リード線の端を斜めに切る、が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "電線の端を斜めに切ると素線の挿入位置が不ぞろいになります。端をそろえて処理します。",
+      "say": "ハは「リード線の端を斜めに切る」でした。圧着は、端子を押し縮めて電線を固定する作業です。斜めに切ると細い線ごとに先端の位置がずれ、端子の中でそろいません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -127,7 +127,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。設問では端子先端からの導体の出方を確認する記述として適切です。",
+      "say": "イは「アール形端子では導体を約1から2ミリメートル出す」でした。設問の方式では、端子の先からどれだけ出ているかで挿入の状態を確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。所定の圧着が完了するまで工具を操作します。",
+      "say": "ロは「圧着の途中で力を止めない」でした。工具の動作を完了させ、必要な量まで端子を押し縮めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。ストッパまで挿入して、所定の範囲を確実に圧着します。",
+      "say": "ニは「突合わせスリーブはストッパまで差す」でした。ストッパは行き過ぎを止める部分で、挿入の位置を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧着では、導体の端をそろえ、端子で定められた位置まで入れます。",
+      "say": "圧着前に導体の端をそろえ、端子の種類に合う位置まで入れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "R形端子の場合、リード線は圧着端子から約1～2mm出るようにする。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -184,8 +184,8 @@
     {
       "choice_label": "ハ",
       "verdict": "correct",
-      "judgement_span": "リード線の端は斜めに切る。",
-      "error_span": "リード線の端は斜めに切る。",
+      "judgement_span": "リード線の端は斜めに切る",
+      "error_span": "リード線の端は斜めに切る",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "突合わせスリーブの場合、リード線はストッパに当たるまで入れる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -213,6 +213,32 @@
       "literal": "R",
       "meaning": "原文の記号、型番、または略号",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "圧着で確かめる工程",
+      "rows": [
+        [
+          "導体の端",
+          "斜めにせずそろえる"
+        ],
+        [
+          "挿入",
+          "端子の指定位置まで入れる"
+        ],
+        [
+          "圧着",
+          "途中で止めずに完了する"
+        ]
+      ]
     }
   ]
 }

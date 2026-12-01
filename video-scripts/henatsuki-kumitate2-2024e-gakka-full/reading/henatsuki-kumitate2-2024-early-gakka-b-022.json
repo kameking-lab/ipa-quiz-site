@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。真空乾燥のモードでは、伝熱は伝導だけとなるという選択肢です。",
+      "say": "正解はイ。真空では熱が伝導でしか伝わらない、という説明が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "真空中でも放射による伝熱があるため、伝導だけとする説明は誤りです。",
+      "say": "イは「真空乾燥の伝熱は伝導だけ」でした。伝導は、触れ合う物を通って熱が伝わることです。放射は、電磁波で熱が届くことです。気体がほとんどない場合も、放射で熱は伝わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。減圧によって水分が蒸発しやすくなり、乾燥を促進します。",
+      "say": "ロは「圧力を下げると沸点が下がり乾燥が進む」でした。水分が低い温度で蒸発しやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。部分的な過熱や乾燥不足を防ぐための調整です。",
+      "say": "ハは「熱風は均一に当たるように調整する」でした。風の届き方の差を抑え、乾き方のむらを減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。酸素の少ない状態では加熱中の酸化の進行を抑えられます。",
+      "say": "ニは「真空では高温での酸化を抑えられる」でした。酸素が少ないので、酸素と反応して傷む進み方を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "真空中でも、放射による熱の移動は起こります。",
+      "say": "真空でも放射では熱が伝わり、圧力を下げると水分は蒸発しやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,8 +167,8 @@
     {
       "choice_label": "イ",
       "verdict": "correct",
-      "judgement_span": "真空乾燥のモードでは、伝熱は伝導だけとなる。",
-      "error_span": "真空乾燥のモードでは、伝熱は伝導だけとなる。",
+      "judgement_span": "伝熱は伝導だけ",
+      "error_span": "伝熱は伝導だけ",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "真空乾燥では、減圧による沸点降下により、乾燥が促進される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -193,8 +193,34 @@
       "verdict": "incorrect",
       "judgement_span": "真空乾燥において、真空中では、高温での絶縁物の酸化劣化の促進が抑制される。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "真空乾燥に関わる現象",
+      "rows": [
+        [
+          "熱の伝達",
+          "接触による伝導に加え放射もある"
+        ],
+        [
+          "蒸発",
+          "圧力が低いと沸点が下がる"
+        ],
+        [
+          "酸化",
+          "酸素が少ないので抑えられる"
+        ]
+      ]
     }
   ]
 }

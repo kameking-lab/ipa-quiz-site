@@ -122,7 +122,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。シーは、分母がシー1分の1たすシー2分の1たすシー3分の1、分子が1の分数。単位はファラドです。",
+      "say": "正解はロ。それぞれの容量の逆数を足し、その和の逆数を取ります。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "直列接続では、合成容量の逆数は、シー1、シー2、シー3、それぞれの逆数の和です。合成容量を出すには、その和の逆数を取ります。",
+      "say": "ロは「各コンデンサの逆数を足してから、全体を逆数にする式」でした。逆数は、1をその数で割った値です。直列では、各部に蓄える電荷の量は同じで、電圧が足し合わされます。そのため容量そのものではなく、容量の逆数が足されます。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。右辺の和は合成容量そのものではなく、合成容量の逆数を表します。",
+      "say": "ハは「逆数を足したところで止める式」でした。その合計は合成容量の逆数なので、もう一度逆数にします。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -156,7 +156,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。容量を加算する式は並列接続の場合です。",
+      "say": "ニは「容量をそのまま足す式」でした。これはそれぞれに同じ電圧がかかる並列接続の式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直列接続では、各容量の逆数を足し、合計をもう一度逆数にします。",
+      "say": "直列は逆数を足してから逆数に戻し、並列は容量を直接足します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "C=1/C₁+1/C₂+1/C₃ [F]",
       "error_span": "C=1/C₁+1/C₂+1/C₃ [F]",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -232,6 +232,27 @@
       "literal": "F",
       "meaning": "静電容量の単位",
       "reading": "ファラド"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "コンデンサのつなぎ方と合成容量",
+      "rows": [
+        [
+          "直列",
+          "1/C ＝ 1/C₁ ＋ 1/C₂ ＋ 1/C₃"
+        ],
+        [
+          "並列",
+          "C ＝ C₁ ＋ C₂ ＋ C₃"
+        ]
+      ]
     }
   ]
 }

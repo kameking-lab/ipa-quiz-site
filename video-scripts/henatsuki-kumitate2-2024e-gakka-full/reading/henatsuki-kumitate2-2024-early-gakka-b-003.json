@@ -110,7 +110,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ハ]",
-      "say": "正解はハ。変流器、略号シーティーと、電流計です。",
+      "say": "正解はハ。交流の大電流は、変流器と電流計を組み合わせて測ります。",
       "transform_codes": [
         "label"
       ],
@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "シーティーで大電流を計器に適した小電流に変成し、電流計で測定します。",
+      "say": "ハは「変流器と電流計」でした。変流器は、大きい交流電流に対応した小さい電流を作ります。これを電流計で読み、変流器の比から元の電流が分かります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。大電流を直接テスターに通す方法は適しません。",
+      "say": "イは「テスター」でした。一般的なテスターに大きな電流を直接通すと、測れる範囲を超えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。ブイティーは電圧を変成するための機器です。",
+      "say": "ロは「計器用変圧器と電流計」でした。変圧器で計器に合う値に変えるのは電圧です。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。メガーは絶縁抵抗の測定器であり、電流測定用ではありません。",
+      "say": "ニは「メガー」でした。電気が漏れにくいかを調べる、絶縁抵抗の測定器です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "交流の大電流は、計器に適した電流に変成してから測定します。",
+      "say": "計器に入る大きさに変える対象が、電流なのか電圧なのかを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "メガー",
       "error_span": "メガー",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -213,6 +213,32 @@
       "literal": "VT",
       "meaning": "計器用変圧器の略号",
       "reading": "ブイティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "測りたい量と計器",
+      "rows": [
+        [
+          "大きい交流電流",
+          "CTと電流計"
+        ],
+        [
+          "高い交流電圧",
+          "VTで電圧を変える"
+        ],
+        [
+          "絶縁抵抗",
+          "メガー"
+        ]
+      ]
     }
   ]
 }

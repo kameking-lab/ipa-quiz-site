@@ -108,7 +108,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ロ]",
-      "say": "正解はロ。絶縁油の絶縁破壊電圧は、変圧器に注油後のみサンプリングし測定すればよいという選択肢です。",
+      "say": "正解はロ。絶縁破壊電圧は、注油後だけ測ればよい、が誤りです。",
       "transform_codes": [
         "label"
       ],
@@ -118,7 +118,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "注油前の油の状態も確認する必要があり、注油後だけ測ればよいとはいえません。",
+      "say": "ロは「変圧器に油を入れた後だけ測る」でした。絶縁破壊電圧は、油が電気を遮りきれなくなる電圧です。入れる前の油が適切かも確認するので、注油後だけでは足りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -128,7 +128,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。分解ガス等を調べ、内部異常を診断する手掛かりにします。",
+      "say": "イは「油に溶けたガスを調べると内部異常の診断に役立つ」でした。異常があると、熱などで生じたガスが油に溶けることがあり、手がかりになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。水分は絶縁性能に影響するため、破壊電圧と併せて管理します。",
+      "say": "ハは「破壊電圧と油の水分を管理する」でした。水分は油の絶縁性能に影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。変圧器用絶縁油として挙げられた油の種類に対応する記述です。",
+      "say": "ニは「変圧器用には鉱油、混合油、シリコーン油がある」でした。日本産業規格では、主な成分で油の種類を分けています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "絶縁油は注油前にも調べ、破壊電圧に加えて水分も管理します。",
+      "say": "絶縁油は、入れる前から状態を確かめ、水分やガスなども目的に応じて調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,14 +171,14 @@
       "verdict": "incorrect",
       "judgement_span": "変圧器からサンプリングした絶縁油の油中ガスを分析することにより、変圧器内部の異常の有無を診断できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
       "choice_label": "ロ",
       "verdict": "correct",
-      "judgement_span": "絶縁油の絶縁破壊電圧は、変圧器に注油後のみサンプリングし測定すればよい。",
-      "error_span": "絶縁油の絶縁破壊電圧は、変圧器に注油後のみサンプリングし測定すればよい。",
+      "judgement_span": "注油後のみサンプリングし測定すればよい",
+      "error_span": "注油後のみサンプリングし測定すればよい",
       "reason_mode": "detailed",
       "covered_by": "s09"
     },
@@ -187,7 +187,7 @@
       "verdict": "incorrect",
       "judgement_span": "絶縁油においては、絶縁破壊電圧とともに油中水分量も重要な管理ポイントである。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "電気絶縁油の規格としては日本産業規格(JIS)があり、変圧器用には鉱油、鉱油とアルキルベンゼンとの混合油、及びシリコーン油が、主な成分として規定されている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     }
   ],
@@ -204,6 +204,32 @@
       "literal": "JIS",
       "meaning": "日本産業規格または日本工業規格の略号",
       "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "変圧器の絶縁油を調べる指標",
+      "rows": [
+        [
+          "絶縁破壊電圧",
+          "電気を遮りきれなくなる電圧"
+        ],
+        [
+          "水分",
+          "絶縁の性能に影響"
+        ],
+        [
+          "油中ガス",
+          "内部異常の手がかり"
+        ]
+      ]
     }
   ]
 }

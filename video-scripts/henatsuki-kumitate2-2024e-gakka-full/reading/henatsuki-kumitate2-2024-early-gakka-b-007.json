@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイ。手動操作スイッチです。",
+      "say": "正解はイ。破線で結ばれた操作部は、手動操作スイッチを表します。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "図は接点に手動操作部の記号を組み合わせたものです。",
+      "say": "イは「手動操作スイッチ」でした。離れた接点から斜めに出る部分が、接点を開閉します。そこから伸びる破線と先の短い線が、人が操作する部分を表します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。位置や移動による作動を示す記号との違いを確認します。",
+      "say": "ロは「リミットスイッチ」でした。機械が決めた位置に来たときに作動するスイッチです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。温度を感知する作動機構を示した記号ではありません。",
+      "say": "ハは「温度感知スイッチ」でした。温度に応じて接点を切り替える方式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "ニ。対象の接近を検出するスイッチの記号ではありません。",
+      "say": "ニは「近接スイッチ」でした。物が近づいたことを検出して切り替わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "図記号では、接点の形と、それを動かす部分の記号を読み取ります。",
+      "say": "スイッチの図記号は、接点を動かす仕組みを表す部分で見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "リミットスイッチ",
       "error_span": "リミットスイッチ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -227,6 +227,36 @@
       "error_span": "近接スイッチ",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "スイッチを切り替えるきっかけ",
+      "rows": [
+        [
+          "手動",
+          "人が操作する"
+        ],
+        [
+          "リミット",
+          "機械が決めた位置に来る"
+        ],
+        [
+          "温度感知",
+          "温度が変わる"
+        ],
+        [
+          "近接",
+          "物が近づく"
+        ]
+      ]
     }
   ]
 }

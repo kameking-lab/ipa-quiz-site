@@ -106,7 +106,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ニ]",
-      "say": "正解はニ。二次抵抗器始動法です。",
+      "say": "正解はニ。二次抵抗器を使う始動法は、巻線形の電動機に対応します。",
       "transform_codes": [
         "label"
       ],
@@ -116,7 +116,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ニ]",
-      "say": "二次抵抗を接続する始動法は巻線形誘導電動機に対応し、かご形には適用しません。",
+      "say": "ニの「二次抵抗器始動法」が対象外です。巻線形は、回る部分の巻線に外部の抵抗をつなげられます。かご形の回る部分は導体が短絡されており、その抵抗をつなぐ構造がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -126,7 +126,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イ。電源へ直接接続するかご形電動機の始動法です。",
+      "say": "イは「直入始動法」でした。固定側の巻線を電源につないで始動します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ロ]",
-      "say": "ロ。一次側にリアクトルを入れて始動電圧等を抑える方法です。",
+      "say": "ロは「リアクトル始動法」でした。固定側にコイルを入れ、始動時にかかる電圧や流れる電流を抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ハ]",
-      "say": "ハ。始動時と運転時で巻線の結線を切り換える方法です。",
+      "say": "ハは「スターデルタ始動法」でした。始動時と運転時で固定側の巻線のつなぎ方を変えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "回転子の回路に二次抵抗をつなぐ始動法は、巻線形誘導電動機に使います。",
+      "say": "二次抵抗器始動には、回る部分の巻線に抵抗をつなげる構造が必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "リアクトル始動法",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
@@ -195,6 +195,28 @@
       "error_span": "二次抵抗器始動法",
       "reason_mode": "detailed",
       "covered_by": "s09"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "三相誘導電動機を始動する構成",
+      "rows": [
+        [
+          "かご形",
+          "直入・リアクトル・スターデルタ"
+        ],
+        [
+          "巻線形",
+          "回転子の巻線に外部の抵抗をつなげる"
+        ]
+      ]
     }
   ]
 }
