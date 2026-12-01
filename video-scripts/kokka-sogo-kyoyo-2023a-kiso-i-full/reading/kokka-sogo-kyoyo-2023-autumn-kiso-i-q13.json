@@ -1,0 +1,351 @@
+{
+  "question_id": "kokka-sogo-kyoyo-2023-autumn-kiso-i-q13",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jinji.go.jp/content/000010518.pdf#page=21",
+    "answer_url": "https://www.jinji.go.jp/content/000010518.pdf#page=35"
+  },
+  "original": {
+    "prompt": "図は、碁盤の目状に等間隔に並んだ道路を示しており、線が交わる部分は交差点を示し、㋐～㋕は当該交差点の名称を示している。AとBの2人は、それぞれのスタート地点から同時に出発し、ある携帯ナビゲーションシステムに従いながら道路上を同じ速度で歩き、ゴールを目指した。",
+    "conditions": [
+      "このシステムには、利用者の現在地を地図上に示す機能はなく、交差点に来たときに、「東か、西か、南か、北か」を検索すると、その答えの方角のみが表示される。また、このシステムは、原則、ゴール地点への最短ルートとなる方角を表示するが、まれに、最短ルートとならない方角を表示することもある。さらに、このシステムは、最短ルートとなる方角が複数ある場合にはそのうちの一つをランダムで表示する。",
+      "次のことが分かっているとき、確実にいえるのはどれか。\nただし、AとBは、交差点に到着した際には必ず検索を行うものとする。\n○ AとBは、㋓で出会った。㋓では、それぞれのナビゲーションシステムが同じ方角を表示したが、その次の交差点では異なる方角を表示した。その後、ゴールに到着するまでAとBが出会うことはなかった。\n○ AとBは、同時にゴールに到着した。ゴールに到着するまで、それぞれのナビゲーションシステムは共に、2回のみ最短ルートとならない方角を表示した。また、AとBは、自身が一度通った道路を再度通ることはなかった。\n○ Bは、ゴールに到着するまでに2回のみ交差点を曲がった。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "Aは、㋐を通った。"
+      },
+      {
+        "label_official": "2",
+        "text": "Aは、㋑を通った。"
+      },
+      {
+        "label_official": "3",
+        "text": "Aは、㋒を通った。"
+      },
+      {
+        "label_official": "4",
+        "text": "Bは、㋔を通った。"
+      },
+      {
+        "label_official": "5",
+        "text": "Bは、㋕を通った。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "2人が通った交差点について確実にいえることを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q13.title00",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。格子道路と進行方向。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.figure_notice01",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図は、碁盤の目状に等間隔に並んだ道路を示しており、線が交わる部分は交差点を示し、交差点アから交差点カまでは当該交差点の名称を示している。エーとビーの2人は、それぞれのスタート地点から同時に出発し、ある携帯ナビゲーションシステムに従いながら道路上を同じ速度で歩き、ゴールを目指した。",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "このシステムには、利用者の現在地を地図上に示す機能はなく、交差点に来たときに、「東か、西か、南か、北か」を検索すると、その答えの方角のみが表示される。また、このシステムは、原則、ゴール地点への最短ルートとなる方角を表示するが、まれに、最短ルートとならない方角を表示することもある。さらに、このシステムは、最短ルートとなる方角が複数ある場合にはそのうちの一つをランダムで表示する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.condition04",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "次のことが分かっているとき、確実にいえるのはどれか。ただし、エーとビーは、交差点に到着した際には必ず検索を行うものとする。条件。エーとビーは、交差点エで出会った。交差点エでは、それぞれのナビゲーションシステムが同じ方角を表示したが、その次の交差点では異なる方角を表示した。その後、ゴールに到着するまでエーとビーが出会うことはなかった。条件。エーとビーは、同時にゴールに到着した。ゴールに到着するまで、それぞれのナビゲーションシステムは共に、2回のみ最短ルートとならない方角を表示した。また、エーとビーは、自身が一度通った道路を再度通ることはなかった。条件。ビーは、ゴールに到着するまでに2回のみ交差点を曲がった。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.figure_overview05",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "道路は縦横それぞれ4区画の方眼です。左上がエーの出発地点、右下がビーの出発地点、右上がゴールです。左上から行と列を数えると、アは1行2列、イは2行2列、ウは3行2列、エは3行3列、オは3行4列、カは2行4列です。",
+      "transform_codes": [
+        "figure",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.choice06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エーは、交差点アを通った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.choice07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーは、交差点イを通った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.choice08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エーは、交差点ウを通った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.choice09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーは、交差点オを通った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.choice10",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。ビーは、交差点カを通った。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.ask11",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "2人が通った交差点について確実にいえることを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reveal12",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。エーは、交差点ウを通った。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.reason13",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "道を1区画進むたびに、ゴールに1区画近づくか離れるかを確認します。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q13.reason14",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は『エーは、交差点ウを通った』という内容でした。ビーは西へ2区画、北へ4区画、東へ2区画と進み、エの次に北へ進む。エーもそこで北へ進むため、エーの残る遠回りの回数から逆にたどると、エーはエに入る前にウを通る。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q13.reason15",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は『エーは、交差点アを通った』という内容でした。エーは途中のイへア経由でも、南に1区画進んでから東へ入る経路でも到達できる。アは必ず通る点ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q13.reason16",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は『エーは、交差点イを通った』という内容でした。エーは開始直後に南へ2区画進み、ウを経て東へ進む経路も取れる。この場合、イは通らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q13.reason17",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は『ビーは、交差点オを通った』という内容でした。ビーはエでエーと会う前に2区画西へ進み、その後は北側の端まで曲がらない。エの東にあるオは経由しない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q13.reason18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は『ビーは、交差点カを通った』という内容でした。ビーは北端に達してから最後に東へ進む。カは北端より南の交差点なので、ビーは通らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q13.summary19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エーもそこで北へ進むため、エーの残る遠回りの回数から逆にたどると、エーはエに入る前にウを通る。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "Aは、㋐を通った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason15"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "Aは、㋑を通った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason16"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "Aは、㋒を通った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason14"
+      ]
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "Bは、㋔を通った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason17"
+      ]
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "Bは、㋕を通った。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q13.reason18"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview"
+    }
+  ],
+  "imageUrls": [
+    "/questions/kokka-sogo-kyoyo/2023/autumn/kiso-i/q13-1.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q13.reason13",
+        "q13.reason14"
+      ],
+      "kind": "compare",
+      "title": "格子道路と進行方向",
+      "rows": [
+        [
+          "判断の手がかり",
+          "道を1区画進むたびに、ゴールに1区画近づくか離れるかを確認します。"
+        ],
+        [
+          "結論",
+          "エーもそこで北へ進むため、エーの残る遠回りの回数から逆にたどると、エーはエに入る前にウを通る"
+        ]
+      ],
+      "progressive": false,
+      "caption": "格子道路と進行方向"
+    }
+  ]
+}
