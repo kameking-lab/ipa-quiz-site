@@ -1,0 +1,164 @@
+{
+  "question_id": "futsu-senban3-2025-early-gakka-a-017",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D07-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%99%AE%E9%80%9A%E6%97%8B%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R07-1-D07-%E6%A9%9F%E6%A2%B0%E5%8A%A0%E5%B7%A5%EF%BC%88%E6%99%AE%E9%80%9A%E6%97%8B%E7%9B%A4%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "日本産業規格(JIS)による機械構造用炭素鋼鋼材のS45Cの45は、引張強さを表している。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q17.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問17。材料と熱処理。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q17.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本産業規格、ジス、による機械構造用炭素鋼鋼材のエス45シーの45は、引張強さを表している。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.choice1",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q17.choice2",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q17.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reveal",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q17.basis",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "熱処理は、加熱と冷却で材料の性質を変えることです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q17.reason2",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "日本産業規格、ジス、による機械構造用炭素鋼鋼材のエス45シーの45は、引張強さを表している、という記述でした。エス45シーの45は炭素含有量に対応する数字であり、引張強さを表す数字ではありません。鋼種の記号を強度の数値と混同しない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q17.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "エス45シーの45は炭素含有量に対応する数字であり、引張強さを表す数字ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "日本産業規格(JIS)による機械構造用炭素鋼鋼材のS45Cの45は、引張強さを表している。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q17.reason2"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "日本産業規格(JIS)による機械構造用炭素鋼鋼材のS45Cの45は、引張強さを表している。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q17.reason2"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "S45C",
+      "meaning": "炭素鋼の材料記号",
+      "reading": "エス45シー"
+    },
+    {
+      "literal": "JIS",
+      "meaning": "日本産業規格の略号",
+      "reading": "ジス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q17.reason2",
+      "kind": "table",
+      "title": "材料と熱処理",
+      "rows": [
+        [
+          "ポイント",
+          "鋼種の記号を強度の数値と混同しない"
+        ]
+      ]
+    }
+  ]
+}
