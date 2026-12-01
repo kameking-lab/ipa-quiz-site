@@ -1,0 +1,151 @@
+{
+  "question_id": "insatsu2-2024-early-gakka-a-014",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B50-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-B50-%E5%8D%B0%E5%88%B7%EF%BC%88%E3%82%AA%E3%83%95%E3%82%BB%E3%83%83%E3%83%88%E5%8D%B0%E5%88%B7%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "電流を一定として、電圧を100Vと200Vに切り替えて使用することが可能な機器では、使用する電圧によって消費電力は異なる。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "この記述は正しいですか。まるかばつを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q14.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。電圧と消費電力。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "電流を一定として、電圧を100Vと200Vに切り替えて使用することが可能な機器では、使用する電圧によって消費電力は異なる。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q14.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q14.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q14.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この記述は正しいですか。まるかばつを1つ選んでください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q14.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。この記述は正しいです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q14.07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述は、使用する電圧によって消費電力は異なる、という内容でした。電流が一定の条件では、電圧が変わると電圧と電流の積も変わります。そのため、使用電圧によって消費電力が異なるという説明は正しいものです。",
+      "transform_codes": [],
+      "choice_label": "○"
+    },
+    {
+      "id": "q14.08",
+      "role": "summary",
+      "source_ref": "choices[○]",
+      "say": "そのため、使用電圧によって消費電力が異なるという説明は正しいものです。",
+      "transform_codes": [],
+      "choice_label": "○"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "使用する電圧によって消費電力は異なる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q14.07"
+      ]
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "使用する電圧によって消費電力は異なる",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": [
+        "q14.07"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q14.07"
+      ],
+      "kind": "table",
+      "title": "電圧と消費電力",
+      "rows": [
+        [
+          "仕組み",
+          "電流が一定の条件では、電圧が変わると電圧と電流の積も変わります"
+        ],
+        [
+          "判断の理由",
+          "そのため、使用電圧によって消費電力が異なるという説明は正しいものです"
+        ]
+      ],
+      "active": {
+        "q14.07": 0
+      }
+    }
+  ]
+}
