@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、ホール素子、センサに加わった圧力を起電力として検出です。",
+      "say": "誤っているのは一番です。ホール素子は磁界を検出します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ホール素子は圧力ではなく磁界、磁束密度、をホール起電力として検出します。圧力検出には、ひずみゲージを用いた圧力センサなどを使います。",
+      "say": "一番はホール素子が圧力を電圧として検出する内容でした。ホール素子は、磁界によって電圧の差ができることを利用して、磁界を測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ひずみゲージは、材料の変形、ひずみ、に伴う金属箔などの抵抗変化から、ひずみを検出します。",
+      "say": "二番はひずみゲージでした。材料が伸びたり縮んだりすると、金属箔の電気抵抗が変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エスキューユーアイディーは超伝導のジョセフソン効果を利用し、生体磁気のような微弱な磁気を高感度で検出します。",
+      "say": "三番はエスキューユーアイディーでした。超伝導の性質を使い、ごく弱い磁気を測ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。白金測温抵抗体は、温度に応じて金属の抵抗が変化する性質を利用して温度を測ります。",
+      "say": "四番は白金温度センサでした。白金の抵抗が温度で変わることを利用します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。静電容量式タッチパネルは、指の接触による静電容量の変化から接触位置を検出します。",
+      "say": "五番は静電容量式のタッチパネルでした。指が近づくと電気のためやすさが変わり、位置を知ることができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "センサが何を検出し、どの物理量を出力するかを分けて整理します。",
+      "say": "センサは、測りたい量が電圧、抵抗、静電容量などの何を変えるかで見分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ホール素子 ― センサに加わった圧力を起電力として検出",
-      "error_span": "",
+      "judgement_span": "加わった圧力",
+      "error_span": "加わった圧力",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ひずみゲージ ― 材料の変形を金属箔の抵抗変化で検出",
-      "error_span": "ひずみゲージ ― 材料の変形を金属箔の抵抗変化で検出",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "SQUID ― 超伝導現象を利用して微弱な磁気を検出",
-      "error_span": "SQUID ― 超伝導現象を利用して微弱な磁気を検出",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "白金温度センサ ― 温度に対応する金属の抵抗変化で検出",
-      "error_span": "白金温度センサ ― 温度に対応する金属の抵抗変化で検出",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "タッチパネル ― 静電容量の変化で接触位置を検出",
-      "error_span": "タッチパネル ― 静電容量の変化で接触位置を検出",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -252,6 +252,38 @@
       "literal": "SQUID",
       "meaning": "英字の略語または記号",
       "reading": "エスキューユーアイディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "センサと利用する変化",
+      "rows": [
+        [
+          "ホール素子",
+          "磁界による電圧の差"
+        ],
+        [
+          "ひずみゲージ",
+          "変形による抵抗の変化"
+        ],
+        [
+          "白金温度センサ",
+          "温度による白金の抵抗変化"
+        ],
+        [
+          "タッチパネル",
+          "接触による静電容量の変化"
+        ]
+      ],
+      "caption": "ホール素子が測るのは磁界"
     }
   ]
 }

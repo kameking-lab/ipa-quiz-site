@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、眼振です。",
+      "say": "主要症状に当たらないのは、五番の眼振です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "主要症状ではありません。眼振は小脳・前庭系の障害などで見られ、パーキンソン病の主徴ではありません。",
+      "say": "五番は眼振でした。意思に関係なく目が繰り返し動く症状で、平衡感覚に関わる場所などの障害で起こります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。主要症状です。バランス保持が困難になり転倒しやすくなる。",
+      "say": "一番は姿勢反射障害でした。体のバランスが崩れたとき立て直しにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。主要症状です。安静時に出現する4から6ヘルツ程度の振戦。",
+      "say": "二番は安静時振戦でした。休んでいるときに手などがふるえます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。主要症状です。動作の開始困難や動作の緩慢・減少を来す。",
+      "say": "三番は無動と寡動でした。動作を始めにくく、動きが小さく遅くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。主要症状です。歯車様・鉛管様の抵抗を示す。",
+      "say": "四番は筋固縮でした。力を抜いているはずでも、他の人が関節を動かすと抵抗があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "パーキンソン病の主要な運動症状と、ほかの疾患でよくみられる所見を分けます。",
+      "say": "姿勢、安静時のふるえ、動きの遅さ、筋肉の硬さが主な手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "姿勢反射障害",
-      "error_span": "姿勢反射障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "安静時振戦",
-      "error_span": "安静時振戦",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "無動・寡動",
-      "error_span": "無動・寡動",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "筋固縮",
-      "error_span": "筋固縮",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "眼　振",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
     }
@@ -252,6 +252,38 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "パーキンソン病の主な運動症状",
+      "rows": [
+        [
+          "姿勢反射障害",
+          "バランスを立て直しにくい"
+        ],
+        [
+          "安静時振戦",
+          "休んでいるときのふるえ"
+        ],
+        [
+          "無動・寡動",
+          "動き始めにくく動きが小さい"
+        ],
+        [
+          "筋固縮",
+          "受け身で関節を動かすと抵抗がある"
+        ]
+      ],
+      "caption": "眼振は主要症状に含まれない"
     }
   ]
 }

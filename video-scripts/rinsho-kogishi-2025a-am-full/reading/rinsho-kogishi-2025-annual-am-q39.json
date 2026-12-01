@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、ミクロショックで心室細動を生じる商用交流電流、10マイクロアンペアです。",
+      "say": "誤っているのは一番です。この設問でミクロショックによる心室細動の目安は約百マイクロアンペアです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ミクロショックの心室細動閾値は約100マイクロアンペアで、10マイクロアンペアではありません。",
+      "say": "一番はミクロショックの目安が十マイクロアンペアという内容でした。心臓の近くに届く漏れ電流の危険は、体の外から受ける感電より小さな電流で問題になります。この設問での心室細動の目安は約百マイクロアンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。マクロショックの心室細動閾値は約100ミリアンペアです。",
+      "say": "二番は体の外からのマクロショックでした。設問の心室細動の目安は約百ミリアンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。最小感知電流は約1ミリアンペアです。",
+      "say": "三番は手で感じ始める電流でした。目安は約一ミリアンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。離脱限界電流は約10ミリアンペアです。",
+      "say": "四番は握った手を自力で離しにくくなる電流でした。目安は約十ミリアンペアです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。周波数が約1キロヘルツを超えると電撃閾値は上昇し始めます。",
+      "say": "五番は周波数でした。およそ一キロヘルツを超えると、閾値が上がる方向に変わり始めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "電撃の影響は、電流の大きさだけでなく、流れる経路や時間にもよります。",
+      "say": "電気安全では、どこを電流が通るかと、単位がマイクロかミリかを確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "ミクロショックで心室細動を生じる商用交流電流　　：  10 μA",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "10 μA",
+      "error_span": "10 μA",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "マクロショックで心室細動を生じる商用交流電流　　：100 mA",
-      "error_span": "マクロショックで心室細動を生じる商用交流電流　　：100 mA",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "手で触れて感じる最小の商用交流電流　　　　　　　：　1 mA",
-      "error_span": "手で触れて感じる最小の商用交流電流　　　　　　　：　1 mA",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "電線を握った手が自分で離脱困難となる商用交流電流：  10 mA",
-      "error_span": "電線を握った手が自分で離脱困難となる商用交流電流：  10 mA",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "電撃閾値が変化し始める周波数　　　　　　　　　　：　1 kHz",
-      "error_span": "電撃閾値が変化し始める周波数　　　　　　　　　　：　1 kHz",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -257,6 +257,34 @@
       "literal": "kHz",
       "meaning": "単位",
       "reading": "キロヘルツ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "漏れ電流の安全を考える用語",
+      "rows": [
+        [
+          "ミクロショック",
+          "心臓付近への漏れ電流が問題"
+        ],
+        [
+          "マクロショック",
+          "体表から電流を受ける感電"
+        ],
+        [
+          "閾値",
+          "影響が起き始める目安"
+        ]
+      ],
+      "caption": "体外からの感電と心臓付近への漏れを区別"
     }
   ]
 }

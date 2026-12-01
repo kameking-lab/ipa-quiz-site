@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、メインメモリです。",
+      "say": "電源を切ると内容が消えるのは、四番のメインメモリです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "メインメモリは揮発性で、電源断で情報が消えます。",
+      "say": "四番はメインメモリでした。実行中の計算やデータを一時的に置くメモリです。この記憶は電源を切ると失われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エスエスディーはフラッシュメモリを使う補助記憶装置で、不揮発性です。",
+      "say": "一番はエスエスディーでした。電源がなくても残るフラッシュメモリで保存します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エイチディーディーは磁気ディスクに記録する補助記憶装置で、不揮発性です。",
+      "say": "二番はエイチディーディーでした。磁気で円盤に書いたデータは電源を切っても残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ディーブイディーアールダブリューは光ディスクで、書換え可能な不揮発性の媒体です。",
+      "say": "三番は書き換えられるディーブイディーでした。光で読み取る円盤に保存します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。フラッシュメモリは電気的に書換え可能な不揮発性メモリです。",
+      "say": "五番はフラッシュメモリでした。電気で書き換えられ、電源を切っても内容は残ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "揮発性は、電源を切ったときに情報が残るかどうかで判断します。",
+      "say": "電源を切ると消える記憶を揮発性、切っても残る記憶を不揮発性と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,7 +230,7 @@
       "verdict": "correct",
       "judgement_span": "メインメモリ",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -257,6 +257,30 @@
       "literal": "DVD-RW",
       "meaning": "英字で表記された用語または項目名",
       "reading": "ディーブイディー アールダブリュー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "電源を切った後の記憶",
+      "rows": [
+        [
+          "揮発性",
+          "電源を切ると消える。メインメモリなど"
+        ],
+        [
+          "不揮発性",
+          "電源を切っても残る。SSD・HDD・DVD・フラッシュ"
+        ]
+      ],
+      "caption": "メインメモリは揮発性"
     }
   ]
 }

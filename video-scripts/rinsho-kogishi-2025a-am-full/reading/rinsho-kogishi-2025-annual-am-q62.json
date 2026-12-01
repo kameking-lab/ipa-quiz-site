@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、「必要な時に情報にアクセスできる」です。",
+      "say": "可用性に当たるのは、一番の必要な時に情報を使えることです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "必要な時にアクセスできることは可用性の定義そのものです。正しい選択肢です。",
+      "say": "一番は必要な時にアクセスできることでした。可用性は、利用が認められた人が必要な時に情報を使えることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。利用者が本人であることの保証は真正性、認証、にあたります。可用性ではありません。",
+      "say": "二番は利用者が本人かの確認でした。これは本人を確かめる認証に関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。情報が正確かつ完全であることは完全性です。可用性ではありません。",
+      "say": "三番は情報が正しく欠けていないことでした。これを完全性と呼びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アクセスログを記録して追跡できることは責任追跡性にあたります。可用性ではありません。",
+      "say": "四番は記録から後で誰が何をしたか分かることでした。これは責任追跡性に当たります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。許可された者のみがアクセスできることは機密性です。可用性ではありません。",
+      "say": "五番は許可された人だけが使えることでした。これは情報を守る機密性です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "可用性は、必要なときに情報やシステムを利用できることです。",
+      "say": "可用性は必要な時に使えること、完全性は情報の正しさ、機密性は許可のない人から守ることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "verdict": "correct",
       "judgement_span": "必要な時に情報にアクセスできる。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -240,6 +240,38 @@
       "error_span": "許可された者のみが情報にアクセスできる。",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "情報を守るための性質",
+      "rows": [
+        [
+          "可用性",
+          "必要な時にアクセスできる"
+        ],
+        [
+          "完全性",
+          "情報が正しく欠けていない"
+        ],
+        [
+          "機密性",
+          "許可された人だけがアクセスできる"
+        ],
+        [
+          "責任追跡性",
+          "操作を後から追える"
+        ]
+      ],
+      "caption": "可用性は必要な時に使えること"
     }
   ]
 }

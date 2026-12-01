@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、術中の低体温維持です。",
+      "say": "感染を防ぐ対策に当たらないのは、三番の手術中の低体温維持です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "術中に低体温を維持すると、皮下組織の血流と酸素分圧が下がり、免疫能も低下します。そのため創感染が増えます。予防には、保温して正常体温を維持します。これは予防策ではなく危険因子なので、予防策でないに当たり、正解です。",
+      "say": "三番は手術中に体温を低く保つ内容でした。体が冷えると傷に血液や酸素が届きにくくなります。通常は体温を保つようにします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。喫煙は創傷治癒を妨げ、組織の血流や酸素化を低下させます。入院前に禁煙することはエスエスアイの予防策であり、予防策でないに当たらないため誤りです。",
+      "say": "一番は入院前に禁煙する内容でした。喫煙は血流を悪くして傷の治りを遅くするため、禁煙は予防の対策です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。手術前日またはそれ以前に入浴やシャワーで全身の皮膚を清潔にすると、皮膚の常在菌や汚れが減ります。これはエスエスアイの予防策であり、予防策でないに当たらないため誤りです。",
+      "say": "二番は手術前日に入浴する内容でした。手術前に皮膚の汚れを落とし、清潔にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。術前の入院期間が長いと、病院内の耐性菌などに定着・感染する機会が増えます。入院期間を短縮することはエスエスアイの予防策であり、予防策でないに当たらないため誤りです。",
+      "say": "四番は術前入院を短くする内容でした。入院を必要な期間にとどめ、病院内で感染する機会を減らします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。除毛が必要な場合は、剃刀を使うと微小な皮膚損傷ができて感染が増えます。そのため、電気クリッパを使い、手術直前に行います。これは予防策であり、予防策でないに当たらないため誤りです。",
+      "say": "五番は除毛に電気クリッパを使う内容でした。毛を除く必要があるときは、皮膚を傷つけにくい方法を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "術前、術中、術後の対策のうち、手術部位感染に直接関わるものを整理します。",
+      "say": "手術の傷を感染から守るため、皮膚の清潔と、血液が届く体の状態を保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "入院前の禁煙",
-      "error_span": "入院前の禁煙",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "手術前日の入浴",
-      "error_span": "手術前日の入浴",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "correct",
       "judgement_span": "術中の低体温維持",
-      "error_span": "",
+      "error_span": "術中の低体温維持",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "術前入院期間の短縮",
-      "error_span": "術前入院期間の短縮",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "除毛時の電気クリッパの使用",
-      "error_span": "除毛時の電気クリッパの使用",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -247,6 +247,34 @@
       "literal": "SSI",
       "meaning": "英字の略語または記号",
       "reading": "エスエスアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "手術部位感染を防ぐ対策",
+      "rows": [
+        [
+          "術中",
+          "通常は体温を保つ"
+        ],
+        [
+          "術前",
+          "禁煙と皮膚の清潔"
+        ],
+        [
+          "除毛が必要な場合",
+          "電気クリッパを用いる"
+        ]
+      ],
+      "caption": "術中は低体温を避ける"
     }
   ]
 }

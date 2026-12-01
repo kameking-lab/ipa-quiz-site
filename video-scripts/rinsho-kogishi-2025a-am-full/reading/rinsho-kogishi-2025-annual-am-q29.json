@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、大気開放の位置を右心房の高さに合わせてゼロ点調整を行うです。",
+      "say": "正しいのは二番です。大気に開放した位置を右心房の高さに合わせて、ゼロ点を調整します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "大気開放した三方活栓の位置を右心房の高さに合わせ、ゼロ点調整を行う。",
+      "say": "二番は右心房の高さでのゼロ点調整でした。血圧を管で測ると、液の高さの差も圧になります。高さをそろえ、空気の圧を基準の零とします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。観血式は動脈内の圧を拍動ごとに直接測定するため、不整脈があっても測定できる。不整脈で測定が困難になるのは、非観血式のオシロメトリック法などです。",
+      "say": "一番は不整脈があると測りにくい内容でした。動脈内を直接測るので、脈が不規則でも一拍ずつ圧を記録できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。血圧波形は低周波成分が中心で、直流成分、平均血圧、も必要なため、血圧アンプには高域をカットする低域通過フィルタを使います。高域通過フィルタでは平均血圧を表示できません。",
+      "say": "三番は高い周波数だけを通すフィルタでした。血圧には平均値やゆっくりした変化も必要なので、低い周波数を通します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。加圧バッグはカテーテル内への逆流と凝固を防ぐため、一般に約300ミリメートル水銀柱に加圧する。動脈圧と同圧にするわけではありません。",
+      "say": "四番は加圧バッグを動脈と同じ圧にする内容でした。逆流を防ぐため、バッグは動脈と同じ圧にはしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。トランスデューサは、ダイアフラムの変位をひずみゲージ、半導体ひずみゲージ、で検出する。フォトダイオードは使わない。",
+      "say": "五番は光を検出する素子を使う内容でした。圧で膜が動いたときの、ひずみの変化を検出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "圧を精度よく測るには、基準位置と測定回路の状態が大切です。",
+      "say": "動脈の圧をそのまま測るには、高さをそろえ、大気圧を基準にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,8 +204,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "不整脈があると測定が困難である。",
-      "error_span": "不整脈があると測定が困難である。",
+      "judgement_span": "測定が困難",
+      "error_span": "測定が困難",
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -214,30 +214,30 @@
       "verdict": "correct",
       "judgement_span": "大気開放の位置を右心房の高さに合わせてゼロ点調整を行う。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "血圧アンプには高域通過フィルタが使用される。",
-      "error_span": "血圧アンプには高域通過フィルタが使用される。",
+      "judgement_span": "高域通過フィルタ",
+      "error_span": "高域通過フィルタ",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "加圧バッグは動脈圧と同圧になるように加圧する。",
-      "error_span": "加圧バッグは動脈圧と同圧になるように加圧する。",
+      "judgement_span": "動脈圧と同圧",
+      "error_span": "動脈圧と同圧",
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "トランスデューサにはフォトダイオードが利用されている。",
-      "error_span": "トランスデューサにはフォトダイオードが利用されている。",
+      "judgement_span": "フォトダイオード",
+      "error_span": "フォトダイオード",
       "reason_mode": "detailed",
       "covered_by": "s14"
     }
@@ -247,6 +247,34 @@
       "literal": "mmHg",
       "meaning": "単位",
       "reading": "ミリメートル水銀柱"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "観血式血圧の測定原理",
+      "rows": [
+        [
+          "高さの基準",
+          "右心房"
+        ],
+        [
+          "圧の基準",
+          "大気開放してゼロを合わせる"
+        ],
+        [
+          "検出",
+          "圧で変形する膜のひずみを測る"
+        ]
+      ],
+      "caption": "右心房の高さで大気圧を零にする"
     }
   ]
 }

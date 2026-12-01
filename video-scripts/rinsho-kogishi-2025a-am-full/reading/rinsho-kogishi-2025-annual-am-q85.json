@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、閾膜電位は静止電位よりも低いです。",
+      "say": "誤っているのは五番です。閾膜電位は、静止電位より高い側にあります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "閾膜電位は静止電位より脱分極側、高い側、にあります。静止電位より低いとする記述は逆です。",
+      "say": "五番は閾膜電位が静止電位より低い内容でした。閾値は、細胞が電気信号を出し始める境目です。休んでいる時の電圧から、負の値が小さくなる側へ上がると達します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。細胞外ナトリウムイオン濃度は約140ミリモル毎リットルで、細胞内の約10ミリモル毎リットルより高いです。これはナトリウムイオン-カリウムイオンポンプにより維持されます。",
+      "say": "一番はナトリウムが細胞の外に多い内容でした。静止時にも外が高く保たれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。再分極では電位依存性カリウムイオンチャネルが開いてカリウムイオンが流出し、膜電位が静止電位へ戻ります。",
+      "say": "二番は元の電圧へ戻る再分極でした。カリウムが外へ出る通り道が開きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。脱分極相では電位依存性ナトリウムイオンチャネルが開き、ナトリウムイオンが濃度勾配に従って細胞内へ流入します。",
+      "say": "三番は電圧が上がる脱分極でした。ナトリウムが中へ入り、電圧が高くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。過分極は膜電位が静止電位より負の方向に変化した状態です。電位の値としては静止電位より低くなります。",
+      "say": "四番は過分極でした。元の値より負の方へ行くので、静止時より低くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "活動電位は、イオンチャネルが開閉し、膜を通るイオンの流れが変わることで生じます。",
+      "say": "電圧が上がって閾値を越えると信号が出て、カリウムが外へ出ると元の値へ戻ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "静止状態のNa+ 濃度は細胞内よりも細胞外が高い。",
-      "error_span": "静止状態のNa+ 濃度は細胞内よりも細胞外が高い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "再分極では電位依存性のK+ チャネルが働く。",
-      "error_span": "再分極では電位依存性のK+ チャネルが働く。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "脱分極では細胞内にNa+ が流入する。",
-      "error_span": "脱分極では細胞内にNa+ が流入する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -229,16 +229,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "過分極時の電位は静止電位よりも低い。",
-      "error_span": "過分極時の電位は静止電位よりも低い。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "閾膜電位は静止電位よりも低い。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "静止電位よりも低い",
+      "error_span": "静止電位よりも低い",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -257,6 +257,38 @@
       "literal": "mM",
       "meaning": "英字で表記された用語または項目名",
       "reading": "ミリモル毎リットル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "timeline",
+      "title": "細胞が電気信号を出す流れ",
+      "rows": [
+        [
+          "静止",
+          "細胞の外にNa⁺が多い"
+        ],
+        [
+          "脱分極",
+          "Na⁺が入って電圧が上がる"
+        ],
+        [
+          "再分極",
+          "K⁺が出て電圧が戻る"
+        ],
+        [
+          "過分極",
+          "静止電位より低くなる"
+        ]
+      ],
+      "caption": "閾値は静止電位より高い"
     }
   ]
 }

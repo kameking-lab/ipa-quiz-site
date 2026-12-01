@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、「流量は管路半径の4乗に比例する」です。",
+      "say": "正しいのは五番です。流量は管の半径の四乗に比例します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "粘性のある流体が円管内を層流で流れるとき、流量は管の半径の4乗に比例します。",
+      "say": "五番は半径の四乗でした。粘り気のある液が、円い管の中を層に分かれて穏やかに流れるときの式です。半径が少し変わっても、流量は大きく変わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。流量は管の長さに反比例します。長い管ほど流れにくくなります。",
+      "say": "三番は管が長いほど流量が増える内容でした。長いと抵抗が増えるので、流量は減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。流量は管の両端の圧力差に比例します。",
+      "say": "四番は圧力差が大きいほど流量が減る内容でした。押し流す力が大きくなり、流量は増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この式では、半径の小さな変化でも流量が大きく変化します。",
+      "say": "粘り気のある液が層流で流れるとき、流量は半径と圧力差が大きいほど増え、管が長いほど減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,16 +200,16 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "流量は管路長さに比例する。",
-      "error_span": "流量は管路長さに比例する。",
+      "judgement_span": "管路長さに比例",
+      "error_span": "管路長さに比例",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "流量は管路両端の圧力差に反比例する。",
-      "error_span": "流量は管路両端の圧力差に反比例する。",
+      "judgement_span": "圧力差に反比例",
+      "error_span": "圧力差に反比例",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -218,8 +218,34 @@
       "verdict": "correct",
       "judgement_span": "流量は管路半径の4 乗に比例する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "円管の流量を変える条件",
+      "rows": [
+        [
+          "半径",
+          "4乗に比例"
+        ],
+        [
+          "両端の圧力差",
+          "圧力差に比例"
+        ],
+        [
+          "管の長さ",
+          "長さに反比例"
+        ]
+      ],
+      "caption": "粘性のある流体が層流の場合"
     }
   ]
 }

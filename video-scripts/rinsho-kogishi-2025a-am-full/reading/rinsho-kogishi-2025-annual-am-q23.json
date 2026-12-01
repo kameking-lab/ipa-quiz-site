@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、ペースメーカ植込み術では室温を下げるです。",
+      "say": "誤っているのは二番です。ペースメーカーを植え込む手術で、室温を下げる必要はありません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ペースメーカ植込み術に室温を下げる必要はなく、低体温の予防が望ましい。これが誤りの選択肢です。",
+      "say": "二番は植込み術で室温を下げる内容でした。手術中は体温が下がりやすく、体温を保つ管理が必要です。この手術を理由に室温を下げるわけではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。患者の取り違え防止のため、麻酔導入前や手術開始前のタイムアウトで患者名を声に出して確認する。",
+      "say": "一番は開始前に患者名を声に出す内容でした。チームが一緒に確認すると、患者の取り違えを防げます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。術中の体位や圧迫により、腕神経叢障害や腓骨神経麻痺などの神経損傷が起こり得る。",
+      "say": "三番は体の置き方で神経が傷つく内容でした。同じ場所を長く圧迫すると、そこを通る神経を傷めることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。硬膜外麻酔は術後の持続鎮痛にも広く使われる。",
+      "say": "四番は硬膜外麻酔を術後の痛みに使う内容でした。脊髄を覆う膜の外側に薬を入れ、術後にも痛みを抑えられます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。神経ブロックは術中・術後の疼痛緩和を目的に行われる。",
+      "say": "五番は痛みを和らげる神経ブロックでした。痛みが伝わる神経の働きを一時的に抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "周術期の管理では、術前、術中、術後で起きる合併症と対策を対応させます。",
+      "say": "手術の前後は、患者を取り違えないこと、体温と体の位置を守ること、痛みを抑えることを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,23 +205,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "手術開始前に患者名を声に出して確認する。",
-      "error_span": "手術開始前に患者名を声に出して確認する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "ペースメーカ植込み術では室温を下げる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "室温を下げる",
+      "error_span": "室温を下げる",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "術中の体位により神経損傷を生じ得る。",
-      "error_span": "術中の体位により神経損傷を生じ得る。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "硬膜外麻酔は術後の鎮痛にも有用である。",
-      "error_span": "硬膜外麻酔は術後の鎮痛にも有用である。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -237,9 +237,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "疼痛緩和を目的に神経ブロックを行う。",
-      "error_span": "疼痛緩和を目的に神経ブロックを行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "手術前後の安全と痛みの管理",
+      "rows": [
+        [
+          "患者の確認",
+          "開始前に氏名を声に出す"
+        ],
+        [
+          "体温と体位",
+          "体温を保ち神経の圧迫を避ける"
+        ],
+        [
+          "痛み",
+          "硬膜外麻酔・神経ブロックなど"
+        ]
+      ],
+      "caption": "植込み術でも低体温を防ぐ"
     }
   ]
 }

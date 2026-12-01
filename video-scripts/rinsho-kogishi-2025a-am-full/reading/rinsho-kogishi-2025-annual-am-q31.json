@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、ヘモグロビンが酸素化すると赤色光をよく吸収するようになるです。",
+      "say": "誤っているのは五番です。酸素と結びついたヘモグロビンは、赤色光を吸収しにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "酸素化すると赤色光の吸収は減少する。赤色光をよく吸収するのは脱酸素化ヘモグロビンです。",
+      "say": "五番は酸素が付くと赤色光をよく吸う内容でした。酸素と結びついたかどうかで、ヘモグロビンの光の吸い方が変わります。赤色光を多く吸うのは酸素が付いていない方です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。エヌアイアールエス、近赤外分光法、は生体の透過性が高い近赤外光を用いて、脳などの局所組織のHb酸素化状態を非侵襲的に測定する。",
+      "say": "一番は近赤外線を使う方法でした。近赤外分光法は、体の組織を通りやすい近赤外の光を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。エヌアイアールエスで得られる局所組織の酸素飽和度を局所酸素飽和度局所組織酸素飽和度という。",
+      "say": "二番は局所組織の酸素化をアールエスオーツーと表す内容でした。体の限られた場所の酸素飽和度を示します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。透過光強度は吸光物質の濃度と光路長に対して指数的に減衰する。これがランベルト・ベールの法則で、光学式酸素測定の基本原理です。",
+      "say": "三番は光が通る強さの法則でした。光が通る距離が長く、吸う物質が多いほど、光は弱くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。光ファイバ内蔵の肺動脈カテーテルは、反射光から混合静脈血酸素飽和度、混合静脈血酸素飽和度、を連続測定できる。",
+      "say": "四番は光ファイバ入りの管でした。光の戻りを利用し、混合静脈血の酸素飽和度を続けて測れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "光による測定では、ヘモグロビンの状態による光の吸収の違いを利用します。",
+      "say": "ヘモグロビンが酸素を持つかで光の吸い方が変わり、その違いから酸素飽和度を測れます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "NIRS は近赤外線を用いて測定する。",
-      "error_span": "NIRS は近赤外線を用いて測定する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "局所組織における酸素化状態をrSO₂ という。",
-      "error_span": "局所組織における酸素化状態をrSO₂ という。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "透過光の強度はランベルト・ベールの法則に従う。",
-      "error_span": "透過光の強度はランベルト・ベールの法則に従う。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -229,16 +229,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "光ファイバ内蔵カテーテルでSv̄O₂ を連続的に測定できる。",
-      "error_span": "光ファイバ内蔵カテーテルでSv̄O₂ を連続的に測定できる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "ヘモグロビンが酸素化すると赤色光をよく吸収するようになる。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "赤色光をよく吸収",
+      "error_span": "赤色光をよく吸収",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -257,6 +257,30 @@
       "literal": "Sv̄O2",
       "meaning": "英字で表記された用語または項目名",
       "reading": "混合静脈血酸素飽和度"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "ヘモグロビンと赤色光",
+      "rows": [
+        [
+          "酸素化ヘモグロビン",
+          "赤色光の吸収が少ない"
+        ],
+        [
+          "脱酸素ヘモグロビン",
+          "赤色光の吸収が多い"
+        ]
+      ],
+      "caption": "赤色光を多く吸収するのは脱酸素型"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、小腸上皮です。",
+      "say": "最も放射線の影響を受けやすいのは、四番の小腸上皮です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "小腸の陰窩の上皮幹細胞は活発に分裂するため、放射線感受性が非常に高いです。",
+      "say": "四番は小腸上皮でした。小腸の表面を覆う細胞は入れ替わりが早く、そのもとになる細胞が盛んに分裂します。分裂が盛んな組織ほど、放射線の影響を受けやすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。脳は成人では分裂しない神経細胞が主体で、感受性は低いです。",
+      "say": "一番は脳でした。成人の脳では分裂しない神経細胞が多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。肝臓は通常は細胞分裂が少なく、感受性は中等度から低めです。",
+      "say": "二番は肝臓でした。通常、細胞の分裂は小腸の上皮ほど盛んではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。骨皮質は成熟した骨組織で、感受性は低いです。",
+      "say": "三番は骨の外側の硬い部分でした。成熟した骨の組織で、影響は比較的小さいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。脂肪組織は分裂が少なく、感受性は低いです。",
+      "say": "五番は脂肪組織でした。細胞が盛んに入れ替わる組織ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一般に、細胞分裂が盛んな組織は放射線の影響を受けやすくなります。",
+      "say": "放射線感受性を比べるときは、細胞がどのくらい盛んに増え、入れ替わるかに注目します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -230,7 +230,7 @@
       "verdict": "correct",
       "judgement_span": "小腸上皮",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
@@ -240,6 +240,30 @@
       "error_span": "脂肪組織",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "細胞の分裂と放射線感受性",
+      "rows": [
+        [
+          "小腸上皮",
+          "細胞が盛んに分裂し感受性が高い"
+        ],
+        [
+          "成熟した神経など",
+          "細胞分裂が少なく比較的低い"
+        ]
+      ],
+      "caption": "小腸上皮は入れ替わりが早い"
     }
   ]
 }

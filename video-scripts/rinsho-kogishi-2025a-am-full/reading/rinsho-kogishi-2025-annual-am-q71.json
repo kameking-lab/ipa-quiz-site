@@ -194,7 +194,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、エー、ビー、イーの組合せです。",
+      "say": "誤っている組合せは二番です。エー、ビー、イーです。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "低体温では代謝が抑えられ、酸素需要は減ります。血液希釈では粘度が下がり、末梢血管抵抗も下がります。また、希釈や回路との接触などで血小板数は減ります。アルドステロンとアドレナリンの濃度は、体外循環中の反応として上昇します。",
+      "say": "二番は、低体温で酸素の需要が増え、血液の希釈で血管の抵抗が増え、体外循環で血小板数が増えるという三つを選びます。体を冷やすと代謝が下がり、必要な酸素は減ります。血液を薄めると粘り気が減り、末梢での抵抗も下がります。血小板は希釈や回路への接触で減ります。シーのアルドステロンとディーのアドレナリンは、体外循環中の反応で増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "体外循環では、体温や血液希釈の変化をそれぞれの生理反応と結び付けます。",
+      "say": "冷やしたときの酸素需要と、血液を薄めたときの抵抗や血小板は、いずれも減る方向です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ、ｃ",
-      "error_span": "ａ、ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -234,7 +234,7 @@
       "choice_label": "2",
       "verdict": "correct",
       "judgement_span": "ａ、ｂ、ｅ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｄ、ｅ",
-      "error_span": "ａ、ｄ、ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ、ｄ",
-      "error_span": "ｂ、ｃ、ｄ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -258,9 +258,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ｃ、ｄ、ｅ",
-      "error_span": "ｃ、ｄ、ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "体外循環中の変化",
+      "rows": [
+        [
+          "低体温",
+          "酸素需要が低下"
+        ],
+        [
+          "血液希釈",
+          "血液の粘度と末梢血管抵抗が低下"
+        ],
+        [
+          "血小板",
+          "希釈や回路の影響で減る"
+        ],
+        [
+          "ホルモン",
+          "アルドステロンやアドレナリンは増える"
+        ]
+      ],
+      "caption": "誤りはa・b・eの増加という部分"
     }
   ]
 }

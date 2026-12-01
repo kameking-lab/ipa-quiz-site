@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、商用交流漏れ電流モニタです。",
+      "say": "電気メスの熱傷対策に当たらないのは、五番の商用交流漏れ電流モニタです。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "熱傷対策ではありません。商用交流の漏れ電流による電撃、感電、の監視であり、高周波熱傷とは別の問題です。",
+      "say": "五番は電源から漏れる商用交流を監視するものでした。これは感電を防ぐためです。電気メスで高周波の電流が集中する熱傷は、別の仕組みで防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。熱傷対策です。高周波電流が意図しない経路へ分流する状態を監視する。",
+      "say": "一番は高周波の分流でした。本来と違う経路に電流が流れていないかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。熱傷対策です。対極板と患者の接触不良、接触面積の低下、による電流集中・熱傷を監視する。",
+      "say": "二番は対極板の接触でした。体に触れる面積が少ないと電流が集中し、熱が出やすくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。熱傷対策です。患者回路の連続性が保たれているかを監視し、断線による異常放電・熱傷を防ぐ。",
+      "say": "三番は患者回路の連続性でした。電流の通り道が切れていないかを確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。熱傷対策です。対極板コードの断線による通電不良・熱傷を監視する。",
+      "say": "四番は対極板のコードの断線でした。患者から戻る回路の異常を見つけます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "高周波電流の流れと電流密度に着目して、熱傷が起きる場所を考えます。",
+      "say": "感電を防ぐ電源の漏れの監視と、高周波の電流による熱傷対策を分けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "高周波分流モニタ",
-      "error_span": "高周波分流モニタ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "対極板接触モニタ",
-      "error_span": "対極板接触モニタ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "患者回路連続性モニタ",
-      "error_span": "患者回路連続性モニタ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "対極板コード断線モニタ",
-      "error_span": "対極板コード断線モニタ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -237,9 +237,33 @@
       "choice_label": "5",
       "verdict": "correct",
       "judgement_span": "商用交流漏れ電流モニタ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "電気メスの熱傷と感電の対策",
+      "rows": [
+        [
+          "熱傷対策",
+          "分流・対極板の接触・回路やコードの断線を監視"
+        ],
+        [
+          "感電対策",
+          "商用交流の漏れ電流を監視"
+        ]
+      ],
+      "caption": "商用交流の漏れの監視は感電対策"
     }
   ]
 }

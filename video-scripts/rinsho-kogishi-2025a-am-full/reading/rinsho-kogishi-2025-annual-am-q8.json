@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、健常人の血漿アルブミン濃度は血漿グロブリン濃度よりも高いです。",
+      "say": "正しいのは三番です。血漿中ではアルブミンがグロブリンより多く含まれます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "血漿たんぱく質の中では、アルブミンがグロブリンよりも多く含まれます。",
+      "say": "三番はアルブミンとグロブリンの量でした。どちらも血液の液体部分にあるたんぱく質で、健康な人ではアルブミンの濃度が高いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。血液から細胞成分を除いた液体は血漿です。血清は血液が凝固した後に残る液体です。",
+      "say": "一番は血球を除くと血清が残る内容でした。血球を除いた液は血漿です。血清は血が固まった後に残る液です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ヘマトクリット値は血液に占める赤血球の体積の割合です。",
+      "say": "二番は全部の血球の割合でした。ヘマトクリット値が表すのは赤血球の体積の割合です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。血餅は凝固によってできた塊です。",
+      "say": "四番は凝固に関わる物質を除いた液を血餅とする内容でした。血餅は、血が固まってできるかたまりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。血漿と等張なのは概ね0.9パーセントの食塩水です。9パーセントではありません。",
+      "say": "五番は九パーセントの食塩水と同じという内容でした。血漿とほぼ同じ浸透圧なのは、零点九パーセントの食塩水です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "血漿と血清を区別し、血漿に含まれる主要なたんぱく質を押さえます。",
+      "say": "血漿、血清、血餅は、血球を除くか、血を固めるか、液体かかたまりかで区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "血液から細胞成分を取り除いたものを血清という。",
-      "error_span": "血液から細胞成分を取り除いたものを血清という。",
+      "judgement_span": "血清という",
+      "error_span": "血清という",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "血液に対する全血球の体積比をヘマトクリット値という。",
-      "error_span": "血液に対する全血球の体積比をヘマトクリット値という。",
+      "judgement_span": "全血球",
+      "error_span": "全血球",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -222,22 +222,22 @@
       "verdict": "correct",
       "judgement_span": "健常人の血漿アルブミン濃度は血漿グロブリン濃度よりも高い。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "血漿から血液凝固に関わる物質を取り除いたものを血餅という。",
-      "error_span": "血漿から血液凝固に関わる物質を取り除いたものを血餅という。",
+      "judgement_span": "血餅という",
+      "error_span": "血餅という",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "健常人の血漿電解質浸透圧は9 ％食塩水の浸透圧とほぼ等しい。",
-      "error_span": "健常人の血漿電解質浸透圧は9 ％食塩水の浸透圧とほぼ等しい。",
+      "judgement_span": "9 ％食塩水",
+      "error_span": "9 ％食塩水",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -247,6 +247,38 @@
       "literal": "%",
       "meaning": "百分率",
       "reading": "パーセント"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "血液を分けたときの用語",
+      "rows": [
+        [
+          "血漿",
+          "血球を取り除いた液体"
+        ],
+        [
+          "血清",
+          "血液が固まった後に残る液体"
+        ],
+        [
+          "血餅",
+          "血液が固まってできるかたまり"
+        ],
+        [
+          "ヘマトクリット",
+          "赤血球の体積の割合"
+        ]
+      ],
+      "caption": "血漿にはアルブミンが多い"
     }
   ]
 }

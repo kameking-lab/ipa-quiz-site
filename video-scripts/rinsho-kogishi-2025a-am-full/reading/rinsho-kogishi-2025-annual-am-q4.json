@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、二酸化炭素が生じるです。",
+      "say": "正しいのは三番です。クエン酸回路で二酸化炭素が生じます。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "回路を一周する間に、炭素を含む中間体から二酸化炭素が2分子放出されます。この回路自体は酸素を直接消費しません。",
+      "say": "三番は二酸化炭素が出る内容でした。クエン酸回路では、炭素を含む物質が順に形を変えます。その途中で炭素が外れ、一周につき二分子の二酸化炭素が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。中間体から水素を取り除く反応があり、水素を渡した中間体は酸化されます。",
+      "say": "一番は水素を消費する内容でした。この回路では、途中の物質から水素を取り出します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。酸素を直接使うのは電子伝達系の反応で、クエン酸回路ではありません。",
+      "say": "二番は酸素を消費する内容でした。酸素を直接使うのは、別の段階である電子伝達系です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エヌエーディーの酸化型は水素を受け取り、還元型になります。",
+      "say": "四番は酸化型のエヌエーディーが生じる内容でした。この回路では酸化型が水素を受け取り、還元型になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。アセチルコエンザイムエーとオキサロ酢酸が結び付いてクエン酸になります。",
+      "say": "五番はピルビン酸とクエン酸からオキサロ酢酸ができる内容でした。回路の入口では、アセチルコエンザイムエーとオキサロ酢酸が結びついてクエン酸ができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クエン酸回路が一周すると、最初の受け皿となるオキサロ酢酸が再生します。",
+      "say": "クエン酸回路は二酸化炭素を出し、水素を受け取った物質が電子伝達系へつながります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "水素を消費する。",
-      "error_span": "水素を消費する。",
+      "judgement_span": "水素を消費",
+      "error_span": "水素を消費",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "酸素を消費する。",
-      "error_span": "酸素を消費する。",
+      "judgement_span": "酸素を消費",
+      "error_span": "酸素を消費",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -247,6 +247,38 @@
       "literal": "TCA",
       "meaning": "英字の略語または記号",
       "reading": "ティーシーエー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "クエン酸回路で出入りするもの",
+      "rows": [
+        [
+          "回路の入口",
+          "アセチルCoAとオキサロ酢酸からクエン酸"
+        ],
+        [
+          "回路の途中",
+          "二酸化炭素を放出"
+        ],
+        [
+          "水素の受け渡し",
+          "NAD⁺が水素を受け取り還元型になる"
+        ],
+        [
+          "酸素",
+          "電子伝達系で直接使われる"
+        ]
+      ],
+      "caption": "1周で二酸化炭素が2分子出る"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、膜型人工肺が用いられるです。",
+      "say": "正しいのは三番です。ブイブイエクモには膜型人工肺を使います。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "酸素化と二酸化炭素除去を行うために膜型人工肺を用います。",
+      "say": "三番は膜型人工肺でした。体の外へ取り出した血液に、膜を隔てて酸素を渡し、二酸化炭素を取り除きます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ブイブイエクモは呼吸補助です。循環補助を行うのはブイエーエクモです。",
+      "say": "一番は循環補助でした。血液を静脈に返すブイブイ方式は呼吸を支えます。循環も支えるのは静脈から動脈へ返すブイエー方式です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。静脈に送血するため、左室後負荷は増加しない。後負荷が増えるのは大腿動脈から逆行性に送血するブイエーエクモです。",
+      "say": "二番は左心室が血液を送り出す負担が増える内容でした。動脈に血液を返す方式で起こりやすい変化です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。送血先は静脈、右房や大腿静脈、内頸静脈など、です。大腿動脈送血はブイエーエクモの場合です。",
+      "say": "四番は大腿動脈へ血液を返す内容でした。ブイブイの二つ目のブイは、送り戻す先も静脈という意味です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。成人のイーシーエムオーでは遠心ポンプが主に用いられる。ローラポンプは通常用いない。",
+      "say": "五番は成人でローラポンプを使う内容でした。成人では主に遠心ポンプが使われます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "静脈から採血して静脈に戻す方式は、主に肺のガス交換を補助します。",
+      "say": "ブイブイは静脈から取り、膜型人工肺で気体を交換し、静脈へ返します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "循環補助を行う。",
-      "error_span": "循環補助を行う。",
+      "judgement_span": "循環補助",
+      "error_span": "循環補助",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "左室後負荷が増加する。",
-      "error_span": "左室後負荷が増加する。",
+      "judgement_span": "左室後負荷が増加",
+      "error_span": "左室後負荷が増加",
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -222,22 +222,22 @@
       "verdict": "correct",
       "judgement_span": "膜型人工肺が用いられる。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "送血部位は大腿動脈とする。",
-      "error_span": "送血部位は大腿動脈とする。",
+      "judgement_span": "大腿動脈",
+      "error_span": "大腿動脈",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "成人では血液ポンプにローラポンプが用いられる。",
-      "error_span": "成人では血液ポンプにローラポンプが用いられる。",
+      "judgement_span": "ローラポンプ",
+      "error_span": "ローラポンプ",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -262,6 +262,30 @@
       "literal": "ECMO",
       "meaning": "英字の略語または記号",
       "reading": "イーシーエムオー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "ECMOで血液を返す場所",
+      "rows": [
+        [
+          "V-V",
+          "静脈 → 膜型人工肺 → 静脈"
+        ],
+        [
+          "V-A",
+          "静脈から取り動脈へ返し循環も支える"
+        ]
+      ],
+      "caption": "V-Vは呼吸を支える"
     }
   ]
 }

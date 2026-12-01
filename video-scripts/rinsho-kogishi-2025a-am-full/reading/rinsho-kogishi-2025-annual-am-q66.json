@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番、「心拍出量が増加する」です。",
+      "say": "誤っているのは二番です。呼気終末陽圧は、心拍出量を減らす方向に働くことがあります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "ピーイーイーピーによる胸腔内圧上昇で静脈還流が減り、心拍出量は低下します。増加するという記述が誤りで、これが正解です。",
+      "say": "二番は心拍出量が増える内容でした。ピーイーイーピーは、息を吐き終わっても気道に圧を残す設定です。胸の中の圧が上がると静脈の血が心臓へ戻りにくくなり、心臓が送り出す量が減ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。胸腔内圧の上昇で脳からの静脈還流が妨げられ、頭蓋内圧は上昇し得ます。記述は正しいため、誤りを選ぶこの問いでは不適切です。",
+      "say": "一番は頭の中の圧でした。静脈の戻りが妨げられると上がることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ピーイーイーピーは呼気終末に肺胞を開いたまま保ちます。記述は正しいです。",
+      "say": "三番は肺胞の虚脱を防ぐ内容でした。圧を残し、空気の袋がしぼむのを防ぎます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。呼気終末にも圧がかかるので、平均気道内圧は上昇します。記述は正しいです。",
+      "say": "四番は気道の平均の圧でした。吐き終わりにも圧があるので、平均は上がります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。呼気終末に肺内に残るガスが増えるため、エフアールシーは増加します。記述は正しいです。",
+      "say": "五番は機能的残気量でした。普通に吐き終わった後、肺に残る空気が増えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "呼気終末陽圧は、肺胞を開いた状態に保つ効果と循環への影響を持ちます。",
+      "say": "呼気終末陽圧は肺胞を開いて保つ一方、心臓に戻る血液にも影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,15 +205,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "頭蓋内圧が上昇する。",
-      "error_span": "頭蓋内圧が上昇する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "心拍出量が増加する。",
-      "error_span": "",
+      "judgement_span": "心拍出量が増加",
+      "error_span": "心拍出量が増加",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "肺胞の虚脱を防止する。",
-      "error_span": "肺胞の虚脱を防止する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "平均気道内圧が上昇する。",
-      "error_span": "平均気道内圧が上昇する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "FRC（機能的残気量）が増加する。",
-      "error_span": "FRC（機能的残気量）が増加する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -252,6 +252,30 @@
       "literal": "FRC",
       "meaning": "英字の略語または記号",
       "reading": "エフアールシー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "PEEPが肺と循環に与える影響",
+      "rows": [
+        [
+          "肺",
+          "虚脱を防ぎ、平均気道内圧と機能的残気量が増える"
+        ],
+        [
+          "循環",
+          "胸腔内圧が上がり、静脈の戻りが減ることがある"
+        ]
+      ],
+      "caption": "肺胞を保つことと血流への影響を分ける"
     }
   ]
 }

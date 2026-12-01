@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番、システムを稼働しているハードウェアの保守管理は利用者が行うです。",
+      "say": "誤っているのは一番です。サースでは、設備の保守をサービス提供者が行います。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ハードウェアの保守管理は、サービスを提供する事業者が行います。",
+      "say": "一番は利用者が機器を保守する内容でした。サースは、提供者が用意したソフトウェアをネットワークから利用する方式です。動かす機器の保守は提供者が行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。インターネットなどのネットワーク経由でソフトウェアを利用する形態です。",
+      "say": "二番はネットワークで遠隔利用する内容でした。利用者は離れた場所からサービスを使えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。入力データは通常、事業者のクラウドサーバに保存されます。",
+      "say": "三番は入力をクラウドに保存することでした。提供者が管理するサーバに保存できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。バージョンアップや修正プログラムの適用は事業者側が行います。",
+      "say": "四番はソフトウェアの更新でした。更新や修正は提供者が行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。クラウド型の電子カルテなど、医療分野でも利用されています。",
+      "say": "五番は電子カルテでの利用でした。ネットワークから使う電子カルテにも、この方式があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クラウドサービスの区分は、提供者がどこまで管理するかで整理します。",
+      "say": "サースでは、提供者が機器やソフトウェアを管理し、利用者はネットワークから使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,16 +204,16 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "システムを稼働しているハードウェアの保守管理は利用者が行う。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "保守管理は利用者が行う",
+      "error_span": "保守管理は利用者が行う",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ネットワーク経由でソフトウェアを遠隔利用するサービスである。",
-      "error_span": "ネットワーク経由でソフトウェアを遠隔利用するサービスである。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "利用者が入力したデータはクラウドサーバに保存できる。",
-      "error_span": "利用者が入力したデータはクラウドサーバに保存できる。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ソフトウェアの更新はサービスを提供する事業者が行う。",
-      "error_span": "ソフトウェアの更新はサービスを提供する事業者が行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -237,7 +237,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "電子カルテシステムに利用されている。",
-      "error_span": "電子カルテシステムに利用されている。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -252,6 +252,30 @@
       "literal": "software as a service",
       "meaning": "英字で表記された用語または項目名",
       "reading": "ソフトウェア アズ ア サービス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "SaaSの利用者と提供者",
+      "rows": [
+        [
+          "提供者",
+          "設備の保守とソフトウェアの更新"
+        ],
+        [
+          "利用者",
+          "ネットワークから機能を使う"
+        ]
+      ],
+      "caption": "設備の保守を担当するのは提供者"
     }
   ]
 }

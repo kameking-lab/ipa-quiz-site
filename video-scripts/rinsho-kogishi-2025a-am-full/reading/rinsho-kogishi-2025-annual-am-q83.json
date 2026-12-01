@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、丸2、収縮期の頂点の圧が増大するという記述です。",
+      "say": "正しいのは四番です。末梢側では、収縮期の頂点、丸二の値が大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "上腕から末梢に伝わる脈波は、反射波などの影響で波形が変わり、収縮期の頂点は高くなります。丸2がこの収縮期の頂点です。",
+      "say": "四番は収縮期の頂点が高くなる内容でした。心臓から伝わった圧の波に、血管の先から戻る波も重なります。末梢側では頂点が高くなることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。立ち上がりは緩やかになるのでなく、より急になります。",
+      "say": "一番は立ち上がりが緩やかになる内容でした。末梢では反射波などの影響で、立ち上がりは急になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一拍分の時間は心拍数で決まり、測る場所を変えることで長くなるわけではありません。",
+      "say": "三番は一拍にかかる時間が長くなる内容でした。一拍の長さは心拍数で決まり、測る場所を変えても延びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。動脈圧の下降時の切れ込みは、末梢では通常不明瞭になります。",
+      "say": "五番は圧が下がる途中の切れ込みが深くなる内容でした。末梢側では、ふつう切れ込みは不明瞭になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "動脈圧は末梢へ伝わると、平均の変化と波形の変化が同じにはなりません。",
+      "say": "末梢で波の形や頂点は変わりますが、一拍分の時間は心拍数で決まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -212,8 +212,8 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "①から②への立ち上がりが緩やかになる。",
-      "error_span": "①から②への立ち上がりが緩やかになる。",
+      "judgement_span": "立ち上がりが緩やか",
+      "error_span": "立ち上がりが緩やか",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -228,8 +228,8 @@
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "①から④までの時間が長くなる。",
-      "error_span": "①から④までの時間が長くなる。",
+      "judgement_span": "時間が長くなる",
+      "error_span": "時間が長くなる",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -244,8 +244,8 @@
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "③の切れ込みが深くなる。",
-      "error_span": "③の切れ込みが深くなる。",
+      "judgement_span": "切れ込みが深くなる",
+      "error_span": "切れ込みが深くなる",
       "reason_mode": "brief",
       "covered_by": "s15"
     }
@@ -278,6 +278,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": ""
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "動脈圧波形が末梢で変わる部分",
+      "rows": [
+        [
+          "立ち上がり",
+          "傾きが急になる"
+        ],
+        [
+          "頂点 ②",
+          "高くなる"
+        ],
+        [
+          "1拍の時間",
+          "心拍数で決まる"
+        ],
+        [
+          "切れ込み",
+          "不明瞭になる"
+        ]
+      ],
+      "caption": "②の収縮期の頂点が高くなる"
     }
   ]
 }

@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、「製品の全数を個々に評価する」です。",
+      "say": "誤っているのは四番です。安全性の試験は製品を抜き取って行います。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "試験は抜き取り、サンプリング、で行うもので、全数評価ではありません。",
+      "say": "四番はすべての製品を一個ずつ試験する内容でした。安全性の試験では、代表となる品を抜き取って評価する方法を用います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。強度、耐久性などの物性試験も安全性・性能評価に含まれます。",
+      "say": "一番は物性試験でした。壊れにくさや長く使えるかなど、材料の性質を調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。滅菌製品では無菌性の保証・評価が必要です。",
+      "say": "二番は無菌性でした。滅菌された製品では、微生物が残らないようにした工程などを評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。溶出物試験で、材料から溶け出す物質の安全性を評価します。",
+      "say": "三番は溶出物試験でした。材料から液へ溶け出す物質が安全かを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。医薬品医療機器等法に基づく基準や承認審査の枠組みで規制されます。",
+      "say": "五番は医薬品医療機器等法でした。法令に沿って、安全性や性能を評価します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "試験の目的に合わせて、代表する試料を評価する場合があります。",
+      "say": "安全性では、壊れにくさ、無菌性、材料から溶け出す物質などを、それぞれ確かめます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "物性試験を行う。",
-      "error_span": "物性試験を行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "無菌性を評価する。",
-      "error_span": "無菌性を評価する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -221,23 +221,23 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "溶出物試験を行う。",
-      "error_span": "溶出物試験を行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "製品の全数を個々に評価する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "全数を個々に",
+      "error_span": "全数を個々に",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "医薬品医療機器等法に則る。",
-      "error_span": "医薬品医療機器等法に則る。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -246,6 +246,34 @@
     {
       "claim": "医療機器の材料及び製品の評価",
       "source": "https://laws.e-gov.go.jp/law/335AC0000000145"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "医用材料の安全性を見る試験",
+      "rows": [
+        [
+          "物性",
+          "強さや耐久性"
+        ],
+        [
+          "無菌性",
+          "滅菌の保証"
+        ],
+        [
+          "溶出物",
+          "材料から溶け出す物質"
+        ]
+      ],
+      "caption": "試験には代表品を抜き取る方法を用いる"
     }
   ]
 }

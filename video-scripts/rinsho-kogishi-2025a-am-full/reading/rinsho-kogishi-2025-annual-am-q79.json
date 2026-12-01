@@ -194,7 +194,7 @@
       "id": "s14",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、シー、ディーの組合せです。",
+      "say": "誤っているのは四番です。シーの血管へのアクセスと、ディーのカリウムです。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "腹膜透析は腹腔カテーテルで透析液を出し入れするため、通常は血管へのアクセスを必要としません。また一般的な腹膜透析液にはカリウムを加えていません。血液透析との併用はでき、ブドウ糖透析液では長く置き過ぎると浸透圧の差が小さくなって除水量が減ります。",
+      "say": "四番は血管への入り口が必要で、透析液にカリウムが入るという組合せでした。腹膜透析ではおなかに管を入れ、体の中の腹膜で物質をやりとりします。透析そのものに血管の入り口は使わず、普通の透析液にはカリウムを加えません。血液透析との併用は可能です。比較的ゆっくり水分を除き、液を入れている時間が長過ぎると、除ける水分は減ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -214,7 +214,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "腹膜透析では、体内の腹膜を使うため、血液透析とは必要な経路が異なります。",
+      "say": "腹膜透析は腹膜を使い、血管を使う血液透析とは液の出入り口が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -226,7 +226,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｂ",
-      "error_span": "ａ、ｂ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -234,7 +234,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ａ、ｅ",
-      "error_span": "ａ、ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -242,7 +242,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ｂ、ｃ",
-      "error_span": "ｂ、ｃ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
     },
@@ -250,7 +250,7 @@
       "choice_label": "4",
       "verdict": "correct",
       "judgement_span": "ｃ、ｄ",
-      "error_span": "",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -258,9 +258,33 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ｄ、ｅ",
-      "error_span": "ｄ、ｅ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "腹膜透析の液と血管の関係",
+      "rows": [
+        [
+          "液の出入り",
+          "腹腔カテーテルを使う"
+        ],
+        [
+          "通常の透析液",
+          "カリウムを加えない"
+        ],
+        [
+          "血液透析との併用",
+          "可能"
+        ]
+      ],
+      "caption": "誤っている記述はcとd"
     }
   ]
 }

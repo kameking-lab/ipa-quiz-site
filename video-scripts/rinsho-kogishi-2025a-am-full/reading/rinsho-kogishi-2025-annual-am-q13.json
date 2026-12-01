@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番、「呼吸性アルカローシスを呈する」です。",
+      "say": "誤っているのは五番です。二酸化炭素がたまると、呼吸性アシドーシスになります。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "二酸化炭素蓄積により呼吸性アシドーシスを呈する。",
+      "say": "五番は呼吸性アルカローシスでした。二酸化炭素が出ていかず増えると、血液は酸性に傾きます。呼吸が原因のこの変化を呼吸性アシドーシスといいます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。高二酸化炭素血症により呼吸中枢が抑制され、自発呼吸が減弱する。",
+      "say": "一番は自分で行う呼吸が弱くなる内容でした。二酸化炭素の蓄積が強くなると、呼吸を調節する働きも弱まります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。高二酸化炭素血症の進行で傾眠から昏睡に至る。",
+      "say": "二番は意識の障害でした。眠り込むような状態や、呼びかけへの反応が弱くなることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。過剰な酸素投与は換気をさらに抑制するため、エスピーオーツー88から92パーセント程度を目標とする。",
+      "say": "三番は酸素飽和度を九十パーセント程度に保つ内容でした。二酸化炭素がたまりやすい人では、酸素を必要以上に投与しないよう臨床で目標を決めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エヌピーピーブイは換気を補助して二酸化炭素を排出させる有効な治療。",
+      "say": "四番はエヌピーピーブイでした。マスクを介して換気を助け、二酸化炭素を出しやすくする方法です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "二酸化炭素の蓄積は換気の不足で生じ、重くなると意識にも影響します。",
+      "say": "二酸化炭素がたまると血液は酸性に傾き、意識と呼吸にも影響します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "自発呼吸が減弱する。",
-      "error_span": "自発呼吸が減弱する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -213,7 +213,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "意識障害を呈する。",
-      "error_span": "意識障害を呈する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -221,7 +221,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "SpO2 90％を目標に治療する。",
-      "error_span": "SpO2 90％を目標に治療する。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -229,16 +229,16 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "治療方法の一つにNPPV がある。",
-      "error_span": "治療方法の一つにNPPV がある。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "呼吸性アルカローシスを呈する。",
-      "error_span": "",
-      "reason_mode": "brief",
+      "judgement_span": "呼吸性アルカローシス",
+      "error_span": "呼吸性アルカローシス",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     }
   ],
@@ -267,6 +267,34 @@
       "literal": "〜",
       "meaning": "範囲",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "二酸化炭素がたまると起こる変化",
+      "rows": [
+        [
+          "換気",
+          "二酸化炭素を十分に出せない"
+        ],
+        [
+          "血液",
+          "二酸化炭素が増え酸性に傾く"
+        ],
+        [
+          "症状",
+          "意識や自発呼吸に影響する"
+        ]
+      ],
+      "caption": "呼吸性アシドーシスになる"
     }
   ]
 }

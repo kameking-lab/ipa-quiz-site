@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番、「ローレンツ力の大きさは磁界中を運動する電荷の大きさに比例する」です。",
+      "say": "正しいのは四番です。ローレンツ力の大きさは、運動する電荷の大きさに比例します。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ローレンツ力は、他の条件が同じなら、運動する電荷の大きさに比例します。",
+      "say": "四番は電荷が大きいほどローレンツ力が大きい内容でした。これは、磁界の中を動く電荷に働く力です。磁界や動き方が同じなら、電荷を二倍にすると力も二倍になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。長い直線導線が作る磁界の強さは、導線からの距離に反比例します。",
+      "say": "一番は導線からの距離の二乗に反比例する内容でした。長い直線導線なら、距離そのものに反比例します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。直線導線の周りの磁界の向きは、導線を中心とする同心円に沿います。",
+      "say": "二番は導線の周りで磁界が放射状になる内容でした。磁界は導線を中心とした円に沿います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。平行な導線に逆向きの電流が流れると、反発します。",
+      "say": "三番は逆向きの電流で引き合う内容でした。逆向きなら押し合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。円形コイルでは、中心付近でコイル面を突き抜ける方向に磁界ができます。",
+      "say": "五番は円形コイルと同心円の磁界という内容でした。コイルの中心付近では、面を突き抜ける向きに磁界ができます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "磁界中の電荷に働く力は、電荷の大きさと運動の向きに関係します。",
+      "say": "導線の周りの磁界の向きと、磁界の中を動く電荷に働く力を分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,24 +204,24 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "直線状の導線を流れる電流がつくる磁界の強さは導線からの距離の2 乗に反比例する。",
-      "error_span": "直線状の導線を流れる電流がつくる磁界の強さは導線からの距離の2 乗に反比例する。",
+      "judgement_span": "2 乗に反比例",
+      "error_span": "2 乗に反比例",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "直線状の導線を流れる電流の周りには、これを中心とする放射状の磁界が発生する。",
-      "error_span": "直線状の導線を流れる電流の周りには、これを中心とする放射状の磁界が発生する。",
+      "judgement_span": "放射状",
+      "error_span": "放射状",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "2 本の平行導線に逆方向に電流が流れていると両者の間に引力が働く。",
-      "error_span": "2 本の平行導線に逆方向に電流が流れていると両者の間に引力が働く。",
+      "judgement_span": "引力",
+      "error_span": "引力",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -230,16 +230,48 @@
       "verdict": "correct",
       "judgement_span": "ローレンツ力の大きさは磁界中を運動する電荷の大きさに比例する。",
       "error_span": "",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s10"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "円形コイルに電流を流すとコイルと同心円状に磁界が発生する。",
-      "error_span": "円形コイルに電流を流すとコイルと同心円状に磁界が発生する。",
+      "judgement_span": "コイルと同心円状",
+      "error_span": "コイルと同心円状",
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "電流が作る磁界と力",
+      "rows": [
+        [
+          "長い直線導線",
+          "磁界は同心円。強さは距離に反比例"
+        ],
+        [
+          "平行な導線",
+          "逆方向の電流で反発"
+        ],
+        [
+          "円形コイル",
+          "中心付近の磁界は面を貫く"
+        ],
+        [
+          "ローレンツ力",
+          "同じ条件なら電荷の大きさに比例"
+        ]
+      ],
+      "caption": "動く電荷に働くローレンツ力は電荷に比例"
     }
   ]
 }

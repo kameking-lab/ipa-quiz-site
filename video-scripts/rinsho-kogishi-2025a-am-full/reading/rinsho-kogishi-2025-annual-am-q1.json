@@ -133,7 +133,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番、「患者の死後、その配偶者は診療情報を自由に閲覧できる」です。",
+      "say": "誤っているのは三番です。患者が亡くなっても、配偶者が診療情報を自由に見られるわけではありません。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "診療情報は故人のものでも守秘の対象で、遺族への開示は自由にではなく、開示指針など所定の手続きと範囲の中で判断されます。したがって誤りの選択肢です。",
+      "say": "三番は配偶者が故人の診療情報を自由に見られる内容でした。亡くなった後も診療の秘密は保護されます。遺族に示すかは、定められた手続きや範囲に沿って判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。患者には医療機関や医師を選ぶ自己決定権、自由選択、があります。ただし紹介状の要否や地理的・体制上の制約はある。そのため誤りの選択肢には当たらない。",
+      "say": "一番は医師や病院を選べる内容でした。どこで誰の診療を受けるかを選ぶことは、患者の権利です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。リスボン宣言は世界医師会による患者の権利に関する宣言で、良質な医療を受ける権利や自己決定権などを掲げている。",
+      "say": "二番はリスボン宣言でした。世界医師会が患者の医療を受ける権利や、自分で決める権利を示しました。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。リスボン宣言は、適切な医療を差別なく受けられることを原則としています。日本の応招義務に関する通知でも、過去の医療費の不払いだけを理由とする診療の拒否は正当化されないと整理されています。",
+      "say": "四番は保険料を払っていない人も適切な医療を受けられる内容でした。適切な医療を差別なく受ける権利と、費用を誰が負担するかは分けて考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。十分な説明を受けた上での治療拒否は患者の自己決定権として認められる。生命に関わる治療でも、判断能力のある患者は拒否できる。",
+      "say": "五番は治療を拒否できる内容でした。判断できる患者は、十分に説明を聞いて治療を受けるかを決められます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "診療情報の守秘は患者の死後も続き、遺族への開示は所定の手続で判断します。",
+      "say": "患者の自己決定と診療情報の秘密はそれぞれ守られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "患者は担当医師、病院を自由に選択できる。",
-      "error_span": "患者は担当医師、病院を自由に選択できる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -213,15 +213,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "リスボン宣言で患者の権利が謳われている。",
-      "error_span": "リスボン宣言で患者の権利が謳われている。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "患者の死後、その配偶者は診療情報を自由に閲覧できる。",
-      "error_span": "",
+      "judgement_span": "診療情報を自由に閲覧",
+      "error_span": "診療情報を自由に閲覧",
       "reason_mode": "detailed",
       "covered_by": "s10"
     },
@@ -229,7 +229,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "健康保険料を支払っていない人も適切な医療をうけられる。",
-      "error_span": "健康保険料を支払っていない人も適切な医療をうけられる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -237,9 +237,37 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "患者は医師が必要と判断した急性心筋梗塞の急性期治療を拒否できる。",
-      "error_span": "患者は医師が必要と判断した急性心筋梗塞の急性期治療を拒否できる。",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "患者の権利と診療情報",
+      "rows": [
+        [
+          "医療の選択",
+          "医師や病院を選ぶ"
+        ],
+        [
+          "治療の選択",
+          "説明を聞いて受けるか決める"
+        ],
+        [
+          "診療情報",
+          "遺族への開示は手続きと範囲に沿って判断"
+        ]
+      ],
+      "caption": "亡くなった後も診療情報は守秘の対象"
     }
   ]
 }
