@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。変形しやすい工作物を強く締めると、かえって精度が落ちる場合があります。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "剛性の低い工作物は、過大な締付け力で変形する。",
+      "say": "「剛性の低い工作物を強く締めれば精度がよくなる」という文は誤りです。剛性が低いとは、力を受けると形が変わりやすいことです。曲がった状態で削ると、固定を外して元の形に戻ったとき、削った面がずれてしまいます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "締付けを解いたときに形状が戻り、精度を悪化させるため適切な力が必要です。",
+      "say": "工作物を固定するときは、動かないことだけでなく、締め付けで形を変えないことも大切です。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -118,8 +118,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "チャッキング作業で剛性の低い工作物を加工する場合、固定する締付け力を大きくするほど工作物の加工後の精度はよくなる。",
-      "error_span": "チャッキング作業で剛性の低い工作物を加工する場合、固定する締付け力を大きくするほど工作物の加工後の精度はよくなる。",
+      "judgement_span": "締付け力を大きくするほど",
+      "error_span": "締付け力を大きくするほど",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -130,6 +130,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "steps",
+      "title": "締め過ぎが加工精度を落とす流れ",
+      "caption": "加工後に固定を外した形も考える",
+      "rows": [
+        [
+          "固定",
+          "強く締めて工作物が変形"
+        ],
+        [
+          "加工",
+          "変形した状態で削る"
+        ],
+        [
+          "取り外し",
+          "形が戻り、削った面がずれる"
+        ]
+      ]
     }
   ]
 }

@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。送りが同じなら、刃先の丸みが大きいほうが理論上の仕上げ面は滑らかになります。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "同じ送り量なら、一般にノーズアールが大きいほうが理論的な仕上げ面粗さは小さくなる。",
+      "say": "「ノーズアールを小さくすると粗さが改善する」という文は誤りです。ノーズアールは刃の先端の丸みの半径です。刃を同じ間隔ずつ送ると、大きな丸みのほうが隣の削り跡とよく重なり、溝の間に残る山が低くなります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "小さくすれば向上するという記述は逆です。",
+      "say": "旋削面に残る筋の高さは、刃先の丸みと、工作物が一周するたびに刃が進む量で変わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -118,8 +118,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "バイトのノーズRを小さくすると、一般に、仕上げ面粗さは向上する。",
-      "error_span": "バイトのノーズRを小さくすると、一般に、仕上げ面粗さは向上する。",
+      "judgement_span": "ノーズRを小さくすると",
+      "error_span": "ノーズRを小さくすると",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -137,6 +137,24 @@
       "literal": "R",
       "meaning": "原文の記号または技術表記",
       "reading": "アール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-1",
+      "kind": "compare",
+      "title": "刃先の丸みと仕上げ面",
+      "caption": "送り量をそろえて比較",
+      "rows": [
+        [
+          "丸みが小さい",
+          "削り跡の間に山が残りやすい"
+        ],
+        [
+          "丸みが大きい",
+          "残る山が低くなる"
+        ]
+      ]
     }
   ]
 }

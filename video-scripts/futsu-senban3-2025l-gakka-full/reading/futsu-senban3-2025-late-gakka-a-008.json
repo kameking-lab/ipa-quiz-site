@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。件数順と累積和を示すのは、ヒストグラムではなくパレート図です。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "本問はパレート図の説明です。",
+      "say": "「原因を件数の多い順に並べ、累積和を示す」という文は、パレート図の説明です。累積和とは、左から順に件数を足し続けた値です。",
       "transform_codes": [
         "format",
         "oral_syntax",
@@ -107,7 +107,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "ヒストグラムは数値データを区間に分け、各区間の度数を棒の高さで示す。",
+      "say": "ヒストグラムでは、例えば寸法を数値の範囲で区切ります。それぞれの範囲に何個入るかを棒の高さで表します。棒は件数順でなく、数値の範囲順に並びます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -118,7 +118,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "分類ごとの順位や累積和を示す図とは用途が異なります。",
+      "say": "パレート図は件数の多い項目を見つけるのに、ヒストグラムは数値がどこに集まるかを見るのに使います。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -130,8 +130,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "ヒストグラムとは、現象や原因を分類し、データの多い順に並べるとともに、累積和を示し、その大きさを棒グラフで表した図をいう。",
-      "error_span": "ヒストグラムとは、現象や原因を分類し、データの多い順に並べるとともに、累積和を示し、その大きさを棒グラフで表した図をいう。",
+      "judgement_span": "データの多い順に並べる",
+      "error_span": "データの多い順に並べる",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -142,6 +142,27 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "compare",
+      "title": "パレート図とヒストグラム",
+      "caption": "横軸の並べ方を確認",
+      "rows": [
+        [
+          "パレート図",
+          "分類を件数の多い順に並べる"
+        ],
+        [
+          "ヒストグラム",
+          "測定値の区間を数値の順に並べる"
+        ]
+      ]
     }
   ]
 }

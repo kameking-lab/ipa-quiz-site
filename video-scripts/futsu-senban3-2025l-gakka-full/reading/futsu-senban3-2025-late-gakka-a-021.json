@@ -85,7 +85,7 @@
       "id": "reveal-1",
       "role": "reveal",
       "source_ref": "choices[×]",
-      "say": "正解はばつ。誤りです。",
+      "say": "正解はばつ。工作物に取り付けるのは回し金で、回し板は主軸側に付きます。",
       "transform_codes": [
         "label"
       ],
@@ -95,7 +95,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "工作物に取り付けるのは回し金であり、回し板は主軸側に取り付ける。",
+      "say": "「工作物に回し板を付ける」という文は誤りです。回し板は旋盤で回る主軸側に取り付けます。工作物には、工作物をつかむ回し金を付けます。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -106,7 +106,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[×]",
-      "say": "両者を介して工作物へ回転を伝えます。",
+      "say": "主軸が回ると、回し板が回し金を押します。回し金が工作物をつかんでいるため、主軸の動きが工作物に伝わります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -117,7 +117,7 @@
       "id": "summary-1",
       "role": "summary",
       "source_ref": "choices[×]",
-      "say": "工作物側と主軸側の部品の名称を区別する。",
+      "say": "回し板から回し金へ力が伝わり、それによって工作物が主軸と一緒に回ります。",
       "transform_codes": [
         "format",
         "oral_syntax"
@@ -129,8 +129,8 @@
     {
       "choice_label": "○",
       "verdict": "incorrect",
-      "judgement_span": "回し板は、工作物に取り付けて、工作物に主軸の回転を伝えるものである。",
-      "error_span": "回し板は、工作物に取り付けて、工作物に主軸の回転を伝えるものである。",
+      "judgement_span": "回し板は、工作物に取り付けて",
+      "error_span": "回し板は、工作物に取り付けて",
       "reason_mode": "omitted_trivial",
       "covered_by": "reason-1"
     },
@@ -141,6 +141,31 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-1",
+        "reason-2"
+      ],
+      "kind": "steps",
+      "title": "旋盤で回転を伝える部品",
+      "caption": "回し板は主軸側、回し金は工作物側",
+      "rows": [
+        [
+          "主軸側",
+          "回し板"
+        ],
+        [
+          "工作物側",
+          "回し金"
+        ],
+        [
+          "回転の順",
+          "主軸 → 回し板 → 回し金 → 工作物"
+        ]
+      ]
     }
   ]
 }
