@@ -1,0 +1,154 @@
+{
+  "question_id": "kuukiatsu-kumitate2-2023-late-gakka-a-025",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B24-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-2%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=3",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R05-2-B24-%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%EF%BC%88%E7%A9%BA%E6%B0%97%E5%9C%A7%E8%A3%85%E7%BD%AE%E7%B5%84%E7%AB%8B%E3%81%A6%E4%BD%9C%E6%A5%AD%EF%BC%89-%EF%BC%92%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "安全弁と空気タンクとの間に、他のバルブを取り付けてはならない。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "○"
+  },
+  "ask": {
+    "text": "タンクと安全弁について、正しいか、誤りかを答えてください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q25.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問25。タンクと安全弁。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "安全弁と空気タンクとの間に、他のバルブを取り付けてはならない。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q25.03",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる。正しい。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "○",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.04",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ。誤り。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q25.05",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "タンクと安全弁について、正しいか、誤りかを答えてください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q25.06",
+      "role": "reveal",
+      "source_ref": "choices[○]",
+      "say": "正解はまる。記述は正しいです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q25.07",
+      "role": "reason",
+      "source_ref": "choices[○]",
+      "say": "記述では、安全弁と空気タンクとの間に、他のバルブを取り付けてはならないと述べていました。間に遮断できる弁があると、安全弁がタンクの圧力を受けられず、過圧を逃がせないおそれがあります。安全弁が常にタンクを保護できる接続にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q25.08",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "安全弁が常にタンクを保護できる接続にします。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "correct",
+      "judgement_span": "正しい（○）",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q25.07"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "incorrect",
+      "judgement_span": "誤り（×）",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q25.07"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q25.07",
+        "q25.08"
+      ],
+      "kind": "compare",
+      "title": "タンクと安全弁",
+      "rows": [
+        [
+          "判断する記述",
+          "安全弁と空気タンクとの間に、他のバルブを取り付けてはならない"
+        ],
+        [
+          "判定",
+          "正しい"
+        ],
+        [
+          "判断の根拠",
+          "間に遮断できる弁があると"
+        ]
+      ]
+    }
+  ]
+}
