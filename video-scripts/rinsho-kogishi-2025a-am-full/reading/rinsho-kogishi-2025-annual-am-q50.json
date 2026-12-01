@@ -1,0 +1,243 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-am-q50",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39am.pdf#page=19",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf"
+  },
+  "original": {
+    "prompt": "図1のRC回路の複素インピーダンスについて、角周波数ω[rad/s]を0から∞まで連続的に変化させたときのベクトル軌跡を図2に示した。図2においてω=1/(CR)におけるインピーダンスを示すのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ア"
+      },
+      {
+        "label_official": "2",
+        "text": "イ"
+      },
+      {
+        "label_official": "3",
+        "text": "ウ"
+      },
+      {
+        "label_official": "4",
+        "text": "エ"
+      },
+      {
+        "label_official": "5",
+        "text": "オ"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "角周波数がシーとアールの積の逆数のとき、インピーダンスを示す点はどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問50。抵抗とコンデンサの回路。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "抵抗とコンデンサの並列回路の複素インピーダンスについて、角周波数オメガを、単位をラジアン毎秒として、0から無限大まで連続的に変化させたときのベクトル軌跡を示します。オメガが、シーとアールの積の逆数のときのインピーダンスを示すのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "図1は抵抗アールとコンデンサのシーの並列回路です。図2は横軸が実部、縦軸が虚部で、実軸の原点とアールを直径の両端とする、実軸より下の半円上に五つの点があります。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、点ア。原点から見て正の実軸の向きから下に0度の位置。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、点イ。原点から見て正の実軸の向きから下に15度の位置。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、点ウ。原点から見て正の実軸の向きから下に30度の位置。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、点エ。原点から見て正の実軸の向きから下に45度の位置。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、点オ。原点から見て正の実軸の向きから下に60度の位置。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "角周波数がシーとアールの積の逆数のとき、インピーダンスを示す点はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番、点エです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "並列回路のインピーダンスは、分子がアール、分母が1に虚数単位ジェーと角周波数オメガとシーとアールの積を足した値です。指定された周波数では分母は1足すジェーです。アールを1足すジェーで割ると、実部はアールの半分、虚部はマイナスのアールの半分です。原点から見て実軸より45度下の点エに当たります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "複素インピーダンスの点は、実部と虚部をそれぞれ求めて特定します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ア",
+      "error_span": "ア",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イ",
+      "error_span": "イ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ウ",
+      "error_span": "ウ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "エ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "オ",
+      "error_span": "オ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ω=1/(CR)",
+      "meaning": "角周波数の条件",
+      "reading": "オメガがシーとアールの積の逆数"
+    },
+    {
+      "literal": "rad/s",
+      "meaning": "角周波数の単位",
+      "reading": "ラジアン毎秒"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

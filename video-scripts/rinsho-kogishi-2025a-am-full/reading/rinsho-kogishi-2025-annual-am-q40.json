@@ -1,0 +1,304 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-am-q40",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39am.pdf#page=15",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf"
+  },
+  "original": {
+    "prompt": "正常状態の許容値が図1のME機器と図2のME機器で等しいのはどれか。",
+    "conditions": [
+      "ａ．接触電流",
+      "ｂ．接地漏れ電流",
+      "ｃ．患者測定電流（交流）",
+      "ｄ．患者装着部から大地への患者漏れ電流（交流）",
+      "ｅ．SIPへ外部電圧を印加した場合の患者漏れ電流（直流）"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "ａ、ｂ、ｃ"
+      },
+      {
+        "label_official": "2",
+        "text": "ａ、ｂ、ｅ"
+      },
+      {
+        "label_official": "3",
+        "text": "ａ、ｄ、ｅ"
+      },
+      {
+        "label_official": "4",
+        "text": "ｂ、ｃ、ｄ"
+      },
+      {
+        "label_official": "5",
+        "text": "ｃ、ｄ、ｅ"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "ビーエフ形とシーエフ形で、正常状態の電流の許容値が等しいのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問40。装着部と電流の許容値。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "正常状態の許容値が図1のエムイー機器と図2のエムイー機器で等しいのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "エー。接触電流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "ビー。接地漏れ電流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s06",
+      "role": "condition",
+      "source_ref": "conditions[2]",
+      "say": "シー。患者測定電流、交流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s07",
+      "role": "condition",
+      "source_ref": "conditions[3]",
+      "say": "ディー。患者装着部から大地への患者漏れ電流、交流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s08",
+      "role": "condition",
+      "source_ref": "conditions[4]",
+      "say": "イー。エスアイピーへ外部電圧を印加した場合の患者漏れ電流、直流。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "二つの装着部の記号が並んでいます。図1は四角で囲まれた人の形でビーエフ形、図2は四角で囲まれたハートでシーエフ形です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s10",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、エー、ビー、シー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s11",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、エー、ビー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、エー、ディー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、ビー、シー、ディー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、シー、ディー、イー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ビーエフ形とシーエフ形で、正常状態の電流の許容値が等しいのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s16",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、エー、ビー、イーの組合せです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "正常状態で両者の許容値が同じ組合せは、接触電流、接地漏れ電流、エスアイピーに外部電圧を印加した場合の患者漏れ電流の直流成分です。患者測定電流と、患者装着部から大地への患者漏れ電流の交流成分は、装着部の型によって異なります。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s18",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "装着部の型によって許容値が変わる項目と、共通の項目を分けましょう。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｂ、ｃ",
+      "error_span": "ａ、ｂ、ｃ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "ａ、ｂ、ｅ",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "ａ、ｄ、ｅ",
+      "error_span": "ａ、ｄ、ｅ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "ｂ、ｃ、ｄ",
+      "error_span": "ｂ、ｃ、ｄ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "ｃ、ｄ、ｅ",
+      "error_span": "ｃ、ｄ、ｅ",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "ME",
+      "meaning": "英字の略語または記号",
+      "reading": "エムイー"
+    },
+    {
+      "literal": "SIP",
+      "meaning": "英字の略語または記号",
+      "reading": "エスアイピー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

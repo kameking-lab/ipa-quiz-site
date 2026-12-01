@@ -1,0 +1,238 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-am-q77",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39am.pdf#page=31",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf"
+  },
+  "original": {
+    "prompt": "図の中空糸が15000 本平行に束ねられてハウジングに詰められているダイアライザのプライミングボリューム［mL］に最も近いのはどれか。\nただし、プライミングボリュームはダイアライザの全中空糸内容量と等しいとする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "50"
+      },
+      {
+        "label_official": "2",
+        "text": "70"
+      },
+      {
+        "label_official": "3",
+        "text": "100"
+      },
+      {
+        "label_official": "4",
+        "text": "200"
+      },
+      {
+        "label_official": "5",
+        "text": "300"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "ダイアライザのプライミングボリュームに最も近いのはどれか。一つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問77。中空糸の充填量。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "中空糸が15000本、平行に束ねられ、ハウジングに詰められているダイアライザのプライミングボリュームは何ミリリットルに最も近いか。ただし、プライミングボリュームは全中空糸の内容量と等しいとする。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "血液が中を通る円筒状の中空糸です。内径は200マイクロメートルで、長さは22センチメートルです。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、50。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、70。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、100。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、200。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、300。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ダイアライザのプライミングボリュームに最も近いのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、100ミリリットルです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "内径200マイクロメートルは0.02センチメートルで、半径は0.01センチメートルです。円周率に半径の二乗と長さ22センチメートルを掛けると、一本の内容量は約0.0069ミリリットルです。15000本では約104ミリリットルで、最も近いのは100ミリリットルです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "円筒一本の内部の体積を求め、中空糸の本数を掛けます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "50",
+      "error_span": "50",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "70",
+      "error_span": "70",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "100",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "200",
+      "error_span": "200",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "300",
+      "error_span": "300",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "μm",
+      "meaning": "中空糸の内径の単位",
+      "reading": "マイクロメートル"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ]
+}

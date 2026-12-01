@@ -1,0 +1,245 @@
+{
+  "question_id": "rinsho-kogishi-2025-annual-am-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jaame.or.jp/ce/pdf/39am.pdf#page=2",
+    "answer_url": "https://www.jaame.or.jp/ce/pdf/39ans.pdf"
+  },
+  "original": {
+    "prompt": "患者の権利について誤っているのはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "患者は担当医師、病院を自由に選択できる。"
+      },
+      {
+        "label_official": "2",
+        "text": "リスボン宣言で患者の権利が謳われている。"
+      },
+      {
+        "label_official": "3",
+        "text": "患者の死後、その配偶者は診療情報を自由に閲覧できる。"
+      },
+      {
+        "label_official": "4",
+        "text": "健康保険料を支払っていない人も適切な医療をうけられる。"
+      },
+      {
+        "label_official": "5",
+        "text": "患者は医師が必要と判断した急性心筋梗塞の急性期治療を拒否できる。"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "患者の権利について誤っているのはどれか。一つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。患者の権利。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "患者の権利について誤っているのはどれか。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、患者は担当医師、病院を自由に選択できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、リスボン宣言で患者の権利が謳われている。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、患者の死後、その配偶者は診療情報を自由に閲覧できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、健康保険料を支払っていない人も適切な医療をうけられる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、患者は医師が必要と判断した急性心筋梗塞の急性期治療を拒否できる。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "患者の権利について誤っているのはどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番、「患者の死後、その配偶者は診療情報を自由に閲覧できる」です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s10",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "診療情報は故人のものでも守秘の対象で、遺族への開示は自由にではなく、開示指針など所定の手続きと範囲の中で判断されます。したがって誤りの選択肢です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。患者には医療機関や医師を選ぶ自己決定権、自由選択、があります。ただし紹介状の要否や地理的・体制上の制約はある。そのため誤りの選択肢には当たらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。リスボン宣言は世界医師会による患者の権利に関する宣言で、良質な医療を受ける権利や自己決定権などを掲げている。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。リスボン宣言は、適切な医療を差別なく受けられることを原則としています。日本の応招義務に関する通知でも、過去の医療費の不払いだけを理由とする診療の拒否は正当化されないと整理されています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番。十分な説明を受けた上での治療拒否は患者の自己決定権として認められる。生命に関わる治療でも、判断能力のある患者は拒否できる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "診療情報の守秘は患者の死後も続き、遺族への開示は所定の手続で判断します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "患者は担当医師、病院を自由に選択できる。",
+      "error_span": "患者は担当医師、病院を自由に選択できる。",
+      "reason_mode": "detailed",
+      "covered_by": "s11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "リスボン宣言で患者の権利が謳われている。",
+      "error_span": "リスボン宣言で患者の権利が謳われている。",
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "患者の死後、その配偶者は診療情報を自由に閲覧できる。",
+      "error_span": "",
+      "reason_mode": "detailed",
+      "covered_by": "s10"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "健康保険料を支払っていない人も適切な医療をうけられる。",
+      "error_span": "健康保険料を支払っていない人も適切な医療をうけられる。",
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "患者は医師が必要と判断した急性心筋梗塞の急性期治療を拒否できる。",
+      "error_span": "患者は医師が必要と判断した急性心筋梗塞の急性期治療を拒否できる。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    }
+  ]
+}
