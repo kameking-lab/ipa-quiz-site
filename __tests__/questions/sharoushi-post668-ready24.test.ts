@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { ALL_QUESTIONS } from "@/data/questions";
-import { SHAROUSHI_QUESTIONS } from "@/data/questions/sharoushi";
+import { SHAROUSHI_QUESTIONS, SHAROUSHI_SOURCE_QUESTIONS } from "@/data/questions/sharoushi";
 import { isPracticeReadyQuestion } from "@/lib/questions/filter";
 import { findQuestionByRoute, questionPagePath } from "@/lib/seo/question-url";
 import { getSitemapQuestions } from "@/lib/seo/sitemap-pagination";
@@ -16,7 +16,7 @@ describe("social insurance post-668 GO-only delta", () => {
   it("keeps all 62 published originals byte-identical as objects", () => {
     expect(proof.previousMcObjectHashes).toHaveLength(62);
     for (const prior of proof.previousMcObjectHashes) {
-      const row = SHAROUSHI_QUESTIONS.find((q) => q.id === prior.id);
+      const row = SHAROUSHI_SOURCE_QUESTIONS.find((q) => q.id === prior.id);
       expect(row, prior.id).toBeDefined();
       expect(hash(row), prior.id).toBe(prior.sha256);
     }
@@ -32,7 +32,7 @@ describe("social insurance post-668 GO-only delta", () => {
     for (const addition of proof.added) {
       const q = SHAROUSHI_QUESTIONS.find((row) => row.id === addition.id);
       expect(q, addition.id).toBeDefined();
-      expect(hash(q), addition.id).toBe(addition.siteObjectSha256);
+      expect(hash(SHAROUSHI_SOURCE_QUESTIONS.find(row => row.id === addition.id)), addition.id).toBe(addition.siteObjectSha256);
       expect(q?.officialAnswerNumber).toBe(addition.officialKey);
       expect(Object.keys(q?.choices ?? {})).toEqual(expectedChoiceKeys);
       expect(Object.keys(q?.choiceExplanations ?? {})).toEqual(expectedChoiceKeys);

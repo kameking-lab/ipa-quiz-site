@@ -41,7 +41,7 @@ const correctedExplanations: Partial<Record<string, Pick<Question, "explanation"
  * 第56回は他科目を含む択一式全70問の一部収録。
  * 各科目の公式問番号1〜10は独立して保持する。
  */
-export const SHAROUSHI_QUESTIONS: Question[] = [
+export const SHAROUSHI_SOURCE_QUESTIONS: Question[] = [
   ...(paper2026 as Question[]),
   ...(paper2025 as Question[]),
   ...(gakka2024 as Question[]),
@@ -58,7 +58,9 @@ export const SHAROUSHI_QUESTIONS: Question[] = [
   ...(kokunen2025 as Question[]),
   ...(kokunen2026 as Question[]),
   ...(remainingVerified as Question[]),
-].map((question) => {
+].sort((a, b) => b.year - a.year || a.session.localeCompare(b.session) || a.qNumber - b.qNumber);
+
+export const SHAROUSHI_QUESTIONS = SHAROUSHI_SOURCE_QUESTIONS.map((question) => {
   const correction = correctedExplanations[question.id];
-  return correction ? { ...question, ...correction } : question;
-}).sort((a, b) => b.year - a.year || a.session.localeCompare(b.session) || a.qNumber - b.qNumber);
+  return correction ? { ...question, explanation: correction.explanation, choiceExplanations: correction.choiceExplanations } : question;
+});

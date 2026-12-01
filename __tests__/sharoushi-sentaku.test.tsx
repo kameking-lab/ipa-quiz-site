@@ -1,3 +1,5 @@
+import { SHAROUSHI_SOURCE_QUESTIONS } from "@/data/questions/sharoushi";
+import corrections from "@/data/questions/corrections/sharoushi-explanations-20261201.json";
 import { getQuestionsByExamStrict } from "@/lib/seo/exam-meta";
 import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
@@ -28,11 +30,16 @@ describe("社労士選択式 原問契約",()=>{
   const oldHashes = integration.oldObjectSha256 as Record<string, string>;
   expect(Object.keys(oldHashes)).toHaveLength(40);
   for (const [id, sha] of Object.entries(oldHashes)) {
-    const old = mc.find(q => q.id === id);
+    const old = SHAROUSHI_SOURCE_QUESTIONS.find(q => q.id === id);
     expect(old, id).toBeDefined();
     expect(objectHash(old), id).toBe(sha);
   }
   expect(mc.filter(q => !Object.hasOwn(oldHashes, q.id))).toHaveLength(90);
+  for (const [id, correction] of Object.entries(corrections)) {
+    const original = SHAROUSHI_SOURCE_QUESTIONS.find(q => q.id === id);
+    expect(original, id).toBeDefined();
+    expect(mc.find(q => q.id === id), id).toEqual({ ...original, ...correction });
+  }
  });
  it("16原問80空欄の公式キーと20語群を保持する",()=>{
   expect(SENTAKU_ORIGINALS).toHaveLength(16);
