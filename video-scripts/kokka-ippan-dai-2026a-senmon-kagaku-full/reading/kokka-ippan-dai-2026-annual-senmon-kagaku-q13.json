@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。279.2ケルビン、1.29です。",
+      "say": "正解は1番。三重点は279.2ケルビンで、勾配の比は1.29です。",
       "transform_codes": [
         "label",
         "format"
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "固体と液体の蒸気圧を等しいとおくと、1.884は526を絶対温度で割った値に等しくなります。したがって三重点の温度は約279.2ケルビンです。",
+      "say": "1番は、279.2ケルビンと1.29の組合せでした。三重点では固体、液体、気体が同時に存在し、固体と液体からの蒸気圧が等しくなります。式の切片は11.971と10.087で、逆温度の係数の大きさは2310と1784です。切片の差1.884は、係数の差526を温度で割った値です。526を1.884で割ると279.2ケルビンです。勾配は、曲線の上り方を表す値です。圧力と温度が同じ三重点では、勾配の比は係数の比です。2310を1784で割り、約1.29です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。勾配に直すと、圧力と温度に依存する因子は三重点で共通です。したがって係数の比を取ります。",
+      "say": "2番は、279.2ケルビンと1.74でした。温度は合っています。両曲線の勾配で共通になる因子を消すと、係数だけの比になります。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。288.6ケルビンは、固体側の式の適用上限280ケルビンより高い温度です。",
+      "say": "4番は、288.6ケルビンと1.74でした。固体側の式の適用範囲は280ケルビン未満なので、288.6には当てはめられません。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "三重点の圧力と温度は両曲線で共通なので、勾配の比は係数2310を1784で割った約1.29です。",
+      "say": "温度は2つの圧力を等しく置き、勾配の比は同じ温度と圧力で比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,15 +184,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "279.2 K・1.74",
-      "error_span": "279.2 K・1.74",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "288.6 K・1.29",
-      "error_span": "288.6 K・1.29",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -200,7 +200,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "288.6 K・1.74",
-      "error_span": "288.6 K・1.74",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -208,9 +208,35 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "288.6 K・2.37",
-      "error_span": "288.6 K・2.37",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "三重点と2曲線の勾配",
+      "rows": [
+        [
+          "蒸気圧が等しい条件",
+          "11.971 − 10.087 ＝ (2,310 − 1,784) ÷ T"
+        ],
+        [
+          "三重点",
+          "526 ÷ 1.884 ≈ 279.2 K"
+        ],
+        [
+          "勾配の比",
+          "2,310 ÷ 1,784 ≈ 1.29"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "切片11.971・10.087",
+        "逆温度の係数2,310 K・1,784 K"
+      ]
     }
   ]
 }

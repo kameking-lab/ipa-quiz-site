@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エックスはディー、ワイはビー、ゼットはシー。",
+      "say": "正解は4番。エックスがディー、ワイがビー、ゼットがシーです。",
       "transform_codes": [
         "label",
         "format"
@@ -169,7 +169,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エーの二重線間隔8.30ヘルツを持つワイが隣接プロトンビーであり、ワイのもう一方の大きな分裂はシーとの結合です。",
+      "say": "4番は、エックスとディー、ワイとビー、ゼットとシーの組合せでした。プロトンは、この測定で見ている水素の核です。近くの核の影響で、信号が間隔を空けて分かれます。同じ水素の組なら、両方の信号に同じ間隔が現れます。エーの8.30ヘルツと同じ間隔を持つワイが、エーの隣のビーです。ワイのもう一方の大きな間隔を共有するゼットがシーです。残るエックスは、分かれ方が小さいディーです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ビーは原図の隣接するエーと結合し、エーの二重線の間隔8.30ヘルツに対応する分裂を示す。エックスの分裂はそれより小さく、ビーに対応しない。",
+      "say": "1番は、エックスがビーでした。ビーの信号に必要なのは、エーと同じ8.30ヘルツの間隔で、エックスにはありません。",
       "transform_codes": [
         "label",
         "format"
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ディーは隣接する相手との結合定数が小さい。ワイには8.30ヘルツなどの大きな分裂があるため、ディーではなくエーと隣接するビーに当たります。",
+      "say": "2番は、ワイがディーでした。ワイの大きな間隔は、エーのすぐ近くにあるビーとの対応を示します。",
       "transform_codes": [
         "label",
         "format"
@@ -202,7 +202,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。ワイがビーである点は正しい。シーはビーとの大きな結合定数を共有するため分裂の小さいエックスではなくゼットに対応し、エックスはディーになります。",
+      "say": "3番は、ワイがビー、エックスがシーでした。ワイは合っています。シーはビーと同じもう1つの大きな分裂を持つので、ゼットです。",
       "transform_codes": [
         "label",
         "format"
@@ -213,7 +213,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エックスをディーとするのは正しい。エーと隣接するビーのピークはエーの結合定数8.30ヘルツに対応する分裂を持つワイであるため、ワイとゼットの割当てが逆です。",
+      "say": "5番は、エックスがディー、ワイがシーでした。ディーは合っています。エーと8.30ヘルツを共有するワイはビーです。",
       "transform_codes": [
         "label",
         "format"
@@ -224,7 +224,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ゼットはシーとしてその大きな分裂を共有し、弱い結合しか持たないエックスはディーとなります。",
+      "say": "信号の位置だけでなく、線が分かれた間隔を2つの核で照らし合わせます。",
       "transform_codes": [
         "format"
       ],
@@ -236,23 +236,23 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "X B・Y C・Z D",
-      "error_span": "X B・Y C・Z D",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "X B・Y D・Z C",
-      "error_span": "X B・Y D・Z C",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "X C・Y B・Z D",
-      "error_span": "X C・Y B・Z D",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     },
@@ -268,7 +268,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "X D・Y C・Z B",
-      "error_span": "X D・Y C・Z B",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s17"
     }
@@ -327,6 +327,28 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": "周波数差、化学シフト値、積分値、帰属の全行"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s13",
+      "kind": "steps",
+      "title": "信号を対応させる",
+      "rows": [
+        [
+          "8.30 Hzを共有",
+          "エーの隣のB → Y"
+        ],
+        [
+          "次の大きな間隔を共有",
+          "Bの隣のC → Z"
+        ],
+        [
+          "残りの小さな分裂",
+          "D → X"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

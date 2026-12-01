@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。水素はイ、水はオです。",
+      "say": "正解は3番。水素分子がイ、水分子がオです。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "直線形のエイチ2は並進3、回転2、振動1です。",
+      "say": "3番は、水素分子にイ、水分子にオを当てる組合せです。自由度は、分子が独立に動ける向きや形の変わり方の数です。分子全体は3方向に移動できます。直線形の水素では、分子の軸そのものを回しても原子の位置が変わりません。回転は残りの2方向で、振動は結合の伸び縮み1つです。折れ曲がった水は3方向に回せます。原子3個で動きは全部で9つあり、移動と回転を引くと振動は3つです。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水素は空間の3方向に並進し、直線に垂直な二軸に関して回転できます。振動する結合も1つあるため、アの自由度は当てはまらない。",
+      "say": "1番は、水素がア、水がエでした。水素は全体の移動が3、向きの変化が2、結合の伸び縮みが1です。",
       "transform_codes": [
         "label"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。水素はイで正しい。三原子の折れ線形である水は9ひく、3ひく、3は、3の振動自由度を持つため、振動自由度2のエではありません。",
+      "say": "2番は、水素がイ、水がエでした。水素は合っています。水の振動は、動き9つから移動3つと回転3つを引いて3つです。",
       "transform_codes": [
         "label",
         "format",
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。水素の二原子が持つ全自由度は6で、並進と回転に計5を使うため振動は1です。水にも3つの並進自由度があるのでアにはならない。",
+      "say": "4番は、水素がウ、水がアでした。分子全体の移動はどちらも3方向です。水素は直線形なので回転の数で水と異なります。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。水のオは正しい。水素の振動は二原子間の結合の伸縮に対応する1つだけです。",
+      "say": "5番は、水素がウ、水がオでした。水は合っています。水素で形を変えられるのは、2原子間の結合を伸び縮みさせる動きです。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "折れ線形のエイチ2オーには並進3、回転3があり、残る3が振動自由度です。",
+      "say": "原子の数で全体の動きを数え、移動と回転を引いて振動の数を出します。",
       "transform_codes": [
         "format",
         "number_unit"
@@ -198,15 +198,15 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "H₂ ア・H₂O エ",
-      "error_span": "H₂ ア・H₂O エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "H₂ イ・H₂O エ",
-      "error_span": "H₂ イ・H₂O エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -222,7 +222,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "H₂ ウ・H₂O ア",
-      "error_span": "H₂ ウ・H₂O ア",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -230,8 +230,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "H₂ ウ・H₂O オ",
-      "error_span": "H₂ ウ・H₂O オ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -260,6 +260,23 @@
       "literal": "O",
       "meaning": "英字の略語・変数・ラベル",
       "reading": "オー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "動きの自由度",
+      "rows": [
+        [
+          "水素分子・直線形",
+          "移動3／回転2／振動1"
+        ],
+        [
+          "水分子・折れ線形",
+          "移動3／回転3／振動3"
+        ]
+      ]
     }
   ]
 }

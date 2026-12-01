@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。空欄アはエスピー二乗、空欄イはにピー、空欄ウは短いです。",
+      "say": "正解は3番。エスピー二乗、にピー、層内のほうが短い、の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "各炭素はエスピー二乗混成軌道で平面内に三つのシグマ結合をつくります。混成に加わらず、平面に垂直な、にピー軌道が重なってパイ結合をつくり、パイ電子は広い範囲に分布します。",
+      "say": "3番は、平面の結合がエスピー二乗、パイ結合ににピーを使い、層内の距離が短いという組合せでした。黒鉛1層では、炭素が平面で3つの隣の炭素と結び付きます。平面を作るのがエスピー二乗の軌道です。残ったにピー軌道は平面に垂直で、互いに重なってパイ結合を作ります。層内は強く結合するので、層と層の間より炭素間の距離が短くなります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。平面のシグマ結合にエスピー二乗軌道を用いる点は合う。パイ結合に使われるのは最内殻のいちエスではなく、混成に加わらないにピー軌道です。",
+      "say": "1番は、パイ結合にいちエスを使うという組合せでした。いちエスは炭素の核に近い電子の居場所で、この結合に使うのはにピーです。",
       "transform_codes": [
         "label",
         "format"
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。混成に加わらないにピー軌道がパイ結合をつくる。層間は層内の共有結合ほど強く結び付かないため、層間隔の方が大きい。",
+      "say": "2番は、エスピー二乗とにピーは合っていますが、層内の距離を長いとしていました。層の間の方が広く空いています。",
       "transform_codes": [
         "label",
         "format"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エスピー三乗混成の炭素は通常、ダイヤモンドのように四面体の方向に結合します。グラファイトは平面構造で、パイ結合をつくるのはにピー軌道です。",
+      "say": "4番は、エスピー三乗といちエスでした。エスピー三乗は、例えばダイヤモンドで4方向の結合を作ります。黒鉛の結合は平面内の3方向です。",
       "transform_codes": [
         "label",
         "format"
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。グラファイトの層内では一つの炭素が三つの隣接炭素と結合するのでエスピー二乗混成です。また、層内のシー―シー結合距離は層間隔より短い。",
+      "say": "5番は、エスピー三乗と、層内の方が長いという組合せでした。3方向に結ぶ黒鉛はエスピー二乗で、短いのは層の中です。",
       "transform_codes": [
         "label",
         "format",
@@ -188,7 +188,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "層内の共有結合の距離は、層と層の間の炭素間距離より短くなります。",
+      "say": "黒鉛の平面は3方向の結合で作り、残った軌道が平面の上下で重なります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -198,16 +198,16 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "sp²・1s・短い",
-      "error_span": "sp²・1s・短い",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "sp²・2p・長い",
-      "error_span": "sp²・2p・長い",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -222,7 +222,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "sp³・1s・短い",
-      "error_span": "sp³・1s・短い",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -230,8 +230,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "sp³・2p・長い",
-      "error_span": "sp³・2p・長い",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     }
   ],
@@ -250,6 +250,27 @@
       "literal": "C",
       "meaning": "英字の略語・変数・ラベル",
       "reading": "シー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "compare",
+      "title": "黒鉛の層の内側と層間",
+      "rows": [
+        [
+          "層内",
+          "sp²で3方向に強く結合"
+        ],
+        [
+          "層間",
+          "層内の炭素間より広い間隔"
+        ],
+        [
+          "平面に垂直",
+          "2p軌道どうしが重なる"
+        ]
+      ]
     }
   ]
 }

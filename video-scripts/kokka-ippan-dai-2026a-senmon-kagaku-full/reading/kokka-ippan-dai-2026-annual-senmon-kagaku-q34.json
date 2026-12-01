@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。二つのエチルエステルを持つ炭素に、メチレン二つを経てアセチル基が結合した構造です。",
+      "say": "正解は2番。2つのエステル基を残し、炭素の鎖がつながる図です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "マロン酸ジエチル由来の求核種が、メチルビニルケトンのカルボニル基から見てベータ位の炭素に付加します。二つのエステル基を持つ炭素から、メチレン二つを経てアセチル基が続きます。",
+      "say": "2番は、マロン酸ジエチルの2つのエステル基が残る図でした。メチルビニルケトンでは、炭素と酸素の二重結合の隣に、炭素どうしの二重結合があります。この並びでは、炭素どうしの二重結合の遠い端に新しい結合ができます。これをマイケル付加と呼びます。新しい結合の先は、炭素2個を経て、ケトンの炭素と酸素の二重結合につながります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。図1ではカルボニルへの1、2ひく、付加でアルコールが生じ、元のビニル基が残っている。ここではマロン酸エステルの活性メチレン由来の求核種が共役二重結合へ1、4ひく、付加します。",
+      "say": "1番は、ケトンの酸素がアルコールに変わって、炭素どうしの二重結合が残る図でした。この反応で結合する場所は、その二重結合の遠い端です。",
       "transform_codes": [
         "label",
         "format",
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。マイケル付加で置換基が付く位置はカルボニルから数えてベータ位です。エステル側の炭素からケトンのカルボニル炭素までは、二つのメチレンが介在します。",
+      "say": "3番は、生成物の炭素の並びが違う図でした。結合の先からケトンまでは、メチレンと呼ばれる炭素が2個続きます。",
       "transform_codes": [
         "label",
         "format",
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。図4は共役二重結合を残し、マロン酸ジエチルの二つのエステル基の保持にも合わない。主反応はエステル結合の切断ではなく炭素―炭素結合を作る共役付加です。",
+      "say": "4番は、炭素どうしの二重結合を残し、エステル基の数も合わない図でした。反応では二重結合の位置に新しい炭素のつながりができます。",
       "transform_codes": [
         "label"
       ],
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。図5には元のマロン酸ジエチルにあったエステル基が一つしかない。共役付加では二つのエステル基が残る。",
+      "say": "5番は、エステル基が1つの図でした。マロン酸ジエチルの2つのエステル基はいずれも残ります。",
       "transform_codes": [
         "label"
       ],
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "共役二重結合に対するマイケル付加です。",
+      "say": "結び付く炭素の位置と、出発物質から残るエステル基の数を確かめます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -213,8 +213,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "図1",
-      "error_span": "図1",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -229,24 +229,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "図3",
-      "error_span": "図3",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "図4",
-      "error_span": "図4",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "図5",
-      "error_span": "図5",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -273,6 +273,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "反応物・塩基・溶媒"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "steps",
+      "title": "マイケル付加の生成物",
+      "rows": [
+        [
+          "新しい炭素の結合",
+          "ケトンから遠い側の二重結合の端"
+        ],
+        [
+          "鎖の長さ",
+          "ケトンまでメチレン2個"
+        ],
+        [
+          "残る基",
+          "エステル基2個"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

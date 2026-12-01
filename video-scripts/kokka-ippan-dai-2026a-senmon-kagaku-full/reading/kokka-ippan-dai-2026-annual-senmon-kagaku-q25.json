@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。最多はリン酸水素イオン、二番目はリン酸二水素イオンです。",
+      "say": "正解は3番。最も多いのはリン酸水素イオンで、次はリン酸二水素イオンです。",
       "transform_codes": [
         "label",
         "format"
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "点エックスは第一当量点10ミリリットルより後で、第二当量点20ミリリットルに近い。リン酸二水素イオンが多く中和されてリン酸水素イオンが最多となり、未反応のリン酸二水素イオンがこれに次ぐ。",
+      "say": "3番は、リン酸水素イオンが最多で、リン酸二水素イオンがその次でした。条件は、濃度0.10モル毎リットルのリン酸10ミリリットルと、同じ濃度の塩基です。10ミリリットルで、リン酸から水素イオンが1段階分取れます。20ミリリットルでは、2段階分が取れます。エックスは約18ミリリットルです。2段階目が半分終わる15ミリリットルより先なので、水素が1つ残ったリン酸水素イオンの方が多くなります。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。点エックスは10ミリリットルと20ミリリットルの中間より後です。リン酸二水素イオンの半分以上がリン酸水素イオンに変わっています。",
+      "say": "2番は、リン酸二水素イオンを最多としていました。それがリン酸水素イオンに変わる段階は、エックスですでに半分以上進んでいます。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "第一当量点と第二当量点の間で、加えた塩基の量から二つの化学種の割合を考えます。",
+      "say": "当量点の間では、塩基を何ミリリットル加えたかを見て、中和が半分を過ぎたか考えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -188,7 +188,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "最多H₃PO₄・二番目H₂PO₄⁻",
-      "error_span": "最多H₃PO₄・二番目H₂PO₄⁻",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -196,8 +196,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "最多H₂PO₄⁻・二番目HPO₄²⁻",
-      "error_span": "最多H₂PO₄⁻・二番目HPO₄²⁻",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -212,7 +212,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "最多HPO₄²⁻・二番目PO₄³⁻",
-      "error_span": "最多HPO₄²⁻・二番目PO₄³⁻",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -220,7 +220,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "最多PO₄³⁻・二番目HPO₄²⁻",
-      "error_span": "最多PO₄³⁻・二番目HPO₄²⁻",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -243,6 +243,37 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "滴定曲線の軸と点の位置"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "塩基の量とリン酸の形",
+      "rows": [
+        [
+          "10 mL",
+          "1段階目が完了"
+        ],
+        [
+          "15 mL",
+          "2段階目の中間"
+        ],
+        [
+          "約18 mL",
+          "HPO₄²⁻の方が多い"
+        ],
+        [
+          "20 mL",
+          "2段階目が完了"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "リン酸10 mL",
+        "両方とも0.10 mol/L",
+        "点Xは約18 mL"
+      ]
     }
   ]
 }

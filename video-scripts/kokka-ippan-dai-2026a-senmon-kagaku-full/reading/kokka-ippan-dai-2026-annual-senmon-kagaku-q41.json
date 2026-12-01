@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。6.6かける10の2乗キログラム毎時です。",
+      "say": "正解は3番。出てくる固体の塩は、1時間当たり約660キログラムです。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "缶出物の毎時質量をピーとすると、供給量はピーに2000キログラムを加えた値です。供給量に0.25を掛けた塩の量は、析出した塩0.80ピーと、飽和水溶液に溶けた塩0.20かける0.30ピーの和です。",
+      "say": "3番は、約660キログラム毎時でした。入る液体の25パーセントが塩で、毎時2千キログラムの水だけが蒸発します。出ていく残りを毎時ピーキログラムとします。入る塩は、ピーと2千を足した量の25パーセントです。出ていく塩は、固体の80パーセント分と、残り20パーセントの液に溶けた塩の合計です。液に溶けた塩は、その液の30パーセントです。出ていく塩の合計はピーの86パーセントです。入る塩と出る塩を等しいと置くと、ピーは500を0.61で割って約820です。その8割を取り、固体の塩は約660キログラム毎時です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "缶出物は毎時約820キログラムで、その8割が析出塩なので、毎時約660キログラムです。",
+      "say": "蒸発するのは水なので、固体と液に分かれた塩を両方足して、入る塩と同じに置きます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -151,7 +151,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4.8×10² kg·h⁻¹",
-      "error_span": "4.8×10² kg·h⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -159,7 +159,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "5.7×10² kg·h⁻¹",
-      "error_span": "5.7×10² kg·h⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -175,7 +175,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "7.5×10² kg·h⁻¹",
-      "error_span": "7.5×10² kg·h⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -183,9 +183,41 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8.4×10² kg·h⁻¹",
-      "error_span": "8.4×10² kg·h⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "塩の出入りをそろえる",
+      "rows": [
+        [
+          "入る塩",
+          "0.25 × (P ＋ 2,000)"
+        ],
+        [
+          "出る塩",
+          "(0.80 ＋ 0.20 × 0.30) × P"
+        ],
+        [
+          "缶出物の量",
+          "500 ÷ (0.86 − 0.25) ≈ 820 kg/h"
+        ],
+        [
+          "固体の塩",
+          "0.80 × 820 ≈ 660 kg/h"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "供給液の塩25 wt%",
+        "蒸発する水2,000 kg/h",
+        "固体の塩80 wt%",
+        "残りの液の塩30 wt%"
+      ]
     }
   ]
 }

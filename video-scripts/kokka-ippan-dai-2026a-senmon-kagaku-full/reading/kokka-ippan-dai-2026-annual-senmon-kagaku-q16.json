@@ -127,7 +127,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ア三フッ化ホウ素、イヨウ素分子、ウニッケルです。",
+      "say": "正解は1番。電子対を受け取るのは、三フッ化ホウ素、ヨウ素分子、ニッケルです。",
       "transform_codes": [
         "label",
         "format"
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "電子対を受け取るのがルイス酸です。アでは電子不足の三フッ化ホウ素、イではヨウ化物イオンの電子対を受けるヨウ素分子、ウでは一酸化炭素から電子対を受ける中心金属ニッケルが当たります。",
+      "say": "1番は、三フッ化ホウ素、ヨウ素分子、ニッケルの組合せです。ルイス酸は、結合に使う電子2個をひと組で受け取るものです。アンモニアの窒素から受け取るのは、三フッ化ホウ素のホウ素です。ヨウ化物イオンから受け取るのは、ヨウ素分子です。一酸化炭素から受け取るのは、中心にあるニッケルです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。ヨウ化物イオンは、ヨウ素分子に電子対を供与する側です。",
+      "say": "2番は、イでヨウ化物イオンを選ぶ組合せでした。ヨウ化物イオンは電子対を出し、ヨウ素分子がそれを受け取ります。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。一酸化炭素は配位子としてニッケルに電子対を供与します。",
+      "say": "3番は、イがヨウ化物イオン、ウが一酸化炭素でした。どちらも電子対を渡す側です。",
       "transform_codes": [
         "label"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。アンモニアの窒素に非共有電子対があります。三フッ化ホウ素がその電子対を受け取ります。",
+      "say": "4番は、アがアンモニア、ウが一酸化炭素でした。アンモニアは窒素の電子対を渡し、一酸化炭素もニッケルに電子対を渡します。",
       "transform_codes": [
         "label"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "電子対を与える側と、電子対を受け取る側を見分けます。",
+      "say": "電子対を出す方を見つけ、その相手をルイス酸として選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,7 +194,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア BF₃・イ I⁻・ウ Ni",
-      "error_span": "ア BF₃・イ I⁻・ウ Ni",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -202,7 +202,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア BF₃・イ I⁻・ウ CO",
-      "error_span": "ア BF₃・イ I⁻・ウ CO",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -210,7 +210,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "ア NH₃・イ I₂・ウ CO",
-      "error_span": "ア NH₃・イ I₂・ウ CO",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -218,9 +218,30 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア NH₃・イ I⁻・ウ Ni",
-      "error_span": "ア NH₃・イ I⁻・ウ Ni",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "table",
+      "title": "電子対を渡す側と受け取る側",
+      "rows": [
+        [
+          "ア",
+          "アンモニア → 三フッ化ホウ素"
+        ],
+        [
+          "イ",
+          "ヨウ化物イオン → ヨウ素分子"
+        ],
+        [
+          "ウ",
+          "一酸化炭素 → ニッケル"
+        ]
+      ]
     }
   ]
 }

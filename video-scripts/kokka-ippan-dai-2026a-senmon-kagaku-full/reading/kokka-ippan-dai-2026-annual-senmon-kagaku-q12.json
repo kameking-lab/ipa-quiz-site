@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。低温熱源の温度ティーシーを高温シンクと低温熱源の温度差で割った値です。",
+      "say": "正解は1番。低温側の絶対温度を、高温側と低温側の温度差で割った式です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "可逆な極限では、高温側へ渡す熱量を高温側の絶対温度で割った値が、低温側から受け取る熱量を低温側の絶対温度で割った値に等しくなります。",
+      "say": "1番は、低温側の温度を両側の温度差で割る式でした。冷却器が冷たい側から取り出した熱を、投入した仕事で割ります。熱を移す過程の損失をなくした理想の場合、両側の熱量をそれぞれの絶対温度で割ると等しくなります。高温側へ出す熱量は、低温側から取った熱量に仕事を足したものです。これを代入すると、取り出す熱量を仕事で割った比が、低温側の温度を温度差で割った式になります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。高温側の温度を分子にすると、暖房用ヒートポンプの成績係数になります。",
+      "say": "2番は、高温側の温度を温度差で割る式でした。これは、暖房で高温側に渡す熱を仕事で割った比です。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。低温側の温度を分母にすると、取り出す熱量に対する仕事の比になります。",
+      "say": "3番は、温度差を低温側の温度で割る式でした。これは取り出す熱量に対して必要な仕事の割合で、求める比の逆です。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。高温側の温度を分母にすると、二つの熱源で動く可逆熱機関の効率になります。",
+      "say": "4番は、温度差を高温側の温度で割る式でした。高温側から熱を受けて仕事を取り出す、理想的な熱機関の効率です。",
       "transform_codes": [
         "label"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。低温側の温度を高温側の温度で割ると、可逆機関で低温側と高温側を出入りする熱量の比になります。",
+      "say": "5番は、低温側の温度を高温側の温度で割る式でした。理想の場合の熱量どうしの比で、仕事との比ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "加える仕事は、渡す熱量から受け取る熱量を引いた差です。両方の関係を使うと、求める比は低温側の絶対温度を両側の温度差で割った値です。",
+      "say": "冷却では、取り出す低温側の熱を分子、投入する仕事を分母にします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -216,7 +216,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "T_h/(T_h−T_c)",
-      "error_span": "T_h/(T_h−T_c)",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(T_h−T_c)/T_c",
-      "error_span": "(T_h−T_c)/T_c",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -232,7 +232,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "(T_h−T_c)/T_h",
-      "error_span": "(T_h−T_c)/T_h",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -240,8 +240,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "T_c/T_h",
-      "error_span": "T_c/T_h",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -251,6 +251,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "熱と仕事の向き"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "冷却と暖房で比べる熱",
+      "rows": [
+        [
+          "冷却",
+          "低温側から取り出す熱 ÷ 仕事"
+        ],
+        [
+          "暖房",
+          "高温側へ渡す熱 ÷ 仕事"
+        ]
+      ]
     }
   ]
 }

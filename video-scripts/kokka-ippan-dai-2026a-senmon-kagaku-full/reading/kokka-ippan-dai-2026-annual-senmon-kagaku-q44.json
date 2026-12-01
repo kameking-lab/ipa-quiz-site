@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エが最大で、イとウが等しく、アが最小です。",
+      "say": "正解は4番。エが最大で、イとウが同じ、アが最小です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "各槽の出口と入口の濃度比は、1に速度定数と滞留時間の積を足した値の逆数です。槽が直列なら、この濃度比を全槽について掛け合わせます。エも直列の場合を考えます。残る成分エーの割合は、アが3.5分の1、イとウが5分の1、エが1.5の5乗分の1です。",
+      "say": "4番は、1立方メートルの槽を5つ使うエが最大で、イとウは等しく、1槽のアが最小でした。条件は速度定数が毎秒0.05、流量は毎秒0.1立方メートルです。槽の容積を流量で割ると、液が槽にいる平均時間になります。1次反応では、出口に残る割合は、1に速度定数と平均時間の積を足し、その逆数を取った値です。5立方メートル1槽なら3.5分の1です。3と2立方メートルの槽をつなぐと、2.5分の1に2分の1を掛けて5分の1です。逆順でも同じです。1立方メートルを5つ直列に置くと、1.5分の1を5回掛け、最も小さい残りになります。残りが少ないほど反応率は高いです。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。各槽での濃度比を掛け合わせるので、一次反応で体積流量が一定であれば、直列の槽を入れ替えても出口濃度は同じです。",
+      "say": "5番は、エが最大でもイとウの反応率が違うという順序でした。3と2立方メートルの槽をどちらから使っても、同じ2つの数を掛けるので、出口に残る割合は同じです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "反応率は、エが最大で、イとウが同じ、アが最小です。",
+      "say": "直列の槽では残る割合を掛け合わせ、残りが最も少ない組合せを選びます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア＞イ＞ウ＞エ",
-      "error_span": "ア＞イ＞ウ＞エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -170,7 +170,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア＞イ＝ウ＞エ",
-      "error_span": "ア＞イ＝ウ＞エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -178,7 +178,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア＝イ＝ウ＝エ",
-      "error_span": "ア＝イ＝ウ＝エ",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -194,8 +194,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エ＞ウ＞イ＞ア",
-      "error_span": "エ＞ウ＞イ＞ア",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -229,6 +229,37 @@
       "literal": "〜",
       "meaning": "式・単位・順序などの記号",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "槽の組合せと未反応の割合",
+      "rows": [
+        [
+          "ア・5 m³を1槽",
+          "1 ÷ 3.5 ≈ 0.286"
+        ],
+        [
+          "イ・ウ・3 m³と2 m³",
+          "1 ÷ (2.5 × 2) ＝ 0.20"
+        ],
+        [
+          "エ・1 m³を5槽",
+          "1 ÷ 1.5⁵ ≈ 0.132"
+        ],
+        [
+          "反応率の順",
+          "エ ＞ イ ＝ ウ ＞ ア"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "速度定数0.05 s⁻¹",
+        "流量0.1 m³/s",
+        "全容積5 m³"
+      ]
     }
   ]
 }

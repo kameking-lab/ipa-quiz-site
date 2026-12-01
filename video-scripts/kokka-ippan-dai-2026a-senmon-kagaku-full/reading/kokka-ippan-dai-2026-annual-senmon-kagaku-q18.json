@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。炭素は上向き1本、上向き1本、空。酸素は上下1本ずつ、上向き1本、上向き1本です。",
+      "say": "正解は4番。炭素は別々の軌道に1個ずつ、酸素は最初の1組だけが対です。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "炭素のにピー電子は2個なので、二つの軌道に同じ向きで入る。酸素の4個は三つの軌道を一つずつ同じ向きで占めた後、一つの軌道に反対向きの電子を入れて対を作る。",
+      "say": "4番は、炭素が同じ向きの電子2個を別々に入れ、酸素が1組の対を作る図でした。軌道は電子の居場所です。にピーには同じエネルギーの居場所が3つあります。初めは、電子の向きをそろえて1つずつ埋めます。炭素は2個で止まります。酸素は4個目を入れるので、最初の1か所に反対向きで入れます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。炭素のにピー電子2個は縮退した別々の軌道に同じ向きのスピンで入る。酸素でも二つの対を先に作らず、三つの軌道にまず一つずつ電子が入る。",
+      "say": "1番は、炭素を対にし、酸素も先に対を2組作る図でした。まず空いている軌道を1個ずつ使います。",
       "transform_codes": [
         "label"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。酸素の配置は合っているが、炭素では一つの軌道に対を作るより、電子が別々の軌道に同じ向きのスピンで入る方が基底状態になります。",
+      "say": "2番は、酸素の配置は正しいものの、炭素は先に対を作る図でした。炭素の2個は別の軌道に同じ向きで入ります。",
       "transform_codes": [
         "label"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。炭素の配置は正しいが、一つの軌道に入る酸素の2電子は同じスピンを持てない。電子対には反対向きのスピンが必要です。",
+      "say": "3番は、酸素の同じ軌道に同じ向きの電子を入れる図でした。同じ軌道の2個は反対向きである必要があります。",
       "transform_codes": [
         "label"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。同じ軌道に入る二つの電子のスピンは反対向きでなければならない。この図のように一つの軌道に同じスピンの電子を二つ入れることはできません。",
+      "say": "5番も、同じ軌道に同じ向きの電子を置いていました。そのような対は作れません。",
       "transform_codes": [
         "label"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "同じエネルギーの軌道には、まず同じ向きの電子を一つずつ入れます。",
+      "say": "同じエネルギーの軌道は空きから埋め、2個入れるときだけ反対向きにします。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -209,24 +209,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "図1",
-      "error_span": "図1",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "図2",
-      "error_span": "図2",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "図3",
-      "error_span": "図3",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -241,8 +241,8 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "図5",
-      "error_span": "図5",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     }
   ],
@@ -252,6 +252,23 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "選択肢の図の読み順"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "compare",
+      "title": "3つの2p軌道に入る電子",
+      "rows": [
+        [
+          "炭素の2個",
+          "↑・↑・空き"
+        ],
+        [
+          "酸素の4個",
+          "↑↓・↑・↑"
+        ]
+      ]
     }
   ]
 }

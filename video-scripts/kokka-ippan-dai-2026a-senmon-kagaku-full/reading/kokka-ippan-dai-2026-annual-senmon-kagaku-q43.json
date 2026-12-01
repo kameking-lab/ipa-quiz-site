@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。繊維図エー、粘土図ビー、石けん図シー。",
+      "say": "正解は1番。繊維がエー、粘土がビー、石けんがシーです。",
       "transform_codes": [
         "label",
         "format"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "繊維では恒率期から滑らかに減率期へ移る図エー、粘土では減率期の途中で傾向が変わる図ビーが対応します。",
+      "say": "1番は、繊維がエー、粘土がビー、石けんがシーでした。含水率は、物がどれだけ水を含むかを表す値です。水分が多いときに一定の速さで乾く部分が恒率期です。水分が減るにつれて乾く速さが落ちる部分が減率期です。繊維は一定の部分から滑らかに下がり、粘土は下がる途中で傾きが変わります。石けんは初めから乾く速さが変わり、一定の部分が目立ちません。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。繊維の図エーは合っている。粘土には図ビーのように恒率期があり、石けんには図シーのように明瞭な恒率期が現れにくい。",
+      "say": "2番は、繊維はエー、粘土はシーでした。粘土には一定の速さで乾く部分があるので、途中で傾きが変わるビーです。",
       "transform_codes": [
         "label",
         "format"
@@ -178,7 +178,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。石けんに図シーを当てる点は正しい。エーの滑らかな減率期は繊維で見られ、粘土には減率期に折れ曲がりのある図ビーを当てる。",
+      "say": "3番は、繊維がビー、石けんがシーでした。石けんは合っています。繊維は一定の部分から滑らかにつながるエーです。",
       "transform_codes": [
         "label",
         "format"
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。図ビーのように減率期で傾きが変わるのは粘土に対応します。図シーのように初めから乾燥速度が含水率に依存するのは石けんに対応します。",
+      "say": "4番は、繊維がビー、粘土がシー、石けんがエーでした。一定の部分が目立たないシーが石けんです。",
       "transform_codes": [
         "label",
         "format"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。粘土の図ビーは合っている。高含水率で恒率期のある図エーは繊維に対応し、石けんは単調に乾燥速度が減る図シーに対応します。",
+      "say": "5番は、繊維がシー、粘土がビーでした。粘土は合います。一定の部分があるエーが繊維です。",
       "transform_codes": [
         "label",
         "format"
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "石けんは明瞭な恒率期を持たない図シーに対応します。",
+      "say": "材料を比べるときは、一定の速さで乾く部分と、遅くなり始めた後の形を見ます。",
       "transform_codes": [
         "format"
       ],
@@ -231,15 +231,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "繊維 図A・粘土 図C・石けん 図B",
-      "error_span": "繊維 図A・粘土 図C・石けん 図B",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "繊維 図B・粘土 図A・石けん 図C",
-      "error_span": "繊維 図B・粘土 図A・石けん 図C",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -247,15 +247,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "繊維 図B・粘土 図C・石けん 図A",
-      "error_span": "繊維 図B・粘土 図C・石けん 図A",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "繊維 図C・粘土 図B・石けん 図A",
-      "error_span": "繊維 図C・粘土 図B・石けん 図A",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s16"
     }
@@ -283,6 +283,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "三つの曲線の上がり方"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "材料ごとの乾燥速度",
+      "rows": [
+        [
+          "繊維・A",
+          "一定の部分から滑らかに低下"
+        ],
+        [
+          "粘土・B",
+          "低下する途中で傾きが変わる"
+        ],
+        [
+          "石けん・C",
+          "一定の部分が目立たない"
+        ]
+      ]
     }
   ]
 }

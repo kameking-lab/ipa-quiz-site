@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。1.23ボルトです。",
+      "say": "正解は3番。燃料電池の起電力は、約1.23ボルトです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "水素と酸素から水が1モル生じるときに電子は2モル移動します。起電力は、ギブズエネルギー変化に負号を付けた値を、電子の物質量とファラデー定数の積で割った値です。",
+      "say": "3番は、1.23ボルトでした。起電力は、電気を流す元になる電圧です。条件は、水1モル当たりのギブズエネルギー変化がマイナス237キロジュールです。ギブズエネルギーの減少が、電気の仕事に使える量の上限です。水1モルができると電子は2モル移動します。電子1モルの電気量は9万6500クーロンです。23万7千ジュールを、合計の19万3千クーロンで割ります。ジュールをクーロンで割るとボルトになり、約1.23です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。水1モルが生じるときに移動する電子は2モルです。反応量を水2モルで計算する場合は、ギブズエネルギーの変化量も2倍にします。",
+      "say": "1番は、0.615ボルトでした。電子を4モルで数えるなら、水も2モルできます。両方を2倍にするので電圧は変わりません。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "237000ジュールを2かける96500クーロンで割ると、約1.23ボルトです。",
+      "say": "水が何モルできるかを先にそろえ、エネルギーを電気量で割ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -180,7 +180,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "0.615 V",
-      "error_span": "0.615 V",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -188,7 +188,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "0.965 V",
-      "error_span": "0.965 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -204,7 +204,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "2.45 V",
-      "error_span": "2.45 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -212,7 +212,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "3.08 V",
-      "error_span": "3.08 V",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -230,6 +230,34 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "ガス・イオンの流れ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "水1 mol当たりの起電力",
+      "rows": [
+        [
+          "反応のエネルギー",
+          "237 kJ ＝ 237,000 J"
+        ],
+        [
+          "電子2 molの電気量",
+          "2 × 96,500 ＝ 193,000 C"
+        ],
+        [
+          "起電力",
+          "237,000 J ÷ 193,000 C ≈ 1.23 V"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "水1 mol",
+        "電子2 mol",
+        "237 kJ/mol",
+        "96,500 C/mol"
+      ]
     }
   ]
 }

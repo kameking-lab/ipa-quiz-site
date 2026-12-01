@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。速度、代表長さ、密度の積を、粘度で割る。乱流です。",
+      "say": "正解は2番。密度、速さ、内径を掛けて粘度で割り、この流れは乱流です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "レイノルズ数は、密度と平均流速と代表長さの積を、粘度で割ります。流量を秒当たりに直して断面積で割ると、平均流速は約1.33メートル毎秒です。",
+      "say": "2番は、密度を分子にして、乱流とする組合せでした。レイノルズ数は、流れを乱す働きと粘りでならす働きの比です。条件は内径20ミリメートル、1時間当たり1.50立方メートルです。内径を0.020メートルにし、流量は3600で割って1秒当たりに直します。断面積は半径0.010メートルの円の面積です。流量を断面積で割ると秒速約1.33メートルです。密度1000と速さ1.33と内径0.020を掛け、粘度0.001で割ると約2万6500です。大きい値なので、流れに不規則な動きがある乱流です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。動粘度は粘度を密度で割った値です。レイノルズ数は速度と代表長さの積を動粘度で割るので、密度は分子に来ます。",
+      "say": "1番は、乱流でも密度を分母に置く式でした。密度が大きいと、流れの動きが続こうとする働きが大きくなります。粘度を同じにすれば、密度が大きいほどレイノルズ数も大きくなります。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "内径0.020メートルを使うとレイノルズ数は約26500で、流れは乱流です。",
+      "say": "流量を断面積で割って平均流速を出し、密度を分子にしてレイノルズ数を求めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "vL/(μρ)・乱流",
-      "error_span": "vL/(μρ)・乱流",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -178,7 +178,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "vLρ/μ・層流",
-      "error_span": "vLρ/μ・層流",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -186,7 +186,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "vLμ/ρ・乱流",
-      "error_span": "vLμ/ρ・乱流",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -194,7 +194,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "vLμ/ρ・層流",
-      "error_span": "vLμ/ρ・層流",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -219,6 +219,38 @@
       "literal": "ρ",
       "meaning": "式・単位・順序などの記号",
       "reading": "ロー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "円管のレイノルズ数",
+      "rows": [
+        [
+          "断面積",
+          "π × 0.010² ≈ 0.000314 m²"
+        ],
+        [
+          "平均流速",
+          "(1.50 ÷ 3,600) ÷ 0.000314 ≈ 1.33 m/s"
+        ],
+        [
+          "レイノルズ数",
+          "1,000 × 1.33 × 0.020 ÷ 0.001 ≈ 26,500"
+        ],
+        [
+          "流れの状態",
+          "乱流"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "流量1.50 m³/h",
+        "内径20.0 mm",
+        "密度1,000 kg/m³",
+        "粘度0.001 Pa·s"
+      ]
     }
   ]
 }

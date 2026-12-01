@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。103キロジュール毎モルです。",
+      "say": "正解は3番。活性化エネルギーは、1モル当たり約103キロジュールです。",
       "transform_codes": [
         "label",
         "format"
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アレニウス式の両辺の自然対数を取ると、温度の逆数の係数は、活性化エネルギーを気体定数で割り、負号をつけた値です。",
+      "say": "3番は、1モル当たり103キロジュールという答えでした。活性化エネルギーは、反応が進む速さの温度による変わり方を決める値です。アレニウス式を対数の形にすると、縦に速度定数の自然対数、横に絶対温度の逆数を取った直線になります。傾きは、活性化エネルギーを気体定数で割り、符号を負にした値です。条件は傾きがマイナス1万2400ケルビン、気体定数が8.31です。傾きの大きさに8.31を掛けると、約10万3千ジュール毎モルです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。54.0は頻度因子の自然対数で、グラフの切片です。活性化エネルギーは傾きから求めます。",
+      "say": "2番は、1モル当たり54.0キロジュールでした。54.0は、直線が縦軸と交わる高さです。活性化エネルギーには傾きを使います。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[3]",
-      "say": "傾きの絶対値に気体定数を掛けると、1モル当たり約103キロジュールになります。",
+      "say": "逆温度に対する直線の傾きの大きさに気体定数を掛け、最後に単位を直します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "11.4 kJ·mol⁻¹",
-      "error_span": "11.4 kJ·mol⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -192,8 +192,8 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "54.0 kJ·mol⁻¹",
-      "error_span": "54.0 kJ·mol⁻¹",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -208,7 +208,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "148 kJ·mol⁻¹",
-      "error_span": "148 kJ·mol⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "191 kJ·mol⁻¹",
-      "error_span": "191 kJ·mol⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s12"
     }
@@ -227,6 +227,33 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "軸と傾きの意味"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "直線の傾きからエネルギーを求める",
+      "rows": [
+        [
+          "傾き",
+          "−Eₐ/R"
+        ],
+        [
+          "エネルギー",
+          "12,400 × 8.31 ≈ 103,000 J/mol"
+        ],
+        [
+          "単位換算",
+          "約103 kJ/mol"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "傾き−12,400 K",
+        "気体定数8.31 J/(mol·K)",
+        "切片54.0"
+      ]
     }
   ]
 }

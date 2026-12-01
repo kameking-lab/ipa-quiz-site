@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。アグルタミン酸、メチオニン、スレオニン、アラニン、フェニルアラニン、イグルタミン酸、メチオニン、スレオニン、アラニン、グリシンです。",
+      "say": "正解は4番。末端がフェニルアラニンのものが最速、グリシンのものが最遅です。",
       "transform_codes": [
         "label",
         "format"
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "濃度が等しい競合基質では、代謝回転数をミカエリス定数で割った値を比べます。グリシン末端は6、アラニン末端は20、フェニルアラニン末端は36です。",
+      "say": "4番は、フェニルアラニンが最速、グリシンが最遅という組合せでした。ペプチドは、アミノ酸が鎖になったものです。代謝回転数は酵素が1秒に処理できる回数の目安です。ミカエリス定数は、単独で測ったときに反応速度が最大の半分になる濃度です。同じ濃度で競合するときは、処理回数をこの濃度で割った値を比べます。グリシンは24割る4.0で6、アラニンは30割る1.5で20、フェニルアラニンは18割る0.5で36です。36が最大で、6が最小です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アラニン末端のペプチドの代謝回転数は最大です。等濃度で競合する場合は、ミカエリス定数で割った触媒効率を比べます。",
+      "say": "2番は、アラニンが最速、グリシンが最遅でした。アラニンの処理回数30は最大です。しかし混合した場合はミカエリス定数でも割るため、フェニルアラニンの方が速くなります。",
       "transform_codes": [
         "label"
       ],
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "最速はフェニルアラニン末端、最遅はグリシン末端です。",
+      "say": "同じ濃度で競う場合は、代謝回転数だけで決めず、ミカエリス定数で割って比べます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア Glu–Met–Thr–Ala–Gly・イ Glu–Met–Thr–Ala–Ala",
-      "error_span": "ア Glu–Met–Thr–Ala–Gly・イ Glu–Met–Thr–Ala–Ala",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -186,7 +186,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Gly",
-      "error_span": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Gly",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s12"
     },
@@ -194,7 +194,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Phe",
-      "error_span": "ア Glu–Met–Thr–Ala–Ala・イ Glu–Met–Thr–Ala–Phe",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     },
@@ -210,7 +210,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア Glu–Met–Thr–Ala–Phe・イ Glu–Met–Thr–Ala–Ala",
-      "error_span": "ア Glu–Met–Thr–Ala–Phe・イ Glu–Met–Thr–Ala–Ala",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s11"
     }
@@ -221,6 +221,33 @@
       "kind": "table",
       "audio_mode": "full",
       "gist_note": "三つの配列と二つの定数の全行"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s11",
+      "kind": "calc",
+      "title": "等濃度で混ぜたときの速さ",
+      "rows": [
+        [
+          "グリシン末端",
+          "24 ÷ 4.0 ＝ 6"
+        ],
+        [
+          "アラニン末端",
+          "30 ÷ 1.5 ＝ 20"
+        ],
+        [
+          "フェニルアラニン末端",
+          "18 ÷ 0.5 ＝ 36"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "同じ濃度で競合",
+        "代謝回転数24・30・18 s⁻¹",
+        "ミカエリス定数4.0・1.5・0.5 mmol/L"
+      ]
     }
   ]
 }

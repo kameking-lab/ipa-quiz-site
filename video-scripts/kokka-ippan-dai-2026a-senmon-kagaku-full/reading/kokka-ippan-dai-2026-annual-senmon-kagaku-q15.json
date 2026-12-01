@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。ア、エです。",
+      "say": "正解は2番。温度を下げると右に進むアと、右向きは発熱反応というエです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "標準生成エンタルピーは負で、右向きの反応では熱が放出される。",
+      "say": "2番は、温度を下げるアと、右向きが発熱だというエでした。平衡とは、正逆の反応が同じ速さで進み、全体の割合が変わらない状態です。右向きのエンタルピー変化はマイナスです。熱を放出するのでエが正しいです。冷やすと熱を出す右向きが有利になるので、アも正しいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。圧力を下げると、気体の物質量が多い左側に平衡が移ります。",
+      "say": "1番は、温度を下げるアと圧力を下げるイでした。圧力を下げると、気体が多い側に移ります。左は合計2モル、右は1モルなので、イの右向きは反対です。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。水素を加えると、水素を消費する右側に平衡が移ります。",
+      "say": "3番は、圧力を下げるイと、水素を加えるウでした。水素は左辺にあります。増えた水素を消費する右向きへ進むので、ウの左向きは反対です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。エが示す発熱反応という説明は正しい。イの圧力低下では左側の気体の量が2モル、右側は1モルなので左へ移る。",
+      "say": "4番は、圧力を下げるイと、右向きは発熱というエでした。エは正しいですが、圧力低下では気体が多い左に移ります。",
       "transform_codes": [
         "label",
         "format",
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。温度が変わると平衡定数も変わります。",
+      "say": "5番は、水素を加えるウと、平衡定数が温度によらないというオでした。平衡定数は、平衡で反応物と生成物がどれだけあるかを表す量です。この反応では温度によって変わります。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "温度が下がると平衡は発熱方向に移るので、アとエが正しい。",
+      "say": "変えた条件が温度、圧力、物質の量のどれかを見て、どちらの反応が有利かを決めます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,8 +194,8 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ",
-      "error_span": "ア、イ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -210,24 +210,24 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、ウ",
-      "error_span": "イ、ウ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウ、オ",
-      "error_span": "ウ、オ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -261,6 +261,36 @@
       "literal": "mol",
       "meaning": "略語・単位の読み",
       "reading": "モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "table",
+      "title": "平衡が移る向き",
+      "rows": [
+        [
+          "温度を下げる",
+          "熱を出す右"
+        ],
+        [
+          "圧力を下げる",
+          "気体の量が多い左"
+        ],
+        [
+          "水素を加える",
+          "加えた水素を消費する右"
+        ]
+      ],
+      "active": {
+        "s10": 0,
+        "s11": 1,
+        "s12": 2
+      }
     }
   ]
 }

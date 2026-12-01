@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エ、オです。",
+      "say": "正解は4番。芳香族性を示すのはエとオです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エは二重結合4本の8個と、負電荷に由来する2個を合わせ、パイ電子が10個です。オは二重結合7本でパイ電子が14個です。",
+      "say": "4番は、エとオでした。芳香族性は、環に沿って電子が広がり、安定になる性質です。環が平らで電子の通り道がつながるとき、パイ電子が2、6、10、14のような数ならヒュッケル則に合います。エは二重結合4本から8個、負電荷の電子対から2個で10個です。オは二重結合7本から14個です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。アは二重結合と負電荷中心の孤立電子対を合わせて4パイ電子です。ウも6パイ電子に2電子が加わって8パイ電子となり、どちらも4エヌたす、2を満たさない。",
+      "say": "1番は、アとウでした。アは二重結合と負電荷を合わせて4個、ウは8個です。どちらも条件の数ではありません。",
       "transform_codes": [
         "label",
         "format",
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アのシクロプロペニルアニオンは4パイ電子を持つ。カも環状共役系に16パイ電子を持ち、4エヌたす、2にはならない。",
+      "say": "2番は、アとカでした。アは4個、カは二重結合8本で16個です。16個も条件から外れます。",
       "transform_codes": [
         "label",
         "format"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。オの14パイ電子は4エヌたす、2に当てはまる。一方、イの五員環カチオンは二つの二重結合から4パイ電子となります。",
+      "say": "3番は、イとオでした。オの14個は合っています。イは二重結合2本で4個、正電荷のある場所は電子を足しません。",
       "transform_codes": [
         "label",
         "format"
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番。エは10パイ電子で条件を満たす。カは二重結合8個で16パイ電子となるため、4エヌたす、2型ではありません。",
+      "say": "5番は、エとカでした。エは10個ですが、カは16個です。",
       "transform_codes": [
         "label",
         "format"
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "ヒュッケル則では、環状に共役し、パイ電子数が整数エヌの4倍に2を足した数になるものが芳香族です。",
+      "say": "二重結合と電荷を数え、4の倍数に2を足した電子数に当てはまるか見ます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -215,7 +215,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、カ",
-      "error_span": "ア、カ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s14"
     },
@@ -231,7 +231,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、オ",
-      "error_span": "イ、オ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -247,7 +247,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "エ、カ",
-      "error_span": "エ、カ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -280,6 +280,27 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "環、二重結合、電荷の比較"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "table",
+      "title": "パイ電子の数",
+      "rows": [
+        [
+          "エ",
+          "2 × 4 ＋ 2 ＝ 10個"
+        ],
+        [
+          "オ",
+          "2 × 7 ＝ 14個"
+        ],
+        [
+          "ア・イ・ウ・カ",
+          "4個・4個・8個・16個"
+        ]
+      ]
     }
   ]
 }

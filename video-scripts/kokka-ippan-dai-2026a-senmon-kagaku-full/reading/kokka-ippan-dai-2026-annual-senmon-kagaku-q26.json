@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ア1.8かける10のマイナス5乗、イ1.5かける10のマイナス5乗です。",
+      "say": "正解は4番。初めが1.8かける10のマイナス5乗、加えた後が約1.5かける10のマイナス5乗です。",
       "transform_codes": [
         "label",
         "format"
@@ -140,7 +140,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "水素イオン濃度は、酢酸の解離定数に、酢酸を酢酸イオンで割った濃度比を掛けた値です。初めの比は1です。水酸化ナトリウムを加えた後は、酢酸が0.090モル、酢酸イオンが0.110モルです。",
+      "say": "4番は、水素イオン濃度が約1.8から1.5へ、同じ10のマイナス5乗の範囲で変わる答えでした。緩衝液とは、少量の酸や塩基を加えてもピーエイチの変化が小さい溶液です。酢酸と酢酸イオンは各0.10モルで、解離定数は1.8かける10のマイナス5乗です。水素イオン濃度は、解離定数に酢酸と酢酸イオンの量の比を掛けます。初めは同量で、比は1です。塩基0.010モルを入れるとその分の酢酸が酢酸イオンに変わり、0.090モルと0.110モルになります。定数に0.090割る0.110を掛けると、約1.5かける10のマイナス5乗になります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -148,7 +148,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。酢酸ナトリウムを初めから含むので、添加後も酢酸と酢酸イオンの両方が多く残ります。水素イオン濃度は大きくは下がりません。",
+      "say": "3番は、加えた後が1.0かける10のマイナス6乗でした。加えた塩基は酢酸の一部を変えるだけです。両方の物質が多く残り、濃度は約18パーセント下がる程度です。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[4]",
-      "say": "水素イオン濃度は初めが1.8かける10のマイナス5乗、添加後が約1.5かける10のマイナス5乗で、単位はモル毎リットルです。",
+      "say": "酢酸が減った分だけ酢酸イオンを増やし、変化後の比を解離定数に掛けます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -168,7 +168,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア 1.8×10⁻⁶・イ 1.5×10⁻⁷",
-      "error_span": "ア 1.8×10⁻⁶・イ 1.5×10⁻⁷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア 1.8×10⁻⁶・イ 1.8×10⁻⁷",
-      "error_span": "ア 1.8×10⁻⁶・イ 1.8×10⁻⁷",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "ア 1.8×10⁻⁵・イ 1.0×10⁻⁶",
-      "error_span": "ア 1.8×10⁻⁵・イ 1.0×10⁻⁶",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ア 0.10・イ 1.0×10⁻⁶",
-      "error_span": "ア 0.10・イ 1.0×10⁻⁶",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -215,6 +215,34 @@
       "literal": "mol",
       "meaning": "略語・単位の読み",
       "reading": "モル"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "塩基を入れた前後の濃度",
+      "rows": [
+        [
+          "添加前の量の比",
+          "0.10 ÷ 0.10 ＝ 1"
+        ],
+        [
+          "添加後の酢酸・酢酸イオン",
+          "0.090 mol・0.110 mol"
+        ],
+        [
+          "添加後の水素イオン濃度",
+          "1.8 × 10⁻⁵ × 0.090/0.110 ≈ 1.5 × 10⁻⁵ mol/L"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "酢酸0.10 mol",
+        "酢酸イオン0.10 mol",
+        "加える塩基0.010 mol",
+        "解離定数1.8 × 10⁻⁵ mol/L"
+      ]
     }
   ]
 }

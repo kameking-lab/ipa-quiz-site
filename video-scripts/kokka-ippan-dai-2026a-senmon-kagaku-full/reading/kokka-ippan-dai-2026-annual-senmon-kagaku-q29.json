@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。ウ、エです。",
+      "say": "正解は5番。アール配置はウとエです。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ウの優先順位はアミノ基、フェニル基、メチル基、水素の順です。水素が手前にあり、最初の三つは反時計回りなので、向きを反転するとアール配置です。エの優先順位はエチニル基、プロペニル基、エチル基、メチル基です。最下位を奥にする向きで見ると時計回りです。",
+      "say": "5番は、ウとエをアール配置とする答えです。まず中心の炭素に付く4つのまとまりに、原子番号などで優先順位を付けます。最下位を奥に向け、上位3つが時計回りならアールです。ウの順は、アミノ基、フェニル基、メチル基、水素です。ウでは水素が手前なので、上位3つの反時計回りを反転し、アールです。エは、エチニル基、プロペニル基、エチル基、メチル基の順です。最後の基を奥にすると時計回りです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番。ウはアールです。アではエヌ水素、一酸化炭素オーエイチ、シーエイチ3、エイチの順に順位を付け、エイチを奥にして見ると上位3基が反時計回りになり、エスです。",
+      "say": "1番は、アとウでした。ウは合います。アは水素を奥にして、アミノ基、カルボキシ基、メチル基をたどると反時計回りです。",
       "transform_codes": [
         "label",
         "format",
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番。アはアミノ基、カルボキシ基、メチル基の順でエスになります。オはビーアール、シーエル、エチル基、エイチの順に並べるとエスであり、どちらもアールではありません。",
+      "say": "2番は、アとオでした。オは臭素、塩素、エチル基、水素の順にして向きを判定するとエスです。",
       "transform_codes": [
         "label",
         "format",
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番。エはアールだが、イはオーエイチ、シーエイチオー、シー水エイチ、エイチの順です。エイチが手前の図で上位3基は時計回りに並ぶため、裏返してエスと判定します。",
+      "say": "3番は、イとエでした。エは合います。イは水素が手前で上位3つが時計回りなので、反転してエスです。",
       "transform_codes": [
         "label",
         "format",
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。イでは最下位のエイチが手前にあり、図での時計回りを反転してエスになります。オもビーアールより大きい、シーエルより大きい、エチル基より大きい、エイチの順位を適用するとエスになります。",
+      "say": "4番は、イとオでした。イは最下位が手前なので反転し、オも優先順位を正しく付けるとエスです。",
       "transform_codes": [
         "label",
         "format",
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "choices[5]",
-      "say": "最も優先順位が低い置換基を奥にして、残る三つが時計回りならアール配置です。",
+      "say": "回る向きを判定する前に、最下位のまとまりが奥を向くようにそろえます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -218,7 +218,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、ウ",
-      "error_span": "ア、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s13"
     },
@@ -226,15 +226,15 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、オ",
-      "error_span": "ア、オ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ",
-      "error_span": "イ、エ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s15"
     },
@@ -242,8 +242,8 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "イ、オ",
-      "error_span": "イ、オ",
-      "reason_mode": "detailed",
+      "error_span": null,
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -328,6 +328,28 @@
       "kind": "diagram",
       "audio_mode": "overview",
       "gist_note": "くさびの奥と手前を統一して説明"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "steps",
+      "title": "R配置・S配置を決める",
+      "rows": [
+        [
+          "順位を付ける",
+          "中心の炭素に付く4つを比較"
+        ],
+        [
+          "最下位を奥に向ける",
+          "手前なら判定を反転"
+        ],
+        [
+          "上位3つをたどる",
+          "時計回りがR、反時計回りがS"
+        ]
+      ],
+      "progressive": true
     }
   ]
 }

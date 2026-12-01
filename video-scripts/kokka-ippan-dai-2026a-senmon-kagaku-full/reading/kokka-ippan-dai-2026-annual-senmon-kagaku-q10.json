@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。5.1かける10の2乗メートル毎秒です。",
+      "say": "正解は2番。窒素分子の根平均二乗速度は、秒速約510メートルです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "理想気体の状態方程式と分子運動論の式を比べると、分子速度の二乗の平均は、気体定数と絶対温度の積の3倍を、モル質量で割った値です。",
+      "say": "2番は、秒速約510メートルという答えです。根平均二乗速度は、速さを二乗して平均し、その平方根を取った速さです。気体の圧力を分子の運動から表す式と、理想気体の式を比べます。速さの二乗の平均は、気体定数と絶対温度を掛けて3倍し、モル質量で割った値です。条件は8.31、293ケルビン、1モル当たり0.028キログラムです。代入した値の平方根は、秒速約510メートルになります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番。気体の状態方程式に入れる温度は絶対温度です。摂氏20度は、約293ケルビンです。",
+      "say": "4番は、秒速約710メートルでした。20度は、そのまま代入せず、絶対温度の約293ケルビンに直します。窒素は原子2個で1分子なので、質量も窒素分子1モル分を使います。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[2]",
-      "say": "絶対温度293ケルビンとモル質量0.028キログラム毎モルを代入し、平方根を取ると約510メートル毎秒です。",
+      "say": "温度はケルビン、モル質量はキログラムにそろえ、二乗の平均から平方根を取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -162,7 +162,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "4.1×10² m·s⁻¹",
-      "error_span": "4.1×10² m·s⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -178,7 +178,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "6.1×10² m·s⁻¹",
-      "error_span": "6.1×10² m·s⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -186,15 +186,15 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "7.1×10² m·s⁻¹",
-      "error_span": "7.1×10² m·s⁻¹",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "8.1×10² m·s⁻¹",
-      "error_span": "8.1×10² m·s⁻¹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     }
@@ -229,6 +229,33 @@
       "literal": "N",
       "meaning": "英字の略語・変数・ラベル",
       "reading": "エヌ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s10",
+      "kind": "calc",
+      "title": "窒素分子の速さ",
+      "rows": [
+        [
+          "絶対温度",
+          "20 ＋ 273 ≈ 293 K"
+        ],
+        [
+          "速さの2乗の平均",
+          "3 × 8.31 × 293 ÷ 0.028"
+        ],
+        [
+          "根平均2乗速度",
+          "平方根を取ると約511 m/s"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        "293 K",
+        "気体定数8.31 J/(mol·K)",
+        "窒素のモル質量0.028 kg/mol"
+      ]
     }
   ]
 }
