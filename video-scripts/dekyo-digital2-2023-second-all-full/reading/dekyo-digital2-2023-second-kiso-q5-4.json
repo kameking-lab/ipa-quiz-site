@@ -1,0 +1,222 @@
+{
+  "question_id": "dekyo-digital2-2023-second-kiso-q5-4",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667595e48d8.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667642deeef.pdf",
+    "official_question_label": "問21",
+    "attribution": "出典：日本データ通信協会 2023年度第2回 第二級デジタル通信 電気通信技術の基礎 第5問（4）"
+  },
+  "original": {
+    "prompt": "PCMでアナログ信号の連続量を離散的な値に変換する際に生じる雑音は何か。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① インパルス雑音"
+      },
+      {
+        "label_official": "2",
+        "text": "② ショット雑音"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 量子化雑音"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "パルス符号変調について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q21.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問21。パルス符号変調。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q21.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ピー、シー、エムでアナログ信号の連続量を離散的な値に変換する際に生じる雑音は何か。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。インパルス雑音。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。ショット雑音。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。量子化雑音。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "パルス符号変調について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q21.reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。量子化雑音。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、量子化雑音、という内容でした。標本値を最も近い離散値に丸めると元の差が生じる。この誤差による雑音を量子化雑音という。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q21.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、インパルス雑音、という内容でした。インパルス雑音は短時間の突発的な雑音であり、標本値を丸める際の誤差ではない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q21.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、ショット雑音、という内容でした。ショット雑音は電荷の流れのばらつきなどに由来する。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q21.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "この誤差による雑音を量子化雑音という。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "① インパルス雑音",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② ショット雑音",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "③ 量子化雑音",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q21.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "パルス符号変調",
+      "after_segment": [
+        "q21.reason3",
+        "q21.reason1",
+        "q21.reason2"
+      ],
+      "rows": [
+        [
+          "3番",
+          "標本値を最も近い離散値に丸めると元の差が生じる"
+        ],
+        [
+          "1番",
+          "インパルス雑音は短時間の突発的な雑音であり、標本値を丸める際の誤差ではない"
+        ],
+        [
+          "2番",
+          "ショット雑音は電荷の流れのばらつきなどに由来する"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

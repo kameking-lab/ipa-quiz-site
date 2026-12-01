@@ -1,0 +1,259 @@
+{
+  "question_id": "dekyo-digital2-2023-second-kiso-q3-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667595e48d8.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667642deeef.pdf",
+    "official_question_label": "問10",
+    "attribution": "出典：日本データ通信協会 2023年度第2回 第二級デジタル通信 電気通信技術の基礎 第3問（1）"
+  },
+  "original": {
+    "prompt": "図1〜3のA、B、Cはそれぞれ円の内部を表す。三つの図の斜線部分を表す論理式の論理和はどれか。¬は否定を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① B＋C"
+      },
+      {
+        "label_official": "2",
+        "text": "② ¬A·B·¬C＋¬A·¬B·C"
+      },
+      {
+        "label_official": "3",
+        "text": "③ A·B·¬C＋A·¬B·C＋¬A·B·C"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ベン図の論理和について、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。ベン図の論理和。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q10.notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "図1から3のエー、ビー、シーはそれぞれ円の内部を表す。三つの図の斜線部分を表す論理式の論理和はどれか。否定の記号は否定を表す。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.figure",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "3枚とも上が円エー、左下が円ビー、右下が円シーです。図1はどれか2つだけが重なる部分です。図2はビーだけの部分と、3つとも重なる部分です。図3はビーだけの部分と、シーだけの部分です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。ビーたすシー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エーの否定·ビー·シーの否定たすエーの否定·ビーの否定·シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。エー·ビー·シーの否定たすエー·ビーの否定·シーたすエーの否定·ビー·シー。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ベン図の論理和について、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。ビーたすシー。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、ビーたすシー、という内容でした。少なくとも一図で斜線が引かれている部分を集めると、ビー又はシーに属するすべての部分になる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q10.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、エーの否定·ビー·シーの否定たすエーの否定·ビーの否定·シー、という内容でした。この式はエーの外でビー又はシーの一方だけに属する部分を表す。図には二つ以上の円に属する斜線部分もある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q10.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、エー·ビー·シーの否定たすエー·ビーの否定·シーたすエーの否定·ビー·シー、という内容でした。この式はエー、ビー、シーのうちちょうど二つの円に属する範囲を表す。図2の中央や図3の一つの円だけに属する範囲も加える必要がある。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q10.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "少なくとも一図で斜線が引かれている部分を集めると、ビー又はシーに属するすべての部分になる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "① B＋C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② ¬A·B·¬C＋¬A·¬B·C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ A·B·¬C＋A·¬B·C＋¬A·B·C",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q10.reason3"
+      ]
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    }
+  ],
+  "original_pages": [
+    {
+      "kind": "figure",
+      "imageUrls": [
+        "/questions/dekyo-digital2/2023-second/kiso-3-1.webp"
+      ],
+      "alt": "第二級デジタル通信 電気通信技術の基礎 第3問（1）の原図"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "ベン図の論理和",
+      "after_segment": [
+        "q10.reason1",
+        "q10.reason2",
+        "q10.reason3"
+      ],
+      "rows": [
+        [
+          "1番",
+          "少なくとも一図で斜線が引かれている部分を集めると、B又はCに属するすべての部分になる"
+        ],
+        [
+          "2番",
+          "この式はAの外でB又はCの一方だけに属する部分を表す"
+        ],
+        [
+          "3番",
+          "この式はA、B、Cのうちちょうど2つの円に属する範囲を表す"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}

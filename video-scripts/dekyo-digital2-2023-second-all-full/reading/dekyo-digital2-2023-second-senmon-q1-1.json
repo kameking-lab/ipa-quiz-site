@@ -1,0 +1,218 @@
+{
+  "question_id": "dekyo-digital2-2023-second-senmon-q1-1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667595e48d8.pdf",
+    "answer_url": "https://www.dekyo.or.jp/shiken/assets/files/articles/2447/files244765667642deeef.pdf",
+    "official_question_label": "問1",
+    "attribution": "出典：日本データ通信協会 2023年度第2回 第二級デジタル通信 端末設備の接続のための技術及び理論 第1問（1）"
+  },
+  "original": {
+    "prompt": "GE-PONでOLTが下りフレームの送信先ONUを判別できるように、ONU用の識別子を埋め込んで送る場所はどこか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "① プリアンブル"
+      },
+      {
+        "label_official": "2",
+        "text": "② 送信元アドレスフィールド"
+      },
+      {
+        "label_official": "3",
+        "text": "③ 宛先アドレスフィールド"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "GE-PONについて、条件に合うものを1つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q23.title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問23。GE-PON。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q23.prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ジー、イー-ピー、オー、エヌでオー、エル、ティーが下りフレームの送信先オー、エヌ、ユーを判別できるように、オー、エヌ、ユー用の識別子を埋め込んで送る場所はどこか。",
+      "transform_codes": [
+        "format",
+        "oral_reference",
+        "number_unit",
+        "label",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.choice1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。プリアンブル。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.choice2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。送信元アドレスフィールド。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.choice3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。宛先アドレスフィールド。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "GE-PONについて、条件に合うものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q23.reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。プリアンブル。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.reason1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、プリアンブル、という内容でした。ジー、イー-ピー、オー、エヌはオー、エヌ、ユーを識別するエル、エル、アイ、ディーをイーサネットのプリアンブル部分に載せる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q23.reason2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、送信元アドレスフィールド、という内容でした。送信元アドレスはイーサネットフレームの送信元を表す欄で、下りフレームのオー、エヌ、ユー用識別子は入らない。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q23.reason3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、宛先アドレスフィールド、という内容でした。宛先マックアドレスとジー、イー-ピー、オー、エヌで用いるエル、エル、アイ、ディーは別の識別情報である。エル、エル、アイ、ディーを載せる場所はプリアンブルである。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q23.summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "ジー、イー-ピー、オー、エヌはオー、エヌ、ユーを識別するエル、エル、アイ、ディーをイーサネットのプリアンブル部分に載せる。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "① プリアンブル",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason1"
+      ]
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "② 送信元アドレスフィールド",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason2"
+      ]
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "③ 宛先アドレスフィールド",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "q23.reason3"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "GE-PON",
+      "after_segment": [
+        "q23.reason1",
+        "q23.reason2",
+        "q23.reason3"
+      ],
+      "rows": [
+        [
+          "1番",
+          "GE-PONはONUを識別するLLIDをイーサネットのプリアンブル部分に載せる"
+        ],
+        [
+          "3番",
+          "宛先MACアドレスとGE-PONで用いるLLIDは別の識別情報である"
+        ]
+      ],
+      "progressive": false
+    }
+  ]
+}
