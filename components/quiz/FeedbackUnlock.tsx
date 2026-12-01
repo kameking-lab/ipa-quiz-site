@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import Link from "next/link";
 import { Loader2 } from "lucide-react";
 import { showToastAcrossReload } from "@/lib/ui/toast";
@@ -7,11 +7,13 @@ import { IMPROVEMENT_CHOICES, UnlockFeedbackSchema, type UnlockStatus } from "@/
 import { posthogCapture } from "@/lib/posthog";
 import { TurnstileWidget } from "@/components/TurnstileWidget";
 import { useAccountStatus } from "@/components/account/AccountNavigation";
+import { FloatingField } from "@/components/ui/FloatingField";
 
 const DRAFT_KEY = "feedback-unlock-draft:v1";
 const returnPath = () => window.location.pathname + window.location.search;
 
 export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
+  const fieldId = useId();
   const [status, setStatus] = useState<UnlockStatus | null>(null);
   const accountStatus = useAccountStatus(!!status?.requiresLogin);
   const [open, setOpen] = useState(false);
@@ -113,8 +115,8 @@ export function FeedbackUnlock({ onUnlocked }: { onUnlocked: () => void }) {
       <fieldset disabled={busy} className="space-y-2"><legend className="mb-3 font-semibold">どんな改善を希望しますか？（複数選択可）</legend>
         {IMPROVEMENT_CHOICES.map(c => <label key={c.id} className="flex min-h-11 cursor-pointer items-center gap-3 text-sm"><input type="checkbox" value={c.id} checked={choices.includes(c.id)} onChange={e => setChoices(v => e.target.checked ? [...v, c.id] : v.filter(id => id !== c.id))} />{c.label}</label>)}
       </fieldset>
-      {choices.includes("qualifications") && <label className="block text-sm">希望資格（必須・複数は読点で区切る）<input value={qualifications} onChange={e => setQualifications(e.target.value)} maxLength={809} required disabled={busy} placeholder="例：行政書士、中小企業診断士" className="mt-2 min-h-11 w-full rounded-lg border bg-background p-2" /></label>}
-      <label className="block text-sm">自由記述（任意・選択が0個なら必須／1000文字まで）<textarea value={comment} onChange={e => setComment(e.target.value)} maxLength={1000} required={!choices.length} disabled={busy} rows={4} className="mt-2 w-full rounded-lg border bg-background p-2" /><span className="text-xs text-muted-foreground">{comment.length}/1000文字</span></label>
+      {choices.includes("qualifications") && <div><FloatingField id={`${fieldId}-qualifications`} label="希望資格"><input id={`${fieldId}-qualifications`} aria-describedby={`${fieldId}-qualifications-hint`} value={qualifications} onChange={e => setQualifications(e.target.value)} maxLength={809} required disabled={busy} placeholder="例：行政書士、中小企業診断士" className="min-h-11 w-full rounded-lg border bg-background p-2" /></FloatingField><p id={`${fieldId}-qualifications-hint`} className="mt-1 text-xs text-muted-foreground">（必須・複数は読点で区切る）</p></div>}
+      <div><FloatingField id={`${fieldId}-comment`} label="自由記述"><textarea id={`${fieldId}-comment`} aria-describedby={`${fieldId}-comment-hint`} value={comment} onChange={e => setComment(e.target.value)} maxLength={1000} required={!choices.length} disabled={busy} rows={4} placeholder=" " className="w-full rounded-lg border bg-background p-2" /></FloatingField><p id={`${fieldId}-comment-hint`} className="mt-1 text-xs text-muted-foreground">（任意・選択が0個なら必須／1000文字まで）</p><p className="mt-1 text-right text-xs tabular-nums text-muted-foreground">{comment.length}/1000文字</p></div>
       <p className="text-xs text-muted-foreground">氏名・住所・メールアドレスなどの個人情報は入力しないでください。意見は運営の管理画面・noteダッシュボードで改善のために利用します。追加10問はログイン済みの1アカウントにつき1回限り。通常の無料枠を使い切った後に消費し、未使用分は翌日以降も残ります。AIへの質問回数は増えません。</p>
       {siteKey && <TurnstileWidget key={captchaAttempt} siteKey={siteKey} onToken={setToken} onError={() => { setToken(""); setError("確認を読み込めませんでした。時間をおいて再度お試しください。"); }} />}
       <button type="submit" disabled={busy || !!status?.requiresLogin || !!siteKey && !token} className="k-press inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-lg border border-border px-4 py-3 font-semibold disabled:opacity-50">{busy && <Loader2 aria-hidden="true" className="size-4 motion-safe:animate-spin" />}{busy ? "送信中…" : "意見を送信して10問追加"}</button>

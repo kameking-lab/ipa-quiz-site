@@ -16,6 +16,7 @@ import { SiteHeader } from "@/components/SiteHeader";
 import { AccountNavigationProvider } from "@/components/account/AccountNavigation";
 import { SyncSessionObservationProvider } from "@/lib/sync/session-observation";
 import { NativeAppHost } from "@/components/NativeAppHost";
+import { NativePullRefresh } from "@/components/NativePullRefresh";
 import { HOME_SCENE_BOOTSTRAP_SCRIPT } from "@/lib/home/home-scene";
 import { HOME_EVENT_LAYOUT_BOOTSTRAP_SCRIPT } from "@/lib/home/home-event-layout";
 import { HOME_STUDY_LAYOUT_BOOTSTRAP_SCRIPT } from "@/lib/home/home-study-layout";
@@ -179,6 +180,7 @@ export default function RootLayout({
             <EmergencyBanner />
             <div className="print:hidden">
               <NativeAppHost />
+              <Suspense fallback={null}><NativePullRefresh /></Suspense>
               <SiteHeader />
             </div>
             <div
