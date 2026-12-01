@@ -1,0 +1,287 @@
+{
+  "question_id": "kogai-12-2022-annual-kogai-air-hazardous-q1",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/R04_05.pdf#page=3",
+    "answer_url": "https://www.jemai.or.jp/polconman/examination/dd4ht300000005fn-att/answerR04.pdf"
+  },
+  "original": {
+    "prompt": "製品とその製造過程で発生する有害物質の組合せとして、誤っているものはどれか。\n\n製品 — 有害物質",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "リサージ — 鉛"
+      },
+      {
+        "label_official": "2",
+        "text": "亜鉛 — カドミウム"
+      },
+      {
+        "label_official": "3",
+        "text": "溶成りん肥 — 塩化水素"
+      },
+      {
+        "label_official": "4",
+        "text": "アルミニウム — ふっ化水素"
+      },
+      {
+        "label_official": "5",
+        "text": "中性子遮断ガラス — カドミウム"
+      }
+    ],
+    "answer_official_label": "3"
+  },
+  "ask": {
+    "text": "製品と有害物質で、誤っているものを1つ選んでください。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q1.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。製品と有害物質。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製品とその製造過程で発生する有害物質の組合せとして、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.prompt02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "製品、有害物質。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.choice01",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、製品、リサージ。有害物質、鉛。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.choice02",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、製品、亜鉛。有害物質、カドミウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.choice03",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、製品、溶成りん肥。有害物質、塩化水素。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.choice04",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、製品、アルミニウム。有害物質、ふっ化水素。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.choice05",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、製品、中性子遮断ガラス。有害物質、カドミウム。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "製品と有害物質で、誤っているものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q1.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番。答えの選択肢は、製品、溶成りん肥。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.reason01",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、製品、溶成りん肥、という内容でした。りん鉱石を高温で処理する溶成りん肥では、鉱石由来のふっ素化合物が排ガスの管理対象となる。塩化水素を代表物質とする組合せは誤りである。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "q1.reason02",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、製品、リサージ、という内容でした。リサージは酸化鉛であり、製造、取扱い時のダストなどが鉛化合物の排出源となり得る。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "q1.reason03",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、製品、亜鉛、という内容でした。亜鉛鉱石にはカドミウムが随伴することがあり、亜鉛の製錬工程でカドミウムが排出され得る。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "q1.reason04",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、製品、アルミニウム、という内容でした。アルミニウムの電解製錬ではふっ化物を含む浴を使用するため、ふっ化水素などが排ガスに含まれ得る。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "q1.reason05",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、製品、中性子遮断ガラス、という内容でした。カドミウムは中性子を吸収しやすく、中性子を遮断する材料を製造する際に排出管理が必要となり得る。",
+      "transform_codes": [],
+      "choice_label": "5"
+    },
+    {
+      "id": "q1.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "りん鉱石を高温で処理する溶成りん肥では、鉱石由来のふっ素化合物が排ガスの管理対象となる。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "リサージ — 鉛",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason02"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "亜鉛 — カドミウム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason03"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "溶成りん肥 — 塩化水素",
+      "error_span": "溶成りん肥 — 塩化水素",
+      "reason_mode": "detailed",
+      "covered_by": "q1.reason01"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "アルミニウム — ふっ化水素",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason04"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "中性子遮断ガラス — カドミウム",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q1.reason05"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q1.reason01",
+        "q1.reason02",
+        "q1.reason03",
+        "q1.reason04",
+        "q1.reason05"
+      ],
+      "kind": "compare",
+      "title": "製品と有害物質",
+      "rows": [
+        [
+          "1番",
+          "リサージ — 鉛"
+        ],
+        [
+          "2番",
+          "亜鉛 — カドミウム"
+        ],
+        [
+          "3番",
+          "溶成りん肥 — 塩化水素"
+        ],
+        [
+          "4番",
+          "アルミニウム — ふっ化水素"
+        ],
+        [
+          "5番",
+          "中性子遮断ガラス — カドミウム"
+        ]
+      ],
+      "active": {
+        "q1.reason01": 2,
+        "q1.reason02": 0,
+        "q1.reason03": 1,
+        "q1.reason04": 3,
+        "q1.reason05": 4
+      }
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "—",
+      "meaning": "単位・記号・略語の読み",
+      "reading": "、"
+    }
+  ]
+}
