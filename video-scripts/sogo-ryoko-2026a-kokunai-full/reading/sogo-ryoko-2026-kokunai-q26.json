@@ -127,8 +127,10 @@
       "id": "reason-c",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。セイバーを出発120時間前から72時間前より前に予約する例です。この区分は、予約から48時間以内に購入します。",
-      "transform_codes": [],
+      "say": "シーは「セイバー運賃で搭乗便の出発120時間前から72時間より前までに予約した場合の購入期限は、予約後48時間以内である」でした。セイバーを出発120時間前から72時間前より前に予約する例です。この区分は、予約から48時間以内に購入します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
       "choice_label": "c"
     },
     {
@@ -159,7 +161,7 @@
   "explanations": [
     {
       "choice_label": "a",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "プロモーション運賃の購入期限は、予約日当日中である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -169,7 +171,7 @@
     },
     {
       "choice_label": "b",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "スペシャルセイバー運賃の購入期限は、予約後 72 時間以内である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -179,7 +181,7 @@
     },
     {
       "choice_label": "c",
-      "verdict": "correct",
+      "verdict": "incorrect",
       "judgement_span": "セイバー運賃で搭乗便の出発 120 時間前から 72 時間より前までに予約した場合の購入期限は、予約後 48 時間以内である。",
       "error_span": null,
       "reason_mode": "detailed",
@@ -189,7 +191,7 @@
     },
     {
       "choice_label": "d",
-      "verdict": "incorrect",
+      "verdict": "correct",
       "judgement_span": "フレックス運賃で 18：00 出発の搭乗便を出発前日の 20：00 に予約した場合の購入期限は、予約便の出発 60 分前である。",
       "error_span": "フレックス運賃で 18：00 出発の搭乗便を出発前日の 20：00 に予約した場合の購入期限は、予約便の出発 60 分前である。",
       "reason_mode": "detailed",
