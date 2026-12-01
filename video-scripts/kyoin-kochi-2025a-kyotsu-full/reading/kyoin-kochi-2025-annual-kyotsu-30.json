@@ -135,7 +135,7 @@
       "id": "9",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は一番。空欄一、巨大地震警戒、空欄二、巨大地震注意、空欄三、八点〇以上、空欄四、七点〇以上です。",
+      "say": "正解は1番。巨大地震警戒が八点ゼロ以上、巨大地震注意が七点ゼロ以上などです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "巨大地震警戒は、想定震源域のプレート境界でモーメントマグニチュード八点〇以上の地震が起きたと評価した場合です。巨大地震注意は、これに当たる場合を除き、監視領域で七点〇以上の地震が起きたと評価した場合、または通常と異なるゆっくりすべりが起きたと評価した場合です。",
+      "say": "1番は、八点ゼロ以上の巨大地震警戒と、七点ゼロ以上などの巨大地震注意でした。モーメントマグニチュードは地震の規模を表します。警戒は、想定震源域のプレート境界で八点ゼロ以上のときです。注意は、警戒に当たらず監視領域で七点ゼロ以上のときや、想定震源域のプレート境界で普段と異なるゆっくりすべりが確認されたときです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -157,7 +157,7 @@
       "id": "11",
       "role": "summary",
       "source_ref": "choices[1]",
-      "say": "警戒と注意では、評価する地震の範囲と規模が異なります。",
+      "say": "警戒と注意は、地震の規模と場所、通常と異なるゆっくりすべりの有無で判定します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "①巨大地震警戒、②巨大地震注意、③8.0以上、④7.5以上",
-      "error_span": "①巨大地震警戒、②巨大地震注意、③8.0以上、④7.5以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "①巨大地震注意、②巨大地震警戒、③7.5以上、④7.0以上",
-      "error_span": "①巨大地震注意、②巨大地震警戒、③7.5以上、④7.0以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -193,7 +193,7 @@
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "①巨大地震注意、②巨大地震警戒、③8.0以上、④7.5以上",
-      "error_span": "①巨大地震注意、②巨大地震警戒、③8.0以上、④7.5以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     },
@@ -201,7 +201,7 @@
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "①巨大地震警戒、②巨大地震注意、③7.5以上、④7.0以上",
-      "error_span": "①巨大地震警戒、②巨大地震注意、③7.5以上、④7.0以上",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "10"
     }
@@ -257,6 +257,28 @@
     {
       "claim": "解説の判断に用いた指導要領、計画、指針または統計。",
       "source": "https://www.jma.go.jp/jma/kishou/know/jishin/nteq/info_criterion.html"
+    },
+    {
+      "claim": "南海トラフ地震臨時情報の発表条件。",
+      "source": "https://www.jma.go.jp/bosai/nteq/"
+    }
+  ],
+  "visuals": [
+    {
+      "kind": "compare",
+      "title": "南海トラフ地震臨時情報の区分",
+      "rows": [
+        [
+          "巨大地震警戒",
+          "想定震源域のプレート境界でMw 8.0以上"
+        ],
+        [
+          "巨大地震注意",
+          "警戒の条件を除き、監視領域でMw 7.0以上、または異常なゆっくりすべり"
+        ]
+      ],
+      "caption": "規模と起きた場所を合わせて確認",
+      "after_segment": "10"
     }
   ]
 }
