@@ -1,0 +1,256 @@
+{
+  "question_id": "yakuzaishi-2026-annual-theory-q150",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677928.pdf",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf"
+  },
+  "original": {
+    "prompt": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "症状を教えてください。"
+      },
+      {
+        "label_official": "2",
+        "text": "医師から何と言われましたか。"
+      },
+      {
+        "label_official": "3",
+        "text": "これまでにお薬を飲んで、副作用を経験したことはありますか。"
+      },
+      {
+        "label_official": "4",
+        "text": "お薬の効果や副作用について、どのようなご不安をお持ちですか。"
+      },
+      {
+        "label_official": "5",
+        "text": "お薬を服用するにあたって、どのような支援が必要だとお考えですか。"
+      }
+    ],
+    "answer_official_label": [
+      "4",
+      "5"
+    ]
+  },
+  "ask": {
+    "text": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。二つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問150。服薬指導での解釈モデル。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。2つ選べ。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、症状を教えてください。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、医師から何と言われましたか。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、これまでにお薬を飲んで、副作用を経験したことはありますか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、お薬の効果や副作用について、どのようなご不安をお持ちですか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、お薬を服用するにあたって、どのような支援が必要だとお考えですか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "薬剤師が服薬指導時に患者の解釈モデルを尋ねているのはどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。お薬の効果や副作用について、どのようなご不安をお持ちですかです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s10",
+      "role": "reveal",
+      "source_ref": "choices[5]",
+      "say": "正解は5番。お薬を服用するにあたって、どのような支援が必要だとお考えですか、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s11",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "正答は4と5です。解釈モデルとは、患者自身が病気や薬について抱いている考え、不安、期待のことです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s12",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "正しい記述です。効果や副作用への不安という、患者自身の受け止め方を尋ねています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "正しい記述です。服用に必要な支援についての患者自身の考えを尋ねています。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について、症状という客観的な情報を尋ねる質問で、患者の考えや受け止め方を尋ねてはいません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番について、医師から受けた説明という情報を確認する質問です。患者自身の解釈や考えを直接尋ねてはいません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について、副作用の経験の有無という既往歴の確認で、患者の考えを尋ねてはいません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s17",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "4と5はそれを患者の言葉で尋ねています。",
+      "transform_codes": []
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "症状を教えてください。",
+      "error_span": "症状を教えてください。",
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "医師から何と言われましたか。",
+      "error_span": "医師から何と言われましたか。",
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "これまでにお薬を飲んで、副作用を経験したことはありますか。",
+      "error_span": "これまでにお薬を飲んで、副作用を経験したことはありますか。",
+      "reason_mode": "brief",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "お薬の効果や副作用について、どのようなご不安をお持ちですか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s12"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "correct",
+      "judgement_span": "お薬を服用するにあたって、どのような支援が必要だとお考えですか。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s13"
+    }
+  ]
+}

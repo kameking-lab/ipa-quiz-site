@@ -1,0 +1,361 @@
+{
+  "question_id": "yakuzaishi-2026-annual-theory-q104",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.mhlw.go.jp/content/001677928.pdf#page=11",
+    "answer_url": "https://www.mhlw.go.jp/content/001677933.pdf#page=1"
+  },
+  "original": {
+    "prompt": "化合物Ａを原料とし、得られる主生成物がラセミ体となる反応はどれか。２つ選べ。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "1"
+      },
+      {
+        "label_official": "2",
+        "text": "2"
+      },
+      {
+        "label_official": "3",
+        "text": "3"
+      },
+      {
+        "label_official": "4",
+        "text": "4"
+      },
+      {
+        "label_official": "5",
+        "text": "5"
+      }
+    ],
+    "answer_official_label": [
+      "2",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "化合物エーを原料とし、得られる主生成物がラセミ体となる反応はどれか。二つ選んでください。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問104。環状アルケンの反応。",
+      "transform_codes": [
+        "label"
+      ]
+    },
+    {
+      "id": "s02",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": []
+    },
+    {
+      "id": "s03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "化合物エーを原料とし、得られる主生成物がラセミ体となる反応はどれか。2つ選べ。",
+      "transform_codes": [
+        "format",
+        "label"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "化合物エーは、二重結合の両端にメチル基が一つずつ付いたシクロペンテンです。五つの反応で試薬が異なります。",
+      "transform_codes": [
+        "figure"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番、パラジウム炭素を触媒に用いた水素化。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s06",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番、最初にボラン、続いて過酸化水素、水酸化ナトリウム、水で処理する反応。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s07",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番、メタクロロ過安息香酸で処理する反応。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s08",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番、臭素分子で処理する反応。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s09",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番、最初に四酸化オスミウム、続いて亜硫酸水素ナトリウムと水で処理する反応。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "化合物エーを原料とし、得られる主生成物がラセミ体となる反応はどれか。二つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ]
+    },
+    {
+      "id": "s11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。最初にボラン、続いて過酸化水素、水酸化ナトリウム、水で処理する反応、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s12",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。臭素分子で処理する反応、という選択肢です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s13",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "エーは四置換アルケンで、反応後に2つの不斉炭素ができる場合がある。ここで鍵となるのは付加の立体化学です。シン付加で2つの不斉炭素が生じた生成物のうち、分子内に対称面を持つ、メソ体、ものはラセミ体にならない。一方、キラルな生成物がアルケンの両面から等確率で生成すれば、ラセミ体となります。ヒドロホウ素化、酸化、2はシン付加で、1,2、ジメチルシクロペンタノールを与える。この生成物は対称面を持たないキラル分子で、アルケンの上面、下面からの付加により両エナンチオマーが等量生じるのでラセミ体になる。ビーアール2付加、4はアンチ付加で、ティーアールエーエヌエス、1,2、ジブロモ、1,2、ジメチルシクロペンタンを与える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s14",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "ヒドロホウ素化、酸化はエイチとオーエイチがシン付加し、2つの不斉炭素を持つキラルなアルコールが生じる。アルケンの両面から等確率で反応するため、一対のエナンチオマーが等量でき、ラセミ体となります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "s15",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "ビーアール2付加はブロモニウムイオンを経るアンチ付加で、ティーアールエーエヌエス、ジブロミドを与える。この生成物はキラルで、両面からの付加により両エナンチオマーが等量生成し、ラセミ体となります。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "s16",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番について、接触水素化はシン付加で、シーアイエス、1,2、ジメチルシクロペンタンを与える。この生成物は対称面を持つメソ体で、光学活性がなくラセミ体でもないので誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "s17",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番について、エムとシーピービーエーによるエポキシ化はシン付加で、シーアイエスのエポキシドを与える。この生成物は対称面を持つメソ体であり、ラセミ体ではないので誤り。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "s18",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番について、オーエスオー4によるジヒドロキシ化はシン付加で、シーアイエス、1,2、ジメチルシクロペンタン、1,2、ジオールを与える。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "s19",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "これもキラルで、両面からの付加によりラセミ体となります。",
+      "transform_codes": [
+        "format"
+      ]
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "1",
+      "error_span": "1",
+      "reason_mode": "detailed",
+      "covered_by": "s16"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s14"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "3",
+      "error_span": "3",
+      "reason_mode": "detailed",
+      "covered_by": "s17"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "4",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "s15"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "5",
+      "error_span": "5",
+      "reason_mode": "detailed",
+      "covered_by": "s18"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "選択肢番号",
+      "meaning": "原図の番号と構造または行を対応させる",
+      "reading": "番号と対応する図の内容を読む"
+    },
+    {
+      "literal": "A",
+      "meaning": "文字、略号または型番",
+      "reading": "エー"
+    },
+    {
+      "literal": "-",
+      "meaning": "型番、名称または区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "Br2",
+      "meaning": "文字、略号または型番",
+      "reading": "ビーアール2"
+    },
+    {
+      "literal": "trans",
+      "meaning": "文字、略号または型番",
+      "reading": "ティーアールエーエヌエス"
+    },
+    {
+      "literal": "(",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "括弧内の語も続けて読む",
+      "reading": "、"
+    },
+    {
+      "literal": "H",
+      "meaning": "文字、略号または型番",
+      "reading": "エイチ"
+    },
+    {
+      "literal": "OH",
+      "meaning": "文字、略号または型番",
+      "reading": "オーエイチ"
+    },
+    {
+      "literal": "cis",
+      "meaning": "文字、略号または型番",
+      "reading": "シーアイエス"
+    },
+    {
+      "literal": "-",
+      "meaning": "記号で結ばれた関係",
+      "reading": "と"
+    },
+    {
+      "literal": "m",
+      "meaning": "文字、略号または型番",
+      "reading": "エム"
+    },
+    {
+      "literal": "CPBA",
+      "meaning": "文字、略号または型番",
+      "reading": "シーピービーエー"
+    },
+    {
+      "literal": "OsO4",
+      "meaning": "文字、略号または型番",
+      "reading": "オーエスオー4"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "image_url": "/images/questions/yakuzaishi/pharmacy-111-theory-q104-organic-original-1.png"
+    }
+  ]
+}
