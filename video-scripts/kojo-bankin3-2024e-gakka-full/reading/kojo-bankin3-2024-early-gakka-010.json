@@ -1,0 +1,155 @@
+{
+  "question_id": "kojo-bankin3-2024-early-gakka-010",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E5%95%8F%E9%A1%8C.pdf#page=2",
+    "answer_url": "https://www.kentei.javada.or.jp/pdf/R06-1-D12-%E5%B7%A5%E5%A0%B4%E6%9D%BF%E9%87%91%EF%BC%88%E6%9B%B2%E3%81%92%E6%9D%BF%E9%87%91%E4%BD%9C%E6%A5%AD%EF%BC%89-3%E7%B4%9A-%E5%AD%A6%E7%A7%91%E8%A9%A6%E9%A8%93%E6%AD%A3%E8%A7%A3%E8%A1%A8.pdf"
+  },
+  "original": {
+    "prompt": "圧延された板金材を曲げ加工するときの板取りは、曲げ線をロール方向と平行にして行う。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "○",
+        "text": "正しい（○）"
+      },
+      {
+        "label_official": "×",
+        "text": "誤り（×）"
+      }
+    ],
+    "answer_official_label": "×"
+  },
+  "ask": {
+    "text": "圧延方向と曲げ線の記述は正しいですか。まるか、ばつか。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q10.title01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。圧延方向と曲げ線。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.prompt01",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "圧延された板金材を曲げ加工するときの板取りは、曲げ線をロール方向と平行にして行う。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.choice01",
+      "role": "choice",
+      "source_ref": "choices[○]",
+      "say": "まる、正しい。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "○"
+    },
+    {
+      "id": "q10.choice02",
+      "role": "choice",
+      "source_ref": "choices[×]",
+      "say": "ばつ、誤り。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q10.ask01",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "圧延方向と曲げ線の記述は正しいですか。まるか、ばつか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q10.reveal01",
+      "role": "reveal",
+      "source_ref": "choices[×]",
+      "say": "正解はばつ。この記述は誤りです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "×"
+    },
+    {
+      "id": "q10.reason01",
+      "role": "reason",
+      "source_ref": "choices[×]",
+      "say": "ばつです。問題文は、板取りでは曲げ線を圧延方向と平行にする、という内容でした。圧延は金属をロールで押して延ばす加工です。押し延ばした板は、向きによって曲げ割れの起こりやすさが変わります。一般には曲げ線を圧延方向に直角にすると割れにくくなります。",
+      "transform_codes": [],
+      "choice_label": "×"
+    },
+    {
+      "id": "q10.summary01",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "板取りでは曲げ線と圧延方向のなす角に注意します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "○",
+      "verdict": "incorrect",
+      "judgement_span": "圧延された板金材を曲げ加工するときの板取りは、曲げ線をロール方向と平行にして行う。",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q10.reason01"
+    },
+    {
+      "choice_label": "×",
+      "verdict": "correct",
+      "judgement_span": "圧延された板金材を曲げ加工するときの板取りは、曲げ線をロール方向と平行にして行う。",
+      "error_span": "圧延された板金材を曲げ加工するときの板取りは、曲げ線をロール方向と平行にして行う。",
+      "reason_mode": "detailed",
+      "covered_by": "q10.reason01"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "q10.reason01",
+      "kind": "compare",
+      "title": "板の向きと曲げ線",
+      "rows": [
+        [
+          "平行",
+          "圧延方向と同じ向き"
+        ],
+        [
+          "直角",
+          "一般に曲げ割れを避けやすい"
+        ]
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "○",
+      "meaning": "真偽法の公式記号",
+      "reading": "まる"
+    },
+    {
+      "literal": "×",
+      "meaning": "真偽法の公式記号",
+      "reading": "ばつ"
+    }
+  ]
+}
