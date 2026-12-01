@@ -41,7 +41,7 @@
     "answer_official_label": "ウ"
   },
   "ask": {
-    "text": "解答欄7に入る最も適切なものを一つ選んでください。",
+    "text": "解答欄7に入る最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -229,7 +229,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算の条件を確認します。400ボルトです。",
+      "say": "ワイ結線の各相は、4足すジェー3オームです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -240,7 +240,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「12足すジェー9」という内容でした。ワイ引くデルタ変換では平衡各相のデルタインピーダンスはワイの3倍。ゼットドット下付きデルタイコール3、括弧の始め、4足すジェー3、括弧の終わり、イコール12足すジェー9 オーム。この候補に一致する。",
+      "say": "ウは「12足すジェー9」という内容でした。インピーダンスは、交流の流れにくさです。ジェーは、電圧と電流の波のずれに関わる成分を区別する記号です。各相が同じなら、等価なデルタ結線の各相は、ワイ結線の3倍です。実数の4とジェーの係数3をそれぞれ3倍します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -248,65 +248,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "s18",
-      "role": "reason",
-      "source_ref": "choices[ア]",
-      "say": "アは「3分の4足すジェー」という内容でした。ワイ引くデルタ変換では平衡各相のデルタインピーダンスはワイの3倍。ゼットドット下付きデルタイコール3、括弧の始め、4足すジェー3、括弧の終わり、イコール12足すジェー9 オーム。候補3分の4足すジェーはこの計算結果と一致しない。ワイ相とデルタ相、電圧、電流の基準を区別する。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ア"
-    },
-    {
-      "id": "s19",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは「4足すジェー3」という内容でした。ワイ引くデルタ変換では平衡各相のデルタインピーダンスはワイの3倍。ゼットドット下付きデルタイコール3、括弧の始め、4足すジェー3、括弧の終わり、イコール12足すジェー9 オーム。候補4足すジェー3はこの計算結果と一致しない。ワイ相とデルタ相、電圧、電流の基準を区別する。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "s20",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "エは「20引くジェー15」という内容でした。ワイ引くデルタ変換では平衡各相のデルタインピーダンスはワイの3倍。ゼットドット下付きデルタイコール3、括弧の始め、4足すジェー3、括弧の終わり、イコール12足すジェー9 オーム。候補20引くジェー15はこの計算結果と一致しない。ワイ相とデルタ相、電圧、電流の基準を区別する。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "エ"
-    },
-    {
-      "id": "s21",
-      "role": "reason",
-      "source_ref": "choices[オ]",
-      "say": "オは「3分の64引くジェー16」という内容でした。ワイ引くデルタ変換では平衡各相のデルタインピーダンスはワイの3倍。ゼットドット下付きデルタイコール3、括弧の始め、4足すジェー3、括弧の終わり、イコール12足すジェー9 オーム。候補3分の64引くジェー16はこの計算結果と一致しない。ワイ相とデルタ相、電圧、電流の基準を区別する。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "オ"
-    },
-    {
-      "id": "s22",
-      "role": "reason",
-      "source_ref": "choices[カ]",
-      "say": "カは「192引くジェー144」という内容でした。ワイ引くデルタ変換では平衡各相のデルタインピーダンスはワイの3倍。ゼットドット下付きデルタイコール3、括弧の始め、4足すジェー3、括弧の終わり、イコール12足すジェー9 オーム。候補192引くジェー144はこの計算結果と一致しない。ワイ相とデルタ相、電圧、電流の基準を区別する。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "カ"
-    },
-    {
       "id": "s23",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ワイ引くデルタ変換では平衡各相のデルタインピーダンスはワイの3倍。",
+      "say": "デルタ結線1相は12足すジェー9オームです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -328,40 +273,40 @@
       "verdict": "incorrect",
       "judgement_span": "4/3＋j",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s18"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "4＋j3",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s19"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "20−j15",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s20"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "64/3−j16",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s21"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
     },
     {
       "choice_label": "カ",
       "verdict": "incorrect",
       "judgement_span": "192−j144",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s22"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s17"
     }
   ],
   "symbols": [
@@ -495,21 +440,21 @@
     {
       "after_segment": "s17",
       "kind": "calc",
-      "title": "電気及び電子理論",
+      "title": "Y結線をΔ結線に換算",
       "rows": [
         [
-          "条件1",
-          "400 V"
+          "Y結線1相",
+          "4 + j3 Ω"
         ],
         [
-          "計算結果",
-          "12＋j9"
+          "Δ結線1相",
+          "3 × (4 + j3) = 12 + j9 Ω"
         ]
       ],
       "pinned_numbers": [
-        "400 V"
+        "Y結線1相 4 + j3 Ω"
       ],
-      "caption": "条件から答えを求める"
+      "caption": "デルタ結線1相は12足すジェー9オームです。"
     }
   ],
   "imageUrls": [

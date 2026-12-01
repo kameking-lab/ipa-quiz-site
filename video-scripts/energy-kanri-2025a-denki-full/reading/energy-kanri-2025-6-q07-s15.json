@@ -32,7 +32,7 @@
     "answer_official_label": "ウ"
   },
   "ask": {
-    "text": "解答欄15に入る最も適切なものを一つ選んでください。",
+    "text": "解答欄15に入る最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -182,7 +182,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算の条件を確認します。60アンペアです。",
+      "say": "コンデンサをつなぐ前の全損失は47556ワットです。エー工場とビー工場に、それぞれ1相当たり60アンペアの進み電流を加えます。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -193,7 +193,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウは「88」という内容でした。接続後の電流はエーが100アンペア、ビーが180引くジェー20アンペア、シーが150アンペア。損失は3かける、括弧の始め、0.15かける1002乗足す0.24、括弧の始め、1802乗足す202乗、括弧の終わり、足す0.2かける1502乗、括弧の終わりイコール41616ワット。接続前47556ワットとの比は87.51、パーセント、約88パーセント。",
+      "say": "ウは「88」という内容でした。進み電流はジェーの成分だけを変えます。エーはマイナス60に60を足してゼロです。ビーはマイナス80からマイナス20になります。シーの電流は同じです。各電線の抵抗に電流の大きさの2乗を掛け、3相分で41616ワットです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -201,43 +201,10 @@
       "choice_label": "ウ"
     },
     {
-      "id": "s15",
-      "role": "reason",
-      "source_ref": "choices[ア]",
-      "say": "アは「66」という内容でした。66ではない。接続後の電流はエーが100アンペア、ビーが180引くジェー20アンペア、シーが150アンペア。損失は3かける、括弧の始め、0.15かける1002乗足す0.24、括弧の始め、1802乗足す202乗、括弧の終わり、足す0.2かける1502乗、括弧の終わりイコール41616ワット。接続前47556ワットとの比は87.51、パーセント、約88パーセント。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ア"
-    },
-    {
-      "id": "s16",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは「75」という内容でした。75ではない。接続後の電流はエーが100アンペア、ビーが180引くジェー20アンペア、シーが150アンペア。損失は3かける、括弧の始め、0.15かける1002乗足す0.24、括弧の始め、1802乗足す202乗、括弧の終わり、足す0.2かける1502乗、括弧の終わりイコール41616ワット。接続前47556ワットとの比は87.51、パーセント、約88パーセント。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "s17",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "エは「94」という内容でした。94ではない。接続後の電流はエーが100アンペア、ビーが180引くジェー20アンペア、シーが150アンペア。損失は3かける、括弧の始め、0.15かける1002乗足す0.24、括弧の始め、1802乗足す202乗、括弧の終わり、足す0.2かける1502乗、括弧の終わりイコール41616ワット。接続前47556ワットとの比は87.51、パーセント、約88パーセント。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "エ"
-    },
-    {
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "接続後の電流はエーが100アンペア、ビーが180引くジェー20アンペア、シーが150アンペア。",
+      "say": "つなぐ前の47556ワットで割ると、損失は元の約88パーセントです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -259,24 +226,24 @@
       "verdict": "incorrect",
       "judgement_span": "66",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s15"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s14"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "75",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s16"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s14"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "94",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s17"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s14"
     }
   ],
   "symbols": [
@@ -420,21 +387,29 @@
     {
       "after_segment": "s14",
       "kind": "calc",
-      "title": "工場配電",
+      "title": "コンデンサ接続後の損失",
       "rows": [
         [
-          "条件1",
-          "60 A"
+          "接続後の電流",
+          "A: 100 A、B: 180 − j20 A、C: 150 A"
         ],
         [
-          "計算結果",
-          "88"
+          "接続後の損失",
+          "3 × [1,500 + 7,872 + 4,500] = 41,616 W"
+        ],
+        [
+          "元の値との比",
+          "41,616 ÷ 47,556 ≈ 88%"
         ]
       ],
       "pinned_numbers": [
-        "60 A"
+        "A工場 100 − j60 A",
+        "B工場 180 − j80 A",
+        "C工場 150 A",
+        "抵抗 A 0.15 Ω・B 0.24 Ω・C 0.20 Ω",
+        "進み電流 60 A/相"
       ],
-      "caption": "条件から答えを求める"
+      "caption": "つなぐ前の47556ワットで割ると、損失は元の約88パーセントです。"
     }
   ],
   "imageUrls": [

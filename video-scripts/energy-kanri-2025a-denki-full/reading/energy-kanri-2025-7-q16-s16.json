@@ -40,7 +40,7 @@
     "answer_official_label": "オ"
   },
   "ask": {
-    "text": "解答欄16に入る最も適切なものを一つ選んでください。",
+    "text": "解答欄16に入る最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -194,7 +194,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オは「500」という内容でした。出題時点の法令に基づく基準濃度と外気濃度の差は0.15引く0.05イコール0.10ミリグラム割るエム3乗。必要換気量キューイコール50割る0.10イコール500立方メートル割るエイチ。よってこの値を選ぶ。",
+      "say": "オは「500」という内容でした。粉塵は1時間に50ミリグラム発生します。外気は1立方メートル当たり0.05ミリグラムで、室内の上限は0.15ミリグラムです。新しく入れた空気1立方メートルは、室内の空気と入れ替わります。運び出す粉塵は、室内と外気の濃度差、0.10ミリグラムです。1時間に発生する50ミリグラムを運び出すには、50を0.10で割ります。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -202,65 +202,10 @@
       "choice_label": "オ"
     },
     {
-      "id": "s14",
-      "role": "reason",
-      "source_ref": "choices[ア]",
-      "say": "アは「100」という内容でした。出題時点の法令に基づく基準濃度と外気濃度の差は0.15引く0.05イコール0.10ミリグラム割るエム3乗。必要換気量キューイコール50割る0.10イコール500立方メートル割るエイチ。したがって100は計算結果に一致しない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ア"
-    },
-    {
-      "id": "s15",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは「200」という内容でした。出題時点の法令に基づく基準濃度と外気濃度の差は0.15引く0.05イコール0.10ミリグラム割るエム3乗。必要換気量キューイコール50割る0.10イコール500立方メートル割るエイチ。したがって200は計算結果に一致しない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "s16",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "ウは「250」という内容でした。出題時点の法令に基づく基準濃度と外気濃度の差は0.15引く0.05イコール0.10ミリグラム割るエム3乗。必要換気量キューイコール50割る0.10イコール500立方メートル割るエイチ。したがって250は計算結果に一致しない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ウ"
-    },
-    {
-      "id": "s17",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "エは「300」という内容でした。出題時点の法令に基づく基準濃度と外気濃度の差は0.15引く0.05イコール0.10ミリグラム割るエム3乗。必要換気量キューイコール50割る0.10イコール500立方メートル割るエイチ。したがって300は計算結果に一致しない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "エ"
-    },
-    {
-      "id": "s18",
-      "role": "reason",
-      "source_ref": "choices[カ]",
-      "say": "カは「1000」という内容でした。出題時点の法令に基づく基準濃度と外気濃度の差は0.15引く0.05イコール0.10ミリグラム割るエム3乗。必要換気量キューイコール50割る0.10イコール500立方メートル割るエイチ。したがって1000は計算結果に一致しない。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "カ"
-    },
-    {
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "出題時点の法令に基づく基準濃度と外気濃度の差は0.15引く0.05イコール0.10ミリグラム割るエム3乗。",
+      "say": "必要な換気量は毎時500立方メートルです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -282,40 +227,40 @@
       "verdict": "incorrect",
       "judgement_span": "100",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s14"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "200",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s15"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "250",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s16"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "300",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s17"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
     },
     {
       "choice_label": "カ",
       "verdict": "incorrect",
       "judgement_span": "1000",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s18"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s13"
     }
   ],
   "symbols": [
@@ -403,15 +348,24 @@
   "visuals": [
     {
       "after_segment": "s13",
-      "kind": "steps",
-      "title": "換気設備",
+      "kind": "calc",
+      "title": "浮遊粉塵を基準内に保つ換気量",
       "rows": [
         [
-          "求めた式",
-          "500"
+          "空気1 m³で除く粉塵",
+          "0.15 − 0.05 = 0.10 mg"
+        ],
+        [
+          "必要な換気量",
+          "50 ÷ 0.10 = 500 m³/h"
         ]
       ],
-      "caption": "式の関係を整理する"
+      "caption": "必要な換気量は毎時500立方メートルです。",
+      "pinned_numbers": [
+        "発生量 50 mg/h",
+        "外気 0.05 mg/m³",
+        "室内の上限 0.15 mg/m³"
+      ]
     }
   ]
 }

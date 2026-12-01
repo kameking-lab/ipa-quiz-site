@@ -41,7 +41,7 @@
     "answer_official_label": "カ"
   },
   "ask": {
-    "text": "解答欄14に入る最も適切なものを一つ選んでください。",
+    "text": "解答欄14に入る最も適切なものを1つ選んでください。",
     "direction": "correct",
     "selection": "one"
   },
@@ -84,7 +84,7 @@
       "id": "s04",
       "role": "condition",
       "source_ref": "conditions[1]",
-      "say": "ピー下付き2、ピー꜀下付き2、ピー下付き0イコール1、エス、1引くエス、ピー下付き0イコール、1引くエス、ピー下付き2、ピー下付き2イコール3アイ下付き22乗アール下付き2割るエス。定格出力運転時の二次電流アイ下付き2イコール23.3アンペア。",
+      "say": "ピー下付き2、ピー꜀下付き2、ピー下付き0イコール1、エス、1引くエス、ピー下付き0イコール、1引くエス、ピー下付き2、ピー下付き2イコール3かけるアイ下付き2の2乗かけるアール下付き2割るエス。定格出力運転時の二次電流アイ下付き2イコール23.3アンペア。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -207,7 +207,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "prompt",
-      "say": "計算の条件を確認します。23.3アンペア、7.5キロワット、50ヘルツ、3パーセント、400ワット、0.141 オームです。",
+      "say": "二次電流は23.3アンペアです。1相の一次抵抗は0.141オーム、二次抵抗は0.142オームです。",
       "transform_codes": [
         "number_unit",
         "oral_syntax"
@@ -218,7 +218,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[カ]",
-      "say": "カは「461」という内容でした。エル形等価回路の一次、二次銅損の和は3アイ下付き22乗、アール下付き1足すアール下付き2、イコール3かける23.32乗かける、0.141足す0.142、イコール460.90、 ダブリュー、約461ワット。",
+      "say": "カは「461」という内容でした。銅損は、巻線が熱を出すことで失われる電力です。問題の等価回路では、一次と二次の抵抗を足し、二次電流の2乗を掛けると、1相の銅損が出ます。相が3つあるので、さらに3倍します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -226,65 +226,10 @@
       "choice_label": "カ"
     },
     {
-      "id": "s16",
-      "role": "reason",
-      "source_ref": "choices[ア]",
-      "say": "アは「89.7」という内容でした。89.7ではない。エル形等価回路の一次、二次銅損の和は3アイ下付き22乗、アール下付き1足すアール下付き2、イコール3かける23.32乗かける、0.141足す0.142、イコール460.90、 ダブリュー、約461ワット。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ア"
-    },
-    {
-      "id": "s17",
-      "role": "reason",
-      "source_ref": "choices[イ]",
-      "say": "イは「92.2」という内容でした。92.2ではない。エル形等価回路の一次、二次銅損の和は3アイ下付き22乗、アール下付き1足すアール下付き2、イコール3かける23.32乗かける、0.141足す0.142、イコール460.90、 ダブリュー、約461ワット。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "イ"
-    },
-    {
-      "id": "s18",
-      "role": "reason",
-      "source_ref": "choices[ウ]",
-      "say": "ウは「93.1」という内容でした。93.1ではない。エル形等価回路の一次、二次銅損の和は3アイ下付き22乗、アール下付き1足すアール下付き2、イコール3かける23.32乗かける、0.141足す0.142、イコール460.90、 ダブリュー、約461ワット。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "ウ"
-    },
-    {
-      "id": "s19",
-      "role": "reason",
-      "source_ref": "choices[エ]",
-      "say": "エは「154」という内容でした。154ではない。エル形等価回路の一次、二次銅損の和は3アイ下付き22乗、アール下付き1足すアール下付き2、イコール3かける23.32乗かける、0.141足す0.142、イコール460.90、 ダブリュー、約461ワット。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "エ"
-    },
-    {
-      "id": "s20",
-      "role": "reason",
-      "source_ref": "choices[オ]",
-      "say": "オは「231」という内容でした。231ではない。エル形等価回路の一次、二次銅損の和は3アイ下付き22乗、アール下付き1足すアール下付き2、イコール3かける23.32乗かける、0.141足す0.142、イコール460.90、 ダブリュー、約461ワット。",
-      "transform_codes": [
-        "oral_syntax",
-        "number_unit"
-      ],
-      "choice_label": "オ"
-    },
-    {
       "id": "s21",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エル形等価回路の一次、二次銅損の和は3アイ下付き22乗、アール下付き1足すアール下付き2、イコール3かける23.32乗かける、0.141足す0.142、イコール460.90、 ダブリュー、約461ワット。",
+      "say": "3かける23.3の2乗かける0.283で、約461ワットです。",
       "transform_codes": [
         "oral_syntax",
         "number_unit"
@@ -306,40 +251,40 @@
       "verdict": "incorrect",
       "judgement_span": "89.7",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s16"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
     },
     {
       "choice_label": "イ",
       "verdict": "incorrect",
       "judgement_span": "92.2",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s17"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
     },
     {
       "choice_label": "ウ",
       "verdict": "incorrect",
       "judgement_span": "93.1",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s18"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
     },
     {
       "choice_label": "エ",
       "verdict": "incorrect",
       "judgement_span": "154",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s19"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
     },
     {
       "choice_label": "オ",
       "verdict": "incorrect",
       "judgement_span": "231",
       "error_span": null,
-      "reason_mode": "detailed",
-      "covered_by": "s20"
+      "reason_mode": "omitted_trivial",
+      "covered_by": "s15"
     }
   ],
   "symbols": [
@@ -488,34 +433,23 @@
     {
       "after_segment": "s15",
       "kind": "calc",
-      "title": "電気機器",
+      "title": "誘導電動機の銅損",
       "rows": [
         [
-          "条件1",
-          "23.3 A"
+          "抵抗の合計",
+          "0.141 + 0.142 = 0.283 Ω"
         ],
         [
-          "条件2",
-          "7.5 kW"
-        ],
-        [
-          "条件3",
-          "50 Hz"
-        ],
-        [
-          "計算結果",
-          "461"
+          "3相の銅損",
+          "3 × 23.3² × 0.283 ≈ 461 W"
         ]
       ],
       "pinned_numbers": [
-        "23.3 A",
-        "7.5 kW",
-        "50 Hz",
-        "3％",
-        "400 W",
-        "0.141 Ω"
+        "二次電流 23.3 A",
+        "一次抵抗 0.141 Ω",
+        "二次抵抗 0.142 Ω"
       ],
-      "caption": "条件から答えを求める"
+      "caption": "3かける23.3の2乗かける0.283で、約461ワットです。"
     }
   ]
 }
