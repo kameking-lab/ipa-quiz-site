@@ -1,0 +1,271 @@
+{
+  "question_id": "sg-2023cbt-kamoku-a-q5",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/sg_fe/koukai/t6hhco0000003zx0-att/2023r05_sg_ans.pdf"
+  },
+  "original": {
+    "prompt": "セキュアハッシュ関数 SHA-256 を用いてファイルA及びファイルBのハッシュ値を算出すると,どちらも全く同じ次に示すハッシュ値 n(16進数で示すと 64 桁)となった。この結果から考えられることとして、適切なものはどれか。\nハッシュ値n:86620f2f 152524d7 dbed4bcb b8119bb6 d493f734 0b4e7661 88565353 9e6d2074",
+    "conditions": [
+      "ハッシュ値n:86620f2f 152524d7 dbed4bcb b8119bb6 d493f734 0b4e7661 88565353 9e6d2074"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "ファイルAとファイルBの各内容を変更せずに再度ハッシュ値を算出すると,ファイルAとファイルBのハッシュ値が異なる。"
+      },
+      {
+        "label_official": "イ",
+        "text": "ファイルAとファイルBのハッシュ値nのデータ量は64 バイトである。"
+      },
+      {
+        "label_official": "ウ",
+        "text": "ファイルAとファイルBを連結させたファイルCのハッシュ値の桁数は 16進数で示すと 128 桁である。"
+      },
+      {
+        "label_official": "エ",
+        "text": "ファイルAの内容とファイルBの内容は同じである。"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "この結果から考えられることとして、適切なものはどれか。1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q5.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問5。セキュリティ技術。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "セキュアハッシュ関数 SHA ハイフン 256 を用いてファイルA及びファイルBのハッシュ値を算出すると、どちらも全く同じ次に示すハッシュ値 n、16進数で示すと 64 桁、となった。この結果から考えられることとして、適切なものはどれか。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q5.03",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "ハッシュ値n、86620 f 2 f 152524 d 7 dbed 4 bcb b 8119 bb 6 d 493 f 734 0 b 4 e 7661 88565353 9 e 6 d 2074。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.04",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "選択肢ア。ファイルAとファイルBの各内容を変更せずに再度ハッシュ値を算出すると、ファイルAとファイルBのハッシュ値が異なる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "ア",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.05",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イ。ファイルAとファイルBのハッシュ値nのデータ量は64 バイトである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "イ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.06",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウ。ファイルAとファイルBを連結させたファイルCのハッシュ値の桁数は 16進数で示すと 128 桁である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "ウ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.07",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エ。ファイルAの内容とファイルBの内容は同じである。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q5.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "この結果から考えられることとして、適切なものはどれか。1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q5.09",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解は選択肢エ、ファイルAの内容とファイルBの内容は同じであるです。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.10",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "選択肢エは、ファイルAの内容とファイルBの内容は同じであるという内容でした。同じ内容からは同じ値が出るため、この二つが同一内容であると考えられます。ただし異なる内容で同じ値になる衝突もあり、厳密には値の一致だけで断定できません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "q5.11",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "選択肢アは、ファイルAとファイルBの各内容を変更せずに再度ハッシュ値を算出すると、ファイルAとファイルBのハッシュ値が異なるという内容でした。ハッシュ値。データから一定の手順で作る短い値です。SHA ハイフン 256は同じ入力に対して同じ出力を返します。内容を変えずに同じ計算をやり直しても、得られるハッシュ値は変わりません。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "q5.12",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "選択肢イは、ファイルAとファイルBのハッシュ値nのデータ量は64 バイトであるという内容でした。16進数の1桁は4ビットなので、64桁は256ビットです。8ビットが1バイトであることから、ハッシュ値は32バイトです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "q5.13",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "選択肢ウは、ファイルAとファイルBを連結させたファイルCのハッシュ値の桁数は 16進数で示すと 128 桁であるという内容でした。SHA ハイフン 256の出力は入力の長さによらず256ビットです。二つのファイルを連結してから計算しても、16進数では64桁です。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "q5.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "同じ内容をSHA ハイフン 256で計算すれば、常に同じハッシュ値になります。",
+      "transform_codes": [
+        "label",
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "ファイルAとファイルBの各内容を変更せずに再度ハッシュ値を算出すると,ファイルAとファイルBのハッシュ値が異なる",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.11"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイルAとファイルBのハッシュ値nのデータ量は64 バイトである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.12"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "ファイルAとファイルBを連結させたファイルCのハッシュ値の桁数は 16進数で示すと 128 桁である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.13"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "ファイルAの内容とファイルBの内容は同じである",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q5.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "-",
+      "meaning": "減算または型番の区切り",
+      "reading": "ハイフン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q5.11",
+        "q5.12",
+        "q5.13",
+        "q5.10",
+        "q5.14"
+      ],
+      "kind": "compare",
+      "title": "セキュリティ技術",
+      "rows": [
+        [
+          "ア",
+          "SHA-256は同じ入力に対して同じ出力を返します"
+        ],
+        [
+          "イ",
+          "16進数の1桁は4ビットなので、64桁は256ビットです"
+        ],
+        [
+          "ウ",
+          "SHA-256の出力は入力の長さによらず256ビットです"
+        ],
+        [
+          "エ",
+          "同じ内容からは同じ値が出るため、この2つが同一内容であると考えられます"
+        ]
+      ],
+      "active": {
+        "q5.11": 0,
+        "q5.12": 1,
+        "q5.13": 2,
+        "q5.10": 3
+      }
+    }
+  ]
+}
