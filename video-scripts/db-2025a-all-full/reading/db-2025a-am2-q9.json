@@ -1,0 +1,247 @@
+{
+  "question_id": "db-2025a-am2-q9",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "“名簿1”表と“名簿 2” 表のそれぞれ対応する行が全て等しいかどうかを確認する SQL文の a, b, cに入れる適切な字句はどれか。",
+    "conditions": [
+      "名簿1\n名前\n住所\n性別\n年齢\n試験 太郎\n東京\n男\n22\n情報 花子\n大阪\n女\n24\n処理一郎\n京都\n男\n35\n名簿2\n名前\n住所\n性別\n年齢\n試験 太郎\n東京\n男\n22\n情報 花子\n大阪\n女\n24\n処理一郎\n京都\n男\n35\n",
+      "[SQL文〕\nSELECT CASE WHEN COUNT(*) = 0 THEN '等しい' ELSE '異なる' END AS 結果\nFROM ((SELECT * FROM 名簿1\na\nSELECT * FROM 名簿2)\nb\n(SELECT * FROM 名簿1\nc\nSELECT * FROM 名簿2)\n) COMPARE"
+    ],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "a: EXCEPT, b: UNION ALL, c: INTERSECT"
+      },
+      {
+        "label_official": "イ",
+        "text": "a: EXCEPT, b: UNION, c: INTERSECT"
+      },
+      {
+        "label_official": "ウ",
+        "text": "a: UNION ALL, b: INTERSECT, c: UNION"
+      },
+      {
+        "label_official": "エ",
+        "text": "a: UNION, b: EXCEPT, c: INTERSECT"
+      }
+    ],
+    "answer_official_label": "エ"
+  },
+  "ask": {
+    "text": "対応する行が全て等しいか確認するには、空欄エーからシーにどの字句を入れますか。",
+    "direction": "other",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。名簿データの照合。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "名簿1表と名簿2表のそれぞれ対応する行が全て等しいかどうかを確認するエスキューエル文の、空欄エー、ビー、シーに入れる適切な字句はどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-condition",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "名簿1表です。列は名前、住所、性別、年齢の順です。試験太郎、東京、男、22歳。情報花子、大阪、女、24歳。処理一郎、京都、男、35歳。名簿2表です。列は同じ順です。試験太郎、東京、男、22歳。情報花子、大阪、女、24歳。処理一郎、京都、男、35歳。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "04-condition",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "エスキューエル文。セレクト、ケース。ウェン、全行の件数がゼロに等しければ、ゼン、等しい。エルス、異なる。エンド、アズ、結果。フロムの対象は二つの部分を空欄ビーでつないだ式で、その別名をコンペアとします。一つ目の部分は、セレクト全列フロム名簿1、空欄エー、セレクト全列フロム名簿2。二つ目の部分は、セレクト全列フロム名簿1、空欄シー、セレクト全列フロム名簿2です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format",
+        "number_unit",
+        "formula"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。空欄エー、 EXCEPT、 空欄ビー、 UNION ALL、 空欄シー、 INTERSECT。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。空欄エー、 EXCEPT、 空欄ビー、 UNION、 空欄シー、 INTERSECT。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "07-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。空欄エー、 UNION ALL、 空欄ビー、 INTERSECT、 空欄シー、 UNION。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "08-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。空欄エー、 UNION、 空欄ビー、 EXCEPT、 空欄シー、 INTERSECT。",
+      "transform_codes": [
+        "label",
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "09-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "対応する行が全て等しいか確認するには、空欄エーからシーにどの字句を入れますか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "10-reveal",
+      "role": "reveal",
+      "source_ref": "choices[エ]",
+      "say": "正解はエ。空欄エー、 UNION、 空欄ビー、 EXCEPT、 空欄シー、 INTERSECTです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "ユニオンで、少なくとも片方の表にある行を集めます。インターセクトで、両方にある行を求めます。前者から後者をエクセプトで引くと片方にしかない行だけが残るので、その件数がゼロなら両方の行集合が等しいと分かります。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、片方向の差集合に共通部分を足すと、両表が完全に等しい場合にも共通行が残ります。COUNTが0になるかで一致を判定したいので、共通部分を足す構成は不適切です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "13-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "イは、UNIONで重複を除いても、一致する行をINTERSECTから加えてしまう問題は残ります。等しい二つの名簿でも結果が空にならず、等しいという判定を得られません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "14-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、UNION ALLとUNIONの結果をINTERSECTすると、共通して存在する行が残ります。違いがある行だけを取り出す演算ではないため、空かどうかで一致を確認する目的に合いません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "15-summary",
+      "role": "summary",
+      "source_ref": "choices[エ]",
+      "say": "和集合から共通集合を引き、片方にしかない行があるか確認します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "a: EXCEPT, b: UNION ALL, c: INTERSECT",
+      "error_span": "a: EXCEPT, b: UNION ALL, c: INTERSECT",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "a: EXCEPT, b: UNION, c: INTERSECT",
+      "error_span": "a: EXCEPT, b: UNION, c: INTERSECT",
+      "reason_mode": "detailed",
+      "covered_by": "13-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "a: UNION ALL, b: INTERSECT, c: UNION",
+      "error_span": "a: UNION ALL, b: INTERSECT, c: UNION",
+      "reason_mode": "detailed",
+      "covered_by": "14-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "correct",
+      "judgement_span": "a: UNION, b: EXCEPT, c: INTERSECT",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    }
+  ]
+}

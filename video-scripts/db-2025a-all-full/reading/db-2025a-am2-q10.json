@@ -1,0 +1,225 @@
+{
+  "question_id": "db-2025a-am2-q10",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_qs.pdf",
+    "answer_url": "https://www.ipa.go.jp/shiken/mondai-kaiotu/nl10bi0000009lh8-att/2025r07a_db_am2_ans.pdf"
+  },
+  "original": {
+    "prompt": "関係演算において、商演算と同等な結果が得られる演算の組合せはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "直積演算と差演算と選択演算"
+      },
+      {
+        "label_official": "イ",
+        "text": "直積演算と射影演算と差演算"
+      },
+      {
+        "label_official": "ウ",
+        "text": "直積演算と射影演算と和演算"
+      },
+      {
+        "label_official": "エ",
+        "text": "直積演算と選択演算と和演算"
+      }
+    ],
+    "answer_official_label": "イ"
+  },
+  "ask": {
+    "text": "関係演算において、商演算と同等な結果が得られる演算の組合せはどれですか。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "01-title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問10。関係演算の商。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "02-prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "関係演算において、商演算と同等な結果が得られる演算の組合せはどれか。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "03-choice",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。直積演算と差演算と選択演算。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "04-choice",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。直積演算と射影演算と差演算。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "05-choice",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。直積演算と射影演算と和演算。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "06-choice",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。直積演算と選択演算と和演算。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "07-ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "関係演算において、商演算と同等な結果が得られる演算の組合せはどれですか。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "08-reveal",
+      "role": "reveal",
+      "source_ref": "choices[イ]",
+      "say": "正解はイ。直積演算と射影演算と差演算です。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "09-reason",
+      "role": "reason",
+      "source_ref": "choices[イ]",
+      "say": "関係演算における商演算は、特定の条件を「全て満たす」タプルを抽出する複雑な演算です。これは、直積演算、 かける 、射影演算、パイ、および差演算、ハイフン、を組み合わせて表現することができます。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "10-reason",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "アは、選択は条件に合う行を取り出す操作で、不要になった属性を除くことはできません。商演算では除数の属性を除いた候補を作るため、射影のないこの組合せでは不足します。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "11-reason",
+      "role": "reason",
+      "source_ref": "choices[ウ]",
+      "say": "ウは、商は、除数のすべての行に対応できない候補を除く必要があります。直積、射影、和だけでは不足する組合せを差し引く操作ができず、全称条件を表すための差演算が欠けています。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "12-reason",
+      "role": "reason",
+      "source_ref": "choices[エ]",
+      "say": "エは、射影がないので除数の属性を除いた候補を作れず、差もないので条件を満たさない候補を除けません。直積、選択、和だけでは本問の商演算と同じ結果を構成できません。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "13-summary",
+      "role": "summary",
+      "source_ref": "choices[イ]",
+      "say": "これは、直積演算、 かける 、射影演算、パイ、および差演算、ハイフン、を組み合わせて表現することができます。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "イ"
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "incorrect",
+      "judgement_span": "直積演算と差演算と選択演算",
+      "error_span": "直積演算と差演算と選択演算",
+      "reason_mode": "detailed",
+      "covered_by": "10-reason"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "correct",
+      "judgement_span": "直積演算と射影演算と差演算",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "09-reason"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "直積演算と射影演算と和演算",
+      "error_span": "直積演算と射影演算と和演算",
+      "reason_mode": "detailed",
+      "covered_by": "11-reason"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "直積演算と選択演算と和演算",
+      "error_span": "直積演算と選択演算と和演算",
+      "reason_mode": "detailed",
+      "covered_by": "12-reason"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "π",
+      "meaning": "ギリシャ文字または単位記号",
+      "reading": "パイ"
+    }
+  ]
+}
