@@ -1,0 +1,237 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q1",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 2
+  },
+  "original": {
+    "prompt": "北緯 35 度の地点の夏至の日における、終日の直達日射量の最も大きいものとして、適当なものはどれか。ただし、終日快晴とし、日射を遮る要素はないものとする。なお、北緯 35 度線が通る都市としては、京都市、南房総市等がある。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "南向き鉛直面"
+      },
+      {
+        "label_official": "2",
+        "text": "東向き鉛直面"
+      },
+      {
+        "label_official": "3",
+        "text": "北東向き鉛直面"
+      },
+      {
+        "label_official": "4",
+        "text": "北向き鉛直面"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "北緯35度の地点の夏至の日における、終日の直達日射量の最も大きいものとして、適当なものはどれか。一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1。方位別の直達日射。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "北緯35度の地点の夏至の日における、終日の直達日射量の最も大きいものとして、適当なものはどれか。ただし、終日快晴とし、日射を遮る要素はないものとする。なお、北緯35度線が通る都市としては、京都市、南房総市等がある。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。南向き鉛直面。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。東向き鉛直面。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。北東向き鉛直面。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。北向き鉛直面。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "北緯35度の地点の夏至の日における、終日の直達日射量の最も大きいものとして、適当なものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。東向き鉛直面です。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "東面は午前の日射を受け、この条件で鉛直面の終日直達日射量が最大となります。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。夏至の高い太陽高度では南面の終日日射量は東面より小さい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。北東面も朝の日射を受けるが、東面より終日積算量は小さい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。北面が受けるのは主に日の出、日没付近の日射で、東面より小さい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "南面だけでなく、太陽高度が低い時間帯に日射を受ける面も考えます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "南向き鉛直面",
+      "error_span": "南向き鉛直面",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "東向き鉛直面",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "北東向き鉛直面",
+      "error_span": "北東向き鉛直面",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "北向き鉛直面",
+      "error_span": "北向き鉛直面",
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ]
+}

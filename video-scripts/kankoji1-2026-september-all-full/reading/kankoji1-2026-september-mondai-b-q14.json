@@ -1,0 +1,281 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q14",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 7
+  },
+  "original": {
+    "prompt": "建築設備に関する記述のうち、「建築基準法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "換気設備を設けるべき調理室等の排気口は、当該室の天井又は天井から下方 120 cm 以内の高さの位置に設けなければならない。"
+      },
+      {
+        "label_official": "2",
+        "text": "建築物（換気設備を設けるべき調理室等を除く）に設ける自然換気設備の排気口は、給気口より高い位置に設け、常時開放された構造とし、かつ、排気筒の立上り部分に直結しなければならない。"
+      },
+      {
+        "label_official": "3",
+        "text": "中央管理方式の空気調和設備の風道は、火を使用する設備又は器具を設けた室の換気設備の風道その他これに類するものに連結してはならない。"
+      },
+      {
+        "label_official": "4",
+        "text": "延べ面積が 3,000 m² を超える建築物の屋内に設ける換気設備の風道は、屋外に面する部分その他防火上支障がないものとして国土交通大臣が定める部分を除き、不燃材料で造らなければならない。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "建築設備に関する記述のうち、建築基準法上、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問14。建築設備法規。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築設備に関する記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。換気設備を設けるべき調理室等の排気口は、当該室の天井又は天井から下方120センチメートル以内の高さの位置に設けなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。建築物、換気設備を設けるべき調理室等を除く、に設ける自然換気設備の排気口は、給気口より高い位置に設け、常時開放された構造とし、かつ、排気筒の立上り部分に直結しなければならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。中央管理方式の空気調和設備の風道は、火を使用する設備又は器具を設けた室の換気設備の風道その他これに類するものに連結してはならない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。延べ面積が3000平方メートルを超える建築物の屋内に設ける換気設備の風道は、屋外に面する部分その他防火上支障がないものとして国土交通大臣が定める部分を除き、不燃材料で造らなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築設備に関する記述のうち、建築基準法上、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。換気設備を設けるべき調理室等の排気口は、当該室の天井又は天井から下方120センチメートル以内の高さの位置に設けなければならない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "調理室などの排気口は天井又は天井から下方80センチメートル以内に設ける。120センチメートルではありません。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。自然換気の排気口は給気口より高くし、常時開放して排気筒に直結する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。空調風道を火気使用室の換気風道などに連結してはなりません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。所定規模を超える建物の換気風道は、防火上支障のない部分を除き不燃材料とする。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "換気設備の位置の基準は、対象の室と換気方式に応じて確認します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "換気設備を設けるべき調理室等の排気口は、当該室の天井又は天井から下方 120 cm 以内の高さの位置に設けなければならない。",
+      "error_span": "換気設備を設けるべき調理室等の排気口は、当該室の天井又は天井から下方 120 cm 以内の高さの位置に設けなければならない。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "建築物（換気設備を設けるべき調理室等を除く）に設ける自然換気設備の排気口は、給気口より高い位置に設け、常時開放された構造とし、かつ、排気筒の立上り部分に直結しなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "中央管理方式の空気調和設備の風道は、火を使用する設備又は器具を設けた室の換気設備の風道その他これに類するものに連結してはならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "延べ面積が 3,000 m² を超える建築物の屋内に設ける換気設備の風道は、屋外に面する部分その他防火上支障がないものとして国土交通大臣が定める部分を除き、不燃材料で造らなければならない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "cm",
+      "meaning": "単位",
+      "reading": "センチメートル"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "3,",
+      "meaning": "桁区切りを含む数字",
+      "reading": "3"
+    },
+    {
+      "literal": "m²",
+      "meaning": "単位",
+      "reading": "平方メートル"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "調理室などの排気口は天井又は天井から下方80 cm以内に設ける。120 cmではありません。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}

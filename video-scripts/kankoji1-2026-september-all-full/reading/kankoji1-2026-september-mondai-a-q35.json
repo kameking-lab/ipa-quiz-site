@@ -1,0 +1,286 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q35",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 17
+  },
+  "original": {
+    "prompt": "ガス設備に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "LP ガスのガス漏れ警報器は、ガス燃焼器具のある室の天井面が 0.6 m 以上の梁等により区画されている場合は、燃焼器側の天井面から下方 0.3 m 以内に設置する。"
+      },
+      {
+        "label_official": "2",
+        "text": "LP ガスのバルク供給方式のバルク貯槽は、地盤面に対して固定し移動ができないものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "液化天然ガス（LNG）は、無色・無臭の液体であり、硫黄分やその他の不純物を含んでいない。"
+      },
+      {
+        "label_official": "4",
+        "text": "都市ガスの引込み管内径が 70 mm 以上となる建物では、引込み管ガス遮断装置を設置する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ガス設備に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問35。ガス設備。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "ガス設備に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。エルピーガスのガス漏れ警報器は、ガス燃焼器具のある室の天井面がゼロ点ロクメートル以上の梁等により区画されている場合は、燃焼器側の天井面から下方ゼロ点サンメートル以内に設置する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。エルピーガスのバルク供給方式のバルク貯槽は、地盤面に対して固定し移動ができないものである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。液化天然ガス、エルエヌジー、は、無色、無臭の液体であり、硫黄分やその他の不純物を含んでいない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。都市ガスの引込み管内径が70ミリメートル以上となる建物では、引込み管ガス遮断装置を設置する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ガス設備に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。エルピーガスのガス漏れ警報器は、ガス燃焼器具のある室の天井面がゼロ点ロクメートル以上の梁等により区画されている場合は、燃焼器側の天井面から下方ゼロ点サンメートル以内に設置する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "エルピーガスは空気より重く、警報器は床付近に設置する。記述は天井付近への設置で不適当です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。バルク貯槽は地盤面に固定する貯槽で、可搬式容器とは異なる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。エルエヌジーは天然ガスを精製、液化した無色無臭の液体です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。引込み管径70ミリメートル以上の建物では、引込み管ガス遮断装置を設ける。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "警報器の取付け位置は、漏れたガスがどの高さにたまるかで判断します。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "LP ガスのガス漏れ警報器は、ガス燃焼器具のある室の天井面が 0.6 m 以上の梁等により区画されている場合は、燃焼器側の天井面から下方 0.3 m 以内に設置する。",
+      "error_span": "LP ガスのガス漏れ警報器は、ガス燃焼器具のある室の天井面が 0.6 m 以上の梁等により区画されている場合は、燃焼器側の天井面から下方 0.3 m 以内に設置する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "LP ガスのバルク供給方式のバルク貯槽は、地盤面に対して固定し移動ができないものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "液化天然ガス（LNG）は、無色・無臭の液体であり、硫黄分やその他の不純物を含んでいない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "都市ガスの引込み管内径が 70 mm 以上となる建物では、引込み管ガス遮断装置を設置する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "0.6",
+      "meaning": "小数",
+      "reading": "ゼロ点ロク"
+    },
+    {
+      "literal": "0.3",
+      "meaning": "小数",
+      "reading": "ゼロ点サン"
+    },
+    {
+      "literal": "LP",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エルピー"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "LNG",
+      "meaning": "英字の略語またはラベル",
+      "reading": "エルエヌジー"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "mm",
+      "meaning": "単位",
+      "reading": "ミリメートル"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

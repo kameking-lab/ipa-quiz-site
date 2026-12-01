@@ -1,0 +1,231 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-a-q34",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaia.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 16
+  },
+  "original": {
+    "prompt": "スプリンクラー設備に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "開放型スプリンクラーヘッドを用いたスプリンクラー設備は、火災感知器等と連動して作動するか、又は手動で一斉開放弁を開いて放水する。"
+      },
+      {
+        "label_official": "2",
+        "text": "閉鎖型スプリンクラーヘッドを用いた予作動式スプリンクラー設備は、流水検知装置の二次側配管内を加圧空気で満たしている。"
+      },
+      {
+        "label_official": "3",
+        "text": "閉鎖型スプリンクラーヘッドを用いた乾式スプリンクラー設備は、冬期に凍結の恐れがある部分等に用いられる。"
+      },
+      {
+        "label_official": "4",
+        "text": "閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "スプリンクラー設備に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問34。スプリンクラー方式。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "スプリンクラー設備に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。開放型スプリンクラーヘッドを用いたスプリンクラー設備は、火災感知器等と連動して作動するか、又は手動で一斉開放弁を開いて放水する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。閉鎖型スプリンクラーヘッドを用いた予作動式スプリンクラー設備は、流水検知装置の二次側配管内を加圧空気で満たしている。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。閉鎖型スプリンクラーヘッドを用いた乾式スプリンクラー設備は、冬期に凍結の恐れがある部分等に用いられる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "スプリンクラー設備に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "湿式はヘッドの感熱開放だけで放水する。火災感知器の同時作動は要件ではありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。開放型は一斉開放弁の開放によって対象区画へ放水する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。予作動式では二次側に加圧空気を充塡し、検知と弁の作動を組み合わせる。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。乾式は二次側が空気で満たされており、凍結のおそれがある場所に適しています。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "湿式設備では通常、配管に水が満たされています。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "開放型スプリンクラーヘッドを用いたスプリンクラー設備は、火災感知器等と連動して作動するか、又は手動で一斉開放弁を開いて放水する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "閉鎖型スプリンクラーヘッドを用いた予作動式スプリンクラー設備は、流水検知装置の二次側配管内を加圧空気で満たしている。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "閉鎖型スプリンクラーヘッドを用いた乾式スプリンクラー設備は、冬期に凍結の恐れがある部分等に用いられる。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。",
+      "error_span": "閉鎖型スプリンクラーヘッドを用いた湿式スプリンクラー設備は、ヘッドと火災感知器等の両方が作動しない限り放水しない。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

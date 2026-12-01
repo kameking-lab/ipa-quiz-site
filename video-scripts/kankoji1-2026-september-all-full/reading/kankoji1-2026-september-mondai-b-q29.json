@@ -1,0 +1,249 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q29",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 13
+  },
+  "original": {
+    "prompt": "腐食・防食に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "電気防食法における外部電源方式では、直流電源装置のマイナス端子に被防食体を接続する。"
+      },
+      {
+        "label_official": "2",
+        "text": "自然電位が大きく相違する配管を接続する場合は、絶縁物を介して接続し、ガルバニック腐食を防止する。"
+      },
+      {
+        "label_official": "3",
+        "text": "金属溶射は、金属を高温で溶融させた槽内に被処理材を浸漬したのち引き上げ、被処理材の表面に金属被覆を形成させる防食法である。"
+      },
+      {
+        "label_official": "4",
+        "text": "配管用炭素鋼鋼管（白）は、水の pH 値が低くなるほど腐食は進行せず、pH 値が高くなるほど腐食が進行する。"
+      }
+    ],
+    "answer_official_label": [
+      "3",
+      "4"
+    ]
+  },
+  "ask": {
+    "text": "腐食、防食に関する記述のうち、適当でないものはどれか。適当でないものを二つとも答えなさい。",
+    "direction": "incorrect",
+    "selection": "all"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問29。腐食防食。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "腐食、防食に関する記述のうち、適当でないものはどれか。適当でないものは二つあるので、二つとも答えなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。電気防食法における外部電源方式では、直流電源装置のマイナス端子に被防食体を接続する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。自然電位が大きく相違する配管を接続する場合は、絶縁物を介して接続し、ガルバニック腐食を防止する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。金属溶射は、金属を高温で溶融させた槽内に被処理材を浸漬したのち引き上げ、被処理材の表面に金属被覆を形成させる防食法である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。配管用炭素鋼鋼管、白、は、水のペーハー値が低くなるほど腐食は進行せず、ペーハー値が高くなるほど腐食が進行する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "腐食、防食に関する記述のうち、適当でないものはどれか。適当でないものを二つとも答えなさい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[3]",
+      "say": "正解は3番と4番です。3番は、金属溶射は、金属を高温で溶融させた槽内に被処理材を浸漬したのち引き上げ、被処理材の表面に金属被覆を形成させる防食法である。4番は、配管用炭素鋼鋼管、白、は、水のペーハー値が低くなるほど腐食は進行せず、ペーハー値が高くなるほど腐食が進行する。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "記述は溶融めっきです。金属溶射は溶融金属を吹き付けて皮膜を形成する。一般に酸性側、すなわち低ペーハーで鋼管の腐食は促進される。記述は傾向が逆です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。外部電源方式では被防食体を陰極とするため、直流電源のマイナス側へ接続する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。電位差の大きい異種金属は絶縁して電気的接触を断ち、ガルバニック腐食を防ぎます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "防食では、被覆を形成する方法と水質が腐食へ及ぼす影響を押さえます。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "電気防食法における外部電源方式では、直流電源装置のマイナス端子に被防食体を接続する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "自然電位が大きく相違する配管を接続する場合は、絶縁物を介して接続し、ガルバニック腐食を防止する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "correct",
+      "judgement_span": "金属溶射は、金属を高温で溶融させた槽内に被処理材を浸漬したのち引き上げ、被処理材の表面に金属被覆を形成させる防食法である。",
+      "error_span": "金属溶射は、金属を高温で溶融させた槽内に被処理材を浸漬したのち引き上げ、被処理材の表面に金属被覆を形成させる防食法である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "配管用炭素鋼鋼管（白）は、水の pH 値が低くなるほど腐食は進行せず、pH 値が高くなるほど腐食が進行する。",
+      "error_span": "配管用炭素鋼鋼管（白）は、水の pH 値が低くなるほど腐食は進行せず、pH 値が高くなるほど腐食が進行する。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "pH",
+      "meaning": "略語または記号",
+      "reading": "ペーハー"
+    },
+    {
+      "literal": "(",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": ")",
+      "meaning": "補足の区切り",
+      "reading": "、"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    }
+  ]
+}

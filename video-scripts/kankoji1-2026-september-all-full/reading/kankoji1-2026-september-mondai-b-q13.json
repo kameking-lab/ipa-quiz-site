@@ -1,0 +1,274 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q13",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 7
+  },
+  "original": {
+    "prompt": "建築物に関する記述のうち、「建築基準法」上、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "耐火性能とは、通常の火災が終了するまでの間、当該火災による建築物の倒壊及び延焼を防止するために当該建築物の部分に必要とされる性能をいう。"
+      },
+      {
+        "label_official": "2",
+        "text": "居室の天井の高さは 2.1 m 以上とし、一室で天井の高さの異なる部分がある場合においては、その平均の高さは 2.1 m 以上とする。"
+      },
+      {
+        "label_official": "3",
+        "text": "屋上部分に設けた昇降機塔等で、水平投影面積の合計が建築物の建築面積の 1/8 以下のものは、建築物の階数に算入しない。"
+      },
+      {
+        "label_official": "4",
+        "text": "防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいう。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "建築物に関する記述のうち、建築基準法上、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問13。建築基準法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "建築物に関する記述のうち、建築基準法上、誤っているものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。耐火性能とは、通常の火災が終了するまでの間、当該火災による建築物の倒壊及び延焼を防止するために当該建築物の部分に必要とされる性能をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。居室の天井の高さは2点イチメートル以上とし、一室で天井の高さの異なる部分がある場合においては、その平均の高さは2点イチメートル以上とする。",
+      "transform_codes": [
+        "format",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。屋上部分に設けた昇降機塔等で、水平投影面積の合計が建築物の建築面積の8分の1以下のものは、建築物の階数に算入しない。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいう。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "建築物に関する記述のうち、建築基準法上、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいうです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "防火性能は外壁又は軒裏に必要な性能であり、躯体又は屋根という説明は誤りです。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。耐火性能は通常火災が終了するまでの倒壊、延焼防止に必要な性能をいう。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。居室の天井高さは2点イチメートル以上とし、高さが異なる場合は平均で扱います。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。所定の屋上突出部で水平投影面積が建築面積の8分の1以下なら、階数に算入しない。",
+      "transform_codes": [
+        "formula"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "防火性能の対象は、延焼を受ける外壁と軒裏です。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "耐火性能とは、通常の火災が終了するまでの間、当該火災による建築物の倒壊及び延焼を防止するために当該建築物の部分に必要とされる性能をいう。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "居室の天井の高さは 2.1 m 以上とし、一室で天井の高さの異なる部分がある場合においては、その平均の高さは 2.1 m 以上とする。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "屋上部分に設けた昇降機塔等で、水平投影面積の合計が建築物の建築面積の 1/8 以下のものは、建築物の階数に算入しない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいう。",
+      "error_span": "防火性能とは、建築物の周囲において発生する通常の火災による延焼を抑制するために、当該躯体又は屋根に必要とされる性能をいう。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "「",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "」",
+      "meaning": "引用・項目の囲み",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "m",
+      "meaning": "単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "2.1",
+      "meaning": "小数",
+      "reading": "2点イチ"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "1/8",
+      "meaning": "分数",
+      "reading": "8分の1"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ],
+  "evidence": [
+    {
+      "claim": "防火性能は外壁又は軒裏に必要な性能であり、「躯体又は屋根」という説明は誤りです。",
+      "source": "https://laws.e-gov.go.jp/law/325AC0000000201"
+    }
+  ]
+}

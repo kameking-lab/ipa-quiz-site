@@ -1,0 +1,320 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q2",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 2
+  },
+  "original": {
+    "prompt": "下図に示すネットワーク工程表に関する記述のうち、適当でないものはどれか。ただし、図中のイベント間のＡ～Ｋは作業内容、日数は作業日数を表す。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "クリティカルパスは1 本で所要日数は 24 日である。"
+      },
+      {
+        "label_official": "2",
+        "text": "イベント⑨ の最遅完了時刻は、18 日である。"
+      },
+      {
+        "label_official": "3",
+        "text": "作業Ｄの作業日数が1 日短縮されても、全体工期は1 日短縮されない。"
+      },
+      {
+        "label_official": "4",
+        "text": "作業Ｂの作業日数が2 日遅延すれば、全体工期は1 日遅延する。"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "ネットワーク工程表の記述で、適当でないものを一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問2。ネットワーク工程。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": "figure-1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "イベント1から10までをつなぐネットワーク工程表に関する記述のうち、適当でないものはどれか。ただし、イベント間のエーからケーは作業内容、日数は作業日数を表す。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure_overview",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "イベント1から10に至る工程網です。実作業は順に、エーが1から4で4日、ビーが1から3で4日、シーが1から2で5日、ディーが4から8で11日、イーが3から5で6日、エフが2から6で4日、ジーが5から7で5日、エイチが6から9で5日、アイが8から10で8日、ジェーが7から10で6日、ケーが9から10で6日です。所要日数ゼロのダミーは2から3、3から4、7から8、7から9です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。クリティカルパスは1本で所要日数は24日である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。イベント9の最遅完了時刻は、18日である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。作業ディーの作業日数が1日短縮されても、全体工期は1日短縮されない。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。作業ビーの作業日数が2日遅延すれば、全体工期は1日遅延する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "ネットワーク工程表の記述で、適当でないものを一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。クリティカルパスは1本で所要日数は24日である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "シー、ディー、アイを通る経路も、シー、イー、ジー、アイを通る経路も、ダミーを含めて24日です。最長経路は二本あるので、一本とする記述が適当でありません。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。丸9の最遅時刻は、終点24日からケーの6日を差し引いた18日です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。ディーを1日短縮しても、シーからダミーからイーからジーからダミーからアイの経路が5プラス0プラス6プラス5プラス0プラス8イコール24日で残るため、全体工期は短縮しない。",
+      "transform_codes": [
+        "formula",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "reason-4",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番。ビーの余裕は1日で、2日遅延すると全体工期は25日となり1日遅れる。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "最長経路が複数あるときは、そのうち一本だけの作業を短くしても全体の日数が短くならないことがあります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "クリティカルパスは1 本で所要日数は 24 日である。",
+      "error_span": "クリティカルパスは1 本で所要日数は 24 日である。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "イベント⑨ の最遅完了時刻は、18 日である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "作業Ｄの作業日数が1 日短縮されても、全体工期は1 日短縮されない。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "作業Ｂの作業日数が2 日遅延すれば、全体工期は1 日遅延する。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-4"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "D",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ディー"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ビー"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "⑨",
+      "meaning": "丸囲みの番号",
+      "reading": "丸9"
+    },
+    {
+      "literal": "K",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ケー"
+    },
+    {
+      "literal": "C",
+      "meaning": "英字の略語またはラベル",
+      "reading": "シー"
+    },
+    {
+      "literal": "E",
+      "meaning": "英字の略語またはラベル",
+      "reading": "イー"
+    },
+    {
+      "literal": "G",
+      "meaning": "英字の略語またはラベル",
+      "reading": "ジー"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字の略語またはラベル",
+      "reading": "アイ"
+    },
+    {
+      "literal": "→",
+      "meaning": "演算・関係の記号",
+      "reading": "から"
+    },
+    {
+      "literal": "+",
+      "meaning": "演算・関係の記号",
+      "reading": "プラス"
+    },
+    {
+      "literal": "=",
+      "meaning": "演算・関係の記号",
+      "reading": "イコール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": "作業日数とダミーのつながりが各肢の判断に必要なため、全て読みます。"
+    }
+  ]
+}

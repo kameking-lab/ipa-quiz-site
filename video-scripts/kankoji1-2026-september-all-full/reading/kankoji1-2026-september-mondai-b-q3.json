@@ -1,0 +1,247 @@
+{
+  "question_id": "kankoji1-2026-september-mondai-b-q3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_mondaib.pdf",
+    "answer_url": "https://www.jctc.jp/wjctcp/wp-content/uploads/2026/09/20260907k_seitou.pdf",
+    "paper_page": 3
+  },
+  "original": {
+    "prompt": "品質管理に関する記述のうち、適当でないものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "品質管理を具現化するための QC 工程図は、一連の工程の流れに沿い、管理項目、管理水準、管理方法等を設定し、管理値を外れた場合の処置方法等を定めておくものである。"
+      },
+      {
+        "label_official": "2",
+        "text": "バスタブ曲線は、時間の経過と故障率の発生パターンの関係を示したものである。"
+      },
+      {
+        "label_official": "3",
+        "text": "管工事の品質管理方法には、搬入材料の検査、配管の水圧試験、風量調整の確認等がある。"
+      },
+      {
+        "label_official": "4",
+        "text": "特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができる。"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "品質管理に関する記述のうち、適当でないものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問3。品質管理手法。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "品質管理に関する記述のうち、適当でないものはどれか。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。品質管理を具現化するためのキューシー工程図は、一連の工程の流れに沿い、管理項目、管理水準、管理方法等を設定し、管理値を外れた場合の処置方法等を定めておくものである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。バスタブ曲線は、時間の経過と故障率の発生パターンの関係を示したものである。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。管工事の品質管理方法には、搬入材料の検査、配管の水圧試験、風量調整の確認等がある。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができる。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "品質管理に関する記述のうち、適当でないものはどれか。一つ選べ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができるです。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-answer",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "不良項目の順位や累積割合を読み取るのはパレート図です。特性要因図は原因を系統的に整理する。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番。キューシー工程図は工程に沿って管理項目、基準、方法や異常時処置を整理する。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番。バスタブ曲線は初期、偶発、摩耗故障の時間的変化を示します。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番。材料受入れ、耐圧試験、風量確認はいずれも管工事の品質確認に含まれます。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "品質管理の図表には、原因の整理やばらつきの把握など異なる役割があります。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "品質管理を具現化するための QC 工程図は、一連の工程の流れに沿い、管理項目、管理水準、管理方法等を設定し、管理値を外れた場合の処置方法等を定めておくものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "バスタブ曲線は、時間の経過と故障率の発生パターンの関係を示したものである。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "管工事の品質管理方法には、搬入材料の検査、配管の水圧試験、風量調整の確認等がある。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができる。",
+      "error_span": "特性要因図は、大きな不良項目、不良項目の順位、各不良項目が全体に占める割合等を読み取ることができる。",
+      "reason_mode": "brief",
+      "covered_by": "reason-answer"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "QC",
+      "meaning": "英字の略語またはラベル",
+      "reading": "キューシー"
+    },
+    {
+      "literal": " ",
+      "meaning": "文字間の空白",
+      "reading": ""
+    },
+    {
+      "literal": "1",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "1番"
+    },
+    {
+      "literal": "2",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "2番"
+    },
+    {
+      "literal": "3",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "3番"
+    },
+    {
+      "literal": "4",
+      "meaning": "公式の選択肢ラベル",
+      "reading": "4番"
+    },
+    {
+      "literal": "・",
+      "meaning": "語や項目の区切り",
+      "reading": "、"
+    }
+  ]
+}
