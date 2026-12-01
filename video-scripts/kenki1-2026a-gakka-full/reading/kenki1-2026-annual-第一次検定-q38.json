@@ -131,7 +131,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。50時間です。",
+      "say": "正解は三番。六回ずつ敷きならすのにかかる時間は、五十時間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -142,7 +142,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "75000平方メートルを6回敷きならすので、延べ面積は450000平方メートルです。幅3メートルに毎時5000メートルと作業効率0.6を掛け、施工量は毎時9000平方メートルです。延べ面積を毎時の施工量で割ると50時間です。",
+      "say": "三番は五十時間です。面積は七万五千平方メートル、敷きならしは六回、幅は三メートルです。速度は時速五キロメートル、効率は零点六です。面積に六を掛けると、延べ四十五万平方メートルです。一時間で進む五千メートルに幅三と効率零点六を掛けると、九千平方メートルです。四十五万を九千で割り、五十時間になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、必要時間は75000かける6、3かける5000かける0.6、イコール50時間であり30時間ではないです。",
+      "say": "一番は三十時間です。効率を掛ける前の面積で割るとこの値ですが、有効に施工できる時間はその六割です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -163,7 +163,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、速度をメートル毎時へ換算し、6回施工する面積を考慮すると34時間ではないです。",
+      "say": "二番は三十四時間です。六回分の延べ面積を実際に一時間で施工できる九千平方メートルで割ると、五十時間です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -174,7 +174,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、全条件を用いた計算値は50時間であり54時間ではないです。",
+      "say": "四番は五十四時間です。毎時九千平方メートルで施工すると、延べ四十五万平方メートルは五十時間で終わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -185,7 +185,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "モータグレーダの作業時間の設問の答えは3番です。",
+      "say": "同じ範囲を繰り返すときは面積に回数を掛け、一時間当たりの実際の施工面積で割ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "30時間",
       "error_span": "30時間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "34時間",
       "error_span": "34時間",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -266,6 +266,39 @@
       "literal": "m²/h",
       "meaning": "単位・略号・用語の読み",
       "reading": "平方メートル毎時"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "calc",
+      "title": "敷ならしにかかる時間",
+      "rows": [
+        [
+          "延べ面積",
+          "75,000 × 6 = 450,000 m²"
+        ],
+        [
+          "毎時の面積",
+          "3 × 5,000 × 0.6 = 9,000 m²/h"
+        ],
+        [
+          "所要時間",
+          "450,000 ÷ 9,000 = 50 h"
+        ]
+      ],
+      "caption": "全面を6回施工する",
+      "pinned_numbers": [
+        "面積 75,000 m²",
+        "6回",
+        "幅 3 m",
+        "速度 5 km/h",
+        "作業効率 0.6"
+      ],
+      "progressive": true
     }
   ]
 }

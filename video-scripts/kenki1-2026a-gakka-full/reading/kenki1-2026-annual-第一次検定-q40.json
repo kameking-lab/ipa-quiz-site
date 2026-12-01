@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。油圧式変速装置は、閉回路方式、エイチエスティー、の油圧回路を採用することで、変速機や前後進機の切換え操作を容易に行うことができる、という選択肢です。",
+      "say": "正解は三番。閉回路の油圧式変速装置は、作動油の量や向きで速度と前後進を変えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイチエスティーは油量流れ方向で無段変速と前後進を行う。機械式変速機の切換えを容易にする方式という説明が不適切。",
+      "say": "三番は、閉回路式のエイチエスティーで、変速機や前後進機を切り換えやすくするという説明でした。ポンプからモータへ流れる油の量を変えると、回転速度が連続して変わります。油の向きを逆にすれば、モータも逆向きに回ります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、ばねで作動し油圧で解除する多板ブレーキを、駐車非常時の制動に用いる。",
+      "say": "一番は、ばねでかかり油圧で解除する多板ブレーキです。油圧が失われたときもばねで制動できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、遊星歯車で減速し、油圧モータの回転を大きな駆動トルクへ変える。",
+      "say": "二番は、遊星歯車で油圧モータの回転を減速する説明です。車輪を回す力を大きくできます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、差動装置だけでは抵抗の小さい空転輪へ回転が逃げるため、悪路では走行できなくなることがある。",
+      "say": "四番は、差動装置の作用で片側の車輪が空転し、悪路を進めなくなる場合です。抵抗が少ない側だけが回りやすくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "締固め機械の構造と機能の記述で、誤りに当たるのは3番です。",
+      "say": "油圧変速では、油の量で回る速さを調整し、油の流れる向きで前進と後進を変えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,8 +195,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "油圧式変速装置は、閉回路方式（HST）の油圧回路を採用することで、変速機や前後進機の切換え操作を容易に行うことができる。",
-      "error_span": "油圧式変速装置は、閉回路方式（HST）の油圧回路を採用することで、変速機や前後進機の切換え操作を容易に行うことができる。",
+      "judgement_span": "変速機や前後進機の切換え操作を容易に",
+      "error_span": "変速機や前後進機の切換え操作を容易に",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "差動装置は、旋回時の走行を円滑にするが、不整地や軟弱地盤で片輪がスリップすると走行不能になる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     }
   ],
@@ -214,6 +214,24 @@
       "literal": "HST",
       "meaning": "英字の読み",
       "reading": "エイチエスティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "閉回路式の油圧変速",
+      "rows": [
+        [
+          "流量を変更",
+          "速度を連続して変える"
+        ],
+        [
+          "流れを反転",
+          "回転方向を変える"
+        ]
+      ],
+      "caption": "油の流れでモータを制御"
     }
   ]
 }

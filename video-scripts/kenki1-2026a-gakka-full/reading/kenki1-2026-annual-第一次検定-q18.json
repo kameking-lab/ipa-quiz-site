@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。施工中、災害の発生が予想される場合は、作業を中断して作業員をその場に待機させ、状況確認と安全対策の検討を行うようにする、という選択肢です。",
+      "say": "正解は三番。災害が予想されるときは作業を止め、作業員を危険区域から退避させます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "災害が予想されるときは危険区域から退避させる。その場で待機させてはならないです。",
+      "say": "三番は、作業を止めてもその場で待機させてから状況を調べるという説明でした。危険が起きそうな場所に残ると、確認中にも災害に巻き込まれます。まず作業員を安全な場所へ移します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、関係者の連絡体制と安全管理体制を明確にして、工事間の危険も管理する。",
+      "say": "一番は、近隣の工事も含めて連絡体制を決める説明です。隣の工事から自分の現場に及ぶ危険も共有できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、前提条件が変わったら原因を調べ、新条件に適合した安全対策へ改める。",
+      "say": "二番は、現場の条件が計画と違ってきたら、原因を調べて対策を立て直すという説明です。変わった条件に合わせて安全を確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、緊急時の連絡担当者と連絡先を掲示し、通報の遅れを防ぐ。",
+      "say": "四番は、緊急時に通報する人と連絡先を見やすい所に掲示する説明です。誰がどこへ連絡するかを急いで確認できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工事現場の安全管理の記述で、誤りに当たるのは3番です。",
+      "say": "災害のおそれがあるときは、退避を先に行い、安全を確保した上で対応を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,8 +194,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "施工中、災害の発生が予想される場合は、作業を中断して作業員をその場に待機させ、状況確認と安全対策の検討を行うようにする。",
-      "error_span": "施工中、災害の発生が予想される場合は、作業を中断して作業員をその場に待機させ、状況確認と安全対策の検討を行うようにする。",
+      "judgement_span": "作業員をその場に待機",
+      "error_span": "作業員をその場に待機",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -206,6 +206,28 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "steps",
+      "title": "災害の兆候があるとき",
+      "rows": [
+        [
+          "中断",
+          "作業を止める"
+        ],
+        [
+          "退避",
+          "危険区域から離れる"
+        ],
+        [
+          "対応",
+          "安全な場所から状況を確認"
+        ]
+      ],
+      "caption": "作業員の安全を先に確保"
     }
   ]
 }

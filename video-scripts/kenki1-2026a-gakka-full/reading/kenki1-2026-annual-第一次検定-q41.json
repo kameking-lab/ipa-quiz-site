@@ -117,7 +117,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。上層路盤における粒度調整工法では、振動ローラを使用する場合、1層の仕上がり厚さは25センチメートル以下を標準とする、という選択肢です。",
+      "say": "正解は三番。上層の粒度調整路盤では、振動ローラを使う場合も、設問の二十五センチメートルを標準とはしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -128,7 +128,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "上層の粒度調整路盤で振動ローラを用いる場合の規定層厚と、25センチメートルという記述が一致しないです。粒度調整路盤の1層の仕上がり厚さは標準15センチメートル以下で、振動ローラ等を使用する場合でも上限は20センチメートル以下とされる。",
+      "say": "三番は、振動ローラで締めた一層の仕上がりを二十五センチメートル以下とする説明でした。粒度調整路盤は、大きさを調整した砕石などで作る層です。標準は一層十五センチメートル以下で、振動ローラなどを使う場合も二十センチメートル以下です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -138,7 +138,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、下層粒状路盤は適切な含水状態で、規定の層厚ごとに締め固める。",
+      "say": "一番は、下層の粒状路盤を適度な水分にし、決められた厚さごとに締める説明です。厚すぎると下まで締まりにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -149,7 +149,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、下層の石灰安定処理は所定の締固めを行い、施工条件に応じて交通開放できる。",
+      "say": "二番は、下層の石灰安定処理で締固めを行い、条件に応じて交通を開放する説明です。処理した層の状態を確かめます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -160,7 +160,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、上層の石灰安定処理では、湿潤側の含水比と適正な層厚を確保する。",
+      "say": "四番は、上層の石灰安定処理で水分を湿り気の多い側にし、適切な層厚を守るという説明です。石灰を混ぜた材料を層ごとに均一に締めます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -171,7 +171,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "路盤の締固めの記述で、誤りに当たるのは3番です。",
+      "say": "路盤の層厚は材料と締固め機械に合わせ、層の下側まで必要な密度を得られる範囲にします。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -192,14 +192,14 @@
       "verdict": "incorrect",
       "judgement_span": "下層路盤における路上混合方式の石灰安定処理工法では、1層の仕上がり厚さは15〜30cmを標準とし、締固め後は直ちに交通解放することができる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "上層路盤における粒度調整工法では、振動ローラを使用する場合、1層の仕上がり厚さは25cm以下を標準とする。",
-      "error_span": "上層路盤における粒度調整工法では、振動ローラを使用する場合、1層の仕上がり厚さは25cm以下を標準とする。",
+      "judgement_span": "1層の仕上がり厚さは25cm以下",
+      "error_span": "1層の仕上がり厚さは25cm以下",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -222,6 +222,24 @@
       "literal": "〜",
       "meaning": "演算・範囲・行の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "table",
+      "title": "粒度調整の上層路盤",
+      "rows": [
+        [
+          "標準",
+          "15 cm以下"
+        ],
+        [
+          "振動ローラなどを使用",
+          "20 cm以下"
+        ]
+      ],
+      "caption": "1層の仕上がりの厚さ"
     }
   ]
 }

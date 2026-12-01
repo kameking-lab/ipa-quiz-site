@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。低温特性の違いにより、ジェーアイエス規格で特1号、1から3号および特3号に分類され、低い温度への適用性は特1号が最も高い、という選択肢です。",
+      "say": "正解は二番。最も低い温度に適した軽油の区分は、特三号です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "寒冷地への適用性が最も高いのは特3号です。特1号と逆にしている。",
+      "say": "二番は、軽油の区分のうち特一号が最も寒さに強いという説明です。軽油は冷えると成分が結晶になり、まずフィルタを詰まらせることがあります。寒い所で必要な流動性を保てる等級が、特三号です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、出題時点の法令では、軽油は第四類第二石油類に分類される。",
+      "say": "一番は、消防法で軽油を第四類の第二石油類とする説明です。燃えやすい液体を引火点などで分類した区分です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、圧縮着火方式では着火性と低温時の流動性が重要であり、ガソリンのような高揮発性を求めないです。",
+      "say": "三番は、ディーゼル燃料では低温でも流れることが重要という説明です。圧縮で熱くなった空気へ燃料を吹き込んで着火させる方式です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、フィルタが詰まる目詰まり点より、流動そのものを失う流動点の方が低い。",
+      "say": "四番は、軽油が流動性を失う流動点は、フィルタが詰まる温度より低いという説明です。油がまだ流れても、粒がフィルタをふさぐことがあります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーゼル燃料の軽油の記述で、誤りに当たるのは2番です。",
+      "say": "寒冷地の軽油は、油自体が流れるかに加えて、フィルタを通るかも確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,8 +187,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "低温特性の違いにより、JIS規格で特1号、1〜3号および特3号に分類され、低い温度への適用性は特1号が最も高い。",
-      "error_span": "低温特性の違いにより、JIS規格で特1号、1〜3号および特3号に分類され、低い温度への適用性は特1号が最も高い。",
+      "judgement_span": "特1号が最も高い",
+      "error_span": "特1号が最も高い",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "空気を高圧に圧縮し高温となった状態で燃料を高圧噴射して自己（自然）着火させるため、揮発性よりも低温流動性が重要となる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -219,6 +219,31 @@
       "literal": "〜",
       "meaning": "演算・範囲・行の区切り",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-12"
+      ],
+      "kind": "compare",
+      "title": "軽油の低温特性",
+      "rows": [
+        [
+          "寒さに強い区分",
+          "特3号"
+        ],
+        [
+          "目詰まり点",
+          "析出した粒でフィルタが詰まる"
+        ],
+        [
+          "流動点",
+          "さらに低温で流れを保てる限界"
+        ]
+      ],
+      "caption": "冷やしたときの変化"
     }
   ]
 }

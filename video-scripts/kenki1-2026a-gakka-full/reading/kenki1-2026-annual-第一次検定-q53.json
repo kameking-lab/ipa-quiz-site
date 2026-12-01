@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。労働者が業務上負傷し、療養のため休業する期間が経過したときは、その翌日に当該労働者を解雇することができる、という選択肢です。",
+      "say": "正解は四番。仕事で負ったけがや病気で療養休業した場合、休業中と終了後三十日間は原則として解雇できません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "出題時点の法令では、業務上傷病の療養休業中とその後30日間は原則解雇できないです。休業終了の翌日の解雇は認められないです。",
+      "say": "四番は、仕事でけがをして療養した人を、休業が終わった翌日に解雇できるという説明でした。労働基準法は、休業の間に加え、その後三十日間も原則として解雇を制限します。翌日はその期間に含まれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、出題時点の法令では、予告日数は平均賃金の支払日数だけ短縮できる。",
+      "say": "一番は、平均賃金を支払った日数だけ、解雇の予告期間を短くできるという説明です。原則の予告期間に足りない日数に対応します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、出題時点の法令では、試用開始後14日以内は解雇予告規定の適用除外に当たる。",
+      "say": "二番は、試用を始めて十四日以内なら、解雇の予告の規定に例外があるという説明です。予告の手続の話です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、出題時点の法令では、やむを得ず事業継続不能の場合、監督署長の認定で解雇予告の除外を受けられる。",
+      "say": "三番は、やむを得ず事業を続けられないとき、監督署長の認定で予告の例外となる説明です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "労働者の解雇の記述で、誤りに当たるのは4番です。",
+      "say": "解雇を制限する期間と、解雇できる場合に前もって知らせる手続は別々に確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "試みの使用期間中の労働者が使用から14日以内の場合には、予告又は予告に代わる賃金の支払いをすることなく解雇できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -198,16 +198,37 @@
       "verdict": "incorrect",
       "judgement_span": "天災事変その他やむを得ない事由のために事業の継続が不可能となった場合においては、労働基準監督署長の認定を受けることで予告又は予告に代わる賃金の支払いをすることなく労働者を解雇できる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "労働者が業務上負傷し、療養のため休業する期間が経過したときは、その翌日に当該労働者を解雇することができる。",
-      "error_span": "労働者が業務上負傷し、療養のため休業する期間が経過したときは、その翌日に当該労働者を解雇することができる。",
+      "judgement_span": "その翌日に当該労働者を解雇",
+      "error_span": "その翌日に当該労働者を解雇",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10"
+      ],
+      "kind": "timeline",
+      "title": "業務上の傷病と解雇の制限",
+      "rows": [
+        [
+          "療養休業中",
+          "原則として解雇を制限"
+        ],
+        [
+          "休業終了後30日間",
+          "原則として制限が続く"
+        ]
+      ],
+      "caption": "療養のため休業した場合"
     }
   ]
 }

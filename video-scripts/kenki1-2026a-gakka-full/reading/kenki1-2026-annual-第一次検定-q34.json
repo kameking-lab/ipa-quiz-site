@@ -146,7 +146,7 @@
       "id": "reveal-10",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。252立方メートル毎日です。",
+      "say": "正解は二番。クラムシェル一台の一日の掘削量は、二百五十二立方メートルです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "30秒で1サイクルなので、毎時120サイクルです。1回当たり0.6立方メートルに、毎時120回、土量換算係数1.0、作業効率0.5を掛けると、毎時36立方メートルです。1日の作業は7時間なので、252立方メートル毎日です。",
+      "say": "二番は二百五十二立方メートルです。一回三十秒で零点六立方メートル、土量換算係数一点零、効率零点五、一日七時間が条件です。一時間の三千六百秒を三十で割ると百二十回です。百二十回に零点六、一点零、零点五を掛けると、毎時三十六立方メートルです。七時間分を掛けると、二百五十二になります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、毎時36立方メートルだが、1日7時間なので日量は252立方メートルとなる。",
+      "say": "一番は三十六立方メートルです。これが一時間の量なので、一日の作業時間である七を掛けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -178,7 +178,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、サイクル数掘削量効率時間をすべて反映すると420立方メートル毎日にはならないです。",
+      "say": "三番は四百二十立方メートルです。与えられた一回の量、回数、効率、作業時間で計算すると二百五十二です。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -189,7 +189,7 @@
       "id": "reason-14",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、効率0.5を掛けるため、効率未考慮の504立方メートル毎日の半分になる。",
+      "say": "四番は五百四立方メートルです。効率を掛ける前の値なので、効率零点五で半分にします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -200,7 +200,7 @@
       "id": "summary-15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クラムシェルの掘削作業量の設問の答えは2番です。",
+      "say": "一日当たりに直すときは、一時間の作業量にその日の実作業時間を掛けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "36m³/日",
       "error_span": "36m³/日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "420m³/日",
       "error_span": "420m³/日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-13"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "504m³/日",
       "error_span": "504m³/日",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-14"
     }
   ],
@@ -266,6 +266,40 @@
       "literal": "=",
       "meaning": "演算・範囲・行の区切り",
       "reading": "イコール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-11",
+        "reason-12",
+        "reason-14"
+      ],
+      "kind": "calc",
+      "title": "クラムシェル1台の日量",
+      "rows": [
+        [
+          "回数",
+          "3,600 ÷ 30 = 120 回/h"
+        ],
+        [
+          "時間量",
+          "120 × 0.6 × 1.0 × 0.5 = 36 m³/h"
+        ],
+        [
+          "日量",
+          "36 × 7 = 252 m³/日"
+        ]
+      ],
+      "caption": "時間量を求めて日量に換算",
+      "pinned_numbers": [
+        "サイクル 30秒",
+        "1回 0.6 m³",
+        "土量換算係数 1.0",
+        "作業効率 0.5",
+        "作業時間 7時間/日"
+      ],
+      "progressive": true
     }
   ]
 }

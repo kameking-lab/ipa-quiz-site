@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。特定建設作業は、著しい騒音を発生する建設工事での作業であって、その日に終わる作業も含まれる、という選択肢です。",
+      "say": "正解は一番。作業を始めたその日に終えるものは、政令の特定建設作業から除かれます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出題時点の法令では、作業を開始した日に終了する作業は特定建設作業から除く。",
+      "say": "一番は、その日のうちに終わる作業も特定建設作業に含めるという説明です。特定建設作業は、大きな騒音を出す工事のうち政令で定める作業です。ただし、開始した日に終了する作業は、その定義から除かれます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、出題時点の法令では、生活環境の保全が必要な区域を指定して騒音を規制する。",
+      "say": "二番は、住民の生活環境を守るために指定地域で騒音を規制するという説明です。工場などの騒音と、特定建設作業の騒音が対象になります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、出題時点の法令では、時間帯や区域の区分に応じた騒音規制基準を定める。",
+      "say": "三番は、指定地域の騒音基準を時間帯や区域で分けるという説明です。どこでいつ出る騒音かで条件が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、出題時点の法令では、区域の指定等を広報に掲載して公示する。",
+      "say": "四番は、地域を指定、変更、廃止するときに広報で公示する説明です。規制を受ける地域を住民や事業者に知らせます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "特定建設作業の騒音規制の記述で、誤りに当たるのは1番です。",
+      "say": "特定建設作業の範囲を確認した上で、場所と作業時間に対応する規制基準を見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -178,8 +178,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "特定建設作業は、著しい騒音を発生する建設工事での作業であって、その日に終わる作業も含まれる。",
-      "error_span": "特定建設作業は、著しい騒音を発生する建設工事での作業であって、その日に終わる作業も含まれる。",
+      "judgement_span": "その日に終わる作業も含まれる",
+      "error_span": "その日に終わる作業も含まれる",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "指定地域は、住民の生活環境の保全のため、特定工場等での騒音および特定建設作業による騒音について規制する地域である。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -206,6 +206,27 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "騒音規制を確認する順序",
+      "rows": [
+        [
+          "作業の定義",
+          "開始日に終了するものを除く"
+        ],
+        [
+          "指定地域",
+          "区域や時間帯で基準を確認"
+        ]
+      ],
+      "caption": "作業と地域の条件"
     }
   ]
 }

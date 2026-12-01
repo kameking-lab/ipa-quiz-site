@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。スクリード装置は、混合物を平たんに敷きならす装置で、スクリードプレートの作業角、アタック角、を大きくすると、敷ならし厚さは薄くなる、という選択肢です。",
+      "say": "正解は二番。スクリードの作業角を大きくすると、一般に敷く層は厚くなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "アタック角を大きくすると、一般に敷ならし厚さは厚くなる。薄くなるという増減が逆です。",
+      "say": "二番は、混合物を平らにするスクリードの作業角を大きくすると、敷く厚さが薄くなるという説明です。角度を大きくすると先が上がり、混合物に乗る板が高い位置で釣り合うため、層は厚くなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、スロープセンサは横断勾配を検出し、片側高さを基準に他側を制御する。",
+      "say": "一番は、センサで道路を横切る方向の傾きを測り、片側を基準に反対側を制御する説明です。決めた横断勾配を作れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、左右別駆動のスクリュで、必要な側へ混合物を配分する。",
+      "say": "三番は、左右のスクリュを別々に回して混合物を配る説明です。必要な側へ材料を送れます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、ピボット高さを変えるとレベリングアームの姿勢とアタック角が変わる。",
+      "say": "四番は、連結部の高さを変えてアームの姿勢と作業角を調整する説明です。スクリードを引く位置が変わります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アスファルトフィニッシャの記述で、誤りに当たるのは2番です。",
+      "say": "混合物を平らに敷く板の角度は、仕上がる層の厚さに関わります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,8 +186,8 @@
     {
       "choice_label": "2",
       "verdict": "correct",
-      "judgement_span": "スクリード装置は、混合物を平たんに敷きならす装置で、スクリードプレートの作業角（アタック角）を大きくすると、敷ならし厚さは薄くなる。",
-      "error_span": "スクリード装置は、混合物を平たんに敷きならす装置で、スクリードプレートの作業角（アタック角）を大きくすると、敷ならし厚さは薄くなる。",
+      "judgement_span": "敷ならし厚さは薄くなる",
+      "error_span": "敷ならし厚さは薄くなる",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -206,6 +206,27 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-12"
+      ],
+      "kind": "steps",
+      "title": "敷ならし厚さの調整",
+      "rows": [
+        [
+          "連結部",
+          "アームを引く高さを変える"
+        ],
+        [
+          "作業角が大きい",
+          "敷ならす層が厚くなる"
+        ]
+      ],
+      "caption": "スクリードの作業角に注目"
     }
   ]
 }

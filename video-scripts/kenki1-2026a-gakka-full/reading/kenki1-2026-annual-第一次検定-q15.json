@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。工程管理に用いる工程図表には、工程能力図、工程管理曲線、座標式工程表等がある、という選択肢です。",
+      "say": "正解は四番。工程能力図は、品質のばらつきと規格の関係を見るために使います。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "工程能力図は主に品質のばらつきや規格との関係を扱う。工程日程の管理図表と取り違えている。",
+      "say": "四番は、工程能力図を工事日程の工程図表に含めていました。工程能力図は、例えば製品の長さがどれだけばらつき、規格の範囲に収まるかを見る図です。工期や進み具合を追うには、工程管理曲線や座標式工程表などを使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、工期品質経済性を同時に満たすため、管理可能な計画を作る。",
+      "say": "一番は、工期内に品質を満たし、費用を抑えられる計画を立てるという説明です。進み具合を管理できるよう作業を整理します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、進捗を共有し、計画より少し先行する余裕を持つと遅延への対応が容易になる。",
+      "say": "二番は、進み具合を作業員に知らせ、予定より少し余裕を持って進める話です。遅れの兆候を早く共有できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、遅延原因を把握し、回復策または実行可能な計画修正を行う。",
+      "say": "三番は、大きな遅れが出たら原因を調べ、計画に近づけるか見直すという説明です。原因に合わせて打つ手を選びます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "工程管理の記述で、誤りに当たるのは4番です。",
+      "say": "工程図表のうち、日程を扱うものと、できたものの品質を扱うものを区別します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "工程管理は、工程の進捗状況を全作業員に周知するとともに、実施工程が計画工程をやや上回る程度とすることが望ましい。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-11"
     },
     {
@@ -202,10 +202,28 @@
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "工程管理に用いる工程図表には、工程能力図、工程管理曲線、座標式工程表等がある。",
-      "error_span": "工程管理に用いる工程図表には、工程能力図、工程管理曲線、座標式工程表等がある。",
+      "judgement_span": "工程能力図",
+      "error_span": "工程能力図",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "工程という言葉の使い方",
+      "rows": [
+        [
+          "工程能力図",
+          "品質のばらつきと規格"
+        ],
+        [
+          "工程管理曲線",
+          "工事の予定と実績の進み具合"
+        ]
+      ],
+      "caption": "管理するものが違う"
     }
   ]
 }

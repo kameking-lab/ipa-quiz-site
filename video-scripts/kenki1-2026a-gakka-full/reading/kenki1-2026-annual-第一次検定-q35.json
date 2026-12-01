@@ -113,7 +113,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。前車軸揺動機構は、作業時のブレードに作用する横方向の力に対して直進性を保持するため、軸中央部のピンを中心に上下に揺動する、という選択肢です。",
+      "say": "正解は三番。前車軸が上下に動くのは、凹凸のある地面でも両側の車輪を接地させるためです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -124,7 +124,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "前車軸の揺動は路面凹凸に追従して接地を保つ機構です。横力への対抗は主にリーニングで行う。",
+      "say": "三番は、前車軸を中央のピンで上下に揺らす機構が、刃にかかる横の力に対抗するという説明でした。この動きは、一方の車輪が高い所に乗っても両輪を地面に付けるためです。刃からの横力には、車輪を傾けるリーニングなどで対抗します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、スカリファイヤを油圧で押し付け、硬い表層をかき起こす。",
+      "say": "一番は、油圧でスカリファイヤを押し付ける説明です。爪を硬い地表に食い込ませ、先にかき起こします。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -145,7 +145,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、サークルを回すとブレードの推進角が変化する。",
+      "say": "二番は、サークルと呼ぶ回転台を動かし、ブレードの向きの角度を変える説明です。土をどの方向へ送るかを調整できます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -156,7 +156,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、差動機能をロックすると片輪空転を抑え、悪路での牽引力と直進性を確保できる。",
+      "say": "四番は、差動をロックして片輪の空転を抑える説明です。駆動輪の回り方をそろえ、悪路でも力を伝えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -167,7 +167,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "モータグレーダの構造と機能の記述で、誤りに当たるのは3番です。",
+      "say": "前車軸の上下は路面への追従、車輪の傾きはブレードから受ける横の力への対策です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,8 +194,8 @@
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "前車軸揺動機構は、作業時のブレードに作用する横方向の力に対して直進性を保持するため、軸中央部のピンを中心に上下に揺動する。",
-      "error_span": "前車軸揺動機構は、作業時のブレードに作用する横方向の力に対して直進性を保持するため、軸中央部のピンを中心に上下に揺動する。",
+      "judgement_span": "ブレードに作用する横方向の力に対して直進性を保持",
+      "error_span": "ブレードに作用する横方向の力に対して直進性を保持",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -204,8 +204,26 @@
       "verdict": "incorrect",
       "judgement_span": "後輪に差動装置が備えられている場合は、軟弱地等での駆動力と直進性を保つため、その機能を解除できるようになっている。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-9",
+      "kind": "compare",
+      "title": "グレーダ前輪の動き",
+      "rows": [
+        [
+          "車軸の揺動",
+          "凹凸でも左右の車輪を接地"
+        ],
+        [
+          "リーニング",
+          "車輪を傾けて横力に対抗"
+        ]
+      ],
+      "caption": "路面と横力への対応"
     }
   ]
 }

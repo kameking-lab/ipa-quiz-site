@@ -115,7 +115,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。使用者は、前借金その他労働することを条件とする前貸の債権について、労働者の了解を得たうえで賃金と相殺することができる、という選択肢です。",
+      "say": "正解は一番。働くことを条件にした前借金を、賃金から差し引いて帳消しにすることはできません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -126,7 +126,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "出題時点の法令では、労働を条件とする前貸債権と賃金の相殺は禁止される。本人の了解でこの禁止を外せないです。",
+      "say": "一番は、労働者が了解していれば、働く条件で貸したお金を賃金と相殺できるという説明でした。相殺は、互いに払うお金を差し引いて精算することです。この前借金との相殺は、本人が了解しても労働基準法で禁じられています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -136,7 +136,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、出題時点の法令では、未成年者にも賃金を直接支払う必要がある。",
+      "say": "二番は、未成年の労働者にも賃金を本人へ直接払うという説明です。親などが代わりに受け取る扱いにはしません。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -147,7 +147,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、出題時点の法令では、毎週1日または4週4日以上の休日を確保する。",
+      "say": "三番は、休日を毎週一日以上か、四週間に四日以上にする説明です。労働基準法の休日の定めです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -158,7 +158,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、出題時点の法令では、年次有給休暇の請求権の消滅時効は2年です。",
+      "say": "四番は、年次有給休暇の請求権が時効で消えるまで二年という説明です。年休に関する期間を問うています。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -169,7 +169,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "賃金と休日の記述で、誤りに当たるのは1番です。",
+      "say": "賃金を本人に支払う原則と、休日や年次有給休暇の期間を区別して確認します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,8 +180,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "使用者は、前借金その他労働することを条件とする前貸の債権について、労働者の了解を得たうえで賃金と相殺することができる。",
-      "error_span": "使用者は、前借金その他労働することを条件とする前貸の債権について、労働者の了解を得たうえで賃金と相殺することができる。",
+      "judgement_span": "労働者の了解を得たうえで賃金と相殺",
+      "error_span": "労働者の了解を得たうえで賃金と相殺",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -208,6 +208,32 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-11",
+        "reason-12"
+      ],
+      "kind": "table",
+      "title": "賃金・休日の決まり",
+      "rows": [
+        [
+          "労働を条件にした前借金",
+          "賃金からの相殺禁止"
+        ],
+        [
+          "法定休日",
+          "毎週1日以上または4週4日以上"
+        ],
+        [
+          "年次有給休暇",
+          "請求権の時効は2年"
+        ]
+      ],
+      "caption": "設問の基準"
     }
   ]
 }

@@ -114,7 +114,7 @@
       "id": "reveal-8",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。燃焼室には、予燃焼室式、渦流室式および直接噴射式があり、始動性が良く低燃費である予燃焼室式が多く採用されている、という選択肢です。",
+      "say": "正解は一番。建設機械では、燃料を主燃焼室へ直接入れる直接噴射式が広く使われます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -125,7 +125,7 @@
       "id": "reason-9",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "建設機械用では、熱効率や燃費に優れる直接噴射式が多い。予燃焼室式が低燃費で主流という記述が誤り。",
+      "say": "一番は、低燃費の予燃焼室式が多く使われるという説明です。予燃焼室式は、小さい別室で燃焼を始めてから主燃焼室へ広げます。直接噴射式は燃料を主燃焼室に吹き込み、別室の壁などに熱が逃げにくいため、燃費に有利です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -135,7 +135,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、過給空気を冷却すると密度が上がり、充填空気量が増して出力燃費を改善できる。",
+      "say": "二番は、過給機で圧縮した空気をアフタクーラで冷やすという説明です。冷やすと同じ容積に多くの空気が入り、燃焼に使える酸素が増えます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -146,7 +146,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、寒冷時の着火を助けるため、燃焼室や吸入空気を予熱する。",
+      "say": "三番は、寒いときにグロープラグなどで予熱する説明です。圧縮した空気だけでは着火しにくいときに助けます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -157,7 +157,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、噴射時期や量を細かく制御し、燃焼効率と排出ガスを改善する。",
+      "say": "四番は、コモンレール式で噴射を細かく調整する説明です。燃料を入れる量や時期を制御し、燃費や排気を改善します。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -168,7 +168,7 @@
       "id": "summary-13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ディーゼルエンジンの構造と機能の記述で、誤りに当たるのは1番です。",
+      "say": "ディーゼルの燃焼は、燃料を入れる場所と時期、空気の温度や量に左右されます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,8 +179,8 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "燃焼室には、予燃焼室式、渦流室式および直接噴射式があり、始動性が良く低燃費である予燃焼室式が多く採用されている。",
-      "error_span": "燃焼室には、予燃焼室式、渦流室式および直接噴射式があり、始動性が良く低燃費である予燃焼室式が多く採用されている。",
+      "judgement_span": "低燃費である予燃焼室式が多く採用",
+      "error_span": "低燃費である予燃焼室式が多く採用",
       "reason_mode": "detailed",
       "covered_by": "reason-9"
     },
@@ -189,7 +189,7 @@
       "verdict": "incorrect",
       "judgement_span": "過給機（ターボチャージャ）付きエンジンに設置されているアフタクーラは、空気の密度を上げ、出力や燃料消費率を向上させる。",
       "error_span": null,
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "reason-10"
     },
     {
@@ -219,6 +219,32 @@
       "literal": "PM",
       "meaning": "英字の読み",
       "reading": "ピーエム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-9",
+        "reason-10",
+        "reason-11"
+      ],
+      "kind": "compare",
+      "title": "ディーゼルの燃焼を助ける仕組み",
+      "rows": [
+        [
+          "直接噴射",
+          "主燃焼室へ燃料を送る"
+        ],
+        [
+          "アフタクーラ",
+          "吸入する空気を冷やして密度を上げる"
+        ],
+        [
+          "予熱装置",
+          "寒いときの着火を助ける"
+        ]
+      ],
+      "caption": "燃料と空気を整える"
     }
   ]
 }
