@@ -1,0 +1,222 @@
+{
+  "question_id": "ahaki-hari-kyu-2026-annual-am-q84",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://ahaki.or.jp/wordpress/wp-content/uploads/mondai_34_harikyu_am.pdf",
+    "answer_url": "https://ahaki.or.jp/examination/data/seito_34_hk.html"
+  },
+  "original": {
+    "prompt": "次の症例について、問題83、84 の問いに答えよ。",
+    "conditions": [
+      " 「17 歳の女子バレーボール選手。スパイクの練習量が多くなり、左下腿中央部の痛\nみと腫脹を自覚。近医で、左脛骨中央に著明な圧痛とエックス線側面像で骨皮質の肥\n厚を認めた。体温は正常、安静時および夜間の痛みはない。」",
+      "最も適切な対応はどれか。"
+    ],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "抗菌薬の投与"
+      },
+      {
+        "label_official": "2",
+        "text": "骨腫瘍部の切除"
+      },
+      {
+        "label_official": "3",
+        "text": "下腿筋群のストレッチング"
+      },
+      {
+        "label_official": "4",
+        "text": "スパイク動作の中止"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "左下腿に痛みと腫脹があるこの選手への、最も適切な対応はどれか。一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "抗菌薬の投与",
+      "error_span": "抗菌薬の投与",
+      "reason_mode": "detailed",
+      "covered_by": "reason-1"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "骨腫瘍部の切除",
+      "error_span": "骨腫瘍部の切除",
+      "reason_mode": "detailed",
+      "covered_by": "reason-2"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "下腿筋群のストレッチング",
+      "error_span": "下腿筋群のストレッチング",
+      "reason_mode": "detailed",
+      "covered_by": "reason-3"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "スパイク動作の中止",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "reason"
+    }
+  ],
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問84。下腿痛への対応。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の症例について、問題83、84 の問いに答えよ。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-1",
+      "role": "condition",
+      "source_ref": "conditions[0]",
+      "say": "17歳の女子バレーボール選手です。スパイクの練習が増えた後に左下腿中央部が痛み、腫れています。左脛骨中央に著明な圧痛があり、エックス線側面像で骨皮質が肥厚しています。体温は正常で、安静時および夜間の痛みはありません。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "condition-2",
+      "role": "condition",
+      "source_ref": "conditions[1]",
+      "say": "最も適切な対応はどれか。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-1",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。抗菌薬の投与。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "choice-2",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。骨腫瘍部の切除。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "choice-3",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。下腿筋群のストレッチング。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "choice-4",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。スパイク動作の中止。",
+      "transform_codes": [
+        "label",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "左下腿に痛みと腫脹があるこの選手への、最も適切な対応はどれか。一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reveal",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。スパイク動作の中止です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": "prompt",
+      "say": "練習量が増えた後に脛骨中央の痛みと限局した圧痛が出ており、疲労骨折が考えられます。原因になった反復負荷を減らすため、まずスパイク動作を中止して骨を休めます。",
+      "transform_codes": [],
+      "choice_label": "4"
+    },
+    {
+      "id": "reason-1",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、誤りです。抗菌薬は細菌感染に対する治療です。この症例は体温が正常で、感染を示す条件はありません。",
+      "transform_codes": [],
+      "choice_label": "1"
+    },
+    {
+      "id": "reason-2",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、誤りです。骨腫瘍の切除は、骨腫瘍を想定した場合の対応です。この症例で最も考えられる疾患は疲労骨折で、切除は適応になりません。",
+      "transform_codes": [],
+      "choice_label": "2"
+    },
+    {
+      "id": "reason-3",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、誤りです。ストレッチングは骨への負荷を減らす対応にはならず、原因となる負荷の除去が優先されます。",
+      "transform_codes": [],
+      "choice_label": "3"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "疲労骨折が疑われる場合は、痛みを生じさせる反復動作を続けないことが重要です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ]
+}
