@@ -1,0 +1,278 @@
+{
+  "question_id": "kyoin-okinawa-2025-annual-pm-27",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/035/299/r7pm1.pdf",
+    "answer_url": "https://www.pref.okinawa.jp/_res/projects/default_project/_page_/001/035/299/r7seitouhaiten.pdf"
+  },
+  "original": {
+    "prompt": "『生徒指導提要』の空欄を補いなさい。\n医療機関との連携については、当該児童生徒の発達の遅れや偏りに対する（　）が挙げられます。その情報を関係する部会や委員会で共有し、生徒指導に生かすことが大切です。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "診断や診療"
+      },
+      {
+        "label_official": "2",
+        "text": "医療や診察"
+      },
+      {
+        "label_official": "3",
+        "text": "診断や医療"
+      },
+      {
+        "label_official": "4",
+        "text": "医療や福祉"
+      },
+      {
+        "label_official": "5",
+        "text": "診察や治療"
+      }
+    ],
+    "answer_official_label": "1"
+  },
+  "ask": {
+    "text": "生徒指導提要、の空欄を補いなさい。",
+    "direction": "other",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q27.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問27。生徒指導提要。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "生徒指導提要、の空欄を補いなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q27.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "医療機関との連携については、当該児童生徒の発達の遅れや偏りに対する空欄が挙げられます。その情報を関係する部会や委員会で共有し、生徒指導に生かすことが大切です。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。診断や診療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。医療や診察。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。診断や医療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。医療や福祉。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.08",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。診察や治療。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q27.09",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "生徒指導提要、の空欄を補いなさい。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q27.10",
+      "role": "reveal",
+      "source_ref": "choices[1]",
+      "say": "正解は1番。診断や診療。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、診断や診療です。生徒指導は、子どもが学校生活で自分で判断し行動する力を育てる取組です。医療機関による診断や診療について、関係する校務分掌上の部会、委員会で必要な情報を共有し、支援に生かす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q27.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、医療や診察です。診察は診療に関わる行為です。提要は、診断や診療、を連携事項として挙げる。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q27.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、診断や医療です。診断は合う。提要では医療機関との連携において、診断や診療、と表現する。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q27.14",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、医療や福祉です。医療機関と福祉機関が関わる場合もある。該当箇所で医療機関に関して挙げるのは、診断や診療、です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q27.15",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番の内容は、診察や治療です。いずれも診療に含まれ得るが、この空欄の文言は、診断や診療、です。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q27.16",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "医療機関による診断や診療について、関係する校務分掌上の部会、委員会で必要な情報を共有し、支援に生かす。",
+      "transform_codes": [
+        "oral_syntax",
+        "format"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "correct",
+      "judgement_span": "診断や診療",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "医療や診察",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "診断や医療",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "医療や福祉",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.14"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "診察や治療",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q27.15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q27.11",
+        "q27.16"
+      ],
+      "kind": "compare",
+      "title": "生徒指導提要",
+      "rows": [
+        [
+          "判断のポイント",
+          "医療機関による診断や診療について、関係する校務分掌上の部会・委員会で必要な情報を共有し、支援に生かす"
+        ],
+        [
+          "該当する選択肢",
+          "1番 診断や診療"
+        ]
+      ]
+    }
+  ]
+}
