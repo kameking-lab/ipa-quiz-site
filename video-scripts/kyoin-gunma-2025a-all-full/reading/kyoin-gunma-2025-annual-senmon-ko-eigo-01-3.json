@@ -1,0 +1,237 @@
+{
+  "question_id": "kyoin-gunma-2025-annual-senmon-ko-eigo-01-3",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://www.pref.gunma.jp/uploaded/attachment/683311.pdf",
+    "answer_url": "https://www.pref.gunma.jp/uploaded/attachment/683311.pdf#page=11"
+  },
+  "original": {
+    "prompt": "次の会話が成り立つように、（　）に当てはまる最も適当なものを、ア〜エから1つ選び、記号で答えなさい。\nA: The entrance key was unlocked.\nB: (　)? Oh, no! I thought I locked the door!",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "ア",
+        "text": "How can that be"
+      },
+      {
+        "label_official": "イ",
+        "text": "What’s the catch"
+      },
+      {
+        "label_official": "ウ",
+        "text": "When pigs fly"
+      },
+      {
+        "label_official": "エ",
+        "text": "Who can tell"
+      }
+    ],
+    "answer_official_label": "ア"
+  },
+  "ask": {
+    "text": "会話が成り立つよう、空欄に当てはまる最も適当なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "1",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問1の3。玄関の鍵についての会話。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の会話が成り立つように、空欄に当てはまる最も適当なものを、アからエから一つ選び、記号で答えなさい。 話者エー。The entrance key was unlocked. 話者ビー。、空欄、? Oh, no! I thought I locked the door!",
+      "transform_codes": [
+        "format",
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "3",
+      "role": "choice",
+      "source_ref": "choices[ア]",
+      "say": "ア。ハウ キャン ザット ビー。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "4",
+      "role": "choice",
+      "source_ref": "choices[イ]",
+      "say": "イ。ワッツ ザ キャッチ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "イ"
+    },
+    {
+      "id": "5",
+      "role": "choice",
+      "source_ref": "choices[ウ]",
+      "say": "ウ。ウェン ピッグズ フライ。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "ウ"
+    },
+    {
+      "id": "6",
+      "role": "choice",
+      "source_ref": "choices[エ]",
+      "say": "エ。フー キャン テル。",
+      "transform_codes": [
+        "label",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": "エ"
+    },
+    {
+      "id": "7",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "会話が成り立つよう、空欄に当てはまる最も適当なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "8",
+      "role": "reveal",
+      "source_ref": "choices[ア]",
+      "say": "正解はア。ハウ キャン ザット ビーです。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "9",
+      "role": "reason",
+      "source_ref": "choices[ア]",
+      "say": "どうしてそんなことがあり得るのかという驚きを表します。自分は施錠したと思い込んでいたという後続の発言に自然につながる。",
+      "transform_codes": [
+        "oral_syntax",
+        "number_unit"
+      ],
+      "choice_label": "ア"
+    },
+    {
+      "id": "10",
+      "role": "summary",
+      "source_ref": "choices[ア]",
+      "say": "自分の思い込みと違う事実を聞いたときの驚きを表します。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "ア",
+      "verdict": "correct",
+      "judgement_span": "How can that be",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "9"
+    },
+    {
+      "choice_label": "イ",
+      "verdict": "incorrect",
+      "judgement_span": "What’s the catch",
+      "error_span": "What’s the catch",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "9"
+    },
+    {
+      "choice_label": "ウ",
+      "verdict": "incorrect",
+      "judgement_span": "When pigs fly",
+      "error_span": "When pigs fly",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "9"
+    },
+    {
+      "choice_label": "エ",
+      "verdict": "incorrect",
+      "judgement_span": "Who can tell",
+      "error_span": "Who can tell",
+      "reason_mode": "omitted_trivial",
+      "covered_by": "9"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "（　）",
+      "meaning": "未記入の語句",
+      "reading": "空欄"
+    },
+    {
+      "literal": "(　)",
+      "meaning": "未記入の語句",
+      "reading": "空欄"
+    },
+    {
+      "literal": "A",
+      "meaning": "英字の記号または略号",
+      "reading": "エー"
+    },
+    {
+      "literal": "B",
+      "meaning": "英字の記号または略号",
+      "reading": "ビー"
+    },
+    {
+      "literal": "I",
+      "meaning": "英字の記号または略号",
+      "reading": "アイ"
+    },
+    {
+      "literal": "〜",
+      "meaning": "範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "How can that be",
+      "meaning": "英語の選択肢の発音",
+      "reading": "ハウ キャン ザット ビー"
+    },
+    {
+      "literal": "What’s the catch",
+      "meaning": "英語の選択肢の発音",
+      "reading": "ワッツ ザ キャッチ"
+    },
+    {
+      "literal": "When pigs fly",
+      "meaning": "英語の選択肢の発音",
+      "reading": "ウェン ピッグズ フライ"
+    },
+    {
+      "literal": "Who can tell",
+      "meaning": "英語の選択肢の発音",
+      "reading": "フー キャン テル"
+    }
+  ]
+}
