@@ -1,0 +1,275 @@
+{
+  "question_id": "kyoin-tokyo-2024-annual-senmon-09",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/pdf/exam/mondai01.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/pdf/exam/seito01.pdf"
+  },
+  "original": {
+    "prompt": "次の表は、Ａ～Ｅの５人のテストの点数を示したものである。５人の点数の値の中央値として適切なものは、下の１～４のうちのどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "46"
+      },
+      {
+        "label_official": "2",
+        "text": "51"
+      },
+      {
+        "label_official": "3",
+        "text": "52"
+      },
+      {
+        "label_official": "4",
+        "text": "58"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "5人のテストの点数の中央値を選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q9.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問9。テストの得点の中央値。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.02",
+      "role": "figure_notice",
+      "source_ref": "f1",
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.03",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の表は、エーからイーの5人のテストの点数を示したものである。5人の点数の値の中央値として適切なものは、下の1から4のうちのどれか。",
+      "transform_codes": [
+        "oral_reference",
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.04",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "表の点数を読みます。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.05",
+      "role": "figure_overview",
+      "source_ref": "f1",
+      "say": "エーさん55点、ビーさん51点、シーさん58点、ディーさん46点、イーさん50点です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.06",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。46。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.07",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。51。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.08",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。52。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.09",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。58。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q9.10",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "5人のテストの点数の中央値を選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q9.11",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番。51。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、51です。条件は5人の点数です。55、51、58、46、50点です。中央値は小さい順に並べたときの真ん中です。並べ替えると46、50、51、55、58です。5つの真ん中は3番目なので、答えは51点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q9.13",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "5つの真ん中は3番目なので、答えは51点です。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "46",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "51",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "52",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "58",
+      "error_span": null,
+      "reason_mode": "omitted_trivial",
+      "covered_by": "q9.12"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    },
+    {
+      "literal": "A",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "エー"
+    },
+    {
+      "literal": "E",
+      "meaning": "数式や図の変数・ラベル",
+      "reading": "イー"
+    }
+  ],
+  "figures": [
+    {
+      "id": "f1",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": "表の点数を読みます。エーさん55点、ビーさん51点、シーさん58点、ディーさん46点、イーさん50点です。",
+      "imageUrls": [
+        "https://www.kakomon-ai.jp/questions/kyoin-tokyo/2024/senmon-09.webp"
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/kyoin-tokyo/2024/senmon-09.webp"
+  ],
+  "visuals": [
+    {
+      "after_segment": "q9.12",
+      "kind": "calc",
+      "title": "テストの得点の中央値",
+      "rows": [
+        [
+          "小さい順",
+          "46、50、51、55、58"
+        ],
+        [
+          "真ん中",
+          "3番目"
+        ],
+        [
+          "中央値",
+          "51点"
+        ]
+      ],
+      "progressive": true,
+      "pinned_numbers": [
+        [
+          "人数",
+          "5人"
+        ],
+        [
+          "点数",
+          "55、51、58、46、50点"
+        ]
+      ]
+    }
+  ]
+}

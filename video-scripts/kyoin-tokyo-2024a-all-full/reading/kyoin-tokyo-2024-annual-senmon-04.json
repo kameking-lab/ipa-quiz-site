@@ -1,0 +1,245 @@
+{
+  "question_id": "kyoin-tokyo-2024-annual-senmon-04",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/pdf/exam/mondai01.pdf",
+    "answer_url": "https://www.kyoinsaiyopr.metro.tokyo.lg.jp/pdf/exam/seito01.pdf"
+  },
+  "original": {
+    "prompt": "次の記述は、ある都道府県の特徴に関するものである。この都道府県の名称として適切なものは、下の１～４のうちのどれか。\n冬の北西の季節風の影響で雪が多い。越後平野は日本有数の稲作地帯である。米を原料にした食品の製造が盛んである。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "高知県"
+      },
+      {
+        "label_official": "2",
+        "text": "富山県"
+      },
+      {
+        "label_official": "3",
+        "text": "沖縄県"
+      },
+      {
+        "label_official": "4",
+        "text": "新潟県"
+      }
+    ],
+    "answer_official_label": "4"
+  },
+  "ask": {
+    "text": "都道府県の特色について、適切なものを一つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q4.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問4。都道府県の特色。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "次の記述は、ある都道府県の特徴に関するものである。この都道府県の名称として適切なものは、下の1から4のうちのどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null,
+      "pause_after_sec": 0.6
+    },
+    {
+      "id": "q4.03",
+      "role": "condition",
+      "source_ref": "prompt",
+      "say": "冬の北西の季節風の影響で雪が多い。越後平野は日本有数の稲作地帯である。米を原料にした食品の製造が盛んである。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "q4.04",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。高知県。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.05",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。富山県。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.06",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。沖縄県。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.07",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。新潟県。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q4.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "都道府県の特色について、適切なものを一つ選んでください。",
+      "transform_codes": [
+        "oral_syntax",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q4.09",
+      "role": "reveal",
+      "source_ref": "choices[4]",
+      "say": "正解は4番。新潟県。",
+      "transform_codes": [
+        "label",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.10",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番の内容は、新潟県です。越後平野は新潟県にあり、日本有数の稲作地帯です。冬の降雪が多く、米菓や日本酒など米を使った食品産業も盛んです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q4.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番の内容は、高知県です。高知県は太平洋側にあり、越後平野が広がる県ではありません。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q4.12",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番の内容は、富山県です。富山県も日本海側にあり米作が行われるが、越後平野は新潟県にある。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q4.13",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番の内容は、沖縄県です。沖縄県は亜熱帯の気候で、冬の季節風による多雪や越後平野は当てはまらない。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q4.14",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "冬の降雪が多く、米菓や日本酒など米を使った食品産業も盛んです。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "高知県",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": "q4.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "incorrect",
+      "judgement_span": "富山県",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.12"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "沖縄県",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.13"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "correct",
+      "judgement_span": "新潟県",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q4.10"
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "~",
+      "meaning": "数値の範囲",
+      "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q4.10",
+        "q4.14"
+      ],
+      "kind": "compare",
+      "title": "都道府県の特色",
+      "rows": [
+        [
+          "判断のポイント",
+          "越後平野は新潟県にあり、日本有数の稲作地帯です。冬の降雪が多く、米菓や日本酒など米を使った食品産業も盛んです"
+        ],
+        [
+          "該当する選択肢",
+          "4番 新潟県"
+        ]
+      ]
+    }
+  ]
+}
