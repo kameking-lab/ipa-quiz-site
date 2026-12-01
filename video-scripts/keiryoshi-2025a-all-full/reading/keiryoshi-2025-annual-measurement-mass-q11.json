@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ピトー管。",
+      "say": "答えは4番。ピトー管は、主に流れる速さを測ります。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピトー管は動圧等から流速を測る器具であり、この密度・比重測定法の列挙には含まれない。",
+      "say": "4番のピトー管は、流れに向けた口と、横向きの口で圧力を比べます。流れが速いほど圧力差が大きくなるので、速さを求めます。この規格で挙げる密度や比重の測り方には含まれません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、浮ひょうは浮力を利用して密度・比重を測る。",
+      "say": "1番の浮ひょうは、液体に浮かせたときに沈む深さから、密度や比重を読みます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、比重瓶は既知体積の液体の質量から密度を求める。",
+      "say": "2番の比重瓶は、決まった体積の液体を入れて質量を量り、その体積で割って密度を出します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、振動式密度計は液体を含む振動系の周期等から密度を求める。",
+      "say": "3番の振動式密度計は、液体を入れた管の振動を使います。管に入った液体の質量で振動の周期が変わります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、液中での浮力による見掛けの質量変化から密度を求められる。",
+      "say": "5番の液中ひょう量法は、物を液体に沈めると浮力で軽く見えることを使い、液体の密度を求めます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ピトー管は動圧等から流速を測る器具であり、この密度・比重測定法の列挙には含まれない。",
+      "say": "浮き方、既知の体積、振動の変化、浮力などで密度を測れます。ピトー管は圧力差から流速を測ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,7 +184,7 @@
       "verdict": "incorrect",
       "judgement_span": "浮ひょう",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "比重瓶",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "振動式密度計",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "液中ひょう量法",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -230,6 +230,33 @@
       "literal": "Z",
       "meaning": "ラベルまたは略号",
       "reading": "ゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "密度計と流速計が利用する違い",
+      "rows": [
+        [
+          "浮ひょう",
+          "液体に浮く位置から密度を得る"
+        ],
+        [
+          "比重瓶",
+          "一定の体積の質量から密度を得る"
+        ],
+        [
+          "振動式密度計",
+          "振動周期の変化から密度を得る"
+        ],
+        [
+          "ピトー管",
+          "流れによる圧力差から流速を得る"
+        ]
+      ],
+      "progressive": true,
+      "caption": "測りたい量と、直接読み取る量を区別"
     }
   ]
 }

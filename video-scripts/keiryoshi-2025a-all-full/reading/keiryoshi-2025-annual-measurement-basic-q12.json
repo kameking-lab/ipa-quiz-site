@@ -127,7 +127,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。1。",
+      "say": "正解は2番。2枚の硬貨から出る表の枚数の期待値は、1枚です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "各硬貨の表枚数の期待値は2分の1。",
+      "say": "2番では、硬貨は2枚あり、どちらも表と裏の確率が同じです。期待値は、何度も試したときの平均です。1枚の結果を、表なら1枚、裏なら0枚と数えると、平均は2分の1枚です。2枚分の平均を足して1枚です。1番の4分の5と3番の4分の3は、2枚の平均の和と合いません。4番の2分の1は硬貨1枚の場合で、5番の4分の1も2枚分の平均の和とは違います。",
       "transform_codes": [
         "formula"
       ],
@@ -147,7 +147,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "2枚の合計は1である。",
+      "say": "硬貨1枚あたりの平均は2分の1枚で、2枚分を足すと期待値は1枚です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -158,7 +158,7 @@
       "verdict": "incorrect",
       "judgement_span": "5/4",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -166,7 +166,7 @@
       "verdict": "correct",
       "judgement_span": "1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "3/4",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/2",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/4",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -214,6 +214,35 @@
       "literal": "1/4",
       "meaning": "式または演算",
       "reading": "4分の1"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "表が出る枚数の期待値",
+      "rows": [
+        [
+          "硬貨1枚の期待値",
+          "1 × 1/2 + 0 × 1/2 = 1/2枚"
+        ],
+        [
+          "硬貨2枚の期待値",
+          "1/2 + 1/2 = 1枚"
+        ]
+      ],
+      "progressive": true,
+      "caption": "期待値は、試行を繰り返したときの平均",
+      "pinned_numbers": [
+        [
+          "硬貨",
+          "2枚"
+        ],
+        [
+          "各硬貨が表になる確率",
+          "1/2"
+        ]
+      ]
     }
   ]
 }

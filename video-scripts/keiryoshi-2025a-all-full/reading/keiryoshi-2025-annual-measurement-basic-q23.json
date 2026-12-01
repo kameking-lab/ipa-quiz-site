@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エルの2乗エムティーのマイナス2乗。",
+      "say": "正解は4番。エネルギーの次元は、長さの2乗、質量、時間のマイナス2乗の積です。",
       "transform_codes": [
         "formula",
         "label"
@@ -139,7 +139,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "仕事、イコール、力、掛ける、距離よりエルの2乗エムティーのマイナス2乗である。",
+      "say": "4番では、長さをエル、質量をエム、時間をティーで表します。次元は、メートルなどの単位の種類を基本的な量に分けたものです。加速度は、時間で速さが変わる割合なので、エルをティーの2乗で割ります。力は質量と加速度の積です。さらに力に移動した距離を掛けると仕事になり、エネルギーと同じ次元です。",
       "transform_codes": [
         "formula"
       ],
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、エルエムティーのマイナス1乗は運動量の次元である。",
+      "say": "1番は、長さと質量を掛け、時間で1回割っています。質量と速さの積なので、運動量です。",
       "transform_codes": [
         "formula",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エルエムティーのマイナス2乗は力の次元である。",
+      "say": "2番は、長さと質量を掛け、時間の2乗で割っています。これは力で、仕事にするにはさらに距離を掛けます。",
       "transform_codes": [
         "formula",
         "label"
@@ -171,7 +171,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、エルのマイナス1乗エムティーのマイナス2乗は圧力の次元である。",
+      "say": "3番は、長さの逆数を使っています。力を面積で割る圧力の次元です。",
       "transform_codes": [
         "formula",
         "label"
@@ -182,7 +182,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エルの2乗エムティーのマイナス3乗は仕事率の次元である。",
+      "say": "5番は、時間で3回割っています。仕事を時間で割った仕事率の次元です。",
       "transform_codes": [
         "formula",
         "label"
@@ -193,7 +193,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "仕事、イコール、力、掛ける、距離よりエルの2乗エムティーのマイナス2乗である。",
+      "say": "エネルギーと同じ次元の仕事は力と距離の積なので、力に長さをもう1つ掛けます。",
       "transform_codes": [
         "formula"
       ],
@@ -205,24 +205,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "LMT⁻¹",
-      "error_span": "LMT⁻¹",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "LMT⁻²",
-      "error_span": "LMT⁻²",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "L⁻¹MT⁻²",
-      "error_span": "L⁻¹MT⁻²",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -230,15 +230,15 @@
       "verdict": "correct",
       "judgement_span": "L²MT⁻²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "L²MT⁻³",
-      "error_span": "L²MT⁻³",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -297,6 +297,35 @@
       "literal": "×",
       "meaning": "式または演算",
       "reading": "、掛ける、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "エネルギーの次元を組み立てる",
+      "rows": [
+        [
+          "加速度",
+          "L/T²"
+        ],
+        [
+          "力",
+          "M × L/T²"
+        ],
+        [
+          "仕事",
+          "力 × 距離 = L²MT⁻²"
+        ]
+      ],
+      "progressive": true,
+      "caption": "仕事とエネルギーの次元は同じ",
+      "pinned_numbers": [
+        [
+          "基本量の次元",
+          "長さL、質量M、時間T"
+        ]
+      ]
     }
   ]
 }

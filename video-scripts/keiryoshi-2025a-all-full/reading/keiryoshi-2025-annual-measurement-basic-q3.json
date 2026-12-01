@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。1。",
+      "say": "正解は1番。6で割った余りは1です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エーの3乗、プラス、ビーの3乗、恒等的に等しい、4の3乗、プラス、3の3乗、イコール、91、恒等的に等しい、1括弧mod 6括弧閉じである。",
+      "say": "1番では、エーを6で割ると4余り、ビーを6で割ると3余ります。元の数を余りに置き換えても、掛け算や足し算の結果は6の倍数だけ違います。そこで4を3乗して64、3を3乗して27を得ます。足すと91です。6掛ける15が90なので、残りは1です。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、91を6で割った余りは2ではない。",
+      "say": "2番の余り2は、90に2を足した92なら当てはまります。今回は和が91です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、bの3乗だけでなくaの3乗も加える。",
+      "say": "3番の余り3は、ビーを6で割った余りです。エーとビーをそれぞれ3乗してから足します。",
       "transform_codes": [
         "formula"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、aの余り4をそのまま答えにはできない。",
+      "say": "4番の余り4は、エーを6で割った場合です。今回はエーそのものの余りを答える問題ではありません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、91、イコール、6、掛ける、15、プラス、1なので5ではない。",
+      "say": "5番の余り5は、6の倍数のすぐ手前に出ます。91は6の倍数の90のすぐあとです。",
       "transform_codes": [
         "formula"
       ],
@@ -179,7 +179,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エーの3乗、プラス、ビーの3乗、恒等的に等しい、4の3乗、プラス、3の3乗、イコール、91、恒等的に等しい、1括弧mod 6括弧閉じである。",
+      "say": "6で割った余りに置き換えてから計算し、最後の結果をもう一度6で割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -192,7 +192,7 @@
       "verdict": "correct",
       "judgement_span": "1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "3",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "5",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -263,6 +263,47 @@
       "literal": "×",
       "meaning": "式または演算",
       "reading": "、掛ける、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "3乗の和を6で割った余り",
+      "rows": [
+        [
+          "aの余りを3乗",
+          "4³ = 64"
+        ],
+        [
+          "bの余りを3乗",
+          "3³ = 27"
+        ],
+        [
+          "足す",
+          "64 + 27 = 91"
+        ],
+        [
+          "6で割る",
+          "91 = 6 × 15 + 1"
+        ]
+      ],
+      "progressive": true,
+      "caption": "元の数の代わりに、6で割った余りを使える",
+      "pinned_numbers": [
+        [
+          "割る数",
+          "6"
+        ],
+        [
+          "aとbの余り",
+          "4、3"
+        ],
+        [
+          "求める式",
+          "a³ + b³"
+        ]
+      ]
     }
   ]
 }

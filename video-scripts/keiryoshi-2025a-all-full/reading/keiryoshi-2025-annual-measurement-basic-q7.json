@@ -131,7 +131,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。2エックス引く5の平方根を分母にした、分子1の分数。",
+      "say": "正解は1番。分子が1で、分母は2エックス引く5の平方根です。",
       "transform_codes": [
         "formula",
         "label"
@@ -142,7 +142,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "合成関数の微分から括弧2分の1括弧閉じ括弧2エックス引く5括弧閉じのマイナス2分の1乗、掛ける、2、イコール、2エックス引く5の平方根を分母にした、分子1の分数となる。",
+      "say": "1番は、平方根の中身が2エックス引く5の式を微分します。微分は式の値が変わる速さを求める方法です。平方根だけを微分すると、分子が1、分母が平方根の2倍です。さらに中身が変わる速さは2なので、この式に2を掛けます。上下の2が消えて、分子が1になります。",
       "transform_codes": [
         "formula"
       ],
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、符号と指数の両方が微分結果と異なる。",
+      "say": "2番は、平方根にマイナスの符号を付けています。ここでは中身が増えると平方根も増え、微分は分数の形です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、根号内と係数が合わない。",
+      "say": "3番は、根の中身がエックス引く5です。元の2エックス引く5をそのまま使い、中身の微分で2を掛けます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、根号内はエックス、マイナス、5ではなく2エックス、マイナス、5である。",
+      "say": "4番は、分子の1は合いますが、分母の中身から2が消えています。根号の中に2エックス引く5を残します。",
       "transform_codes": [
         "formula"
       ],
@@ -178,7 +178,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、内側の微分の2は外側の2分の1と相殺する。",
+      "say": "5番は、分子が2です。内側を微分して出る2と、外側の式の分母にある2を約分します。",
       "transform_codes": [
         "formula"
       ],
@@ -188,7 +188,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "合成関数の微分から括弧2分の1括弧閉じ括弧2エックス引く5括弧閉じのマイナス2分の1乗、掛ける、2、イコール、2エックス引く5の平方根を分母にした、分子1の分数となる。",
+      "say": "平方根の微分に、中身の微分を掛けます。最後に約分すると、分子が1になります。",
       "transform_codes": [
         "formula"
       ],
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "−√(2x−5)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/(2√(x−5))",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "1/√(x−5)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "2/√(2x−5)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -287,6 +287,39 @@
       "literal": "×",
       "meaning": "式または演算",
       "reading": "、掛ける、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "平方根の中に式があるときの微分",
+      "rows": [
+        [
+          "平方根をuで微分",
+          "1/(2√u)"
+        ],
+        [
+          "中身をxで微分",
+          "2"
+        ],
+        [
+          "掛けて約分",
+          "2/(2√u) = 1/√(2x−5)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "外側の微分に、中身の変化率を掛ける",
+      "pinned_numbers": [
+        [
+          "中身",
+          "u = 2x − 5"
+        ],
+        [
+          "元の関数",
+          "y = √u"
+        ]
+      ]
     }
   ]
 }

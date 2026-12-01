@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。エスアイ基本単位の定義に用いる定義定数に不確かさはない。",
+      "say": "正解は3番。エスアイ基本単位を定義する定数の値に、不確かさはありません。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "定義定数の値は定義によって厳密に固定されており、不確かさを持たない。",
+      "say": "3番の定義定数は、単位の大きさを決めるために使う一定の値です。測って推定する値とは違い、数値をきっちり固定して単位を定めるので、定義定数そのものに不確かさはありません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -142,7 +142,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、メートルの定義は空気中ではなく真空中の光の速さを用いる。",
+      "say": "1番は、メートルの基準を空気の中の光の速さとしています。基準にするのは真空中の光の速さです。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、キログラムの定義にはプランク定数を用いる。ボルツマン定数はケルビンに関係する。",
+      "say": "2番は、キログラムにボルツマン定数を使うとしています。質量にはプランク定数を使い、ボルツマン定数は温度のケルビンに関わります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、改定後の国際キログラム原器の質量は測定対象となり、厳密に1キログラムとは定義されない。",
+      "say": "4番は、2019年の改定後も国際キログラム原器が正確に1キログラムだとしています。改定後の原器の質量は、現在の定義を使って測る対象です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、基本単位の定義は相互に関係し、他の基本単位への依存がある。",
+      "say": "5番は、単位がすべて独立だとしています。たとえばメートルを定めるとき、真空中の光の速さと秒の定義を使います。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "定義定数の値は定義によって厳密に固定されており、不確かさを持たない。",
+      "say": "単位を定義するために固定した値と、測定して得られる不確かさのある値を区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -185,41 +185,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "長さの SI 基本単位であるメートルは、空気中の光の速度を基に定義されている。",
-      "error_span": "長さの SI 基本単位であるメートルは、空気中の光の速度を基に定義されている",
-      "reason_mode": "brief",
+      "judgement_span": "空気中の光の速度",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "質量の SI 基本単位であるキログラムは、ボルツマン定数を基に定義されている。",
-      "error_span": "質量の SI 基本単位であるキログラムは、ボルツマン定数を基に定義されている",
+      "judgement_span": "ボルツマン定数を基に",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "correct",
-      "judgement_span": "SI 基本単位の定義に用いる定義定数に不確かさはない。",
+      "judgement_span": "定義定数に不確かさはない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "2019年の SI 基本単位の定義改定後も国際キログラム原器の質量は正確に 1 kg である。",
-      "error_span": "2019年の SI 基本単位の定義改定後も国際キログラム原器の質量は正確に 1 kg である",
-      "reason_mode": "brief",
+      "judgement_span": "正確に 1 kg",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "全ての SI 基本単位は、それぞれ独立に定義されており、その定義において他の基本単位の定義を必要としない。",
-      "error_span": "全ての SI 基本単位は、それぞれ独立に定義されており、その定義において他の基本単位の定義を必要としない",
-      "reason_mode": "brief",
+      "judgement_span": "それぞれ独立に定義",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -233,6 +233,29 @@
       "literal": "1 kg",
       "meaning": "数値・単位",
       "reading": "1キログラム"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "SI単位に使う定義定数",
+      "rows": [
+        [
+          "長さ・メートル",
+          "真空中の光の速さ"
+        ],
+        [
+          "質量・キログラム",
+          "プランク定数"
+        ],
+        [
+          "温度・ケルビン",
+          "ボルツマン定数"
+        ]
+      ],
+      "progressive": true,
+      "caption": "値を厳密に固定して単位を決める"
     }
   ]
 }

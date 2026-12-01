@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エーはエム掛けるパイ。ビーはエヌ掛けるパイに2分のパイを足した値。",
+      "say": "正解は4番。線対称の軸はエム・パイ、点対称の中心はエヌ・パイにパイの半分を足した位置です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "cosは極値エムパイの周りで線対称、零点エヌパイ、プラス、パイ割る2の周りで点対称となる。",
+      "say": "4番のコサインの波は、エックスが0の山で左右を折り返すと重なります。山や谷の位置は、整数エムにパイを掛けた位置です。波が横軸を横切る位置で半回転すると、プラス側とマイナス側が重なります。その位置は、整数エヌにパイを掛け、パイの半分を足したところです。",
       "transform_codes": [
         "format",
         "formula"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、aとbの対称性の対応が逆である。",
+      "say": "1番は、横軸と交わる位置を対称の軸、山や谷を点対称の中心にしています。波は逆の対応です。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、aは零点でなく極値の位置mパイとなる。",
+      "say": "2番は、点対称の中心が合います。線対称の軸は横軸を横切る位置でなく、山や谷を通ります。",
       "transform_codes": [
         "formula"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、点対称の中心は零点なのでビー、イコール、エヌパイ、プラス、パイ割る2である。",
+      "say": "3番の線対称の軸は合います。点対称の中心は、山や谷からパイの半分ずれた横軸上です。",
       "transform_codes": [
         "format",
         "formula"
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、パイ割る4ずらした点は極値・零点のいずれでもない。",
+      "say": "5番は、両方をパイの4分の1だけずらしています。そこは山や谷でも、横軸を横切る位置でもありません。",
       "transform_codes": [
         "format",
         "formula"
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "cosは極値エムパイの周りで線対称、零点エヌパイ、プラス、パイ割る2の周りで点対称となる。",
+      "say": "コサインの波は山や谷で折り返せ、横軸との交点を中心に半回転できます。",
       "transform_codes": [
         "format",
         "formula"
@@ -197,24 +197,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "mπ＋π/2／nπ",
-      "error_span": "mπ＋π/2／nπ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "mπ＋π/2／nπ＋π/2",
-      "error_span": "mπ＋π/2／nπ＋π/2",
-      "reason_mode": "brief",
+      "judgement_span": "mπ＋π/2／",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "mπ／nπ",
-      "error_span": "mπ／nπ",
-      "reason_mode": "brief",
+      "judgement_span": "／nπ",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -222,15 +222,15 @@
       "verdict": "correct",
       "judgement_span": "mπ／nπ＋π/2",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "mπ＋π/4／nπ＋π/4",
-      "error_span": "mπ＋π/4／nπ＋π/4",
-      "reason_mode": "brief",
+      "judgement_span": "π/4",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -282,6 +282,25 @@
         "choices[4]",
         "choices[5]"
       ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "コサインの波の2つの対称性",
+      "rows": [
+        [
+          "線対称の軸",
+          "x = mπ、山または谷を通る縦線"
+        ],
+        [
+          "点対称の中心",
+          "(nπ + π/2, 0)、横軸の交点"
+        ]
+      ],
+      "progressive": true,
+      "caption": "折り返しと半回転で重なる場所を比べる"
     }
   ]
 }

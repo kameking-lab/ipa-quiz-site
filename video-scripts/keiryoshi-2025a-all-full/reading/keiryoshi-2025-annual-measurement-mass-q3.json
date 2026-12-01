@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。振動数と周期。",
+      "say": "答えは2番。振動数と周期は、一方がもう一方の逆数です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "振動数と周期はエフ、イコール、1割るティーという逆数の関係であり、微分・積分の関係ではない。",
+      "say": "2番の振動数は1秒に何回振動するか、周期は1回に何秒かかるかです。たとえば1回が2秒なら、1秒に半回です。振動数と周期は、時間に沿った変化を求める微分や、その変化を積み上げる積分の関係とは異なります。",
       "transform_codes": [
         "format",
         "formula"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、加速度は速度の時間微分であり、速度変化は加速度の積分で求められる。",
+      "say": "1番の加速度は、速度が時間あたりにどれだけ変わるかです。加速度を時間に沿って積み上げると、速度の変化が求まります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、熱流束を面積と時間について積分すると移動した熱量に対応する。",
+      "say": "3番の熱流束は、単位面積を単位時間に通る熱の量です。面積全体と時間にわたって積み上げると、熱量になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、誘導起電力は磁束の時間変化率に比例し、ファラデーの法則で結ばれる。",
+      "say": "4番の誘導起電力は、磁束が時間とともに変わることで生まれる電圧です。磁束の時間変化率で決まります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、電流は電荷の時間微分であり、電流の時間積分は電荷となる。",
+      "say": "5番の電流は、単位時間あたりに通る電荷です。電流を時間にわたって積み上げると、通った電荷の量が求まります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "振動数と周期はエフ、イコール、1割るティーという逆数の関係であり、微分・積分の関係ではない。",
+      "say": "振動数と周期は、同じ振動を1秒あたりと1回あたりで見た量で、互いに逆数です。",
       "transform_codes": [
         "format",
         "formula"
@@ -190,7 +190,7 @@
       "verdict": "incorrect",
       "judgement_span": "加速度と速度",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "振動数と周期",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "熱流束と熱量",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "誘導起電力と磁束",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "電流と電荷",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -236,6 +236,29 @@
       "literal": "=",
       "meaning": "式または演算",
       "reading": "、イコール、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "逆数の関係と変化率の関係",
+      "rows": [
+        [
+          "振動数と周期",
+          "振動数 = 1 ÷ 周期"
+        ],
+        [
+          "加速度と速度",
+          "加速度を時間で積分すると速度の変化"
+        ],
+        [
+          "電流と電荷",
+          "電流を時間で積分すると通った電荷"
+        ]
+      ],
+      "progressive": true,
+      "caption": "1を割って求めるか、変化を時間に沿って積み上げるか"
     }
   ]
 }

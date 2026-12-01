@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。試験事業所内で使用される測定装置および試験設備を、ジェイシーエスエス登録事業者等で校正された参照標準を用いて試験事業者自らが校正することにより、トレーサビリティを確保することが可能である。",
+      "say": "正解は5番。校正済みの基準を使って、事業所内で装置を校正できます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "校正済みの参照標準による所内校正を、文書化し不確かさを評価して連鎖させることで確保できる。",
+      "say": "5番のトレーサビリティは、測定結果を、校正の記録を通して参照基準までたどれることです。外部で校正した基準を事業所で使い、装置を校正して記録を残します。各段階の不確かさも評価すれば、結果を参照基準につなげられます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -141,7 +141,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、不確かさの桁数は意味のある精度に合わせる。多ければよいわけではない。",
+      "say": "1番は、不確かさをできるだけ多くの桁で書く考えです。意味のある桁に丸めて、必要な精度で示します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -149,7 +149,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、目的量に対する影響が無視できる成分まで、一律に同じ対応を求めるわけではない。",
+      "say": "2番は、影響がどれほど小さくても全部の量を基準につなぐとしています。結果に与える影響を評価し、無視できる成分まで同じ扱いにする必要はありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -157,7 +157,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、不確かさの大きさと、参照基準への連鎖が確立されているかは別の性質である。",
+      "say": "3番は、不確かさが大きいと基準につなげられないとしています。精度の大小と、基準までの記録をたどれるかは別の性質です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -165,7 +165,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、適切なジェイシーエスエス校正証明書がある場合、体系図が必ず必要という記述は誤り。",
+      "say": "4番は、ジェイシーエスエスの証明書があっても体系図が必須だとしています。適切な校正証明書があれば、別に体系図が必須とは限りません。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "校正済みの参照標準による所内校正を、文書化し不確かさを評価して連鎖させることで確保できる。",
+      "say": "外部で校正した参照標準で所内の装置を校正し、記録と不確かさを残すと、基準までたどれます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,39 +184,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "測定値に付随する不確かさは、可能な限り多くの桁数で表記すべきである。",
-      "error_span": "測定値に付随する不確かさは、可能な限り多くの桁数で表記すべきである",
+      "judgement_span": "可能な限り多くの桁数で表記",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "目的量に対するトレーサビリティを確立するためには、目的量に対する影響がどんなに小さくとも、関連する全ての量についてトレーサビリティを確立しなければならない。",
-      "error_span": "目的量に対するトレーサビリティを確立するためには、目的量に対する影響がどんなに小さくとも、関連する全ての量についてトレーサビリティを確立しなければならない",
-      "reason_mode": "brief",
+      "judgement_span": "関連する全ての量について",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "測定の不確かさが大きい場合、その測定のトレーサビリティを確立できない。",
-      "error_span": "測定の不確かさが大きい場合、その測定のトレーサビリティを確立できない",
-      "reason_mode": "brief",
+      "judgement_span": "その測定のトレーサビリティを確立できない",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "JCSS のロゴ付きの校正証明書があっても、トレーサビリティ体系図がなければトレーサビリティが確立されたとみなすことはできない。",
-      "error_span": "JCSS のロゴ付きの校正証明書があっても、トレーサビリティ体系図がなければトレーサビリティが確立されたとみなすことはできない",
-      "reason_mode": "brief",
+      "judgement_span": "トレーサビリティ体系図がなければ",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "試験事業所内で使用される測定装置および試験設備を、JCSS 登録事業者等で校正された参照標準を用いて試験事業者自らが校正することにより、トレーサビリティを確保することが可能である。",
+      "judgement_span": "試験事業者自らが校正する",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-main"
@@ -227,6 +227,29 @@
       "literal": "JCSS",
       "meaning": "ラベルまたは略号",
       "reading": "ジェイシーエスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "測定結果を参照基準につなぐ",
+      "rows": [
+        [
+          "外部の校正",
+          "参照標準を登録事業者などで校正"
+        ],
+        [
+          "事業所内の校正",
+          "参照標準を使って測定装置や設備を校正"
+        ],
+        [
+          "測定結果",
+          "記録を追って参照基準までたどれる"
+        ]
+      ],
+      "progressive": true,
+      "caption": "それぞれの段階で校正を記録し、不確かさを評価"
     }
   ]
 }

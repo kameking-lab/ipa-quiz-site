@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ダイヤルゲージ。",
+      "say": "答えは1番。ダイヤルゲージは、決まった量を再現する実量器には使いません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "ダイヤルゲージは変位を検出して指示する測定器であり、所定の量を再現・供給する実量器ではない。",
+      "say": "1番のダイヤルゲージは、先端が動いた距離を針の目盛りに示す道具です。実量器は決まった長さなどを繰り返し作り出す道具です。ダイヤルゲージは動いた長さを読み取るために使います。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ブロックゲージは所定の長さを現示する実量器である。",
+      "say": "2番のブロックゲージは、両端の面の間に、決められた長さを再現します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -149,7 +149,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、角度ゲージは所定の角度を現示する実量器である。",
+      "say": "3番の角度ゲージは、面と面の間に決まった角度を作り、角度を比べる基準になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -157,7 +157,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、体積用ますは所定の体積を供給・再現する実量器である。",
+      "say": "4番の体積用ますは、決まった位置まで液体などを入れると、所定の体積を取り分けられます。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -165,7 +165,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、重錘とピストンの面積等によって圧力を現示する実量器として用いられる。",
+      "say": "5番の重錘形圧力天びんは、おもりの力を決まった広さのピストンに加え、基準になる圧力を作ります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -173,7 +173,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ダイヤルゲージは変位を検出して指示する測定器であり、所定の量を再現・供給する実量器ではない。",
+      "say": "実量器かどうかは、決まった量を作り出す道具か、変化を読み取る測定器かで判断します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,7 +192,7 @@
       "verdict": "incorrect",
       "judgement_span": "ブロックゲージ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -200,7 +200,7 @@
       "verdict": "incorrect",
       "judgement_span": "角度ゲージ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "体積用ます",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "重錘形圧力天びん",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -230,6 +230,29 @@
       "literal": "Z",
       "meaning": "ラベルまたは略号",
       "reading": "ゼット"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "compare",
+      "title": "決まった量を再現する道具",
+      "rows": [
+        [
+          "長さや角度",
+          "ブロックゲージ、角度ゲージで再現"
+        ],
+        [
+          "体積",
+          "体積用ますで再現"
+        ],
+        [
+          "圧力",
+          "重錘形圧力天びんで再現"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ダイヤルゲージは、測定対象がどれだけ動いたかを表示"
     }
   ]
 }

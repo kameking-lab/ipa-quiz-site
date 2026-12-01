@@ -158,7 +158,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。ピー、から、次に、キューの向き、ビー、イコール、エムジー割る括弧、平方根、3エルアイ括弧閉じ。",
+      "say": "正解は1番。電流はピーからキューで、磁束密度はエムジーを、3の平方根とエルとアイの積で割った値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -170,7 +170,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "図の偏位方向から電流はピー、から、次に、キュー。",
+      "say": "1番では、質量エム、長さエルの棒に電流アイを流すと、鉛直から30度傾きます。水平には、棒を支えから離す向きに磁場の力が働きます。左手の人差し指を上向きの磁場に、親指をその力の向きにすると、中指の電流はピーからキューです。磁場の力はビーとアイとエルの積です。縦の重さに、30度の横と縦の比を掛けると横の力です。この比は3の平方根の逆数です。",
       "transform_codes": [
         "formula",
         "label"
@@ -181,7 +181,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、大きさは合うが電流の向きが逆である。",
+      "say": "2番は、磁束密度の大きさは合っていますが、電流の向きが反対です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -189,7 +189,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、tan30度は、平方根、3ではなく1割る、平方根、3である。",
+      "say": "3番は、ピーからキューの向きは合っています。30度の比が3の平方根の逆数なので、磁束密度の分子に3の平方根は付きません。",
       "transform_codes": [
         "format",
         "formula",
@@ -201,7 +201,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、電流方向と磁束密度の大きさの両方が合わない。",
+      "say": "4番は、キューからピーとしており向きが逆です。大きさも30度の比を逆に用いています。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -209,7 +209,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、水平方向の力は2ミリグラムではなくエムジー割る、平方根、3である。",
+      "say": "5番は、向きが合っています。水平方向の力は重さの2倍でなく、重さを3の平方根で割った値です。",
       "transform_codes": [
         "format",
         "formula",
@@ -221,7 +221,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ビーアイエル、イコール、エムジー tan30度、イコール、エムジー割る、平方根、3なのでビー、イコール、エムジー割る括弧、平方根、3エルアイ括弧閉じ。",
+      "say": "電流の向きは左手の法則で決め、大きさはつり合う力を縦と横に分けて求めます。",
       "transform_codes": [
         "format",
         "formula",
@@ -236,39 +236,39 @@
       "verdict": "correct",
       "judgement_span": "P→Qの向き、B＝mg/(√3LI)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "Q→Pの向き、B＝mg/(√3LI)",
-      "error_span": "Q→Pの向き、B＝mg/(√3LI)",
-      "reason_mode": "brief",
+      "judgement_span": "Q→Pの向き",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "P→Qの向き、B＝√3mg/(LI)",
-      "error_span": "P→Qの向き、B＝√3mg/(LI)",
-      "reason_mode": "brief",
+      "judgement_span": "B＝√3mg/(LI)",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "Q→Pの向き、B＝√3mg/(LI)",
-      "error_span": "Q→Pの向き、B＝√3mg/(LI)",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "P→Qの向き、B＝2mg/(LI)",
-      "error_span": "P→Qの向き、B＝2mg/(LI)",
-      "reason_mode": "brief",
+      "judgement_span": "B＝2mg/(LI)",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -357,6 +357,43 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/ichiki-q15.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "30度傾いた導体棒に働く力",
+      "rows": [
+        [
+          "横の力を求める",
+          "mg × tan 30° = mg/√3"
+        ],
+        [
+          "磁場の力と等しくする",
+          "BIL = mg/√3"
+        ],
+        [
+          "磁束密度",
+          "B = mg/(√3LI)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "縦の重さに対する横の力の比を使う",
+      "pinned_numbers": [
+        [
+          "棒の重さ",
+          "mg（力）"
+        ],
+        [
+          "棒の長さと電流",
+          "L、I"
+        ],
+        [
+          "鉛直からの傾き",
+          "30°"
+        ]
       ]
     }
   ]

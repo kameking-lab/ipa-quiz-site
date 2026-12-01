@@ -134,7 +134,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。エムの添字エス、イコール、エムᵣ括弧1、マイナス、ローₐ括弧1割るローᵣ、マイナス、1割るローₛ括弧閉じ括弧閉じ。",
+      "say": "答えは1番。分銅と試料の体積が違うため、空気の浮力の差を補正します。",
       "transform_codes": [
         "format",
         "formula",
@@ -146,7 +146,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "エムの添字エス括弧1、マイナス、ローₐ割るローₛ括弧閉じ、イコール、エムᵣ括弧1、マイナス、ローₐ割るローᵣ括弧閉じ。",
+      "say": "1番では、空気中で試料を載せたときと分銅を載せたときの表示が同じです。天びんが受ける下向きの力は、重さから空気に押し上げられる力を引いた値です。体積は質量を密度で割って求め、押し上げる分を引きます。両者の見かけの重さが等しい式から試料の質量を求め、空気の密度が小さいので補正の小さい項をまとめると、1番になります。",
       "transform_codes": [
         "format",
         "formula"
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、浮力補正の密度差の符号が逆である。",
+      "say": "2番は、分銅と試料の密度の逆数を引く順番が反対です。試料の密度が低ければ浮力が大きく、実際の質量は分銅より大きい値に直します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、密度の逆数の和ではなく差を使う。",
+      "say": "3番は、密度の逆数を足しています。2つの密度が同じなら浮力の差は消えるので、足す式にはなりません。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、密度が等しい場合に負の質量となるため不適切。",
+      "say": "4番は、分銅と試料の密度が同じだと、かっこの中がマイナス1になります。質量を負にする式は合いません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -181,7 +181,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、密度が等しい場合に負の質量となるため不適切。",
+      "say": "5番も、密度が同じときに試料の質量が負になってしまいます。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -189,7 +189,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一次の浮力補正でエムの添字エス、ほぼ等しい、エムᵣ括弧1、マイナス、ローₐ括弧1割るローᵣ、マイナス、1割るローₛ括弧閉じ括弧閉じとなる。",
+      "say": "表示の一致は空気中での見かけの重さの一致です。浮力が大きいほうの実際の質量を大きく補正します。",
       "transform_codes": [
         "format",
         "formula"
@@ -203,39 +203,39 @@
       "verdict": "correct",
       "judgement_span": "M_S＝Mᵣ{1−ρₐ(1/ρᵣ−1/ρₛ)}",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "M_S＝Mᵣ{1−ρₐ(1/ρₛ−1/ρᵣ)}",
+      "judgement_span": "1/ρₛ−1/ρᵣ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "M_S＝Mᵣ{1＋ρₐ(1/ρᵣ＋1/ρₛ)}",
+      "judgement_span": "1/ρᵣ＋1/ρₛ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "M_S＝Mᵣ{ρₐ(1/ρᵣ−1/ρₛ)−1}",
+      "judgement_span": "ρₐ(1/ρᵣ−1/ρₛ)−1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "M_S＝Mᵣ{ρₐ(1/ρₛ−1/ρᵣ)−1}",
+      "judgement_span": "ρₐ(1/ρₛ−1/ρᵣ)−1",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -299,6 +299,43 @@
       "literal": "≒",
       "meaning": "式または演算",
       "reading": "、ほぼ等しい、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "空気の浮力を引いて質量を比べる",
+      "rows": [
+        [
+          "試料の見かけの質量",
+          "Mₛ(1 − ρₐ/ρₛ)"
+        ],
+        [
+          "分銅の見かけの質量",
+          "Mᵣ(1 − ρₐ/ρᵣ)"
+        ],
+        [
+          "2つが等しい式を解く",
+          "Mₛ = Mᵣ(1 − ρₐ/ρᵣ)/(1 − ρₐ/ρₛ)"
+        ],
+        [
+          "小さな補正で近似する",
+          "Mₛ ≈ Mᵣ{1 − ρₐ(1/ρᵣ − 1/ρₛ)}"
+        ]
+      ],
+      "progressive": true,
+      "caption": "空気の密度が小さいため、比の補正は1次で近似",
+      "pinned_numbers": [
+        [
+          "試料と分銅の質量",
+          "Mₛ、Mᵣ（質量）"
+        ],
+        [
+          "空気、試料、分銅の密度",
+          "ρₐ、ρₛ、ρᵣ（質量/体積）"
+        ]
+      ]
     }
   ]
 }

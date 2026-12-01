@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。30ヘルツ、8.0ボルト。",
+      "say": "正解は4番。周波数は30ヘルツ、最も高い点から低い点までは8.0ボルトです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "約3.33グリッドの周期は33.3ミリ秒なので30ヘルツ、縦8グリッドのピーク間電圧は8.0ボルト。",
+      "say": "4番では、横の目盛り1マスが10ミリ秒、縦の1マスが1ボルトです。横に10マスで3周期あるので、1周期は約33.3ミリ秒です。1秒に30回振動します。縦は、山の頂上から谷の底まで8マスです。1マスが1ボルトなので、ピーク間の電圧は8.0ボルトです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、周期の読みが2倍、ピーク間電圧は半分となっている。",
+      "say": "1番は、1周期を2倍ほど長く読み、縦の幅を半分にしています。山の間隔と山から谷までを別々に見ます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -178,7 +178,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ピーク間電圧は合うが周期の読みが合わない。",
+      "say": "2番の8.0ボルトは合っています。15ヘルツだと1周期が約67ミリ秒となり、横の波の間隔より長いです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -186,7 +186,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、周波数は合うがピーク間電圧は8ボルトである。",
+      "say": "3番の30ヘルツは合っています。4.0ボルトは中心から山までで、山から谷までは8.0ボルトです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -196,7 +196,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、周期を3グリッドと読むより3.33グリッドと読むのが図に合う。",
+      "say": "5番の33ヘルツは、1周期を3マスとした値に近いです。10マスで3周期なので、1周期は約3.33マスです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -204,7 +204,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "約3.33グリッドの周期は33.3ミリ秒なので30ヘルツ、縦8グリッドのピーク間電圧は8.0ボルト。",
+      "say": "横では1周期の時間を読み、縦では中心からの高さでなく山から谷までの差を読みます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "15 Hz、4.0 V",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "15 Hz、8.0 V",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "30 Hz、4.0 V",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "33 Hz、4.0 V",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -308,6 +308,43 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/keishitsu-q15.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "波形から周波数とピーク間電圧を読む",
+      "rows": [
+        [
+          "図の横10目盛り",
+          "3周期 = 100 ms"
+        ],
+        [
+          "1周期",
+          "100 ÷ 3 ≈ 33.3 ms"
+        ],
+        [
+          "周波数",
+          "1 ÷ 0.0333 ≈ 30 Hz"
+        ],
+        [
+          "ピーク間電圧",
+          "8目盛り × 1 V = 8.0 V"
+        ]
+      ],
+      "progressive": true,
+      "caption": "横は山から次の山、縦は山から谷まで",
+      "pinned_numbers": [
+        [
+          "横1目盛り",
+          "10 ms"
+        ],
+        [
+          "縦1目盛り",
+          "1 V"
+        ]
       ]
     }
   ]

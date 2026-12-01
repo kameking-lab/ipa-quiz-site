@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。0.14ミリアンペア。",
+      "say": "答えは3番。電流の標準不確かさは約0.14ミリアンペアです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "アイ、イコール、ブイ割るアール、イコール、1アンペア、相対標準不確かさは、平方根、括弧括弧10のマイナス4乗括弧閉じの2乗、プラス、括弧10のマイナス4乗括弧閉じの2乗括弧閉じなので約0.14ミリアンペアとなる。",
+      "say": "3番では、抵抗1オームに1ボルトをかけ、抵抗と電圧の標準不確かさはそれぞれ0.10ミリオームと0.10ミリボルトです。まず電圧を抵抗で割ると1アンペアです。各不確かさを元の値で割ると、どちらも1万分の1です。独立なので、その割合をそれぞれ2乗して足し、平方根を取ります。1アンペアにその割合を掛けると、約0.14ミリアンペアです。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、0.01ミリアンペアは各入力の相対標準不確かさ0.ゼロ、ゼロ、ゼロ、いちから求めた値より小さすぎる。",
+      "say": "1番の0.01ミリアンペアは、電圧だけの影響で出る0.10ミリアンペアより小さいです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -162,7 +162,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、0.10ミリアンペアは1成分だけの寄与に相当し、もう一方の成分も合成する必要がある。",
+      "say": "2番の0.10ミリアンペアは、電圧か抵抗の1つだけの影響です。2つの影響を合わせます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -172,7 +172,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、0.20ミリアンペアは単純和であり、独立成分の二乗和平方根による合成ではない。",
+      "say": "4番の0.20ミリアンペアは、2つの影響をそのまま足した値です。独立なら2乗して足してから平方根を取ります。",
       "transform_codes": [
         "number_unit"
       ],
@@ -182,7 +182,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、1.00アンペアは電流の値そのものであり、不確かさではない。",
+      "say": "5番の1アンペアは、電流の値そのものです。その値の周りの不確かさを求めます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -192,7 +192,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "アイ、イコール、ブイ割るアール、イコール、1アンペア、相対標準不確かさは、平方根、括弧括弧10のマイナス4乗括弧閉じの2乗、プラス、括弧10のマイナス4乗括弧閉じの2乗括弧閉じなので約0.14ミリアンペアとなる。",
+      "say": "電圧と抵抗の不確かさを割合にしてから合成し、最後に電流の単位に戻します。",
       "transform_codes": [
         "format",
         "formula",
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.01 mA",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.10 mA",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -231,7 +231,7 @@
       "verdict": "incorrect",
       "judgement_span": "0.20 mA",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "1.00 A",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -353,6 +353,43 @@
       "literal": "0001",
       "meaning": "2進数を桁ごとに読む",
       "reading": "ゼロ、ゼロ、ゼロ、いち"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "電圧と抵抗の不確かさを合成する",
+      "rows": [
+        [
+          "電流の値",
+          "1.00 V ÷ 1.00 Ω = 1.00 A"
+        ],
+        [
+          "それぞれの不確かさの割合",
+          "0.10 ÷ 1,000 = 0.0001"
+        ],
+        [
+          "2つの割合の合成",
+          "√(2 × 0.0001²) ≈ 0.00014"
+        ],
+        [
+          "電流の標準不確かさ",
+          "1.00 A × 0.00014 = 0.14 mA"
+        ]
+      ],
+      "progressive": true,
+      "caption": "変動が独立なので、割合の2乗を足して平方根を取る",
+      "pinned_numbers": [
+        [
+          "抵抗と標準不確かさ",
+          "1.00 Ω、0.10 mΩ"
+        ],
+        [
+          "電圧と標準不確かさ",
+          "1.00 V、0.10 mV"
+        ]
+      ]
     }
   ]
 }

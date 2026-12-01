@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。空欄ア、特定計量器。空欄イ、法定計量単位。空欄ウ、所持。",
+      "say": "正解は1番。特定計量器、法定計量単位、所持の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。特定計量器・法定計量単位・所持が条文の組合せである。",
+      "say": "1番は、検定の印などに有効期間がある特定計量器の規定です。期限が切れれば、取引や証明で法定の単位を使って測るために使用したり、その目的で手元に置いたりできません。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、対象は特定標準器ではなく特定計量器であり、末尾は譲渡ではなく所持である。",
+      "say": "2番は、対象を特定標準器、行為を譲渡としています。対象は特定計量器で、使用する目的で所持することも禁じます。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -152,7 +152,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、対象と所持は合うが、空欄イは法定計量単位とする。",
+      "say": "3番は、特定計量器と所持が合っています。計量単位には、法律で決まったことを表す法定が付きます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -160,7 +160,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、対象は特定計量器で、末尾も販売ではなく所持である。",
+      "say": "4番は、法定計量単位が合っています。対象は特定計量器で、末尾には所持が入ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、末尾は販売ではなく使用に供するための所持である。",
+      "say": "5番は、特定計量器と法定計量単位が合っています。末尾が指すのは、販売ではなく使用目的で持っていることです。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "有効期間切れのものを使用に供するため所持することも禁じる。",
+      "say": "期限切れの対象計量器は、取引や証明に使うことも、そのために所持することもできません。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -194,32 +194,32 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "特定標準器／計量単位／譲渡",
-      "error_span": "特定標準器／計量単位／譲渡",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "特定計量器／計量単位／所持",
-      "error_span": "特定計量器／計量単位／所持",
-      "reason_mode": "brief",
+      "judgement_span": "／計量単位／",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
       "judgement_span": "特定標準器／法定計量単位／販売",
-      "error_span": "特定標準器／法定計量単位／販売",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "特定計量器／法定計量単位／販売",
-      "error_span": "特定計量器／法定計量単位／販売",
-      "reason_mode": "brief",
+      "judgement_span": "／販売",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -267,6 +267,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "有効期間切れの計量器の使用制限",
+      "rows": [
+        [
+          "ア・対象",
+          "政令で定める特定計量器"
+        ],
+        [
+          "イ・何のために測るか",
+          "取引や証明のための法定計量単位での計量"
+        ],
+        [
+          "ウ・認められない行為",
+          "期限切れの器具を使う、または使用目的で所持"
+        ]
+      ],
+      "progressive": true,
+      "caption": "使用する場合と、そのために所持する場合を扱う"
     }
   ]
 }

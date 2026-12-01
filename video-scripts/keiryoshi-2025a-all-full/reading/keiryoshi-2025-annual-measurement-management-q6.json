@@ -130,7 +130,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ユーの添字シー空欄ブイ 、イコール、平方根、括弧括弧ビーシー括弧閉じの2乗 、掛ける、ユーの2乗括弧エー括弧閉じ 、プラス、括弧エーシー括弧閉じの2乗 、掛ける、ユーの2乗括弧ビー括弧閉じ 、プラス、括弧エービー括弧閉じの2乗 、掛ける、ユーの2乗括弧シー括弧閉じ括弧閉じ。",
+      "say": "正解は4番。各辺が体積に与える影響を掛けてから、3つの不確かさを合成します。",
       "transform_codes": [
         "formula",
         "label"
@@ -141,7 +141,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "独立入力の不確かさを感度係数で重み付けし、二乗和の平方根を取る。",
+      "say": "4番では、直方体の3辺エー、ビー、シーが互いに独立です。エーだけが少し変わると、体積の変化はその変化にビーとシーを掛けた大きさです。そこでエーの不確かさにビーとシーを掛けます。同様にビーにはエーとシー、シーにはエーとビーを掛けます。体積と同じ単位にそろえた3つをそれぞれ2乗し、足したあと平方根を取ります。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -149,7 +149,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、積の各入力の感度係数を無視した単純和であり、体積の不確かさにならない。",
+      "say": "1番は、辺の不確かさをそのまま足しています。長さの単位のままで、体積への影響を表せません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -157,7 +157,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、入力の不確かさを掛け合わせる方法ではない。",
+      "say": "2番は、3つの辺の不確かさを掛けています。各辺が単独で変わる影響を拾えない計算です。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -165,7 +165,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、二乗和の平方根だけでは、偏微分で与える感度係数bc、ac、abが抜ける。",
+      "say": "3番は、辺の不確かさをそれぞれ2乗しています。先に、ほかの2辺を掛けて体積への影響に直します。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -173,7 +173,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、この式は相対合成標準不確かさであり、体積ブイを掛ける必要がある。",
+      "say": "5番は、それぞれの不確かさを辺の長さで割っています。この式は体積に対する割合です。体積と同じ単位の不確かさにするには、最後に体積を掛けます。",
       "transform_codes": [
         "label"
       ],
@@ -183,7 +183,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "独立入力の不確かさを感度係数で重み付けし、二乗和の平方根を取る。",
+      "say": "独立した各辺の不確かさを体積への影響に直し、2乗して足し、平方根を取ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -192,41 +192,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "u_c(V) = u(a) + u(b) + u(c)",
-      "error_span": "u_c(V) = u(a) + u(b) + u(c)",
-      "reason_mode": "brief",
+      "judgement_span": "u(a) + u(b) + u(c)",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "u_c(V) = u(a) × u(b) × u(c)",
-      "error_span": "u_c(V) = u(a) × u(b) × u(c)",
-      "reason_mode": "brief",
+      "judgement_span": "u(a) × u(b) × u(c)",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "u_c(V) = √[u²(a) + u²(b) + u²(c)]",
-      "error_span": "u_c(V) = √[u²(a) + u²(b) + u²(c)]",
-      "reason_mode": "brief",
+      "judgement_span": "√[u²(a) + u²(b) + u²(c)]",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "u_c(V) = √[(bc)² × u²(a) + (ac)² × u²(b) + (ab)² × u²(c)]",
+      "judgement_span": "(bc)² × u²(a)",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "u_c(V) = √[{u(a)/a}² + {u(b)/b}² + {u(c)/c}²]",
-      "error_span": "u_c(V) = √[{u(a)/a}² + {u(b)/b}² + {u(c)/c}²]",
-      "reason_mode": "brief",
+      "judgement_span": "{u(a)/a}²",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -305,6 +305,47 @@
       "literal": "V",
       "meaning": "ラベルまたは略号",
       "reading": "ブイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "辺の不確かさから体積の不確かさへ",
+      "rows": [
+        [
+          "aの影響",
+          "b × c × u(a)"
+        ],
+        [
+          "bの影響",
+          "a × c × u(b)"
+        ],
+        [
+          "cの影響",
+          "a × b × u(c)"
+        ],
+        [
+          "合成",
+          "3つの影響の2乗の和の平方根"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ほかの2辺を掛け、体積と同じ次元にそろえる",
+      "pinned_numbers": [
+        [
+          "互いに独立な辺",
+          "a、b、c"
+        ],
+        [
+          "体積",
+          "V = a × b × c"
+        ],
+        [
+          "辺の標準不確かさ",
+          "u(a)、u(b)、u(c)"
+        ]
+      ]
     }
   ]
 }

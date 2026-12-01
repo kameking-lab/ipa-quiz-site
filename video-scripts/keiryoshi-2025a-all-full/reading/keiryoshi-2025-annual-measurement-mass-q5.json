@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。12.65ミリメートル。",
+      "say": "正解は2番。ノギスが示す長さは12.65ミリメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -160,7 +160,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "本尺12ミリメートルに副尺13、掛ける、0.05、イコール、0.65ミリメートルを加え、12.65ミリメートルとなる。",
+      "say": "2番のノギスは、固定された本尺と、動く副尺を合わせて読みます。副尺のゼロが本尺の12ミリメートルを過ぎているので、まず12を取ります。上下の目盛りが重なるのは、副尺の13目盛り目です。1目盛り分の読みが0.05ミリメートルなので、13を掛けると0.65です。12に足すと12.65です。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -171,7 +171,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、本尺の零点を10ミリメートルとして読むのは誤り。",
+      "say": "1番の10.65は、副尺のゼロ点を10ミリメートルとした値です。ゼロ点は12ミリメートルを過ぎています。",
       "transform_codes": [
         "number_unit"
       ],
@@ -181,7 +181,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、一致目盛の位置を本尺の読取値としてはいけない。",
+      "say": "3番の30.65は、本尺の30を出発点にしています。整数の部分は、副尺のゼロがある場所で読みます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -189,7 +189,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、38ミリメートルは一致した目盛の本尺位置で、零点位置ではない。",
+      "say": "4番の38.00は、上下の線が重なる場所の本尺の値です。その線は小数部分を見つけるために使います。",
       "transform_codes": [
         "number_unit"
       ],
@@ -199,7 +199,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、本尺の零点は12ミリメートルを超えた位置である。",
+      "say": "5番の38.65は、小数部分は合っていますが、整数の38が違います。12に小数部分を足します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -209,7 +209,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本尺12ミリメートルに副尺13、掛ける、0.05、イコール、0.65ミリメートルを加え、12.65ミリメートルとなる。",
+      "say": "最初に副尺のゼロの場所で整数部分を読み、線が重なる副尺の目盛りで小数部分を出します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "10.65 mm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -239,7 +239,7 @@
       "verdict": "incorrect",
       "judgement_span": "30.65 mm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -247,7 +247,7 @@
       "verdict": "incorrect",
       "judgement_span": "38.00 mm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -255,7 +255,7 @@
       "verdict": "incorrect",
       "judgement_span": "38.65 mm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -329,6 +329,39 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/keishitsu-q5.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "ノギスで12.65 mmを読む",
+      "rows": [
+        [
+          "小数部分",
+          "13 × 0.05 = 0.65 mm"
+        ],
+        [
+          "整数部分に足す",
+          "12 + 0.65 = 12.65 mm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "副尺のゼロと、線が重なる目盛りを別々に使う",
+      "pinned_numbers": [
+        [
+          "副尺の読み取りの刻み",
+          "0.05 mm"
+        ],
+        [
+          "本尺の整数部分",
+          "12 mm"
+        ],
+        [
+          "一致する副尺の目盛り",
+          "13番目"
+        ]
       ]
     }
   ]

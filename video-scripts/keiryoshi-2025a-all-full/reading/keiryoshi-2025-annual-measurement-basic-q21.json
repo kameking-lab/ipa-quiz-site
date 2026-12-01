@@ -129,7 +129,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[3]",
-      "say": "正解は3番。240ナノメートル。",
+      "say": "答えは3番。電子を放出できる最長の波長は、選択肢では約240ナノメートルです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -140,7 +140,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "エイチシー割るラムダ、イコール、5.1、掛ける、1.6、掛ける、10のマイナス19乗からラムダ、ほぼ等しい、2.43、掛ける、10のマイナス7乗エム、イコール、243ナノメートル。",
+      "say": "3番では、電子を出すのに必要なエネルギーが5.1電子ボルトです。1電子ボルトは1.6掛ける10のマイナス19乗ジュールです。掛けると約8.16掛ける10のマイナス19乗ジュールになります。光1粒のエネルギーはプランク定数と光の速さの積を波長で割った値です。波長が長いほどエネルギーが減るので、必要なエネルギーとちょうど等しいところが限界です。これを解くと約2.43掛ける10のマイナス7乗メートルです。ナノメートルに直すと約243です。",
       "transform_codes": [
         "format",
         "formula",
@@ -152,7 +152,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、必要エネルギーより大きいが波長の最大値ではない。",
+      "say": "1番の24ナノメートルは、閾値よりずっと短く、光1粒のエネルギーが必要量より高くなります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -160,7 +160,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、閾値の約半分の波長で、最大値ではない。",
+      "say": "2番の120ナノメートルも、限界の約半分で、最大の波長ではありません。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -168,7 +168,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、光子エネルギーが仕事関数未満となる。",
+      "say": "4番の480ナノメートルは、限界より長いので光1粒のエネルギーが不足します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -176,7 +176,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、光子エネルギーが仕事関数未満となる。",
+      "say": "5番の960ナノメートルでは、波長がさらに長く、エネルギーがもっと小さくなります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "240ナノメートルが近い。",
+      "say": "波長を最大にできるのは、光1粒のエネルギーが、電子を出すのに必要な値と等しいときです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "24 nm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "120 nm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -221,7 +221,7 @@
       "verdict": "incorrect",
       "judgement_span": "480 nm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "960 nm",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -323,6 +323,51 @@
       "literal": "≒",
       "meaning": "式または演算",
       "reading": "、ほぼ等しい、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "光電効果で電子が出る最長の波長",
+      "rows": [
+        [
+          "ジュールに換算",
+          "5.1 × 1.6 × 10⁻¹⁹ = 8.16 × 10⁻¹⁹ J"
+        ],
+        [
+          "光1粒のエネルギー",
+          "hc/λ"
+        ],
+        [
+          "波長の最大値",
+          "hc ÷ 仕事関数 ≈ 2.43 × 10⁻⁷ m"
+        ],
+        [
+          "ナノメートルに換算",
+          "約243 nm、最も近いのは240 nm"
+        ]
+      ],
+      "progressive": true,
+      "caption": "電子の質量はこの放出の境目を求める式に入らない",
+      "pinned_numbers": [
+        [
+          "仕事関数",
+          "5.1 eV"
+        ],
+        [
+          "電気素量",
+          "1.6 × 10⁻¹⁹ C"
+        ],
+        [
+          "プランク定数",
+          "6.6 × 10⁻³⁴ J·s"
+        ],
+        [
+          "真空中の光速",
+          "3.0 × 10⁸ m/s"
+        ]
+      ]
     }
   ]
 }

@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。ア、ウ、オ。",
+      "say": "正解は4番。アの技術的能力、ウの管理組織、オの事業の進め方です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "4番は、採取や測定を正しく行える技術、業務を管理する組織、決められた仕事の進め方を組み合わせています。この3つは、安定して信頼できる結果を出せるかを確かめる認定基準です。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、イは列挙された認定基準ではない。技術的能力・管理組織・業務方法の3項目を選ぶ。",
+      "say": "1番は、技術と組織に、イの役員などの構成を加えています。認定基準では、役員の構成に代わり業務の方法を定めます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、イとエはここで列挙された認定基準に当たらず、ウとオが必要である。",
+      "say": "2番は、技術に、役員の構成と経験者の人数を加えています。ウの管理組織とオの業務の方法が抜けています。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、イとエは列挙された認定基準ではなく、アとウが欠けている。",
+      "say": "3番は、役員の構成と経験者の人数に、業務方法を加えています。オの業務方法は合いますが、アの技術とウの管理組織も必要です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、エは列挙された認定基準ではなく、アの技術的能力が欠けている。",
+      "say": "5番は、管理組織と業務方法に、エの経験者の人数を加えています。条文が挙げる3点目は、人数ではなくアの技術的能力です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "認定基準はアの技術的能力、ウの管理組織、オの業務実施方法である。",
+      "say": "特定計量証明事業の認定は、測る技術、管理する組織、仕事の方法の3点で覚えます。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,7 +186,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "ア、イ、ウ",
-      "error_span": "ア、イ、ウ",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -194,16 +194,16 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "ア、イ、エ",
-      "error_span": "ア、イ、エ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "イ、エ、オ",
-      "error_span": "イ、エ、オ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -211,15 +211,15 @@
       "verdict": "correct",
       "judgement_span": "ア、ウ、オ",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "ウ、エ、オ",
-      "error_span": "ウ、エ、オ",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -227,6 +227,29 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "特定計量証明事業の認定基準",
+      "rows": [
+        [
+          "ア・技術的能力",
+          "事業を正確かつ円滑に行える"
+        ],
+        [
+          "ウ・管理組織",
+          "適正な業務に必要な組織がある"
+        ],
+        [
+          "オ・業務の方法",
+          "事業をどのように行うかが決まっている"
+        ]
+      ],
+      "progressive": true,
+      "caption": "技術、組織、手順を確認"
     }
   ]
 }

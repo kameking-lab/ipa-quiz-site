@@ -150,7 +150,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。49.95トン。",
+      "say": "答えは4番。移設先で調整する前の表示は、約49.95トンです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -161,7 +161,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "50.00、掛ける、9.804分の9.794、イコール、49.949、省略、ティーなので、目量10キログラムでは49.95トンに最も近い。",
+      "say": "4番では、50トンのおもりを使い、はかりの最小表示は10キログラムです。重力加速度はエー市で9.804、ビー市で9.794です。はかりはおもりが押す力を測るので、おもりが同じなら、表示は重力加速度の比で変わります。50.00トンに、9.794を9.804で割った値を掛けます。最小表示の0.01トンに合わせると49.95トンです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -172,7 +172,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、移設先では重力加速度が小さいので表示は増えず、減る。",
+      "say": "1番の50.10トンは、移設後に表示が増えています。ビー市の重力加速度は小さいので表示は減ります。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -180,7 +180,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、重力加速度低下のため表示は50.05トンではなく約49.95トンとなる。",
+      "say": "2番の50.05トンは、変化の大きさは近いですが、増減の向きが逆です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -190,7 +190,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、感度調整前は重力加速度の変化が表示に反映され、50.00トンのままとはならない。",
+      "say": "3番の50.00トンは、エー市での表示です。移設先で調整する前なら重力加速度の差が表示に出ます。",
       "transform_codes": [
         "number_unit"
       ],
@@ -200,7 +200,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、49.90トンは重力比による補正量約0.05トンの2倍を引いた値に近い。",
+      "say": "5番の49.90トンは0.10トンの減少です。計算すると減少は約0.05トンです。",
       "transform_codes": [
         "number_unit"
       ],
@@ -210,7 +210,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "50.00、掛ける、9.804分の9.794、イコール、49.949、省略、ティーなので、目量10キログラムでは49.95トンに最も近い。",
+      "say": "同じ質量でも場所で重さは変わります。移設先の重力加速度を、調整した場所の重力加速度で割ります。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "50.10 t",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "50.05 t",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "50.00 t",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -256,7 +256,7 @@
       "verdict": "incorrect",
       "judgement_span": "49.90 t",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -350,6 +350,43 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/keishitsu-q16.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "移設前後のはかりの表示",
+      "rows": [
+        [
+          "移設先と元の重力加速度の比",
+          "9.794 ÷ 9.804"
+        ],
+        [
+          "移設先での計算値",
+          "50.00 × 9.794/9.804 ≈ 49.949 t"
+        ],
+        [
+          "10 kg単位の表示",
+          "49.95 t"
+        ]
+      ],
+      "progressive": true,
+      "caption": "重力加速度が小さくなると表示も小さくなる",
+      "pinned_numbers": [
+        [
+          "A市の表示",
+          "50.00 t"
+        ],
+        [
+          "重力加速度",
+          "A市9.804、B市9.794 m/s²"
+        ],
+        [
+          "表示の刻み",
+          "10 kg = 0.01 t"
+        ]
       ]
     }
   ]

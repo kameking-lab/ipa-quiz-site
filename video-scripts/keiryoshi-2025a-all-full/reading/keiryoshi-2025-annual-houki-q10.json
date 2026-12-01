@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。届出製造事業者は、その届出に係る事業を廃止しようとするときは、あらかじめ、その旨を経済産業大臣に届け出なければならない。",
+      "say": "答えは4番。製造事業の廃止は、廃止したあと遅れずに届け出ます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "令和7年12月、出題時点、の法令に基づく解説。",
+      "say": "4番は、製造事業をやめる前に届けるとしています。法律は日付の順番を、事業を廃止し、そのあと遅れずに経済産業大臣に届け出る、と定めています。",
       "transform_codes": [
         "format"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、対象計量器を所定の基準で修理したときは、省令に従って修理に関する表示を付すことができる。",
+      "say": "1番は、一定期間後の修理が必要とされる特定計量器の扱いです。定められた基準で修理すれば、所定の表示を付けられます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、修理後には省令の基準に従った検査を行う必要がある。",
+      "say": "2番は、特定計量器を直したあとの検査です。修理した事業者は、省令の基準に従って検査します。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、修理事業所の名称・所在地変更は、遅滞なく所定の行政庁へ届け出る。",
+      "say": "3番は、修理事業所の名称や所在地が変わった場合です。変更後に遅れず届け、電気計器の場合は届け出先が経済産業大臣になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、届出製造事業者が届出対象の計量器を修理する場合、別の修理事業の届出は要しない。",
+      "say": "5番は、届け出済みの製造事業者が、その計量器の修理も行う場合です。同じ計量器について修理事業を別に届ける必要はありません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "廃止は、あらかじめ、ではなく、廃止したとき遅滞なく届け出るため誤り。",
+      "say": "製造事業を廃止したら、経済産業大臣に遅れずに届け出ます。",
       "transform_codes": [
         "format"
       ],
@@ -187,41 +187,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "届出製造事業者又は届出修理事業者は、計量法第 72 条第 2 項の政令で定める特定計量器であって一定期間の経過後修理が必要となるものとして政令で定めるものについて、経済産業省令で定める基準に従って修理をしたときは、経済産業省令で定めるところにより、これに表示を付することができる。",
+      "judgement_span": "修理をしたときは",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "届出製造事業者又は届出修理事業者は、特定計量器の修理をしたときは、経済産業省令で定める基準に従って、当該特定計量器の検査を行わなければならない。",
+      "judgement_span": "当該特定計量器の検査",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "届出修理事業者は、当該特定計量器の修理をしようとする事業所の名称又は所在地に変更があったときは、遅滞なく、その旨を都道府県知事（電気計器の届出修理事業者にあっては、経済産業大臣）に届け出なければならない。",
+      "judgement_span": "名称又は所在地に変更",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "届出製造事業者は、その届出に係る事業を廃止しようとするときは、あらかじめ、その旨を経済産業大臣に届け出なければならない。",
-      "error_span": "届出製造事業者は、その届出に係る事業を廃止しようとするときは、あらかじめ、その旨を経済産業大臣に届け出なければならない",
-      "reason_mode": "brief",
+      "judgement_span": "あらかじめ",
+      "error_span": "あらかじめ",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "届出製造事業者は、その届出に係る特定計量器の修理の事業を行うときは、修理の事業を行う旨を経済産業大臣に届け出る必要はない。",
+      "judgement_span": "届け出る必要はない",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -229,6 +229,25 @@
     {
       "claim": "解説の判断に用いる法令・制度等の参照資料",
       "source": "https://laws.e-gov.go.jp/law/404AC0000000051"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "製造事業をやめるとき",
+      "rows": [
+        [
+          "先に行うこと",
+          "対象の製造事業を廃止"
+        ],
+        [
+          "その後の手続き",
+          "遅滞なく経済産業大臣に届け出"
+        ]
+      ],
+      "progressive": true,
+      "caption": "届け出の順番を確かめる"
     }
   ]
 }

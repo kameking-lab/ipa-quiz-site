@@ -128,7 +128,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。20キログラム毎秒。",
+      "say": "答えは1番。質量流量は毎秒20キログラムです。",
       "transform_codes": [
         "label",
         "number_unit"
@@ -139,7 +139,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "800、掛ける、3600分の90、イコール、20キログラム毎秒である。",
+      "say": "1番では、液体の密度は1立方メートルあたり800キログラムです。1時間に90立方メートルが流れます。90に800を掛けると、1時間に7万2000キログラムです。1時間は3600秒なので、これを3600で割ると1秒あたり20キログラムです。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -150,7 +150,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、1時間を3600秒に換算する必要がある。",
+      "say": "2番の毎秒410キログラムは、1時間あたりの質量を3600で割った値より大きいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -158,7 +158,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、体積流量に密度を掛け、さらに秒へ換算すると20となる。",
+      "say": "3番の1200という値は、7万2000を60で割ると得られます。その段階では1分あたりの値です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -166,7 +166,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、単位換算と密度の積を正しく扱うと20である。",
+      "say": "4番の毎秒3万2000キログラムも、秒への換算と合いません。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -174,7 +174,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、72000はキログラム毎時間で表した質量流量である。",
+      "say": "5番の7万2000は1時間あたりのキログラムです。ここでは毎秒に直します。",
       "transform_codes": [
         "number_unit"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "800、掛ける、3600分の90、イコール、20キログラム毎秒である。",
+      "say": "体積流量に密度を掛けて質量に直し、最後に時間を秒へ換算します。",
       "transform_codes": [
         "formula",
         "number_unit"
@@ -198,7 +198,7 @@
       "verdict": "correct",
       "judgement_span": "20 kg/s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "410 kg/s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "1200 kg/s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "32000 kg/s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -230,7 +230,7 @@
       "verdict": "incorrect",
       "judgement_span": "72000 kg/s",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -289,6 +289,39 @@
       "literal": "kg/h",
       "meaning": "数値・単位",
       "reading": "キログラム毎時間"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "体積流量を毎秒の質量に換算",
+      "rows": [
+        [
+          "1時間に流れる質量",
+          "800 × 90 = 72,000 kg/h"
+        ],
+        [
+          "1秒に流れる質量",
+          "72,000 ÷ 3,600 = 20 kg/s"
+        ]
+      ],
+      "progressive": true,
+      "caption": "体積を質量に換え、時間を秒に換える",
+      "pinned_numbers": [
+        [
+          "液体の密度",
+          "800 kg/m³"
+        ],
+        [
+          "体積流量",
+          "90 m³/h"
+        ],
+        [
+          "1時間の長さ",
+          "3,600 s"
+        ]
+      ]
     }
   ]
 }

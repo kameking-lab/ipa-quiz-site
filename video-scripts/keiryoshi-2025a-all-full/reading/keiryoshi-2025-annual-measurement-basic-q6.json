@@ -149,7 +149,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エー、プラス、括弧1、プラス、平方根、2括弧閉じビー。",
+      "say": "正解は4番。エーに、1足す2の平方根を掛けたビーを足します。",
       "transform_codes": [
         "formula",
         "label"
@@ -160,7 +160,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "エージー、イコール、エーエイチ、プラス、エイチジー。",
+      "say": "4番では、正8角形の辺エービーをエー、エーエイチをビーとします。エーからジーへは、まずビーの向きにエイチへ進み、それから真上に辺1本分進みます。真上への1本分は、ビーを2の平方根倍して右と上に辺1本ずつ進み、エーで左に辺1本戻れば作れます。合わせると、エーが1本、ビーが1足す2の平方根倍です。",
       "transform_codes": [
         "formula"
       ],
@@ -170,7 +170,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、図の向きで辺長をエスとするとエー、イコール、括弧、マイナス、エス,0括弧閉じ、ビー、イコール、括弧エス割る、平方根、2,エス割る、平方根、2括弧閉じであり、エー、プラス、ビーの鉛直成分はエス割る、平方根、2だけである。エージーの鉛直成分はエス、プラス、エス割る、平方根、2なので一致しない。",
+      "say": "1番のエーとビーの和では、エイチに着いたあと左へ進みます。真上への移動が作れません。",
       "transform_codes": [
         "format",
         "formula"
@@ -181,7 +181,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、aの係数も増やすとエージーの水平方向成分が合わない。",
+      "say": "2番は、エーとビーの両方を同じ倍率にしています。左への移動はエー1本分で十分です。",
       "transform_codes": [
         "label"
       ],
@@ -191,7 +191,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、aだけを増やすと水平方向成分が合わない。",
+      "say": "3番は、エーの係数だけを大きくしています。エイチから真上に進むために増やすのは、斜め上のビーです。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -199,7 +199,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、aとbの両方の係数が目的の変位と合わない。",
+      "say": "5番のビー2本分では、エイチまでの移動と、その後の真上に必要な斜めの成分を表せません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -207,7 +207,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "エイチジー、イコール、エー、プラス、平方根、2ビーなのでエージー、イコール、エー、プラス、括弧1、プラス、平方根、2括弧閉じビーとなる。",
+      "say": "正8角形の外角45度を使い、真上の辺を、斜めと横のベクトルに分けて表します。",
       "transform_codes": [
         "formula"
       ],
@@ -219,7 +219,7 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "a＋b",
-      "error_span": "a＋b",
+      "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
@@ -227,16 +227,16 @@
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "(1＋√2)(a＋b)",
-      "error_span": "(1＋√2)(a＋b)",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "(1＋√2)a＋b",
-      "error_span": "(1＋√2)a＋b",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -244,15 +244,15 @@
       "verdict": "correct",
       "judgement_span": "a＋(1＋√2)b",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "(1＋√2)a＋2b",
-      "error_span": "(1＋√2)a＋2b",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -321,6 +321,43 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/ichiki-q6.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "正8角形でAからGへの移動を分ける",
+      "rows": [
+        [
+          "1本目の移動",
+          "AH = b"
+        ],
+        [
+          "bを√2倍する",
+          "右へ1辺分、上へ1辺分"
+        ],
+        [
+          "右への移動を打ち消す",
+          "HG = a + √2 b"
+        ],
+        [
+          "2つの移動の和",
+          "AG = a + (1 + √2)b"
+        ]
+      ],
+      "progressive": true,
+      "caption": "斜めの移動と横の移動を足して真上を作る",
+      "pinned_numbers": [
+        [
+          "左向きの辺",
+          "a = AB"
+        ],
+        [
+          "右斜め上の辺",
+          "b = AH（45°）"
+        ]
       ]
     }
   ]

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。45。",
+      "say": "正解は1番。最初に0以外が現れるのは、小数第45位です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "10を底とする対数括弧括弧14分の5括弧閉じの100乗括弧閉じ、イコール、100掛ける括弧1、マイナス、2、掛ける、0.301、マイナス、0.845括弧閉じ、イコール、マイナス、44.7。",
+      "say": "1番では、14分の5を100乗します。対数は、10を何乗するとその数になるかを表します。5は10を2で割った数で、14は2と7の積です。したがって14分の5の対数は、1から、0.301の2倍と0.845を引いてマイナス0.447です。100倍するとマイナス44.7です。元の数は10のマイナス45乗以上、マイナス44乗未満です。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、第46位とするのは小数の桁の境界を一つずらしている。",
+      "say": "2番の第46位は、10のマイナス45乗より小さい場合です。今回はその境目より大きいです。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、対数値、マイナス、44.7から最初の非零桁は45位となる。",
+      "say": "3番の第47位で初めて現れるなら、10のマイナス46乗にも届きません。今回はマイナス44.7乗です。",
       "transform_codes": [
         "formula"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、第48位になるほど小さくはない。",
+      "say": "4番の第48位は、ここで計算した数よりさらに小さい桁です。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、第49位ではなく45位が最初の非零桁である。",
+      "say": "5番の第49位も、10のマイナス45乗以上という計算に合いません。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "10のマイナス45乗以上10のマイナス44乗未満なので小数第45位である。",
+      "say": "対数を計算して10の何乗の間に入るかを見れば、最初に0以外が出る桁が分かります。",
       "transform_codes": [
         "formula"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "46",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "47",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -214,7 +214,7 @@
       "verdict": "incorrect",
       "judgement_span": "48",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "49",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -286,6 +286,43 @@
       "literal": "⁻⁴⁴",
       "meaning": "式または演算",
       "reading": "のマイナス44乗"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "最初に0以外が出る小数の桁",
+      "rows": [
+        [
+          "分数の対数",
+          "1 − 2 × 0.301 − 0.845 = −0.447"
+        ],
+        [
+          "100乗した数の対数",
+          "100 × (−0.447) = −44.7"
+        ],
+        [
+          "桁の境界",
+          "10⁻⁴⁵以上、10⁻⁴⁴未満"
+        ],
+        [
+          "最初の0以外",
+          "小数第45位"
+        ]
+      ],
+      "progressive": true,
+      "caption": "10のマイナス45乗以上なら第45位までに現れる",
+      "pinned_numbers": [
+        [
+          "調べる数",
+          "(5/14)¹⁰⁰"
+        ],
+        [
+          "10を底とする対数",
+          "log₁₀2 = 0.301、log₁₀7 = 0.845"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。相関係数は常に 0から 1までの間の値をとる。",
+      "say": "答えは4番。相関係数は、マイナス1からプラス1まで取り得ます。",
       "transform_codes": [
         "format",
         "label"
@@ -134,7 +134,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "相関係数の範囲は、マイナス、1から1であり、負にもなる。",
+      "say": "4番は、相関係数が0以上だとしています。相関係数は、2つの値が直線に沿って変わる向きと強さを表します。一方が増えるほどもう一方が減るときは、負になります。",
       "transform_codes": [
         "formula"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、中央値の英語名はメディアンである。",
+      "say": "1番は、値を順に並べたときの真ん中の値です。中央値をメディアンとも呼びます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -152,7 +152,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、最小値・四分位数・中央値・最大値による五数要約を箱ひげ図で表す。",
+      "say": "2番は、最小値、下から4分の1の境、中央値、上から4分の1の境、最大値の5つを使う図です。箱ひげ図で分布が分かります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -160,7 +160,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、空集合との共通部分は空集合となる。",
+      "say": "3番は、何も含まない集合と別の事象に共通する部分を考えます。共通する要素がないので空集合です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -168,7 +168,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、標準偏差は分散の非負の平方根であり、分散が正なら正の平方根となる。分散が0の場合は標準偏差も0である。",
+      "say": "5番は、分散の平方根を標準偏差と呼ぶ説明です。正の分散では正の平方根を使い、分散が0なら標準偏差も0です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -176,7 +176,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "相関係数の範囲は、マイナス、1から1であり、負にもなる。",
+      "say": "相関係数は増減の向きによって負にも正にもなり、その範囲はマイナス1から1です。",
       "transform_codes": [
         "formula"
       ],
@@ -187,39 +187,39 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "大きさの順に並べたデータの中央値はメディアンとも言う。",
+      "judgement_span": "中央値はメディアン",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "データの五数要約を図化したものが箱ひげ図である。",
+      "judgement_span": "五数要約を図化したものが箱ひげ図",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "空集合と任意の事象の積は必ず空集合となる。",
+      "judgement_span": "必ず空集合",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "相関係数は常に 0 から 1 までの間の値をとる。",
-      "error_span": "相関係数は常に 0 から 1 までの間の値をとる",
-      "reason_mode": "brief",
+      "judgement_span": "常に 0 から 1",
+      "error_span": "常に 0 から 1",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "分散の正の平方根を標準偏差と言う。",
+      "judgement_span": "分散の正の平方根",
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "reason-5"
@@ -230,6 +230,29 @@
       "literal": "−",
       "meaning": "式または演算",
       "reading": "、マイナス、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "相関係数と値の増減",
+      "rows": [
+        [
+          "−1に近い",
+          "片方が増えるともう片方が減る"
+        ],
+        [
+          "0に近い",
+          "直線的な関係が弱い"
+        ],
+        [
+          "1に近い",
+          "片方が増えるともう片方も増える"
+        ]
+      ],
+      "progressive": true,
+      "caption": "0から離れるほど直線的な関係が強い"
     }
   ]
 }

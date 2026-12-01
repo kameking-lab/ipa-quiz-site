@@ -124,7 +124,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。相関係数アールは 、マイナス、1 、以下、アール 、以下、1を満たし、その値が 、マイナス、1に近いほど相関が弱いことを示している。",
+      "say": "答えは4番。相関係数がマイナス1に近いとき、逆向きの直線関係が強くなります。",
       "transform_codes": [
         "formula",
         "label"
@@ -135,7 +135,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "マイナス、1に近いほど強い負の相関を表す。",
+      "say": "4番は、マイナス1に近づくほど関係が弱くなるという説明です。マイナスは、一方が増えるともう一方が減る向きです。関係の強さは0からの離れ方で見ます。",
       "transform_codes": [
         "formula"
       ],
@@ -145,7 +145,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、相関係数は直線的な関係の強さの指標となる。",
+      "say": "1番は、相関係数で直線的な関係の強さを表す使い方です。2つの値を点にして並べたとき、直線に沿うかを数で示せます。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -153,7 +153,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、非線形関係が強くても、相関係数が0に近い場合がある。",
+      "say": "2番は、関係が曲がっている場合です。たとえば点がユー字型に並ぶと、はっきりした関係があっても係数が0に近づくことがあります。",
       "transform_codes": [],
       "choice_label": "2"
     },
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、相関係数は共分散を標準偏差の積で割った値である。",
+      "say": "3番は、2つの値が一緒にどう変わるかを表す共分散を、それぞれのばらつきの大きさの積で割る式です。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -169,7 +169,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、散布図を併用すると非線形関係や外れ値を確認できる。",
+      "say": "5番は、点を並べた散布図も使うという説明です。点が曲線に沿っていたり、遠くに外れた点があったりすると分かります。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -177,7 +177,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "弱い直線相関は0に近い場合である。",
+      "say": "相関係数の符号は向き、0からの距離は直線的な関係の強さを表します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -186,41 +186,41 @@
     {
       "choice_label": "1",
       "verdict": "incorrect",
-      "judgement_span": "二つの確率変数間の直線的関係の強さを定量的に評価するために、相関係数が利用できる。",
+      "judgement_span": "直線的関係の強さを定量的に評価",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "二つの確率変数間になんらかの関係はあるが、それが直線的関係でない場合、相関係数ではその関係の強さを適切に評価できないことがある。",
+      "judgement_span": "関係の強さを適切に評価できないことがある",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "二つの確率変数間の相関係数は、それら二つの確率変数の共分散を、それぞれの確率変数の標準偏差の積で除した値である。",
+      "judgement_span": "標準偏差の積で除した値",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "correct",
-      "judgement_span": "相関係数 r は −1 ≦ r ≦ 1 を満たし、その値が −1 に近いほど相関が弱いことを示している。",
-      "error_span": "相関係数 r は −1 ≦ r ≦ 1 を満たし、その値が −1 に近いほど相関が弱いことを示している",
-      "reason_mode": "brief",
+      "judgement_span": "−1 に近いほど相関が弱い",
+      "error_span": "−1 に近いほど相関が弱い",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "二つの確率変数間の関係について調べるには、相関係数だけに頼らず、散布図を用いて、それらの分布の様子を観察することも重要である。",
+      "judgement_span": "散布図を用いて",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -234,6 +234,29 @@
       "literal": "≦",
       "meaning": "式または演算",
       "reading": "、以下、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "table",
+      "title": "相関係数が表す関係",
+      "rows": [
+        [
+          "−1に近い",
+          "一方が増えるともう一方が減る関係が強い"
+        ],
+        [
+          "0に近い",
+          "直線的な関係が弱い"
+        ],
+        [
+          "1に近い",
+          "一方が増えるともう一方も増える関係が強い"
+        ]
+      ],
+      "progressive": true,
+      "caption": "点の並び方も散布図で確かめる"
     }
   ]
 }

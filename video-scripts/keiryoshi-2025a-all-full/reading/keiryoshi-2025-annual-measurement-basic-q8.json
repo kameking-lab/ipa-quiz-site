@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。9。",
+      "say": "正解は4番。3つの係数を足すと9です。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "2エーエックス、プラス、ビー、イコール、6エックス、プラス、2からエー、イコール、3、ビー、イコール、2。",
+      "say": "4番の条件は、微分すると6エックス足す2で、マイナス1から0の積分が4です。まず2次式を微分すると、2エー掛けるエックス足すビーです。係数を比べるとエーは3、ビーは2です。積分すると、エックスの3乗足す2乗足すシー掛けるエックスです。上端0では0、下端マイナス1ではマイナスシーなので、差はシーです。積分が4なのでシーは4です。3、2、4を足すと9になります。",
       "transform_codes": [
         "formula"
       ],
@@ -143,7 +143,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、微分条件だけでなく積分条件からcを求める必要がある。",
+      "say": "1番の4は、積分から分かったシーだけです。エーとビーも足します。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -151,7 +151,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、エー、イコール、3、ビー、イコール、2だがシー、イコール、4なので6ではない。",
+      "say": "2番の6は、微分した式のエックスの係数です。元の式のエーはその半分です。",
       "transform_codes": [
         "formula"
       ],
@@ -161,7 +161,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、係数和は3、プラス、2、プラス、4、イコール、9である。",
+      "say": "3番の8は、3と2と4の合計に合いません。",
       "transform_codes": [
         "formula"
       ],
@@ -171,7 +171,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、積分の下限、マイナス、1における符号を反映すると9となる。",
+      "say": "5番の10も、マイナス1の3乗と2乗の値を反映して求めた合計9と合いません。",
       "transform_codes": [
         "formula"
       ],
@@ -181,7 +181,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "積分はエー割る3、マイナス、ビー割る2、プラス、シー、イコール、シー、イコール、4なので和は9。",
+      "say": "微分から先にエーとビーを決め、積分の条件で残ったシーを決めます。",
       "transform_codes": [
         "format",
         "formula"
@@ -195,7 +195,7 @@
       "verdict": "incorrect",
       "judgement_span": "4",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -203,7 +203,7 @@
       "verdict": "incorrect",
       "judgement_span": "6",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "8",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -219,7 +219,7 @@
       "verdict": "correct",
       "judgement_span": "9",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "10",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -281,6 +281,43 @@
       "literal": "/",
       "meaning": "区切りまたは記号",
       "reading": "割る"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "微分と積分から3つの係数を求める",
+      "rows": [
+        [
+          "微分から係数を比較",
+          "2a = 6、b = 2、よってa = 3"
+        ],
+        [
+          "積分した式",
+          "x³ + x² + cx"
+        ],
+        [
+          "上端から下端の値を引く",
+          "0 − (−1 + 1 − c) = c = 4"
+        ],
+        [
+          "係数の和",
+          "3 + 2 + 4 = 9"
+        ]
+      ],
+      "progressive": true,
+      "caption": "微分で消える定数cは積分条件から決まる",
+      "pinned_numbers": [
+        [
+          "微分の条件",
+          "f′(x) = 6x + 2"
+        ],
+        [
+          "積分の条件",
+          "−1から0までの積分が4"
+        ]
+      ]
     }
   ]
 }

@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[1]",
-      "say": "正解は1番。測定計画を立案する段階では、測定システムに必要な測定の精確さを把握しておく必要はない。",
+      "say": "答えは1番。どこまで精確に測る必要があるかは、計画段階で確かめます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "計画段階で必要な精確さを決めなければ、測定システムの適否を判断できない。",
+      "say": "1番は、必要な精確さを測定計画の段階で把握しなくてもよいとしています。基準にどこまで近い値が必要かを先に決めないと、選んだ機器や手順で目的を達成できるか判断できません。",
       "transform_codes": [],
       "choice_label": "1"
     },
@@ -141,7 +141,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、ジェイシーエスエスの校正サービスを利用することはトレーサビリティ確保の方法となる。",
+      "say": "2番は、計量法の制度に基づく校正サービスの利用です。基準と比べた記録をたどり、測定結果を基準につなげられます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、作業の標準化とその標準に基づく教育により、担当者による作業の差を抑えられる。",
+      "say": "3番は、作業の手順をそろえ、その手順で教育する取り組みです。担当者が変わっても測り方がばらばらになるのを防ぎます。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -159,7 +159,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、要求を満たさなければ、機器や校正方式等の改善を検討する。",
+      "say": "4番は、今の仕組みで必要な精確さが得られない場合です。測定器や、基準と照らし合わせる校正の方法を見直します。",
       "transform_codes": [],
       "choice_label": "4"
     },
@@ -167,7 +167,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、測定結果を利用する生産・品質・安全管理部門との連携が必要である。",
+      "say": "5番は、生産や品質、安全を担当する部署との連携です。結果を使う人と、必要な情報や精確さを共有します。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -175,7 +175,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "計画段階で必要な精確さを決めなければ、測定システムの適否を判断できない。",
+      "say": "必要な精確さを先に決め、機器、校正、担当者の手順がそれを満たすか確認します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -184,41 +184,41 @@
     {
       "choice_label": "1",
       "verdict": "correct",
-      "judgement_span": "測定計画を立案する段階では、測定システムに必要な測定の精確さを把握しておく必要はない。",
-      "error_span": "測定計画を立案する段階では、測定システムに必要な測定の精確さを把握しておく必要はない",
-      "reason_mode": "brief",
+      "judgement_span": "把握しておく必要はない",
+      "error_span": "把握しておく必要はない",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
-      "judgement_span": "トレーサビリティが必要な測定で使用する測定機器の校正に、計量法トレーサビリティ制度に基づく校正サービスを利用する。",
+      "judgement_span": "計量法トレーサビリティ制度に基づく校正サービス",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
-      "judgement_span": "測定担当者の測定作業や業務を確実なものにするために、測定作業の標準化や社内規格の制定により、測定作業や業務を統一的なものにすると同時に、それを基にした教育・訓練を行う。",
+      "judgement_span": "それを基にした教育・訓練",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
       "choice_label": "4",
       "verdict": "incorrect",
-      "judgement_span": "現在の測定システムの精確さが不十分である場合は、測定機器の見直し、測定標準・校正方式の変更などにより、測定システムの改善を検討する必要がある。",
+      "judgement_span": "測定システムの改善を検討",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
-      "judgement_span": "計測管理では、生産管理、品質管理、安全管理など様々な関連部署との連携が重要になる。",
+      "judgement_span": "様々な関連部署との連携",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -227,6 +227,29 @@
       "literal": "JCSS",
       "meaning": "ラベルまたは略号",
       "reading": "ジェイシーエスエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "steps",
+      "title": "計測システムの計画と改善",
+      "rows": [
+        [
+          "計画",
+          "目的に必要な測定の精確さを明確にする"
+        ],
+        [
+          "実施",
+          "機器を校正し、手順と教育をそろえる"
+        ],
+        [
+          "改善",
+          "不足があれば機器や校正の方法を見直す"
+        ]
+      ],
+      "progressive": true,
+      "caption": "必要な精確さを起点に、測定の仕組みを見直す"
     }
   ]
 }

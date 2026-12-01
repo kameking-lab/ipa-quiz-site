@@ -145,7 +145,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。13。",
+      "say": "答えは4番。ビーの圧力は、エーの圧力の13倍です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ピー、イコール、ロージーエイチよりビー割るエー、イコール、1分の13、イコール、13。",
+      "say": "4番では、どちらの管も液面の高さの差が1センチメートルです。問題で指定した水と水銀の密度は、1と13キログラム毎立方メートルです。重力加速度は共通で、毎秒毎秒9.8メートルです。液の高さによる圧力は、密度、重力加速度、高さの差を掛けて出します。高さと重力は同じなので、13を1で割った13倍です。1番の2は管の内径の比で、2番の6.5は密度の比をその内径の比で割った値です。管の太さは計算に入りません。3番の9.8は両方に共通の重力加速度です。5番の26は密度の比に内径の比を掛けています。",
       "transform_codes": [
         "format",
         "formula"
@@ -166,7 +166,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "管径は同じ液面差に対する圧力に影響しない。",
+      "say": "液面の高さの差が同じなら、圧力差の比は液体の密度の比になります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -177,7 +177,7 @@
       "verdict": "incorrect",
       "judgement_span": "2",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -185,7 +185,7 @@
       "verdict": "incorrect",
       "judgement_span": "6.5",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "9.8",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     },
     {
@@ -201,7 +201,7 @@
       "verdict": "correct",
       "judgement_span": "13",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "26",
       "error_span": null,
-      "reason_mode": "omitted_trivial",
+      "reason_mode": "brief",
       "covered_by": "reason-main"
     }
   ],
@@ -283,6 +283,43 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/keishitsu-q7.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "同じ液面差を示す2つの圧力計",
+      "rows": [
+        [
+          "液柱による圧力差",
+          "密度 × 重力加速度 × 高さの差"
+        ],
+        [
+          "共通の要素を消す",
+          "Bの圧力 ÷ Aの圧力 = 13 ÷ 1"
+        ],
+        [
+          "圧力の比",
+          "13倍"
+        ]
+      ],
+      "progressive": true,
+      "caption": "管の内径は、液面差が同じときの圧力比に入らない",
+      "pinned_numbers": [
+        [
+          "両方の液面差",
+          "1 cm"
+        ],
+        [
+          "問題指定の密度",
+          "水1、水銀13 kg/m³"
+        ],
+        [
+          "重力加速度",
+          "9.8 m/s²"
+        ]
       ]
     }
   ]

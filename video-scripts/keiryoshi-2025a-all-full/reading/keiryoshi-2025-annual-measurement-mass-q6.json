@@ -123,7 +123,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[5]",
-      "say": "正解は5番。吸収線量。グレイ。ジュール掛けるキログラムのマイナス1乗。",
+      "say": "答えは5番。吸収線量の式にあるジュールは、エスアイ基本単位だけの表し方になっていません。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "ジェイ kgのマイナス1乗は吸収線量の組立単位表示としては正しいが、ジェイは基本単位ではない。",
+      "say": "5番のグレイは、物が受け取った放射線のエネルギーを、その物の質量で割った量の単位です。ジュール毎キログラムでも大きさは合っています。ただしジュールは、キログラム、メートルの2乗、秒の逆2乗を組み合わせた単位です。キログラムで割ると、メートルの2乗を秒の2乗で割った形になります。",
       "transform_codes": [
         "formula",
         "label"
@@ -144,7 +144,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、周波数の基本単位表示はsのマイナス1乗である。",
+      "say": "1番のヘルツは、1秒に何回かを表すので、秒の逆数です。",
       "transform_codes": [
         "formula"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、力はkg m sのマイナス2乗で表される。",
+      "say": "2番のニュートンは、質量に加速度を掛けた力です。キログラムにメートル毎秒毎秒を掛けた形になります。",
       "transform_codes": [
         "formula"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、圧力は力を面積で割ったkg mのマイナス1乗 sのマイナス2乗である。",
+      "say": "3番のパスカルは力を面積で割った圧力です。力の単位をメートルの2乗で割ります。",
       "transform_codes": [
         "formula"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-4",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、仕事率はエネルギーを時間で割ったkg mの2乗 sのマイナス3乗である。",
+      "say": "4番のワットは、エネルギーを時間で割った仕事率です。ジュールを秒で割り、基本単位に直します。",
       "transform_codes": [
         "formula"
       ],
@@ -184,7 +184,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "基本単位だけならmの2乗 sのマイナス2乗となる。",
+      "say": "エスアイ基本単位だけで書く問題では、ジュールやニュートンなどの組立単位も分解します。",
       "transform_codes": [
         "formula"
       ],
@@ -197,7 +197,7 @@
       "verdict": "incorrect",
       "judgement_span": "周波数／Hz／s⁻¹",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "力／N／kg m s⁻²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "圧力／Pa／kg m⁻¹ s⁻²",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -221,15 +221,15 @@
       "verdict": "incorrect",
       "judgement_span": "仕事率／W／kg m² s⁻³",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-4"
     },
     {
       "choice_label": "5",
       "verdict": "correct",
-      "judgement_span": "吸収線量／Gy／J kg⁻¹",
-      "error_span": "吸収線量／Gy／J kg⁻¹",
-      "reason_mode": "brief",
+      "judgement_span": "J kg⁻¹",
+      "error_span": "J kg⁻¹",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     }
   ],
@@ -280,6 +280,31 @@
         "choices[3]",
         "choices[4]",
         "choices[5]"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "グレイをSI基本単位だけで書く",
+      "rows": [
+        [
+          "エネルギーの単位",
+          "1 J = 1 kg·m²/s²"
+        ],
+        [
+          "1 kgで割る",
+          "1 Gy = 1 m²/s²"
+        ]
+      ],
+      "progressive": true,
+      "caption": "ジュールを分解すると、質量の単位が消える",
+      "pinned_numbers": [
+        [
+          "吸収線量",
+          "1 Gy = 1 J/kg"
+        ]
       ]
     }
   ]

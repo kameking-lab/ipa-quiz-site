@@ -144,7 +144,7 @@
       "id": "reveal",
       "role": "reveal",
       "source_ref": "choices[4]",
-      "say": "正解は4番。エム掛けるジーからエフを引き、エム掛けるジーで割った値にエルを掛ける。",
+      "say": "正解は4番。棒の重さから持ち上げる力を引き、棒の重さで割った割合に、棒の長さを掛けます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "reason-main",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "ビー回りの釣合いはエフエル、イコール、エムジー括弧エル、マイナス、エックス括弧閉じ。",
+      "say": "4番では、棒の長さがエル、質量がエムで、左端に上向きの力エフを加えます。右端ビーを支点として、回そうとする力の効果を比べます。左端の力の効果は、エフにエルを掛けた値です。重さの効果は、エムジーにビーから重心までの距離を掛けた値です。この2つが等しいので、右からの距離はエフ掛けるエルをエムジーで割った値です。これを全長から引くと、左からの距離です。",
       "transform_codes": [
         "formula"
       ],
@@ -164,7 +164,7 @@
       "id": "reason-1",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、距離は通常0からエルであり、この式はエル以上となり得る。",
+      "say": "1番は棒の重さを持ち上げる力で割っています。その比だと1より大きくなり、求める距離が棒より長くなります。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "reason-2",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "2番は、支点ビーからのモーメントにはエムジーを用いる。",
+      "say": "2番は重さから力を引いた値を、持ち上げる力で割っています。支点からの距離を求める式の分母は重さです。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "reason-3",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、重心までの距離が負になる式ではない。",
+      "say": "3番は力から重さを引き、力で割っています。この順番では重心までの距離が負になります。",
       "transform_codes": [],
       "choice_label": "3"
     },
@@ -192,7 +192,7 @@
       "id": "reason-5",
       "role": "reason",
       "source_ref": "choices[5]",
-      "say": "5番は、分子の符号が逆で、距離が負になる。",
+      "say": "5番は分母の重さが合っていますが、分子で力から重さを引いています。重さから力を引く順番です。",
       "transform_codes": [],
       "choice_label": "5"
     },
@@ -200,7 +200,7 @@
       "id": "summary",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "従ってエックス、イコール、括弧エムジー、マイナス、エフ括弧閉じエル割る括弧エムジー括弧閉じ。",
+      "say": "支点となる右端から重心までを求め、棒の全長から引くと、左端から重心までの距離になります。",
       "transform_codes": [
         "format",
         "formula"
@@ -213,24 +213,24 @@
       "choice_label": "1",
       "verdict": "incorrect",
       "judgement_span": "(Mg/F)L",
-      "error_span": "(Mg/F)L",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-1"
     },
     {
       "choice_label": "2",
       "verdict": "incorrect",
       "judgement_span": "((Mg−F)/F)L",
-      "error_span": "((Mg−F)/F)L",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-2"
     },
     {
       "choice_label": "3",
       "verdict": "incorrect",
       "judgement_span": "((F−Mg)/F)L",
-      "error_span": "((F−Mg)/F)L",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-3"
     },
     {
@@ -238,15 +238,15 @@
       "verdict": "correct",
       "judgement_span": "((Mg−F)/(Mg))L",
       "error_span": null,
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "reason-main"
     },
     {
       "choice_label": "5",
       "verdict": "incorrect",
       "judgement_span": "((F−Mg)/(Mg))L",
-      "error_span": "((F−Mg)/(Mg))L",
-      "reason_mode": "brief",
+      "error_span": null,
+      "reason_mode": "detailed",
       "covered_by": "reason-5"
     }
   ],
@@ -315,6 +315,43 @@
       "gist_note": "",
       "source_images": [
         "/images/questions/keiryoshi/ichiki-q13.png"
+      ]
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "reason-main",
+      "kind": "calc",
+      "title": "棒をわずかに持ち上げる力と重心",
+      "rows": [
+        [
+          "Bまわりの回転のつり合い",
+          "FL = Mg(L − x)"
+        ],
+        [
+          "Bから重心までの距離",
+          "L − x = FL/(Mg)"
+        ],
+        [
+          "Aから重心までの距離",
+          "x = L − FL/(Mg)"
+        ]
+      ],
+      "progressive": true,
+      "caption": "右端Bを支点とする回転のつり合いを使う",
+      "pinned_numbers": [
+        [
+          "棒の長さ",
+          "L（長さ）"
+        ],
+        [
+          "持ち上げる力",
+          "F（力）"
+        ],
+        [
+          "棒の重さ",
+          "Mg（力）"
+        ]
       ]
     }
   ]
