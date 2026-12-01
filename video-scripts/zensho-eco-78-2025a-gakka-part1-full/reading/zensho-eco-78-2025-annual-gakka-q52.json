@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオの選択肢、法定外福利制度です。",
+      "say": "正解はオ。会社が任意に設ける法定外福利制度です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "住宅補助や資格取得支援などを企業が任意で設けるものは法定外福利制度に当たる。",
+      "say": "オは法定外福利制度でした。法定外とは法律で用意する義務が決まっていないことです。会社が、例えば住宅費や資格試験の費用を独自に補助します。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。健康保険は傷病や出産等に対する公的な給付で、企業独自の住宅補助とは別である。",
+      "say": "アは健康保険でした。所定の医療などに備える公的な保険で、会社独自の住宅補助ではありません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。労災保険の対象は仕事や通勤に伴う傷病などで、受験料の補助には用いない。",
+      "say": "イは労災保険でした。仕事や通勤によるけがや病気が対象の保険です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。雇用保険は失業などに備える制度で、個々の企業の判断で給付の種類を自由に決める制度ではない。",
+      "say": "ウは雇用保険でした。失業したときなどに働く人の生活を支える制度です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。厚生年金保険は老齢、障害、死亡に備えるもので、会社の資格取得支援を指さない。",
+      "say": "エは厚生年金保険でした。老齢などに対する年金給付の制度で、資格試験の費用の補助とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "健康保険は傷病や出産等に対する公的な給付で、企業独自の住宅補助とは別である。",
+      "say": "会社が独自に用意する住宅補助や資格取得の支援は、法律で義務付けられた保険と区別します。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "verdict": "incorrect",
       "judgement_span": "健康保険",
       "error_span": "健康保険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -207,7 +207,7 @@
       "verdict": "incorrect",
       "judgement_span": "労災保険",
       "error_span": "労災保険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -215,7 +215,7 @@
       "verdict": "incorrect",
       "judgement_span": "雇用保険",
       "error_span": "雇用保険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -223,7 +223,7 @@
       "verdict": "incorrect",
       "judgement_span": "厚生年金保険",
       "error_span": "厚生年金保険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -240,6 +240,28 @@
       "literal": "~",
       "meaning": "原文の記号または識別子",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "会社独自の福利制度",
+      "rows": [
+        [
+          "法定外福利",
+          "住宅費や資格取得費用の補助など"
+        ],
+        [
+          "公的な保険",
+          "法律に基づく健康保険や厚生年金保険など"
+        ]
+      ],
+      "caption": "法律で決まる制度と会社が任意に設ける制度"
     }
   ]
 }

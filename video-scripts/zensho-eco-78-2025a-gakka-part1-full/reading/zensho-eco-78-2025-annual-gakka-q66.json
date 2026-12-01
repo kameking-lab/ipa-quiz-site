@@ -151,7 +151,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる、指定された部分は正しいです。",
+      "say": "正解はまる。仕向港までの海上運賃と保険料を売り手が負担するのは、シーアイエフ価格です。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "シーアイエフでは売り手が仕向港までの海上運賃と保険料を負担する。記述の価格条件と合っている。",
+      "say": "まるはシーアイエフ価格で正しいという判断でした。仕向港とは荷物を到着させる港です。この条件では、売り手がそこまでの海上運賃と保険料を手配し、負担します。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。片落としは日数計算の方法であり、海上輸送費や保険料を含む価格条件ではない。",
+      "say": "アは片落としでした。期間の初日か最終日の片方を数えない方法です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。3000という数値は、価格を構成する費用や負担者についての用語に当たらない。",
+      "say": "イは3000でした。数値なので、貿易でどちらが費用を持つかを表す用語ではありません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -189,7 +189,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。エフオービーでは一般に仕向港までの運賃、保険は買い手が手配する。売り手が負担するシーアイエフとは異なる。",
+      "say": "ウはエフオービー価格でした。本船への積込みまでが売り手側で、仕向港までの海上運賃や保険を売り手が負担する条件とは異なります。",
       "transform_codes": [
         "format",
         "label"
@@ -200,7 +200,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。度量衡は長さ、容量、重さなどの計量に関する概念で、輸送費の分担は示さない。",
+      "say": "エは度量衡でした。長さや容積、重さを量るときに使う用語です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -208,7 +208,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢について。利回りは投資額に対する収益の割合を示すものであり、輸送費を含めた取引条件ではない。",
+      "say": "オは利回りでした。投じたお金に対しどれくらい収益を得るかを示す割合です。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -216,7 +216,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "片落としは日数計算の方法であり、海上輸送費や保険料を含む価格条件ではない。",
+      "say": "シーアイエフでは、売り手が目的の港までの運賃と保険料を負担します。",
       "transform_codes": [
         "format"
       ],
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "片落とし",
       "error_span": "片落とし",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -245,7 +245,7 @@
       "verdict": "incorrect",
       "judgement_span": "3,000",
       "error_span": "3,000",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -253,7 +253,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＦＯＢ価格",
       "error_span": "ＦＯＢ価格",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -261,7 +261,7 @@
       "verdict": "incorrect",
       "judgement_span": "度量衡",
       "error_span": "度量衡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -269,7 +269,7 @@
       "verdict": "incorrect",
       "judgement_span": "利回り",
       "error_span": "利回り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -293,6 +293,27 @@
       "literal": "FOB",
       "meaning": "原文の記号または識別子",
       "reading": "エフオービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "貿易で費用を負担する範囲",
+      "rows": [
+        [
+          "CIF",
+          "売り手が仕向港までの海上運賃と保険料を負担"
+        ],
+        [
+          "FOB",
+          "売り手は本船への積込みまでを負担"
+        ]
+      ],
+      "caption": "設問は仕向港までの海上運賃と保険料"
     }
   ]
 }

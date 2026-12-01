@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[エ]",
-      "say": "正解はエの選択肢、夜、濃い味です。",
+      "say": "正解はエ。夕食向けで、濃い味付けの商品が入る区分です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エは夜に食べる濃い味の商品です。スパイスを利かせた夕食用という二つの条件を満たします。",
+      "say": "エは夜向けで濃い味でした。ポジショニングは、商品が他とどう違うかを示すことです。新商品は夕食向けで、濃厚なスパイスを使うので、その2つが合う区分に入ります。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。アは朝に食べる薄味の商品です。新商品は濃い味の夕食用です。",
+      "say": "アは朝向けで薄味でした。夕食向けという時間も、濃い味付けという条件も違います。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -165,7 +165,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。イは夜に食べる薄味の商品です。夕食用という条件を満たしますが、濃厚なスパイスという特徴が合いません。",
+      "say": "イは夜向けですが薄味でした。夜は合っています。スパイスの利いた濃い味に合いません。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -173,7 +173,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。ウは朝に食べる濃い味の商品です。味は一致しますが、夕食用という条件を満たしません。",
+      "say": "ウは濃い味ですが朝向けでした。味は合っていますが、食べる時間は夕食です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -181,7 +181,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[エ]",
-      "say": "新商品は濃い味の夕食用です。",
+      "say": "商品の立ち位置は、食べる時間と味の濃さの両方が合うところで決まります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -208,7 +208,7 @@
       "verdict": "incorrect",
       "judgement_span": "ウ",
       "error_span": "ウ",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -258,6 +258,37 @@
       "literal": "A",
       "meaning": "原文の記号または識別子",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "compare",
+      "title": "食べる時間と味の濃さを比べる",
+      "rows": [
+        [
+          "ア",
+          "朝向け、薄味"
+        ],
+        [
+          "イ",
+          "夜向け、薄味"
+        ],
+        [
+          "ウ",
+          "朝向け、濃い味"
+        ],
+        [
+          "エ",
+          "夜向け、濃い味"
+        ]
+      ],
+      "caption": "新商品は夕食向けで濃いスパイス味"
     }
   ]
 }

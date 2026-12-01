@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、見積依頼書です。",
+      "say": "正解はイ。買い手から価格や納期の提示を求める見積依頼書です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "買い手が仕様などの条件を示し、価格や納期を提示してもらうために送る書類が見積依頼書である。",
+      "say": "イは見積依頼書でした。見積もりとは、価格などを前もって示すことです。買い手は必要な品や数量を示し、価格や納期を知らせてほしいと頼みます。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。物品受領書は納品された商品を受け取ったことを示す。取引条件を示して価格を尋ねる書類とは時点が違う。",
+      "say": "アは物品受領書でした。品を受け取ったと知らせる書類で、注文する前に条件を聞く書類ではありません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。見積書は依頼を受けた売り手が、価格や条件を回答するために作成する書類である。",
+      "say": "ウは見積書でした。売り手が、どれくらいの価格や期間で提供できるかを示す回答です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "取引条件を示して価格を尋ねる書類とは時点が違う。",
+      "say": "見積もりを求める書類は買い手から、価格や納期を示す見積書は売り手から送ります。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "物品受領書",
       "error_span": "物品受領書",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "見積書",
       "error_span": "見積書",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -218,6 +218,27 @@
       "literal": "⒜",
       "meaning": "原文の記号または識別子",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s13"
+      ],
+      "kind": "steps",
+      "title": "見積もりの依頼と回答",
+      "rows": [
+        [
+          "買い手",
+          "見積依頼書で価格・納期の提示を頼む"
+        ],
+        [
+          "売り手",
+          "見積書で価格・納期などを示す"
+        ]
+      ],
+      "caption": "書類をどちらが送るかを見る"
     }
   ]
 }

@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、問題認識です。",
+      "say": "正解はア。今の状態と望む状態のずれに気づく問題認識です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "荷物が載らない現在の状況と望む状況との差に気付く段階が問題認識である。",
+      "say": "アは問題認識でした。本文では使っている車に荷物が積めず、もっと載せたいという希望とのずれに気づきます。そこから新しい車を考え始めます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。第一想起は、ある商品分野を聞いたときに最初に思い浮かぶ銘柄などを指す。",
+      "say": "イは第一想起でした。ある種類の商品を聞いたとき、最初に思い浮かぶブランドなどを指します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。反復購買行動は同じ製品などを繰り返し買う行動である。ここでは保有車の問題に気付いた段階である。",
+      "say": "ウは反復購買行動でした。同じ商品や種類のものを繰り返し買う行動で、必要に気づく段階とは違います。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "第一想起は、ある商品分野を聞いたときに最初に思い浮かぶ銘柄などを指す。",
+      "say": "購買の出発点は、今のままでは困ることがあり、何かで解決したいと気づくことです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -160,7 +160,7 @@
       "verdict": "incorrect",
       "judgement_span": "第一想起",
       "error_span": "第一想起",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "反復購買行動",
       "error_span": "反復購買行動",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -212,6 +212,32 @@
       "literal": "⒜",
       "meaning": "原文の記号または識別子",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "購入の前後に見られる行動",
+      "rows": [
+        [
+          "問題認識",
+          "現状と望む状態にずれがあると気づく"
+        ],
+        [
+          "第一想起",
+          "ある商品分野で最初に思い浮かべる"
+        ],
+        [
+          "反復購買",
+          "繰り返し購入する"
+        ]
+      ],
+      "caption": "設問は買う必要に気づく段階"
     }
   ]
 }

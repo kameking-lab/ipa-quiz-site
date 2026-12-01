@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢、最寄品です。",
+      "say": "正解はウ。手近な店で気軽に買う最寄品です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "最寄品は食料品など、身近な店で頻繁に、比較にあまり時間をかけずに購入する消費財である。",
+      "say": "ウは最寄品でした。例えば食料品など、必要になったら身近な店へ行き、長く比較せず買う品です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。専門品は購入頻度が低く、購入者が銘柄や販売店を選んで探すような品物をいう。",
+      "say": "アは専門品でした。銘柄などにこだわりがあり、手間をかけても欲しい品です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。原材料は製品をつくるための素材であり、一般消費者が日常的に買う商品を指さない。",
+      "say": "イは原材料でした。商品を作るために使われる素材です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。買回品は購入前に複数の店の商品を比較する消費財で、日用品の購買とは違う。",
+      "say": "エは買回品でした。品質や価格を比べてから買う品です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢について。設備は機械など生産活動に使う資産で、ここで問われる消費財の区分ではない。",
+      "say": "オは設備でした。企業が生産などの仕事で繰り返し使う機械などです。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "専門品は購入頻度が低く、購入者が銘柄や販売店を選んで探すような品物をいう。",
+      "say": "最寄品は、普段よく買うため、近い店で少ない手間で手に入ることが重要です。",
       "transform_codes": [
         "format"
       ],
@@ -196,7 +196,7 @@
       "verdict": "incorrect",
       "judgement_span": "専門品",
       "error_span": "専門品",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -204,7 +204,7 @@
       "verdict": "incorrect",
       "judgement_span": "原材料",
       "error_span": "原材料",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -220,7 +220,7 @@
       "verdict": "incorrect",
       "judgement_span": "買回品",
       "error_span": "買回品",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -228,8 +228,34 @@
       "verdict": "incorrect",
       "judgement_span": "設備",
       "error_span": "設備",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "消費者が買う品の分け方",
+      "rows": [
+        [
+          "最寄品",
+          "日常的に近い店で買う"
+        ],
+        [
+          "買回品",
+          "品質や価格などを比べて買う"
+        ],
+        [
+          "専門品",
+          "希望する品を手間をかけて探す"
+        ]
+      ],
+      "caption": "どれくらい手間をかけて選ぶかを確認"
     }
   ]
 }

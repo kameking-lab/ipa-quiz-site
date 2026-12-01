@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、健康保険です。",
+      "say": "正解はア。業務外の医療や所定の出産手当金に関わる健康保険です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "健康保険は業務外の病気、けがに対する療養の給付を行う。一定の要件の下で出産手当金も支給される。",
+      "say": "アは健康保険でした。仕事以外で病気やけがをしたとき、医療費の負担を支えます。また、条件を満たす産前産後休業では、出産手当金が給付されます。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。労災保険は業務、通勤に起因する災害を対象にし、一般の産前産後休業の補償を行う制度ではない。",
+      "say": "イは労災保険でした。仕事中や通勤中のけがなどが対象です。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。雇用保険の育児休業給付は育児のために休業するときの制度で、健康保険の出産手当金とは異なる。",
+      "say": "ウは雇用保険でした。失業時の給付のほか、条件を満たす育児休業などを支えます。産前産後の手当とは分けます。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。厚生年金保険には障害年金などがあるが、一般的な治療費の給付は健康保険の役割である。",
+      "say": "エは厚生年金保険でした。老齢などに備える年金制度です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢について。企業が任意に設ける福利厚生は、公的医療保険による傷病、出産時の給付とは区別する。",
+      "say": "オは法定外福利制度でした。会社が任意にできる補助などで、設問の公的保険とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "労災保険は業務、通勤に起因する災害を対象にし、一般の産前産後休業の補償を行う制度ではない。",
+      "say": "仕事と関係のない病気やけがの治療と、所定の産前産後休業の手当は健康保険で扱います。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "verdict": "incorrect",
       "judgement_span": "労災保険",
       "error_span": "労災保険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "厚生年金保険",
       "error_span": "厚生年金保険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "法定外福利制度",
       "error_span": "法定外福利制度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -244,6 +244,32 @@
       "literal": "~",
       "meaning": "原文の記号または識別子",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "病気や休業を支える制度",
+      "rows": [
+        [
+          "健康保険",
+          "業務外の医療や所定の出産手当金"
+        ],
+        [
+          "労災保険",
+          "仕事や通勤によるけがなど"
+        ],
+        [
+          "雇用保険",
+          "失業や所定の育児休業など"
+        ]
+      ],
+      "caption": "産前産後休業の出産手当金は健康保険"
     }
   ]
 }

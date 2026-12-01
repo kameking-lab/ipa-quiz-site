@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、商品仕様書です。",
+      "say": "正解はイ。製品の具体的な要件を示す商品仕様書です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "商品仕様書は、企画をもとに製品の寸法、機能、材料などの要件を具体的に定めます。",
+      "say": "イは商品仕様書でした。仕様とは、商品が備える具体的な条件です。形、大きさ、材料、性能などを示し、作る人同士が完成した姿をそろえられるようにします。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。取扱説明書は、購入者や利用者に製品の操作や注意事項を伝える書類です。",
+      "say": "アは取扱説明書でした。できあがった商品を買った人に、使い方や注意点を伝える書類です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。業務提案書は、課題に対する業務上の施策や取り組み方を提案する書類です。",
+      "say": "ウは業務提案書でした。仕事をどう進めるかを提案する資料で、商品の寸法や性能を確定する仕様書とは違います。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "取扱説明書は、購入者や利用者に製品の操作や注意事項を伝える書類です。",
+      "say": "企画の考え方を実際の商品にするには、性能や材料など、作る条件を具体的に示します。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "verdict": "incorrect",
       "judgement_span": "取扱説明書",
       "error_span": "取扱説明書",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -170,7 +170,7 @@
       "verdict": "incorrect",
       "judgement_span": "業務提案書",
       "error_span": "業務提案書",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -209,6 +209,32 @@
       "literal": "⒜",
       "meaning": "原文の記号または識別子",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "商品に関わる書類",
+      "rows": [
+        [
+          "商品仕様書",
+          "大きさ、性能、材料などを示す"
+        ],
+        [
+          "取扱説明書",
+          "使い方と注意点を伝える"
+        ],
+        [
+          "業務提案書",
+          "仕事の進め方などを提案する"
+        ]
+      ],
+      "caption": "作る条件を示すのは商品仕様書"
     }
   ]
 }

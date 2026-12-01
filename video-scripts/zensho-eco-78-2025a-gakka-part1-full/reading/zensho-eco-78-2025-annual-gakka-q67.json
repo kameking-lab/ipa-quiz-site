@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[オ]",
-      "say": "正解はオの選択肢、利回りです。",
+      "say": "正解はオ。予想配当金を投資した額と比べる、配当利回りです。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "予想配当金を株式に投じた金額で割った値は、配当利回りに当たる。",
+      "say": "オは利回りでした。この問題の利益は株を持って受け取る配当金です。その予想額を、株の購入に投じた金額で割った割合が配当利回りです。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "まるについて。指値は注文する価格を指定することを指し、予想配当金を投資額で割った値の呼び名ではない。",
+      "say": "まるは指値で正しいでした。指値は株などを売買するときに、注文の価格を指定することです。",
       "transform_codes": [],
       "choice_label": "○"
     },
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。片落としは期間の日数を数える方法であり、投資収益の比率とは異なる。",
+      "say": "アは片落としでした。期間の日数を求める数え方で、投資の割合を表す言葉ではありません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。予想配当の投資額に対する割合を問うので、特定の金額3000を当てはめる理由はない。",
+      "say": "イは3000でした。ここで求めるのは決まった金額ではなく、投資額に対する配当の割合です。",
       "transform_codes": [
         "number_unit"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。エフオービー価格は貿易取引条件に関する用語で、株式投資の収益性を示さない。",
+      "say": "ウはエフオービー価格でした。貿易で費用を負担する条件で、株式の配当とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。度量衡は長さ、容積、重さなどを量る仕組みで、配当金の比率を指すものではない。",
+      "say": "エは度量衡でした。長さ、容積、重さを量ることに関わる用語です。",
       "transform_codes": [
         "format"
       ],
@@ -214,7 +214,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[オ]",
-      "say": "指値は注文する価格を指定することを指し、予想配当金を投資額で割った値の呼び名ではない。",
+      "say": "受け取りが見込まれる配当金が、投じたお金のどれくらいになるかを表す割合です。",
       "transform_codes": [
         "format"
       ],
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "○：下線部が正しい",
       "error_span": "○：下線部が正しい",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "片落とし",
       "error_span": "片落とし",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "3,000",
       "error_span": "3,000",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＦＯＢ価格",
       "error_span": "ＦＯＢ価格",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -259,7 +259,7 @@
       "verdict": "incorrect",
       "judgement_span": "度量衡",
       "error_span": "度量衡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     },
     {
@@ -286,6 +286,27 @@
       "literal": "FOB",
       "meaning": "原文の記号または識別子",
       "reading": "エフオービー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "株式の売買と配当の用語",
+      "rows": [
+        [
+          "指値",
+          "売買するときの価格を指定"
+        ],
+        [
+          "配当利回り",
+          "投資額に占める予想配当金の割合"
+        ]
+      ],
+      "caption": "金額の指定と収益の割合を分ける"
     }
   ]
 }

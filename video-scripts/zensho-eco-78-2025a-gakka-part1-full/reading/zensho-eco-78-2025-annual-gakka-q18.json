@@ -107,7 +107,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、外部情報探索です。",
+      "say": "正解はイ。自分の記憶の外から情報を集める外部情報探索です。",
       "transform_codes": [
         "label"
       ],
@@ -117,7 +117,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "インターネットで他者の評価やメーカーの情報を得るのは、記憶の外からの情報探索である。",
+      "say": "イは外部情報探索でした。本文ではウェブで新製品の情報を調べています。自分の記憶の外にある場所から情報を取りに行くため、外部の探索です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。以前の体験や知っている情報を記憶から思い出すのが内部情報探索である。",
+      "say": "アは内部情報探索でした。以前に使った車など、自分の経験や記憶を思い出して情報を得ます。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -133,7 +133,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。情報感度は世の中の情報や変化に気付く力を指し、本文で問われる情報源の区分ではない。",
+      "say": "ウは情報感度でした。必要そうな情報にどれだけ気づきやすいかという性質で、今回の情報の集め方の名前ではありません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -141,7 +141,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "以前の体験や知っている情報を記憶から思い出すのが内部情報探索である。",
+      "say": "買うために必要な情報を、記憶から取り出したか、ウェブなどから新しく得たかで区別します。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -152,7 +152,7 @@
       "verdict": "incorrect",
       "judgement_span": "内部情報探索",
       "error_span": "内部情報探索",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -168,7 +168,7 @@
       "verdict": "incorrect",
       "judgement_span": "情報感度",
       "error_span": "情報感度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -212,6 +212,27 @@
       "literal": "⒝",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10"
+      ],
+      "kind": "compare",
+      "title": "商品を調べるときの情報源",
+      "rows": [
+        [
+          "外部情報探索",
+          "ウェブの記事などを新しく調べる"
+        ],
+        [
+          "内部情報探索",
+          "以前の経験などを思い出す"
+        ]
+      ],
+      "caption": "自分の外から得たか、記憶から取り出したか"
     }
   ]
 }

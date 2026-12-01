@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、注文を受けたことを買い手に伝える書類のことです。",
+      "say": "正解はア。売り手から買い手へ、注文を受けたと知らせる書類です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "注文内容を受け付けたことを売り手から買い手に知らせる書類が注文請書である。",
+      "say": "アは注文を受けたと買い手に伝える書類でした。注文請書は売り手が出します。どの注文を受け付けたかを確認できるようにします。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。商品の代金の支払いを求める書類は請求書である。注文請書は代金を請求するために発行するものではない。",
+      "say": "イは注文した商品の代金を求める書類でした。それは、支払いを求める請求書です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -151,7 +151,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。代金を受領した事実を示す書類は領収証である。注文の承諾を伝える注文請書とは用途が違う。",
+      "say": "ウは代金を受け取った証拠となる書類でした。支払った事実を示す領収証の役割です。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -159,7 +159,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "注文請書は代金を請求するために発行するものではない。",
+      "say": "注文請書は注文の受付を知らせるもので、後で代金を請求したり受領を証明したりする書類とは違います。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -178,7 +178,7 @@
       "verdict": "incorrect",
       "judgement_span": "注文を受けた商品の代金を請求する書類のこと。",
       "error_span": "注文を受けた商品の代金を請求する書類のこと。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -186,7 +186,7 @@
       "verdict": "incorrect",
       "judgement_span": "商品代金の受け払いの証拠となる書類のこと。",
       "error_span": "商品代金の受け払いの証拠となる書類のこと。",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -218,6 +218,32 @@
       "literal": "⒝",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "取引でやり取りする書類",
+      "rows": [
+        [
+          "注文請書",
+          "注文を受け付けたこと"
+        ],
+        [
+          "請求書",
+          "代金を支払ってほしいこと"
+        ],
+        [
+          "領収証",
+          "代金を受け取ったこと"
+        ]
+      ],
+      "caption": "何を伝えるための書類かを確認"
     }
   ]
 }

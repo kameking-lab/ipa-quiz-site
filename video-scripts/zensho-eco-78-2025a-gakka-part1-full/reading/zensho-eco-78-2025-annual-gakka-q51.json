@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢、雇用保険です。",
+      "say": "正解はウ。失業や所定の育児・介護休業を支える雇用保険です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "雇用保険には失業等給付、育児休業等給付、介護休業給付などがある。",
+      "say": "ウは雇用保険でした。給付とは制度から受け取るお金などです。仕事を失った人の生活や仕事探しを支えます。条件を満たす育児休業や介護休業にも、給付があります。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。健康保険は主として業務外の傷病や出産に関する医療、現金給付を行う。",
+      "say": "アは健康保険でした。仕事の外で病気やけがをした場合などの医療を支える制度です。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。労災保険は業務や通勤に起因する災害について給付を行う。",
+      "say": "イは労災保険でした。仕事や通勤によるけがなどが対象で、失業したことの給付とは違います。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。厚生年金保険は老齢、障害、死亡に備える制度である。",
+      "say": "エは厚生年金保険でした。老齢、障害、死亡に対する年金などを扱います。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢について。法定外福利制度は企業が任意に設ける住宅補助などであり、公的な失業等給付の制度ではない。",
+      "say": "オは法定外福利制度でした。会社が自ら設ける補助などの制度です。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "健康保険は主として業務外の傷病や出産に関する医療、現金給付を行う。",
+      "say": "働く人の収入が失業や休業で途切れるとき、雇用保険から給付を受けられる場合があります。",
       "transform_codes": [
         "format"
       ],
@@ -201,7 +201,7 @@
       "verdict": "incorrect",
       "judgement_span": "健康保険",
       "error_span": "健康保険",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "法定外福利制度",
       "error_span": "法定外福利制度",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -242,6 +242,37 @@
       "literal": "~",
       "meaning": "原文の記号または識別子",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "働く人を支える保険の対象",
+      "rows": [
+        [
+          "雇用保険",
+          "失業、育児休業、介護休業など"
+        ],
+        [
+          "健康保険",
+          "業務外の病気やけがなど"
+        ],
+        [
+          "労災保険",
+          "仕事や通勤によるけがなど"
+        ],
+        [
+          "厚生年金保険",
+          "老齢、障害、死亡"
+        ]
+      ],
+      "caption": "失業や所定の休業は雇用保険"
     }
   ]
 }

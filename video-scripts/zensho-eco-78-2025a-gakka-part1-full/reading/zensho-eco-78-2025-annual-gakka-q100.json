@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ウ]",
-      "say": "正解はウの選択肢、丸1株式会社陽輪電鉄丸2株式会社月影商会です。",
+      "say": "正解はウ。宛名は陽輪電鉄、発行するのは月影商会です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "領収証の宛名丸1は支払った株式会社陽輪電鉄で、発行者丸2は代金を受け取った株式会社月影商会である。",
+      "say": "ウは宛名が陽輪電鉄、発行者が月影商会でした。宛名は書類を受け取る相手の名前です。事例で代金を払ったのは陽輪電鉄で、受け取った月影商会が領収証を発行します。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。宛名の陽輪電鉄は合うが、商品を納入して代金を受け取ったのは電華商会ではなく月影商会である。",
+      "say": "アは宛名が陽輪電鉄で、発行者が電華商会でした。支払った側は合っていますが、代金を受け取ったのは月影商会です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。宛名と発行者が逆である。購入して支払った陽輪電鉄が、代金を受け取った月影商会から領収証を受け取る。",
+      "say": "イは宛名が月影商会で、発行者が陽輪電鉄でした。払った側と受け取った側が逆です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[ウ]",
-      "say": "宛名の陽輪電鉄は合うが、商品を納入して代金を受け取ったのは電華商会ではなく月影商会である。",
+      "say": "領収証は、代金を受け取った会社が、支払った会社に渡します。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "verdict": "incorrect",
       "judgement_span": "①株式会社陽輪電鉄②株式会社電華商会",
       "error_span": "①株式会社陽輪電鉄②株式会社電華商会",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "①株式会社月影商会②株式会社陽輪電鉄",
       "error_span": "①株式会社月影商会②株式会社陽輪電鉄",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -232,6 +232,28 @@
       "literal": "②",
       "meaning": "原文の記号または識別子",
       "reading": "丸2"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "領収証の宛名と発行者",
+      "rows": [
+        [
+          "宛名",
+          "代金を支払った陽輪電鉄"
+        ],
+        [
+          "発行者",
+          "代金を受け取った月影商会"
+        ]
+      ],
+      "caption": "代金を受け取った側が発行する"
     }
   ]
 }

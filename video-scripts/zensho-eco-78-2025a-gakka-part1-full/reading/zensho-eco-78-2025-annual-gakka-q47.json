@@ -111,7 +111,7 @@
       "id": "s08",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、エーアイディーエムエー理論です。",
+      "say": "正解はイ。注意、興味、欲求、記憶、行動の順に進むアイドマ理論です。",
       "transform_codes": [
         "label"
       ],
@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "注意、興味、欲求、記憶、行動の頭文字はAttention、Interest、Desire、Memory、Actionであり、エーアイディーエムエーとなる。",
+      "say": "イはアイドマ理論でした。まず広告に気づき、興味を持ち、欲しいと思います。次にその商品を覚え、最後に買う行動へ進みます。覚える段階があることに注目します。",
       "transform_codes": [
         "format",
         "label"
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。エーアイディーエーエスには購入後の満足を意味するSatisfactionが入る。本文が示す記憶を経て行動に至る並びとは違う。",
+      "say": "アはアイダス理論でした。購入などの行動の後に、満足するかどうかを見る段階が入ります。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。エーアイエスエーエスにはネットなどでの検索と購入後の共有に当たるSearchとShareが含まれる。",
+      "say": "ウはアイサス理論でした。気になった商品を自分で検索し、使った感想などを共有する段階が入ります。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "注意、興味、欲求、記憶、行動の頭文字はAttention、Interest、Desire、Memory、Actionであり、エーアイディーエムエーとなる。",
+      "say": "欲しいと思った商品を覚え、後で買う流れを表すのがアイドマです。",
       "transform_codes": [
         "format",
         "label"
@@ -166,7 +166,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＡＩＤＡＳ理論",
       "error_span": "ＡＩＤＡＳ理論",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s10"
     },
     {
@@ -182,7 +182,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＡＩＳＡＳ理論",
       "error_span": "ＡＩＳＡＳ理論",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s11"
     }
   ],
@@ -266,6 +266,32 @@
       "literal": "AISAS",
       "meaning": "原文の記号または識別子",
       "reading": "エーアイエスエーエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s09",
+        "s10",
+        "s11"
+      ],
+      "kind": "compare",
+      "title": "広告を見てから買うまでの段階",
+      "rows": [
+        [
+          "AIDMA",
+          "注意、興味、欲求、記憶、行動"
+        ],
+        [
+          "AIDAS",
+          "注意、興味、欲求、行動、満足"
+        ],
+        [
+          "AISAS",
+          "注意、興味、検索、行動、共有"
+        ]
+      ],
+      "caption": "それぞれ記憶・満足・検索と共有に注目"
     }
   ]
 }

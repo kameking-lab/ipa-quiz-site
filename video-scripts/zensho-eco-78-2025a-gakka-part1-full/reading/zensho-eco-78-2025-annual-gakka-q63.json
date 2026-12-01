@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[ア]",
-      "say": "正解はアの選択肢、専門品です。",
+      "say": "正解はア。銘柄や品質にこだわって探す専門品です。",
       "transform_codes": [
         "label"
       ],
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "品質や銘柄への強いこだわりがある専門品を指す記述で、手軽に買う最寄品とは異なる。",
+      "say": "アは専門品でした。例として、欲しい銘柄が決まっていて、近所になければ遠くの店まで探しに行く品があります。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。原材料は他の製品に加工される素材である。自動車や貴金属の購買慣習とは関係しない。",
+      "say": "イは原材料でした。買う人のこだわりではなく、製造で使う素材という分類です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。最寄品は身近な店舗で頻繁に購入する低価格の日用品などである。",
+      "say": "ウは最寄品でした。手近な場所で簡単に買う日用品などです。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。買回品では複数案の比較が中心である。ここで扱う商品は購入頻度が特に低く、購入者が銘柄や店に強いこだわりを持つ。",
+      "say": "エは買回品でした。店を見て回る点は似ていますが、複数の候補の価格や品質を比べる品です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -175,7 +175,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢について。生産活動のために備える機械などが設備であり、消費者が買う商品を購買慣習で分けた分類ではない。",
+      "say": "オは設備でした。商品を作る機械など、事業で使う道具の分類です。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -183,7 +183,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[ア]",
-      "say": "自動車や貴金属の購買慣習とは関係しない。",
+      "say": "代わりの品でもよいか、特定の品が欲しくて手間をかけるかが判断の手掛かりです。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -202,7 +202,7 @@
       "verdict": "incorrect",
       "judgement_span": "原材料",
       "error_span": "原材料",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "買回品",
       "error_span": "買回品",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -226,8 +226,34 @@
       "verdict": "incorrect",
       "judgement_span": "設備",
       "error_span": "設備",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "近くで買う品、比べる品、探す品",
+      "rows": [
+        [
+          "専門品",
+          "希望する商品を探しに行く"
+        ],
+        [
+          "最寄品",
+          "近くで手軽に買う"
+        ],
+        [
+          "買回品",
+          "複数の候補を見比べる"
+        ]
+      ],
+      "caption": "特定の銘柄などを探すのが専門品"
     }
   ]
 }

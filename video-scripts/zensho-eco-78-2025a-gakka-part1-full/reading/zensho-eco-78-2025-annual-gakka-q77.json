@@ -125,7 +125,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、均衡価格です。",
+      "say": "正解はイ。買いたい数量と売りたい数量がそろう均衡価格です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "需要曲線と供給曲線が交わり、消費者が買いたい数量と売り手が売りたい数量が一致する価格が均衡価格である。",
+      "say": "イは均衡価格でした。均衡は、釣り合うことです。需要は買う側、供給は売る側の数量です。その数量が一致する価格を探します。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -143,7 +143,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。建値は市場での取引の基準として公表、提示される価格であり、需要量と供給量が一致する点を定義しない。",
+      "say": "アは建値でした。売買の基準として示される価格で、需要量と供給量から求める価格とは別です。",
       "transform_codes": [
         "format"
       ],
@@ -153,7 +153,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。仕入原価は商品を調達するために負担した原価であり、市場全体の需給で決まる価格とは異なる。",
+      "say": "ウは仕入原価でした。売る品を仕入れるときにかかった費用で、市場全体の釣合いで決める値ではありません。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -161,7 +161,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "需要曲線と供給曲線が交わり、消費者が買いたい数量と売り手が売りたい数量が一致する価格が均衡価格である。",
+      "say": "買いたい数量と売りたい数量を同じ価格で比べ、一致するところの価格が均衡価格です。",
       "transform_codes": [],
       "choice_label": null
     }
@@ -172,7 +172,7 @@
       "verdict": "incorrect",
       "judgement_span": "建値",
       "error_span": "建値",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
@@ -188,7 +188,7 @@
       "verdict": "incorrect",
       "judgement_span": "仕入原価",
       "error_span": "仕入原価",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     }
   ],
@@ -245,6 +245,32 @@
       "literal": "⒝",
       "meaning": "原文の記号または識別子",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "価格を決める見方の違い",
+      "rows": [
+        [
+          "均衡価格",
+          "需要量と供給量が一致する価格"
+        ],
+        [
+          "建値",
+          "売買の基準として示す価格"
+        ],
+        [
+          "仕入原価",
+          "品を仕入れるためにかかった費用"
+        ]
+      ],
+      "caption": "同じ価格で買う量と売る量を比べる"
     }
   ]
 }

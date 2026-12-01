@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[イ]",
-      "say": "正解はイの選択肢、550円です。",
+      "say": "正解はイ。窓口での手数料は550円です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "同じ青空銀行の支店間の振込みで、金額は35万円です。当行本支店宛の3万円以上に当たり、窓口手数料は550円です。",
+      "say": "イは550円でした。条件は、青空銀行の別の支店への35万円の窓口振込です。同じ銀行の本支店宛てで、金額が3万円以上です。この2つの条件に合う窓口手数料は550円です。",
       "transform_codes": [],
       "choice_label": "イ"
     },
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。440円は同じ銀行の本支店宛で3万円未満の場合である。本文の支払額は35万円なのでこの区分ではない。",
+      "say": "アは440円でした。同じ銀行という条件は合いますが、3万円未満の金額の欄です。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -164,7 +164,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。660円は他行宛で3万円未満の区分であり、行先と振込金額の両方の条件が合わない。",
+      "say": "ウは660円でした。他の銀行へ3万円未満を振り込む場合の金額なので、両方の条件が違います。",
       "transform_codes": [],
       "choice_label": "ウ"
     },
@@ -172,7 +172,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。770円は他行宛で3万円以上の区分である。今回は金額区分は合うが、同じ銀行の支店間の振込である。",
+      "say": "エは770円でした。3万円以上という点は合っていますが、他行に送る金額です。",
       "transform_codes": [],
       "choice_label": "エ"
     },
@@ -180,7 +180,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "choices[イ]",
-      "say": "表の、当行本支店宛、3万円以上、は550円である。",
+      "say": "振込手数料が表で示されているときは、振込先の銀行と金額の条件を順に確かめます。",
       "transform_codes": [
         "format"
       ],
@@ -193,7 +193,7 @@
       "verdict": "incorrect",
       "judgement_span": "440円",
       "error_span": "440円",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -209,7 +209,7 @@
       "verdict": "incorrect",
       "judgement_span": "660円",
       "error_span": "660円",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "770円",
       "error_span": "770円",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     }
   ],
@@ -249,6 +249,37 @@
       "literal": "II",
       "meaning": "原文の記号または識別子",
       "reading": "アイアイ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "窓口の振込手数料",
+      "rows": [
+        [
+          "同じ銀行・3万円未満",
+          "440円"
+        ],
+        [
+          "同じ銀行・3万円以上",
+          "550円"
+        ],
+        [
+          "他の銀行・3万円未満",
+          "660円"
+        ],
+        [
+          "他の銀行・3万円以上",
+          "770円"
+        ]
+      ],
+      "caption": "同じ青空銀行の支店へ35万円を振り込む"
     }
   ]
 }

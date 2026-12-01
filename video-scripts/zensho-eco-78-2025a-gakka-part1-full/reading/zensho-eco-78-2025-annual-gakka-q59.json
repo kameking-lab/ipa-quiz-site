@@ -92,7 +92,7 @@
       "id": "s07",
       "role": "reveal",
       "source_ref": "choices[A]",
-      "say": "正解はエー、条件に当てはまるです。",
+      "say": "正解はエー。荷物をトラックに積み込む活動は物流です。",
       "transform_codes": [
         "label"
       ],
@@ -102,7 +102,7 @@
       "id": "s08",
       "role": "reason",
       "source_ref": "choices[A]",
-      "say": "荷物をトラックへ積み込む行為は荷役であり、商品を運ぶために必要な物流活動である。",
+      "say": "エーはトラックに宅配の荷物を積み込む活動が物流に当てはまるでした。荷役とは荷物の積み降ろしなどです。荷物を運ぶ途中に必要な作業なので、物流です。",
       "transform_codes": [],
       "choice_label": "A"
     },
@@ -110,7 +110,7 @@
       "id": "s09",
       "role": "reason",
       "source_ref": "choices[B]",
-      "say": "ビーについて。積込みは輸送の前段階にある商品の取扱いである。商品を移動、受渡しする物流に含まれる。",
+      "say": "ビーは物流に当てはまらないでした。積む作業とトラックで運ぶ作業は別ですが、どちらも物流に含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -120,7 +120,7 @@
       "id": "s10",
       "role": "summary",
       "source_ref": "choices[A]",
-      "say": "商品を移動、受渡しする物流に含まれる。",
+      "say": "物流には、トラックなどに荷物を載せたり降ろしたりする荷役も含まれます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "verdict": "incorrect",
       "judgement_span": "Ｂ：条件に当てはまらない",
       "error_span": "Ｂ：条件に当てはまらない",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s09"
     }
   ],
@@ -160,6 +160,27 @@
       "literal": "~",
       "meaning": "原文の記号または識別子",
       "reading": "から"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s08",
+        "s09"
+      ],
+      "kind": "steps",
+      "title": "荷物を届ける途中の作業",
+      "rows": [
+        [
+          "積み込み",
+          "荷物をトラックに載せる"
+        ],
+        [
+          "輸送",
+          "荷物を別の場所へ運ぶ"
+        ]
+      ],
+      "caption": "輸送だけでなく積み降ろしも物流"
     }
   ]
 }

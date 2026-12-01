@@ -154,7 +154,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[○]",
-      "say": "正解はまる、指定された部分は正しいです。",
+      "say": "正解はまる。200ドルは、指定のレートで3万円です。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[○]",
-      "say": "手数料を無視すると200ドルかける150円、ドルイコール30000円となり、記述の金額は正しい。",
+      "say": "まるは3万円で正しいという判断でした。条件は200ドル、1ドル150円で、手数料は数えません。200に150を掛けると3万円です。",
       "transform_codes": [
         "format",
         "formula",
@@ -177,7 +177,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[ア]",
-      "say": "アの選択肢について。ここでは日数の計算は不要で、ドルに円換算のレートを掛ければよい。",
+      "say": "アは片落としでした。日付の数え方で、このドルから円への換算には使いません。",
       "transform_codes": [],
       "choice_label": "ア"
     },
@@ -185,7 +185,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[イ]",
-      "say": "イの選択肢について。1ドルが150円なので200ドルは30000円である。3000円は20ドルに当たる金額である。",
+      "say": "イは3000円でした。1ドル150円なら3000円は20ドル分で、200ドル分には足りません。",
       "transform_codes": [
         "number_unit"
       ],
@@ -195,7 +195,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[ウ]",
-      "say": "ウの選択肢について。エフオービー価格は貿易の費用負担条件で、為替レートによる金額換算とは別である。",
+      "say": "ウはエフオービー価格でした。貿易でどちらが費用を負担するかを決める条件です。",
       "transform_codes": [
         "label"
       ],
@@ -205,7 +205,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[エ]",
-      "say": "エの選択肢について。度量衡は計量に関する言葉であり、記述の円金額に代わる答えにならない。",
+      "say": "エは度量衡でした。長さなどの計量をまとめる用語で、円の金額の代わりにはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -215,7 +215,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[オ]",
-      "say": "オの選択肢について。利回りは収益の比率である。ここでは投資収益ではなく外国通貨を円に換算する。",
+      "say": "オは利回りでした。収益の割合であり、外国通貨を円に直した金額ではありません。",
       "transform_codes": [],
       "choice_label": "オ"
     },
@@ -223,7 +223,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "choices[○]",
-      "say": "ここでは日数の計算は不要で、ドルに円換算のレートを掛ければよい。",
+      "say": "ドルを円に直すには、ドルの数に、1ドル当たりの円の額を掛けます。",
       "transform_codes": [
         "format"
       ],
@@ -244,7 +244,7 @@
       "verdict": "incorrect",
       "judgement_span": "片落とし",
       "error_span": "片落とし",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
@@ -252,7 +252,7 @@
       "verdict": "incorrect",
       "judgement_span": "3,000",
       "error_span": "3,000",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
@@ -260,7 +260,7 @@
       "verdict": "incorrect",
       "judgement_span": "ＦＯＢ価格",
       "error_span": "ＦＯＢ価格",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
@@ -268,7 +268,7 @@
       "verdict": "incorrect",
       "judgement_span": "度量衡",
       "error_span": "度量衡",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s16"
     },
     {
@@ -276,7 +276,7 @@
       "verdict": "incorrect",
       "judgement_span": "利回り",
       "error_span": "利回り",
-      "reason_mode": "detailed",
+      "reason_mode": "brief",
       "covered_by": "s17"
     }
   ],
@@ -315,6 +315,25 @@
       "literal": "/",
       "meaning": "原文の記号または識別子",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": "s12",
+      "kind": "calc",
+      "title": "200ドルを円に換算する",
+      "rows": [
+        [
+          "円での金額",
+          "200 × 150円 ＝ 30,000円"
+        ]
+      ],
+      "caption": "手数料は計算に含めない",
+      "pinned_numbers": [
+        "金額 200ドル",
+        "レート 1ドル150円"
+      ],
+      "progressive": true
     }
   ]
 }
