@@ -123,7 +123,7 @@
       "id": "reveal-9",
       "role": "reveal",
       "source_ref": "choices[2]",
-      "say": "正解は2番。一般に材料にはアルミニウム合金が用いられる、という記述です。",
+      "say": "正解は二番。クランクシャフトの材料を、一般にアルミニウム合金としたところが誤りです。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -134,7 +134,7 @@
       "id": "reason-10",
       "role": "reason",
       "source_ref": "choices[2]",
-      "say": "大荷重高速回転に耐えるため、一般に鋼材や鍛鋼を用い、アルミニウム合金を一般材料とはしないです。",
+      "say": "二番は、大きな荷重を受ける軸にアルミニウム合金を使うという説明でした。クランクシャフトは燃焼の力を受けて高速で回り続けるので、一般に鋼などの強度の高い材料を使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "reason-11",
       "role": "reason",
       "source_ref": "choices[1]",
-      "say": "1番は、往復慣性力と回転遠心力がクランクシャフトに作用する。",
+      "say": "一番は、往復する部品の慣性力と回転による遠心力が軸にかかるという説明です。ピストンの往復とクランクの回転が組み合わさるので、両方の力がかかります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -155,7 +155,7 @@
       "id": "reason-12",
       "role": "reason",
       "source_ref": "choices[3]",
-      "say": "3番は、一体式のジャーナルピン表面に窒化やラッピングを施し耐摩耗性を高める。",
+      "say": "三番は、一体式の軸の表面処理です。窒化で表面を硬くし、ラッピングで滑らかに仕上げると摩耗を抑えられます。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -166,7 +166,7 @@
       "id": "reason-13",
       "role": "reason",
       "source_ref": "choices[4]",
-      "say": "4番は、端部を丸めることで応力集中を抑える。",
+      "say": "四番は、軸の段差の角を丸めることです。角が滑らかなら、荷重が狭い範囲に集中しにくくなります。",
       "transform_codes": [
         "label",
         "oral_syntax"
@@ -177,7 +177,7 @@
       "id": "summary-14",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "クランクシャフトの材質は、大きな荷重が繰り返しかかることを踏まえて判断します。",
+      "say": "クランクシャフトは繰り返し荷重に耐える材料を選び、段差の角を丸めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,6 +216,27 @@
       "error_span": null,
       "reason_mode": "brief",
       "covered_by": "reason-13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "reason-10",
+        "reason-13"
+      ],
+      "kind": "compare",
+      "title": "軸を守る工夫",
+      "rows": [
+        [
+          "材料",
+          "高い強度の鋼など"
+        ],
+        [
+          "段差",
+          "角を丸めて応力を分散"
+        ]
+      ],
+      "caption": "材料と形状"
     }
   ]
 }
