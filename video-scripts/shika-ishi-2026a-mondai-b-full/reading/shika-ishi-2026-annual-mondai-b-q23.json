@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。ラヌーラです。",
+      "say": "イーのラヌーラです。舌の下の唾液腺から出た粘液が、口の底にたまってできる病変です。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー2の冠状断、横断像では左口底にティー2高信号の境界明瞭な液状病変がみられる。舌下腺由来の粘液貯留性病変であるラヌーラに合う。",
+      "say": "イーのラヌーラでは、舌の下の腺から出た粘液が口底にたまります。正面と横からの断面で、左の口底に境界がはっきりした明るい領域があります。水分の多いものが明るく出る画像なので、痛みのない腫れと合わせ、粘液のたまりに合います。",
       "transform_codes": [
         "label",
         "format"
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。膿瘍なら周囲炎症や拡散制限などを伴うことが多い。",
+      "say": "エーの膿瘍は、感染によって膿がたまった状態です。周囲の炎症や、水分の動きが妨げられる拡散制限などを確認します。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。脂肪腫なら脂肪抑制像で信号が抑制される。",
+      "say": "ビーの脂肪腫は脂肪からなるできものです。脂肪を暗くする撮り方で領域が明るいままなのは、脂肪腫に合いにくい所見です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。唾石症なら導管内の結石、閉塞所見が主となる。",
+      "say": "シーの唾石症は、唾液の通り道にできた石で流れが妨げられる病気です。見られるのは石や管の閉塞などで、この液体のたまりとは所見が異なります。",
       "transform_codes": [
         "label",
         "format"
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。顎下腺炎なら腺実質の炎症性変化が主体である。",
+      "say": "ディーの顎下腺炎は、あごの下の唾液腺そのものの炎症です。この例の場所は口の底で、腺自体の炎症よりも境界のはっきりした液体のたまりが目立ちます。",
       "transform_codes": [
         "label"
       ],
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "舌下腺由来の粘液貯留性病変であるラヌーラに合う。",
+      "say": "口底のどこに腫れがあるかと、画像で水分か脂肪かを考えます。痛みのない液体のたまりは、ラヌーラに合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "膿　瘍",
       "error_span": "膿　瘍",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "脂肪腫",
       "error_span": "脂肪腫",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "唾石症",
       "error_span": "唾石症",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -243,7 +243,7 @@
       "verdict": "incorrect",
       "judgement_span": "顎下腺炎",
       "error_span": "顎下腺炎",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -295,5 +295,36 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "口底にある無痛性の腫れ",
+      "rows": [
+        [
+          "位置",
+          "舌の下の左側の口底"
+        ],
+        [
+          "画像",
+          "脂肪を抑えたT2強調像でも明るい、境界明瞭な領域"
+        ],
+        [
+          "判断",
+          "舌下腺の粘液がたまるラヌーラに合う"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p006.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p007.webp"
   ]
 }

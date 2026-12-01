@@ -147,7 +147,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー、と、イー。定型抗精神病薬。抗パーキンソン病薬です。",
+      "say": "ディーの定型抗精神病薬と、イーの抗パーキンソン病薬です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー23に見られる不随意の口周囲運動では遅発性ジスキネジアや薬剤性運動障害を考え、定型抗精神病薬と抗パーキンソン病薬の服用歴を確認する。",
+      "say": "連続写真では、会話の途中で唇の開き方と舌の位置が何度も変わっています。本人が意図せず口を動かしている点が手掛かりです。定型抗精神病薬では、長期使用中などに口や舌の不随意運動が起きることがあります。抗パーキンソン病薬でも、体が意図せず動く副作用が出ることがあります。",
       "transform_codes": [
         "number_unit",
         "label"
@@ -174,7 +174,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。抗真菌薬は典型的な原因薬ではない。",
+      "say": "エーの抗真菌薬は真菌を治療するもので、この特徴的な口の動きからまず疑う薬ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。抗血小板薬はこの不随意運動の原因として通常想定しない。",
+      "say": "ビーの抗血小板薬は、血小板が集まるのを抑えます。この反復運動との結び付きは通常考えません。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。抗リウマチ薬は典型的な原因薬ではない。",
+      "say": "シーの抗リウマチ薬はリウマチを治すために用い、この口の動きの典型的な原因薬ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー23に見られる不随意の口周囲運動では遅発性ジスキネジアや薬剤性運動障害を考え、定型抗精神病薬と抗パーキンソン病薬の服用歴を確認する。",
+      "say": "食べこぼしに加えて、本人が止めにくい口の動きに注目して服薬歴を確認します。",
       "transform_codes": [
         "oral_syntax",
         "number_unit",
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗血小板薬",
       "error_span": "抗血小板薬",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -305,5 +305,34 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "steps",
+      "title": "食べこぼしと口の動き",
+      "rows": [
+        [
+          "観察",
+          "唇と舌が無意識に反復して動く"
+        ],
+        [
+          "薬歴",
+          "定型抗精神病薬を確認"
+        ],
+        [
+          "薬歴",
+          "抗パーキンソン病薬を確認"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p033.webp"
   ]
 }

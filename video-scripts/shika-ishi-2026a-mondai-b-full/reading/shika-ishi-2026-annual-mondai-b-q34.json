@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はイー。抜歯です。",
+      "say": "イーの抜歯です。腫れがあり、永久歯と入れ替わる乳臼歯の根が吸収されています。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー7では乳臼歯根が後継永久歯の歯胚近くで吸収され、歯肉に限局した腫脹がある。交換期の感染した乳臼歯で保存性が乏しく、抜歯する。",
+      "say": "イーの抜歯を選ぶ理由は、下あご左側の第一乳臼歯の周りに限られた腫れがあり、画像では根が短くなっていることです。下には生え替わる永久歯があります。感染が疑われ、交換期の乳歯を根の治療で残す利点が小さいためです。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。腫脹のある病変を経過観察のみとしない。",
+      "say": "エーの経過観察では、歯ぐきの腫れを起こす原因がそのままになります。痛みがないことだけでは、観察でよいとはいえません。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。感染や根吸収があり生活歯髄切断の適応でない。",
+      "say": "ビーの生活歯髄切断は、生きている歯髄を根の側に残す治療です。感染が疑われ、根も吸収されているこの歯には適しません。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。交換期で根吸収した乳歯を抜髄して保存する利点が乏しい。",
+      "say": "シーの抜髄は、歯の神経や血管の組織を取り除き、歯を残す方法です。交換期で根が吸収されているため、保存の利点が小さくなっています。",
       "transform_codes": [
         "label"
       ],
@@ -192,7 +192,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。感染根管治療は根吸収、後継歯との位置関係から適さない。",
+      "say": "ディーの感染根管治療は、感染した根の中の治療です。この歯は根が吸収され、後継の永久歯が近くにあるため、選びません。",
       "transform_codes": [
         "label",
         "format"
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "交換期の感染した乳臼歯で保存性が乏しく、抜歯する。",
+      "say": "歯ぐきの腫れと、乳歯の根の吸収、永久歯の位置を合わせて判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -216,7 +216,7 @@
       "verdict": "incorrect",
       "judgement_span": "経過観察",
       "error_span": "経過観察",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -224,7 +224,7 @@
       "verdict": "incorrect",
       "judgement_span": "生活歯髄切断",
       "error_span": "生活歯髄切断",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -232,7 +232,7 @@
       "verdict": "incorrect",
       "judgement_span": "抜　髄",
       "error_span": "抜　髄",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -240,7 +240,7 @@
       "verdict": "incorrect",
       "judgement_span": "感染根管治療",
       "error_span": "感染根管治療",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     },
     {
@@ -267,5 +267,36 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "交換期の乳臼歯に見られる所見",
+      "rows": [
+        [
+          "歯ぐき",
+          "下あご左側の第一乳臼歯の周囲が腫れている"
+        ],
+        [
+          "画像",
+          "乳臼歯の根が吸収され、その下に後継永久歯"
+        ],
+        [
+          "対応",
+          "この症例では抜歯を選ぶ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p012.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-q034-original-p024.webp"
   ]
 }

@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。下顎区域切除術です。",
+      "say": "ディーの下顎区域切除術です。病変が下あごの下の縁まで及んでいます。",
       "transform_codes": [
         "label"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー8では下顎臼歯部から下縁に及ぶ大きな多房性病変があり、病理は疎な粘液腫様間質を示す。局所浸潤性の歯原性粘液腫が疑われ、下縁を温存しにくいため区域切除を選ぶ。",
+      "say": "ディーの区域切除では、病変がある範囲の下あごの骨を、下の縁まで含めて切除します。画像では、左の奥歯付近から下の縁まで、いくつかの区画に見える病変があります。組織の所見も合わせると歯原性粘液腫が疑われます。周りの骨に入り込みやすく、下の縁を残す切除では十分な範囲が取れないと考えます。",
       "transform_codes": [
         "label"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。開窓は嚢胞減圧などの処置で、浸潤性病変の根治に不十分である。",
+      "say": "エーの開窓は、囊胞などに開口部を作り、中の圧力を下げる方法です。今回のように周りに入り込む病変を取り切る方法ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。単純摘出では浸潤性病変の再発リスクが高い。",
+      "say": "ビーの摘出術では、病変だけを取り出します。周囲の骨に入り込んだ部分が残り、再発するおそれがあります。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。下顎下縁に及ぶ病変で辺縁切除による連続性温存は困難である。",
+      "say": "シーの下顎辺縁切除は、あごの下の縁を残す方法です。この画像では病変がその縁まで及ぶため、十分に取り切れないと考えます。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。半側切除は示された範囲に対して過大である。",
+      "say": "イーの下顎半側切除は、片側の広い範囲を取る方法です。示された病変の広がりに対しては範囲が大きすぎます。",
       "transform_codes": [
         "label"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "局所浸潤性の歯原性粘液腫が疑われ、下縁を温存しにくいため区域切除を選ぶ。",
+      "say": "画像で病変が骨のどこまで及ぶかを見ます。この例では下の縁を残せるかが、術式を分ける点です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -217,7 +217,7 @@
       "verdict": "incorrect",
       "judgement_span": "開　窓",
       "error_span": "開　窓",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -225,7 +225,7 @@
       "verdict": "incorrect",
       "judgement_span": "摘出術",
       "error_span": "摘出術",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -233,7 +233,7 @@
       "verdict": "incorrect",
       "judgement_span": "下顎辺縁切除術",
       "error_span": "下顎辺縁切除術",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -249,7 +249,7 @@
       "verdict": "incorrect",
       "judgement_span": "下顎半側切除術",
       "error_span": "下顎半側切除術",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -303,5 +303,36 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "下あごの病変の範囲と切除",
+      "rows": [
+        [
+          "病変",
+          "左の奥歯付近から下あごの下縁へ広がる"
+        ],
+        [
+          "辺縁切除",
+          "下縁を残すため、この例では範囲が足りない"
+        ],
+        [
+          "区域切除",
+          "病変のある区間を下縁まで含めて取る"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p014.webp",
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p015.webp"
   ]
 }

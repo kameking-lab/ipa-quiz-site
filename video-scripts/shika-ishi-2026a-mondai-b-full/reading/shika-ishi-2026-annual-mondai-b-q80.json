@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー、と、ディー。肺線維症。間質性肺炎です。",
+      "say": "シーの肺線維症と、ディーの間質性肺炎です。",
       "transform_codes": [
         "label"
       ],
@@ -137,7 +137,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "肺線維症と間質性肺炎は肺実質の線維化、炎症で伸展性が低下し、肺活量が減る拘束性換気障害を示す。",
+      "say": "肺に炎症や線維化が起こると、肺の組織が硬くなります。吸うときに十分に広がらず、肺活量が減るタイプを拘束性と呼びます。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。気胸は胸膜腔への空気流入による肺虚脱で、この設問の肺実質性拘束性疾患とは区別する。",
+      "say": "エーの気胸は胸膜の間に空気が入り、外から肺が縮む病気です。ここで選ぶ肺組織が硬くなる病気とは原因が違います。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。肺気腫は気流閉塞を示す閉塞性疾患である。",
+      "say": "ビーの肺気腫は、息を吐くときに空気が出にくくなる閉塞性の例です。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。気管支喘息は可逆性の気流閉塞を示す。",
+      "say": "イーの気管支喘息も、気管支が狭くなって空気が通りにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -180,7 +180,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "肺線維症と間質性肺炎は肺実質の線維化、炎症で伸展性が低下し、肺活量が減る拘束性換気障害を示す。",
+      "say": "肺を十分に広げられないのか、空気の通り道で息が流れにくいのかで見分けます。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -194,7 +194,7 @@
       "verdict": "incorrect",
       "judgement_span": "気　胸",
       "error_span": "気　胸",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -228,6 +228,28 @@
       "error_span": "気管支喘息",
       "reason_mode": "brief",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "換気が難しくなる仕組み",
+      "rows": [
+        [
+          "肺線維症・間質性肺炎",
+          "肺が広がりにくい"
+        ],
+        [
+          "肺気腫・気管支喘息",
+          "呼気が流れにくい"
+        ]
+      ]
     }
   ]
 }

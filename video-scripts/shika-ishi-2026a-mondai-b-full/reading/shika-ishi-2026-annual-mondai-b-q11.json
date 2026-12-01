@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー。血友病です。",
+      "say": "エーの血友病です。血液が固まる時間の検査で、エーピーティーティーだけが長くなっています。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "血小板数、出血時間、ピーティーが正常でエーピーティーティーのみ延長しており、内因系凝固因子の障害である血友病に合う。",
+      "say": "エーの血友病では、血液を固めるための因子の一部が足りません。ここでは血小板数と出血時間が正常なので、まず、血小板が足りない病気とは考えにくいです。そして、ピーティーは正常で、エーピーティーティーだけが長くなっています。血友病で影響を受ける凝固の経路を調べる検査だからです。",
       "transform_codes": [
         "label",
         "format"
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。再生不良性貧血では血小板減少と出血時間延長を伴いやすい。",
+      "say": "ビーの再生不良性貧血では、血液の細胞を作る力が落ちます。血小板も少なくなりやすいので、血小板数が正常なこの表とは合いません。",
       "transform_codes": [
         "label"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。フォンヴィレブランド病では一次止血異常により出血時間が延長し得る。",
+      "say": "シーのフォンヴィレブランド病では、血小板を傷口に集める働きが弱く、出血時間が延びる場合があります。この設問では、出血時間が正常であることも手掛かりです。",
       "transform_codes": [
         "label",
         "number_unit",
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。ディーアイシーでは血小板減少やピーティー延長を伴う。",
+      "say": "ディーの播種性血管内凝固症候群では、全身で血液を固める反応が起き、血小板や凝固因子が消費されます。血小板低下やピーティーの延長も起こり得ます。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。免疫性血小板減少症では血小板数が減少する。",
+      "say": "イーの特発性血小板減少性紫斑病では、病名のとおり血小板の数が減ります。この患者では、その数は正常です。",
       "transform_codes": [
         "label"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "血小板数、出血時間、ピーティーが正常でエーピーティーティーのみ延長しており、内因系凝固因子の障害である血友病に合う。",
+      "say": "血小板に関わる検査が正常かを先に見ます。次に、血液が固まる二つの経路を調べる時間のうち、どちらが延びたかを読みます。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -218,7 +218,7 @@
       "verdict": "incorrect",
       "judgement_span": "再生不良性貧血",
       "error_span": "再生不良性貧血",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -226,7 +226,7 @@
       "verdict": "incorrect",
       "judgement_span": "von Willebrand 病",
       "error_span": "von Willebrand 病",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -234,7 +234,7 @@
       "verdict": "incorrect",
       "judgement_span": "播種性血管内凝固症候群",
       "error_span": "播種性血管内凝固症候群",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -242,7 +242,7 @@
       "verdict": "incorrect",
       "judgement_span": "特発性血小板減少性紫斑病",
       "error_span": "特発性血小板減少性紫斑病",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     }
   ],
@@ -275,5 +275,44 @@
       "audio_mode": "full",
       "gist_note": ""
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15"
+      ],
+      "kind": "table",
+      "title": "血液検査の所見から考える",
+      "rows": [
+        [
+          "血小板数・出血時間",
+          "正常"
+        ],
+        [
+          "PT",
+          "正常"
+        ],
+        [
+          "APTT",
+          "延長。血友病に合う所見"
+        ]
+      ]
+    }
+  ],
+  "figure_min_font_px": 24.8,
+  "figure_regions": [
+    [
+      0.15,
+      0.058,
+      0.84,
+      0.27
+    ]
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-q011-original-p014.webp"
   ]
 }

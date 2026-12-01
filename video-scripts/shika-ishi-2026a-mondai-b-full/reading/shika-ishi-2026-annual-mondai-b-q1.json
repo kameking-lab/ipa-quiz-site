@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。エヌ、エムイーです。",
+      "say": "シーのエヌからエムイーまでです。顔の前側の高さを測る距離です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "舌突出癖は開咬や下顎の回転を通じて前顔面高に関わる。エヌ、エムイーは鼻根点からオトガイ点までの前顔面高である。",
+      "say": "シーのエヌは鼻の付け根の骨の点、エムイーはあご先の一番下の点です。この二点の距離は、顔の前側の高さを表します。舌を歯の間へ押し出す癖で前歯がかみ合わず、下あごの向きが変わると、この距離も変わります。",
       "transform_codes": [
         "label",
         "format"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。エヌ、エスは前頭蓋底長で舌癖の直接の計測指標ではない。",
+      "say": "エーのエヌからエスまでは、頭の骨の底の前側の長さです。あご先までの高さは測りません。",
       "transform_codes": [
         "label",
         "format"
@@ -157,7 +157,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。エス、ビーエーは後頭蓋底長である。",
+      "say": "ビーのエスからビーエーまでは、頭の骨の底の後ろ側の長さです。舌の癖で変わりやすい前顔面高とは別です。",
       "transform_codes": [
         "label",
         "format"
@@ -168,7 +168,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。ジーオー、エムイーは下顎体長であり、前顔面高を表さない。",
+      "say": "ディーのジーオーからエムイーまでは、下あごの角から先までです。下あご本体の長さを測ります。",
       "transform_codes": [
         "label",
         "format"
@@ -179,7 +179,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。エーエヌエス、ピーエヌエスは上顎骨の前後長である。",
+      "say": "イーのエーエヌエスからピーエヌエスまでは、上あごの前側と後ろ側の点を結んだ距離です。上あごの前後の長さです。",
       "transform_codes": [
         "label",
         "format"
@@ -190,7 +190,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "エヌ、エムイーは鼻根点からオトガイ点までの前顔面高である。",
+      "say": "舌の癖で前歯のかみ合わせや下あごの向きが変わるときは、鼻の付け根からあご先までの高さを確認します。",
       "transform_codes": [
         "oral_syntax",
         "label",
@@ -205,7 +205,7 @@
       "verdict": "incorrect",
       "judgement_span": "N-S",
       "error_span": "N-S",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -213,7 +213,7 @@
       "verdict": "incorrect",
       "judgement_span": "S-Ba",
       "error_span": "S-Ba",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -229,7 +229,7 @@
       "verdict": "incorrect",
       "judgement_span": "Go-Me",
       "error_span": "Go-Me",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -237,7 +237,7 @@
       "verdict": "incorrect",
       "judgement_span": "ANS-PNS",
       "error_span": "ANS-PNS",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     }
   ],
@@ -276,6 +276,33 @@
       "literal": "PNS",
       "meaning": "英字の読み",
       "reading": "ピーエヌエス"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "セファロ分析で測る距離",
+      "rows": [
+        [
+          "N–Me",
+          "鼻の付け根からあご先。前顔面高"
+        ],
+        [
+          "Go–Me",
+          "下あごの角からあご先。下顎体長"
+        ],
+        [
+          "ANS–PNS",
+          "上あごの前後の長さ"
+        ]
+      ]
     }
   ]
 }

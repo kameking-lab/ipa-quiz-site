@@ -128,7 +128,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、ディー。咬合斜面板挺出。トランスパラタルアーチ回転です。",
+      "say": "エーの咬合斜面板と挺出、ディーのトランスパラタルアーチと回転の組合せです。",
       "transform_codes": [
         "label"
       ],
@@ -141,7 +141,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "咬合斜面板は臼歯の咬合接触を変えて挺出を促し、トランスパラタルアーチは上顎大臼歯の回転制御に用いる。",
+      "say": "咬合斜面板を前歯で受けると、奥歯が当たらなくなり、奥歯がかみ合う方向に出やすくなります。口蓋を渡るトランスパラタルアーチは、左右の上の大臼歯の回転を調整できます。",
       "transform_codes": [],
       "choice_label": [
         "a",
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。リンガルアーチは保隙や臼歯の移動抑制に使い、近心移動を目的としない。",
+      "say": "ビーのリンガルアーチは、すき間を保ったり、奥歯の位置を維持したりする装置です。ここでは奥歯を前方に移す組合せは選びません。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。上顎前方牽引装置は上顎を前方へ誘導する。",
+      "say": "シーの上顎前方牽引装置は、上顎を前へ誘導します。奥歯を後方へ移す組合せとは力の向きが違います。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。サービカルプルヘッドギアは臼歯を挺出させ得て、圧下とは異なる。",
+      "say": "イーのサービカルプルヘッドギアは首側から引くため、奥歯を歯槽骨の方へ押し込むより、かむ方へ出す成分があります。",
       "transform_codes": [
         "label"
       ],
@@ -182,7 +182,7 @@
       "id": "s14",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "咬合斜面板は臼歯の咬合接触を変えて挺出を促し、トランスパラタルアーチは上顎大臼歯の回転制御に用いる。",
+      "say": "装置が接触を外すのか、引くのか、回すのかを考えて、奥歯の動きに対応させます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -202,16 +202,16 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "リンガルアーチ 近心移動",
-      "error_span": "リンガルアーチ 近心移動",
-      "reason_mode": "brief",
+      "error_span": "近心移動",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "上顎前方牽引装置 遠心移動",
-      "error_span": "上顎前方牽引装置 遠心移動",
-      "reason_mode": "brief",
+      "error_span": "遠心移動",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -226,9 +226,35 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "サービカルプルヘッドギア 圧　下",
-      "error_span": "サービカルプルヘッドギア 圧　下",
+      "error_span": "圧",
       "reason_mode": "brief",
       "covered_by": "s13"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13"
+      ],
+      "kind": "compare",
+      "title": "装置で奥歯がどう動くか",
+      "rows": [
+        [
+          "咬合斜面板",
+          "挺出を促す"
+        ],
+        [
+          "トランスパラタルアーチ",
+          "回転を調整"
+        ],
+        [
+          "サービカルプルヘッドギア",
+          "首側から引き挺出し得る"
+        ]
+      ]
     }
   ]
 }

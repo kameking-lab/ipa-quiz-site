@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はディー。口腔保湿剤の塗布です。",
+      "say": "ディーの口腔保湿剤の塗布です。乾き切った付着物を、まず湿らせます。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "別冊ナンバー6では口蓋から咽頭に厚い乾燥痂皮が付着している。まず保湿剤で軟化、湿潤させ、粘膜損傷を避けながら清掃する。",
+      "say": "ディーの保湿剤は、口の中に水分を保つためのものです。この患者は長く口から食べておらず、上あごからのどにかけて乾いた付着物が厚く付いています。最初に湿らせて柔らかくすると、清掃の際に粘膜を傷つけにくくなります。",
       "transform_codes": [
         "label",
         "format"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。訓練より乾燥した口腔の保湿、衛生管理を優先する。",
+      "say": "エーの間接訓練は、食べ物を使わず、飲み込む力を練習します。今は、乾いた口と付着物のケアを先に行います。",
       "transform_codes": [
         "label",
         "format"
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。感染徴候がなく抗菌薬を初手としない。",
+      "say": "ビーの抗菌薬は、細菌による感染が疑われるときなどに使います。設問では乾燥と付着物が目立っており、まず抗菌薬を使う所見はありません。",
       "transform_codes": [
         "label"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。機能検査より現にある痂皮へのケアを優先する。",
+      "say": "シーの口腔機能精密検査は、食べるなどの機能を詳しく調べます。今回は現にある乾いた付着物に対応することが先です。",
       "transform_codes": [
         "label"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。乾燥、痂皮がある状態で超音波スケーリングを初手にしない。",
+      "say": "イーの超音波スケーラーは、歯の表面に固く付いた歯石を除く器具です。上あごやのどの粘膜に付いた乾燥物への最初の処置には使いません。",
       "transform_codes": [
         "label",
         "format"
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "まず保湿剤で軟化、湿潤させ、粘膜損傷を避けながら清掃する。",
+      "say": "乾いた粘膜の付着物は、まず湿らせ、柔らかくなってから負担を抑えて清掃します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -219,7 +219,7 @@
       "verdict": "incorrect",
       "judgement_span": "間接訓練",
       "error_span": "間接訓練",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -227,7 +227,7 @@
       "verdict": "incorrect",
       "judgement_span": "抗菌薬の投与",
       "error_span": "抗菌薬の投与",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
     },
     {
@@ -235,7 +235,7 @@
       "verdict": "incorrect",
       "judgement_span": "口腔機能精密検査",
       "error_span": "口腔機能精密検査",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s15"
     },
     {
@@ -251,7 +251,7 @@
       "verdict": "incorrect",
       "judgement_span": "超音波スケーラーによる歯石除去",
       "error_span": "超音波スケーラーによる歯石除去",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s16"
     }
   ],
@@ -275,5 +275,35 @@
       "gist_note": "",
       "source_url": "https://www.mhlw.go.jp/seisakunitsuite/bunya/kenkou_iryou/iryou/topics/dl/tp260424-02b_02.pdf"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "口の乾燥が強いときの清掃",
+      "rows": [
+        [
+          "写真の所見",
+          "上あごからのどに厚い乾燥物"
+        ],
+        [
+          "最初の処置",
+          "保湿剤で湿らせて軟らかくする"
+        ],
+        [
+          "その後",
+          "粘膜を傷つけないように清掃"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/shika-ishi/119-b-appendix-p011.webp"
   ]
 }

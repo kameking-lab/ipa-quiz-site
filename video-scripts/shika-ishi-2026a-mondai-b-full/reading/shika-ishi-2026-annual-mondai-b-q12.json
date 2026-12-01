@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はシー。注射針黄色です。",
+      "say": "シーの注射針と黄色です。針のように鋭い物は黄色で表示します。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "感染性廃棄物のバイオハザード表示は鋭利物が黄色、固形物が橙色、液状、泥状物が赤色である。注射針は鋭利物に当たる。",
+      "say": "シーの注射針は、皮膚を刺すおそれがある鋭利な廃棄物です。感染性廃棄物の表示では、鋭利な物を黄色で分けます。",
       "transform_codes": [
         "format"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エー。血液は液状物で赤色に区分される。",
+      "say": "エーは、液体の血液を黄色としています。液状や泥状の廃棄物は赤色です。",
       "transform_codes": [
         "label"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビー。メスは鋭利物で黄色である。",
+      "say": "ビーは、メスをオレンジ色としています。刃が鋭いメスは、針と同じ黄色です。",
       "transform_codes": [
         "label"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディー。縫合糸は固形物で橙色である。",
+      "say": "ディーは、縫合糸を赤色にしています。縫合糸は液体ではなく固形物なので、オレンジ色です。",
       "transform_codes": [
         "label"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。血液の付いたガーゼは固形物で橙色である。",
+      "say": "イーは、止血に使ったガーゼを赤色としています。血液が付いていても、ガーゼは固形物なのでオレンジ色です。",
       "transform_codes": [
         "label"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "注射針は鋭利物に当たる。",
+      "say": "表示の色は、捨てる物が鋭いか、固形か、液状かで判断します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "verdict": "incorrect",
       "judgement_span": "血　液 黄　色",
       "error_span": "血　液 黄　色",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s11"
     },
     {
@@ -206,7 +206,7 @@
       "verdict": "incorrect",
       "judgement_span": "メ　ス オレンジ色",
       "error_span": "メ　ス オレンジ色",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
     },
     {
@@ -222,7 +222,7 @@
       "verdict": "incorrect",
       "judgement_span": "縫合糸 赤　色",
       "error_span": "縫合糸 赤　色",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s13"
     },
     {
@@ -230,8 +230,35 @@
       "verdict": "incorrect",
       "judgement_span": "止血に使用したガーゼ 赤　色",
       "error_span": "止血に使用したガーゼ 赤　色",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "感染性廃棄物を表す色",
+      "rows": [
+        [
+          "黄色",
+          "注射針・メスなどの鋭利物"
+        ],
+        [
+          "オレンジ色",
+          "縫合糸・血液の付いたガーゼなどの固形物"
+        ],
+        [
+          "赤色",
+          "血液などの液状・泥状の物"
+        ]
+      ]
     }
   ]
 }

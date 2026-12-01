@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "answer_official_label",
-      "say": "正解はエー、と、ビー、と、ディー。血腫の防止。死腔の防止。滲出液の性状確認です。",
+      "say": "エーの血腫の防止、ビーの死腔の防止、ディーの滲出液の性状確認です。",
       "transform_codes": [
         "label"
       ],
@@ -138,7 +138,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "answer_official_label",
-      "say": "閉鎖式ドレーンは陰圧で創内の血液、滲出液を排出し、血腫と死腔を防ぎ、排液の性状を観察する。",
+      "say": "閉鎖式ドレーンで傷の中の血液や液を外に出します。血がたまって血腫になるのを防ぎ、組織の間に残ったすき間が閉じやすくなります。集まった液の色や濁りも観察できます。",
       "transform_codes": [
         "format"
       ],
@@ -152,7 +152,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シー。ドレーンは抗菌薬を投与する経路ではない。",
+      "say": "シーの抗菌薬の投与は、傷から液を取り出す目的とは別です。",
       "transform_codes": [
         "label"
       ],
@@ -162,7 +162,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イー。閉鎖式ドレーンは創を無菌的に洗浄する器具ではない。",
+      "say": "イーの無菌的な洗浄には洗浄液を入れる手順が要ります。この器具はたまった液を回収します。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "answer_official_label",
-      "say": "閉鎖式ドレーンは陰圧で創内の血液、滲出液を排出し、血腫と死腔を防ぎ、排液の性状を観察する。",
+      "say": "排液で血液と液のたまりを防ぎ、回収した液から創部の様子も確認します。",
       "transform_codes": [
         "oral_syntax",
         "format"
@@ -218,8 +218,33 @@
       "verdict": "incorrect",
       "judgement_span": "創部の無菌的洗浄",
       "error_span": "創部の無菌的洗浄",
-      "reason_mode": "brief",
+      "reason_mode": "detailed",
       "covered_by": "s12"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "steps",
+      "title": "閉鎖式ドレーンの役割",
+      "rows": [
+        [
+          "血液を出す",
+          "血腫を防ぐ"
+        ],
+        [
+          "液を出す",
+          "すき間が閉じやすくなる"
+        ],
+        [
+          "集めた液を見る",
+          "色や濁りを確認"
+        ]
+      ]
     }
   ]
 }
