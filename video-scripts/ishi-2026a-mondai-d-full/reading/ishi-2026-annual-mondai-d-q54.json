@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。上腸間膜動脈症候群です。",
+      "say": "正解はディー。やせた後に十二指腸が血管の間で押される、上腸間膜動脈症候群です。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "体重減少後の嘔吐で、造影剤は十二指腸に停滞し空腸へ流れない。",
+      "say": "ディーの上腸間膜動脈症候群では、十二指腸が太い血管と、その枝の間で圧迫されます。体重が大きく減ると、間を埋める脂肪が少なくなります。造影剤が十二指腸でとどまり、その先へ進まない所見に合います。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、造影で示された停滞部位は胃の内部ではない。",
+      "say": "エーの胃癌では、胃の壁の病変などを考えます。この造影で液が止まった場所は胃の先の十二指腸です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、提示された停滞像と体重減少の経過から動脈による圧迫を優先する。",
+      "say": "ビーの膵癌で腸が押される場合もあります。ここでは急な体重減少の後に、血管の近くの十二指腸の通過が悪いという所見を重視します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、消化管の炎症を示す検査所見より通過障害の位置が手掛かりになる。",
+      "say": "シーの好酸球性胃腸炎では白血球の一種が関わる炎症を考えます。この症例では十二指腸の通過が止まる位置が手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、造影で器質的な通過障害を疑わせるため、機能性疾患を選ばない。",
+      "say": "イーの機能性ディスペプシアは、目で見える病変がなくても胃の不快感が続く病気です。本問では造影剤の通過が止まる所見があります。",
       "transform_codes": [
         "format"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "大動脈と上腸間膜動脈の間で十二指腸が圧迫される病態を考える。",
+      "say": "急にやせてから吐くようになったら、食べ物の通り道が外から押されていないかを考えます。",
       "transform_codes": []
     }
   ],
@@ -208,7 +208,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "胃 癌",
-      "error_span": "胃 癌",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -216,7 +216,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "膵 癌",
-      "error_span": "膵 癌",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -224,7 +224,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "好酸球性胃腸炎",
-      "error_span": "好酸球性胃腸炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -240,7 +240,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "機能性ディスペプシア",
-      "error_span": "機能性ディスペプシア",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -469,5 +469,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig24b.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "体重減少の後に吐く",
+      "rows": [
+        [
+          "背景",
+          "急な体重減少"
+        ],
+        [
+          "影響",
+          "血管と血管の間の脂肪が減る"
+        ],
+        [
+          "所見",
+          "十二指腸が押され、造影剤が止まる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig24b.webp"
   ]
 }

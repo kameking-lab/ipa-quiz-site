@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。運動を勧めるです。",
+      "say": "正解の1つはエー。妊娠の経過に合わせて運動を勧めます。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。分娩6週間後に耐糖能を再評価する、という選択肢です。",
+      "say": "もう1つはディー。分娩6週間後に血糖の調節を再評価します。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "75グラム負荷試験で1時間値が高い。",
+      "say": "75グラムの糖を飲む検査では、1時間後の血糖が184です。妊娠中の基準では、この1時間値が高いことに意味があります。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -161,7 +161,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "妊娠経過に合わせた運動は血糖管理の一つです。",
+      "say": "エーは無理のない運動を勧めます。妊娠の経過を確認しながら体を動かすことは、血糖の管理に役立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "産後6週に耐糖能を再評価し、異常が残るかを確認する。",
+      "say": "ディーは分娩から6週間後に、糖をどれくらい調節できるかもう一度見ます。妊娠後も血糖の異常が残るか確認できます。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、妊娠中に減量自体を目標とする指導ではない。",
+      "say": "ビーは体重を減らす指導です。妊娠中は、減量自体を目標にせず、血糖や母体と胎児の状態を見ながら管理します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、負荷試験の結果だけで直ちにインスリン導入とはしない。",
+      "say": "シーはすぐにインスリンを始める案です。この検査の結果だけで、直ちにインスリンを導入するとは決まりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、妊娠中のエネルギー需要を考慮する。",
+      "say": "イーは妊娠前と同じ量のエネルギーを指導する案です。妊娠中の体の変化や必要量を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -211,7 +211,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "妊娠中の生活指導と、妊娠による代謝変化が落ち着く産後の再評価を組み合わせる。",
+      "say": "妊娠中の糖の異常は、妊娠に合わせて管理し、出産の後も残っていないか確認します。",
       "transform_codes": []
     }
   ],
@@ -227,16 +227,16 @@
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "減量を指導する。",
-      "error_span": "減量を指導する。",
+      "judgement_span": "減量を指導",
+      "error_span": "減量を指導",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "直ちにインスリン療法を導入する。",
-      "error_span": "直ちにインスリン療法を導入する。",
+      "judgement_span": "直ちに",
+      "error_span": "直ちに",
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -251,8 +251,8 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "非妊婦と同じ摂取エネルギー量を指導する。",
-      "error_span": "非妊婦と同じ摂取エネルギー量を指導する。",
+      "judgement_span": "非妊婦と同じ",
+      "error_span": "非妊婦と同じ",
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -322,6 +322,34 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "妊娠中の血糖管理と産後",
+      "rows": [
+        [
+          "検査",
+          "75 gの負荷で1時間後184 mg/dL"
+        ],
+        [
+          "妊娠中",
+          "経過に合わせた運動などで管理"
+        ],
+        [
+          "産後",
+          "分娩6週間後に耐糖能を再評価"
+        ]
+      ]
     }
   ]
 }

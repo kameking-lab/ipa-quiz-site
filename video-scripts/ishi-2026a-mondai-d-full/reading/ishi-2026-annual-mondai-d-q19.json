@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。ヘリコバクター、ピロリ除菌療法です。",
+      "say": "正解はイー。胃に限られ、ピロリ菌がいる場合は、まず除菌します。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "胃に限局したエムエーエルティーリンパ腫で迅速ウレアーゼ試験は陽性です。",
+      "say": "イーのヘリコバクター・ピロリ除菌療法を選びます。胃の粘膜にできるマルトリンパ腫と診断され、胃の外には病変がありません。ピロリ菌の検査が陽性なので、まず菌を取り除きます。",
       "transform_codes": [
         "label"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、限局していても最初から胃切除を選ぶ症例ではない。",
+      "say": "エーの胃全摘は胃全体を取り除く手術です。胃に限られ、ピロリ菌がいるこの症例では、最初から胃を切除しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、この症例ではまず除菌を行う順序になる。",
+      "say": "ビーの局所放射線照射は、病変のある場所に放射線を当てる方法です。この症例では先に除菌します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、薬物によるリンパ腫治療より菌への介入を先に行う。",
+      "say": "シーのリツキシマブは、ある種類の免疫細胞を標的にする薬です。菌への治療で対応できる可能性を先に考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、胃に限局し菌陽性という条件から最初の選択にはしない。",
+      "say": "ディーは細胞を傷つける薬による治療です。胃に限られ菌が陽性という条件では、初めに選ぶ治療ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず病変に関与するピロリ菌の除菌を選ぶ。",
+      "say": "胃のマルトリンパ腫では、原因に関わるピロリ菌を取り除くことで、病変が小さくなることがあります。",
       "transform_codes": []
     }
   ],
@@ -191,7 +191,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "胃全摘術",
-      "error_span": "胃全摘術",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -199,7 +199,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "局所放射線照射",
-      "error_span": "局所放射線照射",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -207,7 +207,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "リツキシマブ治療",
-      "error_span": "リツキシマブ治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -215,7 +215,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "殺細胞性薬による治療",
-      "error_span": "殺細胞性薬による治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -263,6 +263,33 @@
       "literal": "Helicobacter pylori",
       "meaning": "用語または略号",
       "reading": "ヘリコバクター・ピロリ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "胃MALTリンパ腫でまず確認する",
+      "rows": [
+        [
+          "範囲",
+          "胃に限局"
+        ],
+        [
+          "感染",
+          "ピロリ菌の検査が陽性"
+        ],
+        [
+          "初期治療",
+          "除菌療法"
+        ]
+      ]
     }
   ]
 }

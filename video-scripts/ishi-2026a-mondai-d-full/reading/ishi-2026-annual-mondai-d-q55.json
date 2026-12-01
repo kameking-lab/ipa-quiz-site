@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。ペニシリン系薬です。",
+      "say": "正解はシー。家庭内の経過とのどの所見から溶連菌を考え、ペニシリン系薬を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "発熱、扁桃白苔、前頸部リンパ節の圧痛に加え、同居の子どもにエー群溶連菌感染があった。",
+      "say": "シーのペニシリン系薬は、エー群溶連菌に対する抗菌薬です。この人は発熱し、扁桃に白い付着物があり、首のリンパ節を押すと痛みます。同居する子どもに溶連菌によるのどの感染がありました。",
       "transform_codes": [
         "format",
         "label"
@@ -143,7 +143,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、本問で想定する溶連菌に対する第一選択ではない。",
+      "say": "エーのキノロン系薬も細菌に効きますが、この菌を考えた場合の第一選択にはしません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -153,7 +153,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、抗ウイルス薬の対象となる病原体を疑う所見ではない。",
+      "say": "ビーの抗ウイルス薬はウイルスに使います。本問では細菌のエー群溶連菌が手がかりです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、この症例ではペニシリン系を避ける条件が示されていない。",
+      "say": "ディーのマクロライド系薬は、ペニシリンが使いにくい場合などに考えます。この症例ではそれを避ける条件が示されていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、本問の初期治療で広い抗菌スペクトラムを選ぶ根拠に乏しい。",
+      "say": "イーの第3世代セファロスポリン系薬は、作用する菌の範囲が広い薬があります。ここで最初から広い範囲を狙う根拠はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢ではペニシリン系薬を選ぶ。",
+      "say": "のどが痛く発熱があるときは、診察の所見と、身近に同じ病気の人がいないかを合わせます。",
       "transform_codes": []
     }
   ],
@@ -192,7 +192,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "キノロン系薬",
-      "error_span": "キノロン系薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "抗ウイルス薬",
-      "error_span": "抗ウイルス薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "マクロライド系薬",
-      "error_span": "マクロライド系薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "第3 世代セファロスポリン系薬",
-      "error_span": "第3 世代セファロスポリン系薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -274,6 +274,33 @@
       "literal": "A",
       "meaning": "文字、略号または型番",
       "reading": "エー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "この症例で抗菌薬を選ぶ",
+      "rows": [
+        [
+          "症状・所見",
+          "発熱、扁桃の白い付着物、リンパ節の痛み"
+        ],
+        [
+          "背景",
+          "同居家族がA群溶連菌の咽頭炎"
+        ],
+        [
+          "選択",
+          "ペニシリン系薬"
+        ]
+      ]
     }
   ]
 }

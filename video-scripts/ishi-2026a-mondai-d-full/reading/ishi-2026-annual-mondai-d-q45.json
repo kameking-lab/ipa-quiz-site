@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。肩腱板断裂です。",
+      "say": "正解はシー。自分で腕を上げられず、人が動かせば上がるので、肩腱板の断裂を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "肩を他動的には動かせるのに、自分では上肢を持ち上げられない。",
+      "say": "シーの肩腱板は、肩を動かす筋肉の腱が集まった部分です。転んで手をついた後、自分で腕を上げられませんが、人が動かすと肩は動きます。筋肉から骨へ力を伝える腱が切れた所見に合います。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、写真に鎖骨骨折を示す所見がなく、他動可動域は保たれている。",
+      "say": "エーの鎖骨骨折は、肩の前の鎖骨が折れることです。写真にその骨の折れは見つかりません。",
       "transform_codes": [
         "format"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、写真では関節面の位置が保たれている。",
+      "say": "ビーの肩関節脱臼は、上腕の骨が肩の関節から外れることです。写真では関節の位置が保たれています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、写真に挙上障害を説明する上腕骨の骨折を認めない。",
+      "say": "ディーの上腕骨骨折では、腕の骨が折れた所見を探します。写真で今回の動きにくさを説明する骨折を認めません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、関節そのものが原因なら他動運動にも制限が出やすい。",
+      "say": "イーの変形性肩関節症では関節そのものが変形します。人が動かす場合にも、動く範囲が狭くなりやすいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "転倒後の夜間痛と併せ、挙上時に働く腱板の断裂を考える。",
+      "say": "自分で動かす場合と、誰かに動かしてもらう場合を比べると、関節と筋肉の問題を見分けやすくなります。",
       "transform_codes": []
     }
   ],
@@ -205,7 +205,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "鎖骨骨折",
-      "error_span": "鎖骨骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -213,7 +213,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "肩関節脱臼",
-      "error_span": "肩関節脱臼",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -229,7 +229,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "上腕骨骨折",
-      "error_span": "上腕骨骨折",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "変形性肩関節症",
-      "error_span": "変形性肩関節症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -266,5 +266,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig19.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "受傷後の肩の動き",
+      "rows": [
+        [
+          "自分で動かす",
+          "腕が上がらない"
+        ],
+        [
+          "人が動かす",
+          "動く範囲は保たれる"
+        ],
+        [
+          "考える障害",
+          "肩腱板の断裂"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig19.webp"
   ]
 }

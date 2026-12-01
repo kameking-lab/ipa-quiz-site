@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。生理食塩液持続投与です。",
+      "say": "正解はシー。まず、生理食塩液を点滴して水分を補います。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "エム蛋白に加えシーエー12.1ミリグラム毎デシリットルと腎障害がある。",
+      "say": "シーの生理食塩液は、体の液に近い濃さの食塩水です。この患者はカルシウムが高く、口が渇き、腎臓の働きも落ちています。まず点滴で水分を補って、腎臓に血が届くようにします。",
       "transform_codes": [
         "format",
         "number_unit",
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、まず補液で対応する段階であり、直ちに透析とする所見は示されていない。",
+      "say": "エーの血液透析は腎臓の働きを機械で補います。本問で初めに選ぶのは補液で、直ちに透析が必要な所見はありません。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、治療の標的は尿酸より高カルシウム血症です。",
+      "say": "ビーの尿酸降下薬は尿酸を下げます。今回まず対応する値は、高くなったカルシウムです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、貧血に対する薬剤で、今回の腎障害への初期対応とは異なる。",
+      "say": "ディーのエリスロポエチンは赤血球が作られるのを助けます。高カルシウムに伴う腎臓の問題への初期対応とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、カルシウムを上げうるため今回の初期治療に適さない。",
+      "say": "イーの活性型ビタミンディーは、カルシウムの吸収を助けて血中の値を上げることがあります。高くなっている場合の初期治療には選びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず生理食塩液で循環を保ち、腎からのカルシウム排泄を助ける。",
+      "say": "血液のカルシウムが高く腎臓の働きも落ちているときは、血管内の水分を保つ対応を考えます。",
       "transform_codes": []
     }
   ],
@@ -193,7 +193,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "血液透析",
-      "error_span": "血液透析",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "尿酸降下薬投与",
-      "error_span": "尿酸降下薬投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "エリスロポエチン製剤投与",
-      "error_span": "エリスロポエチン製剤投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -225,7 +225,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "活性型ビタミンD 製剤投与",
-      "error_span": "活性型ビタミンD 製剤投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -405,6 +405,29 @@
       "literal": "D",
       "meaning": "文字、略号または型番",
       "reading": "ディー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "腎障害と高カルシウム血症",
+      "rows": [
+        [
+          "所見",
+          "口渇・腎機能低下・カルシウム高値"
+        ],
+        [
+          "初期対応",
+          "生理食塩液で血管内の水分を補う"
+        ]
+      ]
     }
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。両側眼球結膜充血です。",
+      "say": "正解はイー。両目の白い部分が赤くなる所見は川崎病の特徴です。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "皮膚や舌の所見は両疾患で重なる。",
+      "say": "イーは両側の眼球結膜充血です。結膜は目の表面を覆う膜です。発疹や、舌にイチゴのような点々が出る変化は両方の病気で見られます。両目の白い部分の赤みは川崎病の特徴です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、猩紅熱でも急性期の皮疹の後にみられる。",
+      "say": "シーの膜様落屑は、皮が薄い膜のようにむけることです。猩紅熱でも、発疹が出た後に起きることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、猩紅熱でも頸部リンパ節が腫れうる。",
+      "say": "ディーの頸部リンパ節腫大は、首にあるリンパ節が大きくなることです。これも猩紅熱で起こり得ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "川崎病を区別する所見として、左右の眼球結膜の充血を選ぶ。",
+      "say": "川崎病と猩紅熱では発疹などが共通するため、両目の充血が見分ける手がかりになります。",
       "transform_codes": []
     }
   ],
@@ -169,7 +169,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "皮 疹",
-      "error_span": "皮 疹",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -177,7 +177,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "イチゴ舌",
-      "error_span": "イチゴ舌",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -185,7 +185,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "膜様落屑",
-      "error_span": "膜様落屑",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -193,7 +193,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "頸部リンパ節腫大",
-      "error_span": "頸部リンパ節腫大",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -204,6 +204,27 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12"
+      ],
+      "kind": "compare",
+      "title": "川崎病と猩紅熱の所見",
+      "rows": [
+        [
+          "両方でみられる",
+          "皮疹・イチゴ舌、皮膚がむけるなど"
+        ],
+        [
+          "川崎病を考える手がかり",
+          "両側眼球結膜充血"
+        ]
+      ]
     }
   ]
 }

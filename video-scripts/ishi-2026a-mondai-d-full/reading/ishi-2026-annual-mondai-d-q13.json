@@ -123,7 +123,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。う歯です。",
+      "say": "正解はエー。口の中が乾きやすくなり、虫歯が増えます。",
       "transform_codes": [
         "label"
       ],
@@ -133,7 +133,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "シェーグレン症候群では唾液が減り、口腔内が乾燥する。",
+      "say": "エーのう歯は虫歯です。シェーグレン症候群で唾液が減ると、口が乾きます。唾液で食べかすなどを洗い流しにくくなるので、虫歯が起こりやすくなります。",
       "transform_codes": [
         "format",
         "label"
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、涙液の減少による眼の乾燥と、まぶたを完全に閉じられない兎眼を区別する。",
+      "say": "ビーの兎眼は、まぶたが全部閉じない状態です。涙が少なく目が乾くこととは違います。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、唾液腺や涙腺の機能低下を示す所見ではない。",
+      "say": "シーの難聴は、音を聞き取りにくい症状です。唾液や涙が少なくなることを見分ける所見ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、本問で着目する外分泌腺の症状とは離れている。",
+      "say": "ディーの胸鎖関節炎は、胸の骨と鎖骨のつなぎ目の炎症です。唾液を出す働きの低下を示す症状とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、爪の変化より口腔乾燥の影響を選ぶ。",
+      "say": "イーの爪部点状陥凹は、爪に小さなくぼみができることです。この設問では口が乾いた結果の虫歯を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "唾液が歯を保護する働きが弱くなると、う歯が生じやすくなる。",
+      "say": "シェーグレン症候群では、唾液や涙を作る組織の働きが弱くなります。",
       "transform_codes": []
     }
   ],
@@ -201,7 +201,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "兎 眼",
-      "error_span": "兎 眼",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -209,7 +209,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "難 聴",
-      "error_span": "難 聴",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -217,7 +217,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "胸鎖関節炎",
-      "error_span": "胸鎖関節炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -225,7 +225,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "爪部点状陥凹",
-      "error_span": "爪部点状陥凹",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -235,6 +235,33 @@
       "literal": "Sjögren",
       "meaning": "用語または略号",
       "reading": "シェーグレン"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "唾液が少なくなると",
+      "rows": [
+        [
+          "原因",
+          "唾液を作る所の働きが低下"
+        ],
+        [
+          "変化",
+          "口の中が乾く"
+        ],
+        [
+          "結果",
+          "虫歯が起きやすい"
+        ]
+      ]
     }
   ]
 }

@@ -122,7 +122,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。5、アミノサリチル酸製剤、5、エーエスエーです。",
+      "say": "正解はイー。潰瘍性大腸炎の初期治療として、5アミノサリチル酸製剤を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -132,7 +132,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "直腸から連続する粘膜の炎症と陰窩への好中球浸潤は潰瘍性大腸炎を示唆する。",
+      "say": "イーは5アミノサリチル酸製剤です。大腸の粘膜に炎症があり、直腸から続いています。組織の検査でも、粘膜のくぼみに白血球が入っています。潰瘍性大腸炎を考え、この症例では腸の炎症を抑えるこの薬から始めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、検査所見は本問で細菌への治療を最優先とする根拠になっていない。",
+      "say": "エーの抗菌薬は細菌に効く薬です。本問で示された所見は、細菌感染への治療を優先するものではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、症状や治療反応に応じて検討する薬であり、この症例の初期選択ではない。",
+      "say": "ビーの免疫抑制薬は免疫の働きを弱めます。症状や治療の反応によって考える薬で、この症例の最初に選ぶ薬ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、まず今回の病変範囲と炎症に対応する基本薬を選ぶ。",
+      "say": "シーの生物学的製剤は、炎症に関わる特定の物質などを狙う薬です。この時点では腸の炎症に対する基本の薬から始めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、病勢に応じて検討するが、この設問で第一に選ぶのは5、エーエスエーです。",
+      "say": "ディーのグルココルチコイドは強い炎症を抑えます。炎症の程度などで使いますが、設問の初期治療ではイーを選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "選択肢では5、エーエスエーが初期治療に当たる。",
+      "say": "血の混じる便と、大腸の粘膜で続く炎症を手がかりに、炎症を抑える初期の薬を選びます。",
       "transform_codes": [
         "label"
       ]
@@ -194,7 +194,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "抗菌薬",
-      "error_span": "抗菌薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -202,7 +202,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "免疫抑制薬",
-      "error_span": "免疫抑制薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -210,7 +210,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "生物学的製剤",
-      "error_span": "生物学的製剤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -218,7 +218,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "グルココルチコイド",
-      "error_span": "グルココルチコイド",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -316,6 +316,33 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "血便から初期治療を選ぶ",
+      "rows": [
+        [
+          "観察",
+          "直腸から続く大腸粘膜の炎症"
+        ],
+        [
+          "診断",
+          "潰瘍性大腸炎を考える"
+        ],
+        [
+          "初期治療",
+          "5-ASA製剤"
+        ]
+      ]
     }
   ]
 }

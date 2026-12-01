@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。壊疽性膿皮症です。",
+      "say": "正解はディー。ひっかいた後に傷が急に広がる、壊疽性膿皮症を考えます。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "紫紅色の辺縁をもつ有痛性潰瘍で、培養は陰性、真皮には好中球が多数浸潤する。",
+      "say": "ディーの壊疽性膿皮症では、皮膚の小さな傷が急に広がり、深い傷になります。この人はひっかいた後で潰瘍が広がっています。菌の検査が陰性で、組織に好中球という白血球が多いことも合います。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、主に皮下結節をつくる病態で、この潰瘍像と異なる。",
+      "say": "エーの結節性紅斑では、皮膚の下に押すと痛いしこりができます。広がる深い傷が目立つ所見とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、病理で乾酪壊死を伴う類上皮細胞肉芽腫がない。",
+      "say": "ビーの硬結性紅斑でも皮膚にしこりや潰瘍ができます。設問の組織では、診断の手がかりとなる特殊な炎症のかたまりがありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、培養所見や経過、潰瘍の辺縁と病理を合わせると別の疾患が考えやすい。",
+      "say": "シーの壊死性筋膜炎は、筋肉を包む膜の周りまで広がる重い感染症です。本問では培養や潰瘍の縁、組織の所見を合わせて判断します。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、静脈に沿う炎症が中心の所見ではない。",
+      "say": "イーの血栓性静脈炎は、静脈の血の塊に伴う炎症です。静脈に沿った所見とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "これらの組合せが壊疽性膿皮症に合う。",
+      "say": "紫がかった縁の痛い潰瘍では、菌がいるかと、組織にどんな白血球が集まっているかを見ます。",
       "transform_codes": []
     }
   ],
@@ -206,7 +206,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "結節性紅斑",
-      "error_span": "結節性紅斑",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -214,7 +214,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "硬結性紅斑",
-      "error_span": "硬結性紅斑",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -222,7 +222,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "壊死性筋膜炎",
-      "error_span": "壊死性筋膜炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -238,7 +238,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "血栓性静脈炎",
-      "error_span": "血栓性静脈炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -272,5 +272,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig29.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "急に広がる皮膚の潰瘍",
+      "rows": [
+        [
+          "きっかけ",
+          "ひっかき傷"
+        ],
+        [
+          "所見",
+          "紫がかった縁の痛い潰瘍"
+        ],
+        [
+          "検査",
+          "培養陰性、真皮に好中球が多い"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig29.webp"
   ]
 }

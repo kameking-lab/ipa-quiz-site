@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。どのような方法だったら禁煙できると思いますか、という選択肢です。",
+      "say": "正解はイー。本人が、どんな方法なら禁煙できそうかを尋ねます。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "患者は転職をきっかけに禁煙を考え始めている。",
+      "say": "イーはどんな方法ならできるかと質問します。本人は職場が変わったことをきっかけに禁煙を希望しています。本人の考えを聞くと、何が後押しになり、何が難しいかを具体的に話せます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、依存を意志の強さだけの問題にしている。",
+      "say": "エーは意志の強さで簡単に決まるとしています。たばこへの依存があり、意志だけの問題として扱うと相談しにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、喫煙製品の変更を勧めても禁煙に向けた本人の考えを引き出せない。",
+      "say": "ビーは加熱式たばこを勧めています。製品を替える提案では、本人の禁煙の目標には直接つながりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、現時点での意欲を活用せず、具体化を次回に先送りしている。",
+      "say": "シーは開始日の相談を次の診察に延ばしています。今の意欲を生かして、どんなやり方が合うかを話せます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、試行の機会を狭める伝え方です。",
+      "say": "ディーは1回で成功しなければ難しいと伝えています。失敗しても再び取り組めるので、試す機会を狭める発言です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "本人が実行できそうな方法を言葉にできる開かれた質問を選ぶ。",
+      "say": "禁煙したい理由や自分に合いそうな方法を本人から聞き、実行しやすい形を一緒に考えます。",
       "transform_codes": []
     }
   ],
@@ -192,32 +192,32 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「意志が強ければ、禁煙は簡単です」",
-      "error_span": "「意志が強ければ、禁煙は簡単です」",
+      "judgement_span": "禁煙は簡単です",
+      "error_span": "禁煙は簡単です",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "「加熱式たばこへ変えてみましょうか」",
-      "error_span": "「加熱式たばこへ変えてみましょうか」",
+      "judgement_span": "加熱式たばこへ変えて",
+      "error_span": "加熱式たばこへ変えて",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「次の外来で禁煙を始める日を決めましょう」",
-      "error_span": "「次の外来で禁煙を始める日を決めましょう」",
+      "judgement_span": "次の外来で",
+      "error_span": "次の外来で",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「1 回で禁煙できない場合、禁煙は難しいでしょう」",
-      "error_span": "「1 回で禁煙できない場合、禁煙は難しいでしょう」",
+      "judgement_span": "禁煙は難しいでしょう",
+      "error_span": "禁煙は難しいでしょう",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -245,6 +245,33 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "禁煙を考えている人に尋ねる",
+      "rows": [
+        [
+          "きっかけ",
+          "なぜ今始めたいかを聞く"
+        ],
+        [
+          "方法",
+          "本人ができそうな方法を話す"
+        ],
+        [
+          "支援",
+          "難しいことも一緒に整理する"
+        ]
+      ]
     }
   ]
 }

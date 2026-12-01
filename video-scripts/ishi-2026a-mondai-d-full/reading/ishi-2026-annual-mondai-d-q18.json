@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。血管超音波検査です。",
+      "say": "正解はディー。頭痛と顎の痛み、こめかみの血管の腫れを、血管超音波で調べます。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "片側頭痛、食事中の顎の痛み、圧痛を伴う浅側頭動脈の腫脹がそろう。",
+      "say": "ディーの血管超音波は、音を使って血管の壁を映す検査です。食事で顎を使うと痛くなり、こめかみの動脈が腫れて押すと痛みます。血管の炎症を疑うため、この検査が役立ちます。",
       "transform_codes": [
         "format"
       ],
@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、脳の電気活動を調べる検査です。",
+      "say": "エーの脳波検査は、脳の電気の信号を測ります。こめかみの血管壁を写す検査ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、気道や換気を評価する検査です。",
+      "say": "ビーの呼吸機能検査は、息の量や空気の通りやすさを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、筋力低下やシーケー上昇から筋の障害を疑う症例とは異なる。",
+      "say": "シーの針筋電図は、筋肉の電気の活動を調べます。筋肉痛があっても、片側の頭痛や顎の痛み、動脈の腫れを優先して考えます。",
       "transform_codes": [
         "label"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、末梢神経の伝導をみる検査で、浅側頭動脈の病変を調べられない。",
+      "say": "イーの末梢神経伝導検査は、手足などの神経で信号が伝わる速さを調べます。動脈の炎症を見る検査ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "筋肉そのものより血管の変化を評価する。",
+      "say": "高齢者で片側の頭痛があり、顎を動かすと痛む場合は、こめかみの動脈の炎症を考えます。",
       "transform_codes": []
     }
   ],
@@ -190,7 +190,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "脳波検査",
-      "error_span": "脳波検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -198,7 +198,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "呼吸機能検査",
-      "error_span": "呼吸機能検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -206,7 +206,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "針筋電図検査",
-      "error_span": "針筋電図検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "末梢神経伝導検査",
-      "error_span": "末梢神経伝導検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -377,6 +377,33 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "こめかみの動脈の炎症を考える",
+      "rows": [
+        [
+          "症状",
+          "片側の頭痛、食事中の顎の痛み"
+        ],
+        [
+          "診察",
+          "浅側頭動脈が腫れ、押すと痛む"
+        ],
+        [
+          "検査",
+          "血管超音波で動脈の壁を評価"
+        ]
+      ]
     }
   ]
 }

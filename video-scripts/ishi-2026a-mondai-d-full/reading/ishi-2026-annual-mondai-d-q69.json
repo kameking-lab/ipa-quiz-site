@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。腹部造影シーティーです。",
+      "say": "正解の1つはシー。腹部造影シーティーです。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。小腸バルーン内視鏡検査です。",
+      "say": "もう1つはイー。小腸の奥へ進めるバルーン内視鏡です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "上下部内視鏡で出血源が見つからず血便と鉄欠乏がある。",
+      "say": "血の混じった便が繰り返し出ていますが、胃などの上部と大腸などの下部の内視鏡では出血源が見つかりません。その間にある小腸を調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "出血源になりうる小腸の病変や周囲の所見を評価できる。",
+      "say": "シーの腹部造影シーティーは、造影剤で血管などが分かりやすくなります。小腸や周囲に出血の原因となる異常がないかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "深部小腸へ進み、粘膜の出血源を直接観察できる。",
+      "say": "イーのバルーン内視鏡は、管の先の風船などを使って小腸の奥へ進めます。粘膜の出血を直接確認できます。",
       "transform_codes": [
         "format"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、胆道の観察に用いる検査で、今回は小腸が主な対象になる。",
+      "say": "エーの胆道鏡は、胆汁の通り道を調べるものです。今回は小腸からの出血を考えています。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、まず画像や内視鏡による精査が可能です。",
+      "say": "ビーの腹腔鏡は、おなかの外側から器具を入れて見る方法です。まず画像や、小腸の中を直接見る検査を選べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、通常の上部、下部から見える範囲に限られやすい。",
+      "say": "ディーの超音波内視鏡では、管の周囲の組織などを評価します。小腸の奥の粘膜を詳しく見る目的ではバルーン内視鏡が合います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "小腸を画像で調べ、内腔を直接観察できる方法も選ぶ。",
+      "say": "上からと下からの内視鏡で出血場所が見つからなければ、間の小腸も調べます。",
       "transform_codes": []
     }
   ],
@@ -213,7 +213,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "胆道鏡検査",
-      "error_span": "胆道鏡検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -221,7 +221,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "腹腔鏡検査",
-      "error_span": "腹腔鏡検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "超音波内視鏡検査",
-      "error_span": "超音波内視鏡検査",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -470,6 +470,34 @@
       "literal": "CT",
       "meaning": "文字、略号または型番",
       "reading": "シーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "血便の出血場所を探す",
+      "rows": [
+        [
+          "検査済み",
+          "上下部内視鏡で出血源なし"
+        ],
+        [
+          "造影CT",
+          "小腸と周囲を画像で見る"
+        ],
+        [
+          "小腸内視鏡",
+          "小腸の奥の粘膜を観察"
+        ]
+      ]
     }
   ]
 }

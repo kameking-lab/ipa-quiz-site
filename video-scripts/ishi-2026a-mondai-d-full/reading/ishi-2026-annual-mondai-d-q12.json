@@ -129,7 +129,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。1日当たりビール中瓶2本、1本500ミリリットル、アルコール濃度5パーセントです。",
+      "say": "正解はイー。ビール中瓶2本が、男性で示される純アルコール1日40グラムに当たります。",
       "transform_codes": [
         "label"
       ],
@@ -139,7 +139,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "純アルコール量は飲んだ量をミリリットルで表し、アルコール濃度を百分率から小数に直して掛け、さらにアルコールの比重0.8を掛けます。ビール中瓶2本なら、1000に0.05と0.8を掛けて40グラムです。",
+      "say": "イーは、1本500ミリリットルで濃度5パーセントのビールを2本です。合計1000ミリリットルに、濃度を小数にした0.05をかけます。さらにアルコールの密度0.8をかけると40グラムです。これが設問で問う男性の下限です。",
       "transform_codes": [
         "format"
       ],
@@ -149,7 +149,7 @@
       "id": "s11",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "健康日本21第三次では、男性では1日平均の純アルコール量40グラム以上をこの指標の対象とします。",
+      "say": "お酒は、飲んだ量と濃さを、純アルコールの重さにそろえて比較します。",
       "transform_codes": [
         "format"
       ]
@@ -160,7 +160,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "焼酎1 合（180 mL、アルコール濃度35 %）/日",
-      "error_span": "焼酎1 合（180 mL、アルコール濃度35 %）/日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -168,7 +168,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "清酒1 合（180 mL、アルコール濃度15 %）/日",
-      "error_span": "清酒1 合（180 mL、アルコール濃度15 %）/日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -176,7 +176,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "ワイン1 杯（120 mL、アルコール濃度12 %）/日",
-      "error_span": "ワイン1 杯（120 mL、アルコール濃度12 %）/日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -184,7 +184,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "ウイスキー2 杯（1 杯45 mL、アルコール濃度43 %）/日",
-      "error_span": "ウイスキー2 杯（1 杯45 mL、アルコール濃度43 %）/日",
+      "error_span": null,
       "reason_mode": "omitted_trivial",
       "covered_by": "s10"
     },
@@ -223,6 +223,35 @@
     {
       "claim": "正答の解説で参照する原データの出典",
       "source": "https://www.mhlw.go.jp/content/001680137.pdf"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10"
+      ],
+      "kind": "calc",
+      "title": "ビール中瓶2本の純アルコール量",
+      "rows": [
+        [
+          "飲んだ量",
+          "500 mL × 2 ＝ 1,000 mL"
+        ],
+        [
+          "濃度を反映",
+          "1,000 mL × 0.05 ＝ 50 mL"
+        ],
+        [
+          "質量に換算",
+          "50 mL × 0.8 g/mL ＝ 40 g"
+        ]
+      ],
+      "pinned_numbers": [
+        "1本 500 mL",
+        "2本",
+        "濃度 5%",
+        "アルコールの密度 0.8 g/mL"
+      ]
     }
   ]
 }

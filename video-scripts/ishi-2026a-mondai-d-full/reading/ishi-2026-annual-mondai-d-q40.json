@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。腎機能に異常はないと説明する、という選択肢です。",
+      "say": "正解はディー。筋肉量の影響を受けにくい指標では、腎臓の働きに異常は認めないと説明します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "筋量が多いとクレアチニンを指標とした推算値が低く出うる。",
+      "say": "ディーは腎機能に異常はないと説明する対応です。クレアチニンは筋肉から生じます。筋肉量が多いとこの値が高めになり、計算した腎機能が低く出ることがあります。シスタチンシーからの値は保たれ、超音波でも異常がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、腎組織の異常を疑う検査所見がそろっていない。",
+      "say": "エーの腎生検は腎臓から組織を取って調べます。組織の病気を疑う検査所見はそろっていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、蛋白制限が必要な腎障害は示されていない。",
+      "say": "ビーのたんぱく質を制限する食事は、腎機能に障害がある場合などに検討します。この症例では必要とする所見がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、超音波で形態異常はなく、追加の画像が必要な手掛かりに乏しい。",
+      "say": "シーの腹部シーティーはおなかの構造を写します。すでに超音波で腎臓の形に異常がなく、追加画像を選ぶ根拠は乏しいです。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、定期的な精密評価を要する腎障害が現時点で確認されていない。",
+      "say": "イーは数か月ごとに血液で腎機能を調べます。現時点でその頻度の経過観察が必要な腎障害は示されていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "尿所見や画像に異常がなく、シスタチンシーによる推算値は保たれている。",
+      "say": "筋肉が多い人では、クレアチニンだけで腎臓の働きを判断すると低く見えることがあります。",
       "transform_codes": [
         "format",
         "label"
@@ -198,7 +198,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "腎生検を実施する。",
-      "error_span": "腎生検を実施する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -206,7 +206,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "蛋白制限食を指導する。",
-      "error_span": "蛋白制限食を指導する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -214,7 +214,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "腹部単純CT を実施する。",
-      "error_span": "腹部単純CT を実施する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -230,7 +230,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "血液検査による腎機能評価を数か月ごとに実施する。",
-      "error_span": "血液検査による腎機能評価を数か月ごとに実施する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -410,6 +410,33 @@
       "literal": "CT",
       "meaning": "文字、略号または型番",
       "reading": "シーティー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "腎機能を見積もる2つの指標",
+      "rows": [
+        [
+          "クレアチニン",
+          "筋肉が多いと高くなりやすい"
+        ],
+        [
+          "シスタチンC",
+          "筋肉量の影響を受けにくい"
+        ],
+        [
+          "今回",
+          "シスタチンCからの腎機能は保たれる"
+        ]
+      ]
     }
   ]
 }

@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。指示は一つずつ伝えましょうです。",
+      "say": "正解はビー。子どもへの指示は、1つずつ伝えます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "本人を叱る回数を増やすより、覚えて実行しやすい形で課題を伝える。",
+      "say": "ビーは指示を1つずつ伝える提案です。忘れ物や落ち着きにくさがある子に、同時にたくさん言うと、覚えて実行するのが難しくなります。短く1つだけ伝え、できたことを認めます。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、症状の原因を母親の責任にする説明です。",
+      "say": "エーは母親のしつけが原因だと言っています。母親を責めることで、子どもが分かりやすい環境にはなりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、子どもが成功しやすい環境調整を提案していない。",
+      "say": "シーは自分で気づくまで何もしない提案です。忘れやすい子が取り組めるように、具体的な助けを用意できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、好きな活動を奪うと、本人の得意な点を支援に使えなくなる。",
+      "say": "ディーは忘れ物をしたら体育を禁止する提案です。好きで得意な活動を罰に使っても、指示を覚えやすくする工夫にはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、叱責の強化より、指示の出し方の具体的な調整が求められる。",
+      "say": "イーは、もっときつく叱るよう勧めます。必要なのは、何をするか子どもに分かるように伝え方を工夫することです。",
       "transform_codes": [
         "format"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "一度に出す指示を一つに絞る方法を選ぶ。",
+      "say": "覚えて行動するのが難しい子には、叱る回数を増やすより、実行しやすい形で課題を伝えます。",
       "transform_codes": []
     }
   ],
@@ -194,8 +194,8 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "「お母さんのしつけの問題です」",
-      "error_span": "「お母さんのしつけの問題です」",
+      "judgement_span": "しつけの問題",
+      "error_span": "しつけの問題",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -210,24 +210,24 @@
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "「自分で気付くまで放っておきましょう」",
-      "error_span": "「自分で気付くまで放っておきましょう」",
+      "judgement_span": "放っておきましょう",
+      "error_span": "放っておきましょう",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "d",
       "verdict": "incorrect",
-      "judgement_span": "「忘れ物をした時は好きな体育を禁止にしましょう」",
-      "error_span": "「忘れ物をした時は好きな体育を禁止にしましょう」",
+      "judgement_span": "体育を禁止",
+      "error_span": "体育を禁止",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "「もっときつく叱らないとこの子にはわかりませんよ」",
-      "error_span": "「もっときつく叱らないとこの子にはわかりませんよ」",
+      "judgement_span": "もっときつく叱らないと",
+      "error_span": "もっときつく叱らないと",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -247,6 +247,33 @@
       "literal": "」",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "指示を伝えやすくする",
+      "rows": [
+        [
+          "言う",
+          "短い指示を1つだけ伝える"
+        ],
+        [
+          "支える",
+          "実行できる形に分ける"
+        ],
+        [
+          "振り返る",
+          "できたことを認める"
+        ]
+      ]
     }
   ]
 }

@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。末梢静脈輸液を行うです。",
+      "say": "正解はシー。まず、腕などの静脈から点滴で水分や電解質を補います。",
       "transform_codes": [
         "label"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "食物残渣の誤嚥があり手術を予定している。",
+      "say": "シーの末梢静脈輸液は、腕などの静脈から水分や塩分を補う点滴です。食事を十分取れず、吐いた食べ物が気道へ入っています。まず水分や電解質を補い、今後の栄養の方法を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、食物残渣を吸引しており、再誤嚥を避ける必要がある。",
+      "say": "エーの経口摂取を続ける案では、再び食べ物が気道に入るおそれがあります。",
       "transform_codes": [
         "format"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、水分、電解質を補う初期対応にはならない。",
+      "say": "ビーの制吐薬は吐き気を抑えます。それだけでは水分や電解質を補えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、直ちに高カロリー輸液を開始する前に初期の輸液を行う。",
+      "say": "ディーの高カロリー輸液は、より多くの栄養を静脈から補う方法です。低栄養が強い場合は、急に高い量の栄養を入れる前に状態を整えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、栄養そのものの補給にはならず、第一選択ではない。",
+      "say": "イーのアルブミン製剤は血液のたんぱく質を補う薬です。日々の栄養を補う方法の代わりにはなりません。",
       "transform_codes": [
         "format"
       ],
@@ -211,7 +211,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "まず経口摂取を控え、末梢静脈輸液で水分や電解質を補う。",
+      "say": "食べ物が気道に入った後は、口から食べ続けるより、安全に水分を補うことを先に考えます。",
       "transform_codes": []
     }
   ],
@@ -220,7 +220,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "経口摂取を続ける。",
-      "error_span": "経口摂取を続ける。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -228,7 +228,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "制吐薬を投与する。",
-      "error_span": "制吐薬を投与する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -244,7 +244,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "高カロリー輸液を行う。",
-      "error_span": "高カロリー輸液を行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -252,7 +252,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "アルブミン製剤を投与する。",
-      "error_span": "アルブミン製剤を投与する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     }
@@ -577,5 +577,36 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig23b.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "steps",
+      "title": "飲食できない患者への初期対応",
+      "rows": [
+        [
+          "危険",
+          "食物が気道へ入った"
+        ],
+        [
+          "最初",
+          "末梢静脈輸液で水分や電解質を補う"
+        ],
+        [
+          "その後",
+          "栄養を補う方法を検討"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig23a.webp",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig23b.webp"
   ]
 }

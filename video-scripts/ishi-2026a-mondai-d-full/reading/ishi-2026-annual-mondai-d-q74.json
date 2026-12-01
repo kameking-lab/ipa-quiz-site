@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。禁酒です。",
+      "say": "正解のエーは、肝臓への負担を減らす禁酒です。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。塩分制限です。",
+      "say": "ビーは、塩分を控える対応です。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。利尿薬処方です。",
+      "say": "シーは、たまった水分を尿として出す利尿薬です。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "アルコール性肝硬変の経過中に腹水と浮腫が増えている。",
+      "say": "肝硬変は、肝臓が傷ついた後、硬くなって働きが落ちる病気です。この人は飲酒が背景にあり、おなかに水分がたまって体重が増えています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "肝障害の原因に介入する。",
+      "say": "エーの禁酒は、これ以上アルコールで肝臓を傷つけないために行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "塩分摂取を調整して水分貯留を抑える。",
+      "say": "ビーの塩分制限は、塩分と一緒に体へ水が残りやすくなるのを抑えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "貯留したナトリウムと水分の排泄を促す。",
+      "say": "シーの利尿薬は、体にたまった塩分や水分を尿へ出す働きを助けます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、腹水に好中球を認めず、細菌性腹膜炎を示す所見がない。",
+      "say": "ディーの抗菌薬は、腹水へ細菌が入った場合などに検討します。本問では腹水に好中球が見られず、細菌感染を示す所見はありません。",
       "transform_codes": [
         "format"
       ],
@@ -206,7 +206,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、意識は清明で、肝性脳症への治療が必要な所見がない。",
+      "say": "イーのラクツロースは、肝臓が悪くなって意識などに症状が出る肝性脳症に使います。この人は意識がはっきりしています。",
       "transform_codes": [
         "format"
       ],
@@ -216,7 +216,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原因となる飲酒への対応と、ナトリウム、水分貯留への対処を行う。",
+      "say": "肝硬変でおなかに水がたまったら、原因への対応と、水分がたまり過ぎない治療を考えます。",
       "transform_codes": [
         "format"
       ]
@@ -251,7 +251,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "抗菌薬点滴静注",
-      "error_span": "抗菌薬点滴静注",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -259,7 +259,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "ラクツロース処方",
-      "error_span": "ラクツロース処方",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     }
@@ -419,6 +419,34 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "table",
+      "title": "肝硬変で腹水が増えたとき",
+      "rows": [
+        [
+          "禁酒",
+          "アルコールによる肝障害の原因に対応"
+        ],
+        [
+          "塩分制限",
+          "体に水分がたまるのを抑える"
+        ],
+        [
+          "利尿薬",
+          "塩分や水分を尿へ出す"
+        ]
+      ]
     }
   ]
 }

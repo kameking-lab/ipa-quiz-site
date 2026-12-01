@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。直ちにです。",
+      "say": "正解はエー。母体と胎児の状態から、直ちに帝王切開を行います。",
       "transform_codes": [
         "label"
       ],
@@ -158,7 +158,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "持続する下腹部痛と出血があり、超音波像と胎児心拍の所見を合わせると、娩出を急ぐ状況です。",
+      "say": "エーは直ちに帝王切開を行う答えです。下腹部の痛みと出血があり、超音波と胎児の心拍にも異常があります。胎盤が早くはがれて赤ちゃんの状態が悪くなる可能性を考え、娩出を急ぎます。",
       "transform_codes": [
         "format"
       ],
@@ -168,7 +168,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、頭部シーティーが終わるまで手術を遅らせる状況ではない。",
+      "say": "ビーは頭部シーティーの後にする対応です。胎児の状態が悪いので、頭の検査が終わるまで待つ状況ではありません。",
       "transform_codes": [
         "label"
       ],
@@ -178,7 +178,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、輸血の準備と娩出の対応は並行して進める。",
+      "say": "シーは輸血用の血が届いた後です。輸血の準備は必要でも、届くまで娩出を止めずに並行して進めます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -188,7 +188,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、胎児肺の成熟を待つ時間的余裕がない。",
+      "say": "ディーのベタメタゾンは胎児の肺の成熟を助けます。その効果を待つ時間の余裕がありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -198,7 +198,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、検査は必要でも、結果を待って娩出を遅らせない。",
+      "say": "イーは血の固まり方の結果を待つ対応です。必要な検査と、急いで出産させる対応は同時に進めます。",
       "transform_codes": [
         "format"
       ],
@@ -208,7 +208,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "帝王切開の準備を直ちに進める。",
+      "say": "母体の出血と胎児の状態が緊急なら、検査や輸血の準備は手術を遅らせずに進めます。",
       "transform_codes": []
     }
   ],
@@ -225,7 +225,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "頭部単純CT 後",
-      "error_span": "頭部単純CT 後",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -233,7 +233,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "輸血製剤到着後",
-      "error_span": "輸血製剤到着後",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -241,7 +241,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "ベタメタゾン投与後",
-      "error_span": "ベタメタゾン投与後",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -249,7 +249,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "凝固・線溶検査の結果到着後",
-      "error_span": "凝固・線溶検査の結果到着後",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     }
@@ -319,5 +319,36 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig28b.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "table",
+      "title": "母体と胎児に緊急所見がある",
+      "rows": [
+        [
+          "手がかり",
+          "持続する腹痛・出血・胎児心拍異常"
+        ],
+        [
+          "対応",
+          "直ちに帝王切開"
+        ],
+        [
+          "並行して行う",
+          "検査や輸血の準備"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig28a.webp",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig28b.webp"
   ]
 }

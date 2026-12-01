@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。抗菌薬です。",
+      "say": "正解はエー。肺の周りにたまった液から細菌が見つかっているので、抗菌薬を使います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "混濁した胸水に多数の白血球とグラム陽性球菌が確認されている。",
+      "say": "エーの抗菌薬は細菌に効く薬です。肺の周りの液が濁り、白血球が多く、丸い細菌が染色で確認されています。たまった液を外へ出す処置に加え、細菌への治療を行います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、胸水の所見から結核を想定する根拠はない。",
+      "say": "ビーの抗結核薬は結核菌に使う薬です。この検査結果は、結核を優先して考えるものではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、グラム陽性球菌という所見は真菌治療の根拠にならない。",
+      "say": "シーの抗真菌薬はカビの仲間に使います。今回の所見は、丸い細菌がいることを示しています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、胸腔内の細菌感染を治療できない。",
+      "say": "ディーの気管支拡張薬は肺の空気の通り道を広げる薬です。肺の周りの液の細菌感染は治療できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、胸腔内の排膿と細菌への治療を行う場面です。",
+      "say": "イーの吸入ステロイドは、気管支などの炎症を抑えます。ここで必要なのは、膿の排出と細菌に対する治療です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "細菌性の膿胸に対しドレナージと抗菌薬を組み合わせる。",
+      "say": "膿が胸にたまる感染では、液を外に出す処置と、原因の菌に対する薬を組み合わせます。",
       "transform_codes": []
     }
   ],
@@ -214,7 +214,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "抗結核薬",
-      "error_span": "抗結核薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "抗真菌薬",
-      "error_span": "抗真菌薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -230,7 +230,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "気管支拡張薬",
-      "error_span": "気管支拡張薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -238,7 +238,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "吸入副腎皮質ステロイド薬",
-      "error_span": "吸入副腎皮質ステロイド薬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -457,5 +457,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig7.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "胸水の所見から治療を選ぶ",
+      "rows": [
+        [
+          "液の見た目",
+          "濁っている"
+        ],
+        [
+          "検査",
+          "白血球が多く、丸い細菌が見える"
+        ],
+        [
+          "対応",
+          "排液と抗菌薬"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig7.webp"
   ]
 }

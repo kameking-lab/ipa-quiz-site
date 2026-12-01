@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。甲状腺ホルモン薬の投与です。",
+      "say": "正解はシー。不足している甲状腺ホルモンを薬で補います。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "ティーエスエイチ高値、エフティー4低値の組合せから原発性甲状腺機能低下と読める。",
+      "say": "シーは甲状腺ホルモン薬です。ティーエスエイチは甲状腺を働かせる信号です。その値が高いのに、甲状腺が出すホルモンの値が低いので、不足分を補います。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、脂質異常の薬では今回のホルモン低下を補えない。",
+      "say": "エーのスタチンは血液の脂質を下げます。このだるさの背景にあるホルモン不足は補えません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、ティーエスエイチの異常とエフティー4低下の組合せに対する補充にはならない。",
+      "say": "ビーのドパミン作動薬は、ドパミンという情報を伝える物質の働きを助けます。ここで不足している甲状腺ホルモンとは別です。",
       "transform_codes": [
         "label",
         "oral_reference"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、コルチゾールは提示基準内であり、主病態に合わない。",
+      "say": "ディーのグルココルチコイドは、副腎のホルモンを補うなどの用途があります。本問のコルチゾールは提示された範囲内です。",
       "transform_codes": [
         "format"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、まずホルモン欠乏に対応する選択肢を選ぶ。",
+      "say": "イーは抗癌治療の薬を中止します。この時点で優先するのは、甲状腺ホルモンの不足への対応です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "ここで不足している甲状腺ホルモンを補う。",
+      "say": "甲状腺にもっと働くよう促す信号が高いのに、出てくるホルモンが低いときは、甲状腺の機能低下を考えます。",
       "transform_codes": []
     }
   ],
@@ -192,7 +192,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "スタチンの投与",
-      "error_span": "スタチンの投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -200,7 +200,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "ドパミン作動薬の投与",
-      "error_span": "ドパミン作動薬の投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -216,7 +216,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "グルココルチコイドの投与",
-      "error_span": "グルココルチコイドの投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "免疫チェックポイント阻害薬の中止",
-      "error_span": "免疫チェックポイント阻害薬の中止",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -379,6 +379,33 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "甲状腺ホルモンの不足を確認",
+      "rows": [
+        [
+          "刺激する信号",
+          "TSHが高い"
+        ],
+        [
+          "甲状腺のホルモン",
+          "FT4が低い"
+        ],
+        [
+          "対応",
+          "甲状腺ホルモン薬で補う"
+        ]
+      ]
     }
   ]
 }

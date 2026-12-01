@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。口腔カンジダ症です。",
+      "say": "正解はイー。こすると取れる白い付着物は、口腔カンジダ症に合います。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "吸入ステロイドを使用しており、白色の付着物は綿棒でこすると剝がれる。",
+      "say": "イーの口腔カンジダ症は、カビの仲間が口の中で増える病気です。この人は吸入ステロイドを使い、白いものが表面に付いています。綿棒でこすると取れることが手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、一般にこすっただけでは取れない白い粘膜病変です。",
+      "say": "エーの白斑症は、粘膜にできる白い部分です。一般に、こすっただけでは取れません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、白い網目状の模様などを呈し、付着物が剝がれる所見とは異なる。",
+      "say": "ビーの扁平苔癬では、口の粘膜に白い細い線が網のように並ぶことがあります。付着物がはがれる所見とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、水疱やびらんが中心です。",
+      "say": "シーの単純ヘルペスでは、小さな水ぶくれや、その後に粘膜がはがれた傷が見られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、円形の浅い潰瘍が中心です。",
+      "say": "ディーのアフタ性口内炎では、丸く浅くえぐれた傷が中心です。表面の広い白い付着物とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この二つを口腔カンジダ症に結び付ける。",
+      "say": "口の白い病変では、粘膜そのものが白いか、表面の付着物が取れるかを見ます。",
       "transform_codes": []
     }
   ],
@@ -206,7 +206,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "白斑症",
-      "error_span": "白斑症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -214,7 +214,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "扁平苔癬",
-      "error_span": "扁平苔癬",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -222,7 +222,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "単純ヘルペス",
-      "error_span": "単純ヘルペス",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -230,7 +230,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "アフタ性口内炎",
-      "error_span": "アフタ性口内炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -277,5 +277,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig13.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "口の中の白い病変",
+      "rows": [
+        [
+          "口腔カンジダ症",
+          "白い付着物がこすると取れる"
+        ],
+        [
+          "白斑症",
+          "こすっても取れにくい"
+        ],
+        [
+          "扁平苔癬",
+          "白い網目状の線がみられることがある"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig13.webp"
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。うっ血乳頭です。",
+      "say": "正解はイー。頭の中の圧力が上がると、うっ血乳頭が起こりやすくなります。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "中脳水道の閉塞で脳脊髄液が上流にたまり、頭蓋内圧が上昇する。",
+      "say": "イーのうっ血乳頭は、目の奥で視神経の入口が腫れる所見です。中脳水道は脳の中の液の通り道です。そこが狭いと上流に液がたまり、頭の中の圧力が上がります。",
       "transform_codes": [
         "format"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、眼球運動の異常より、頭蓋内圧上昇を直接反映する所見を選ぶ。",
+      "say": "エーの眼振は、目が自分の意思と関係なく揺れることです。この設問で圧の上昇を反映するのは、視神経の入口の腫れです。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、嚥下機能の異常からは圧上昇を直接捉えられない。",
+      "say": "ビーの嚥下障害は、食べ物を飲み込みにくいことです。頭の中の圧力が上がる典型的な手がかりとは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、小脳の協調運動障害を示す所見です。",
+      "say": "シーの小脳失調は、小脳の働きが低下して、動きの調整が難しくなることです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、舞踏運動は不随意運動で、圧上昇の典型所見ではない。",
+      "say": "ディーの舞踏運動は、本人が止めようとしても手足などが勝手に動くことです。圧力上昇を直接示す所見ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "眼底ではその影響としてうっ血乳頭に着目する。",
+      "say": "脳の周りの液が流れにくくなると、目の奥にも圧力上昇の変化が出ます。",
       "transform_codes": []
     }
   ],
@@ -189,7 +189,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "眼 振",
-      "error_span": "眼 振",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "嚥下障害",
-      "error_span": "嚥下障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -205,7 +205,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "小脳失調",
-      "error_span": "小脳失調",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -213,7 +213,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "舞踏運動",
-      "error_span": "舞踏運動",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -224,6 +224,33 @@
       "error_span": null,
       "reason_mode": "detailed",
       "covered_by": "s10"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "中脳水道が狭くなったとき",
+      "rows": [
+        [
+          "流れ",
+          "脳脊髄液が上流にたまる"
+        ],
+        [
+          "変化",
+          "頭の中の圧力が上がる"
+        ],
+        [
+          "所見",
+          "目の奥の視神経の入口が腫れる"
+        ]
+      ]
     }
   ]
 }

@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。クラリスロマイシンです。",
+      "say": "正解はイー。リファンピシンとエタンブトールに組み合わせるのは、クラリスロマイシンです。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "抗酸菌染色は陽性だが結核菌ピーシーアールが陰性で、経過から肺非結核性抗酸菌症を考える。",
+      "say": "イーのクラリスロマイシンは抗菌薬です。肺の画像と長く続く症状、菌の検査から、結核以外の抗酸菌による肺の病気を考えます。本問の菌に対する薬の組み合わせに入ります。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、設問で示された併用薬との組合せには入らない。",
+      "say": "エーのエスティー合剤は、別の感染症などに使う抗菌薬です。ここで示された組み合わせの薬ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、結核の治療薬としての選択肢です。",
+      "say": "ビーのイソニアジドは、結核の治療に用います。設問の検査では結核菌のペーシーアールは陰性です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、結核菌ピーシーアールが陰性の本問で選ぶ薬ではない。",
+      "say": "シーのピラジナミドも結核の治療に使う薬です。この例では非結核性の菌を対象に治療します。",
       "transform_codes": [
         "label"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、真菌に対する治療薬です。",
+      "say": "ディーのアムホテリシンビーはカビの仲間に使う薬です。設問で考える菌は細菌です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "設問の2剤と組み合わせる薬剤はクラリスロマイシンです。",
+      "say": "長く続くせきと痰では、結核に似た菌でも、菌の種類に合わせて治療を選びます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -193,7 +193,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "ST 合剤",
-      "error_span": "ST 合剤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "イソニアジド",
-      "error_span": "イソニアジド",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -209,7 +209,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "ピラジナミド",
-      "error_span": "ピラジナミド",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -217,7 +217,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "アムホテリシンB",
-      "error_span": "アムホテリシンB",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -260,6 +260,33 @@
       "literal": "B",
       "meaning": "文字、略号または型番",
       "reading": "ビー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "この症例で治療を選ぶ手がかり",
+      "rows": [
+        [
+          "経過",
+          "せきや痰が続き、画像も悪化"
+        ],
+        [
+          "検査",
+          "結核菌PCRは陰性"
+        ],
+        [
+          "追加する薬",
+          "クラリスロマイシン"
+        ]
+      ]
     }
   ]
 }

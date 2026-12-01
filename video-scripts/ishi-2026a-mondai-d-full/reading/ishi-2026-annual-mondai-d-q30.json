@@ -136,7 +136,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。子宮頸部円錐切除術です。",
+      "say": "正解はシー。子宮頸部の病変を円すい形に切除します。",
       "transform_codes": [
         "label"
       ],
@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "組織所見と、画像で病変の広がりが示されていないことを合わせて読む。",
+      "say": "シーの円錐切除は、子宮の入口にある組織を円すい形に切り取る手術です。組織では病変がある一方、画像で広がりは示されていません。局所を切り取り、深さなどを確認します。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、本問の所見では局所の切除と評価を先に考える。",
+      "say": "エーは放射線を当てる治療です。この段階ではまず局所の組織を取り、病変の深さを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、まず病変の範囲を確かめる段階で、広範な切除を選ぶ条件はない。",
+      "say": "ビーの広汎子宮全摘は、子宮とその周りの組織を取る手術です。この初期の所見だけで、広い範囲を取る手術は選びません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、画像で広がりがない今回の初期治療には当たらない。",
+      "say": "ディーの殺細胞性の薬は、細胞を傷つける薬による治療です。本例で最初に選ぶ局所切除とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、薬物による全身治療を選ぶ根拠は示されていない。",
+      "say": "イーの分子標的薬は、病気に関係する特定の物質へ働く薬です。この症例で全身へ薬を投与する根拠には乏しいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "子宮頸部を円錐状に切除し、病変全体と浸潤範囲を評価する。",
+      "say": "子宮頸部の局所の病変では、切り取った組織で、どれだけ深く広がっているかも調べます。",
       "transform_codes": []
     }
   ],
@@ -205,7 +205,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "放射線治療",
-      "error_span": "放射線治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -213,7 +213,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "広汎子宮全摘出術",
-      "error_span": "広汎子宮全摘出術",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -229,7 +229,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "殺細胞性薬による治療",
-      "error_span": "殺細胞性薬による治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -237,7 +237,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "分子標的薬による治療",
-      "error_span": "分子標的薬による治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -291,5 +291,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig9.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "子宮頸部の病変を評価する",
+      "rows": [
+        [
+          "所見",
+          "組織で局所の病変、画像で広がりなし"
+        ],
+        [
+          "処置",
+          "子宮頸部円錐切除"
+        ],
+        [
+          "確認",
+          "切り取った組織で深さなどを調べる"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig9.webp"
   ]
 }

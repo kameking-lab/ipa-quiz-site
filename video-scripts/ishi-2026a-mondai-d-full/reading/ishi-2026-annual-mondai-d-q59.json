@@ -137,7 +137,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。右腎部分切除術です。",
+      "say": "正解はビー。右の腎臓の小さな腫瘍を、腎臓を残して部分的に切除します。",
       "transform_codes": [
         "label"
       ],
@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "右腎下極の腫瘍で胸腹部シーティー上に転移がない。",
+      "say": "ビーの右腎部分切除は、腫瘍のある部分だけを取り除きます。この人は右の腎臓の下に2.5センチメートルの腫瘤があり、転移が見つかっていません。腎臓の残りを保てる方法を選びます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、限局する腎病変に対する本問の第一選択ではない。",
+      "say": "エーの放射線治療は病変へ放射線を当てます。設問の腎臓に限られた腫瘍の第一選択には部分切除を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、腎盂、尿管を含めて切除する病変とは部位が異なる。",
+      "say": "シーの腎尿管全摘は、腎臓と尿を運ぶ尿管まで取る手術です。尿が通る部分にできた腫瘍などに使い、今回の腎臓の小さな病変とは部位が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、転移がなく、局所切除を先に検討できる。",
+      "say": "ディーの細胞を傷つける薬は、全身に働く治療です。設問は転移のない局所の病変です。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、この限局病変で全身治療を先行させる根拠はない。",
+      "say": "イーの分子標的薬も、全身に働く治療です。この腫瘍では、まず局所を切除できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "腫瘍を取り除きつつ残りの腎実質を保つ右腎部分切除を選ぶ。",
+      "say": "腎臓に限られた小さい腫瘍では、正常な部分をできるだけ残す治療が考えられます。",
       "transform_codes": []
     }
   ],
@@ -206,7 +206,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "放射線治療",
-      "error_span": "放射線治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -222,7 +222,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "右腎尿管全摘除術",
-      "error_span": "右腎尿管全摘除術",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -230,7 +230,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "殺細胞性薬による治療",
-      "error_span": "殺細胞性薬による治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -238,7 +238,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "分子標的薬による治療",
-      "error_span": "分子標的薬による治療",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -407,5 +407,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig27.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "小さな腎臓の腫瘍を治療する",
+      "rows": [
+        [
+          "部位",
+          "右腎の下部"
+        ],
+        [
+          "大きさ・広がり",
+          "2.5 cm。転移なし"
+        ],
+        [
+          "治療",
+          "右腎の部分切除"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig27.webp"
   ]
 }

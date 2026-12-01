@@ -138,7 +138,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。機械的血栓回収療法です。",
+      "say": "正解はシー。脳の太い血管を塞いでいる血栓を、機械で回収する治療です。",
       "transform_codes": [
         "label"
       ],
@@ -148,7 +148,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "心房細動があり、エムアールアイとエムアールエーから主幹動脈の閉塞による急性期脳梗塞を考える。",
+      "say": "シーは機械的血栓回収療法です。心房細動という脈の乱れがあり、手術後に急に言葉が出ず、右半身が動きにくくなりました。画像は脳の太い動脈が塞がったことを示し、管を使って閉塞した血の塊を取り除く治療を選びます。",
       "transform_codes": [
         "format",
         "label"
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、閉塞した主幹動脈の再開通を図る方法ではない。",
+      "say": "エーの高気圧酸素療法は高い圧力で酸素を吸う治療です。塞がった動脈の血栓を取り出す方法ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、画像の対象は血腫の除去ではなく、血管閉塞です。",
+      "say": "ビーの血腫除去は、脳の中にたまった血を取る手術です。本問で画像が示すのは、血管が塞がった状態です。",
       "transform_codes": [
         "format"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、頸部頸動脈の狭窄を対象とする治療で、エムアールエーで示された閉塞部とは異なる。",
+      "say": "ディーの頸動脈ステントは、首の動脈が狭い場合などに広げる治療です。この患者で画像が示した閉塞の場所とは違います。",
       "transform_codes": [
         "format",
         "label"
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、直前の吐血があり、静注血栓溶解療法は出血リスクから選ばない。",
+      "say": "イーは血栓を薬で溶かす治療です。直前に吐血とおなかの手術があったため、出血の危険を考えて選びません。",
       "transform_codes": [
         "format"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "直前の消化管出血も治療選択に関わる。",
+      "say": "急に言葉が出なくなり片側が動きにくいときには、脳の血管がどこで塞がったかと、出血の危険を調べます。",
       "transform_codes": []
     }
   ],
@@ -209,7 +209,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "高気圧酸素療法",
-      "error_span": "高気圧酸素療法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -217,7 +217,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "脳内血腫除去術",
-      "error_span": "脳内血腫除去術",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -233,7 +233,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "頸動脈ステント留置術",
-      "error_span": "頸動脈ステント留置術",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -241,7 +241,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "tissue plasminogen activator〈t-PA〉静注療法",
-      "error_span": "tissue plasminogen activator〈t-PA〉静注療法",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -390,5 +390,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig12a.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "steps",
+      "title": "急な片麻痺と言葉の障害",
+      "rows": [
+        [
+          "背景",
+          "心房細動。直前に吐血と手術"
+        ],
+        [
+          "画像",
+          "脳の太い血管が閉塞"
+        ],
+        [
+          "治療",
+          "機械的血栓回収を選ぶ"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig12a.webp"
   ]
 }

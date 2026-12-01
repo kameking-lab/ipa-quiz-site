@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。足先および足底の触覚の鈍麻です。",
+      "say": "正解の1つはディー。足先と足の裏で、触れた感じが鈍くなります。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。足関節内果における振動覚の低下です。",
+      "say": "もう1つはイー。内くるぶしで振動を感じにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "高血糖が長く続いた症例で、足先から始まる末梢神経障害を考える。",
+      "say": "血糖が長く高かった人では、手足の末梢神経が傷つくことがあります。末梢神経は、脳や脊髄と、皮膚や筋肉をつなぐ神経です。足先の感覚の変化が手がかりになります。",
       "transform_codes": [
         "format"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "足趾、足底から生じる感覚低下に対応する。",
+      "say": "ディーの触覚の鈍麻は、触られても反応しにくい状態です。足先や足裏で左右に出ることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "下肢遠位の深部感覚の低下に対応する。",
+      "say": "イーの振動覚は、ぶるぶるする振動を感じる感覚です。内くるぶしに振動を当てて、感じ取れるかを調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、片側に偏る筋力低下は左右の遠位から始まる障害と合わない。",
+      "say": "エーは片側だけの筋力低下です。設問で考える障害は、左右の足先などから起こるものです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、協調運動障害より末梢の感覚低下を選ぶ。",
+      "say": "ビーの協調運動障害は、複数の筋肉を合わせて動かしにくい状態です。ここでまず見るのは末梢の感覚です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、末梢神経の障害では反射の亢進を予想しない。",
+      "say": "シーはアキレス腱反射が強くなる所見です。末梢神経が働きにくければ、反射は弱くなる方向です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "触覚と振動覚のような遠位の感覚機能を確認する。",
+      "say": "糖尿病の末梢神経障害では、体の中心から遠い足先の感覚から悪くなることがあります。",
       "transform_codes": []
     }
   ],
@@ -213,7 +213,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "片側性の筋力低下",
-      "error_span": "片側性の筋力低下",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -221,15 +221,15 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "四肢協調運動の障害",
-      "error_span": "四肢協調運動の障害",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "アキレス腱反射の亢進",
-      "error_span": "アキレス腱反射の亢進",
+      "judgement_span": "亢進",
+      "error_span": "亢進",
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -300,6 +300,34 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "糖尿病で足の感覚を調べる",
+      "rows": [
+        [
+          "触覚",
+          "足先と足裏で鈍くなる"
+        ],
+        [
+          "振動覚",
+          "内くるぶしで感じにくくなる"
+        ],
+        [
+          "腱反射",
+          "強くなる所見は典型的ではない"
+        ]
+      ]
     }
   ]
 }

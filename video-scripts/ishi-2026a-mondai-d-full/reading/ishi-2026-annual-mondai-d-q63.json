@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。月経周期不整です。",
+      "say": "正解はイー。甲状腺の異常を治すと、月経の周期が不規則になった変化の改善が期待できます。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "ティーエスエイチ上昇とエフティー4低値があり、以前は規則的だった月経周期が不整になっている。",
+      "say": "イーは月経周期不整です。以前は規則的だった月経が不規則になりました。甲状腺を刺激する信号が高く、甲状腺ホルモンが低いので、補うと周期の改善が期待できます。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、月経痛は子宮や卵巣の構造的な異常も考える必要がある。",
+      "say": "エーの月経痛は、子宮や卵巣の病気でも起きます。甲状腺だけで原因を決められません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、超音波で認めた子宮の構造的変化です。",
+      "say": "ビーは子宮が大きくなったことです。画像で確認された構造の変化は、月経の周期とは区別して調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、卵巣腫瘤は別の婦人科的評価が必要です。",
+      "say": "シーの卵巣腫瘤は卵巣に見つかったできものです。甲状腺を治せば消えるとは判断しません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、卵管造影で示された構造的変化です。",
+      "say": "ディーの卵管留水症は、卵管に液がたまる形の変化です。甲状腺のホルモンを調整する治療の対象とは異なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "内分泌治療で改善しうるのは排卵に関わる周期の異常です。",
+      "say": "ホルモンの治療で改善する働きの問題と、画像に見える臓器の形の問題を分けます。",
       "transform_codes": [
         "oral_syntax"
       ]
@@ -193,7 +193,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "月経痛",
-      "error_span": "月経痛",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -201,7 +201,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "子宮腫大",
-      "error_span": "子宮腫大",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -209,7 +209,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "卵巣腫瘤",
-      "error_span": "卵巣腫瘤",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -217,7 +217,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "卵管留水症",
-      "error_span": "卵管留水症",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -345,6 +345,29 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "妊娠しにくい理由を分ける",
+      "rows": [
+        [
+          "ホルモンの問題",
+          "甲状腺機能低下と月経周期不整"
+        ],
+        [
+          "構造の問題",
+          "子宮や卵巣の病変、卵管の変化"
+        ]
+      ]
     }
   ]
 }

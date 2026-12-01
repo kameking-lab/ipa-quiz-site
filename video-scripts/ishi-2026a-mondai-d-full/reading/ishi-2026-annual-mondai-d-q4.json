@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。非心血管疾患死が多いです。",
+      "say": "正解はディー。左室駆出率が保たれた心不全では、心臓や血管の病気以外による死亡も多いです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "駆出率が保たれていても心不全は重くなりうる。",
+      "say": "ディーの非心血管疾患死は、心臓や血管以外の病気による死亡です。この型の心不全では、高齢者などでほかの病気も重なりやすく、そうした死亡も多く見られます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、駆出率の数値だけで予後良好とは判断できない。",
+      "say": "エーは予後が良いという記述です。駆出率は心臓が一回で押し出す血の割合です。その値が保たれることだけで、経過が良いとは判断できません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、患者数の減少は特徴として選ばない。",
+      "say": "ビーは患者が減っているとしています。この型は高齢の患者で問題になり、減少を特徴として選びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、若年より高齢者で問題になりやすい。",
+      "say": "シーは若年を背景に挙げています。この型では高齢や高血圧などが背景になることが多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、駆出率が低下した心不全と同様の効果を前提にはできない。",
+      "say": "イーのベータ遮断薬は心拍などに作用します。血を押し出す割合が低下した型と同じ効果が強く出るとは限りません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "併存疾患にも注目すると、非心血管疾患による死亡が多い点が特徴となります。",
+      "say": "心臓が血を押し出す割合が保たれていても、心不全の経過と合併する病気は別に評価します。",
       "transform_codes": [
         "format"
       ]
@@ -195,24 +195,24 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "予後は良い。",
-      "error_span": "予後は良い。",
+      "judgement_span": "予後は良い",
+      "error_span": "予後は良い",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "患者数は減少している。",
-      "error_span": "患者数は減少している。",
+      "judgement_span": "患者数は減少",
+      "error_span": "患者数は減少",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "背景因子は若年である。",
-      "error_span": "背景因子は若年である。",
+      "judgement_span": "若年",
+      "error_span": "若年",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,8 +227,8 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "β 遮断薬の効果が強い。",
-      "error_span": "β 遮断薬の効果が強い。",
+      "judgement_span": "効果が強い",
+      "error_span": "効果が強い",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -253,6 +253,33 @@
       "literal": "β",
       "meaning": "ギリシャ文字または単位",
       "reading": "ベータ"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "駆出率が保たれた心不全",
+      "rows": [
+        [
+          "駆出率",
+          "1回の拍動で押し出す血の割合"
+        ],
+        [
+          "背景",
+          "高齢や高血圧などが多い"
+        ],
+        [
+          "経過",
+          "心血管疾患以外による死亡も多い"
+        ]
+      ]
     }
   ]
 }

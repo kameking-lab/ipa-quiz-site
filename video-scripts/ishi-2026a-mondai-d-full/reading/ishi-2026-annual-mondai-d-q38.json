@@ -121,7 +121,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。低体温療法です。",
+      "say": "正解はビー。酸素不足で脳が傷つくのを抑えるため、低体温療法を行います。",
       "transform_codes": [
         "label"
       ],
@@ -131,7 +131,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "出生後の低緊張と吸啜消失に加え、臍帯動脈血ペーハーが6.9です。",
+      "say": "ビーの低体温療法では、体温を管理して脳への障害を減らすことを目指します。出生時に強い酸素不足があり、へその緒の動脈の血はペーハー6.9と強く酸性です。体の力が入りにくく、吸う反射もありません。",
       "transform_codes": [
         "format",
         "label"
@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、重い黄疸など交換輸血を選ぶ所見は示されていない。",
+      "say": "エーの交換輸血は、重い黄疸などの場合に血を入れ替える治療です。この症例の中心は、酸素不足の後の神経の所見です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、低緊張や吸啜消失を主とする本問で最優先とはならない。",
+      "say": "シーの一酸化窒素は、肺の血管を広げる目的などに使います。この設問で優先するのは脳の保護です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -162,7 +162,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、胸腔内の空気や液体を排出する治療です。",
+      "say": "ディーの胸腔ドレナージは、肺の周りの空気や液を外へ出します。そうした所見が根拠の症例ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -172,7 +172,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、肺の成熟不全を主たる原因とする所見ではない。",
+      "say": "イーの肺サーファクタントは、肺の小さな袋が広がりやすくなる物質です。この赤ちゃんの神経症状への治療としては低体温療法を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -182,7 +182,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "新生児の低酸素性虚血性脳症を考え、低体温療法を選ぶ。",
+      "say": "出生時に強い酸素不足があり、筋肉の張りや吸う反射も弱いときは、脳への影響を考えます。",
       "transform_codes": []
     }
   ],
@@ -191,7 +191,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "交換輸血",
-      "error_span": "交換輸血",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -207,7 +207,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "一酸化窒素投与",
-      "error_span": "一酸化窒素投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -215,7 +215,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "胸腔ドレナージ",
-      "error_span": "胸腔ドレナージ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "肺サーファクタント気管内投与",
-      "error_span": "肺サーファクタント気管内投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -293,6 +293,33 @@
       "literal": ":",
       "meaning": "列や項目の区切り",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "出生時の強い酸素不足",
+      "rows": [
+        [
+          "所見",
+          "臍帯動脈血pH 6.9"
+        ],
+        [
+          "神経の変化",
+          "筋緊張低下・吸啜の消失"
+        ],
+        [
+          "治療",
+          "低体温療法で脳を保護"
+        ]
+      ]
     }
   ]
 }

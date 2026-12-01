@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。吸気性喘鳴です。",
+      "say": "正解はビー。インスピラトリー ストライダー、息を吸うときの高い音です。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "クループで狭くなるのは上気道です。",
+      "say": "ビーは、息を吸うときにのどから高い音がするという所見です。クループでは声帯の近くが腫れ、狭い所を空気が通るため、高い音が出ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、広範な喘鳴は下気道の狭窄を考える所見です。",
+      "say": "エーのウィージングは、肺の中の細い気道が狭いときなどに聞こえる音です。のどから聞こえる吸うときの音とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、胸膜面の摩擦に由来する音です。",
+      "say": "シーは胸膜摩擦音です。肺を包む膜同士がこすれるときの音です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、肺底部の断続性ラ音は上気道由来の音と異なる。",
+      "say": "ディーは肺の下の方の断続的な音です。のどの狭い所を空気が通る音とは出る場所が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、片側だけの呼吸音低下は本問の特徴から外れる。",
+      "say": "イーは右肺だけの呼吸音が弱いという所見です。クループで狭くなるのは、両方の肺へ分かれる前の上気道です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "吸気時に上気道を空気が通るときの高い雑音を選ぶ。",
+      "say": "クループでは、肺の中より、のどに近い上の空気の通り道が狭くなります。",
       "transform_codes": []
     }
   ],
@@ -194,7 +194,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "Diffuse wheezing",
-      "error_span": "Diffuse wheezing",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -210,7 +210,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "Pleural friction rub",
-      "error_span": "Pleural friction rub",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -218,7 +218,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "Crackles at the lung bases",
-      "error_span": "Crackles at the lung bases",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -226,9 +226,32 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "Weak breath sounds in the right lung",
-      "error_span": "Weak breath sounds in the right lung",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "呼吸で聞こえる音",
+      "rows": [
+        [
+          "吸気性のストライダー",
+          "のど付近の上気道が狭い"
+        ],
+        [
+          "ウィージング",
+          "肺の中の気道が狭いときなど"
+        ]
+      ]
     }
   ]
 }

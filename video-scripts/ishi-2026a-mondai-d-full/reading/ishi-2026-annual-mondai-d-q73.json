@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。マクロライド系です。",
+      "say": "正解の1つはシー。マクロライド系の抗菌薬です。",
       "transform_codes": [
         "label"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[e]",
-      "say": "正解はイー。テトラサイクリン系です。",
+      "say": "もう1つはイー。テトラサイクリン系の抗菌薬です。",
       "transform_codes": [
         "label"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "乾性咳嗽が強く、周囲にも同様の症状があり、喀痰検査で一般的な細菌が推定できない。",
+      "say": "頑固な乾いたせきが続き、周りにも似た症状があります。痰などの検査で一般的な原因菌を推定できないので、非定型肺炎を考えます。",
       "transform_codes": [
         "format"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "本症例が示唆する非定型肺炎に対する選択肢です。",
+      "say": "シーのマクロライド系は、非定型肺炎で問題になる病原体に使われる抗菌薬です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "非定型肺炎に対するもう一つの選択肢です。",
+      "say": "イーのテトラサイクリン系も、この症例で考える非定型肺炎に対する選択肢です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -190,7 +190,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、本問で疑う非定型病原体への治療としては選ばない。",
+      "say": "エーのペニシリン系は細菌の外側の壁をつくる働きを妨げます。非定型肺炎で本問が想定する病原体に対する薬には選びません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -200,7 +200,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、適応範囲の広さより、疑う病原体への治療効果を見る。",
+      "say": "ビーのカルバペネム系も、広く細菌に効く薬ですが、この病原体に対応できるかで選びます。",
       "transform_codes": [
         "format"
       ],
@@ -210,7 +210,7 @@
       "id": "s18",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、非定型肺炎を疑うこの症例の選択肢には入らない。",
+      "say": "ディーのアミノグリコシド系は別の細菌感染に使います。本問で選ぶ非定型肺炎への薬ではありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -220,7 +220,7 @@
       "id": "s19",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "非定型肺炎を考え、対応する2系統を選ぶ。",
+      "say": "乾いたせきが目立つ肺炎では、一般的な細菌の肺炎と違う原因を考えて薬を選ぶことがあります。",
       "transform_codes": []
     }
   ],
@@ -229,7 +229,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "ペニシリン系",
-      "error_span": "ペニシリン系",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -237,7 +237,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "カルバペネム系",
-      "error_span": "カルバペネム系",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     },
@@ -253,7 +253,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "アミノグリコシド系",
-      "error_span": "アミノグリコシド系",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s18"
     },
@@ -365,5 +365,36 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig31.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17",
+        "s18"
+      ],
+      "kind": "steps",
+      "title": "乾いたせきが目立つ肺炎",
+      "rows": [
+        [
+          "所見",
+          "頑固な乾性せき、周囲にも同様の症状"
+        ],
+        [
+          "推定",
+          "非定型肺炎を考える"
+        ],
+        [
+          "選択肢",
+          "マクロライド系・テトラサイクリン系"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig31.webp"
   ]
 }

@@ -120,7 +120,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。プリックテストです。",
+      "say": "正解はシー。リンゴを食べた直後のアレルギー反応には、プリックテストが役立ちます。",
       "transform_codes": [
         "label"
       ],
@@ -130,7 +130,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "リンゴを食べてすぐに口腔や咽頭の症状が出ている。",
+      "say": "シーのプリックテストは、疑う物質に対して皮膚がすぐ反応するかを見る検査です。リンゴを食べた直後に口とのどに症状が出て、数分で消えたため、即時のアレルギー反応を考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -140,7 +140,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、一過性の症状と摂取直後の経過から、組織の形態をみる検査は優先しない。",
+      "say": "エーの口腔粘膜生検は、口の組織を取って見ます。すぐ消える症状で、組織の形を調べる検査を最初に選びません。",
       "transform_codes": [
         "format"
       ],
@@ -150,7 +150,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、主に遅延型の皮膚反応を評価する。",
+      "say": "ビーのパッチテストは、皮膚へ物質を貼り、時間がたってからの反応を見ます。食べた直後に起こる反応とは時間が違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -160,7 +160,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、アイジーイーの総量だけではリンゴへの反応は特定できない。",
+      "say": "ディーはアレルギーに関わるアイジーイーの総量を測ります。全体の量だけでは、リンゴに反応したか分かりません。",
       "transform_codes": [
         "label"
       ],
@@ -170,7 +170,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、好酸球数だけでは特定の食物との関係を確かめられない。",
+      "say": "イーの好酸球は白血球の一種です。その数だけで、どの食べ物に反応したかは確かめられません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -180,7 +180,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "原因候補の抗原への即時反応を直接みる検査を選ぶ。",
+      "say": "食後すぐに出る症状では、疑う食べ物に対する即時の反応を調べます。",
       "transform_codes": []
     }
   ],
@@ -189,7 +189,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "口腔粘膜生検",
-      "error_span": "口腔粘膜生検",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -197,7 +197,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "パッチテスト",
-      "error_span": "パッチテスト",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -213,7 +213,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "血清総IgE 抗体測定",
-      "error_span": "血清総IgE 抗体測定",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -221,7 +221,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "末梢血好酸球数測定",
-      "error_span": "末梢血好酸球数測定",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -231,6 +231,29 @@
       "literal": "IgE",
       "meaning": "文字、略号または型番",
       "reading": "アイジーイー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "compare",
+      "title": "アレルギー反応を調べる検査",
+      "rows": [
+        [
+          "プリックテスト",
+          "物質に対するすぐの反応を見る"
+        ],
+        [
+          "パッチテスト",
+          "時間がたって出る皮膚の反応を評価"
+        ]
+      ]
     }
   ]
 }

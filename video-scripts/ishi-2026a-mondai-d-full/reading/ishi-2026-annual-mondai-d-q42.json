@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。腎臓専門医に紹介しましょうです。",
+      "say": "正解はビー。たんぱく質と血が尿に出続けているので、腎臓専門医に紹介します。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "蛋白尿と血尿が持続し、赤血球円柱もある。",
+      "say": "ビーは腎臓専門医への紹介です。血尿と蛋白尿が続き、赤血球円柱も見つかっています。赤血球円柱は、腎臓の細い管で赤血球が固まって形になったものです。腎臓の奥で血が漏れている手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、出血部位の手掛かりは尿路上皮より糸球体側にある。",
+      "say": "エーの尿細胞診は尿に混じった細胞から、尿路の癌などを調べます。本問の円柱は、腎臓の中に原因があると考える所見です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、再検査だけでは腎臓の病変を疑わせる所見への対応が遅れる。",
+      "say": "シーは朝の尿で再検査するという案です。すでに腎臓の病変を示す所見があるため、再検査だけで待たずに紹介します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、過去の健診でも指摘されており、今年も所見が続いている。",
+      "say": "ディーは職場の健診で経過を見る案です。昨年から異常が続くので、そのまま次の健診まで見守る段階ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -176,7 +176,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、既に精査を考える尿所見がそろっている。",
+      "say": "イーは3か月後の尿を見て方針を決めます。精査が必要だと考える尿の所見はすでにそろっています。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "腎の超音波像や推算ジーエフアールだけで安心せず、糸球体病変を評価するため紹介する。",
+      "say": "血尿に蛋白尿や赤血球円柱が重なると、腎臓の中の病気を考えます。",
       "transform_codes": [
         "format",
         "label"
@@ -198,7 +198,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "「尿細胞診を検討しましょう」",
-      "error_span": "「尿細胞診を検討しましょう」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -214,7 +214,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "「早朝尿で検尿を再検査しましょう」",
-      "error_span": "「早朝尿で検尿を再検査しましょう」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -222,7 +222,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "「職場健診で経過をみていきましょう」",
-      "error_span": "「職場健診で経過をみていきましょう」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -230,7 +230,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "「3 か月後に検尿を再検査して方針を決めましょう」",
-      "error_span": "「3 か月後に検尿を再検査して方針を決めましょう」",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -475,6 +475,33 @@
       "literal": "GFR",
       "meaning": "文字、略号または型番",
       "reading": "ジーエフアール"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "血尿と蛋白尿が続くとき",
+      "rows": [
+        [
+          "経過",
+          "複数回の健診で尿の異常"
+        ],
+        [
+          "尿所見",
+          "赤血球円柱を確認"
+        ],
+        [
+          "対応",
+          "腎臓専門医へ紹介"
+        ]
+      ]
     }
   ]
 }

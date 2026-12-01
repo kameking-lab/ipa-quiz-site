@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。体重の減量を指導です。",
+      "say": "正解の1つはエー。体重を減らすための支援を行います。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。持続的気道陽圧法、シーピーエーピーの導入です。",
+      "say": "もう1つはディー。空気の圧力で気道を開くシーパップです。",
       "transform_codes": [
         "label"
       ],
@@ -145,7 +145,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "無呼吸の大半が閉塞性で、1時間に50回の無呼吸、低呼吸が起きている。",
+      "say": "いびきと日中の眠気があり、睡眠の検査では息が止まったり浅くなったりする回数が1時間に50回です。その大半は、気道が塞がるタイプです。",
       "transform_codes": [
         "format"
       ],
@@ -155,7 +155,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "体重を減らすと気道閉塞の要因の一つを軽減できる。",
+      "say": "エーの減量は、体重が多いことで気道が狭くなりやすい場合に、閉塞を減らす助けになります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -165,7 +165,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "陽圧で睡眠中の気道を開いた状態に保つ。",
+      "say": "ディーのシーパップは、マスクから空気を送り、その圧力で、眠っている間も気道を開いた状態に保ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -175,7 +175,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、仰向けは気道が閉塞しやすい姿勢です。",
+      "say": "ビーのあお向けで寝る姿勢は、のどが塞がりやすくなる場合があります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -185,7 +185,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、眠気だけを抑える方法では無呼吸に対応できない。",
+      "say": "シーのメチルフェニデートを使って眠気に対応しても、寝ている間にのどが塞がる原因を治せません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -195,7 +195,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、鎮静で気道閉塞が悪化しうるため選ばない。",
+      "say": "イーのベンゾジアゼピン系睡眠薬は眠りやすくする薬ですが、のどが塞がる状態を悪化させることがあります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -205,7 +205,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "過体重への対応と、睡眠中に気道を開く治療を選ぶ。",
+      "say": "眠っている間にのどが塞がる場合は、眠気だけを抑えるより、空気の通り道を保つ治療を選びます。",
       "transform_codes": []
     }
   ],
@@ -221,8 +221,8 @@
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "仰臥位での就寝の推奨",
-      "error_span": "仰臥位での就寝の推奨",
+      "judgement_span": "仰臥位での就寝",
+      "error_span": "仰臥位での就寝",
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -230,7 +230,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "メチルフェニデートの処方",
-      "error_span": "メチルフェニデートの処方",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -246,7 +246,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "ベンゾジアゼピン系睡眠薬の処方",
-      "error_span": "ベンゾジアゼピン系睡眠薬の処方",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -326,6 +326,34 @@
       "literal": "〉",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "閉塞性睡眠時無呼吸への対応",
+      "rows": [
+        [
+          "検査",
+          "無呼吸・低呼吸が1時間に50回"
+        ],
+        [
+          "減量",
+          "気道が狭くなる要因を減らす"
+        ],
+        [
+          "CPAP",
+          "空気の圧力で気道を開く"
+        ]
+      ]
     }
   ]
 }

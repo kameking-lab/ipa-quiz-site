@@ -126,7 +126,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。現在の抗菌薬を継続する、という選択肢です。",
+      "say": "正解はディー。熱が下がり全身状態も良くなっているので、今の抗菌薬を続けます。",
       "transform_codes": [
         "label"
       ],
@@ -136,7 +136,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "治療開始後に解熱し全身状態も改善している。",
+      "say": "ディーは今の抗菌薬を続ける対応です。治療を始めて熱が下がり、全身状態が改善しています。痰の検査に複数の菌が出ても、すべてが病気の原因とは限らず、検査中の結果だけで薬を広げません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、改善しているが治療開始3日目であり、今すぐ中止する選択ではない。",
+      "say": "エーは抗菌薬を終了します。この例は開始からまだ3日で、良くなったことだけですぐに中止する段階ではありません。",
       "transform_codes": [
         "format"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、カンジダ属が喀痰に出たことだけでは追加治療を決められない。",
+      "say": "ビーはカンジダに対して抗真菌薬を加える案です。痰にカビの仲間が出たことだけでは、それが肺炎の原因とは決まりません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、エムアールエスエーが分離されても、既存治療での改善を先に評価する。",
+      "say": "シーはエムアールエスエーに対応する薬を加える案です。今の薬で良くなっていることも見て判断します。",
       "transform_codes": [
         "format",
         "label"
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、薬剤の感受性は判明前で、治療失敗を示していない。",
+      "say": "イーのカルバペネムは、作用する菌の範囲が広い抗菌薬です。治療が効いていない所見がなく、この時点で変更する根拠は乏しいです。",
       "transform_codes": [
         "format"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "喀痰から分離された菌名だけで薬剤を増やすより、臨床反応を重視する。",
+      "say": "採った痰からいくつかの菌が見つかっても、治療に反応しているかを合わせて判断します。",
       "transform_codes": []
     }
   ],
@@ -196,7 +196,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "抗菌薬を終了する。",
-      "error_span": "抗菌薬を終了する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s11"
     },
@@ -204,7 +204,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "抗真菌薬を併用する。",
-      "error_span": "抗真菌薬を併用する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s12"
     },
@@ -212,7 +212,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "抗MRSA 薬を併用する。",
-      "error_span": "抗MRSA 薬を併用する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -228,7 +228,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "抗菌薬をカルバペネムに変更する。",
-      "error_span": "抗菌薬をカルバペネムに変更する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -288,6 +288,33 @@
       "literal": ")",
       "meaning": "括弧内の語も続けて読む",
       "reading": "、"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "steps",
+      "title": "抗菌薬を続けるか判断する",
+      "rows": [
+        [
+          "治療への反応",
+          "解熱し、全身状態が改善"
+        ],
+        [
+          "痰の検査",
+          "複数の菌が出ても全てが原因とは限らない"
+        ],
+        [
+          "対応",
+          "現状の抗菌薬を継続"
+        ]
+      ]
     }
   ]
 }

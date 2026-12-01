@@ -125,7 +125,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。ナトリウムは低値、カリウムは高値、血糖は低値です。",
+      "say": "正解はディー。低ナトリウム、高カリウム、低血糖の組み合わせです。",
       "transform_codes": [
         "label"
       ],
@@ -135,7 +135,7 @@
       "id": "s10",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "副腎皮質機能が低下すると、鉱質コルチコイドの不足でエヌエーが下がりケーが上がる。",
+      "say": "ディーはナトリウムが低く、カリウムが高く、血糖が低い組み合わせです。アジソン病では腎臓の上にある副腎から出るホルモンが不足します。塩分を保ちカリウムを出す働きと、血糖を保つ働きが弱まります。",
       "transform_codes": [
         "format",
         "label"
@@ -146,7 +146,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、エヌエーは上昇する方向ではない。",
+      "say": "エーはナトリウムが高いとしています。塩分を体に保ちにくくなるので、ナトリウムは低くなります。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、エヌエー、ケー、血糖のいずれも方向が合わない。",
+      "say": "ビーはナトリウム高値、カリウム低値、血糖高値です。それぞれ、ホルモン不足で起こる方向と逆です。",
       "transform_codes": [
         "format",
         "label"
@@ -167,7 +167,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、エヌエーとケーの変化が逆です。",
+      "say": "シーはナトリウムが高くカリウムが低い組み合わせです。血糖が低い点は合いますが、塩分の方向が違います。",
       "transform_codes": [
         "label"
       ],
@@ -177,7 +177,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、エヌエーは合うがケーと血糖の方向が逆です。",
+      "say": "イーはカリウムが低く血糖が高いとしています。カリウムは体に残り、血糖は保ちにくくなります。",
       "transform_codes": [
         "label"
       ],
@@ -187,7 +187,7 @@
       "id": "s15",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "糖質コルチコイド不足は血糖を下げる方向に働く。",
+      "say": "副腎のホルモンが不足すると、血液中の塩分と糖の両方の調節に影響します。",
       "transform_codes": []
     }
   ],
@@ -195,24 +195,24 @@
     {
       "choice_label": "a",
       "verdict": "incorrect",
-      "judgement_span": "高ナトリウム血症-高カリウム血症-低血糖",
-      "error_span": "高ナトリウム血症-高カリウム血症-低血糖",
+      "judgement_span": "高ナトリウム血症",
+      "error_span": "高ナトリウム血症",
       "reason_mode": "brief",
       "covered_by": "s11"
     },
     {
       "choice_label": "b",
       "verdict": "incorrect",
-      "judgement_span": "高ナトリウム血症-低カリウム血症-高血糖",
-      "error_span": "高ナトリウム血症-低カリウム血症-高血糖",
+      "judgement_span": "高ナトリウム血症",
+      "error_span": "高ナトリウム血症",
       "reason_mode": "brief",
       "covered_by": "s12"
     },
     {
       "choice_label": "c",
       "verdict": "incorrect",
-      "judgement_span": "高ナトリウム血症-低カリウム血症-低血糖",
-      "error_span": "高ナトリウム血症-低カリウム血症-低血糖",
+      "judgement_span": "高ナトリウム血症",
+      "error_span": "高ナトリウム血症",
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -227,8 +227,8 @@
     {
       "choice_label": "e",
       "verdict": "incorrect",
-      "judgement_span": "低ナトリウム血症-低カリウム血症-高血糖",
-      "error_span": "低ナトリウム血症-低カリウム血症-高血糖",
+      "judgement_span": "低カリウム血症",
+      "error_span": "低カリウム血症",
       "reason_mode": "brief",
       "covered_by": "s14"
     }
@@ -248,6 +248,33 @@
       "literal": "K",
       "meaning": "文字、略号または型番",
       "reading": "ケー"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s10",
+        "s11",
+        "s12",
+        "s13",
+        "s14"
+      ],
+      "kind": "table",
+      "title": "アジソン病で変化する値",
+      "rows": [
+        [
+          "ナトリウム",
+          "低下。体に保ちにくい"
+        ],
+        [
+          "カリウム",
+          "上昇。体から出しにくい"
+        ],
+        [
+          "血糖",
+          "低下。血糖を保つ働きが弱まる"
+        ]
+      ]
     }
   ]
 }

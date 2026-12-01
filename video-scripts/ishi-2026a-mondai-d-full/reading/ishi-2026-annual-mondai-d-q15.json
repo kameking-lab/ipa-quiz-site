@@ -124,7 +124,7 @@
       "id": "s09",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。遠視です。",
+      "say": "正解のエーは、子どもの目が像に焦点を合わせにくい遠視です。",
       "transform_codes": [
         "label"
       ],
@@ -134,7 +134,7 @@
       "id": "s10",
       "role": "reveal",
       "source_ref": "choices[c]",
-      "say": "正解はシー。不同視です。",
+      "say": "もう1つはシー。左右の目で焦点の合い方が異なる不同視です。",
       "transform_codes": [
         "label"
       ],
@@ -144,7 +144,7 @@
       "id": "s11",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "小児の視覚発達には左右それぞれの眼に鮮明な像が届く必要がある。",
+      "say": "弱視は、目の構造だけでは説明できない、子どもの視力の発達の遅れです。育つ時期に、目に焦点が合った像が届くことが必要です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -154,7 +154,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "遠視が強いと鮮明な像を得られず、視力の発達が妨げられる。",
+      "say": "エーの遠視が強いと、子どもが焦点を合わせる力では補い切れず、ぼやけた像のままになり、視力が育ちにくくなります。",
       "transform_codes": [
         "format"
       ],
@@ -164,7 +164,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "屈折の差によって片眼の像がぼけやすい。",
+      "say": "シーの不同視は、左右の目で焦点の合い方が違うことです。像がぼやける方の目が使われにくくなります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -174,7 +174,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、本問の組合せでは、遠視と不同視を屈折性の要因として選ぶ。",
+      "say": "ビーの近視は遠くに焦点を合わせにくい状態です。この設問で小児の弱視の代表として選ぶのは、遠視と不同視です。",
       "transform_codes": [
         "format"
       ],
@@ -184,7 +184,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、外見上内斜視に見える状態で、実際の眼位ずれはない。",
+      "say": "ディーの偽内斜視は、見た目で目が内に寄っているように見えても、実際は目の向きがずれていません。",
       "transform_codes": [
         "format"
       ],
@@ -194,7 +194,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、両眼を使える時間があり、設問の正答には選ばれない。",
+      "say": "イーの間欠性外斜視では、ときどき片目が外に向きます。両目を同時に使える時間があり、この設問の正答には入りません。",
       "transform_codes": [
         "format"
       ],
@@ -204,7 +204,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "強い遠視と左右で屈折度が異なる不同視が、この発達を妨げうる。",
+      "say": "視力が育つ時期に、片方または両方の目に鮮明な像が届かないと、弱視の原因になります。",
       "transform_codes": []
     }
   ],
@@ -221,7 +221,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "近 視",
-      "error_span": "近 視",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -237,7 +237,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "偽内斜視",
-      "error_span": "偽内斜視",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -245,9 +245,33 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "間欠性外斜視",
-      "error_span": "間欠性外斜視",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s11",
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "視覚の発達を妨げる状態",
+      "rows": [
+        [
+          "強い遠視",
+          "目に鮮明な像が届きにくい"
+        ],
+        [
+          "不同視",
+          "片方の目の像がぼやけ、使われにくい"
+        ]
+      ]
     }
   ]
 }

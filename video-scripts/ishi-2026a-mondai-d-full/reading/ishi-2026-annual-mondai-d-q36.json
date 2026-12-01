@@ -142,7 +142,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。薬物療法を継続して経過観察する、という選択肢です。",
+      "say": "正解はディー。薬物療法は続け、経過を見ます。",
       "transform_codes": [
         "label"
       ],
@@ -152,7 +152,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "冠動脈シーティーで狭窄が疑われても、十分な負荷で症状や虚血性変化が再現されず、エスピーイーシーティーでも負荷に伴う虚血の根拠が乏しい。",
+      "say": "ディーは薬での治療を続けて経過を見る、という対応です。冠動脈の画像で狭さを疑いましたが、十分に負荷をかけても症状や心電図の変化は出ませんでした。血の流れを調べる画像も、運動時の血流不足を示していません。",
       "transform_codes": [
         "format",
         "label"
@@ -163,7 +163,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、侵襲的検査を急いで追加する機能的な根拠が乏しい。",
+      "say": "エーの冠動脈造影は、管を血管に入れて心臓の血管を写します。この負荷試験の結果から、すぐに追加する根拠は乏しいです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -173,7 +173,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、解剖学的検査をすぐ繰り返すより負荷時の所見を重視する。",
+      "say": "ビーは冠動脈シーティーをすぐ繰り返す対応です。同じ形の検査を繰り返すより、すでに得られた負荷時の結果を重視します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -183,7 +183,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、血行再建で改善すべき虚血が今回の検査で示されていない。",
+      "say": "シーの冠動脈形成術は狭くなった血管を広げます。今回、負荷で血が足りなくなることは示されていません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -193,7 +193,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、冠動脈狭窄の疑いがあり、治療を中断する根拠にはならない。",
+      "say": "イーは薬をやめ通院も終える対応です。血管の狭さが疑われるので、薬と経過観察は続けます。",
       "transform_codes": [
         "format"
       ],
@@ -203,7 +203,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "冠動脈シーティーで狭窄が疑われても、十分な負荷で症状や虚血性変化が再現されず、エスピーイーシーティーでも負荷に伴う虚血の根拠が乏しい。",
+      "say": "心臓の血管が狭そうに見えても、運動時に血が足りなくなるかも合わせて評価します。",
       "transform_codes": [
         "format",
         "label"
@@ -215,7 +215,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "冠動脈造影検査を行う。",
-      "error_span": "冠動脈造影検査を行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -223,7 +223,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "冠動脈CT を再度施行する。",
-      "error_span": "冠動脈CT を再度施行する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -231,7 +231,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "経皮的冠動脈形成術を行う。",
-      "error_span": "経皮的冠動脈形成術を行う。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -247,7 +247,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "薬物療法を中止して通院を終了する。",
-      "error_span": "薬物療法を中止して通院を終了する。",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -371,5 +371,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig14.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "冠動脈の形と血が届くか",
+      "rows": [
+        [
+          "冠動脈CT",
+          "血管の狭さが疑われる"
+        ],
+        [
+          "負荷試験",
+          "症状や血流不足を示す所見なし"
+        ],
+        [
+          "現時点の対応",
+          "薬物療法を継続し経過観察"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig14.webp"
   ]
 }

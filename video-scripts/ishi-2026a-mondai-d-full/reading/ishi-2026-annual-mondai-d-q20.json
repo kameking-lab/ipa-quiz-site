@@ -146,7 +146,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[d]",
-      "say": "正解はディー。頸動脈エコー検査です。",
+      "say": "正解はディー。肺と右心系を調べたいので、首の頸動脈エコーはこの中で優先度が低いです。",
       "transform_codes": [
         "label"
       ],
@@ -156,7 +156,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "アイアイ音亢進や下腿浮腫を伴う呼吸困難から肺循環と右心系を調べる。",
+      "say": "ディーの頸動脈エコーは、首を通る動脈を見る検査です。この人は息切れと脚のむくみがあり、肺の血管の圧力が高い状態を考えます。首より、肺の循環と右側の心臓を調べます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -166,7 +166,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、膠原病を背景とする肺高血圧の評価につながる。",
+      "say": "エーの抗核抗体は、免疫の病気が関係するかを調べます。肺高血圧の原因に、体の組織に炎症が起きる病気がないかを見ます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -176,7 +176,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、肺実質や換気の異常を評価できる。",
+      "say": "ビーの呼吸機能検査では、空気が肺にどのくらい入り、出るかを調べて、肺の病気の可能性を評価できます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -186,7 +186,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、右心系の負荷や肺高血圧の手掛かりを得られる。",
+      "say": "シーの心エコーは、音で心臓を映します。右側の心臓の負担や、肺へ血を送る圧力の目安を知るのに役立ちます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -196,7 +196,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、換気と血流を比較して肺血管の閉塞を検討できる。",
+      "say": "イーの肺換気と血流の検査では、空気が入る場所と血が届く場所を比べ、血の塊などによる詰まりを考えます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -206,7 +206,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "頸動脈の評価はこの鑑別への優先度が低い。",
+      "say": "息苦しさに右側の心臓への負担を示す所見があれば、肺の血管と心臓を優先して調べます。",
       "transform_codes": []
     }
   ],
@@ -347,5 +347,36 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig4b.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "table",
+      "title": "肺高血圧を考えるときの検査",
+      "rows": [
+        [
+          "心エコー",
+          "右側の心臓の負担を評価"
+        ],
+        [
+          "肺換気・血流シンチ",
+          "肺の空気と血流の分布を比較"
+        ],
+        [
+          "頸動脈エコー",
+          "首の動脈を調べるため優先度が低い"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig4a.webp",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig4b.webp"
   ]
 }

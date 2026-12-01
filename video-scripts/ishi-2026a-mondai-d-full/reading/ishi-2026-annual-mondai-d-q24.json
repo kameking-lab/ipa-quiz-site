@@ -139,7 +139,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。丹毒です。",
+      "say": "正解はビー。急な発熱と、境目がはっきりした顔の赤みは、丹毒に合います。",
       "transform_codes": [
         "label"
       ],
@@ -149,7 +149,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "急な発熱を伴い、写真では顔面に周囲との境界がはっきりした発赤がある。",
+      "say": "ビーの丹毒は、皮膚の浅い部分の細菌感染です。顔が熱を持ち、赤みが急に広がりました。赤い場所と周りの境がはっきりしていることが手がかりです。",
       "transform_codes": [
         "format"
       ],
@@ -159,7 +159,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、毛包を中心とした限局した化膿では説明しにくい。",
+      "say": "エーのせつは、毛の根元を中心にうみがたまる感染です。顔全体へ広がる境のはっきりした赤みとは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -169,7 +169,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、手指などに限局する感染症です。",
+      "say": "シーのひょう疽は、指などに起こる感染です。この症例は顔に広がった皮疹です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -179,7 +179,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、広い範囲の表皮剝離を主所見とする病態とは異なる。",
+      "say": "ディーの熱傷様皮膚症候群は、広い範囲で皮膚の表面がはがれる病気です。設問の赤みの特徴とは違います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -189,7 +189,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、典型的には丹毒ほど発赤の境界が明瞭ではない。",
+      "say": "イーの蜂窩織炎は、皮膚のより深い部分にも及ぶ感染です。丹毒ほどはっきりした赤みの境目がないことが多いです。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -199,7 +199,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "この分布と経過を丹毒に結び付ける。",
+      "say": "顔の皮膚の感染では、赤くなった部分と周りの皮膚の境がはっきりしているかを見ます。",
       "transform_codes": []
     }
   ],
@@ -208,7 +208,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "せ つ",
-      "error_span": "せ つ",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -224,7 +224,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "ひょう疽",
-      "error_span": "ひょう疽",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -232,7 +232,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "ブドウ球菌性熱傷様皮膚症候群",
-      "error_span": "ブドウ球菌性熱傷様皮膚症候群",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -240,7 +240,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "蜂窩織炎",
-      "error_span": "蜂窩織炎",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -299,5 +299,31 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig6.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "compare",
+      "title": "皮膚の感染で赤みを見る",
+      "rows": [
+        [
+          "丹毒",
+          "浅い部分。赤みの境がはっきりしやすい"
+        ],
+        [
+          "蜂窩織炎",
+          "深い部分にも及び、境が明瞭でないことが多い"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig6.webp"
   ]
 }

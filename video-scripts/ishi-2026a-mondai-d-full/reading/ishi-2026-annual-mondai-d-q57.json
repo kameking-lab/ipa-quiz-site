@@ -141,7 +141,7 @@
       "id": "s11",
       "role": "reveal",
       "source_ref": "choices[b]",
-      "say": "正解はビー。抗エムディーエー5抗体です。",
+      "say": "正解はビー。皮膚の変化と筋力低下に肺の所見もある場合に、抗エムディーエー5抗体を調べます。",
       "transform_codes": [
         "label"
       ],
@@ -151,7 +151,7 @@
       "id": "s12",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "皮膚の紅斑と近位筋の筋力低下に、間質性肺病変が重なる。",
+      "say": "ビーの抗エムディーエー5抗体は、皮膚筋炎の一部にみられます。この人には手の皮膚の変化、肩や太ももの筋力低下があります。息切れが急に悪化し、肺の組織に炎症を示す画像所見もあるため、この抗体を調べます。",
       "transform_codes": [
         "format"
       ],
@@ -161,7 +161,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "エーについて、主に全身性強皮症を考えるときの抗体です。",
+      "say": "エーの抗エスシーエル70抗体は、皮膚などが硬くなる全身性強皮症を考えるときに使います。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -171,7 +171,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、血栓性血小板減少性紫斑病で検討する抗体です。",
+      "say": "シーの抗アダムティーエス13抗体は、細い血管に血栓ができる血栓性血小板減少性紫斑病を考える検査です。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -181,7 +181,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、全身性強皮症と関連する抗体です。",
+      "say": "ディーの抗アールエヌエーポリメラーゼ3抗体も、全身性強皮症に関連します。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -191,7 +191,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、神経筋接合部の疾患を評価する抗体です。",
+      "say": "イーの抗マスク抗体は、神経から筋肉へ信号を送る部分に異常がある病気を調べます。設問は皮膚と肺の所見も重なります。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -201,7 +201,7 @@
       "id": "s17",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "皮膚筋炎と間質性肺炎の組合せから抗エムディーエー5抗体を選ぶ。",
+      "say": "筋肉や皮膚の炎症と、息切れの原因になる肺の炎症を結び付けます。",
       "transform_codes": [
         "label"
       ]
@@ -212,7 +212,7 @@
       "choice_label": "a",
       "verdict": "incorrect",
       "judgement_span": "抗Scl-70 抗体",
-      "error_span": "抗Scl-70 抗体",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s13"
     },
@@ -228,7 +228,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "抗ADAMTS-13 抗体",
-      "error_span": "抗ADAMTS-13 抗体",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -236,7 +236,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "抗RNA ポリメラーゼⅢ抗体",
-      "error_span": "抗RNA ポリメラーゼⅢ抗体",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -244,7 +244,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "抗筋特異的チロシンキナーゼ抗体〈抗MuSK 抗体〉",
-      "error_span": "抗筋特異的チロシンキナーゼ抗体〈抗MuSK 抗体〉",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     }
@@ -333,5 +333,35 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig26.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s12",
+        "s13",
+        "s14",
+        "s15",
+        "s16"
+      ],
+      "kind": "table",
+      "title": "皮膚筋炎を考える手がかり",
+      "rows": [
+        [
+          "皮膚と筋肉",
+          "手の皮疹、肩や太ももの筋力低下"
+        ],
+        [
+          "肺",
+          "急速に悪化する息切れと間質性の変化"
+        ],
+        [
+          "調べる抗体",
+          "抗MDA5抗体"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig26.webp"
   ]
 }

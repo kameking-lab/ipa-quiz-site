@@ -147,7 +147,7 @@
       "id": "s12",
       "role": "reveal",
       "source_ref": "choices[a]",
-      "say": "正解はエー。ベータ遮断薬投与です。",
+      "say": "正解はエー。抗凝固薬と併せ、ベータ遮断薬で心拍の速さを抑えます。",
       "transform_codes": [
         "label"
       ],
@@ -157,7 +157,7 @@
       "id": "s13",
       "role": "reason",
       "source_ref": "choices[a]",
-      "say": "心電図に心房細動があり、血圧と左室壁運動は保たれている。",
+      "say": "エーのベータ遮断薬は、脈を遅くする働きがあります。心房細動では、心臓の上の部屋が不規則に震え、脈が速くなることがあります。血圧と心室の動きが保たれており、まず脈の速さを調整します。",
       "transform_codes": [
         "format"
       ],
@@ -167,7 +167,7 @@
       "id": "s14",
       "role": "reason",
       "source_ref": "choices[b]",
-      "say": "ビーについて、本問の左室壁運動が保たれた症例ではベータ遮断薬を先に選ぶ。",
+      "say": "ビーのジギタリスも心拍を抑える作用があります。ただし、この心室の動きが保たれた症例ではベータ遮断薬を先に選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -177,7 +177,7 @@
       "id": "s15",
       "role": "reason",
       "source_ref": "choices[c]",
-      "say": "シーについて、初期の心拍数調整に先行して行う手技ではない。",
+      "say": "シーのカテーテルアブレーションは、脈の乱れを起こす場所に管で治療する方法です。本問の最初の心拍調整には薬を選びます。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -187,7 +187,7 @@
       "id": "s16",
       "role": "reason",
       "source_ref": "choices[d]",
-      "say": "ディーについて、房室結節が関わる頻拍への対応と、心房細動の心拍数調整を区別する。",
+      "say": "ディーのアデノシン三リン酸の急速静注は、心臓内の電気の通り道を一時的に抑える処置です。心房細動の速さを持続的に調整する初期対応とは違います。",
       "transform_codes": [
         "format"
       ],
@@ -197,7 +197,7 @@
       "id": "s17",
       "role": "reason",
       "source_ref": "choices[e]",
-      "say": "イーについて、循環破綻を示す所見がなく直ちに施行する状況ではない。",
+      "say": "イーのカルディオバージョンは、脈の乱れを整える処置です。血圧が保たれたこの例で直ちに行う根拠はありません。",
       "transform_codes": [
         "oral_syntax"
       ],
@@ -207,7 +207,7 @@
       "id": "s18",
       "role": "summary",
       "source_ref": "prompt",
-      "say": "抗凝固療法に加え、まず心室の拍動数を抑えて症状を改善する。",
+      "say": "血圧などが保たれている心房細動では、まず速い脈による症状を抑える対応があります。",
       "transform_codes": []
     }
   ],
@@ -224,7 +224,7 @@
       "choice_label": "b",
       "verdict": "incorrect",
       "judgement_span": "ジギタリス投与",
-      "error_span": "ジギタリス投与",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s14"
     },
@@ -232,7 +232,7 @@
       "choice_label": "c",
       "verdict": "incorrect",
       "judgement_span": "カテーテルアブレーション",
-      "error_span": "カテーテルアブレーション",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s15"
     },
@@ -240,7 +240,7 @@
       "choice_label": "d",
       "verdict": "incorrect",
       "judgement_span": "アデノシン三リン酸急速静注",
-      "error_span": "アデノシン三リン酸急速静注",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s16"
     },
@@ -248,7 +248,7 @@
       "choice_label": "e",
       "verdict": "incorrect",
       "judgement_span": "直ちにカルディオバージョン",
-      "error_span": "直ちにカルディオバージョン",
+      "error_span": null,
       "reason_mode": "brief",
       "covered_by": "s17"
     }
@@ -333,5 +333,36 @@
       "audio_mode": "overview",
       "image_url": "/questions/ishi/2026-d-fig22b.webp"
     }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "s13",
+        "s14",
+        "s15",
+        "s16",
+        "s17"
+      ],
+      "kind": "steps",
+      "title": "動悸を伴う心房細動",
+      "rows": [
+        [
+          "確認",
+          "心電図で心房細動"
+        ],
+        [
+          "状態",
+          "血圧と左室の動きは保たれる"
+        ],
+        [
+          "初期対応",
+          "抗凝固薬と心拍数の調整"
+        ]
+      ]
+    }
+  ],
+  "imageUrls": [
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig22a.webp",
+    "https://www.kakomon-ai.jp/questions/ishi/2026-d-fig22b.webp"
   ]
 }
