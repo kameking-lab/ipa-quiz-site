@@ -1,0 +1,266 @@
+{
+  "question_id": "sogo-ryoko-2026-kokunai-q25",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "大人 2 人（自動車の運転者 1 人を含む）、5 歳、3 歳、0 歳の未就学児各 1 人の計 5 人の家族が、自動車 1 台（車長 4 m 以上 5 m 未満）でフェリーの 2 等船室（自由席）を利用して片道で乗船する場合、旅客が支払うべき運賃の総額で正しいものは次のうちどれか。\n\n※海上運送法第 9 条第 3 項の規定に基づく標準運送約款によるものとする。\n\n※普通旅客運賃（片道）は、下記のとおりとする。大人 1 人 3,290 円、小児 1 人 1,650 円※自動車航送運賃（片道）は、 1 台 19,260 円（車長 4 m 以上 5 m 未満）とする。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "3,290 円× 1 人＋19,260 円＝22,550 円 22,550 円"
+      },
+      {
+        "label_official": "b",
+        "text": "3,290 円× 1 人＋1,650 円× 1 人＋19,260 円＝24,200 円 24,200 円"
+      },
+      {
+        "label_official": "c",
+        "text": "3,290 円× 2 人＋19,260 円＝25,840 円 25,840 円"
+      },
+      {
+        "label_official": "d",
+        "text": "3,290 円× 2 人＋1,650 円× 1 人＋19,260 円＝27,490 円 27,490 円"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "海上運送法に基づく標準運送約款で、自動車と家族の片道の運賃総額として正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問25。フェリーの旅客と自動車の運賃。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大人2人、自動車の運転者1人を含む、5歳、3歳、0歳の未就学児各1人の計5人の家族が、自動車1台、車長4メートル以上5メートル未満、でフェリーの2等船室、自由席、を利用して片道で乗船する場合、旅客が支払うべき運賃の総額で正しいものは次のうちどれか。",
+      "transform_codes": [
+        "format",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-2",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "注記。海上運送法第9条第3項の規定に基づく標準運送約款によるものとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-3",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "注記。普通旅客運賃、片道、は、下記のとおりとする。",
+      "transform_codes": [
+        "format",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-4",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "大人1人3290円、小児1人1650円。注記。自動車航送運賃、片道、は、1台19260円、車長4メートル以上5メートル未満、とする。",
+      "transform_codes": [
+        "format",
+        "number_unit",
+        "oral_reference"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。3290円かける1人たす19260円イコール22550円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。3290円かける1人たす1650円かける1人たす19260円イコール24200円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。3290円かける2人たす19260円イコール25840円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。3290円かける2人たす1650円かける1人たす19260円イコール27490円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "海上運送法に基づく標準運送約款で、自動車と家族の片道の運賃総額として正しいものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-a",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。22550円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "自動車航送運賃19260円に運転者1人の2等運賃が含まれます。5歳と3歳の幼児は、大人2人それぞれの同伴者として無賃枠に収まり、0歳も無料です。別に加えるのは、運転者以外の大人1人分の3290円です。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。大人2人に同伴する5歳・3歳の幼児にはそれぞれ無賃枠があり、0歳も無料なので小児運賃の加算は不要です。",
+      "transform_codes": [],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。運転者分の2等運賃は自動車航送運賃に含まれているため、大人の旅客運賃を別に支払うのは同乗者1人分です。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。運転者の旅客運賃と同伴幼児の小児運賃を追加していますが、いずれも別途加算しません。",
+      "transform_codes": [],
+      "choice_label": "d"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "航送運賃に含まれない大人1人分だけを加算すると、総額は22550円です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "3,290 円× 1 人＋19,260 円＝22,550 円 22,550 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "3,290 円× 1 人＋1,650 円× 1 人＋19,260 円＝24,200 円 24,200 円",
+      "error_span": "3,290 円× 1 人＋1,650 円× 1 人＋19,260 円＝24,200 円 24,200 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "3,290 円× 2 人＋19,260 円＝25,840 円 25,840 円",
+      "error_span": "3,290 円× 2 人＋19,260 円＝25,840 円 25,840 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "3,290 円× 2 人＋1,650 円× 1 人＋19,260 円＝27,490 円 27,490 円",
+      "error_span": "3,290 円× 2 人＋1,650 円× 1 人＋19,260 円＝27,490 円 27,490 円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": " m",
+      "meaning": "数量の単位",
+      "reading": "メートル"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    },
+    {
+      "literal": "×",
+      "meaning": "乗算",
+      "reading": "かける"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    }
+  ]
+}

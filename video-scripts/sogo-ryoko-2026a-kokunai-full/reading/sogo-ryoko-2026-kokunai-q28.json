@@ -1,0 +1,302 @@
+{
+  "question_id": "sogo-ryoko-2026-kokunai-q28",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "以下の行程を大人 1 人が、途中下車しないで同日中に乗車する場合、大人普通運賃で正しいものは次のうちどれか。\n\n［行程と運賃・料金資料は図を参照］",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "64.7 km＋178.4 km＋148.8 km＋135.9 km＝527.8 km 8,580 円 ①64.7 km＋178.4 km＝243.1 km 110 円 ②148.8 km＋135.9 km＝284.7 km 1,100 円 ③①＋②＋③＝9,790 円 9,790 円"
+      },
+      {
+        "label_official": "b",
+        "text": "64.7 km＋178.4 km＋148.8 km＋135.9 km＝527.8 km 9,020 円 ①148.8 km＋135.9 km＝284.7 km 1,100 円 ②①＋②＝10,120 円 10,120 円"
+      },
+      {
+        "label_official": "c",
+        "text": "64.7 km＋178.4 km＝243.1 km 4,620 円 ①148.8 km＋135.9 km＝284.7 km 6,270 円 ②①＋②＝10,890 円 10,890 円"
+      },
+      {
+        "label_official": "d",
+        "text": "58.8 km 1,230 円 ①178.4 km 3,190 円 ②148.8 km 3,520 円 ③135.9 km 3,080 円 ④①＋②＋③＋④＝11,020 円 11,020 円"
+      }
+    ],
+    "answer_official_label": "a"
+  },
+  "ask": {
+    "text": "角館から洞爺まで途中下車しない場合の大人普通運賃で、正しいものを一つ選べ。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問28。鉄道会社をまたぐ普通運賃。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure_notice",
+      "role": "figure_notice",
+      "source_ref": null,
+      "say": "次は図の問題です。画面を見られる方は図をご覧ください。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "角館から洞爺までの行程を、大人1人が途中下車しないで同日中に乗車する場合、大人普通運賃で正しいものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "figure-1",
+      "role": "figure_overview",
+      "source_ref": "figure-1",
+      "say": "角館から盛岡までは田沢湖線、盛岡から新青森は東北新幹線、新青森から新函館北斗は北海道新幹線、新函館北斗から洞爺は函館本線と室蘭本線です。会社の境目は新青森です。",
+      "transform_codes": [
+        "figure"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "figure-2",
+      "role": "condition",
+      "source_ref": "figure-2",
+      "say": "田沢湖線は地方交通線で、営業キロ58.8キロメートル、換算キロ64.7キロメートルです。東北新幹線178.4キロメートル、北海道新幹線148.8キロメートル、函館本線・室蘭本線135.9キロメートルはいずれも営業キロです。ジェイアール東日本の幹線運賃は161キロメートルから180キロメートルが3190円、241キロメートルから260キロメートルが4620円、521キロメートルから540キロメートルが9020円。地方交通線は56キロメートルから64キロメートルが1230円。東日本の幹線加算額は241キロメートルから260キロメートルが110円。北海道の幹線運賃は121キロメートルから140キロメートルが3080円、141キロメートルから160キロメートルが3520円、281キロメートルから300キロメートルが6270円。北海道の加算額は281キロメートル以上で1100円。ジェイアール東海・西日本内の幹線基準額は521キロメートルから540キロメートルが8580円です。",
+      "transform_codes": [
+        "figure",
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。64.7キロメートルたす178.4キロメートルたす148.8キロメートルたす135.9キロメートルイコール527.8キロメートル。対応する額は8580円。丸1番。64.7キロメートルたす178.4キロメートルイコール243.1キロメートル。対応する額は110円。丸2番。148.8キロメートルたす135.9キロメートルイコール284.7キロメートル。対応する額は1100円。丸3番。合計は、丸1番たす丸2番たす丸3番イコール9790円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。64.7キロメートルたす178.4キロメートルたす148.8キロメートルたす135.9キロメートルイコール527.8キロメートル。対応する額は9020円。丸1番。148.8キロメートルたす135.9キロメートルイコール284.7キロメートル。対応する額は1100円。丸2番。合計は、丸1番たす丸2番イコール10120円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。64.7キロメートルたす178.4キロメートルイコール243.1キロメートル。対応する額は4620円。丸1番。148.8キロメートルたす135.9キロメートルイコール284.7キロメートル。対応する額は6270円。丸2番。合計は、丸1番たす丸2番イコール10890円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。58.8キロメートル。対応する額は1230円。丸1番。178.4キロメートル。対応する額は3190円。丸2番。148.8キロメートル。対応する額は3520円。丸3番。135.9キロメートル。対応する額は3080円。丸4番。合計は、丸1番たす丸2番たす丸3番たす丸4番イコール11020円。",
+      "transform_codes": [
+        "format",
+        "formula",
+        "label",
+        "number_unit"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "角館から洞爺まで途中下車しない場合の大人普通運賃で、正しいものを一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-a",
+      "role": "reveal",
+      "source_ref": "choices[a]",
+      "say": "正解はエー。9790円です。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "田沢湖線の換算キロ64.7を使うと、行程の運賃計算キロは527.8で基準額8580円です。東日本側243.1キロメートルに110円、北海道側284.7キロメートルに1100円を加算します。8580円に110円と1100円を足して9790円になります。",
+      "transform_codes": [
+        "number_unit"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。通算527.8キロメートルであってもジェイアール東日本だけの9020円は基準額に使いません。2社の加算額をそれぞれ加えます。",
+      "transform_codes": [
+        "number_unit",
+        "oral_syntax"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "reason-d",
+      "role": "reason",
+      "source_ref": "choices[d]",
+      "say": "ディー。各線区の営業キロごとに別運賃を合計するのではなく、地方交通線の換算キロを含めて全区間を通算します。",
+      "transform_codes": [],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。途中下車せず連続した区間を乗るので、会社ごとに独立した普通運賃を足す計算ではありません。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "会社をまたぐ連続した乗車では、全区間の基準額に会社別の加算額を足します。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "64.7 km＋178.4 km＋148.8 km＋135.9 km＝527.8 km 8,580 円 ①64.7 km＋178.4 km＝243.1 km 110 円 ②148.8 km＋135.9 km＝284.7 km 1,100 円 ③①＋②＋③＝9,790 円 9,790 円",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "incorrect",
+      "judgement_span": "64.7 km＋178.4 km＋148.8 km＋135.9 km＝527.8 km 9,020 円 ①148.8 km＋135.9 km＝284.7 km 1,100 円 ②①＋②＝10,120 円 10,120 円",
+      "error_span": "64.7 km＋178.4 km＋148.8 km＋135.9 km＝527.8 km 9,020 円 ①148.8 km＋135.9 km＝284.7 km 1,100 円 ②①＋②＝10,120 円 10,120 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "incorrect",
+      "judgement_span": "64.7 km＋178.4 km＝243.1 km 4,620 円 ①148.8 km＋135.9 km＝284.7 km 6,270 円 ②①＋②＝10,890 円 10,890 円",
+      "error_span": "64.7 km＋178.4 km＝243.1 km 4,620 円 ①148.8 km＋135.9 km＝284.7 km 6,270 円 ②①＋②＝10,890 円 10,890 円",
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "58.8 km 1,230 円 ①178.4 km 3,190 円 ②148.8 km 3,520 円 ③135.9 km 3,080 円 ④①＋②＋③＋④＝11,020 円 11,020 円",
+      "error_span": "58.8 km 1,230 円 ①178.4 km 3,190 円 ②148.8 km 3,520 円 ③135.9 km 3,080 円 ④①＋②＋③＋④＝11,020 円 11,020 円",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-d"
+      ]
+    }
+  ],
+  "symbols": [
+    {
+      "literal": "km",
+      "meaning": "数量の単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "①",
+      "meaning": "丸数字の参照",
+      "reading": "丸1番"
+    },
+    {
+      "literal": "②",
+      "meaning": "丸数字の参照",
+      "reading": "丸2番"
+    },
+    {
+      "literal": "③",
+      "meaning": "丸数字の参照",
+      "reading": "丸3番"
+    },
+    {
+      "literal": " km",
+      "meaning": "数量の単位",
+      "reading": "キロメートル"
+    },
+    {
+      "literal": "+",
+      "meaning": "加算",
+      "reading": "たす"
+    },
+    {
+      "literal": "=",
+      "meaning": "等式",
+      "reading": "イコール"
+    },
+    {
+      "literal": "④",
+      "meaning": "丸数字の参照",
+      "reading": "丸4番"
+    },
+    {
+      "literal": "JR",
+      "meaning": "記号または略称の読み",
+      "reading": "ジェイアール"
+    }
+  ],
+  "figures": [
+    {
+      "id": "figure-1",
+      "kind": "diagram",
+      "audio_mode": "overview",
+      "gist_note": ""
+    },
+    {
+      "id": "figure-2",
+      "kind": "table",
+      "audio_mode": "full",
+      "gist_note": ""
+    }
+  ]
+}

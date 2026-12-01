@@ -1,0 +1,201 @@
+{
+  "question_id": "sogo-ryoko-2026-kokunai-q26",
+  "source_revision": "f58c883a1f3352c70e8d4b210ca13ef991bc0fa9",
+  "source": {
+    "paper_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-questions-03.pdf",
+    "answer_url": "https://static.jata-net.or.jp/wp/wp-content/uploads/2026/11/r8-exam-answers.pdf",
+    "law_reference_date": "2026-08-01"
+  },
+  "original": {
+    "prompt": "日本航空の運賃の購入期限に関する次の記述のうち、誤っているものはどれか。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "a",
+        "text": "プロモーション運賃の購入期限は、予約日当日中である。"
+      },
+      {
+        "label_official": "b",
+        "text": "スペシャルセイバー運賃の購入期限は、予約後 72 時間以内である。"
+      },
+      {
+        "label_official": "c",
+        "text": "セイバー運賃で搭乗便の出発 120 時間前から 72 時間より前までに予約した場合の購入期限は、予約後 48 時間以内である。"
+      },
+      {
+        "label_official": "d",
+        "text": "フレックス運賃で 18：00 出発の搭乗便を出発前日の 20：00 に予約した場合の購入期限は、予約便の出発 60 分前である。"
+      }
+    ],
+    "answer_official_label": "d"
+  },
+  "ask": {
+    "text": "日本航空の運賃の購入期限に関する次の記述のうち、誤っているものはどれか。一つ選べ。",
+    "direction": "incorrect",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "title",
+      "role": "title",
+      "source_ref": null,
+      "say": "問26。日本航空の運賃購入期限。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "prompt-1",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "日本航空の運賃の購入期限に関する次の記述のうち、誤っているものはどれか。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "choice-a",
+      "role": "choice",
+      "source_ref": "choices[a]",
+      "say": "エー。プロモーション運賃の購入期限は、予約日当日中である。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": "a"
+    },
+    {
+      "id": "choice-b",
+      "role": "choice",
+      "source_ref": "choices[b]",
+      "say": "ビー。スペシャルセイバー運賃の購入期限は、予約後72時間以内である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "b"
+    },
+    {
+      "id": "choice-c",
+      "role": "choice",
+      "source_ref": "choices[c]",
+      "say": "シー。セイバー運賃で搭乗便の出発120時間前から72時間より前までに予約した場合の購入期限は、予約後48時間以内である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "c"
+    },
+    {
+      "id": "choice-d",
+      "role": "choice",
+      "source_ref": "choices[d]",
+      "say": "ディー。フレックス運賃で18時出発の搭乗便を出発前日の20時に予約した場合の購入期限は、予約便の出発60分前である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "ask",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "日本航空の運賃の購入期限に関する次の記述のうち、誤っているものはどれか。一つ選べ。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reveal-d",
+      "role": "reveal",
+      "source_ref": "choices[d]",
+      "say": "正解はディー。フレックス運賃で18時出発の搭乗便を出発前日の20時に予約した場合の購入期限は、予約便の出発60分前である。",
+      "transform_codes": [
+        "format",
+        "label",
+        "oral_reference"
+      ],
+      "choice_label": "d"
+    },
+    {
+      "id": "reason",
+      "role": "reason",
+      "source_ref": null,
+      "say": "予約から出発まで22時間のため、フレックスの購入期限は出発20分前です。60分前ではありません。",
+      "transform_codes": [],
+      "choice_label": null
+    },
+    {
+      "id": "reason-c",
+      "role": "reason",
+      "source_ref": "choices[c]",
+      "say": "シー。セイバーを出発120時間前から72時間前より前に予約した場合、予約後48時間以内が購入期限です。",
+      "transform_codes": [],
+      "choice_label": "c"
+    },
+    {
+      "id": "reason-a",
+      "role": "reason",
+      "source_ref": "choices[a]",
+      "say": "エー。プロモーションは購入期限が予約日当日中とされる運賃です。",
+      "transform_codes": [],
+      "choice_label": "a"
+    },
+    {
+      "id": "reason-b",
+      "role": "reason",
+      "source_ref": "choices[b]",
+      "say": "ビー。スペシャルセイバーの購入期限は予約後72時間以内です。",
+      "transform_codes": [],
+      "choice_label": "b"
+    },
+    {
+      "id": "summary",
+      "role": "summary",
+      "source_ref": null,
+      "say": "予約から出発まで22時間のため、フレックスの購入期限は出発20分前です。",
+      "transform_codes": [],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "a",
+      "verdict": "correct",
+      "judgement_span": "プロモーション運賃の購入期限は、予約日当日中である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-a"
+      ]
+    },
+    {
+      "choice_label": "b",
+      "verdict": "correct",
+      "judgement_span": "スペシャルセイバー運賃の購入期限は、予約後 72 時間以内である。",
+      "error_span": null,
+      "reason_mode": "brief",
+      "covered_by": [
+        "reason-b"
+      ]
+    },
+    {
+      "choice_label": "c",
+      "verdict": "correct",
+      "judgement_span": "セイバー運賃で搭乗便の出発 120 時間前から 72 時間より前までに予約した場合の購入期限は、予約後 48 時間以内である。",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason-c"
+      ]
+    },
+    {
+      "choice_label": "d",
+      "verdict": "incorrect",
+      "judgement_span": "フレックス運賃で 18：00 出発の搭乗便を出発前日の 20：00 に予約した場合の購入期限は、予約便の出発 60 分前である。",
+      "error_span": "フレックス運賃で 18：00 出発の搭乗便を出発前日の 20：00 に予約した場合の購入期限は、予約便の出発 60 分前である。",
+      "reason_mode": "detailed",
+      "covered_by": [
+        "reason"
+      ]
+    }
+  ]
+}
