@@ -1,0 +1,287 @@
+{
+  "question_id": "seishin-2024-annual-kyotsu-q30",
+  "source_revision": "9a33db917c7882a4f00fe419ed9aa5ec5a32563c",
+  "source": {
+    "paper_url": "https://www.sssc.or.jp/shakai/past_exam/pdf/no37/sp_am_05_37.pdf",
+    "answer_url": "https://www.sssc.or.jp/seishin/past_exam/pdf/no27/se_kijun_seitou.pdf"
+  },
+  "original": {
+    "prompt": "「令和3年度社会保障費用統計」（国立社会保障・人口問題研究所）による社会保障の費用等に関する次の記述のうち，正しいものを1つ選びなさい。",
+    "conditions": [],
+    "choices": [
+      {
+        "label_official": "1",
+        "text": "2021年度（令和3年度）の社会保障給付費の総額は，160兆円を超過している。"
+      },
+      {
+        "label_official": "2",
+        "text": "2021年度（令和3年度）の部門別（「医療」，「年金」，「福祉その他」）の社会保障給付費のうち，「福祉その他」の割合は，2割を超過している。"
+      },
+      {
+        "label_official": "3",
+        "text": "2021年度（令和3年度）の政策分野別社会支出の割合が最も大きいのは「家族」である。"
+      },
+      {
+        "label_official": "4",
+        "text": "2021年度（令和3年度）の社会保障財源における公費負担の割合は，社会保険料の割合よりも大きい。"
+      },
+      {
+        "label_official": "5",
+        "text": "2020年度（令和2年度）の日本の社会支出は，対国内総生産比でみると，ＯＥＣＤ加盟国の中で最も大きい。"
+      }
+    ],
+    "answer_official_label": "2"
+  },
+  "ask": {
+    "text": "社会保障について、正しいものを1つ選んでください。",
+    "direction": "correct",
+    "selection": "one"
+  },
+  "segments": [
+    {
+      "id": "q30.01",
+      "role": "title",
+      "source_ref": "prompt",
+      "say": "問30。社会保障。",
+      "transform_codes": [
+        "label"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.02",
+      "role": "prompt",
+      "source_ref": "prompt",
+      "say": "令和3年度社会保障費用統計、国立社会保障・人口問題研究所、による社会保障の費用等に関する次の記述のうち、正しいものを1つ選びなさい。",
+      "transform_codes": [
+        "format"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.03",
+      "role": "choice",
+      "source_ref": "choices[1]",
+      "say": "1番。2021年度、令和3年度、の社会保障給付費の総額は、160兆円を超過している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "1",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.04",
+      "role": "choice",
+      "source_ref": "choices[2]",
+      "say": "2番。2021年度、令和3年度、の部門別、医療、年金、福祉その他、の社会保障給付費のうち、福祉その他、の割合は、2割を超過している。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.05",
+      "role": "choice",
+      "source_ref": "choices[3]",
+      "say": "3番。2021年度、令和3年度、の政策分野別社会支出の割合が最も大きいのは、家族、である。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "3",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.06",
+      "role": "choice",
+      "source_ref": "choices[4]",
+      "say": "4番。2021年度、令和3年度、の社会保障財源における公費負担の割合は、社会保険料の割合よりも大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "4",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.07",
+      "role": "choice",
+      "source_ref": "choices[5]",
+      "say": "5番。2020年度、令和2年度、の日本の社会支出は、対国内総生産比でみると、OECD加盟国の中で最も大きい。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "5",
+      "pause_after_sec": 0.8
+    },
+    {
+      "id": "q30.08",
+      "role": "ask",
+      "source_ref": "prompt",
+      "say": "社会保障について、正しいものを1つ選んでください。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    },
+    {
+      "id": "q30.09",
+      "role": "reveal",
+      "source_ref": "choices[2]",
+      "say": "正解は2番、2021年度、令和3年度、の部門別、医療、年金、です。",
+      "transform_codes": [
+        "format",
+        "label"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.10",
+      "role": "reason",
+      "source_ref": "choices[2]",
+      "say": "2番は、2021年度、令和3年度、の部門別、医療、年金、福祉その他、の社会保障給付費のうち、福祉その他、の割合は、2割を超過しているという内容でした。部門別の構成は、年金が約4割、医療が3分の1強、福祉その他、が約4分の1である。福祉その他、は2割を超えているので正しい。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "2"
+    },
+    {
+      "id": "q30.11",
+      "role": "reason",
+      "source_ref": "choices[1]",
+      "say": "1番は、2021年度、令和3年度、の社会保障給付費の総額は、160兆円を超過しているという内容でした。令和3年度の社会保障給付費の総額は約139兆円で、過去最高を更新したものの160兆円には達していない。したがって誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "1"
+    },
+    {
+      "id": "q30.12",
+      "role": "reason",
+      "source_ref": "choices[3]",
+      "say": "3番は、2021年度、令和3年度、の政策分野別社会支出の割合が最も大きいのは、家族、であるという内容でした。政策分野別の社会支出では、保健、と、高齢、の二分野が大部分を占めている。家族、の割合はこれらより小さく、最大の分野ではない。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "3"
+    },
+    {
+      "id": "q30.13",
+      "role": "reason",
+      "source_ref": "choices[4]",
+      "say": "4番は、2021年度、令和3年度、の社会保障財源における公費負担の割合は、社会保険料の割合よりも大きいという内容でした。社会保障財源の構成では、社会保険料の割合が公費負担の割合を上回っている。社会保険方式を基本とする日本の特徴であり、記述は逆なので誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "4"
+    },
+    {
+      "id": "q30.14",
+      "role": "reason",
+      "source_ref": "choices[5]",
+      "say": "5番は、2020年度、令和2年度、の日本の社会支出は、対国内総生産比でみると、OECD加盟国の中で最も大きいという内容でした。社会支出の対GDP比をOECD加盟国で比べると、フランスなどの欧州諸国が上位にある。日本は最大ではないので誤り。",
+      "transform_codes": [
+        "format",
+        "oral_syntax"
+      ],
+      "choice_label": "5"
+    },
+    {
+      "id": "q30.15",
+      "role": "summary",
+      "source_ref": "prompt",
+      "say": "令和3年度社会保障費用統計の概要を問う設問。",
+      "transform_codes": [
+        "oral_syntax"
+      ],
+      "choice_label": null
+    }
+  ],
+  "explanations": [
+    {
+      "choice_label": "1",
+      "verdict": "incorrect",
+      "judgement_span": "2021年度（令和3年度）の社会保障給付費の総額は，160兆円を超過している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.11"
+    },
+    {
+      "choice_label": "2",
+      "verdict": "correct",
+      "judgement_span": "2021年度（令和3年度）の部門別（「医療」，「年金」，「福祉その他」）の社会保障給付費のうち，「福祉その他」の割合は，2割を超過している",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.10"
+    },
+    {
+      "choice_label": "3",
+      "verdict": "incorrect",
+      "judgement_span": "2021年度（令和3年度）の政策分野別社会支出の割合が最も大きいのは「家族」である",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.12"
+    },
+    {
+      "choice_label": "4",
+      "verdict": "incorrect",
+      "judgement_span": "2021年度（令和3年度）の社会保障財源における公費負担の割合は，社会保険料の割合よりも大きい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.13"
+    },
+    {
+      "choice_label": "5",
+      "verdict": "incorrect",
+      "judgement_span": "2020年度（令和2年度）の日本の社会支出は，対国内総生産比でみると，ＯＥＣＤ加盟国の中で最も大きい",
+      "error_span": null,
+      "reason_mode": "detailed",
+      "covered_by": "q30.14"
+    }
+  ],
+  "visuals": [
+    {
+      "after_segment": [
+        "q30.10",
+        "q30.12",
+        "q30.13",
+        "q30.14",
+        "q30.15"
+      ],
+      "kind": "compare",
+      "title": "社会保障",
+      "rows": [
+        [
+          "2番",
+          "部門別の構成は、年金が約4割、医療が3分の1強、「福祉その他」が約4分の1である"
+        ],
+        [
+          "3番",
+          "政策分野別の社会支出では、「保健」と「高齢」の2分野が大部分を占めている"
+        ],
+        [
+          "4番",
+          "社会保障財源の構成では、社会保険料の割合が公費負担の割合を上回っている"
+        ],
+        [
+          "5番",
+          "社会支出の対GDP比をOECD加盟国で比べると、フランスなどの欧州諸国が上位にある"
+        ]
+      ],
+      "active": {
+        "q30.10": 0,
+        "q30.12": 1,
+        "q30.13": 2,
+        "q30.14": 3
+      }
+    }
+  ]
+}
